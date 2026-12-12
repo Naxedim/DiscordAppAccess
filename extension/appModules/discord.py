@@ -8,8 +8,8 @@ import api
 import appModuleHandler
 import browseMode
 import controlTypes
+import core
 import globalVars
-import inputCore
 import ui
 from logHandler import log
 from NVDAObjects import NVDAObject
@@ -24,19 +24,20 @@ ROLES_A_COMPLETER = {
 	Role.SLIDER,
 }
 ROLES_MENU = {Role.MENU, Role.POPUPMENU}
+ROLES_OPTION_DE_MENU = {Role.MENUITEM, Role.CHECKMENUITEM, Role.RADIOMENUITEM}
 # Éléments où les flèches doivent aller à Discord, pas au curseur virtuel de NVDA.
-ROLES_MODE_FORMULAIRE = ROLES_MENU | {Role.MENUITEM, Role.CHECKMENUITEM, Role.RADIOMENUITEM}
+ROLES_MODE_FORMULAIRE = ROLES_MENU | ROLES_OPTION_DE_MENU
 
 # Limites pour ne jamais bloquer NVDA sur un arbre énorme.
 PROFONDEUR_MAX = 8
 ELEMENTS_MAX = 400
 # Délai minimal entre deux retours automatiques dans le menu, pour ne jamais tourner en rond.
 DELAI_RETOUR = 1.0
-# Seules touches notées dans la trace, et seulement dans un menu : jamais de texte tapé.
-TOUCHES_NOTEES = {"upArrow", "downArrow", "leftArrow", "rightArrow", "escape", "enter", "space", "tab"}
+# Millisecondes : le temps que Discord reprenne le menu avant de recevoir la flèche, puis de répondre.
+DELAI_TOUCHE = 100
+DELAI_VERIFICATION = 700
 # Au-delà, la trace repart de zéro.
 TRACE_MAX = 200000
-ROLES_OPTION = {Role.MENUITEM, Role.CHECKMENUITEM, Role.RADIOMENUITEM, Role.SLIDER}
 
 
 def _lire(obj, attribut):
@@ -96,76 +97,6 @@ def tracer(texte):
 		log.debug("discordAccess : trace impossible", exc_info=True)
 
 
-def optionsDuMenu(menu, profondeur=0, compte=None):
-	"""Les options d'un menu, dans l'ordre affiché."""
-	compte = [0] if compte is None else compte
-	options = []
-	if profondeur >= PROFONDEUR_MAX:
-		return options
-	for enfant in _lire(menu, "children") or []:
-		compte[0] += 1
-		if compte[0] > ELEMENTS_MAX:
-			break
-		if _lire(enfant, "role") in ROLES_OPTION:
-			options.append(enfant)
-		else:
-			options.extend(optionsDuMenu(enfant, profondeur + 1, compte))
-	return options
-
-
-def rangDe(element, options):
-	"""La position de l'élément parmi les options, ou None.
-
-	NVDA ne juge pas égaux deux objets du même élément s'ils n'ont pas les mêmes surcouches :
-	on compare donc aussi l'identifiant donné par Discord, puis le rôle et le nom.
-	"""
-	for rang, option in enumerate(options):
-		if option == element:
-			return rang
-	identifiant = _lire(element, "IA2UniqueID")
-	if identifiant is not None:
-		for rang, option in enumerate(options):
-			if _lire(option, "IA2UniqueID") == identifiant:
-				return rang
-	pareils = [
-		rang
-		for rang, option in enumerate(options)
-		if _lire(option, "role") == _lire(element, "role") and _lire(option, "name") == _lire(element, "name")
-	]
-	return pareils[0] if len(pareils) == 1 else None
-
-
-def voisineDuVolume(curseur, options, pas, avant):
-	"""L'option à atteindre depuis le volume avec Flèche haut (pas=-1) ou bas (pas=1), ou None."""
-	rang = rangDe(curseur, options)
-	if rang is None:
-		curseurs = [r for r, o in enumerate(options) if _lire(o, "role") == Role.SLIDER]
-		rang = curseurs[0] if len(curseurs) == 1 else None
-	# Le volume est parfois rangé dans un élément qui est lui-même l'option du menu.
-	parent = _lire(curseur, "parent")
-	for _ in range(PROFONDEUR_MAX):
-		if rang is not None or parent is None or _lire(parent, "role") in ROLES_MENU:
-			break
-		rang = rangDe(parent, options)
-		parent = _lire(parent, "parent")
-	if rang is not None:
-		return options[(rang + pas) % len(options)] if len(options) > 1 else None
-	# Volume absent de la liste : on se repère sur l'option lue juste avant, située au-dessus.
-	rang = rangDe(avant, options) if avant is not None else None
-	if rang is None:
-		return None
-	return options[(rang + (1 if pas > 0 else 0)) % len(options)]
-
-
-def detailDuMenu(curseur, options):
-	"""Ce qu'il faut savoir quand le volume n'est pas retrouvé."""
-	lignes = []
-	for titre, obj in [("volume", curseur), ("parent", _lire(curseur, "parent"))] + [("option", o) for o in options]:
-		role = _lire(obj, "role")
-		lignes.append("  %s %s %r id=%r" % (titre, getattr(role, "name", role), _lire(obj, "name"), _lire(obj, "IA2UniqueID")))
-	return "\n".join(lignes)
-
-
 def menuParent():
 	for ancetre in reversed(api.getFocusAncestors()):
 		if _lire(ancetre, "role") in ROLES_MENU:
@@ -173,33 +104,46 @@ def menuParent():
 	return None
 
 
-class CurseurDeMenu(NVDAObject):
-	"""Le volume dans un menu : gauche et droite le règlent, haut et bas changent d'option."""
+def aUnSousMenu(obj):
+	return any(getattr(e, "name", "") == "HASPOPUP" for e in _lire(obj, "states") or ())
 
-	def _allerAOption(self, pas, gesture):
+
+class CurseurDeMenu(NVDAObject):
+	"""Le volume dans un menu : gauche et droite le règlent, haut et bas changent d'option.
+
+	Discord ignore haut et bas tant que le potentiomètre a le focus. On rend le focus au menu,
+	puis on envoie la flèche : c'est Discord qui choisit l'option et il ne perd pas sa place.
+	"""
+
+	def _flecheAuMenu(self, gesture):
 		menu = menuParent()
 		if menu is None:
 			gesture.send()
 			return
-		options = optionsDuMenu(menu)
-		if rangDe(self, options) is None:
-			tracer("volume absent de la liste :\n" + detailDuMenu(self, options))
-		avant = getattr(_lire(self, "appModule"), "avantVolume", None)
-		voisine = voisineDuVolume(self, options, pas, avant)
-		if voisine is None:
-			tracer("volume : option voisine introuvable parmi %d" % len(options))
-			ui.message("Option voisine introuvable")
-			return
-		tracer("volume : passage à %r" % _lire(voisine, "name"))
-		voisine.setFocus()
+		tracer("volume : flèche rendue au menu")
+		module = _lire(self, "appModule")
+		if module is not None:
+			module.menuSilencieux = time.monotonic()
+		menu.setFocus()
+
+		def verifier():
+			if _lire(api.getFocusObject(), "role") in ROLES_MENU:
+				tracer("volume : Discord est resté sur le menu")
+				ui.message("Menu, refais la flèche")
+
+		def envoyer():
+			gesture.send()
+			core.callLater(DELAI_VERIFICATION, verifier)
+
+		core.callLater(DELAI_TOUCHE, envoyer)
 
 	@script(gesture="kb:upArrow")
 	def script_optionPrecedente(self, gesture):
-		self._allerAOption(-1, gesture)
+		self._flecheAuMenu(gesture)
 
 	@script(gesture="kb:downArrow")
 	def script_optionSuivante(self, gesture):
-		self._allerAOption(1, gesture)
+		self._flecheAuMenu(gesture)
 
 
 def decrire(obj):
@@ -276,31 +220,11 @@ class AppModule(appModuleHandler.AppModule):
 
 	# Dernière option de menu lue, tant que le focus n'est pas parti ailleurs que dans le document.
 	dernierElement = None
-	# Option lue avant d'arriver sur le volume.
-	avantVolume = None
 	dernierRetour = 0.0
-	# Nom et heure de l'option lue juste avant, pour les sous-menus.
-	optionPrecedente = (None, 0.0)
-
-	def __init__(self, *args, **kwargs):
-		super().__init__(*args, **kwargs)
-		inputCore.decide_executeGesture.register(self.noterTouche)
-
-	def terminate(self):
-		inputCore.decide_executeGesture.unregister(self.noterTouche)
-		super().terminate()
-
-	def noterTouche(self, gesture):
-		"""Ne bloque jamais la touche : la note seulement."""
-		try:
-			touche = getattr(gesture, "mainKeyName", None)
-			if touche in TOUCHES_NOTEES:
-				focus = api.getFocusObject()
-				if _lire(focus, "appModule") is self and _lire(focus, "role") in ROLES_OPTION | ROLES_MENU:
-					tracer("touche %s sur %r" % (touche, _lire(focus, "name")))
-		except Exception:
-			log.debug("discordAccess : touche non notée", exc_info=True)
-		return True
+	# Option lue avant un menu sans nom : (nom, elle ouvre un sous-menu).
+	optionPrecedente = (None, False)
+	# Heure où l'extension a elle-même rendu le focus au menu : rien à annoncer.
+	menuSilencieux = 0.0
 
 	def event_gainFocus(self, obj, nextHandler):
 		role = _lire(obj, "role")
@@ -310,19 +234,21 @@ class AppModule(appModuleHandler.AppModule):
 			if document and not document.passThrough:
 				document.passThrough = True
 				browseMode.reportPassThrough(document)
-		nom, quand = self.optionPrecedente
-		self.optionPrecedente = (None, 0.0)
-		if role in ROLES_MENU and nom and not _lire(obj, "name") and time.monotonic() - quand < DELAI_RETOUR:
-			# Discord passe le focus au sous-menu sans nom : NVDA couperait le nom de l'option.
-			ui.message("%s, sous-menu" % nom)
-			return
-		if role in ROLES_MODE_FORMULAIRE - ROLES_MENU:
-			self.optionPrecedente = (_lire(obj, "name"), time.monotonic())
+		if role in ROLES_MENU:
+			if time.monotonic() - self.menuSilencieux < DELAI_RETOUR:
+				self.menuSilencieux = 0.0
+				return
+			nom, sousMenu = self.optionPrecedente
+			if nom and not _lire(obj, "name"):
+				# Discord passe le focus à un menu sans nom : NVDA couperait le nom de l'option.
+				ui.message("%s, sous-menu" % nom if sousMenu else nom)
+				return
+		elif role in ROLES_OPTION_DE_MENU:
+			self.optionPrecedente = (_lire(obj, "name"), aUnSousMenu(obj))
+		else:
+			self.optionPrecedente = (None, False)
 		nextHandler()
-		if role in ROLES_MODE_FORMULAIRE - ROLES_MENU or (role == Role.SLIDER and self._dansUnMenu()):
-			if role == Role.SLIDER:
-				if _lire(self.dernierElement, "role") != Role.SLIDER:
-					self.avantVolume = self.dernierElement
+		if role in ROLES_OPTION_DE_MENU or (role == Role.SLIDER and self._dansUnMenu()):
 			self.dernierElement = obj
 		elif role == Role.DOCUMENT:
 			# Discord lâche parfois le focus sur la page alors que le menu est resté ouvert.

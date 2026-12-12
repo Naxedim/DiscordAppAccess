@@ -23,8 +23,7 @@ class _Base:
 
 
 _module("api")
-inscrits = []
-_module("inputCore", decide_executeGesture=types.SimpleNamespace(register=inscrits.append, unregister=inscrits.remove))
+_module("core", callLater=lambda delai, fonction: fonction())
 signales = []
 _module("browseMode", reportPassThrough=signales.append)
 _module("appModuleHandler", AppModule=_Base)
@@ -105,64 +104,34 @@ class Essais(unittest.TestCase):
 		module.event_gainFocus(Faux(Role.DOCUMENT), lambda: None)
 		self.assertEqual(item.appels, 0)
 
-	def test_bas_sur_le_volume_passe_a_l_option_suivante(self):
-		appels = []
+	def test_bas_sur_le_volume_rend_la_fleche_au_menu(self):
+		suite = []
 		curseur = discord.CurseurDeMenu()
-		curseur.role, curseur.name, curseur.children = Role.SLIDER, "Volume", []
-		premier = Faux(Role.MENUITEM, "Profil")
-		suivant = Faux(Role.MENUITEM, "Couper le micro")
-		premier.setFocus = lambda: appels.append("premier")
-		suivant.setFocus = lambda: appels.append("suivant")
-		menu = Faux(Role.MENU, children=[premier, Faux(Role.GROUPING, children=[curseur]), suivant])
+		curseur.appModule = discord.AppModule()
+		menu = Faux(Role.MENU, "Actions")
+		menu.treeInterceptor = None
+		menu.setFocus = lambda: suite.append("menu")
 		discord.api.getFocusAncestors = lambda: [menu]
-		curseur.script_optionSuivante(None)
-		curseur.script_optionPrecedente(None)
-		self.assertEqual(appels, ["suivant", "premier"])
+		discord.api.getFocusObject = lambda: menu
+		curseur.script_optionSuivante(types.SimpleNamespace(send=lambda: suite.append("flèche")))
+		self.assertEqual((suite, dits[-1]), (["menu", "flèche"], "Menu, refais la flèche"))
+		lus = []
+		curseur.appModule.event_gainFocus(menu, lambda: lus.append(1))
+		self.assertEqual(lus, [])
 
-	def test_reconnait_le_volume_meme_si_l_objet_differe(self):
-		options = [Faux(Role.MENUITEM, "Profil"), Faux(Role.SLIDER, "Volume")]
-		self.assertEqual(discord.rangDe(Faux(Role.SLIDER, "Volume"), options), 1)
-		options[0].IA2UniqueID, options[1].IA2UniqueID = -1, -2
-		autre = Faux(Role.SLIDER, "Volume 80 %")
-		autre.IA2UniqueID = -2
-		self.assertEqual(discord.rangDe(autre, options), 1)
-
-	def test_nom_dit_quand_le_focus_saute_sur_le_sous_menu(self):
+	def test_nom_dit_quand_le_focus_saute_sur_un_menu_sans_nom(self):
 		module, lus = discord.AppModule(), []
 		item = Faux(Role.MENUITEM, "Rôles")
-		item.treeInterceptor = None
+		item.treeInterceptor, item.states = None, [types.SimpleNamespace(name="HASPOPUP")]
 		module.event_gainFocus(item, lambda: lus.append("item"))
-		module.event_gainFocus(Faux(Role.POPUPMENU, ""), lambda: lus.append("menu"))
-		self.assertEqual((lus, dits[-1]), (["item"], "Rôles, sous-menu"))
-		module.event_gainFocus(Faux(Role.POPUPMENU, ""), lambda: lus.append("menu"))
-		self.assertEqual(lus, ["item", "menu"])
-
-	def test_volume_range_dans_une_option(self):
-		haut, boite, bas = Faux(Role.MENUITEM, "Muet"), Faux(Role.MENUITEM, "Boîte"), Faux(Role.MENUITEM, "Rôles")
-		curseur = Faux(Role.SLIDER, "Volume", parent=boite)
-		self.assertIs(discord.voisineDuVolume(curseur, [haut, boite, bas], 1, None), bas)
-
-	def test_volume_absent_de_la_liste(self):
-		haut, bas = Faux(Role.MENUITEM, "Muet"), Faux(Role.MENUITEM, "Rôles")
-		curseur = Faux(Role.SLIDER, "Volume")
-		self.assertIs(discord.voisineDuVolume(curseur, [haut, bas], 1, haut), bas)
-		self.assertIs(discord.voisineDuVolume(curseur, [haut, bas], -1, haut), haut)
-		self.assertIsNone(discord.voisineDuVolume(curseur, [haut, bas], 1, None))
-
-	def test_touche_notee_sans_etre_bloquee(self):
-		module, notes = discord.AppModule(), []
-		item = Faux(Role.MENUITEM, "Muet")
-		item.appModule = module
-		discord.api.getFocusObject = lambda: item
-		ancien, discord.tracer = discord.tracer, notes.append
-		try:
-			self.assertTrue(module.noterTouche(types.SimpleNamespace(mainKeyName="downArrow")))
-			self.assertTrue(module.noterTouche(types.SimpleNamespace(mainKeyName="a")))
-		finally:
-			discord.tracer = ancien
-		self.assertEqual(notes, ["touche downArrow sur 'Muet'"])
-		module.terminate()
-		self.assertNotIn(module.noterTouche, inscrits)
+		for _ in range(2):
+			module.event_gainFocus(Faux(Role.POPUPMENU, ""), lambda: lus.append("menu"))
+		self.assertEqual((lus, dits[-2:]), (["item"], ["Rôles, sous-menu"] * 2))
+		simple = Faux(Role.MENUITEM, "Muet")
+		simple.treeInterceptor = None
+		module.event_gainFocus(simple, lambda: None)
+		module.event_gainFocus(Faux(Role.POPUPMENU, ""), lambda: None)
+		self.assertEqual(dits[-1], "Muet")
 
 	def test_arbre_limite(self):
 		menu = Faux(Role.MENU, children=[Faux(Role.MENUITEM, "x") for _ in range(1000)])
