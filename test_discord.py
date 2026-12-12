@@ -134,6 +134,18 @@ class Essais(unittest.TestCase):
 		module.event_gainFocus(Faux(Role.POPUPMENU, ""), lambda: lus.append("menu"))
 		self.assertEqual(lus, ["item", "menu"])
 
+	def test_volume_range_dans_une_option(self):
+		haut, boite, bas = Faux(Role.MENUITEM, "Muet"), Faux(Role.MENUITEM, "Boîte"), Faux(Role.MENUITEM, "Rôles")
+		curseur = Faux(Role.SLIDER, "Volume", parent=boite)
+		self.assertIs(discord.voisineDuVolume(curseur, [haut, boite, bas], 1, None), bas)
+
+	def test_volume_absent_de_la_liste(self):
+		haut, bas = Faux(Role.MENUITEM, "Muet"), Faux(Role.MENUITEM, "Rôles")
+		curseur = Faux(Role.SLIDER, "Volume")
+		self.assertIs(discord.voisineDuVolume(curseur, [haut, bas], 1, haut), bas)
+		self.assertIs(discord.voisineDuVolume(curseur, [haut, bas], -1, haut), haut)
+		self.assertIsNone(discord.voisineDuVolume(curseur, [haut, bas], 1, None))
+
 	def test_arbre_limite(self):
 		menu = Faux(Role.MENU, children=[Faux(Role.MENUITEM, "x") for _ in range(1000)])
 		self.assertLessEqual(len(discord.arbre(menu)), discord.ELEMENTS_MAX)

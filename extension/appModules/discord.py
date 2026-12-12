@@ -132,6 +132,37 @@ def rangDe(element, options):
 	return pareils[0] if len(pareils) == 1 else None
 
 
+def voisineDuVolume(curseur, options, pas, avant):
+	"""L'option à atteindre depuis le volume avec Flèche haut (pas=-1) ou bas (pas=1), ou None."""
+	rang = rangDe(curseur, options)
+	if rang is None:
+		curseurs = [r for r, o in enumerate(options) if _lire(o, "role") == Role.SLIDER]
+		rang = curseurs[0] if len(curseurs) == 1 else None
+	# Le volume est parfois rangé dans un élément qui est lui-même l'option du menu.
+	parent = _lire(curseur, "parent")
+	for _ in range(PROFONDEUR_MAX):
+		if rang is not None or parent is None or _lire(parent, "role") in ROLES_MENU:
+			break
+		rang = rangDe(parent, options)
+		parent = _lire(parent, "parent")
+	if rang is not None:
+		return options[(rang + pas) % len(options)] if len(options) > 1 else None
+	# Volume absent de la liste : on se repère sur l'option lue juste avant, située au-dessus.
+	rang = rangDe(avant, options) if avant is not None else None
+	if rang is None:
+		return None
+	return options[(rang + (1 if pas > 0 else 0)) % len(options)]
+
+
+def detailDuMenu(curseur, options):
+	"""Ce qu'il faut savoir quand le volume n'est pas retrouvé."""
+	lignes = []
+	for titre, obj in [("volume", curseur), ("parent", _lire(curseur, "parent"))] + [("option", o) for o in options]:
+		role = _lire(obj, "role")
+		lignes.append("  %s %s %r id=%r" % (titre, getattr(role, "name", role), _lire(obj, "name"), _lire(obj, "IA2UniqueID")))
+	return "\n".join(lignes)
+
+
 def menuParent():
 	for ancetre in reversed(api.getFocusAncestors()):
 		if _lire(ancetre, "role") in ROLES_MENU:
@@ -148,14 +179,16 @@ class CurseurDeMenu(NVDAObject):
 			gesture.send()
 			return
 		options = optionsDuMenu(menu)
-		rang = rangDe(self, options)
-		if rang is not None and len(options) > 1:
-			voisine = options[(rang + pas) % len(options)]
-			tracer("volume : passage à %r" % _lire(voisine, "name"))
-			voisine.setFocus()
+		if rangDe(self, options) is None:
+			tracer("volume absent de la liste :\n" + detailDuMenu(self, options))
+		avant = getattr(_lire(self, "appModule"), "avantVolume", None)
+		voisine = voisineDuVolume(self, options, pas, avant)
+		if voisine is None:
+			tracer("volume : option voisine introuvable parmi %d" % len(options))
+			ui.message("Option voisine introuvable")
 			return
-		tracer("volume : option voisine introuvable parmi %d" % len(options))
-		ui.message("Option voisine introuvable")
+		tracer("volume : passage à %r" % _lire(voisine, "name"))
+		voisine.setFocus()
 
 	@script(gesture="kb:upArrow")
 	def script_optionPrecedente(self, gesture):
@@ -240,6 +273,8 @@ class AppModule(appModuleHandler.AppModule):
 
 	# Dernière option de menu lue, tant que le focus n'est pas parti ailleurs que dans le document.
 	dernierElement = None
+	# Option lue avant d'arriver sur le volume.
+	avantVolume = None
 	dernierRetour = 0.0
 	# Nom et heure de l'option lue juste avant, pour les sous-menus.
 	optionPrecedente = (None, 0.0)
@@ -262,6 +297,9 @@ class AppModule(appModuleHandler.AppModule):
 			self.optionPrecedente = (_lire(obj, "name"), time.monotonic())
 		nextHandler()
 		if role in ROLES_MODE_FORMULAIRE - ROLES_MENU or (role == Role.SLIDER and self._dansUnMenu()):
+			if role == Role.SLIDER:
+				if _lire(self.dernierElement, "role") != Role.SLIDER:
+					self.avantVolume = self.dernierElement
 			self.dernierElement = obj
 		elif role == Role.DOCUMENT:
 			# Discord lâche parfois le focus sur la page alors que le menu est resté ouvert.
