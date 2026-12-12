@@ -9,6 +9,7 @@ import appModuleHandler
 import browseMode
 import controlTypes
 import globalVars
+import inputCore
 import ui
 from logHandler import log
 from NVDAObjects import NVDAObject
@@ -31,6 +32,8 @@ PROFONDEUR_MAX = 8
 ELEMENTS_MAX = 400
 # Délai minimal entre deux retours automatiques dans le menu, pour ne jamais tourner en rond.
 DELAI_RETOUR = 1.0
+# Seules touches notées dans la trace, et seulement dans un menu : jamais de texte tapé.
+TOUCHES_NOTEES = {"upArrow", "downArrow", "leftArrow", "rightArrow", "escape", "enter", "space", "tab"}
 # Au-delà, la trace repart de zéro.
 TRACE_MAX = 200000
 ROLES_OPTION = {Role.MENUITEM, Role.CHECKMENUITEM, Role.RADIOMENUITEM, Role.SLIDER}
@@ -278,6 +281,26 @@ class AppModule(appModuleHandler.AppModule):
 	dernierRetour = 0.0
 	# Nom et heure de l'option lue juste avant, pour les sous-menus.
 	optionPrecedente = (None, 0.0)
+
+	def __init__(self, *args, **kwargs):
+		super().__init__(*args, **kwargs)
+		inputCore.decide_executeGesture.register(self.noterTouche)
+
+	def terminate(self):
+		inputCore.decide_executeGesture.unregister(self.noterTouche)
+		super().terminate()
+
+	def noterTouche(self, gesture):
+		"""Ne bloque jamais la touche : la note seulement."""
+		try:
+			touche = getattr(gesture, "mainKeyName", None)
+			if touche in TOUCHES_NOTEES:
+				focus = api.getFocusObject()
+				if _lire(focus, "appModule") is self and _lire(focus, "role") in ROLES_OPTION | ROLES_MENU:
+					tracer("touche %s sur %r" % (touche, _lire(focus, "name")))
+		except Exception:
+			log.debug("discordAccess : touche non notée", exc_info=True)
+		return True
 
 	def event_gainFocus(self, obj, nextHandler):
 		role = _lire(obj, "role")

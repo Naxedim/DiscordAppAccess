@@ -18,10 +18,13 @@ def _module(nom, **contenu):
 
 
 class _Base:
-	pass
+	def terminate(self):
+		pass
 
 
 _module("api")
+inscrits = []
+_module("inputCore", decide_executeGesture=types.SimpleNamespace(register=inscrits.append, unregister=inscrits.remove))
 signales = []
 _module("browseMode", reportPassThrough=signales.append)
 _module("appModuleHandler", AppModule=_Base)
@@ -145,6 +148,21 @@ class Essais(unittest.TestCase):
 		self.assertIs(discord.voisineDuVolume(curseur, [haut, bas], 1, haut), bas)
 		self.assertIs(discord.voisineDuVolume(curseur, [haut, bas], -1, haut), haut)
 		self.assertIsNone(discord.voisineDuVolume(curseur, [haut, bas], 1, None))
+
+	def test_touche_notee_sans_etre_bloquee(self):
+		module, notes = discord.AppModule(), []
+		item = Faux(Role.MENUITEM, "Muet")
+		item.appModule = module
+		discord.api.getFocusObject = lambda: item
+		ancien, discord.tracer = discord.tracer, notes.append
+		try:
+			self.assertTrue(module.noterTouche(types.SimpleNamespace(mainKeyName="downArrow")))
+			self.assertTrue(module.noterTouche(types.SimpleNamespace(mainKeyName="a")))
+		finally:
+			discord.tracer = ancien
+		self.assertEqual(notes, ["touche downArrow sur 'Muet'"])
+		module.terminate()
+		self.assertNotIn(module.noterTouche, inscrits)
 
 	def test_arbre_limite(self):
 		menu = Faux(Role.MENU, children=[Faux(Role.MENUITEM, "x") for _ in range(1000)])
