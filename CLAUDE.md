@@ -15,4 +15,6 @@ toutes les informations, peut-être ailleurs aussi. Discord mis à jour le 10 d�
 - 0.4.0 : haut et bas sur le volume changent d'option (gauche et droite règlent), règle voulue par le joueur.
   Trace automatique : `discordAccess-rapports/trace.txt`, à lire en premier en cas de blocage.
 - 0.4.2 : sur « Rôles » (et autres sous-menus) Discord met le focus sur un menu sans nom, NVDA coupait le nom.
+- 0.5.0 confirmée par le joueur (« cela ne bug plus ») : depuis le volume, rendre le focus au menu puis envoyer la
+  flèche à Discord ; ne jamais déplacer soi-même le focus d'une option à l'autre (Discord ne suit pas).
 - Le joueur installe et relance NVDA lui-même.
