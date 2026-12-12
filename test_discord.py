@@ -22,6 +22,8 @@ class _Base:
 
 
 _module("api")
+signales = []
+_module("browseMode", reportPassThrough=signales.append)
 _module("appModuleHandler", AppModule=_Base)
 _module("controlTypes", Role=Role)
 _module("globalVars")
@@ -67,6 +69,14 @@ class Essais(unittest.TestCase):
 		menu = Faux(Role.MENU, "Actions", [premier, Faux(Role.MENUITEM, "Mentionner")])
 		texte = discord.texteDuRapport(premier, [menu])
 		self.assertIn("nom='Mentionner'", texte)
+
+	def test_menu_force_le_mode_formulaire(self):
+		document = types.SimpleNamespace(passThrough=False)
+		item = Faux(Role.MENUITEM, "Statut")
+		item.treeInterceptor = document
+		suite = []
+		discord.AppModule().event_gainFocus(item, lambda: suite.append(1))
+		self.assertEqual((document.passThrough, signales, suite), (True, [document], [1]))
 
 	def test_arbre_limite(self):
 		menu = Faux(Role.MENU, children=[Faux(Role.MENUITEM, "x") for _ in range(1000)])

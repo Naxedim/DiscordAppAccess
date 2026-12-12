@@ -6,6 +6,7 @@ import time
 
 import api
 import appModuleHandler
+import browseMode
 import controlTypes
 import globalVars
 import ui
@@ -22,6 +23,8 @@ ROLES_A_COMPLETER = {
 	Role.SLIDER,
 }
 ROLES_MENU = {Role.MENU, Role.POPUPMENU}
+# Éléments où les flèches doivent aller à Discord, pas au curseur virtuel de NVDA.
+ROLES_MODE_FORMULAIRE = ROLES_MENU | {Role.MENUITEM, Role.CHECKMENUITEM, Role.RADIOMENUITEM}
 
 # Limites pour ne jamais bloquer NVDA sur un arbre énorme.
 PROFONDEUR_MAX = 8
@@ -105,6 +108,13 @@ def arbre(obj, profondeur=0, compte=None):
 	return lignes
 
 
+def modeDe(obj):
+	document = _lire(obj, "treeInterceptor")
+	if not document:
+		return "sans document virtuel"
+	return "formulaire" if _lire(document, "passThrough") else "navigation"
+
+
 def racineDuRapport(focus, ancetres):
 	"""Le menu ouvert qui contient le focus, sinon le grand-parent du focus."""
 	for obj in [focus] + list(reversed(ancetres)):
@@ -115,7 +125,7 @@ def racineDuRapport(focus, ancetres):
 
 
 def texteDuRapport(focus, ancetres):
-	lignes = ["Élément en cours :", decrire(focus), "", "Ancêtres (du plus loin au plus proche) :"]
+	lignes = ["Mode de NVDA : %s" % modeDe(focus), "", "Élément en cours :", decrire(focus), "", "Ancêtres (du plus loin au plus proche) :"]
 	lignes.extend(decrire(a) for a in ancetres)
 	lignes.extend(["", "Contenu :"])
 	lignes.extend(arbre(racineDuRapport(focus, ancetres)))
@@ -126,6 +136,14 @@ class AppModule(appModuleHandler.AppModule):
 	def chooseNVDAObjectOverlayClasses(self, obj, clsList):
 		if _lire(obj, "role") in ROLES_A_COMPLETER:
 			clsList.insert(0, ElementDeMenu)
+
+	def event_gainFocus(self, obj, nextHandler):
+		if _lire(obj, "role") in ROLES_MODE_FORMULAIRE:
+			document = _lire(obj, "treeInterceptor")
+			if document and not document.passThrough:
+				document.passThrough = True
+				browseMode.reportPassThrough(document)
+		nextHandler()
 
 	@script(
 		description="Discord : écrire un rapport sur l'élément et le menu en cours",
