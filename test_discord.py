@@ -28,7 +28,7 @@ _module("appModuleHandler", AppModule=_Base)
 _module("controlTypes", Role=Role)
 _module("globalVars")
 _module("ui")
-_module("logHandler", log=None)
+_module("logHandler", log=types.SimpleNamespace(debug=lambda *a, **k: None, debugWarning=lambda *a, **k: None))
 _module("NVDAObjects", NVDAObject=_Base)
 _module("scriptHandler", script=lambda **kw: (lambda f: f))
 
@@ -59,7 +59,7 @@ class Essais(unittest.TestCase):
 
 	def test_surcouche_sur_les_elements_de_menu_seulement(self):
 		module = discord.AppModule()
-		for role, attendu in ((Role.MENUITEM, [discord.ElementDeMenu]), (Role.GROUPING, [])):
+		for role, attendu in ((Role.MENUITEM, [discord.ElementDeMenu]), (Role.SLIDER, [discord.CurseurDeMenu, discord.ElementDeMenu]), (Role.GROUPING, [])):
 			classes = []
 			module.chooseNVDAObjectOverlayClasses(Faux(role), classes)
 			self.assertEqual(classes, attendu)
@@ -100,6 +100,20 @@ class Essais(unittest.TestCase):
 		module.event_gainFocus(item, lambda: None)
 		module.event_gainFocus(Faux(Role.DOCUMENT), lambda: None)
 		self.assertEqual(item.appels, 0)
+
+	def test_bas_sur_le_volume_passe_a_l_option_suivante(self):
+		appels = []
+		curseur = discord.CurseurDeMenu()
+		curseur.role, curseur.name, curseur.children = Role.SLIDER, "Volume", []
+		premier = Faux(Role.MENUITEM, "Profil")
+		suivant = Faux(Role.MENUITEM, "Couper le micro")
+		premier.setFocus = lambda: appels.append("premier")
+		suivant.setFocus = lambda: appels.append("suivant")
+		menu = Faux(Role.MENU, children=[premier, Faux(Role.GROUPING, children=[curseur]), suivant])
+		discord.api.getFocusAncestors = lambda: [menu]
+		curseur.script_optionSuivante(None)
+		curseur.script_optionPrecedente(None)
+		self.assertEqual(appels, ["suivant", "premier"])
 
 	def test_arbre_limite(self):
 		menu = Faux(Role.MENU, children=[Faux(Role.MENUITEM, "x") for _ in range(1000)])

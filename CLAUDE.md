@@ -12,4 +12,6 @@ toutes les informations, peut-être ailleurs aussi. Discord mis à jour le 10 d�
 - 2026-12-12, journal entrées/sorties : cause vue. Le focus tombe sur le document (« ￼ », flèches muettes) après
   le volume utilisateur (flèche bas) ou après le sous-menu Applications (champ de recherche). La 0.3.0 redonne
   le focus à la dernière option (aussi NVDA+alt+m). À confirmer par le joueur.
+- 0.4.0 : haut et bas sur le volume changent d'option (gauche et droite règlent), règle voulue par le joueur.
+  Trace automatique : `discordAccess-rapports/trace.txt`, à lire en premier en cas de blocage.
 - Le joueur installe et relance NVDA lui-même.

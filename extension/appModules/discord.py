@@ -31,6 +31,9 @@ PROFONDEUR_MAX = 8
 ELEMENTS_MAX = 400
 # Délai minimal entre deux retours automatiques dans le menu, pour ne jamais tourner en rond.
 DELAI_RETOUR = 1.0
+# Au-delà, la trace repart de zéro.
+TRACE_MAX = 200000
+ROLES_OPTION = {Role.MENUITEM, Role.CHECKMENUITEM, Role.RADIOMENUITEM, Role.SLIDER}
 
 
 def _lire(obj, attribut):
@@ -75,6 +78,70 @@ class ElementDeMenu(NVDAObject):
 		except Exception:
 			log.debugWarning("discordAccess : lecture des textes du menu impossible", exc_info=True)
 			return nom
+
+
+def tracer(texte):
+	"""Note ce qui arrive au focus, pour comprendre un blocage après coup."""
+	try:
+		dossier = os.path.join(globalVars.appArgs.configPath, "discordAccess-rapports")
+		os.makedirs(dossier, exist_ok=True)
+		chemin = os.path.join(dossier, "trace.txt")
+		grand = os.path.isfile(chemin) and os.path.getsize(chemin) > TRACE_MAX
+		with open(chemin, "w" if grand else "a", encoding="utf-8") as f:
+			f.write("%s %s\n" % (time.strftime("%d %H:%M:%S"), texte))
+	except Exception:
+		log.debug("discordAccess : trace impossible", exc_info=True)
+
+
+def optionsDuMenu(menu, profondeur=0, compte=None):
+	"""Les options d'un menu, dans l'ordre affiché."""
+	compte = [0] if compte is None else compte
+	options = []
+	if profondeur >= PROFONDEUR_MAX:
+		return options
+	for enfant in _lire(menu, "children") or []:
+		compte[0] += 1
+		if compte[0] > ELEMENTS_MAX:
+			break
+		if _lire(enfant, "role") in ROLES_OPTION:
+			options.append(enfant)
+		else:
+			options.extend(optionsDuMenu(enfant, profondeur + 1, compte))
+	return options
+
+
+def menuParent():
+	for ancetre in reversed(api.getFocusAncestors()):
+		if _lire(ancetre, "role") in ROLES_MENU:
+			return ancetre
+	return None
+
+
+class CurseurDeMenu(NVDAObject):
+	"""Le volume dans un menu : gauche et droite le règlent, haut et bas changent d'option."""
+
+	def _allerAOption(self, pas, gesture):
+		menu = menuParent()
+		if menu is None:
+			gesture.send()
+			return
+		options = optionsDuMenu(menu)
+		for rang, option in enumerate(options):
+			if option == self and len(options) > 1:
+				voisine = options[(rang + pas) % len(options)]
+				tracer("volume : passage à %r" % _lire(voisine, "name"))
+				voisine.setFocus()
+				return
+		tracer("volume : option voisine introuvable parmi %d" % len(options))
+		ui.message("Option voisine introuvable")
+
+	@script(gesture="kb:upArrow")
+	def script_optionPrecedente(self, gesture):
+		self._allerAOption(-1, gesture)
+
+	@script(gesture="kb:downArrow")
+	def script_optionSuivante(self, gesture):
+		self._allerAOption(1, gesture)
 
 
 def decrire(obj):
@@ -146,6 +213,8 @@ class AppModule(appModuleHandler.AppModule):
 	def chooseNVDAObjectOverlayClasses(self, obj, clsList):
 		if _lire(obj, "role") in ROLES_A_COMPLETER:
 			clsList.insert(0, ElementDeMenu)
+		if _lire(obj, "role") == Role.SLIDER:
+			clsList.insert(0, CurseurDeMenu)
 
 	# Dernière option de menu lue, tant que le focus n'est pas parti ailleurs que dans le document.
 	dernierElement = None
@@ -153,7 +222,8 @@ class AppModule(appModuleHandler.AppModule):
 
 	def event_gainFocus(self, obj, nextHandler):
 		role = _lire(obj, "role")
-		if role in ROLES_MODE_FORMULAIRE:
+		tracer("focus %s %r" % (getattr(role, "name", role), _lire(obj, "name")))
+		if role in ROLES_MODE_FORMULAIRE or (role == Role.SLIDER and self._dansUnMenu()):
 			document = _lire(obj, "treeInterceptor")
 			if document and not document.passThrough:
 				document.passThrough = True
@@ -172,8 +242,10 @@ class AppModule(appModuleHandler.AppModule):
 	def retourDansLeMenu(self):
 		element = self.dernierElement
 		if element is None or not encoreAffiche(element):
+			tracer("retour : aucune option encore affichée")
 			return False
 		self.dernierRetour = time.monotonic()
+		tracer("retour vers %r" % _lire(element, "name"))
 		try:
 			element.setFocus()
 		except Exception:
