@@ -241,6 +241,8 @@ class AppModule(appModuleHandler.AppModule):
 	# Dernière option de menu lue, tant que le focus n'est pas parti ailleurs que dans le document.
 	dernierElement = None
 	dernierRetour = 0.0
+	# Nom et heure de l'option lue juste avant, pour les sous-menus.
+	optionPrecedente = (None, 0.0)
 
 	def event_gainFocus(self, obj, nextHandler):
 		role = _lire(obj, "role")
@@ -250,6 +252,14 @@ class AppModule(appModuleHandler.AppModule):
 			if document and not document.passThrough:
 				document.passThrough = True
 				browseMode.reportPassThrough(document)
+		nom, quand = self.optionPrecedente
+		self.optionPrecedente = (None, 0.0)
+		if role in ROLES_MENU and nom and not _lire(obj, "name") and time.monotonic() - quand < DELAI_RETOUR:
+			# Discord passe le focus au sous-menu sans nom : NVDA couperait le nom de l'option.
+			ui.message("%s, sous-menu" % nom)
+			return
+		if role in ROLES_MODE_FORMULAIRE - ROLES_MENU:
+			self.optionPrecedente = (_lire(obj, "name"), time.monotonic())
 		nextHandler()
 		if role in ROLES_MODE_FORMULAIRE - ROLES_MENU or (role == Role.SLIDER and self._dansUnMenu()):
 			self.dernierElement = obj

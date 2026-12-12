@@ -27,7 +27,8 @@ _module("browseMode", reportPassThrough=signales.append)
 _module("appModuleHandler", AppModule=_Base)
 _module("controlTypes", Role=Role)
 _module("globalVars")
-_module("ui")
+dits = []
+_module("ui", message=dits.append)
 _module("logHandler", log=types.SimpleNamespace(debug=lambda *a, **k: None, debugWarning=lambda *a, **k: None))
 _module("NVDAObjects", NVDAObject=_Base)
 _module("scriptHandler", script=lambda **kw: (lambda f: f))
@@ -122,6 +123,16 @@ class Essais(unittest.TestCase):
 		autre = Faux(Role.SLIDER, "Volume 80 %")
 		autre.IA2UniqueID = -2
 		self.assertEqual(discord.rangDe(autre, options), 1)
+
+	def test_nom_dit_quand_le_focus_saute_sur_le_sous_menu(self):
+		module, lus = discord.AppModule(), []
+		item = Faux(Role.MENUITEM, "Rôles")
+		item.treeInterceptor = None
+		module.event_gainFocus(item, lambda: lus.append("item"))
+		module.event_gainFocus(Faux(Role.POPUPMENU, ""), lambda: lus.append("menu"))
+		self.assertEqual((lus, dits[-1]), (["item"], "Rôles, sous-menu"))
+		module.event_gainFocus(Faux(Role.POPUPMENU, ""), lambda: lus.append("menu"))
+		self.assertEqual(lus, ["item", "menu"])
 
 	def test_arbre_limite(self):
 		menu = Faux(Role.MENU, children=[Faux(Role.MENUITEM, "x") for _ in range(1000)])
