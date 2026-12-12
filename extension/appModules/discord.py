@@ -110,6 +110,28 @@ def optionsDuMenu(menu, profondeur=0, compte=None):
 	return options
 
 
+def rangDe(element, options):
+	"""La position de l'élément parmi les options, ou None.
+
+	NVDA ne juge pas égaux deux objets du même élément s'ils n'ont pas les mêmes surcouches :
+	on compare donc aussi l'identifiant donné par Discord, puis le rôle et le nom.
+	"""
+	for rang, option in enumerate(options):
+		if option == element:
+			return rang
+	identifiant = _lire(element, "IA2UniqueID")
+	if identifiant is not None:
+		for rang, option in enumerate(options):
+			if _lire(option, "IA2UniqueID") == identifiant:
+				return rang
+	pareils = [
+		rang
+		for rang, option in enumerate(options)
+		if _lire(option, "role") == _lire(element, "role") and _lire(option, "name") == _lire(element, "name")
+	]
+	return pareils[0] if len(pareils) == 1 else None
+
+
 def menuParent():
 	for ancetre in reversed(api.getFocusAncestors()):
 		if _lire(ancetre, "role") in ROLES_MENU:
@@ -126,12 +148,12 @@ class CurseurDeMenu(NVDAObject):
 			gesture.send()
 			return
 		options = optionsDuMenu(menu)
-		for rang, option in enumerate(options):
-			if option == self and len(options) > 1:
-				voisine = options[(rang + pas) % len(options)]
-				tracer("volume : passage à %r" % _lire(voisine, "name"))
-				voisine.setFocus()
-				return
+		rang = rangDe(self, options)
+		if rang is not None and len(options) > 1:
+			voisine = options[(rang + pas) % len(options)]
+			tracer("volume : passage à %r" % _lire(voisine, "name"))
+			voisine.setFocus()
+			return
 		tracer("volume : option voisine introuvable parmi %d" % len(options))
 		ui.message("Option voisine introuvable")
 

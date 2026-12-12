@@ -115,6 +115,14 @@ class Essais(unittest.TestCase):
 		curseur.script_optionPrecedente(None)
 		self.assertEqual(appels, ["suivant", "premier"])
 
+	def test_reconnait_le_volume_meme_si_l_objet_differe(self):
+		options = [Faux(Role.MENUITEM, "Profil"), Faux(Role.SLIDER, "Volume")]
+		self.assertEqual(discord.rangDe(Faux(Role.SLIDER, "Volume"), options), 1)
+		options[0].IA2UniqueID, options[1].IA2UniqueID = -1, -2
+		autre = Faux(Role.SLIDER, "Volume 80 %")
+		autre.IA2UniqueID = -2
+		self.assertEqual(discord.rangDe(autre, options), 1)
+
 	def test_arbre_limite(self):
 		menu = Faux(Role.MENU, children=[Faux(Role.MENUITEM, "x") for _ in range(1000)])
 		self.assertLessEqual(len(discord.arbre(menu)), discord.ELEMENTS_MAX)
