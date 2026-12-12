@@ -9,4 +9,7 @@ toutes les informations, peut-être ailleurs aussi. Discord mis à jour le 10 d�
 - La version 0.1.0 complète les menus sans que la cause soit confirmée : lire un rapport avant de corriger davantage.
 - 2026-12-12 : blocages dans les menus à sous-menus et le choix du statut, déjà sans l'extension. La 0.2.0 force
   le mode formulaire dans les menus (hypothèse non confirmée).
+- 2026-12-12, journal entrées/sorties : cause vue. Le focus tombe sur le document (« ￼ », flèches muettes) après
+  le volume utilisateur (flèche bas) ou après le sous-menu Applications (champ de recherche). La 0.3.0 redonne
+  le focus à la dernière option (aussi NVDA+alt+m). À confirmer par le joueur.
 - Le joueur installe et relance NVDA lui-même.

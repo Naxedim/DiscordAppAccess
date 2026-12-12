@@ -29,6 +29,8 @@ ROLES_MODE_FORMULAIRE = ROLES_MENU | {Role.MENUITEM, Role.CHECKMENUITEM, Role.RA
 # Limites pour ne jamais bloquer NVDA sur un arbre énorme.
 PROFONDEUR_MAX = 8
 ELEMENTS_MAX = 400
+# Délai minimal entre deux retours automatiques dans le menu, pour ne jamais tourner en rond.
+DELAI_RETOUR = 1.0
 
 
 def _lire(obj, attribut):
@@ -108,6 +110,14 @@ def arbre(obj, profondeur=0, compte=None):
 	return lignes
 
 
+def encoreAffiche(obj):
+	"""Vrai si l'élément existe toujours à l'écran (menu pas refermé)."""
+	place = _lire(obj, "location")
+	if not place or not place[2] or not place[3]:
+		return False
+	return not any(getattr(e, "name", "") in ("DEFUNCT", "INVISIBLE") for e in _lire(obj, "states") or ())
+
+
 def modeDe(obj):
 	document = _lire(obj, "treeInterceptor")
 	if not document:
@@ -137,13 +147,48 @@ class AppModule(appModuleHandler.AppModule):
 		if _lire(obj, "role") in ROLES_A_COMPLETER:
 			clsList.insert(0, ElementDeMenu)
 
+	# Dernière option de menu lue, tant que le focus n'est pas parti ailleurs que dans le document.
+	dernierElement = None
+	dernierRetour = 0.0
+
 	def event_gainFocus(self, obj, nextHandler):
-		if _lire(obj, "role") in ROLES_MODE_FORMULAIRE:
+		role = _lire(obj, "role")
+		if role in ROLES_MODE_FORMULAIRE:
 			document = _lire(obj, "treeInterceptor")
 			if document and not document.passThrough:
 				document.passThrough = True
 				browseMode.reportPassThrough(document)
 		nextHandler()
+		if role in ROLES_MODE_FORMULAIRE - ROLES_MENU or (role == Role.SLIDER and self._dansUnMenu()):
+			self.dernierElement = obj
+		elif role == Role.DOCUMENT:
+			# Discord lâche parfois le focus sur la page alors que le menu est resté ouvert.
+			if time.monotonic() - self.dernierRetour >= DELAI_RETOUR:
+				self.retourDansLeMenu()
+
+	def _dansUnMenu(self):
+		return any(_lire(a, "role") in ROLES_MENU for a in api.getFocusAncestors())
+
+	def retourDansLeMenu(self):
+		element = self.dernierElement
+		if element is None or not encoreAffiche(element):
+			return False
+		self.dernierRetour = time.monotonic()
+		try:
+			element.setFocus()
+		except Exception:
+			log.debugWarning("discordAccess : retour dans le menu impossible", exc_info=True)
+			return False
+		return True
+
+	@script(
+		description="Discord : revenir sur la dernière option du menu",
+		category="Discord",
+		gesture="kb:NVDA+alt+m",
+	)
+	def script_retourMenu(self, gesture):
+		if not self.retourDansLeMenu():
+			ui.message("Aucun menu à retrouver")
 
 	@script(
 		description="Discord : écrire un rapport sur l'élément et le menu en cours",

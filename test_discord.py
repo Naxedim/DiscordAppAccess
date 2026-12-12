@@ -8,7 +8,7 @@ import sys
 import types
 import unittest
 
-Role = enum.Enum("Role", "MENU POPUPMENU MENUITEM CHECKMENUITEM RADIOMENUITEM SLIDER STATICTEXT GROUPING")
+Role = enum.Enum("Role", "MENU POPUPMENU MENUITEM CHECKMENUITEM RADIOMENUITEM SLIDER STATICTEXT GROUPING DOCUMENT")
 
 
 def _module(nom, **contenu):
@@ -77,6 +77,29 @@ class Essais(unittest.TestCase):
 		suite = []
 		discord.AppModule().event_gainFocus(item, lambda: suite.append(1))
 		self.assertEqual((document.passThrough, signales, suite), (True, [document], [1]))
+
+	def _option(self, place):
+		item = Faux(Role.MENUITEM, "Volume")
+		item.treeInterceptor, item.location, item.appels = None, place, 0
+
+		def setFocus():
+			item.appels += 1
+
+		item.setFocus = setFocus
+		return item
+
+	def test_retour_dans_le_menu_quand_le_focus_tombe_sur_la_page(self):
+		module, item = discord.AppModule(), self._option((1, 1, 100, 20))
+		module.event_gainFocus(item, lambda: None)
+		module.event_gainFocus(Faux(Role.DOCUMENT), lambda: None)
+		module.event_gainFocus(Faux(Role.DOCUMENT), lambda: None)
+		self.assertEqual(item.appels, 1)
+
+	def test_pas_de_retour_si_le_menu_est_ferme(self):
+		module, item = discord.AppModule(), self._option(None)
+		module.event_gainFocus(item, lambda: None)
+		module.event_gainFocus(Faux(Role.DOCUMENT), lambda: None)
+		self.assertEqual(item.appels, 0)
 
 	def test_arbre_limite(self):
 		menu = Faux(Role.MENU, children=[Faux(Role.MENUITEM, "x") for _ in range(1000)])
