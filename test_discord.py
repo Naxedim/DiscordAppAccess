@@ -1,0 +1,77 @@
+# -*- coding: utf-8 -*-
+"""Essais de la logique de l'extension, avec de faux modules NVDA."""
+
+import enum
+import importlib.util
+import os
+import sys
+import types
+import unittest
+
+Role = enum.Enum("Role", "MENU POPUPMENU MENUITEM CHECKMENUITEM RADIOMENUITEM SLIDER STATICTEXT GROUPING")
+
+
+def _module(nom, **contenu):
+	module = types.ModuleType(nom)
+	module.__dict__.update(contenu)
+	sys.modules[nom] = module
+
+
+class _Base:
+	pass
+
+
+_module("api")
+_module("appModuleHandler", AppModule=_Base)
+_module("controlTypes", Role=Role)
+_module("globalVars")
+_module("ui")
+_module("logHandler", log=None)
+_module("NVDAObjects", NVDAObject=_Base)
+_module("scriptHandler", script=lambda **kw: (lambda f: f))
+
+chemin = os.path.join(os.path.dirname(os.path.abspath(__file__)), "extension", "appModules", "discord.py")
+spec = importlib.util.spec_from_file_location("discordAccess", chemin)
+discord = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(discord)
+
+
+class Faux:
+	def __init__(self, role, name="", children=(), parent=None):
+		self.role, self.name, self.children, self.parent = role, name, list(children), parent
+
+
+class Essais(unittest.TestCase):
+	def test_ajoute_seulement_les_textes_absents(self):
+		self.assertEqual(discord.completer("Volume", ["volume", "80 %"]), "Volume, 80 %")
+
+	def test_nom_vide(self):
+		self.assertEqual(discord.completer(None, ["Profil"]), "Profil")
+
+	def test_textes_imbriques(self):
+		obj = Faux(Role.MENUITEM, children=[
+			Faux(Role.GROUPING, children=[Faux(Role.STATICTEXT, "Rôles")]),
+			Faux(Role.STATICTEXT, "3"),
+		])
+		self.assertEqual(discord.textesInternes(obj), ["Rôles", "3"])
+
+	def test_surcouche_sur_les_elements_de_menu_seulement(self):
+		module = discord.AppModule()
+		for role, attendu in ((Role.MENUITEM, [discord.ElementDeMenu]), (Role.GROUPING, [])):
+			classes = []
+			module.chooseNVDAObjectOverlayClasses(Faux(role), classes)
+			self.assertEqual(classes, attendu)
+
+	def test_rapport_contient_tout_le_menu(self):
+		premier = Faux(Role.MENUITEM, "Profil")
+		menu = Faux(Role.MENU, "Actions", [premier, Faux(Role.MENUITEM, "Mentionner")])
+		texte = discord.texteDuRapport(premier, [menu])
+		self.assertIn("nom='Mentionner'", texte)
+
+	def test_arbre_limite(self):
+		menu = Faux(Role.MENU, children=[Faux(Role.MENUITEM, "x") for _ in range(1000)])
+		self.assertLessEqual(len(discord.arbre(menu)), discord.ELEMENTS_MAX)
+
+
+if __name__ == "__main__":
+	unittest.main()
