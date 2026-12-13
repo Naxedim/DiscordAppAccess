@@ -36,13 +36,11 @@ REPORT = 7 * JOUR
 DELAI_RESEAU = 20
 TAILLE_MAX = 5 * 1024 * 1024
 SECTION = "discordAppAccess"
+# État de la recherche, dans un fichier à nous : nvda.ini n'est écrit qu'à la sortie de NVDA (et pas après un gel).
+FICHIER_ETAT = "discordAppAccess-update.json"
 
 config.conf.spec[SECTION] = {
 	"autoCheck": "boolean(default=True)",
-	# Heure (secondes depuis 1970) de la dernière recherche réussie.
-	"lastCheck": "float(default=0)",
-	# Bouton « dans 7 jours » : aucune recherche automatique avant cette heure.
-	"postponedUntil": "float(default=0)",
 }
 
 # Réponses de la boîte de mise à jour.
@@ -52,6 +50,27 @@ INSTALLER, DEMAIN, SEPT_JOURS = "installer", "demain", "septJours"
 def doitChercher(maintenant, derniere, reportee):
 	"""Une recherche automatique par jour, sauf pendant un report."""
 	return maintenant >= reportee and (maintenant - derniere >= JOUR or derniere > maintenant)
+
+
+def lireEtat(chemin):
+	"""{"lastCheck": heure de la dernière recherche réussie, "postponedUntil": fin du report de 7 jours}."""
+	etat = {"lastCheck": 0.0, "postponedUntil": 0.0}
+	try:
+		with open(chemin, encoding="utf-8") as f:
+			lu = json.load(f)
+		for cle in etat:
+			if isinstance(lu.get(cle), (int, float)):
+				etat[cle] = float(lu[cle])
+	except (OSError, ValueError, AttributeError):
+		pass
+	return etat
+
+
+def ecrireEtat(chemin, etat):
+	provisoire = chemin + ".tmp"
+	with open(provisoire, "w", encoding="utf-8") as f:
+		json.dump(etat, f)
+	os.replace(provisoire, chemin)
 
 
 def apresLaReponse(reponse, maintenant):
@@ -143,27 +162,99 @@ def _priorite():
 _priorite()
 
 
+class BoiteMiseAJour:
+	"""Fenêtre wx ordinaire, non modale : jamais de boîte native de Windows, qui fige NVDA.
+
+	(La 1.1.0 utilisait wx.MessageDialog avec des boutons renommés, c'est-à-dire une TaskDialog de Windows :
+	le 13/12/2026, NVDA s'est figé 15 s, muet, à son ouverture.)
+	"""
+
+	def __init__(self, titre, question, auChoix):
+		import gui
+		import wx
+
+		self._auChoix, self._fini = auChoix, False
+		self._gui = gui
+		self.fenetre = wx.Dialog(gui.mainFrame, title=titre)
+		colonne = wx.BoxSizer(wx.VERTICAL)
+		colonne.Add(wx.StaticText(self.fenetre, label=question), flag=wx.ALL, border=12)
+		ligne = wx.BoxSizer(wx.HORIZONTAL)
+		self.boutons = []
+		for reponse, texte in (
+			# Translators: button of the update dialog.
+			(INSTALLER, _("&Install now")),
+			# Translators: button of the update dialog (also Escape): ask again tomorrow.
+			(DEMAIN, _("&Tomorrow")),
+			# Translators: button of the update dialog: ask again in 7 days.
+			(SEPT_JOURS, _("Remind me in &7 days")),
+		):
+			bouton = wx.Button(self.fenetre, label=texte)
+			bouton.Bind(wx.EVT_BUTTON, lambda evt, r=reponse: self.choisir(r))
+			ligne.Add(bouton, flag=wx.ALL, border=6)
+			self.boutons.append(bouton)
+		colonne.Add(ligne, flag=wx.ALIGN_CENTER | wx.BOTTOM, border=6)
+		self.fenetre.SetSizerAndFit(colonne)
+		self.boutons[0].SetDefault()
+		self.fenetre.Bind(wx.EVT_CLOSE, lambda evt: self.choisir(DEMAIN))
+		self.fenetre.Bind(wx.EVT_CHAR_HOOK, self._touche)
+
+	def montrer(self):
+		self._gui.mainFrame.prePopup()
+		self.fenetre.CentreOnScreen()
+		self.fenetre.Show()
+		self.fenetre.Raise()
+		self.boutons[0].SetFocus()
+
+	def _touche(self, evt):
+		import wx
+
+		if evt.GetKeyCode() == wx.WXK_ESCAPE:
+			self.choisir(DEMAIN)
+		else:
+			evt.Skip()
+
+	def choisir(self, reponse):
+		if self._fini:
+			return
+		self._fini = True
+		self.fenetre.Destroy()
+		self._gui.mainFrame.postPopup()
+		self._auChoix(reponse)
+
+
 class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 	def __init__(self):
 		super().__init__()
 		self._enCours = False
+		self._boite = None
+		self._chemin = os.path.join(globalVars.appArgs.configPath, FICHIER_ETAT)
 		extension = _extension()
 		if globalVars.appArgs.secure or extension is None:
+			log.info("discordAppAccess : pas de recherche de mise à jour (mode sécurisé ou extension introuvable)")
 			return
-		if not installeeParLeStore(extension.name):
-			core.callLater(DELAI_DEMARRAGE, self._reveil)
+		if installeeParLeStore(extension.name):
+			log.info("discordAppAccess : installée par l'Add-on Store, mises à jour laissées au Store")
+			return
+		core.callLater(DELAI_DEMARRAGE, self._reveil)
 
 	def _reveil(self):
 		try:
-			reglages = config.conf[SECTION]
-			if reglages["autoCheck"] and doitChercher(time.time(), reglages["lastCheck"], reglages["postponedUntil"]):
+			etat = lireEtat(self._chemin)
+			if not config.conf[SECTION]["autoCheck"]:
+				log.info("discordAppAccess : recherche automatique désactivée")
+			elif doitChercher(time.time(), etat["lastCheck"], etat["postponedUntil"]):
 				self.chercher(False)
 		except Exception:
-			log.debugWarning("discordAppAccess : réveil de la recherche impossible", exc_info=True)
+			log.error("discordAppAccess : réveil de la recherche impossible", exc_info=True)
 		core.callLater(DELAI_REVEIL, self._reveil)
 
 	def _noter(self, cle, valeur):
-		config.conf[SECTION][cle] = valeur
+		try:
+			etat = lireEtat(self._chemin)
+			etat[cle] = valeur
+			ecrireEtat(self._chemin, etat)
+		except Exception:
+			log.error("discordAppAccess : état de la recherche non enregistré", exc_info=True)
 
 	def chercher(self, demande):
 		"""demande : l'utilisateur a lancé la recherche lui-même (il entend toujours une réponse)."""
@@ -179,14 +270,17 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 			version = publication.get("tag_name") or ""
 			adresse = fichierDeLaVersion(publication)
 			locale = extension.version
-			core.callLater(0, self._noter, "lastCheck", time.time())
+			self._noter("lastCheck", time.time())
 			if adresse and plusRecente(version, locale):
+				log.info("discordAppAccess : version %s disponible (installée : %s)" % (version, locale))
 				core.callLater(0, self._proposer, version, locale, adresse)
-			elif demande:
-				# Translators: the add-on is already the latest version; {version} is its version.
-				core.callLater(0, ui.message, _("Discord App Access is up to date ({version})").format(version=locale))
+			else:
+				log.info("discordAppAccess : à jour (%s, dernière publiée : %s)" % (locale, version))
+				if demande:
+					# Translators: the add-on is already the latest version; {version} is its version.
+					core.callLater(0, ui.message, _("Discord App Access is up to date ({version})").format(version=locale))
 		except Exception:
-			log.debugWarning("discordAppAccess : recherche de mise à jour impossible", exc_info=True)
+			log.warning("discordAppAccess : recherche de mise à jour impossible", exc_info=True)
 			if demande:
 				# Translators: the update check failed (no network, GitHub unreachable...).
 				core.callLater(0, ui.message, _("Discord App Access: could not check for updates"))
@@ -194,9 +288,8 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 			self._enCours = False
 
 	def _proposer(self, version, locale, adresse):
-		import gui
-		import wx
-
+		if self._boite is not None:
+			return
 		# Translators: asks to install a new version. {new} and {old} are version numbers.
 		question = _(
 			"Discord App Access version {new} is available (installed: {old}).\n"
@@ -204,22 +297,13 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 		).format(new=version, old=locale)
 		# Translators: title of the update dialog.
 		titre = _("Discord App Access update")
-		gui.mainFrame.prePopup()
-		try:
-			dialogue = wx.MessageDialog(gui.mainFrame, question, titre, wx.YES_NO | wx.CANCEL | wx.ICON_QUESTION)
-			dialogue.SetYesNoCancelLabels(
-				# Translators: button of the update dialog.
-				_("&Install now"),
-				# Translators: button of the update dialog: ask again in 7 days.
-				_("Remind me in &7 days"),
-				# Translators: button of the update dialog (also Escape): ask again tomorrow.
-				_("&Tomorrow"),
-			)
-			bouton = dialogue.ShowModal()
-			dialogue.Destroy()
-		finally:
-			gui.mainFrame.postPopup()
-		reponse = {wx.ID_YES: INSTALLER, wx.ID_NO: SEPT_JOURS}.get(bouton, DEMAIN)
+		self._boite = BoiteMiseAJour(titre, question, lambda reponse: self._repondre(reponse, version, adresse))
+		self._boite.montrer()
+		log.info("discordAppAccess : boîte de mise à jour ouverte")
+
+	def _repondre(self, reponse, version, adresse):
+		self._boite = None
+		log.info("discordAppAccess : réponse à la mise à jour %s : %s" % (version, reponse))
 		report = apresLaReponse(reponse, time.time())
 		if report is not None:
 			self._noter("postponedUntil", report)
@@ -242,6 +326,7 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 			core.callLater(0, ui.message, _("Discord App Access: download failed"))
 			return
 		# NVDA ouvre alors sa propre fenêtre d'installation, où l'utilisateur confirme.
+		log.info("discordAppAccess : %s téléchargée, ouverture de %s" % (version, chemin))
 		core.callLater(0, os.startfile, chemin)
 
 	@script(

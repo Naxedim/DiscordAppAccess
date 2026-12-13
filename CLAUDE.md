@@ -41,3 +41,9 @@ toutes les informations, peut-être ailleurs aussi. Discord mis à jour le 10 d�
   gagne). Le globalPlugin met notre dossier devant, et notre AppModule hérite de celui de l'autre extension.
   Description du manifeste : `DESCRIPTIONS` de `traductions.py`, une par langue, même nombre de points
   que l'anglaise (vérifié) ; elle doit dire exactement ce que fait l'extension.
+- 2026-12-13, 1.1.0 chez le joueur : NVDA figé 15 s, muet, 20 s après le démarrage (watchdog « freeze » dans
+  nvda-old.log), à l'ouverture de la boîte de mise à jour. Cause retenue : wx.MessageDialog avec boutons renommés =
+  TaskDialog native, sa boucle ne traite pas les wx.CallAfter dont dépend le cœur de NVDA. La 1.0.0 (Oui/Non
+  simple) avait marché. 1.2.1 : fenêtre wx.Dialog non modale à nous (essai : aucune boîte native dans le code),
+  état dans `discordAppAccess-update.json` (nvda.ini n'est écrit qu'à la sortie), étapes en log.info.
+- La 1.2.1 n'est PAS publiée sur GitHub (demande du joueur) : construite en local, à essayer d'abord.

@@ -278,6 +278,21 @@ class Essais(unittest.TestCase):
 		self.assertIsNone(maj.apresLaReponse(maj.DEMAIN, maintenant))
 		self.assertIsNone(maj.apresLaReponse(maj.INSTALLER, maintenant))
 
+	def test_etat_garde_dans_un_fichier_a_nous(self):
+		chemin = os.path.join(tempfile.mkdtemp(prefix="essai-etat-"), maj.FICHIER_ETAT)
+		self.assertEqual(maj.lireEtat(chemin), {"lastCheck": 0.0, "postponedUntil": 0.0})
+		maj.ecrireEtat(chemin, {"lastCheck": 12.0, "postponedUntil": 34.0})
+		self.assertEqual(maj.lireEtat(chemin), {"lastCheck": 12.0, "postponedUntil": 34.0})
+		with open(chemin, "w", encoding="utf-8") as f:
+			f.write("abîmé")
+		self.assertEqual(maj.lireEtat(chemin)["lastCheck"], 0.0)
+
+	def test_jamais_de_boite_native_de_windows(self):
+		with open(os.path.join(ICI, "extension", "globalPlugins", "discordAppAccessUpdate.py"), encoding="utf-8") as f:
+			source = f.read()
+		for interdit in ("MessageDialog(", "MessageBox(", "messageBox(", "ShowModal("):
+			self.assertNotIn(interdit, source)
+
 	def test_boutons_traduits_en_francais(self):
 		self.assertEqual(FRANCAIS["Remind me in &7 days"], "Me le rappeler dans &7 jours")
 
