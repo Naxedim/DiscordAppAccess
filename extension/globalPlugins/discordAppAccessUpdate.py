@@ -169,11 +169,15 @@ class BoiteMiseAJour:
 	le 13/12/2026, NVDA s'est figé 15 s, muet, à son ouverture.)
 	"""
 
+	# Millisecondes avant d'annoncer la boîte : le temps que Windows la mette au premier plan.
+	DELAI_ANNONCE = 400
+
 	def __init__(self, titre, question, auChoix):
 		import gui
 		import wx
 
 		self._auChoix, self._fini = auChoix, False
+		self._titre, self._question = titre, question
 		self._gui = gui
 		self.fenetre = wx.Dialog(gui.mainFrame, title=titre)
 		colonne = wx.BoxSizer(wx.VERTICAL)
@@ -204,6 +208,18 @@ class BoiteMiseAJour:
 		self.fenetre.Show()
 		self.fenetre.Raise()
 		self.boutons[0].SetFocus()
+		# Constaté le 13/12/2026 : NVDA ne lit pas de lui-même une fenêtre qu'il ouvre au démarrage
+		# (l'utilisateur était ailleurs). On annonce donc le titre, la question et le bouton en cours.
+		core.callLater(self.DELAI_ANNONCE, self._annoncer)
+
+	def _annoncer(self):
+		if self._fini:
+			return
+		try:
+			bouton = self.boutons[0].GetLabel().replace("&", "")
+			ui.message("%s. %s %s" % (self._titre, self._question.replace("\n", " "), bouton))
+		except Exception:
+			log.error("discordAppAccess : annonce de la boîte impossible", exc_info=True)
 
 	def _touche(self, evt):
 		import wx
