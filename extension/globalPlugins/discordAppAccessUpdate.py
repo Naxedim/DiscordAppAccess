@@ -107,6 +107,42 @@ def _extension():
 		return None
 
 
+def mettreDevant(chemins, notreDossier):
+	"""Place notre dossier appModules en tête de chemins (la liste appModules.__path__ de NVDA).
+
+	NVDA prend le module discord.py du premier dossier de la liste ; l'ordre dépend du nom des extensions.
+	Le nôtre passe devant, et c'est lui qui reprend celui de l'autre extension (voir appModules/discord.py).
+	Rend vrai si la liste a changé.
+	"""
+	cible = os.path.normcase(os.path.abspath(notreDossier))
+	for rang, chemin in enumerate(chemins):
+		if os.path.normcase(os.path.abspath(chemin)) == cible:
+			if rang == 0:
+				return False
+			chemins.insert(0, chemins.pop(rang))
+			return True
+	return False
+
+
+def _priorite():
+	try:
+		import sys
+		import appModules
+
+		extension = _extension()
+		if extension is None:
+			return
+		if mettreDevant(appModules.__path__, os.path.join(extension.path, "appModules")):
+			log.info("discordAppAccess : module Discord placé devant celui des autres extensions")
+		if "appModules.discord" in sys.modules and not hasattr(sys.modules["appModules.discord"], "moduleDUneAutreExtension"):
+			log.warning("discordAppAccess : un autre module Discord était déjà chargé ; relancer NVDA")
+	except Exception:
+		log.error("discordAppAccess : ordre des modules Discord impossible à régler", exc_info=True)
+
+
+_priorite()
+
+
 class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 	def __init__(self):
 		super().__init__()

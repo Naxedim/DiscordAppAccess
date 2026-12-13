@@ -421,8 +421,56 @@ def texteDuRapport(focus, ancetres):
 	return "\n".join(lignes) + "\n"
 
 
-class AppModule(appModuleHandler.AppModule):
+def moduleDUneAutreExtension(chemins, nosDossiers, charger):
+	"""Le module discord.py d'une autre extension, s'il y en a un, chargé à part.
+
+	NVDA ne charge qu'un module par application : celui du premier dossier de appModules.__path__.
+	Pour que l'autre extension (Discord Message Hotkeys par exemple) continue de marcher, notre
+	AppModule hérite du sien. chemins : appModules.__path__ ; nosDossiers : nos chemins à écarter ;
+	charger(chemin) rend le module chargé.
+	"""
+	ecartes = {os.path.normcase(os.path.abspath(d)) for d in nosDossiers}
+	for dossier in chemins:
+		if os.path.normcase(os.path.abspath(dossier)) in ecartes:
+			continue
+		chemin = os.path.join(dossier, "discord.py")
+		if not os.path.isfile(chemin):
+			continue
+		try:
+			module = charger(chemin)
+		except Exception:
+			log.error("discordAppAccess : module Discord de %s illisible" % dossier, exc_info=True)
+			continue
+		if isinstance(getattr(module, "AppModule", None), type):
+			log.info("discordAppAccess : fonctionne avec le module Discord de %s" % dossier)
+			return module
+	return None
+
+
+def _chargerFichier(chemin):
+	import importlib.util
+	nom = "appModules._discordAppAccess_autre_%d" % (abs(hash(chemin)) % 100000)
+	spec = importlib.util.spec_from_file_location(nom, chemin)
+	module = importlib.util.module_from_spec(spec)
+	spec.loader.exec_module(module)
+	return module
+
+
+def _baseDuModule():
+	try:
+		import appModules
+		autre = moduleDUneAutreExtension(list(appModules.__path__), [os.path.dirname(os.path.abspath(__file__))], _chargerFichier)
+	except Exception:
+		log.error("discordAppAccess : recherche d'un autre module Discord impossible", exc_info=True)
+		autre = None
+	return autre.AppModule if autre is not None else appModuleHandler.AppModule
+
+
+class AppModule(_baseDuModule()):
 	def chooseNVDAObjectOverlayClasses(self, obj, clsList):
+		suite = getattr(super(), "chooseNVDAObjectOverlayClasses", None)
+		if suite is not None:
+			suite(obj, clsList)
 		if _lire(obj, "role") in ROLES_A_COMPLETER:
 			clsList.insert(0, ElementDeMenu)
 		if _lire(obj, "role") == Role.SLIDER:
@@ -462,7 +510,11 @@ class AppModule(appModuleHandler.AppModule):
 			self.optionPrecedente = (_lire(obj, "name"), aUnSousMenu(obj))
 		else:
 			self.optionPrecedente = (None, False)
-		nextHandler()
+		suite = getattr(super(), "event_gainFocus", None)
+		if suite is not None:
+			suite(obj, nextHandler)
+		else:
+			nextHandler()
 		if role in ROLES_OPTION_DE_MENU or (role == Role.SLIDER and self._dansUnMenu()):
 			self.dernierElement = obj
 		elif role == Role.DOCUMENT:

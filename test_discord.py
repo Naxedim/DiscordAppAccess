@@ -56,7 +56,9 @@ _module("config", conf=types.SimpleNamespace(spec={}))
 _module("globalPluginHandler", GlobalPlugin=_Base)
 dits = []
 _module("ui", message=dits.append)
-_module("logHandler", log=types.SimpleNamespace(debug=lambda *a, **k: None, debugWarning=lambda *a, **k: None))
+_rien = lambda *a, **k: None
+_module("logHandler", log=types.SimpleNamespace(debug=_rien, debugWarning=_rien, info=_rien, warning=_rien, error=_rien))
+_module("appModules", __path__=[])
 _module("NVDAObjects", NVDAObject=_Base)
 _module("scriptHandler", script=lambda **kw: (lambda f: f))
 
@@ -278,6 +280,40 @@ class Essais(unittest.TestCase):
 
 	def test_boutons_traduits_en_francais(self):
 		self.assertEqual(FRANCAIS["Remind me in &7 days"], "Me le rappeler dans &7 jours")
+
+	def test_notre_module_passe_devant_celui_des_autres(self):
+		chemins = [r"C:\nvda\addons\discordMessageHotkeys\appModules", r"C:\nvda\addons\discordAppAccess\appModules", r"C:\nvda\appModules"]
+		self.assertTrue(maj.mettreDevant(chemins, r"C:\NVDA\addons\discordAppAccess\appModules"))
+		self.assertEqual(chemins[0], r"C:\nvda\addons\discordAppAccess\appModules")
+		self.assertEqual(len(chemins), 3)
+		self.assertFalse(maj.mettreDevant(chemins, r"C:\nvda\addons\discordAppAccess\appModules"))
+
+	def test_heritage_du_module_de_l_autre_extension(self):
+		dossier = tempfile.mkdtemp(prefix="essai-autre-")
+		nous = os.path.join(ICI, "extension", "appModules")
+		with open(os.path.join(dossier, "discord.py"), "w", encoding="utf-8") as f:
+			f.write("import appModuleHandler\n"
+				"class AppModule(appModuleHandler.AppModule):\n"
+				"\tdef chooseNVDAObjectOverlayClasses(self, obj, clsList):\n"
+				"\t\tclsList.append('autre')\n"
+				"\tdef event_gainFocus(self, obj, nextHandler):\n"
+				"\t\tself.vu = True\n"
+				"\t\tnextHandler()\n")
+		autre = discord.moduleDUneAutreExtension([nous, dossier], [nous], discord._chargerFichier)
+		self.assertIsNotNone(autre)
+		self.assertIsNone(discord.moduleDUneAutreExtension([nous], [nous], discord._chargerFichier))
+		# Notre module rechargé alors que l'autre extension est installée : il hérite du sien.
+		sys.modules["appModules"].__path__ = [nous, dossier]
+		try:
+			combine = _charger("discordAppAccessAvecAutre", "appModules", "discord.py")
+		finally:
+			sys.modules["appModules"].__path__ = []
+		self.assertEqual(combine.AppModule.__mro__[1].__module__, autre.__name__)
+		module, classes, suite = combine.AppModule(), [], []
+		module.chooseNVDAObjectOverlayClasses(Faux(Role.BUTTON), classes)
+		self.assertEqual(classes, [combine.BoutonSansNom, "autre"])
+		module.event_gainFocus(Faux(Role.BUTTON, "Déconnecter"), lambda: suite.append(1))
+		self.assertEqual((getattr(module, "vu", False), suite), (True, [1]))
 
 	def test_installation_par_le_store_reconnue(self):
 		self.assertFalse(maj.installeeParLeStore("discordAppAccess"))
