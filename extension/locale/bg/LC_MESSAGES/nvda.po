@@ -51,3 +51,12 @@ msgstr "Discord App Access: проверка за обновления в GitHub
 
 msgid "Checking for updates"
 msgstr "Проверка за обновления"
+
+msgid "&Install now"
+msgstr "&Инсталиране сега"
+
+msgid "Remind me in &7 days"
+msgstr "Напомняне след &7 дни"
+
+msgid "&Tomorrow"
+msgstr "&Утре"

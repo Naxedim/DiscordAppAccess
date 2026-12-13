@@ -51,3 +51,12 @@ msgstr "Discord App Access: ตรวจหาการอัปเดตบน 
 
 msgid "Checking for updates"
 msgstr "กำลังตรวจหาการอัปเดต"
+
+msgid "&Install now"
+msgstr "ติดตั้งทันที(&I)"
+
+msgid "Remind me in &7 days"
+msgstr "เตือนอีก 7 วัน(&7)"
+
+msgid "&Tomorrow"
+msgstr "พรุ่งนี้(&T)"

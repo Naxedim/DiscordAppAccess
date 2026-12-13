@@ -51,3 +51,12 @@ msgstr "Discord App Access: GitHub पर अपडेट जाँचें"
 
 msgid "Checking for updates"
 msgstr "अपडेट की जाँच हो रही है"
+
+msgid "&Install now"
+msgstr "अभी स्थापित करें(&I)"
+
+msgid "Remind me in &7 days"
+msgstr "7 दिन बाद याद दिलाएँ(&7)"
+
+msgid "&Tomorrow"
+msgstr "कल(&T)"

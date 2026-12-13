@@ -15,7 +15,8 @@ Its own messages are translated into the 30 languages of Discord.
   to the menu.
 - The camera, screen share and activity buttons say what they do (Discord gives them no name).
 - The server list switches to focus mode automatically: one server per line.
-- Update check: at NVDA start, the add-on looks for a newer release on GitHub and asks before installing it.
+- Update check: once a day, the add-on looks for a newer release on GitHub and asks before installing it.
+  The dialog offers Install now, Tomorrow (also Escape) or Remind me in 7 days, in the 30 languages of Discord.
   This check is off when the add-on was installed from the NVDA Add-on Store, which handles updates itself.
 
 ## Keys (in Discord)
@@ -54,6 +55,7 @@ langues de Discord.
 - Volume d'un utilisateur : gauche et droite règlent, haut et bas passent à l'option suivante du menu.
 - Boutons caméra, partage d'écran et activité nommés.
 - Liste des serveurs en mode formulaire automatique : une ligne par serveur.
-- Recherche de mise à jour sur GitHub au démarrage de NVDA, avec une question avant toute installation
+- Recherche de mise à jour sur GitHub une fois par jour, avec une question avant toute installation :
+  Installer maintenant, Demain (aussi Échap) ou Me le rappeler dans 7 jours
   (pas quand l'extension vient de l'Add-on Store, qui gère lui-même les mises à jour).
 - NVDA+alt+m : revenir à la dernière option du menu. NVDA+alt+r : écrire un rapport.

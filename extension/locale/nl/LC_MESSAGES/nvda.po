@@ -51,3 +51,12 @@ msgstr "Discord App Access: naar updates zoeken op GitHub"
 
 msgid "Checking for updates"
 msgstr "Zoeken naar updates"
+
+msgid "&Install now"
+msgstr "Nu &installeren"
+
+msgid "Remind me in &7 days"
+msgstr "Herinner me over &7 dagen"
+
+msgid "&Tomorrow"
+msgstr "&Morgen"

@@ -258,6 +258,27 @@ class Essais(unittest.TestCase):
 		self.assertEqual(maj.fichierDeLaVersion({"assets": [{"browser_download_url": autre}, {"browser_download_url": bon}]}), bon)
 		self.assertIsNone(maj.fichierDeLaVersion({"assets": [{"browser_download_url": autre}]}))
 
+	def test_une_recherche_par_jour(self):
+		jour = maj.JOUR
+		self.assertTrue(maj.doitChercher(10 * jour, 0, 0))
+		self.assertFalse(maj.doitChercher(10 * jour, 10 * jour - 3600, 0))
+		self.assertTrue(maj.doitChercher(10 * jour, 9 * jour, 0))
+		# Horloge reculée : on ne reste pas bloqué.
+		self.assertTrue(maj.doitChercher(10 * jour, 20 * jour, 0))
+
+	def test_report_de_sept_jours(self):
+		maintenant = 100 * maj.JOUR
+		report = maj.apresLaReponse(maj.SEPT_JOURS, maintenant)
+		self.assertEqual(report, maintenant + 7 * maj.JOUR)
+		self.assertFalse(maj.doitChercher(maintenant + 6 * maj.JOUR, 0, report))
+		self.assertTrue(maj.doitChercher(maintenant + 7 * maj.JOUR, 0, report))
+		# « Demain » ne reporte pas : la recherche du lendemain repose la question.
+		self.assertIsNone(maj.apresLaReponse(maj.DEMAIN, maintenant))
+		self.assertIsNone(maj.apresLaReponse(maj.INSTALLER, maintenant))
+
+	def test_boutons_traduits_en_francais(self):
+		self.assertEqual(FRANCAIS["Remind me in &7 days"], "Me le rappeler dans &7 jours")
+
 	def test_installation_par_le_store_reconnue(self):
 		self.assertFalse(maj.installeeParLeStore("discordAppAccess"))
 

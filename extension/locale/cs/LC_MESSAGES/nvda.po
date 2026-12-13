@@ -51,3 +51,12 @@ msgstr "Discord App Access: vyhledat aktualizace na GitHubu"
 
 msgid "Checking for updates"
 msgstr "Vyhledávání aktualizací"
+
+msgid "&Install now"
+msgstr "&Instalovat nyní"
+
+msgid "Remind me in &7 days"
+msgstr "Připomenout za &7 dní"
+
+msgid "&Tomorrow"
+msgstr "&Zítra"

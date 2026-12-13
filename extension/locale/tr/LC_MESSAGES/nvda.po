@@ -51,3 +51,12 @@ msgstr "Discord App Access: GitHub'da güncellemeleri denetle"
 
 msgid "Checking for updates"
 msgstr "Güncellemeler denetleniyor"
+
+msgid "&Install now"
+msgstr "Şimdi y&ükle"
+
+msgid "Remind me in &7 days"
+msgstr "&7 gün sonra hatırlat"
+
+msgid "&Tomorrow"
+msgstr "&Yarın"

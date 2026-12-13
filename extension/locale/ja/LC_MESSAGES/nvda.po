@@ -51,3 +51,12 @@ msgstr "Discord App Access: GitHub で更新を確認"
 
 msgid "Checking for updates"
 msgstr "更新を確認しています"
+
+msgid "&Install now"
+msgstr "今すぐインストール(&I)"
+
+msgid "Remind me in &7 days"
+msgstr "7 日後に通知(&7)"
+
+msgid "&Tomorrow"
+msgstr "明日(&T)"

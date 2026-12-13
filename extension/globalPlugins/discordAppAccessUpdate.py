@@ -10,6 +10,7 @@ import os
 import re
 import tempfile
 import threading
+import time
 import urllib.request
 
 import addonHandler
@@ -28,14 +29,39 @@ API = "https://api.github.com/repos/%s/releases/latest" % DEPOT
 # Seules les adresses de téléchargement de GitHub sont acceptées.
 PREFIXES_SURS = ("https://github.com/%s/releases/download/" % DEPOT,)
 DELAI_DEMARRAGE = 20000
+# Tant que NVDA tourne, on regarde chaque heure si une journée est passée depuis la dernière recherche.
+DELAI_REVEIL = 60 * 60 * 1000
+JOUR = 24 * 60 * 60
+REPORT = 7 * JOUR
 DELAI_RESEAU = 20
 TAILLE_MAX = 5 * 1024 * 1024
 SECTION = "discordAppAccess"
 
 config.conf.spec[SECTION] = {
 	"autoCheck": "boolean(default=True)",
-	"ignoredVersion": "string(default='')",
+	# Heure (secondes depuis 1970) de la dernière recherche réussie.
+	"lastCheck": "float(default=0)",
+	# Bouton « dans 7 jours » : aucune recherche automatique avant cette heure.
+	"postponedUntil": "float(default=0)",
 }
+
+# Réponses de la boîte de mise à jour.
+INSTALLER, DEMAIN, SEPT_JOURS = "installer", "demain", "septJours"
+
+
+def doitChercher(maintenant, derniere, reportee):
+	"""Une recherche automatique par jour, sauf pendant un report."""
+	return maintenant >= reportee and (maintenant - derniere >= JOUR or derniere > maintenant)
+
+
+def apresLaReponse(reponse, maintenant):
+	"""La valeur de postponedUntil après la réponse, ou None pour ne rien changer.
+
+	« Demain » ne change rien : la recherche du lendemain reposera la question.
+	"""
+	if reponse == SEPT_JOURS:
+		return maintenant + REPORT
+	return None
 
 
 def versionEnNombres(texte):
@@ -88,8 +114,20 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 		extension = _extension()
 		if globalVars.appArgs.secure or extension is None:
 			return
-		if config.conf[SECTION]["autoCheck"] and not installeeParLeStore(extension.name):
-			core.callLater(DELAI_DEMARRAGE, self.chercher, False)
+		if not installeeParLeStore(extension.name):
+			core.callLater(DELAI_DEMARRAGE, self._reveil)
+
+	def _reveil(self):
+		try:
+			reglages = config.conf[SECTION]
+			if reglages["autoCheck"] and doitChercher(time.time(), reglages["lastCheck"], reglages["postponedUntil"]):
+				self.chercher(False)
+		except Exception:
+			log.debugWarning("discordAppAccess : réveil de la recherche impossible", exc_info=True)
+		core.callLater(DELAI_REVEIL, self._reveil)
+
+	def _noter(self, cle, valeur):
+		config.conf[SECTION][cle] = valeur
 
 	def chercher(self, demande):
 		"""demande : l'utilisateur a lancé la recherche lui-même (il entend toujours une réponse)."""
@@ -105,8 +143,8 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 			version = publication.get("tag_name") or ""
 			adresse = fichierDeLaVersion(publication)
 			locale = extension.version
-			ignoree = config.conf[SECTION]["ignoredVersion"]
-			if adresse and plusRecente(version, locale) and (demande or version != ignoree):
+			core.callLater(0, self._noter, "lastCheck", time.time())
+			if adresse and plusRecente(version, locale):
 				core.callLater(0, self._proposer, version, locale, adresse)
 			elif demande:
 				# Translators: the add-on is already the latest version; {version} is its version.
@@ -132,13 +170,24 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 		titre = _("Discord App Access update")
 		gui.mainFrame.prePopup()
 		try:
-			dialogue = wx.MessageDialog(gui.mainFrame, question, titre, wx.YES_NO | wx.ICON_QUESTION)
-			reponse = dialogue.ShowModal()
+			dialogue = wx.MessageDialog(gui.mainFrame, question, titre, wx.YES_NO | wx.CANCEL | wx.ICON_QUESTION)
+			dialogue.SetYesNoCancelLabels(
+				# Translators: button of the update dialog.
+				_("&Install now"),
+				# Translators: button of the update dialog: ask again in 7 days.
+				_("Remind me in &7 days"),
+				# Translators: button of the update dialog (also Escape): ask again tomorrow.
+				_("&Tomorrow"),
+			)
+			bouton = dialogue.ShowModal()
 			dialogue.Destroy()
 		finally:
 			gui.mainFrame.postPopup()
-		if reponse != wx.ID_YES:
-			config.conf[SECTION]["ignoredVersion"] = version
+		reponse = {wx.ID_YES: INSTALLER, wx.ID_NO: SEPT_JOURS}.get(bouton, DEMAIN)
+		report = apresLaReponse(reponse, time.time())
+		if report is not None:
+			self._noter("postponedUntil", report)
+		if reponse != INSTALLER:
 			return
 		# Translators: the new version is being downloaded.
 		ui.message(_("Downloading Discord App Access {version}").format(version=version))

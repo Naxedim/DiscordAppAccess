@@ -30,3 +30,6 @@ toutes les informations, peut-être ailleurs aussi. Discord mis à jour le 10 d�
 - Mises à jour : `globalPlugins/discordAppAccessUpdate.py` lit la dernière publication GitHub, demande, télécharge
   et ouvre le .nvda-addon (NVDA demande confirmation). Pas de recherche si installée par le Store (addons/NOM.json).
 - Publier une version : monter `version` du manifeste, construire, `gh release create vX.Y.Z FICHIER.nvda-addon`.
+- 1.1.0 : recherche une fois par jour (réveil chaque heure, `lastCheck`) ; boîte à trois boutons traduits :
+  Installer maintenant, Demain (Échap, redemande le lendemain), dans 7 jours (`postponedUntil`).
+  Boutons dans `BOUTONS` de `traductions.py`, une lettre de raccourci distincte par bouton (vérifiée).

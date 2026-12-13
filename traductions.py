@@ -559,6 +559,47 @@ TRADUCTIONS = {
 }
 
 
+# Boutons de la boîte de mise à jour (le & marque la lettre de raccourci). Ajoutés après les phrases ci-dessus.
+BOUTONS_SOURCE = ["&Install now", "Remind me in &7 days", "&Tomorrow"]
+BOUTONS = {
+	"fr": ["&Installer maintenant", "Me le rappeler dans &7 jours", "&Demain"],
+	"de": ["Jetzt &installieren", "In &7 Tagen erinnern", "&Morgen"],
+	"es": ["&Instalar ahora", "Recordármelo en &7 días", "&Mañana"],
+	"pt_BR": ["&Instalar agora", "Lembrar em &7 dias", "A&manhã"],
+	"it": ["&Installa ora", "Ricordamelo tra &7 giorni", "&Domani"],
+	"nl": ["Nu &installeren", "Herinner me over &7 dagen", "&Morgen"],
+	"pl": ["&Zainstaluj teraz", "Przypomnij za &7 dni", "&Jutro"],
+	"ru": ["&Установить сейчас", "Напомнить через &7 дней", "&Завтра"],
+	"uk": ["&Встановити зараз", "Нагадати через &7 днів", "&Завтра"],
+	"tr": ["Şimdi y&ükle", "&7 gün sonra hatırlat", "&Yarın"],
+	"cs": ["&Instalovat nyní", "Připomenout za &7 dní", "&Zítra"],
+	"hu": ["&Telepítés most", "Emlékeztessen &7 nap múlva", "&Holnap"],
+	"ro": ["&Instalează acum", "Amintește-mi peste &7 zile", "&Mâine"],
+	"fi": ["&Asenna nyt", "Muistuta &7 päivän päästä", "&Huomenna"],
+	"sv": ["&Installera nu", "Påminn mig om &7 dagar", "I &morgon"],
+	"da": ["&Installer nu", "Påmind mig om &7 dage", "I &morgen"],
+	"nb_NO": ["&Installer nå", "Minn meg på om &7 dager", "I &morgen"],
+	"hr": ["&Instaliraj sada", "Podsjeti me za &7 dana", "&Sutra"],
+	"lt": ["Į&diegti dabar", "Priminti po &7 dienų", "&Rytoj"],
+	"el": ["&Εγκατάσταση τώρα", "Υπενθύμιση σε &7 ημέρες", "&Αύριο"],
+	"bg": ["&Инсталиране сега", "Напомняне след &7 дни", "&Утре"],
+	"ja": ["今すぐインストール(&I)", "7 日後に通知(&7)", "明日(&T)"],
+	"ko": ["지금 설치(&I)", "7일 후에 알림(&7)", "내일(&T)"],
+	"zh_CN": ["立即安装(&I)", "7 天后提醒我(&7)", "明天(&T)"],
+	"zh_TW": ["立即安裝(&I)", "7 天後提醒我(&7)", "明天(&T)"],
+	"vi": ["&Cài đặt ngay", "Nhắc tôi sau &7 ngày", "&Ngày mai"],
+	"th": ["ติดตั้งทันที(&I)", "เตือนอีก 7 วัน(&7)", "พรุ่งนี้(&T)"],
+	"hi": ["अभी स्थापित करें(&I)", "7 दिन बाद याद दिलाएँ(&7)", "कल(&T)"],
+	"id": ["&Pasang sekarang", "Ingatkan dalam &7 hari", "&Besok"],
+}
+
+
+def phrasesEtTextes(langue):
+	"""Les paires (source, traduction) d'une langue, sans la description du manifeste."""
+	textes = TRADUCTIONS[langue]
+	return list(zip(PHRASES, textes[:-1])) + list(zip(BOUTONS_SOURCE, BOUTONS[langue]))
+
+
 def echapper(texte):
 	return texte.replace("\\", "\\\\").replace('"', '\\"').replace("\n", "\\n")
 
@@ -579,8 +620,8 @@ def ecrire():
 			'"Content-Transfer-Encoding: 8bit\\n"',
 			"",
 		]
-		for source, traduction in zip(PHRASES, textes):
-			lignes += ['msgid "%s"' % echapper(source), 'msgstr "%s"' % echapper(traduction), ""]
+		for source, traduction in phrasesEtTextes(langue):
+			lignes +=['msgid "%s"' % echapper(source), 'msgstr "%s"' % echapper(traduction), ""]
 		with open(os.path.join(dossier, "nvda.po"), "w", encoding="utf-8", newline="\n") as f:
 			f.write("\n".join(lignes))
 		with open(os.path.join(LOCALE, langue, "manifest.ini"), "w", encoding="utf-8", newline="\n") as f:
@@ -603,15 +644,24 @@ def phrasesDuCode():
 def verifier():
 	erreurs = []
 	code = phrasesDuCode()
-	if code != set(PHRASES):
-		erreurs.append("phrases du code absentes de la liste : %s ; en trop : %s" % (code - set(PHRASES), set(PHRASES) - code))
+	connues = set(PHRASES) | set(BOUTONS_SOURCE)
+	if code != connues:
+		erreurs.append("phrases du code absentes de la liste : %s ; en trop : %s" % (code - connues, connues - code))
+	if set(BOUTONS) != set(TRADUCTIONS):
+		erreurs.append("langues des boutons différentes : %s" % (set(BOUTONS) ^ set(TRADUCTIONS)))
+		return erreurs
 	for langue, textes in TRADUCTIONS.items():
-		if len(textes) != len(PHRASES) + 1:
-			erreurs.append("%s : %d textes" % (langue, len(textes)))
+		if len(textes) != len(PHRASES) + 1 or len(BOUTONS[langue]) != len(BOUTONS_SOURCE):
+			erreurs.append("%s : nombre de textes" % langue)
 			continue
-		for source, traduction in zip(PHRASES, textes):
+		for source, traduction in phrasesEtTextes(langue):
 			if set(re.findall(r"\{\w+\}", source)) != set(re.findall(r"\{\w+\}", traduction)):
 				erreurs.append("%s : variables différentes dans %r" % (langue, traduction))
+			if source.count("&") != traduction.count("&"):
+				erreurs.append("%s : lettre de raccourci (&) manquante dans %r" % (langue, traduction))
+		lettres = [t[t.index("&") + 1].lower() for t in BOUTONS[langue]]
+		if len(set(lettres)) != len(lettres):
+			erreurs.append("%s : deux boutons ont la même lettre de raccourci" % langue)
 	return erreurs
 
 

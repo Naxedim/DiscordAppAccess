@@ -51,3 +51,12 @@ msgstr "Discord App Access: tikrinti naujinimus GitHub"
 
 msgid "Checking for updates"
 msgstr "Tikrinami naujinimai"
+
+msgid "&Install now"
+msgstr "Į&diegti dabar"
+
+msgid "Remind me in &7 days"
+msgstr "Priminti po &7 dienų"
+
+msgid "&Tomorrow"
+msgstr "&Rytoj"

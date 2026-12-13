@@ -51,3 +51,12 @@ msgstr "Discord App Access: kiểm tra cập nhật trên GitHub"
 
 msgid "Checking for updates"
 msgstr "Đang kiểm tra cập nhật"
+
+msgid "&Install now"
+msgstr "&Cài đặt ngay"
+
+msgid "Remind me in &7 days"
+msgstr "Nhắc tôi sau &7 ngày"
+
+msgid "&Tomorrow"
+msgstr "&Ngày mai"

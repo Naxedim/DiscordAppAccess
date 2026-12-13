@@ -51,3 +51,12 @@ msgstr "Discord App Access：在 GitHub 上检查更新"
 
 msgid "Checking for updates"
 msgstr "正在检查更新"
+
+msgid "&Install now"
+msgstr "立即安装(&I)"
+
+msgid "Remind me in &7 days"
+msgstr "7 天后提醒我(&7)"
+
+msgid "&Tomorrow"
+msgstr "明天(&T)"

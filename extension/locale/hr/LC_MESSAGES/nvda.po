@@ -51,3 +51,12 @@ msgstr "Discord App Access: provjeri ažuriranja na GitHubu"
 
 msgid "Checking for updates"
 msgstr "Provjera ažuriranja"
+
+msgid "&Install now"
+msgstr "&Instaliraj sada"
+
+msgid "Remind me in &7 days"
+msgstr "Podsjeti me za &7 dana"
+
+msgid "&Tomorrow"
+msgstr "&Sutra"

@@ -51,3 +51,12 @@ msgstr "Discord App Access: έλεγχος για ενημερώσεις στο 
 
 msgid "Checking for updates"
 msgstr "Έλεγχος για ενημερώσεις"
+
+msgid "&Install now"
+msgstr "&Εγκατάσταση τώρα"
+
+msgid "Remind me in &7 days"
+msgstr "Υπενθύμιση σε &7 ημέρες"
+
+msgid "&Tomorrow"
+msgstr "&Αύριο"

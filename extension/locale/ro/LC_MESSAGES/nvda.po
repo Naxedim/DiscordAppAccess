@@ -51,3 +51,12 @@ msgstr "Discord App Access: caută actualizări pe GitHub"
 
 msgid "Checking for updates"
 msgstr "Se caută actualizări"
+
+msgid "&Install now"
+msgstr "&Instalează acum"
+
+msgid "Remind me in &7 days"
+msgstr "Amintește-mi peste &7 zile"
+
+msgid "&Tomorrow"
+msgstr "&Mâine"

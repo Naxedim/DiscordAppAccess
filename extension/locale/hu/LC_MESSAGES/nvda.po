@@ -51,3 +51,12 @@ msgstr "Discord App Access: frissítés keresése a GitHubon"
 
 msgid "Checking for updates"
 msgstr "Frissítés keresése"
+
+msgid "&Install now"
+msgstr "&Telepítés most"
+
+msgid "Remind me in &7 days"
+msgstr "Emlékeztessen &7 nap múlva"
+
+msgid "&Tomorrow"
+msgstr "&Holnap"
