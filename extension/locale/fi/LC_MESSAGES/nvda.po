@@ -1,0 +1,53 @@
+# Discord App Access, fi.
+msgid ""
+msgstr ""
+"Project-Id-Version: discordAppAccess\n"
+"Language: fi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Menu, press the arrow again"
+msgstr "Valikko, paina nuolta uudelleen"
+
+msgid "{name}, submenu"
+msgstr "{name}, alivalikko"
+
+msgid "Discord: return to the last menu option"
+msgstr "Discord: palaa valikon viimeiseen vaihtoehtoon"
+
+msgid "No menu to return to"
+msgstr "Ei valikkoa, johon palata"
+
+msgid "Discord: write a report about the current element and menu"
+msgstr "Discord: kirjoita raportti nykyisestä elementistä ja valikosta"
+
+msgid "Discord report failed"
+msgstr "Discord-raportin kirjoittaminen epäonnistui"
+
+msgid "Discord report saved"
+msgstr "Discord-raportti tallennettu"
+
+msgid "Discord App Access is up to date ({version})"
+msgstr "Discord App Access on ajan tasalla ({version})"
+
+msgid "Discord App Access: could not check for updates"
+msgstr "Discord App Access: päivityksiä ei voitu tarkistaa"
+
+msgid "Discord App Access version {new} is available (installed: {old}).\nDownload and install it now?"
+msgstr "Discord App Access -versio {new} on saatavilla (asennettu: {old}).\nLadataanko ja asennetaanko se nyt?"
+
+msgid "Discord App Access update"
+msgstr "Discord App Access -päivitys"
+
+msgid "Downloading Discord App Access {version}"
+msgstr "Ladataan Discord App Access {version}"
+
+msgid "Discord App Access: download failed"
+msgstr "Discord App Access: lataus epäonnistui"
+
+msgid "Discord App Access: check for updates on GitHub"
+msgstr "Discord App Access: tarkista päivitykset GitHubista"
+
+msgid "Checking for updates"
+msgstr "Tarkistetaan päivityksiä"

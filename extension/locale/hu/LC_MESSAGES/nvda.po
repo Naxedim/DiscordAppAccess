@@ -1,0 +1,53 @@
+# Discord App Access, hu.
+msgid ""
+msgstr ""
+"Project-Id-Version: discordAppAccess\n"
+"Language: hu\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Menu, press the arrow again"
+msgstr "Menü, nyomja meg újra a nyilat"
+
+msgid "{name}, submenu"
+msgstr "{name}, almenü"
+
+msgid "Discord: return to the last menu option"
+msgstr "Discord: vissza az utolsó menüponthoz"
+
+msgid "No menu to return to"
+msgstr "Nincs menü, ahová vissza lehetne térni"
+
+msgid "Discord: write a report about the current element and menu"
+msgstr "Discord: jelentés írása az aktuális elemről és menüről"
+
+msgid "Discord report failed"
+msgstr "A Discord-jelentés írása sikertelen"
+
+msgid "Discord report saved"
+msgstr "Discord-jelentés mentve"
+
+msgid "Discord App Access is up to date ({version})"
+msgstr "A Discord App Access naprakész ({version})"
+
+msgid "Discord App Access: could not check for updates"
+msgstr "Discord App Access: nem sikerült frissítést keresni"
+
+msgid "Discord App Access version {new} is available (installed: {old}).\nDownload and install it now?"
+msgstr "Elérhető a Discord App Access {new} verziója (telepítve: {old}).\nLetölti és telepíti most?"
+
+msgid "Discord App Access update"
+msgstr "Discord App Access frissítés"
+
+msgid "Downloading Discord App Access {version}"
+msgstr "Discord App Access {version} letöltése"
+
+msgid "Discord App Access: download failed"
+msgstr "Discord App Access: a letöltés sikertelen"
+
+msgid "Discord App Access: check for updates on GitHub"
+msgstr "Discord App Access: frissítés keresése a GitHubon"
+
+msgid "Checking for updates"
+msgstr "Frissítés keresése"

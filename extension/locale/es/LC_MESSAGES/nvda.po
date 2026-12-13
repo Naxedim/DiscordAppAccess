@@ -1,0 +1,53 @@
+# Discord App Access, es.
+msgid ""
+msgstr ""
+"Project-Id-Version: discordAppAccess\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Menu, press the arrow again"
+msgstr "Menú, pulsa la flecha otra vez"
+
+msgid "{name}, submenu"
+msgstr "{name}, submenú"
+
+msgid "Discord: return to the last menu option"
+msgstr "Discord: volver a la última opción del menú"
+
+msgid "No menu to return to"
+msgstr "No hay ningún menú al que volver"
+
+msgid "Discord: write a report about the current element and menu"
+msgstr "Discord: escribir un informe sobre el elemento y el menú actuales"
+
+msgid "Discord report failed"
+msgstr "No se pudo crear el informe de Discord"
+
+msgid "Discord report saved"
+msgstr "Informe de Discord guardado"
+
+msgid "Discord App Access is up to date ({version})"
+msgstr "Discord App Access está actualizado ({version})"
+
+msgid "Discord App Access: could not check for updates"
+msgstr "Discord App Access: no se pudo buscar actualizaciones"
+
+msgid "Discord App Access version {new} is available (installed: {old}).\nDownload and install it now?"
+msgstr "La versión {new} de Discord App Access está disponible (instalada: {old}).\n¿Descargarla e instalarla ahora?"
+
+msgid "Discord App Access update"
+msgstr "Actualización de Discord App Access"
+
+msgid "Downloading Discord App Access {version}"
+msgstr "Descargando Discord App Access {version}"
+
+msgid "Discord App Access: download failed"
+msgstr "Discord App Access: error en la descarga"
+
+msgid "Discord App Access: check for updates on GitHub"
+msgstr "Discord App Access: buscar actualizaciones en GitHub"
+
+msgid "Checking for updates"
+msgstr "Buscando actualizaciones"

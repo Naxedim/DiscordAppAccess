@@ -1,0 +1,53 @@
+# Discord App Access, ro.
+msgid ""
+msgstr ""
+"Project-Id-Version: discordAppAccess\n"
+"Language: ro\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Menu, press the arrow again"
+msgstr "Meniu, apăsați din nou săgeata"
+
+msgid "{name}, submenu"
+msgstr "{name}, submeniu"
+
+msgid "Discord: return to the last menu option"
+msgstr "Discord: revenire la ultima opțiune din meniu"
+
+msgid "No menu to return to"
+msgstr "Niciun meniu la care să reveniți"
+
+msgid "Discord: write a report about the current element and menu"
+msgstr "Discord: scrie un raport despre elementul și meniul curent"
+
+msgid "Discord report failed"
+msgstr "Raportul Discord nu a putut fi scris"
+
+msgid "Discord report saved"
+msgstr "Raport Discord salvat"
+
+msgid "Discord App Access is up to date ({version})"
+msgstr "Discord App Access este actualizat ({version})"
+
+msgid "Discord App Access: could not check for updates"
+msgstr "Discord App Access: nu s-au putut căuta actualizări"
+
+msgid "Discord App Access version {new} is available (installed: {old}).\nDownload and install it now?"
+msgstr "Versiunea {new} a Discord App Access este disponibilă (instalată: {old}).\nO descărcați și o instalați acum?"
+
+msgid "Discord App Access update"
+msgstr "Actualizare Discord App Access"
+
+msgid "Downloading Discord App Access {version}"
+msgstr "Se descarcă Discord App Access {version}"
+
+msgid "Discord App Access: download failed"
+msgstr "Discord App Access: descărcarea a eșuat"
+
+msgid "Discord App Access: check for updates on GitHub"
+msgstr "Discord App Access: caută actualizări pe GitHub"
+
+msgid "Checking for updates"
+msgstr "Se caută actualizări"

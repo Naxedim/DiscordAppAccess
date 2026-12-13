@@ -1,10 +1,12 @@
 # -*- coding: utf-8 -*-
 """Essais de la logique de l'extension, avec de faux modules NVDA."""
 
+import builtins
 import enum
 import importlib.util
 import os
 import sys
+import tempfile
 import types
 import unittest
 
@@ -22,6 +24,19 @@ class _Base:
 		pass
 
 
+ICI = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(ICI, "..", "boite a outils", "nvda"))
+import construire_extension  # noqa: E402
+
+# Les essais parlent français : _() lit la traduction française, comme NVDA le fera.
+FRANCAIS = construire_extension.lire_po(os.path.join(ICI, "extension", "locale", "fr", "LC_MESSAGES", "nvda.po"))
+
+
+def _initTranslation():
+	builtins._ = lambda texte: FRANCAIS.get(texte, texte)
+
+
+_module("addonHandler", initTranslation=_initTranslation, getCodeAddon=lambda: None)
 _module("api")
 
 
@@ -36,17 +51,24 @@ signales = []
 _module("browseMode", reportPassThrough=signales.append)
 _module("appModuleHandler", AppModule=_Base)
 _module("controlTypes", Role=Role, OutputReason=enum.Enum("OutputReason", "FOCUS CARET"))
-_module("globalVars")
+_module("globalVars", appArgs=types.SimpleNamespace(configPath=tempfile.mkdtemp(prefix="essai-discord-"), secure=False))
+_module("config", conf=types.SimpleNamespace(spec={}))
+_module("globalPluginHandler", GlobalPlugin=_Base)
 dits = []
 _module("ui", message=dits.append)
 _module("logHandler", log=types.SimpleNamespace(debug=lambda *a, **k: None, debugWarning=lambda *a, **k: None))
 _module("NVDAObjects", NVDAObject=_Base)
 _module("scriptHandler", script=lambda **kw: (lambda f: f))
 
-chemin = os.path.join(os.path.dirname(os.path.abspath(__file__)), "extension", "appModules", "discord.py")
-spec = importlib.util.spec_from_file_location("discordAccess", chemin)
-discord = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(discord)
+def _charger(nom, *chemin):
+	spec = importlib.util.spec_from_file_location(nom, os.path.join(ICI, "extension", *chemin))
+	module = importlib.util.module_from_spec(spec)
+	spec.loader.exec_module(module)
+	return module
+
+
+discord = _charger("discordAppAccess", "appModules", "discord.py")
+maj = _charger("discordAppAccessUpdate", "globalPlugins", "discordAppAccessUpdate.py")
 
 
 class Faux:
@@ -223,6 +245,21 @@ class Essais(unittest.TestCase):
 		tampon.passThrough = False
 		tampon._set_selection(dedans)
 		self.assertEqual((appels, tampon.passThrough), ([1], False))
+
+	def test_versions_comparees_en_nombres(self):
+		self.assertTrue(maj.plusRecente("v1.10.0", "1.9.3"))
+		self.assertTrue(maj.plusRecente("1.1", "1.0.0"))
+		self.assertFalse(maj.plusRecente("v1.0", "1.0.0"))
+		self.assertFalse(maj.plusRecente("dernière", "1.0.0"))
+
+	def test_seul_un_fichier_du_depot_est_telecharge(self):
+		bon = "https://github.com/Naxedim/DiscordAppAccess/releases/download/v1.1.0/discordAppAccess-1.1.0.nvda-addon"
+		autre = "https://exemple.org/discordAppAccess-1.1.0.nvda-addon"
+		self.assertEqual(maj.fichierDeLaVersion({"assets": [{"browser_download_url": autre}, {"browser_download_url": bon}]}), bon)
+		self.assertIsNone(maj.fichierDeLaVersion({"assets": [{"browser_download_url": autre}]}))
+
+	def test_installation_par_le_store_reconnue(self):
+		self.assertFalse(maj.installeeParLeStore("discordAppAccess"))
 
 	def test_arbre_limite(self):
 		menu = Faux(Role.MENU, children=[Faux(Role.MENUITEM, "x") for _ in range(1000)])

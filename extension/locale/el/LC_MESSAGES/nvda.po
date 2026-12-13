@@ -1,0 +1,53 @@
+# Discord App Access, el.
+msgid ""
+msgstr ""
+"Project-Id-Version: discordAppAccess\n"
+"Language: el\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Menu, press the arrow again"
+msgstr "Μενού, πατήστε ξανά το βέλος"
+
+msgid "{name}, submenu"
+msgstr "{name}, υπομενού"
+
+msgid "Discord: return to the last menu option"
+msgstr "Discord: επιστροφή στην τελευταία επιλογή του μενού"
+
+msgid "No menu to return to"
+msgstr "Δεν υπάρχει μενού για επιστροφή"
+
+msgid "Discord: write a report about the current element and menu"
+msgstr "Discord: εγγραφή αναφοράς για το τρέχον στοιχείο και μενού"
+
+msgid "Discord report failed"
+msgstr "Η αναφορά του Discord απέτυχε"
+
+msgid "Discord report saved"
+msgstr "Η αναφορά του Discord αποθηκεύτηκε"
+
+msgid "Discord App Access is up to date ({version})"
+msgstr "Το Discord App Access είναι ενημερωμένο ({version})"
+
+msgid "Discord App Access: could not check for updates"
+msgstr "Discord App Access: δεν ήταν δυνατός ο έλεγχος για ενημερώσεις"
+
+msgid "Discord App Access version {new} is available (installed: {old}).\nDownload and install it now?"
+msgstr "Η έκδοση {new} του Discord App Access είναι διαθέσιμη (εγκατεστημένη: {old}).\nΛήψη και εγκατάσταση τώρα;"
+
+msgid "Discord App Access update"
+msgstr "Ενημέρωση Discord App Access"
+
+msgid "Downloading Discord App Access {version}"
+msgstr "Λήψη του Discord App Access {version}"
+
+msgid "Discord App Access: download failed"
+msgstr "Discord App Access: η λήψη απέτυχε"
+
+msgid "Discord App Access: check for updates on GitHub"
+msgstr "Discord App Access: έλεγχος για ενημερώσεις στο GitHub"
+
+msgid "Checking for updates"
+msgstr "Έλεγχος για ενημερώσεις"

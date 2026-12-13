@@ -1,11 +1,11 @@
-# Extension NVDA pour Discord (discordAccess)
+# Extension NVDA pour Discord (discordAppAccess, « Discord App Access »)
 
 Demande du joueur (2026-12-12) : depuis peu, la touche Applications sur une personne dans un serveur ne lit plus
 toutes les informations, peut-être ailleurs aussi. Discord mis à jour le 10 décembre (app-1.0.9273), NVDA 2026.3.2.
 
 - Sources : `extension/appModules/discord.py`. Essais : `python test_discord.py`.
-- Construire : `python "D:\MOD access\boite a outils\nvda\construire_extension.py" extension --sortie discordAccess-VERSION.nvda-addon`
-- Rapports écrits par NVDA+alt+r : `%APPDATA%\nvda\discordAccess-rapports` (noms de personnes : ne rien en committer).
+- Construire : `python "D:\MOD access\boite a outils\nvda\construire_extension.py" extension --sortie discordAppAccess-VERSION.nvda-addon`
+- Rapports écrits par NVDA+alt+r : `%APPDATA%\nvda\discordAppAccess-reports` (avant 1.0 : `discordAccess-rapports`) (noms de personnes : ne rien en committer).
 - La version 0.1.0 complète les menus sans que la cause soit confirmée : lire un rapport avant de corriger davantage.
 - 2026-12-12 : blocages dans les menus à sous-menus et le choix du statut, déjà sans l'extension. La 0.2.0 force
   le mode formulaire dans les menus (hypothèse non confirmée).
@@ -13,7 +13,7 @@ toutes les informations, peut-être ailleurs aussi. Discord mis à jour le 10 d�
   le volume utilisateur (flèche bas) ou après le sous-menu Applications (champ de recherche). La 0.3.0 redonne
   le focus à la dernière option (aussi NVDA+alt+m). À confirmer par le joueur.
 - 0.4.0 : haut et bas sur le volume changent d'option (gauche et droite règlent), règle voulue par le joueur.
-  Trace automatique : `discordAccess-rapports/trace.txt`, à lire en premier en cas de blocage.
+  Trace automatique : `discordAppAccess-reports/trace.txt`, à lire en premier en cas de blocage.
 - 0.4.2 : sur « Rôles » (et autres sous-menus) Discord met le focus sur un menu sans nom, NVDA coupait le nom.
 - 0.5.0 confirmée par le joueur (« cela ne bug plus ») : depuis le volume, rendre le focus au menu puis envoyer la
   flèche à Discord ; ne jamais déplacer soi-même le focus d'une option à l'autre (Discord ne suit pas).
@@ -23,3 +23,10 @@ toutes les informations, peut-être ailleurs aussi. Discord mis à jour le 10 d�
   L'arbre de Discord se lit de l'extérieur avec UIAutomation (PowerShell), sans rien demander au joueur.
 - 0.7.0 (à confirmer) : liste des serveurs = arborescence, avec sous chaque serveur une infobulle cachée qui
   multiplie les lignes. Mode formulaire automatique au focus et quand le curseur y arrive (demande du joueur).
+- 1.0.0 (2026-12-13) : renommée discordAppAccess, dépôt public https://github.com/Naxedim/DiscordAppAccess,
+  auteur Naxedim <naxedim@hotmail.com> (choix du joueur), licence GPL v2.
+  Phrases en anglais dans le code (règle NVDA), traduites dans les 29 autres langues de Discord par
+  `traductions.py` (vérifier avec `--verifier`). Rien ne dépend des textes de Discord : rôles et classes seulement.
+- Mises à jour : `globalPlugins/discordAppAccessUpdate.py` lit la dernière publication GitHub, demande, télécharge
+  et ouvre le .nvda-addon (NVDA demande confirmation). Pas de recherche si installée par le Store (addons/NOM.json).
+- Publier une version : monter `version` du manifeste, construire, `gh release create vX.Y.Z FICHIER.nvda-addon`.

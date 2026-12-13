@@ -1,0 +1,53 @@
+# Discord App Access, hi.
+msgid ""
+msgstr ""
+"Project-Id-Version: discordAppAccess\n"
+"Language: hi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Menu, press the arrow again"
+msgstr "मेनू, तीर कुंजी फिर से दबाएँ"
+
+msgid "{name}, submenu"
+msgstr "{name}, उप-मेनू"
+
+msgid "Discord: return to the last menu option"
+msgstr "Discord: अंतिम मेनू विकल्प पर लौटें"
+
+msgid "No menu to return to"
+msgstr "लौटने के लिए कोई मेनू नहीं है"
+
+msgid "Discord: write a report about the current element and menu"
+msgstr "Discord: वर्तमान तत्व और मेनू के बारे में रिपोर्ट लिखें"
+
+msgid "Discord report failed"
+msgstr "Discord रिपोर्ट नहीं लिखी जा सकी"
+
+msgid "Discord report saved"
+msgstr "Discord रिपोर्ट सहेजी गई"
+
+msgid "Discord App Access is up to date ({version})"
+msgstr "Discord App Access नवीनतम है ({version})"
+
+msgid "Discord App Access: could not check for updates"
+msgstr "Discord App Access: अपडेट की जाँच नहीं हो सकी"
+
+msgid "Discord App Access version {new} is available (installed: {old}).\nDownload and install it now?"
+msgstr "Discord App Access का संस्करण {new} उपलब्ध है (स्थापित: {old})।\nक्या अभी डाउनलोड करके स्थापित करें?"
+
+msgid "Discord App Access update"
+msgstr "Discord App Access अपडेट"
+
+msgid "Downloading Discord App Access {version}"
+msgstr "Discord App Access {version} डाउनलोड हो रहा है"
+
+msgid "Discord App Access: download failed"
+msgstr "Discord App Access: डाउनलोड विफल"
+
+msgid "Discord App Access: check for updates on GitHub"
+msgstr "Discord App Access: GitHub पर अपडेट जाँचें"
+
+msgid "Checking for updates"
+msgstr "अपडेट की जाँच हो रही है"

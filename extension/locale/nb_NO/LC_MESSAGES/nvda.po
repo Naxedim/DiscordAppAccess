@@ -1,0 +1,53 @@
+# Discord App Access, nb_NO.
+msgid ""
+msgstr ""
+"Project-Id-Version: discordAppAccess\n"
+"Language: nb_NO\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Menu, press the arrow again"
+msgstr "Meny, trykk på pilen igjen"
+
+msgid "{name}, submenu"
+msgstr "{name}, undermeny"
+
+msgid "Discord: return to the last menu option"
+msgstr "Discord: gå tilbake til det siste menyvalget"
+
+msgid "No menu to return to"
+msgstr "Ingen meny å gå tilbake til"
+
+msgid "Discord: write a report about the current element and menu"
+msgstr "Discord: skriv en rapport om gjeldende element og meny"
+
+msgid "Discord report failed"
+msgstr "Discord-rapporten mislyktes"
+
+msgid "Discord report saved"
+msgstr "Discord-rapport lagret"
+
+msgid "Discord App Access is up to date ({version})"
+msgstr "Discord App Access er oppdatert ({version})"
+
+msgid "Discord App Access: could not check for updates"
+msgstr "Discord App Access: kunne ikke se etter oppdateringer"
+
+msgid "Discord App Access version {new} is available (installed: {old}).\nDownload and install it now?"
+msgstr "Discord App Access versjon {new} er tilgjengelig (installert: {old}).\nLaste ned og installere nå?"
+
+msgid "Discord App Access update"
+msgstr "Oppdatering av Discord App Access"
+
+msgid "Downloading Discord App Access {version}"
+msgstr "Laster ned Discord App Access {version}"
+
+msgid "Discord App Access: download failed"
+msgstr "Discord App Access: nedlastingen mislyktes"
+
+msgid "Discord App Access: check for updates on GitHub"
+msgstr "Discord App Access: se etter oppdateringer på GitHub"
+
+msgid "Checking for updates"
+msgstr "Ser etter oppdateringer"

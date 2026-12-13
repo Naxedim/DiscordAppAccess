@@ -1,0 +1,53 @@
+# Discord App Access, vi.
+msgid ""
+msgstr ""
+"Project-Id-Version: discordAppAccess\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Menu, press the arrow again"
+msgstr "Menu, hãy nhấn lại phím mũi tên"
+
+msgid "{name}, submenu"
+msgstr "{name}, menu con"
+
+msgid "Discord: return to the last menu option"
+msgstr "Discord: quay lại tùy chọn menu cuối cùng"
+
+msgid "No menu to return to"
+msgstr "Không có menu để quay lại"
+
+msgid "Discord: write a report about the current element and menu"
+msgstr "Discord: ghi báo cáo về phần tử và menu hiện tại"
+
+msgid "Discord report failed"
+msgstr "Không ghi được báo cáo Discord"
+
+msgid "Discord report saved"
+msgstr "Đã lưu báo cáo Discord"
+
+msgid "Discord App Access is up to date ({version})"
+msgstr "Discord App Access đã là bản mới nhất ({version})"
+
+msgid "Discord App Access: could not check for updates"
+msgstr "Discord App Access: không thể kiểm tra cập nhật"
+
+msgid "Discord App Access version {new} is available (installed: {old}).\nDownload and install it now?"
+msgstr "Đã có phiên bản {new} của Discord App Access (đã cài: {old}).\nTải xuống và cài đặt ngay?"
+
+msgid "Discord App Access update"
+msgstr "Cập nhật Discord App Access"
+
+msgid "Downloading Discord App Access {version}"
+msgstr "Đang tải xuống Discord App Access {version}"
+
+msgid "Discord App Access: download failed"
+msgstr "Discord App Access: tải xuống thất bại"
+
+msgid "Discord App Access: check for updates on GitHub"
+msgstr "Discord App Access: kiểm tra cập nhật trên GitHub"
+
+msgid "Checking for updates"
+msgstr "Đang kiểm tra cập nhật"

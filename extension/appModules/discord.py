@@ -1,9 +1,10 @@
 # -*- coding: utf-8 -*-
-"""Discord : complète les menus et écrit un rapport de ce que NVDA voit (NVDA+alt+r)."""
+"""Discord App Access : complète les menus et écrit un rapport de ce que NVDA voit (NVDA+alt+r)."""
 
 import os
 import time
 
+import addonHandler
 import api
 import appModuleHandler
 import browseMode
@@ -15,6 +16,8 @@ import ui
 from logHandler import log
 from NVDAObjects import NVDAObject
 from scriptHandler import script
+
+addonHandler.initTranslation()
 
 Role = controlTypes.Role
 
@@ -35,6 +38,9 @@ CLASSE_ETIQUETTE = "hiddenVisually"
 # Liste des serveurs : classe de chaque entrée, et nombre de parents remontés pour trouver l'arborescence.
 CLASSE_ENTREE = "listItem_"
 PROFONDEUR_LISTE = 15
+
+# Dossier des rapports et de la trace, dans la configuration de NVDA.
+DOSSIER_RAPPORTS = "discordAppAccess-reports"
 
 # Limites pour ne jamais bloquer NVDA sur un arbre énorme.
 PROFONDEUR_MAX = 8
@@ -112,7 +118,7 @@ class BoutonSansNom(NVDAObject):
 		try:
 			return etiquetteCachee(self) or nom
 		except Exception:
-			log.debugWarning("discordAccess : phrase du bouton illisible", exc_info=True)
+			log.debugWarning("discordAppAccess : phrase du bouton illisible", exc_info=True)
 			return nom
 
 
@@ -158,7 +164,7 @@ class TexteAvecBoutonsNommes:
 					int(champ["controlIdentifier_docHandle"]), int(champ["controlIdentifier_ID"]))
 				return etiquetteCachee(obj)
 			except Exception:
-				log.debugWarning("discordAccess : phrase du bouton illisible", exc_info=True)
+				log.debugWarning("discordAppAccess : phrase du bouton illisible", exc_info=True)
 				return None
 
 		return nommerBoutons(champs, chercher)
@@ -234,7 +240,7 @@ def suivreLeCurseur(tampon, info):
 			tampon.passThrough = True
 			browseMode.reportPassThrough(tampon)
 	except Exception:
-		log.debugWarning("discordAccess : liste des serveurs illisible", exc_info=True)
+		log.debugWarning("discordAppAccess : liste des serveurs illisible", exc_info=True)
 
 
 def completerTampon(base, texte):
@@ -283,21 +289,21 @@ class ElementDeMenu(NVDAObject):
 		try:
 			return completer(nom, textesInternes(self))
 		except Exception:
-			log.debugWarning("discordAccess : lecture des textes du menu impossible", exc_info=True)
+			log.debugWarning("discordAppAccess : lecture des textes du menu impossible", exc_info=True)
 			return nom
 
 
 def tracer(texte):
 	"""Note ce qui arrive au focus, pour comprendre un blocage après coup."""
 	try:
-		dossier = os.path.join(globalVars.appArgs.configPath, "discordAccess-rapports")
+		dossier = os.path.join(globalVars.appArgs.configPath, DOSSIER_RAPPORTS)
 		os.makedirs(dossier, exist_ok=True)
 		chemin = os.path.join(dossier, "trace.txt")
 		grand = os.path.isfile(chemin) and os.path.getsize(chemin) > TRACE_MAX
 		with open(chemin, "w" if grand else "a", encoding="utf-8") as f:
 			f.write("%s %s\n" % (time.strftime("%d %H:%M:%S"), texte))
 	except Exception:
-		log.debug("discordAccess : trace impossible", exc_info=True)
+		log.debug("discordAppAccess : trace impossible", exc_info=True)
 
 
 def menuParent():
@@ -332,7 +338,8 @@ class CurseurDeMenu(NVDAObject):
 		def verifier():
 			if _lire(api.getFocusObject(), "role") in ROLES_MENU:
 				tracer("volume : Discord est resté sur le menu")
-				ui.message("Menu, refais la flèche")
+				# Translators: Discord stayed on the menu after the arrow key; the user must press it again.
+				ui.message(_("Menu, press the arrow again"))
 
 		def envoyer():
 			gesture.send()
@@ -448,7 +455,8 @@ class AppModule(appModuleHandler.AppModule):
 			nom, sousMenu = self.optionPrecedente
 			if nom and not _lire(obj, "name"):
 				# Discord passe le focus à un menu sans nom : NVDA couperait le nom de l'option.
-				ui.message("%s, sous-menu" % nom if sousMenu else nom)
+				# Translators: a menu option that opens a submenu; {name} is the option.
+				ui.message(_("{name}, submenu").format(name=nom) if sousMenu else nom)
 				return
 		elif role in ROLES_OPTION_DE_MENU:
 			self.optionPrecedente = (_lire(obj, "name"), aUnSousMenu(obj))
@@ -475,34 +483,39 @@ class AppModule(appModuleHandler.AppModule):
 		try:
 			element.setFocus()
 		except Exception:
-			log.debugWarning("discordAccess : retour dans le menu impossible", exc_info=True)
+			log.debugWarning("discordAppAccess : retour dans le menu impossible", exc_info=True)
 			return False
 		return True
 
 	@script(
-		description="Discord : revenir sur la dernière option du menu",
+		# Translators: input gesture description.
+		description=_("Discord: return to the last menu option"),
 		category="Discord",
 		gesture="kb:NVDA+alt+m",
 	)
 	def script_retourMenu(self, gesture):
 		if not self.retourDansLeMenu():
-			ui.message("Aucun menu à retrouver")
+			# Translators: no Discord menu is open to return to.
+			ui.message(_("No menu to return to"))
 
 	@script(
-		description="Discord : écrire un rapport sur l'élément et le menu en cours",
+		# Translators: input gesture description.
+		description=_("Discord: write a report about the current element and menu"),
 		category="Discord",
 		gesture="kb:NVDA+alt+r",
 	)
 	def script_rapport(self, gesture):
 		try:
-			dossier = os.path.join(globalVars.appArgs.configPath, "discordAccess-rapports")
+			dossier = os.path.join(globalVars.appArgs.configPath, DOSSIER_RAPPORTS)
 			os.makedirs(dossier, exist_ok=True)
 			chemin = os.path.join(dossier, "rapport-%s.txt" % time.strftime("%Y%m%d-%H%M%S"))
 			texte = texteDuRapport(api.getFocusObject(), api.getFocusAncestors())
 			with open(chemin, "w", encoding="utf-8") as f:
 				f.write(texte)
 		except Exception:
-			log.error("discordAccess : rapport impossible", exc_info=True)
-			ui.message("Rapport Discord impossible")
+			log.error("discordAppAccess : rapport impossible", exc_info=True)
+			# Translators: the report file could not be written.
+			ui.message(_("Discord report failed"))
 			return
-		ui.message("Rapport Discord enregistré")
+		# Translators: the report file was written.
+		ui.message(_("Discord report saved"))
