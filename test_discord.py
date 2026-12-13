@@ -8,7 +8,7 @@ import sys
 import types
 import unittest
 
-Role = enum.Enum("Role", "MENU POPUPMENU MENUITEM CHECKMENUITEM RADIOMENUITEM SLIDER STATICTEXT GROUPING DOCUMENT")
+Role = enum.Enum("Role", "MENU POPUPMENU MENUITEM CHECKMENUITEM RADIOMENUITEM SLIDER STATICTEXT GROUPING DOCUMENT BUTTON TOGGLEBUTTON")
 
 
 def _module(nom, **contenu):
@@ -23,6 +23,14 @@ class _Base:
 
 
 _module("api")
+
+
+class FieldCommand:
+	def __init__(self, command, field):
+		self.command, self.field = command, field
+
+
+_module("textInfos", FieldCommand=FieldCommand)
 _module("core", callLater=lambda delai, fonction: fonction())
 signales = []
 _module("browseMode", reportPassThrough=signales.append)
@@ -132,6 +140,31 @@ class Essais(unittest.TestCase):
 		module.event_gainFocus(simple, lambda: None)
 		module.event_gainFocus(Faux(Role.POPUPMENU, ""), lambda: None)
 		self.assertEqual(dits[-1], "Muet")
+
+	def test_bouton_sans_nom_prend_la_phrase_invisible_qui_suit(self):
+		phrase = Faux(Role.GROUPING, children=[Faux(Role.STATICTEXT, "Partage ton écran")])
+		phrase.IA2Attributes = {"class": "hiddenVisually_FX8kaC"}
+		bouton = Faux(Role.BUTTON)
+		bouton.next = phrase
+		self.assertEqual(discord.etiquetteCachee(bouton), "Partage ton écran")
+		phrase.IA2Attributes = {"class": "wrapper"}
+		self.assertIsNone(discord.etiquetteCachee(bouton))
+		phrase.IA2Attributes = {"class": "hiddenVisually_FX8kaC"}
+		bouton.next, bouton.parent = None, Faux(Role.GROUPING, children=[bouton, phrase])
+		self.assertEqual(discord.etiquetteCachee(bouton), "Partage ton écran")
+
+	def test_phrase_ecrite_dans_le_bouton_vide_seulement(self):
+		def bouton(texte, **champ):
+			champ.setdefault("role", Role.BUTTON)
+			return [FieldCommand("controlStart", champ), texte, FieldCommand("controlEnd", None)]
+
+		def textes(champs):
+			return [m for m in champs if isinstance(m, str)]
+
+		champs = bouton(" ", role=Role.TOGGLEBUTTON) + bouton("Déconnecter") + bouton(" ", name="Krisp")
+		self.assertEqual(textes(discord.nommerBoutons(champs, lambda c: "Caméra non disponible")),
+			["Caméra non disponible", "Déconnecter", " "])
+		self.assertEqual(textes(discord.nommerBoutons(bouton(" "), lambda c: None)), [" "])
 
 	def test_arbre_limite(self):
 		menu = Faux(Role.MENU, children=[Faux(Role.MENUITEM, "x") for _ in range(1000)])

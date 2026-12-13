@@ -10,6 +10,7 @@ import browseMode
 import controlTypes
 import core
 import globalVars
+import textInfos
 import ui
 from logHandler import log
 from NVDAObjects import NVDAObject
@@ -27,6 +28,10 @@ ROLES_MENU = {Role.MENU, Role.POPUPMENU}
 ROLES_OPTION_DE_MENU = {Role.MENUITEM, Role.CHECKMENUITEM, Role.RADIOMENUITEM}
 # Éléments où les flèches doivent aller à Discord, pas au curseur virtuel de NVDA.
 ROLES_MODE_FORMULAIRE = ROLES_MENU | ROLES_OPTION_DE_MENU
+
+ROLES_BOUTON = {Role.BUTTON, Role.TOGGLEBUTTON}
+# Classe du texte invisible que Discord place juste après un bouton sans nom (caméra, partage d'écran, activité).
+CLASSE_ETIQUETTE = "hiddenVisually"
 
 # Limites pour ne jamais bloquer NVDA sur un arbre énorme.
 PROFONDEUR_MAX = 8
@@ -72,6 +77,107 @@ def completer(nom, textes):
 		if texte.casefold() not in resultat.casefold():
 			resultat = "%s, %s" % (resultat, texte) if resultat else texte
 	return resultat
+
+
+def elementSuivant(obj):
+	suivant = _lire(obj, "next")
+	if suivant is not None:
+		return suivant
+	freres = _lire(_lire(obj, "parent"), "children") or []
+	for rang, frere in enumerate(freres[:-1]):
+		if frere == obj:
+			return freres[rang + 1]
+	return None
+
+
+def etiquetteCachee(obj):
+	"""La phrase invisible qui suit un bouton sans nom, sinon None."""
+	suivant = elementSuivant(obj)
+	classe = (_lire(suivant, "IA2Attributes") or {}).get("class", "")
+	if CLASSE_ETIQUETTE not in classe:
+		return None
+	return ", ".join(textesInternes(suivant)) or (_lire(suivant, "name") or "").strip() or None
+
+
+class BoutonSansNom(NVDAObject):
+	"""Au focus : le bouton prend pour nom la phrase placée sous lui."""
+
+	def _get_name(self):
+		nom = super().name
+		if (nom or "").strip():
+			return nom
+		try:
+			return etiquetteCachee(self) or nom
+		except Exception:
+			log.debugWarning("discordAccess : phrase du bouton illisible", exc_info=True)
+			return nom
+
+
+def nommerBoutons(champs, chercher):
+	"""En lecture aux flèches : écrit la phrase à l'intérieur de chaque bouton vide.
+
+	champs : le résultat de getTextWithFields. chercher(champ) rend la phrase du bouton, ou None.
+	"""
+	resultat = list(champs)
+	rang = 0
+	while rang < len(resultat):
+		commande = resultat[rang]
+		rang += 1
+		if not isinstance(commande, textInfos.FieldCommand) or commande.command != "controlStart":
+			continue
+		champ = commande.field
+		if champ.get("role") not in ROLES_BOUTON or (champ.get("name") or "").strip():
+			continue
+		niveau, fin = 1, rang
+		while fin < len(resultat):
+			autre = resultat[fin]
+			if isinstance(autre, textInfos.FieldCommand):
+				niveau += {"controlStart": 1, "controlEnd": -1}.get(autre.command, 0)
+				if not niveau:
+					break
+			fin += 1
+		dedans = resultat[rang:fin]
+		if any(isinstance(m, str) and m.strip() for m in dedans):
+			continue
+		phrase = chercher(champ)
+		if phrase:
+			resultat[rang:fin] = [m for m in dedans if not isinstance(m, str)] + [phrase]
+	return resultat
+
+
+class TexteAvecBoutonsNommes:
+	def getTextWithFields(self, formatConfig=None):
+		champs = super().getTextWithFields(formatConfig)
+
+		def chercher(champ):
+			try:
+				obj = self.obj.getNVDAObjectFromIdentifier(
+					int(champ["controlIdentifier_docHandle"]), int(champ["controlIdentifier_ID"]))
+				return etiquetteCachee(obj)
+			except Exception:
+				log.debugWarning("discordAccess : phrase du bouton illisible", exc_info=True)
+				return None
+
+		return nommerBoutons(champs, chercher)
+
+
+_tampons = {}
+
+
+def tamponAvecBoutonsNommes(base):
+	"""La classe du document virtuel de NVDA, complétée pour nommer les boutons."""
+	if base not in _tampons:
+		texte = type("TexteDiscord", (TexteAvecBoutonsNommes, base.TextInfo), {})
+		_tampons[base] = type("TamponDiscord", (base,), {"TextInfo": texte})
+	return _tampons[base]
+
+
+class DocumentDiscord(NVDAObject):
+	def _get_treeInterceptorClass(self):
+		base = super().treeInterceptorClass
+		if not getattr(base, "TextInfo", None):
+			return base
+		return tamponAvecBoutonsNommes(base)
 
 
 class ElementDeMenu(NVDAObject):
@@ -217,6 +323,10 @@ class AppModule(appModuleHandler.AppModule):
 			clsList.insert(0, ElementDeMenu)
 		if _lire(obj, "role") == Role.SLIDER:
 			clsList.insert(0, CurseurDeMenu)
+		if _lire(obj, "role") in ROLES_BOUTON:
+			clsList.insert(0, BoutonSansNom)
+		if _lire(obj, "role") == Role.DOCUMENT:
+			clsList.insert(0, DocumentDiscord)
 
 	# Dernière option de menu lue, tant que le focus n'est pas parti ailleurs que dans le document.
 	dernierElement = None

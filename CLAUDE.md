@@ -18,3 +18,6 @@ toutes les informations, peut-être ailleurs aussi. Discord mis à jour le 10 d�
 - 0.5.0 confirmée par le joueur (« cela ne bug plus ») : depuis le volume, rendre le focus au menu puis envoyer la
   flèche à Discord ; ne jamais déplacer soi-même le focus d'une option à l'autre (Discord ne suit pas).
 - Le joueur installe et relance NVDA lui-même.
+- 0.6.0 (à confirmer) : les boutons caméra, partage d'écran et activité n'ont aucun nom ; la phrase est dans un
+  groupe frère de classe `hiddenVisually`. Elle est écrite dans le bouton (focus et mode navigation).
+  L'arbre de Discord se lit de l'extérieur avec UIAutomation (PowerShell), sans rien demander au joueur.
