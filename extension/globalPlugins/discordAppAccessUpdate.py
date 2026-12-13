@@ -169,8 +169,8 @@ class BoiteMiseAJour:
 	le 13/12/2026, NVDA s'est figé 15 s, muet, à son ouverture.)
 	"""
 
-	# Millisecondes avant d'annoncer la boîte : le temps que Windows la mette au premier plan.
-	DELAI_ANNONCE = 400
+	# Millisecondes avant d'annoncer la boîte : aucune attente, le joueur trouvait 400 ms trop long.
+	DELAI_ANNONCE = 0
 
 	def __init__(self, titre, question, auChoix):
 		import gui
