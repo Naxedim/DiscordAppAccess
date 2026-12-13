@@ -18,6 +18,8 @@ Its own messages are translated into the 30 languages of Discord.
 - Update check: once a day, the add-on looks for a newer release on GitHub and asks before installing it.
   The dialog offers Install now, Tomorrow (also Escape) or Remind me in 7 days, in the 30 languages of Discord.
   This check is off when the add-on was installed from the NVDA Add-on Store, which handles updates itself.
+- Works alongside the Discord Message Hotkeys add-on: NVDA loads only one Discord module, so this add-on
+  puts its own first and builds on the other one, and both keep working.
 
 ## Keys (in Discord)
 
@@ -59,3 +61,4 @@ langues de Discord.
   Installer maintenant, Demain (aussi Échap) ou Me le rappeler dans 7 jours
   (pas quand l'extension vient de l'Add-on Store, qui gère lui-même les mises à jour).
 - NVDA+alt+m : revenir à la dernière option du menu. NVDA+alt+r : écrire un rapport.
+- Fonctionne avec l'extension Discord Message Hotkeys.

@@ -32,7 +32,7 @@ PHRASES = [
 	"Checking for updates",
 ]
 
-# Dans l'ordre de PHRASES, puis la description du manifeste.
+# Dans l'ordre de PHRASES.
 TRADUCTIONS = {
 	"fr": [
 		"Menu, refais la flèche",
@@ -50,7 +50,6 @@ TRADUCTIONS = {
 		"Discord App Access : échec du téléchargement",
 		"Discord App Access : chercher une mise à jour sur GitHub",
 		"Recherche d'une mise à jour",
-		"Rend l'application Discord plus facile à utiliser avec NVDA : menus lus en entier, boutons caméra, partage d'écran et activité nommés, mode formulaire dans la liste des serveurs. NVDA+alt+m : revenir à la dernière option du menu. NVDA+alt+r : écrire un rapport. Cherche les nouvelles versions sur GitHub et demande avant de les installer.",
 	],
 	"de": [
 		"Menü, Pfeiltaste erneut drücken",
@@ -68,7 +67,6 @@ TRADUCTIONS = {
 		"Discord App Access: Download fehlgeschlagen",
 		"Discord App Access: auf GitHub nach Updates suchen",
 		"Suche nach Updates",
-		"Macht die Discord-App mit NVDA leichter bedienbar: vollständig gelesene Menüs, benannte Schaltflächen für Kamera, Bildschirmübertragung und Aktivität, Fokusmodus in der Serverliste. NVDA+Alt+M: zur letzten Menüoption zurück. NVDA+Alt+R: Bericht schreiben. Sucht auf GitHub nach neuen Versionen und fragt vor der Installation.",
 	],
 	"es": [
 		"Menú, pulsa la flecha otra vez",
@@ -86,7 +84,6 @@ TRADUCTIONS = {
 		"Discord App Access: error en la descarga",
 		"Discord App Access: buscar actualizaciones en GitHub",
 		"Buscando actualizaciones",
-		"Hace que la aplicación de Discord sea más fácil de usar con NVDA: menús leídos por completo, botones de cámara, compartir pantalla y actividad con nombre, modo foco en la lista de servidores. NVDA+alt+m: volver a la última opción del menú. NVDA+alt+r: escribir un informe. Busca nuevas versiones en GitHub y pregunta antes de instalarlas.",
 	],
 	"pt_BR": [
 		"Menu, pressione a seta novamente",
@@ -104,7 +101,6 @@ TRADUCTIONS = {
 		"Discord App Access: falha no download",
 		"Discord App Access: procurar atualizações no GitHub",
 		"Procurando atualizações",
-		"Torna o aplicativo Discord mais fácil de usar com o NVDA: menus lidos por completo, botões de câmera, compartilhamento de tela e atividade com nome, modo de foco na lista de servidores. NVDA+alt+m: voltar à última opção do menu. NVDA+alt+r: gravar um relatório. Procura novas versões no GitHub e pergunta antes de instalá-las.",
 	],
 	"it": [
 		"Menu, premi di nuovo la freccia",
@@ -122,7 +118,6 @@ TRADUCTIONS = {
 		"Discord App Access: download non riuscito",
 		"Discord App Access: cerca aggiornamenti su GitHub",
 		"Ricerca di aggiornamenti",
-		"Rende l'app Discord più facile da usare con NVDA: menu letti per intero, pulsanti fotocamera, condivisione schermo e attività con nome, modalità focus nell'elenco dei server. NVDA+alt+m: torna all'ultima opzione del menu. NVDA+alt+r: scrivi un rapporto. Cerca nuove versioni su GitHub e chiede prima di installarle.",
 	],
 	"nl": [
 		"Menu, druk opnieuw op de pijl",
@@ -140,7 +135,6 @@ TRADUCTIONS = {
 		"Discord App Access: downloaden mislukt",
 		"Discord App Access: naar updates zoeken op GitHub",
 		"Zoeken naar updates",
-		"Maakt de Discord-app gemakkelijker te gebruiken met NVDA: menu's volledig voorgelezen, knoppen voor camera, scherm delen en activiteit met een naam, focusmodus in de serverlijst. NVDA+alt+m: terug naar de laatste menuoptie. NVDA+alt+r: een rapport schrijven. Zoekt op GitHub naar nieuwe versies en vraagt het voordat ze worden geïnstalleerd.",
 	],
 	"pl": [
 		"Menu, naciśnij strzałkę ponownie",
@@ -158,7 +152,6 @@ TRADUCTIONS = {
 		"Discord App Access: pobieranie nie powiodło się",
 		"Discord App Access: sprawdź aktualizacje na GitHub",
 		"Sprawdzanie aktualizacji",
-		"Ułatwia korzystanie z aplikacji Discord z NVDA: menu czytane w całości, nazwane przyciski kamery, udostępniania ekranu i aktywności, tryb formularza na liście serwerów. NVDA+alt+m: powrót do ostatniej opcji menu. NVDA+alt+r: zapis raportu. Sprawdza nowe wersje na GitHub i pyta przed instalacją.",
 	],
 	"ru": [
 		"Меню, нажмите стрелку ещё раз",
@@ -176,7 +169,6 @@ TRADUCTIONS = {
 		"Discord App Access: ошибка загрузки",
 		"Discord App Access: проверить обновления на GitHub",
 		"Проверка обновлений",
-		"Упрощает работу с приложением Discord в NVDA: меню читаются полностью, кнопки камеры, демонстрации экрана и активности получают названия, в списке серверов включается режим редактирования. NVDA+alt+m: вернуться к последнему пункту меню. NVDA+alt+r: записать отчёт. Проверяет новые версии на GitHub и спрашивает перед установкой.",
 	],
 	"uk": [
 		"Меню, натисніть стрілку ще раз",
@@ -194,7 +186,6 @@ TRADUCTIONS = {
 		"Discord App Access: помилка завантаження",
 		"Discord App Access: перевірити оновлення на GitHub",
 		"Перевірка оновлень",
-		"Полегшує роботу з програмою Discord у NVDA: меню читаються повністю, кнопки камери, демонстрації екрана та активності мають назви, у списку серверів вмикається режим редагування. NVDA+alt+m: повернутися до останнього пункту меню. NVDA+alt+r: записати звіт. Перевіряє нові версії на GitHub і питає перед встановленням.",
 	],
 	"tr": [
 		"Menü, ok tuşuna yeniden basın",
@@ -212,7 +203,6 @@ TRADUCTIONS = {
 		"Discord App Access: indirme başarısız",
 		"Discord App Access: GitHub'da güncellemeleri denetle",
 		"Güncellemeler denetleniyor",
-		"Discord uygulamasını NVDA ile kullanmayı kolaylaştırır: menüler tam okunur, kamera, ekran paylaşımı ve etkinlik düğmeleri adlandırılır, sunucu listesinde odak kipi açılır. NVDA+alt+m: son menü seçeneğine dön. NVDA+alt+r: rapor yaz. GitHub'da yeni sürümleri denetler ve yüklemeden önce sorar.",
 	],
 	"cs": [
 		"Nabídka, stiskněte šipku znovu",
@@ -230,7 +220,6 @@ TRADUCTIONS = {
 		"Discord App Access: stahování selhalo",
 		"Discord App Access: vyhledat aktualizace na GitHubu",
 		"Vyhledávání aktualizací",
-		"Usnadňuje používání aplikace Discord s NVDA: nabídky čtené celé, pojmenovaná tlačítka kamery, sdílení obrazovky a aktivity, režim formuláře v seznamu serverů. NVDA+alt+m: návrat na poslední položku nabídky. NVDA+alt+r: zápis zprávy. Hledá nové verze na GitHubu a před instalací se zeptá.",
 	],
 	"hu": [
 		"Menü, nyomja meg újra a nyilat",
@@ -248,7 +237,6 @@ TRADUCTIONS = {
 		"Discord App Access: a letöltés sikertelen",
 		"Discord App Access: frissítés keresése a GitHubon",
 		"Frissítés keresése",
-		"Megkönnyíti a Discord alkalmazás használatát NVDA-val: a menük teljesen felolvasva, a kamera, képernyőmegosztás és tevékenység gombok megnevezve, fókusz mód a szerverlistában. NVDA+alt+m: vissza az utolsó menüponthoz. NVDA+alt+r: jelentés írása. Új verziókat keres a GitHubon, és telepítés előtt rákérdez.",
 	],
 	"ro": [
 		"Meniu, apăsați din nou săgeata",
@@ -266,7 +254,6 @@ TRADUCTIONS = {
 		"Discord App Access: descărcarea a eșuat",
 		"Discord App Access: caută actualizări pe GitHub",
 		"Se caută actualizări",
-		"Face aplicația Discord mai ușor de folosit cu NVDA: meniuri citite complet, butoane de cameră, partajare ecran și activitate cu nume, mod focus în lista de servere. NVDA+alt+m: revenire la ultima opțiune din meniu. NVDA+alt+r: scrie un raport. Caută versiuni noi pe GitHub și întreabă înainte de instalare.",
 	],
 	"fi": [
 		"Valikko, paina nuolta uudelleen",
@@ -284,7 +271,6 @@ TRADUCTIONS = {
 		"Discord App Access: lataus epäonnistui",
 		"Discord App Access: tarkista päivitykset GitHubista",
 		"Tarkistetaan päivityksiä",
-		"Helpottaa Discord-sovelluksen käyttöä NVDA:lla: valikot luetaan kokonaan, kameran, näytön jaon ja aktiviteetin painikkeet nimetään, palvelinluettelossa vuorovaikutustila. NVDA+alt+m: palaa valikon viimeiseen vaihtoehtoon. NVDA+alt+r: kirjoita raportti. Etsii uusia versioita GitHubista ja kysyy ennen asentamista.",
 	],
 	"sv": [
 		"Meny, tryck på pilen igen",
@@ -302,7 +288,6 @@ TRADUCTIONS = {
 		"Discord App Access: nedladdningen misslyckades",
 		"Discord App Access: sök efter uppdateringar på GitHub",
 		"Söker efter uppdateringar",
-		"Gör Discord-appen lättare att använda med NVDA: menyer läses i sin helhet, knapparna för kamera, skärmdelning och aktivitet får namn, fokusläge i serverlistan. NVDA+alt+m: tillbaka till det senaste menyalternativet. NVDA+alt+r: skriv en rapport. Söker efter nya versioner på GitHub och frågar innan de installeras.",
 	],
 	"da": [
 		"Menu, tryk på pilen igen",
@@ -320,7 +305,6 @@ TRADUCTIONS = {
 		"Discord App Access: download mislykkedes",
 		"Discord App Access: søg efter opdateringer på GitHub",
 		"Søger efter opdateringer",
-		"Gør Discord-appen lettere at bruge med NVDA: menuer læses helt, knapperne til kamera, skærmdeling og aktivitet får navne, fokustilstand i serverlisten. NVDA+alt+m: tilbage til den sidste menuindstilling. NVDA+alt+r: skriv en rapport. Søger efter nye versioner på GitHub og spørger, før de installeres.",
 	],
 	"nb_NO": [
 		"Meny, trykk på pilen igjen",
@@ -338,7 +322,6 @@ TRADUCTIONS = {
 		"Discord App Access: nedlastingen mislyktes",
 		"Discord App Access: se etter oppdateringer på GitHub",
 		"Ser etter oppdateringer",
-		"Gjør Discord-appen enklere å bruke med NVDA: menyer leses i sin helhet, knappene for kamera, skjermdeling og aktivitet får navn, fokusmodus i serverlisten. NVDA+alt+m: tilbake til det siste menyvalget. NVDA+alt+r: skriv en rapport. Ser etter nye versjoner på GitHub og spør før de installeres.",
 	],
 	"hr": [
 		"Izbornik, ponovno pritisnite strelicu",
@@ -356,7 +339,6 @@ TRADUCTIONS = {
 		"Discord App Access: preuzimanje nije uspjelo",
 		"Discord App Access: provjeri ažuriranja na GitHubu",
 		"Provjera ažuriranja",
-		"Olakšava korištenje aplikacije Discord uz NVDA: izbornici se čitaju u cijelosti, gumbi za kameru, dijeljenje zaslona i aktivnost imaju nazive, način fokusa na popisu poslužitelja. NVDA+alt+m: povratak na posljednju opciju izbornika. NVDA+alt+r: zapiši izvještaj. Traži nove verzije na GitHubu i pita prije instalacije.",
 	],
 	"lt": [
 		"Meniu, dar kartą paspauskite rodyklę",
@@ -374,7 +356,6 @@ TRADUCTIONS = {
 		"Discord App Access: atsisiųsti nepavyko",
 		"Discord App Access: tikrinti naujinimus GitHub",
 		"Tikrinami naujinimai",
-		"Palengvina Discord programos naudojimą su NVDA: meniu skaitomi visi, kameros, ekrano bendrinimo ir veiklos mygtukai pavadinti, serverių sąraše įjungiama formų veiksena. NVDA+alt+m: grįžti į paskutinę meniu parinktį. NVDA+alt+r: įrašyti ataskaitą. Ieško naujų versijų GitHub ir klausia prieš diegiant.",
 	],
 	"el": [
 		"Μενού, πατήστε ξανά το βέλος",
@@ -392,7 +373,6 @@ TRADUCTIONS = {
 		"Discord App Access: η λήψη απέτυχε",
 		"Discord App Access: έλεγχος για ενημερώσεις στο GitHub",
 		"Έλεγχος για ενημερώσεις",
-		"Κάνει την εφαρμογή Discord πιο εύχρηστη με το NVDA: πλήρης ανάγνωση των μενού, ονομασμένα κουμπιά κάμερας, κοινής χρήσης οθόνης και δραστηριότητας, λειτουργία εστίασης στη λίστα διακομιστών. NVDA+alt+m: επιστροφή στην τελευταία επιλογή του μενού. NVDA+alt+r: εγγραφή αναφοράς. Ελέγχει για νέες εκδόσεις στο GitHub και ρωτά πριν τις εγκαταστήσει.",
 	],
 	"bg": [
 		"Меню, натиснете стрелката отново",
@@ -410,7 +390,6 @@ TRADUCTIONS = {
 		"Discord App Access: неуспешно изтегляне",
 		"Discord App Access: проверка за обновления в GitHub",
 		"Проверка за обновления",
-		"Улеснява използването на приложението Discord с NVDA: менютата се четат изцяло, бутоните за камера, споделяне на екрана и активност имат имена, режим на фокус в списъка със сървъри. NVDA+alt+m: връщане към последната опция от менюто. NVDA+alt+r: запис на отчет. Проверява за нови версии в GitHub и пита преди инсталиране.",
 	],
 	"ja": [
 		"メニュー、矢印キーをもう一度押してください",
@@ -428,7 +407,6 @@ TRADUCTIONS = {
 		"Discord App Access: ダウンロードに失敗しました",
 		"Discord App Access: GitHub で更新を確認",
 		"更新を確認しています",
-		"NVDA で Discord アプリを使いやすくします。メニューを最後まで読み上げ、カメラ、画面共有、アクティビティのボタンに名前を付け、サーバー一覧ではフォーカスモードにします。NVDA+alt+m: 最後のメニュー項目に戻る。NVDA+alt+r: レポートを書き込む。GitHub で新しいバージョンを確認し、インストール前に確認します。",
 	],
 	"ko": [
 		"메뉴, 화살표를 다시 누르세요",
@@ -446,7 +424,6 @@ TRADUCTIONS = {
 		"Discord App Access: 다운로드 실패",
 		"Discord App Access: GitHub에서 업데이트 확인",
 		"업데이트 확인 중",
-		"NVDA로 Discord 앱을 더 쉽게 사용할 수 있게 합니다. 메뉴를 끝까지 읽고, 카메라, 화면 공유, 활동 버튼에 이름을 붙이며, 서버 목록에서는 포커스 모드로 전환합니다. NVDA+alt+m: 마지막 메뉴 항목으로 돌아가기. NVDA+alt+r: 보고서 작성. GitHub에서 새 버전을 확인하고 설치 전에 묻습니다.",
 	],
 	"zh_CN": [
 		"菜单，请再按一次方向键",
@@ -464,7 +441,6 @@ TRADUCTIONS = {
 		"Discord App Access：下载失败",
 		"Discord App Access：在 GitHub 上检查更新",
 		"正在检查更新",
-		"让 Discord 应用更易于配合 NVDA 使用：完整朗读菜单，为摄像头、屏幕共享和活动按钮命名，在服务器列表中切换到焦点模式。NVDA+alt+m：返回上一个菜单项。NVDA+alt+r：写入报告。在 GitHub 上检查新版本，安装前会先询问。",
 	],
 	"zh_TW": [
 		"選單，請再按一次方向鍵",
@@ -482,7 +458,6 @@ TRADUCTIONS = {
 		"Discord App Access：下載失敗",
 		"Discord App Access：在 GitHub 上檢查更新",
 		"正在檢查更新",
-		"讓 Discord 應用程式更容易搭配 NVDA 使用：完整讀出選單，為攝影機、螢幕分享和活動按鈕命名，在伺服器清單中切換到焦點模式。NVDA+alt+m：返回上一個選單項目。NVDA+alt+r：寫入報告。在 GitHub 上檢查新版本，安裝前會先詢問。",
 	],
 	"vi": [
 		"Menu, hãy nhấn lại phím mũi tên",
@@ -500,7 +475,6 @@ TRADUCTIONS = {
 		"Discord App Access: tải xuống thất bại",
 		"Discord App Access: kiểm tra cập nhật trên GitHub",
 		"Đang kiểm tra cập nhật",
-		"Giúp ứng dụng Discord dễ dùng hơn với NVDA: đọc đầy đủ các menu, đặt tên cho nút camera, chia sẻ màn hình và hoạt động, chế độ tương tác trong danh sách máy chủ. NVDA+alt+m: quay lại tùy chọn menu cuối cùng. NVDA+alt+r: ghi báo cáo. Kiểm tra phiên bản mới trên GitHub và hỏi trước khi cài đặt.",
 	],
 	"th": [
 		"เมนู กดลูกศรอีกครั้ง",
@@ -518,7 +492,6 @@ TRADUCTIONS = {
 		"Discord App Access: ดาวน์โหลดไม่สำเร็จ",
 		"Discord App Access: ตรวจหาการอัปเดตบน GitHub",
 		"กำลังตรวจหาการอัปเดต",
-		"ทำให้แอป Discord ใช้งานกับ NVDA ได้ง่ายขึ้น: อ่านเมนูครบถ้วน ตั้งชื่อปุ่มกล้อง แชร์หน้าจอ และกิจกรรม ใช้โหมดโฟกัสในรายการเซิร์ฟเวอร์ NVDA+alt+m: กลับไปยังตัวเลือกเมนูล่าสุด NVDA+alt+r: เขียนรายงาน ตรวจหารุ่นใหม่บน GitHub และถามก่อนติดตั้ง",
 	],
 	"hi": [
 		"मेनू, तीर कुंजी फिर से दबाएँ",
@@ -536,7 +509,6 @@ TRADUCTIONS = {
 		"Discord App Access: डाउनलोड विफल",
 		"Discord App Access: GitHub पर अपडेट जाँचें",
 		"अपडेट की जाँच हो रही है",
-		"NVDA के साथ Discord ऐप को उपयोग में आसान बनाता है: मेनू पूरे पढ़े जाते हैं, कैमरा, स्क्रीन साझा करने और गतिविधि के बटनों को नाम मिलते हैं, सर्वर सूची में फ़ोकस मोड। NVDA+alt+m: अंतिम मेनू विकल्प पर लौटें। NVDA+alt+r: रिपोर्ट लिखें। GitHub पर नए संस्करण जाँचता है और स्थापित करने से पहले पूछता है।",
 	],
 	"id": [
 		"Menu, tekan panah lagi",
@@ -554,10 +526,283 @@ TRADUCTIONS = {
 		"Discord App Access: unduhan gagal",
 		"Discord App Access: periksa pembaruan di GitHub",
 		"Memeriksa pembaruan",
-		"Membuat aplikasi Discord lebih mudah digunakan dengan NVDA: menu dibaca lengkap, tombol kamera, berbagi layar, dan aktivitas diberi nama, mode fokus di daftar server. NVDA+alt+m: kembali ke opsi menu terakhir. NVDA+alt+r: tulis laporan. Memeriksa versi baru di GitHub dan bertanya sebelum memasangnya.",
 	],
 }
 
+# Description de l'extension dans le gestionnaire et l'Add-on Store (« en » : manifest.ini de base).
+# Elle doit dire exactement ce que fait l'extension, dans chaque langue.
+DESCRIPTIONS = {
+	"en": """Makes the Discord desktop app easier to use with NVDA, in every Discord language.
+- Context menus (Applications key on a person, a channel or a message): each option is read in full, and an option that opens a submenu is announced as such.
+- User volume in a menu: left and right arrows adjust it, up and down arrows move to the other options.
+- If Discord drops the focus on the page while a menu is open, the focus goes back to the last option (NVDA+alt+m does it by hand).
+- The camera, screen share and activity buttons say what they do.
+- The server list switches to focus mode by itself: one server per line.
+- NVDA+alt+r: writes a report on the current element, to help fix a problem.
+- Once a day, looks for a new version on GitHub and asks: install now, tomorrow or in 7 days (not when installed from the Add-on Store).
+- Works alongside the Discord Message Hotkeys add-on.""",
+	"fr": """Rend l'application Discord plus facile à utiliser avec NVDA, dans toutes les langues de Discord.
+- Menus contextuels (touche Applications sur une personne, un salon ou un message) : chaque option est lue en entier, et une option qui ouvre un sous-menu est annoncée comme telle.
+- Volume d'un utilisateur dans un menu : gauche et droite le règlent, haut et bas passent aux autres options.
+- Si Discord lâche le focus sur la page alors qu'un menu est ouvert, le focus revient sur la dernière option (NVDA+alt+m le fait à la main).
+- Les boutons caméra, partage d'écran et activité disent ce qu'ils font.
+- La liste des serveurs passe d'elle-même en mode formulaire : un serveur par ligne.
+- NVDA+alt+r : écrit un rapport sur l'élément en cours, pour aider à corriger un problème.
+- Une fois par jour, cherche une nouvelle version sur GitHub et demande : installer maintenant, demain ou dans 7 jours (pas si l'extension vient de l'Add-on Store).
+- Fonctionne avec l'extension Discord Message Hotkeys.""",
+	"de": """Macht die Discord-Desktop-App mit NVDA leichter bedienbar, in jeder Sprache von Discord.
+- Kontextmenüs (Kontextmenütaste auf einer Person, einem Kanal oder einer Nachricht): jede Option wird vollständig vorgelesen, und eine Option, die ein Untermenü öffnet, wird als solche angesagt.
+- Benutzerlautstärke in einem Menü: Pfeil links und rechts stellen sie ein, Pfeil hoch und runter wechseln zu den anderen Optionen.
+- Wenn Discord den Fokus auf die Seite fallen lässt, während ein Menü offen ist, kehrt der Fokus zur letzten Option zurück (NVDA+Alt+M tut dies von Hand).
+- Die Schaltflächen für Kamera, Bildschirmübertragung und Aktivität sagen, was sie tun.
+- Die Serverliste wechselt von selbst in den Fokusmodus: ein Server pro Zeile.
+- NVDA+Alt+R: schreibt einen Bericht über das aktuelle Element, um ein Problem beheben zu helfen.
+- Sucht einmal am Tag auf GitHub nach einer neuen Version und fragt: jetzt installieren, morgen oder in 7 Tagen (nicht bei Installation aus dem Add-on-Store).
+- Funktioniert zusammen mit der Erweiterung Discord Message Hotkeys.""",
+	"es": """Hace que la aplicación de escritorio de Discord sea más fácil de usar con NVDA, en todos los idiomas de Discord.
+- Menús contextuales (tecla Aplicaciones sobre una persona, un canal o un mensaje): cada opción se lee completa, y una opción que abre un submenú se anuncia como tal.
+- Volumen de un usuario en un menú: las flechas izquierda y derecha lo ajustan, arriba y abajo pasan a las demás opciones.
+- Si Discord deja el foco en la página mientras un menú está abierto, el foco vuelve a la última opción (NVDA+alt+m lo hace a mano).
+- Los botones de cámara, compartir pantalla y actividad dicen lo que hacen.
+- La lista de servidores pasa sola a modo foco: un servidor por línea.
+- NVDA+alt+r: escribe un informe sobre el elemento actual, para ayudar a corregir un problema.
+- Una vez al día, busca una nueva versión en GitHub y pregunta: instalar ahora, mañana o en 7 días (no si se instaló desde la Tienda de complementos).
+- Funciona junto con el complemento Discord Message Hotkeys.""",
+	"pt_BR": """Torna o aplicativo de desktop do Discord mais fácil de usar com o NVDA, em todos os idiomas do Discord.
+- Menus de contexto (tecla Aplicações sobre uma pessoa, um canal ou uma mensagem): cada opção é lida por completo, e uma opção que abre um submenu é anunciada como tal.
+- Volume de um usuário em um menu: as setas esquerda e direita o ajustam, para cima e para baixo passam às outras opções.
+- Se o Discord largar o foco na página enquanto um menu está aberto, o foco volta à última opção (NVDA+alt+m faz isso manualmente).
+- Os botões de câmera, compartilhamento de tela e atividade dizem o que fazem.
+- A lista de servidores passa sozinha para o modo de foco: um servidor por linha.
+- NVDA+alt+r: grava um relatório sobre o elemento atual, para ajudar a corrigir um problema.
+- Uma vez por dia, procura uma nova versão no GitHub e pergunta: instalar agora, amanhã ou em 7 dias (não quando instalado pela Loja de complementos).
+- Funciona junto com o complemento Discord Message Hotkeys.""",
+	"it": """Rende l'app desktop di Discord più facile da usare con NVDA, in tutte le lingue di Discord.
+- Menu contestuali (tasto Applicazioni su una persona, un canale o un messaggio): ogni opzione viene letta per intero, e un'opzione che apre un sottomenu viene annunciata come tale.
+- Volume di un utente in un menu: le frecce sinistra e destra lo regolano, su e giù passano alle altre opzioni.
+- Se Discord lascia il focus sulla pagina mentre un menu è aperto, il focus torna all'ultima opzione (NVDA+alt+m lo fa a mano).
+- I pulsanti fotocamera, condivisione schermo e attività dicono cosa fanno.
+- L'elenco dei server passa da solo alla modalità focus: un server per riga.
+- NVDA+alt+r: scrive un rapporto sull'elemento corrente, per aiutare a correggere un problema.
+- Una volta al giorno cerca una nuova versione su GitHub e chiede: installa ora, domani o tra 7 giorni (non se installato dallo Store dei componenti aggiuntivi).
+- Funziona insieme al componente aggiuntivo Discord Message Hotkeys.""",
+	"nl": """Maakt de Discord-desktopapp gemakkelijker te gebruiken met NVDA, in elke taal van Discord.
+- Contextmenu's (Toepassingstoets op een persoon, een kanaal of een bericht): elke optie wordt volledig voorgelezen, en een optie die een submenu opent wordt als zodanig gemeld.
+- Gebruikersvolume in een menu: pijl links en rechts stellen het in, pijl omhoog en omlaag gaan naar de andere opties.
+- Als Discord de focus op de pagina laat vallen terwijl een menu open is, gaat de focus terug naar de laatste optie (NVDA+alt+m doet dit met de hand).
+- De knoppen voor camera, scherm delen en activiteit zeggen wat ze doen.
+- De serverlijst schakelt zelf over naar focusmodus: één server per regel.
+- NVDA+alt+r: schrijft een rapport over het huidige element, om een probleem te helpen oplossen.
+- Zoekt eenmaal per dag op GitHub naar een nieuwe versie en vraagt: nu installeren, morgen of over 7 dagen (niet bij installatie via de Add-on Store).
+- Werkt samen met de add-on Discord Message Hotkeys.""",
+	"pl": """Ułatwia korzystanie z aplikacji Discord na komputerze z NVDA, w każdym języku Discorda.
+- Menu kontekstowe (klawisz Aplikacje na osobie, kanale lub wiadomości): każda opcja jest czytana w całości, a opcja otwierająca podmenu jest tak oznajmiana.
+- Głośność użytkownika w menu: strzałki w lewo i w prawo ją zmieniają, w górę i w dół przechodzą do innych opcji.
+- Jeśli Discord upuści fokus na stronę, gdy menu jest otwarte, fokus wraca do ostatniej opcji (NVDA+alt+m robi to ręcznie).
+- Przyciski kamery, udostępniania ekranu i aktywności mówią, co robią.
+- Lista serwerów sama przełącza się w tryb formularza: jeden serwer w wierszu.
+- NVDA+alt+r: zapisuje raport o bieżącym elemencie, aby pomóc naprawić problem.
+- Raz dziennie sprawdza nową wersję na GitHub i pyta: zainstaluj teraz, jutro lub za 7 dni (nie gdy zainstalowano ze Sklepu z dodatkami).
+- Działa razem z dodatkiem Discord Message Hotkeys.""",
+	"ru": """Упрощает работу с настольным приложением Discord в NVDA, на любом языке Discord.
+- Контекстные меню (клавиша Приложения на человеке, канале или сообщении): каждый пункт читается полностью, а пункт, открывающий подменю, объявляется как подменю.
+- Громкость пользователя в меню: стрелки влево и вправо её меняют, вверх и вниз переходят к другим пунктам.
+- Если Discord сбрасывает фокус на страницу, пока меню открыто, фокус возвращается на последний пункт (NVDA+alt+m делает это вручную).
+- Кнопки камеры, демонстрации экрана и активности говорят, что они делают.
+- Список серверов сам переключается в режим редактирования: один сервер на строку.
+- NVDA+alt+r: записывает отчёт о текущем элементе, чтобы помочь исправить проблему.
+- Раз в день ищет новую версию на GitHub и спрашивает: установить сейчас, завтра или через 7 дней (не при установке из магазина дополнений).
+- Работает вместе с дополнением Discord Message Hotkeys.""",
+	"uk": """Полегшує роботу з настільною програмою Discord у NVDA, будь-якою мовою Discord.
+- Контекстні меню (клавіша Програми на людині, каналі чи повідомленні): кожен пункт читається повністю, а пункт, що відкриває підменю, оголошується як підменю.
+- Гучність користувача в меню: стрілки вліво і вправо її змінюють, вгору і вниз переходять до інших пунктів.
+- Якщо Discord скидає фокус на сторінку, поки меню відкрите, фокус повертається на останній пункт (NVDA+alt+m робить це вручну).
+- Кнопки камери, демонстрації екрана й активності кажуть, що вони роблять.
+- Список серверів сам переходить у режим редагування: один сервер на рядок.
+- NVDA+alt+r: записує звіт про поточний елемент, щоб допомогти виправити проблему.
+- Раз на день шукає нову версію на GitHub і питає: встановити зараз, завтра чи через 7 днів (не при встановленні з крамниці додатків).
+- Працює разом із додатком Discord Message Hotkeys.""",
+	"tr": """Discord masaüstü uygulamasını NVDA ile, Discord'un tüm dillerinde daha kolay kullanılır hale getirir.
+- Bağlam menüleri (bir kişi, kanal veya mesaj üzerinde Uygulama tuşu): her seçenek tam olarak okunur ve alt menü açan bir seçenek bu şekilde bildirilir.
+- Bir menüdeki kullanıcı ses düzeyi: sol ve sağ ok ayarlar, yukarı ve aşağı ok diğer seçeneklere geçer.
+- Bir menü açıkken Discord odağı sayfaya bırakırsa, odak son seçeneğe döner (NVDA+alt+m bunu elle yapar).
+- Kamera, ekran paylaşımı ve etkinlik düğmeleri ne yaptıklarını söyler.
+- Sunucu listesi kendiliğinden odak kipine geçer: her satırda bir sunucu.
+- NVDA+alt+r: bir sorunu düzeltmeye yardım etmek için geçerli öğe hakkında rapor yazar.
+- Günde bir kez GitHub'da yeni sürüm arar ve sorar: şimdi yükle, yarın veya 7 gün sonra (Eklenti Mağazası'ndan yüklendiğinde değil).
+- Discord Message Hotkeys eklentisiyle birlikte çalışır.""",
+	"cs": """Usnadňuje používání desktopové aplikace Discord s NVDA, ve všech jazycích Discordu.
+- Místní nabídky (klávesa Aplikace na osobě, kanálu nebo zprávě): každá položka se přečte celá a položka, která otevírá podnabídku, je tak ohlášena.
+- Hlasitost uživatele v nabídce: šipky vlevo a vpravo ji nastavují, nahoru a dolů přecházejí na další položky.
+- Pokud Discord pustí fokus na stránku, zatímco je nabídka otevřená, fokus se vrátí na poslední položku (NVDA+alt+m to udělá ručně).
+- Tlačítka kamery, sdílení obrazovky a aktivity říkají, co dělají.
+- Seznam serverů se sám přepne do režimu formuláře: jeden server na řádek.
+- NVDA+alt+r: zapíše zprávu o aktuálním prvku, aby pomohla opravit problém.
+- Jednou denně hledá novou verzi na GitHubu a zeptá se: instalovat nyní, zítra nebo za 7 dní (ne při instalaci z Obchodu s doplňky).
+- Funguje společně s doplňkem Discord Message Hotkeys.""",
+	"hu": """Megkönnyíti a Discord asztali alkalmazás használatát NVDA-val, a Discord minden nyelvén.
+- Helyi menük (Alkalmazás billentyű egy személyen, csatornán vagy üzeneten): minden menüpont teljesen felolvasásra kerül, az almenüt nyitó menüpont pedig almenüként jelenik meg.
+- Felhasználó hangereje egy menüben: a bal és jobb nyíl állítja, a fel és le nyíl a többi menüpontra lép.
+- Ha a Discord a lapra ejti a fókuszt, miközben egy menü nyitva van, a fókusz visszatér az utolsó menüpontra (NVDA+alt+m kézzel teszi ezt).
+- A kamera, képernyőmegosztás és tevékenység gombok megmondják, mit csinálnak.
+- A szerverlista magától fókusz módba vált: soronként egy szerver.
+- NVDA+alt+r: jelentést ír az aktuális elemről, hogy segítsen egy hiba javításában.
+- Naponta egyszer új verziót keres a GitHubon, és megkérdezi: telepítés most, holnap vagy 7 nap múlva (nem, ha a Kiegészítőboltból lett telepítve).
+- Együttműködik a Discord Message Hotkeys kiegészítővel.""",
+	"ro": """Face aplicația desktop Discord mai ușor de folosit cu NVDA, în toate limbile Discord.
+- Meniuri contextuale (tasta Aplicații pe o persoană, un canal sau un mesaj): fiecare opțiune este citită complet, iar o opțiune care deschide un submeniu este anunțată ca atare.
+- Volumul unui utilizator într-un meniu: săgețile stânga și dreapta îl reglează, sus și jos trec la celelalte opțiuni.
+- Dacă Discord lasă focusul pe pagină cât timp un meniu este deschis, focusul revine la ultima opțiune (NVDA+alt+m face asta manual).
+- Butoanele de cameră, partajare ecran și activitate spun ce fac.
+- Lista de servere trece singură în modul focus: un server pe linie.
+- NVDA+alt+r: scrie un raport despre elementul curent, pentru a ajuta la corectarea unei probleme.
+- O dată pe zi caută o versiune nouă pe GitHub și întreabă: instalează acum, mâine sau peste 7 zile (nu când a fost instalat din Magazinul de suplimente).
+- Funcționează împreună cu suplimentul Discord Message Hotkeys.""",
+	"fi": """Helpottaa Discordin työpöytäsovelluksen käyttöä NVDA:lla, kaikilla Discordin kielillä.
+- Pikavalikot (Sovellusnäppäin henkilön, kanavan tai viestin kohdalla): jokainen vaihtoehto luetaan kokonaan, ja alivalikon avaava vaihtoehto ilmoitetaan alivalikkona.
+- Käyttäjän äänenvoimakkuus valikossa: vasen ja oikea nuoli säätävät sitä, ylä- ja alanuoli siirtyvät muihin vaihtoehtoihin.
+- Jos Discord pudottaa kohdistuksen sivulle valikon ollessa auki, kohdistus palaa viimeiseen vaihtoehtoon (NVDA+alt+m tekee sen käsin).
+- Kameran, näytön jaon ja aktiviteetin painikkeet kertovat, mitä ne tekevät.
+- Palvelinluettelo siirtyy itsestään vuorovaikutustilaan: yksi palvelin riviä kohti.
+- NVDA+alt+r: kirjoittaa raportin nykyisestä elementistä ongelman korjaamisen avuksi.
+- Etsii kerran päivässä uutta versiota GitHubista ja kysyy: asenna nyt, huomenna vai 7 päivän päästä (ei, jos asennettu lisäosakaupasta).
+- Toimii yhdessä Discord Message Hotkeys -lisäosan kanssa.""",
+	"sv": """Gör Discords skrivbordsapp lättare att använda med NVDA, på alla Discords språk.
+- Snabbmenyer (Programtangenten på en person, en kanal eller ett meddelande): varje alternativ läses i sin helhet, och ett alternativ som öppnar en undermeny meddelas som sådant.
+- Användarvolym i en meny: vänster- och högerpil justerar den, upp- och nedpil går till de andra alternativen.
+- Om Discord släpper fokus på sidan medan en meny är öppen, går fokus tillbaka till det senaste alternativet (NVDA+alt+m gör det för hand).
+- Knapparna för kamera, skärmdelning och aktivitet säger vad de gör.
+- Serverlistan går själv över till fokusläge: en server per rad.
+- NVDA+alt+r: skriver en rapport om det aktuella elementet, för att hjälpa till att rätta ett problem.
+- Söker en gång om dagen efter en ny version på GitHub och frågar: installera nu, i morgon eller om 7 dagar (inte när tillägget installerats från tilläggsbutiken).
+- Fungerar tillsammans med tillägget Discord Message Hotkeys.""",
+	"da": """Gør Discords skrivebordsapp lettere at bruge med NVDA, på alle Discords sprog.
+- Genvejsmenuer (Programtasten på en person, en kanal eller en besked): hver indstilling læses helt, og en indstilling, der åbner en undermenu, annonceres som sådan.
+- Brugerlydstyrke i en menu: venstre og højre pil justerer den, op og ned pil går til de andre indstillinger.
+- Hvis Discord taber fokus på siden, mens en menu er åben, går fokus tilbage til den sidste indstilling (NVDA+alt+m gør det manuelt).
+- Knapperne til kamera, skærmdeling og aktivitet siger, hvad de gør.
+- Serverlisten skifter selv til fokustilstand: én server pr. linje.
+- NVDA+alt+r: skriver en rapport om det aktuelle element for at hjælpe med at rette et problem.
+- Søger en gang om dagen efter en ny version på GitHub og spørger: installer nu, i morgen eller om 7 dage (ikke når tilføjelsen er installeret fra tilføjelsesbutikken).
+- Virker sammen med tilføjelsen Discord Message Hotkeys.""",
+	"nb_NO": """Gjør Discords skrivebordsapp enklere å bruke med NVDA, på alle Discords språk.
+- Hurtigmenyer (Programtasten på en person, en kanal eller en melding): hvert valg leses i sin helhet, og et valg som åpner en undermeny annonseres som det.
+- Brukervolum i en meny: venstre og høyre pil justerer det, opp og ned pil går til de andre valgene.
+- Hvis Discord slipper fokus på siden mens en meny er åpen, går fokus tilbake til det siste valget (NVDA+alt+m gjør det for hånd).
+- Knappene for kamera, skjermdeling og aktivitet sier hva de gjør.
+- Serverlisten går selv over i fokusmodus: én server per linje.
+- NVDA+alt+r: skriver en rapport om gjeldende element, for å hjelpe til med å rette et problem.
+- Ser én gang om dagen etter en ny versjon på GitHub og spør: installer nå, i morgen eller om 7 dager (ikke når tillegget er installert fra tilleggsbutikken).
+- Fungerer sammen med tillegget Discord Message Hotkeys.""",
+	"hr": """Olakšava korištenje Discordove aplikacije za računalo uz NVDA, na svim jezicima Discorda.
+- Kontekstni izbornici (tipka Aplikacije na osobi, kanalu ili poruci): svaka se opcija čita u cijelosti, a opcija koja otvara podizbornik najavljuje se kao takva.
+- Glasnoća korisnika u izborniku: strelice lijevo i desno je podešavaju, gore i dolje prelaze na druge opcije.
+- Ako Discord ispusti fokus na stranicu dok je izbornik otvoren, fokus se vraća na posljednju opciju (NVDA+alt+m to radi ručno).
+- Gumbi za kameru, dijeljenje zaslona i aktivnost govore što rade.
+- Popis poslužitelja sam prelazi u način fokusa: jedan poslužitelj po retku.
+- NVDA+alt+r: zapisuje izvještaj o trenutnom elementu, kako bi pomogao ispraviti problem.
+- Jednom dnevno traži novu verziju na GitHubu i pita: instaliraj sada, sutra ili za 7 dana (ne kada je instaliran iz Trgovine dodataka).
+- Radi zajedno s dodatkom Discord Message Hotkeys.""",
+	"lt": """Palengvina Discord kompiuterio programos naudojimą su NVDA, visomis Discord kalbomis.
+- Kontekstiniai meniu (Programų klavišas ant asmens, kanalo ar žinutės): kiekviena parinktis perskaitoma visa, o parinktis, atverianti pomeniu, taip ir pranešama.
+- Naudotojo garsumas meniu: rodyklės kairėn ir dešinėn jį reguliuoja, aukštyn ir žemyn pereina prie kitų parinkčių.
+- Jei Discord numeta židinį ant puslapio, kol meniu atvertas, židinys grįžta į paskutinę parinktį (NVDA+alt+m tai padaro rankiniu būdu).
+- Kameros, ekrano bendrinimo ir veiklos mygtukai pasako, ką jie daro.
+- Serverių sąrašas pats persijungia į formų veikseną: vienas serveris eilutėje.
+- NVDA+alt+r: įrašo ataskaitą apie dabartinį elementą, kad padėtų ištaisyti problemą.
+- Kartą per dieną ieško naujos versijos GitHub ir klausia: įdiegti dabar, rytoj ar po 7 dienų (ne, jei įdiegta iš priedų parduotuvės).
+- Veikia kartu su priedu Discord Message Hotkeys.""",
+	"el": """Κάνει την εφαρμογή υπολογιστή του Discord πιο εύχρηστη με το NVDA, σε όλες τις γλώσσες του Discord.
+- Μενού περιβάλλοντος (πλήκτρο Εφαρμογών σε ένα άτομο, ένα κανάλι ή ένα μήνυμα): κάθε επιλογή διαβάζεται ολόκληρη, και μια επιλογή που ανοίγει υπομενού ανακοινώνεται ως τέτοια.
+- Ένταση χρήστη σε μενού: τα βέλη αριστερά και δεξιά τη ρυθμίζουν, πάνω και κάτω πηγαίνουν στις άλλες επιλογές.
+- Αν το Discord αφήσει την εστίαση στη σελίδα ενώ ένα μενού είναι ανοιχτό, η εστίαση επιστρέφει στην τελευταία επιλογή (το NVDA+alt+m το κάνει χειροκίνητα).
+- Τα κουμπιά κάμερας, κοινής χρήσης οθόνης και δραστηριότητας λένε τι κάνουν.
+- Η λίστα διακομιστών περνά μόνη της σε λειτουργία εστίασης: ένας διακομιστής ανά γραμμή.
+- NVDA+alt+r: γράφει μια αναφορά για το τρέχον στοιχείο, για να βοηθήσει στη διόρθωση ενός προβλήματος.
+- Μία φορά την ημέρα ψάχνει για νέα έκδοση στο GitHub και ρωτά: εγκατάσταση τώρα, αύριο ή σε 7 ημέρες (όχι όταν εγκαταστάθηκε από το Κατάστημα πρόσθετων).
+- Λειτουργεί μαζί με το πρόσθετο Discord Message Hotkeys.""",
+	"bg": """Улеснява използването на настолното приложение Discord с NVDA, на всички езици на Discord.
+- Контекстни менюта (клавиш Приложения върху човек, канал или съобщение): всяка опция се прочита изцяло, а опция, която отваря подменю, се обявява като такава.
+- Сила на звука на потребител в меню: стрелките наляво и надясно я настройват, нагоре и надолу преминават към другите опции.
+- Ако Discord изпусне фокуса върху страницата, докато меню е отворено, фокусът се връща на последната опция (NVDA+alt+m го прави ръчно).
+- Бутоните за камера, споделяне на екрана и активност казват какво правят.
+- Списъкът със сървъри сам минава в режим на фокус: един сървър на ред.
+- NVDA+alt+r: записва отчет за текущия елемент, за да помогне за отстраняване на проблем.
+- Веднъж на ден търси нова версия в GitHub и пита: инсталиране сега, утре или след 7 дни (не и при инсталиране от магазина за добавки).
+- Работи заедно с добавката Discord Message Hotkeys.""",
+	"ja": """NVDA で Discord デスクトップアプリを使いやすくします。Discord のすべての言語で動作します。
+- コンテキストメニュー (人、チャンネル、メッセージの上でアプリケーションキー): 各項目を最後まで読み上げ、サブメニューを開く項目はサブメニューとして伝えます。
+- メニュー内のユーザー音量: 左右の矢印で調整し、上下の矢印でほかの項目に移動します。
+- メニューが開いたまま Discord がフォーカスをページに落とした場合、フォーカスは最後の項目に戻ります (NVDA+alt+m で手動でも戻せます)。
+- カメラ、画面共有、アクティビティのボタンが何をするかを読み上げます。
+- サーバー一覧では自動的にフォーカスモードになり、1 行に 1 つのサーバーが表示されます。
+- NVDA+alt+r: 問題の修正に役立つよう、現在の要素のレポートを書き込みます。
+- 1 日に 1 回 GitHub で新しいバージョンを確認し、今すぐインストール、明日、7 日後のどれにするかを尋ねます (アドオンストアからインストールした場合は除く)。
+- Discord Message Hotkeys アドオンと一緒に動作します。""",
+	"ko": """NVDA로 Discord 데스크톱 앱을 더 쉽게 사용할 수 있게 합니다. Discord의 모든 언어에서 작동합니다.
+- 컨텍스트 메뉴 (사람, 채널 또는 메시지에서 애플리케이션 키): 각 항목을 끝까지 읽고, 하위 메뉴를 여는 항목은 하위 메뉴로 알립니다.
+- 메뉴의 사용자 볼륨: 왼쪽과 오른쪽 화살표로 조절하고, 위와 아래 화살표로 다른 항목으로 이동합니다.
+- 메뉴가 열린 상태에서 Discord가 포커스를 페이지로 놓치면, 포커스가 마지막 항목으로 돌아갑니다 (NVDA+alt+m으로 직접 할 수도 있습니다).
+- 카메라, 화면 공유, 활동 버튼이 무슨 일을 하는지 알려 줍니다.
+- 서버 목록은 자동으로 포커스 모드로 바뀌어 한 줄에 서버 하나씩 표시됩니다.
+- NVDA+alt+r: 문제 해결에 도움이 되도록 현재 요소에 대한 보고서를 작성합니다.
+- 하루에 한 번 GitHub에서 새 버전을 확인하고 지금 설치, 내일, 7일 후 중에서 묻습니다 (추가 기능 스토어에서 설치한 경우 제외).
+- Discord Message Hotkeys 추가 기능과 함께 작동합니다.""",
+	"zh_CN": """让 Discord 桌面应用更易于配合 NVDA 使用，支持 Discord 的所有语言。
+- 上下文菜单（在用户、频道或消息上按应用程序键）：完整朗读每个选项，打开子菜单的选项会报告为子菜单。
+- 菜单中的用户音量：左右方向键调节音量，上下方向键移到其他选项。
+- 如果菜单打开时 Discord 把焦点丢到页面上，焦点会回到最后一个选项（也可用 NVDA+alt+m 手动返回）。
+- 摄像头、屏幕共享和活动按钮会说明自己的作用。
+- 服务器列表会自动切换到焦点模式：每行一个服务器。
+- NVDA+alt+r：写入当前元素的报告，帮助修复问题。
+- 每天在 GitHub 上检查一次新版本并询问：立即安装、明天或 7 天后（从插件商店安装时不检查）。
+- 可与 Discord Message Hotkeys 插件同时使用。""",
+	"zh_TW": """讓 Discord 桌面應用程式更容易搭配 NVDA 使用，支援 Discord 的所有語言。
+- 快顯功能表（在使用者、頻道或訊息上按應用程式鍵）：完整讀出每個選項，開啟子選單的選項會報讀為子選單。
+- 功能表中的使用者音量：左右方向鍵調整音量，上下方向鍵移到其他選項。
+- 如果功能表開啟時 Discord 把焦點丟到頁面上，焦點會回到最後一個選項（也可用 NVDA+alt+m 手動返回）。
+- 攝影機、螢幕分享和活動按鈕會說明自己的作用。
+- 伺服器清單會自動切換到焦點模式：每行一個伺服器。
+- NVDA+alt+r：寫入目前元素的報告，協助修正問題。
+- 每天在 GitHub 上檢查一次新版本並詢問：立即安裝、明天或 7 天後（從附加元件商店安裝時不檢查）。
+- 可與 Discord Message Hotkeys 附加元件一起使用。""",
+	"vi": """Giúp ứng dụng Discord trên máy tính dễ dùng hơn với NVDA, ở mọi ngôn ngữ của Discord.
+- Menu ngữ cảnh (phím Ứng dụng trên một người, một kênh hoặc một tin nhắn): mỗi tùy chọn được đọc đầy đủ, và tùy chọn mở menu con được thông báo là menu con.
+- Âm lượng người dùng trong menu: mũi tên trái và phải điều chỉnh, mũi tên lên và xuống chuyển sang các tùy chọn khác.
+- Nếu Discord thả tiêu điểm vào trang khi menu đang mở, tiêu điểm sẽ quay lại tùy chọn cuối cùng (NVDA+alt+m làm việc này thủ công).
+- Các nút camera, chia sẻ màn hình và hoạt động cho biết chúng làm gì.
+- Danh sách máy chủ tự chuyển sang chế độ tương tác: mỗi dòng một máy chủ.
+- NVDA+alt+r: ghi báo cáo về phần tử hiện tại, để giúp sửa lỗi.
+- Mỗi ngày một lần, tìm phiên bản mới trên GitHub và hỏi: cài ngay, ngày mai hoặc sau 7 ngày (không áp dụng khi cài từ Cửa hàng add-on).
+- Hoạt động cùng với add-on Discord Message Hotkeys.""",
+	"th": """ทำให้แอป Discord บนเดสก์ท็อปใช้งานกับ NVDA ได้ง่ายขึ้น ในทุกภาษาของ Discord
+- เมนูบริบท (ปุ่มแอปพลิเคชันบนบุคคล ช่อง หรือข้อความ): อ่านแต่ละตัวเลือกครบถ้วน และตัวเลือกที่เปิดเมนูย่อยจะแจ้งว่าเป็นเมนูย่อย
+- ระดับเสียงของผู้ใช้ในเมนู: ลูกศรซ้ายและขวาใช้ปรับ ลูกศรขึ้นและลงใช้ไปยังตัวเลือกอื่น
+- หาก Discord ทิ้งโฟกัสไว้ที่หน้าเว็บขณะที่เมนูยังเปิดอยู่ โฟกัสจะกลับไปที่ตัวเลือกล่าสุด (NVDA+alt+m ทำได้ด้วยตนเอง)
+- ปุ่มกล้อง แชร์หน้าจอ และกิจกรรม จะบอกว่าทำอะไร
+- รายการเซิร์ฟเวอร์จะเปลี่ยนเป็นโหมดโฟกัสเอง: หนึ่งเซิร์ฟเวอร์ต่อหนึ่งบรรทัด
+- NVDA+alt+r: เขียนรายงานเกี่ยวกับองค์ประกอบปัจจุบัน เพื่อช่วยแก้ปัญหา
+- วันละครั้ง จะตรวจหารุ่นใหม่บน GitHub และถามว่า ติดตั้งทันที พรุ่งนี้ หรืออีก 7 วัน (ยกเว้นเมื่อติดตั้งจากร้านค้าส่วนเสริม)
+- ทำงานร่วมกับส่วนเสริม Discord Message Hotkeys ได้""",
+	"hi": """NVDA के साथ Discord डेस्कटॉप ऐप को उपयोग में आसान बनाता है, Discord की हर भाषा में।
+- संदर्भ मेनू (किसी व्यक्ति, चैनल या संदेश पर एप्लिकेशन कुंजी): हर विकल्प पूरा पढ़ा जाता है, और उप-मेनू खोलने वाला विकल्प उप-मेनू के रूप में बताया जाता है।
+- मेनू में उपयोगकर्ता की आवाज़: बाएँ और दाएँ तीर उसे बदलते हैं, ऊपर और नीचे तीर दूसरे विकल्पों पर जाते हैं।
+- अगर मेनू खुला रहते Discord फ़ोकस को पेज पर छोड़ देता है, तो फ़ोकस अंतिम विकल्प पर लौट आता है (NVDA+alt+m यह हाथ से करता है)।
+- कैमरा, स्क्रीन साझा करने और गतिविधि के बटन बताते हैं कि वे क्या करते हैं।
+- सर्वर सूची अपने आप फ़ोकस मोड में चली जाती है: हर पंक्ति में एक सर्वर।
+- NVDA+alt+r: किसी समस्या को ठीक करने में मदद के लिए वर्तमान तत्व की रिपोर्ट लिखता है।
+- दिन में एक बार GitHub पर नया संस्करण खोजता है और पूछता है: अभी स्थापित करें, कल या 7 दिन बाद (ऐड-ऑन स्टोर से स्थापित होने पर नहीं)।
+- Discord Message Hotkeys ऐड-ऑन के साथ काम करता है।""",
+	"id": """Membuat aplikasi desktop Discord lebih mudah digunakan dengan NVDA, dalam semua bahasa Discord.
+- Menu konteks (tombol Aplikasi pada orang, saluran, atau pesan): setiap opsi dibaca lengkap, dan opsi yang membuka submenu diumumkan sebagai submenu.
+- Volume pengguna di menu: panah kiri dan kanan mengaturnya, panah atas dan bawah berpindah ke opsi lain.
+- Jika Discord menjatuhkan fokus ke halaman saat menu terbuka, fokus kembali ke opsi terakhir (NVDA+alt+m melakukannya secara manual).
+- Tombol kamera, berbagi layar, dan aktivitas menyebutkan fungsinya.
+- Daftar server beralih sendiri ke mode fokus: satu server per baris.
+- NVDA+alt+r: menulis laporan tentang elemen saat ini, untuk membantu memperbaiki masalah.
+- Sekali sehari mencari versi baru di GitHub dan bertanya: pasang sekarang, besok, atau dalam 7 hari (tidak jika dipasang dari Toko Add-on).
+- Bekerja bersama add-on Discord Message Hotkeys.""",
+}
 
 # Boutons de la boîte de mise à jour (le & marque la lettre de raccourci). Ajoutés après les phrases ci-dessus.
 BOUTONS_SOURCE = ["&Install now", "Remind me in &7 days", "&Tomorrow"]
@@ -595,9 +840,19 @@ BOUTONS = {
 
 
 def phrasesEtTextes(langue):
-	"""Les paires (source, traduction) d'une langue, sans la description du manifeste."""
-	textes = TRADUCTIONS[langue]
-	return list(zip(PHRASES, textes[:-1])) + list(zip(BOUTONS_SOURCE, BOUTONS[langue]))
+	"""Les paires (source, traduction) d'une langue."""
+	return list(zip(PHRASES, TRADUCTIONS[langue])) + list(zip(BOUTONS_SOURCE, BOUTONS[langue]))
+
+
+def ecrireManifesteDeBase():
+	"""La description anglaise de extension/manifest.ini est celle de DESCRIPTIONS["en"]."""
+	chemin = os.path.join(ICI, "extension", "manifest.ini")
+	with open(chemin, encoding="utf-8") as f:
+		texte = f.read()
+	nouveau, n = re.subn(r'description = """.*?"""', lambda m: 'description = """%s"""' % DESCRIPTIONS["en"], texte, flags=re.S)
+	assert n == 1, "description introuvable dans manifest.ini"
+	with open(chemin, "w", encoding="utf-8", newline="\n") as f:
+		f.write(nouveau)
 
 
 def echapper(texte):
@@ -605,8 +860,9 @@ def echapper(texte):
 
 
 def ecrire():
+	ecrireManifesteDeBase()
 	for langue, textes in sorted(TRADUCTIONS.items()):
-		assert len(textes) == len(PHRASES) + 1, langue
+		assert len(textes) == len(PHRASES), langue
 		dossier = os.path.join(LOCALE, langue, "LC_MESSAGES")
 		os.makedirs(dossier, exist_ok=True)
 		lignes = [
@@ -625,7 +881,7 @@ def ecrire():
 		with open(os.path.join(dossier, "nvda.po"), "w", encoding="utf-8", newline="\n") as f:
 			f.write("\n".join(lignes))
 		with open(os.path.join(LOCALE, langue, "manifest.ini"), "w", encoding="utf-8", newline="\n") as f:
-			f.write('summary = "Discord App Access"\ndescription = """%s"""\n' % textes[-1])
+			f.write('summary = "Discord App Access"\ndescription = """%s"""\n' % DESCRIPTIONS[langue])
 
 
 def phrasesDuCode():
@@ -650,8 +906,19 @@ def verifier():
 	if set(BOUTONS) != set(TRADUCTIONS):
 		erreurs.append("langues des boutons différentes : %s" % (set(BOUTONS) ^ set(TRADUCTIONS)))
 		return erreurs
+	if set(DESCRIPTIONS) != set(TRADUCTIONS) | {"en"}:
+		erreurs.append("langues des descriptions différentes : %s" % (set(DESCRIPTIONS) ^ (set(TRADUCTIONS) | {"en"})))
+		return erreurs
+	# Chaque description garde les mêmes points que l'anglaise, et les noms qu'on ne traduit pas.
+	modele = DESCRIPTIONS["en"].split("\n")
+	for langue, texte in DESCRIPTIONS.items():
+		if len(texte.split("\n")) != len(modele):
+			erreurs.append("%s : la description n'a pas %d lignes" % (langue, len(modele)))
+		for repere in ("NVDA+alt+m", "NVDA+alt+r", "7", "GitHub", "Discord Message Hotkeys"):
+			if repere.lower() not in texte.lower():
+				erreurs.append("%s : %r manque dans la description" % (langue, repere))
 	for langue, textes in TRADUCTIONS.items():
-		if len(textes) != len(PHRASES) + 1 or len(BOUTONS[langue]) != len(BOUTONS_SOURCE):
+		if len(textes) != len(PHRASES) or len(BOUTONS[langue]) != len(BOUTONS_SOURCE):
 			erreurs.append("%s : nombre de textes" % langue)
 			continue
 		for source, traduction in phrasesEtTextes(langue):

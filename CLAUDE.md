@@ -36,3 +36,8 @@ toutes les informations, peut-être ailleurs aussi. Discord mis à jour le 10 d�
 - À chaque nouvelle version (après la release GitHub) : `python "D:\MOD access\boite a outils\nvda\formulaire_store.py" Naxedim/DiscordAppAccess --nom "Discord App Access"`
   ouvre le formulaire de l'Add-on Store prérempli ; le joueur le valide (bouton Create). Une demande créée par
   l'API serait ignorée : le robot de NV Access attend le label posé par le formulaire web.
+- 1.2.0 : cohabitation avec Discord Message Hotkeys (même `appModules/discord.py`). NVDA ne prend que le module du
+  premier dossier de `appModules.__path__` (insert(0) par extension, dossiers par ordre alphabétique : le dernier
+  gagne). Le globalPlugin met notre dossier devant, et notre AppModule hérite de celui de l'autre extension.
+  Description du manifeste : `DESCRIPTIONS` de `traductions.py`, une par langue, même nombre de points
+  que l'anglaise (vérifié) ; elle doit dire exactement ce que fait l'extension.
