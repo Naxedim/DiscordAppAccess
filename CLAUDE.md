@@ -47,3 +47,12 @@ toutes les informations, peut-être ailleurs aussi. Discord mis à jour le 10 d�
   simple) avait marché. 1.2.1 : fenêtre wx.Dialog non modale à nous (essai : aucune boîte native dans le code),
   état dans `discordAppAccess-update.json` (nvda.ini n'est écrit qu'à la sortie), étapes en log.info.
 - La 1.2.1 n'est PAS publiée sur GitHub (demande du joueur) : construite en local, à essayer d'abord.
+- Boîte de mise à jour : `gui.message.MessageDialog` de NVDA (2025.1+), montrée avec Show(), boutons CUSTOM_1..3 ;
+  la fenêtre faite main ne sert que si elle manque. Avec la fenêtre faite main, NVDA lisait le titre puis le
+  bouton, sans le texte (joueur, 13/12).
+- Essais avant publication : préversion GitHub (`gh release create vX.Y.Z --prerelease --target essais`), code
+  poussé sur la branche `essais`, master reste sur la dernière version officielle. `releases/latest` ignore les
+  préversions : ni la mise à jour automatique ni le Store ne les voient. Passer en officielle une fois validée
+  (`gh release edit vX.Y.Z --prerelease=false --latest`, puis fusionner `essais` dans master).
+- Essayer la boîte sans rien publier : copie de l'extension numérotée 1.0.9 (`discordAppAccess-essai-boite.nvda-addon`)
+  et `discordAppAccess-update.json` remis à `{"lastCheck": 0, "postponedUntil": 0}`, NVDA redémarré après.
