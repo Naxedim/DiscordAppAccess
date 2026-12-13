@@ -33,3 +33,6 @@ toutes les informations, peut-être ailleurs aussi. Discord mis à jour le 10 d�
 - 1.1.0 : recherche une fois par jour (réveil chaque heure, `lastCheck`) ; boîte à trois boutons traduits :
   Installer maintenant, Demain (Échap, redemande le lendemain), dans 7 jours (`postponedUntil`).
   Boutons dans `BOUTONS` de `traductions.py`, une lettre de raccourci distincte par bouton (vérifiée).
+- À chaque nouvelle version (après la release GitHub) : `python "D:\MOD access\boite a outils\nvda\formulaire_store.py" Naxedim/DiscordAppAccess`
+  ouvre le formulaire de l'Add-on Store prérempli ; le joueur le valide (bouton Create). Une demande créée par
+  l'API serait ignorée : le robot de NV Access attend le label posé par le formulaire web.
