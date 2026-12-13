@@ -56,3 +56,6 @@ toutes les informations, peut-être ailleurs aussi. Discord mis à jour le 10 d�
   (`gh release edit vX.Y.Z --prerelease=false --latest`, puis fusionner `essais` dans master).
 - Essayer la boîte sans rien publier : copie de l'extension numérotée 1.0.9 (`discordAppAccess-essai-boite.nvda-addon`)
   et `discordAppAccess-update.json` remis à `{"lastCheck": 0, "postponedUntil": 0}`, NVDA redémarré après.
+- 1.2.2 (préversion) : NVDA lisait le titre et le bouton de la boîte, jamais son texte. Le globalPlugin dit la
+  question dans event_gainFocus quand le focus entre dans la boîte (avant le bouton), une fois ; annonce de secours
+  après 1,5 s si le focus n'y entre pas. Recherche 5 s après le démarrage (20 s trop long pour le joueur).

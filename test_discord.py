@@ -294,6 +294,22 @@ class Essais(unittest.TestCase):
 		for interdit in ("wx.MessageDialog(", "MessageBox(", "messageBox(", "ShowModal(", "SetYesNoCancelLabels("):
 			self.assertNotIn(interdit, source)
 
+	def test_question_dite_au_focus_de_la_boite_une_seule_fois(self):
+		_module("winUser", GA_ROOT=2, getAncestor=lambda fenetre, mode: {11: 10, 21: 20}.get(fenetre, fenetre))
+		extension = maj.GlobalPlugin()
+		extension._hwndBoite, extension._question = 10, "La version v1.2.0 est disponible."
+		suite = []
+		ailleurs = types.SimpleNamespace(windowHandle=21)
+		bouton = types.SimpleNamespace(windowHandle=11)
+		extension.event_gainFocus(ailleurs, lambda: suite.append("ailleurs"))
+		self.assertNotEqual(dits[-1:], ["La version v1.2.0 est disponible."])
+		extension.event_gainFocus(bouton, lambda: suite.append("bouton"))
+		# La question passe avant que NVDA dise le bouton, et une seule fois.
+		self.assertEqual(dits[-1], "La version v1.2.0 est disponible.")
+		avant = len(dits)
+		extension.event_gainFocus(bouton, lambda: suite.append("bouton"))
+		self.assertEqual((len(dits), suite), (avant, ["ailleurs", "bouton", "bouton"]))
+
 	def test_boutons_traduits_en_francais(self):
 		self.assertEqual(FRANCAIS["Remind me in &7 days"], "Me le rappeler dans &7 jours")
 

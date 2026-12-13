@@ -28,7 +28,10 @@ DEPOT = "Naxedim/DiscordAppAccess"
 API = "https://api.github.com/repos/%s/releases/latest" % DEPOT
 # Seules les adresses de téléchargement de GitHub sont acceptées.
 PREFIXES_SURS = ("https://github.com/%s/releases/download/" % DEPOT,)
-DELAI_DEMARRAGE = 20000
+# Après le démarrage de NVDA : 5 s (20 s semblaient trop longues au joueur).
+DELAI_DEMARRAGE = 5000
+# Si le focus n'entre pas dans la boîte, on l'annonce quand même après ce délai (ms).
+SECOURS_ANNONCE = 1500
 # Tant que NVDA tourne, on regarde chaque heure si une journée est passée depuis la dernière recherche.
 DELAI_REVEIL = 60 * 60 * 1000
 JOUR = 24 * 60 * 60
@@ -201,9 +204,6 @@ class BoiteFaiteMain:
 	le 13/12/2026, NVDA s'est figé 15 s, muet, à son ouverture.)
 	"""
 
-	# Millisecondes avant d'annoncer la boîte : aucune attente, le joueur trouvait 400 ms trop long.
-	DELAI_ANNONCE = 0
-
 	def __init__(self, titre, question, auChoix):
 		import gui
 		import wx
@@ -240,18 +240,9 @@ class BoiteFaiteMain:
 		self.fenetre.Show()
 		self.fenetre.Raise()
 		self.boutons[0].SetFocus()
-		# Constaté le 13/12/2026 : NVDA ne lit pas de lui-même une fenêtre qu'il ouvre au démarrage
-		# (l'utilisateur était ailleurs). On annonce donc le titre, la question et le bouton en cours.
-		core.callLater(self.DELAI_ANNONCE, self._annoncer)
 
-	def _annoncer(self):
-		if self._fini:
-			return
-		try:
-			bouton = self.boutons[0].GetLabel().replace("&", "")
-			ui.message("%s. %s %s" % (self._titre, self._question.replace("\n", " "), bouton))
-		except Exception:
-			log.error("discordAppAccess : annonce de la boîte impossible", exc_info=True)
+	def GetHandle(self):
+		return self.fenetre.GetHandle()
 
 	def _touche(self, evt):
 		import wx
@@ -351,15 +342,51 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 		except Exception:
 			log.error("discordAppAccess : boîte de NVDA impossible, fenêtre de remplacement", exc_info=True)
 			self._boite = None
+		# La question est dite par nous, au focus du premier bouton (voir event_gainFocus).
+		self._question = question.replace("\n", " ")
 		if self._boite is None:
 			self._boite = BoiteFaiteMain(titre, question, auChoix)
+			self._hwndBoite = self._boite.GetHandle()
 			self._boite.montrer()
 			log.info("discordAppAccess : boîte de mise à jour ouverte (fenêtre de remplacement)")
 		else:
+			self._hwndBoite = self._boite.GetHandle()
 			log.info("discordAppAccess : boîte de mise à jour de NVDA ouverte")
+		core.callLater(SECOURS_ANNONCE, self._annonceDeSecours, titre)
+
+	# Constaté le 13/12/2026 : NVDA lit le titre de la boîte puis le bouton, jamais son texte (ni la version).
+	# On dit donc la question nous-mêmes au moment où le focus entre dans la boîte : titre, question, bouton.
+	_hwndBoite = None
+	_question = None
+
+	def _estDansLaBoite(self, obj):
+		if not self._hwndBoite:
+			return False
+		try:
+			import winUser
+
+			fenetre = obj.windowHandle
+			return bool(fenetre) and winUser.getAncestor(fenetre, winUser.GA_ROOT) == self._hwndBoite
+		except Exception:
+			return False
+
+	def event_gainFocus(self, obj, nextHandler):
+		if self._question and self._estDansLaBoite(obj):
+			question, self._question = self._question, None
+			ui.message(question)
+		nextHandler()
+
+	def _annonceDeSecours(self, titre):
+		"""Si le focus n'est jamais entré dans la boîte, on dit tout de même titre et question."""
+		if self._question and self._boite is not None:
+			question, self._question = self._question, None
+			log.info("discordAppAccess : focus absent de la boîte, annonce de secours")
+			ui.message("%s. %s" % (titre, question))
 
 	def _repondre(self, reponse, version, adresse):
 		self._boite = None
+		self._hwndBoite = None
+		self._question = None
 		log.info("discordAppAccess : réponse à la mise à jour %s : %s" % (version, reponse))
 		report = apresLaReponse(reponse, time.time())
 		if report is not None:
