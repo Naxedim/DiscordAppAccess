@@ -46,7 +46,8 @@ toutes les informations, peut-être ailleurs aussi. Discord mis à jour le 10 d�
   TaskDialog native, sa boucle ne traite pas les wx.CallAfter dont dépend le cœur de NVDA. La 1.0.0 (Oui/Non
   simple) avait marché. 1.2.1 : fenêtre wx.Dialog non modale à nous (essai : aucune boîte native dans le code),
   état dans `discordAppAccess-update.json` (nvda.ini n'est écrit qu'à la sortie), étapes en log.info.
-- La 1.2.1 n'est PAS publiée sur GitHub (demande du joueur) : construite en local, à essayer d'abord.
+- 1.2.1 officielle le 13/12 après essai du joueur (GitHub latest). Store : demande 1.2.1 =
+  addon-datastore#13787 ; message posté sur #13782 (1.2.0) disant que la 1.2.1 la remplace.
 - Boîte de mise à jour : `gui.message.MessageDialog` de NVDA (2025.1+), montrée avec Show(), boutons CUSTOM_1..3 ;
   la fenêtre faite main ne sert que si elle manque. Avec la fenêtre faite main, NVDA lisait le titre puis le
   bouton, sans le texte (joueur, 13/12).
