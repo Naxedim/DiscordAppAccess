@@ -162,8 +162,40 @@ def _priorite():
 _priorite()
 
 
-class BoiteMiseAJour:
-	"""Fenêtre wx ordinaire, non modale : jamais de boîte native de Windows, qui fige NVDA.
+def boiteDeNVDA(titre, question, auChoix):
+	"""La boîte de message de NVDA lui-même (gui.message.MessageDialog, NVDA 2025.1 et plus), non modale.
+
+	NVDA la lit comme ses propres boîtes : titre, texte, puis bouton. Rend None si elle n'existe pas.
+	"""
+	try:
+		import gui
+		from gui.message import DialogType, MessageDialog, ReturnCode
+	except ImportError:
+		return None
+	fini = []
+
+	def choisir(reponse):
+		if fini:
+			return
+		fini.append(reponse)
+		gui.mainFrame.postPopup()
+		auChoix(reponse)
+
+	boite = MessageDialog(gui.mainFrame, question, titre, DialogType.STANDARD, buttons=None)
+	# Translators: button of the update dialog.
+	boite.addButton(ReturnCode.CUSTOM_1, _("&Install now"), callback=lambda p: choisir(INSTALLER), defaultFocus=True)
+	# Translators: button of the update dialog (also Escape): ask again tomorrow.
+	boite.addButton(ReturnCode.CUSTOM_2, _("&Tomorrow"), callback=lambda p: choisir(DEMAIN), fallbackAction=True)
+	# Translators: button of the update dialog: ask again in 7 days.
+	boite.addButton(ReturnCode.CUSTOM_3, _("Remind me in &7 days"), callback=lambda p: choisir(SEPT_JOURS))
+	gui.mainFrame.prePopup()
+	boite.Show()
+	return boite
+
+
+class BoiteFaiteMain:
+	"""Remplaçante si la boîte de NVDA manque. Fenêtre wx ordinaire, non modale : jamais de boîte native de
+	Windows, qui fige NVDA.
 
 	(La 1.1.0 utilisait wx.MessageDialog avec des boutons renommés, c'est-à-dire une TaskDialog de Windows :
 	le 13/12/2026, NVDA s'est figé 15 s, muet, à son ouverture.)
@@ -313,9 +345,18 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 		).format(new=version, old=locale)
 		# Translators: title of the update dialog.
 		titre = _("Discord App Access update")
-		self._boite = BoiteMiseAJour(titre, question, lambda reponse: self._repondre(reponse, version, adresse))
-		self._boite.montrer()
-		log.info("discordAppAccess : boîte de mise à jour ouverte")
+		auChoix = lambda reponse: self._repondre(reponse, version, adresse)  # noqa: E731
+		try:
+			self._boite = boiteDeNVDA(titre, question, auChoix)
+		except Exception:
+			log.error("discordAppAccess : boîte de NVDA impossible, fenêtre de remplacement", exc_info=True)
+			self._boite = None
+		if self._boite is None:
+			self._boite = BoiteFaiteMain(titre, question, auChoix)
+			self._boite.montrer()
+			log.info("discordAppAccess : boîte de mise à jour ouverte (fenêtre de remplacement)")
+		else:
+			log.info("discordAppAccess : boîte de mise à jour de NVDA ouverte")
 
 	def _repondre(self, reponse, version, adresse):
 		self._boite = None

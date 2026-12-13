@@ -290,7 +290,8 @@ class Essais(unittest.TestCase):
 	def test_jamais_de_boite_native_de_windows(self):
 		with open(os.path.join(ICI, "extension", "globalPlugins", "discordAppAccessUpdate.py"), encoding="utf-8") as f:
 			source = f.read()
-		for interdit in ("MessageDialog(", "MessageBox(", "messageBox(", "ShowModal("):
+		# La MessageDialog de NVDA (gui.message) est permise : c'est une fenêtre wx, montrée sans ShowModal.
+		for interdit in ("wx.MessageDialog(", "MessageBox(", "messageBox(", "ShowModal(", "SetYesNoCancelLabels("):
 			self.assertNotIn(interdit, source)
 
 	def test_boutons_traduits_en_francais(self):
