@@ -32,6 +32,9 @@ ROLES_MODE_FORMULAIRE = ROLES_MENU | ROLES_OPTION_DE_MENU
 ROLES_BOUTON = {Role.BUTTON, Role.TOGGLEBUTTON}
 # Classe du texte invisible que Discord place juste après un bouton sans nom (caméra, partage d'écran, activité).
 CLASSE_ETIQUETTE = "hiddenVisually"
+# Liste des serveurs : classe de chaque entrée, et nombre de parents remontés pour trouver l'arborescence.
+CLASSE_ENTREE = "listItem_"
+PROFONDEUR_LISTE = 15
 
 # Limites pour ne jamais bloquer NVDA sur un arbre énorme.
 PROFONDEUR_MAX = 8
@@ -161,14 +164,108 @@ class TexteAvecBoutonsNommes:
 		return nommerBoutons(champs, chercher)
 
 
+def _classe(obj):
+	return (_lire(obj, "IA2Attributes") or {}).get("class", "")
+
+
+def listeServeurs(obj):
+	"""L'arborescence des serveurs qui contient l'élément (ou qui est l'élément), sinon None."""
+	for _ in range(PROFONDEUR_LISTE):
+		if obj is None:
+			return None
+		if _lire(obj, "role") == Role.TREEVIEW:
+			return obj
+		obj = _lire(obj, "parent")
+	return None
+
+
+def premierFocalisable(obj, compte=None):
+	"""Le premier élément de l'entrée qui accepte le focus, hors infobulle cachée."""
+	compte = [0] if compte is None else compte
+	for enfant in _lire(obj, "children") or []:
+		compte[0] += 1
+		if compte[0] > ELEMENTS_MAX:
+			return None
+		if CLASSE_ETIQUETTE in _classe(enfant):
+			continue
+		etats = _lire(enfant, "states") or ()
+		if any(getattr(e, "name", "") == "FOCUSABLE" for e in etats):
+			return enfant
+		trouve = premierFocalisable(enfant, compte)
+		if trouve is not None:
+			return trouve
+	return None
+
+
+def elementServeur(obj, liste):
+	"""Le serveur sur la ligne duquel se trouve le curseur, sinon le premier de la liste."""
+	courant = obj
+	for _ in range(PROFONDEUR_LISTE):
+		if courant is None or courant == liste or CLASSE_ENTREE in _classe(courant):
+			break
+		courant = _lire(courant, "parent")
+	return premierFocalisable(liste if courant is None else courant)
+
+
+def lectureContinue():
+	try:
+		from speech.sayAll import SayAllHandler
+		return SayAllHandler.isRunning()
+	except Exception:
+		return False
+
+
+def suivreLeCurseur(tampon, info):
+	"""Quand le curseur de NVDA arrive dans la liste des serveurs : mode formulaire sur le serveur."""
+	try:
+		obj = info.NVDAObjectAtStart
+		liste = listeServeurs(obj)
+		avant, tampon.dansLesServeurs = tampon.dansLesServeurs, liste is not None
+		# Au chargement (None), en restant dans la liste ou en lecture continue : ne rien faire.
+		if liste is None or avant is not False or tampon.passThrough or lectureContinue():
+			return
+		element = elementServeur(obj, liste)
+		if element is None:
+			tracer("serveurs : aucune entrée où poser le focus")
+			return
+		tracer("serveurs : mode formulaire sur %r" % _lire(element, "name"))
+		element.setFocus()
+		if not tampon.passThrough:
+			tampon.passThrough = True
+			browseMode.reportPassThrough(tampon)
+	except Exception:
+		log.debugWarning("discordAccess : liste des serveurs illisible", exc_info=True)
+
+
+def completerTampon(base, texte):
+	class TamponDiscord(base):
+		TextInfo = texte
+		dansLesServeurs = None
+
+		def shouldPassThrough(self, obj, reason=None):
+			if reason == controlTypes.OutputReason.FOCUS and listeServeurs(obj) is not None:
+				self.dansLesServeurs = True
+				return True
+			return super().shouldPassThrough(obj, reason=reason)
+
+		def _get_selection(self):
+			return super()._get_selection()
+
+		def _set_selection(self, info, *args, **kwargs):
+			super()._set_selection(info, *args, **kwargs)
+			suivreLeCurseur(self, info)
+
+	return TamponDiscord
+
+
 _tampons = {}
 
 
-def tamponAvecBoutonsNommes(base):
-	"""La classe du document virtuel de NVDA, complétée pour nommer les boutons."""
+def tamponDiscord(base):
+	"""La classe du document virtuel de NVDA : boutons nommés, mode formulaire sur les serveurs."""
 	if base not in _tampons:
 		texte = type("TexteDiscord", (TexteAvecBoutonsNommes, base.TextInfo), {})
-		_tampons[base] = type("TamponDiscord", (base,), {"TextInfo": texte})
+		_tampons[base] = completerTampon(base, texte)
 	return _tampons[base]
 
 
@@ -177,7 +274,7 @@ class DocumentDiscord(NVDAObject):
 		base = super().treeInterceptorClass
 		if not getattr(base, "TextInfo", None):
 			return base
-		return tamponAvecBoutonsNommes(base)
+		return tamponDiscord(base)
 
 
 class ElementDeMenu(NVDAObject):

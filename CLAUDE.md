@@ -21,3 +21,5 @@ toutes les informations, peut-être ailleurs aussi. Discord mis à jour le 10 d�
 - 0.6.0 (à confirmer) : les boutons caméra, partage d'écran et activité n'ont aucun nom ; la phrase est dans un
   groupe frère de classe `hiddenVisually`. Elle est écrite dans le bouton (focus et mode navigation).
   L'arbre de Discord se lit de l'extérieur avec UIAutomation (PowerShell), sans rien demander au joueur.
+- 0.7.0 (à confirmer) : liste des serveurs = arborescence, avec sous chaque serveur une infobulle cachée qui
+  multiplie les lignes. Mode formulaire automatique au focus et quand le curseur y arrive (demande du joueur).

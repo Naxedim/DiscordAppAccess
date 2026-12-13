@@ -8,7 +8,7 @@ import sys
 import types
 import unittest
 
-Role = enum.Enum("Role", "MENU POPUPMENU MENUITEM CHECKMENUITEM RADIOMENUITEM SLIDER STATICTEXT GROUPING DOCUMENT BUTTON TOGGLEBUTTON")
+Role = enum.Enum("Role", "MENU POPUPMENU MENUITEM CHECKMENUITEM RADIOMENUITEM SLIDER STATICTEXT GROUPING DOCUMENT BUTTON TOGGLEBUTTON TREEVIEW SECTION GRAPHIC")
 
 
 def _module(nom, **contenu):
@@ -35,7 +35,7 @@ _module("core", callLater=lambda delai, fonction: fonction())
 signales = []
 _module("browseMode", reportPassThrough=signales.append)
 _module("appModuleHandler", AppModule=_Base)
-_module("controlTypes", Role=Role)
+_module("controlTypes", Role=Role, OutputReason=enum.Enum("OutputReason", "FOCUS CARET"))
 _module("globalVars")
 dits = []
 _module("ui", message=dits.append)
@@ -86,6 +86,7 @@ class Essais(unittest.TestCase):
 		item = Faux(Role.MENUITEM, "Statut")
 		item.treeInterceptor = document
 		suite = []
+		signales.clear()
 		discord.AppModule().event_gainFocus(item, lambda: suite.append(1))
 		self.assertEqual((document.passThrough, signales, suite), (True, [document], [1]))
 
@@ -165,6 +166,63 @@ class Essais(unittest.TestCase):
 		self.assertEqual(textes(discord.nommerBoutons(champs, lambda c: "Caméra non disponible")),
 			["Caméra non disponible", "Déconnecter", " "])
 		self.assertEqual(textes(discord.nommerBoutons(bouton(" "), lambda c: None)), [" "])
+
+	def _serveurs(self):
+		def faux(role, classe="", enfants=(), etats=()):
+			obj = Faux(role, children=enfants)
+			obj.IA2Attributes = {"class": classe}
+			obj.states = [types.SimpleNamespace(name=e) for e in etats]
+			for enfant in obj.children:
+				enfant.parent = obj
+			return obj
+
+		serveur = faux(Role.SECTION, "wrapper_x", etats=["FOCUSABLE"])
+		infobulle = faux(Role.GRAPHIC, etats=["FOCUSABLE"])
+		cache = faux(Role.GROUPING, "hiddenVisually_x", [infobulle])
+		entree = faux(Role.GROUPING, "listItem_x", [cache, serveur])
+		liste = faux(Role.TREEVIEW, "tree_x", [entree], ["FOCUSABLE"])
+		return liste, serveur, infobulle
+
+	def _tampon(self):
+		class Base:
+			passThrough = False
+			_selection = None
+
+			def shouldPassThrough(self, obj, reason=None):
+				return False
+
+			def _get_selection(self):
+				return self._selection
+
+			def _set_selection(self, info):
+				self._selection = info
+
+		return discord.completerTampon(Base, object)()
+
+	def test_mode_formulaire_tant_que_le_focus_est_dans_les_serveurs(self):
+		liste, serveur, _ = self._serveurs()
+		tampon, raison = self._tampon(), discord.controlTypes.OutputReason
+		self.assertTrue(tampon.shouldPassThrough(serveur, reason=raison.FOCUS))
+		self.assertFalse(tampon.shouldPassThrough(serveur, reason=raison.CARET))
+		self.assertFalse(tampon.shouldPassThrough(Faux(Role.BUTTON), reason=raison.FOCUS))
+
+	def test_curseur_qui_arrive_dans_les_serveurs(self):
+		liste, serveur, infobulle = self._serveurs()
+		appels = []
+		serveur.setFocus = lambda: appels.append(1)
+		dehors = types.SimpleNamespace(NVDAObjectAtStart=Faux(Role.BUTTON))
+		dedans = types.SimpleNamespace(NVDAObjectAtStart=infobulle)
+		tampon = self._tampon()
+		# Au chargement du document, rien ne bouge.
+		tampon._set_selection(dedans)
+		self.assertEqual((appels, tampon.passThrough), ([], False))
+		tampon._set_selection(dehors)
+		tampon._set_selection(dedans)
+		self.assertEqual((appels, tampon.passThrough, signales[-1]), ([1], True, tampon))
+		# Revenu en navigation (NVDA+espace) sans quitter la liste : on ne le reprend pas.
+		tampon.passThrough = False
+		tampon._set_selection(dedans)
+		self.assertEqual((appels, tampon.passThrough), ([1], False))
 
 	def test_arbre_limite(self):
 		menu = Faux(Role.MENU, children=[Faux(Role.MENUITEM, "x") for _ in range(1000)])
