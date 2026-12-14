@@ -160,3 +160,7 @@ toutes les informations, peut-être ailleurs aussi. Discord mis à jour le 10 d�
   de 0,3 s) retardait chaque lettre dans Discord. En mode formulaire, plus rien n'y est fait. Journal : la parole
   des lettres restait rapide (médiane 21 ms), le retard était dans Discord.
 - Essai du joueur (15/12) : latence en écrivant, « c'est mieux ».
+- Heure des messages suivis (joueur, 15/12 : visible et lue par NVDA dans Chrome) : un message qui suit un autre
+  de la même personne n'a pas d'en-tête ; son heure n'est que dans le nom de l'article (« …, 23:39 »).
+  `heureDuNom` la prend (sans la date, déjà dans les séparations des jours) et l'écrit en première ligne de
+  l'article (texte simple, pas un titre).

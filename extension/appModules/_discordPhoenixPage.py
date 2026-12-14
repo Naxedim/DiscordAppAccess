@@ -300,6 +300,18 @@ def resteDuNom(noeud):
 HEURE_EN_FIN = re.compile(r"\s*,[^,\n]{0,30}\d{1,2}[:h.]\d{2}(\s*[APap]\.?\s*[Mm]\.?)?\s*$")
 
 
+HEURE = re.compile(r"\d{1,2}[:h.]\d{2}(\s*[APap]\.?\s*[Mm]\.?)?")
+
+
+def heureDuNom(nom):
+	"""L'heure (sans la date) à la fin du nom d'un message, ou None."""
+	fin = HEURE_EN_FIN.search(nom or "")
+	if fin is None:
+		return None
+	heures = list(HEURE.finditer(fin.group(0)))
+	return heures[-1].group(0).strip() if heures else None
+
+
 def _feuilles(noeud):
 	"""Les textes des éléments sans enfant, dans l'ordre de l'arbre."""
 	if not noeud.enfants:
@@ -597,6 +609,14 @@ def _parcourir(ecrivain, noeud, profondeur=0, enLigne=False, etiquette=None):
 		suite = suiteDuMessage(noeud, corps)
 		if suite is not None:
 			suite = (suite[0] + debutTexte, suite[1])
+		if entete is None:
+			# Message qui suit un autre de la même personne : pas d'en-tête, mais son heure en séparation
+			# (demande du joueur, 15/12 ; la date est déjà dans les séparations des jours).
+			heure = heureDuNom(noeud.brut)
+			if heure:
+				ecrivain.finLigne()
+				ecrivain.segment(heure)
+				ecrivain.finLigne()
 	rang = 0
 	while rang < len(enfants):
 		if suite is not None and rang > suite[0]:

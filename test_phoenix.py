@@ -460,8 +460,17 @@ class Page(unittest.TestCase):
 		lignes = [page.texte[d:f].strip() for d, f in (page.ligneDe(o) for o in sorted(set(page.debutsDeLigne)))]
 		rang = lignes.index("https://exemple.org")
 		self.assertEqual(lignes[rang + 1:rang + 3], ["ligne trois", "ligne quatre"])
-		self.assertNotIn("16:40", page.texte)
+		# L'heure du message (sans en-tête) en première ligne, une fois, sans la date.
+		self.assertEqual(lignes[0], "16:40")
+		self.assertEqual(page.texte.count("16:40"), 1)
+		self.assertNotIn("03/10/2026", page.texte)
 		self.assertEqual(page.texte.count("ligne trois"), 1)
+
+	def test_heure_du_nom_d_un_message(self):
+		self.assertEqual(pagePhoenix.heureDuNom("Auteur , texte , 23:39"), "23:39")
+		self.assertEqual(pagePhoenix.heureDuNom("Auteur , texte , 03/10/2026 16:40"), "16:40")
+		self.assertEqual(pagePhoenix.heureDuNom("Author , text , 11:39 PM"), "11:39 PM")
+		self.assertIsNone(pagePhoenix.heureDuNom("Auteur , texte sans heure"))
 
 	def test_zone_d_edition_lue_une_fois(self):
 		edition = Noeud(Role.EDITABLETEXT, "Modifier le message", focalisable=True, valeur="texte du message")
