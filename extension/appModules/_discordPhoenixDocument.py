@@ -70,6 +70,12 @@ PROFONDEUR_MAX = 60
 ROLES_VALIDES_PAR_ENTREE = {Role.TREEVIEWITEM}
 DELAI_ENTREE = 100
 DUREE_SANS_FORMULAIRE = 1.5
+# Haut de la liste des messages : Phoenix ne charge les plus anciens qu'en faisant défiler la liste (aucun motif
+# de défilement UIA). Quand le curseur arrive sur le premier message, la molette tourne vers le haut au-dessus de
+# la liste (crans de 120), au plus une fois par INTERVALLE_DEFILEMENT secondes ; la souris revient ensuite.
+CRANS_DEFILEMENT = 5
+INTERVALLE_DEFILEMENT = 1.0
+DELAI_RETOUR_SOURIS = 150
 
 
 def elementAValider(obj, profondeur=4):
@@ -198,12 +204,14 @@ class TextePhoenix(browseMode.BrowseModeDocumentTextInfo, textInfos.offsets.Offs
 
 	def _setCaretOffset(self, offset):
 		self.obj._selection = (offset, offset)
+		self.obj._curseurPose(offset)
 
 	def _getSelectionOffsets(self):
 		return self.obj._selection
 
 	def _setSelectionOffsets(self, start, end):
 		self.obj._selection = (start, end)
+		self.obj._curseurPose(start)
 
 	def _getLineOffsets(self, offset):
 		return self._page().ligneDe(offset)
@@ -431,6 +439,31 @@ class DocumentPhoenix(browseMode.BrowseModeDocumentTreeInterceptor):
 		self._sansFormulaireJusqua = time.monotonic() + DUREE_SANS_FORMULAIRE
 		element.setFocus()
 		core.callLater(DELAI_ENTREE, self._envoyerEntree)
+
+	# Haut de la liste des messages : faire charger les plus anciens.
+
+	def _curseurPose(self, decalage):
+		try:
+			if time.monotonic() - getattr(self, "_dernierDefilement", 0) < INTERVALLE_DEFILEMENT:
+				return
+			fiche = pagePhoenix.listeEnHaut(self._page, decalage)
+			if fiche is None:
+				return
+			self._dernierDefilement = time.monotonic()
+			self._defiler(self._objetDeFiche(fiche))
+		except Exception:
+			log.debugWarning("discordAppAccess : défilement impossible", exc_info=True)
+
+	def _defiler(self, liste):
+		lieu = getattr(liste, "location", None)
+		if not lieu or lieu[2] <= 0 or lieu[3] <= 0:
+			return
+		import mouseHandler
+		avant = winUser.getCursorPos()
+		winUser.setCursorPos(lieu[0] + lieu[2] // 2, lieu[1] + lieu[3] // 2)
+		mouseHandler.executeMouseEvent(winUser.MOUSEEVENTF_WHEEL, 0, 0, 120 * CRANS_DEFILEMENT)
+		log.debug("discordAppAccess : haut de la liste des messages, défilement vers le haut")
+		core.callLater(DELAI_RETOUR_SOURIS, winUser.setCursorPos, *avant)
 
 	def _envoyerEntree(self):
 		import keyboardHandler

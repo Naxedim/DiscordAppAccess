@@ -102,3 +102,8 @@ toutes les informations, peut-être ailleurs aussi. Discord mis à jour le 10 d�
   « Entrée sur un serveur ou un MP » (Phoenix n'offre que SelectionItem sur ces TreeItem : focus puis Entrée
   envoyée, pas de mode formulaire pendant 1,5 s). Store : demande 1.3.0 = addon-datastore#13831 (attend
   l'approbation manuelle du premier envoi) ; message posté sur #13787 (1.2.1) disant que la 1.3.0 la remplace.
+- 1.3.1 (à essayer, pas publiée) : anciens messages dans Phoenix (journal du 14/12 : liste de 13 messages, flèche
+  haut en haut de liste ne charge rien). Phoenix n'a aucun motif de défilement UIA sur la liste ; il charge les
+  anciens messages en défilant. Curseur sur le premier message de la liste (ou avant, dans la liste) : 5 crans de
+  molette vers le haut au milieu de la liste, au plus une fois par seconde, souris remise à sa place après 150 ms
+  (`listeEnHaut` dans la page, `_curseurPose` dans le document). Les messages chargés arrivent à la relecture.

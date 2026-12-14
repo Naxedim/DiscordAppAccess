@@ -182,6 +182,21 @@ class Page(unittest.TestCase):
 		self.assertEqual(page.ligneDe(0), (0, 1))
 		self.assertEqual(page.champsEntre(0, 1), ["\n"])
 
+	def test_haut_de_la_liste_des_messages(self):
+		# Phoenix charge les anciens messages quand on fait défiler : repérer le curseur sur le premier message.
+		page = pagePhoenix.construirePage(_fenetre())
+		article = [f for f in page.fiches if f.champ and f.champ.get("role") == Role.ARTICLE][0]
+		self.assertEqual(pagePhoenix.listeEnHaut(page, article.debut).noeud.nom, "Messages")
+		self.assertIsNotNone(pagePhoenix.listeEnHaut(page, article.debut - 1))
+		edition = [f for f in page.fiches if f.noeud.role == Role.EDITABLETEXT][0].debut
+		self.assertIsNone(pagePhoenix.listeEnHaut(page, edition))
+		self.assertIsNone(pagePhoenix.listeEnHaut(page, 0))
+
+	def test_haut_d_une_liste_sans_message(self):
+		page = pagePhoenix.construirePage(Noeud(Role.WINDOW, "Discord", enfants=[Noeud(Role.LIST, "Salons", enfants=[
+			Noeud(Role.LISTITEM, "salon-1", focalisable=True), Noeud(Role.LISTITEM, "salon-2", focalisable=True)])]))
+		self.assertIsNone(pagePhoenix.listeEnHaut(page, page.texte.index("salon-1")))
+
 	def test_touche_i_arrive_sur_le_message(self):
 		elements = pagePhoenix.fichesDuType(self.page, "listItem", "next", None)
 		self.assertTrue(self.page.texte[elements[0].debut:].startswith("Auteur 12:00"))
@@ -484,6 +499,16 @@ class EntreeSurUnServeur(unittest.TestCase):
 		# Le focus qui suit (le serveur, puis la zone d'édition du salon ouvert) ne met pas le mode formulaire.
 		focus = self.module.controlTypes.OutputReason.FOCUS
 		self.assertFalse(self.document.shouldPassThrough(self.serveur, focus))
+
+	def test_haut_des_messages_fait_defiler_une_fois(self):
+		defiles = []
+		self.document._page = pagePhoenix.construirePage(_fenetre())
+		self.document._objetDeFiche = lambda fiche: fiche.noeud.nom
+		self.document._defiler = defiles.append
+		article = [f for f in self.document._page.fiches if f.champ and f.champ.get("role") == Role.ARTICLE][0]
+		self.document._curseurPose(article.debut)
+		self.document._curseurPose(article.debut)
+		self.assertEqual(defiles, ["Messages"])
 
 	def test_ailleurs_rien_ne_change(self):
 		bouton = types.SimpleNamespace(role=Role.BUTTON, parent=None)

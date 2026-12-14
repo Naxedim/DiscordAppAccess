@@ -819,6 +819,24 @@ def casesChangees(avant, apres):
 	return [apres[rid] for rid in apres if rid in avant and avant[rid][1] != apres[rid][1]]
 
 
+def listeEnHaut(page, decalage):
+	"""La fiche de la liste de messages dont le curseur est en haut (sur son premier message ou avant), sinon None.
+
+	Phoenix ne garde dans l'arbre que les messages chargés ; il charge les plus anciens quand on fait défiler la
+	liste vers le haut. Liste de messages = liste qui contient des articles (structure, jamais les textes).
+	"""
+	for fiche in page.fichesContenant(decalage):
+		if fiche.noeud.role != Role.LIST or fiche.champ is None:
+			continue
+		for autre in page.fiches:
+			if autre.debut >= fiche.fin:
+				break
+			if autre.debut >= fiche.debut and autre.champ is not None and autre.champ.get("role") == Role.ARTICLE:
+				return fiche if decalage < autre.fin else None
+		return None
+	return None
+
+
 def fichesDuType(page, type_, direction, decalage):
 	"""Les fiches d'un type, dans l'ordre où le mode navigation les parcourt depuis decalage (None : le début)."""
 	test = TYPES_RAPIDES.get(type_)
