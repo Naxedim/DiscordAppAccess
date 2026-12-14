@@ -152,7 +152,10 @@ def champDeFeuille(noeud, libelle, enLigne=False):
 		# Nom de l'auteur, émoji dans un message : Phoenix les dit tous « réduits » (ils ouvrent une fenêtre).
 		etats.discard(State.COLLAPSED)
 	if role in ROLES_NOM_A_DIRE:
-		champ = _champ(role, name=libelle, states=etats, value=noeud.valeur)
+		# Zone d'édition : son contenu est écrit dans la page ; avec la valeur dans le champ, NVDA le disait deux
+		# fois (« Modifier le message, édition, texte, texte », journal du 14/12).
+		valeur = None if role == Role.EDITABLETEXT else noeud.valeur
+		champ = _champ(role, name=libelle, states=etats, value=valeur)
 		if libelle:
 			champ["alwaysReportName"] = True
 		return champ

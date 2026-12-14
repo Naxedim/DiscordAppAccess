@@ -251,6 +251,13 @@ class Page(unittest.TestCase):
 			Noeud(Role.LISTITEM, "salon-1", focalisable=True), Noeud(Role.LISTITEM, "salon-2", focalisable=True)])]))
 		self.assertIsNone(pagePhoenix.listeEnHaut(page, page.texte.index("salon-1")))
 
+	def test_zone_d_edition_lue_une_fois(self):
+		edition = Noeud(Role.EDITABLETEXT, "Modifier le message", focalisable=True, valeur="texte du message")
+		champ = pagePhoenix.champDeFeuille(edition, "Modifier le message")
+		self.assertNotIn("value", champ)
+		page = pagePhoenix.construirePage(Noeud(Role.WINDOW, "Discord", enfants=[edition]))
+		self.assertEqual(page.texte.count("texte du message"), 1)
+
 	def test_touche_i_arrive_sur_le_message(self):
 		elements = pagePhoenix.fichesDuType(self.page, "listItem", "next", None)
 		self.assertTrue(self.page.texte[elements[0].debut:].startswith("Auteur 12:00"))
