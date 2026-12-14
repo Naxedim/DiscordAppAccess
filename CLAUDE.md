@@ -164,3 +164,8 @@ toutes les informations, peut-être ailleurs aussi. Discord mis à jour le 10 d�
   de la même personne n'a pas d'en-tête ; son heure n'est que dans le nom de l'article (« …, 23:39 »).
   `heureDuNom` la prend (sans la date, déjà dans les séparations des jours) et l'écrit en première ligne de
   l'article (texte simple, pas un titre).
+- Ctrl+6 (joueur, 15/12, « Ctrl+- » en AZERTY) : Phoenix ne change pas de serveur sur cette touche (essai de
+  l'assistant, touche injectée sans NVDA : Ctrl+5 et Ctrl+7 marchent, Ctrl+6 rien, pas de zoom non plus). Dans
+  Phoenix, si la touche 6 donne « - » (`caractereDeLaTouche`, MapVirtualKeyW), l'extension ouvre le 6e élément du
+  premier niveau de la liste des serveurs (`serveurs(page)`, focus puis Entrée comme l'Entrée sur un serveur).
+  Sinon et dans l'ancien Discord, la touche passe telle quelle.

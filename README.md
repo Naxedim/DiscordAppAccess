@@ -61,6 +61,7 @@ The add-on builds one, modelled on Discord in a web browser (same headings, regi
 | Ctrl+Shift+M, Ctrl+Shift+D | New app: Discord's own keys (microphone, sound); NVDA says what changed |
 | Applications, Shift+F10 | New app: menu of the element you are on; on a misspelled word, the corrections |
 | NVDA+alt+f | List the spelling errors of the message field |
+| Ctrl+6 | New app, keyboards where this key gives « - » (French AZERTY): opens the 6th item of the server list, which the new app does not do itself |
 
 A manual update check can be assigned a key in NVDA's Input gestures, category Discord.
 

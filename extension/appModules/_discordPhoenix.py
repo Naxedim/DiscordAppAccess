@@ -328,6 +328,13 @@ class ZoneDEcriturePhoenix(NVDAObject):
 		return texteAvecFautes(super()._get_TextInfo())
 
 
+def caractereDeLaTouche(vk):
+	"""Le caractère que donne la touche sans Maj dans la disposition du clavier actuelle (« - » pour 6 en AZERTY)."""
+	import ctypes
+	code = ctypes.windll.user32.MapVirtualKeyW(vk, 2) & 0xFFFF  # MAPVK_VK_TO_CHAR
+	return chr(code) if code else ""
+
+
 def jouerSonDeFaute():
 	"""Le son des fautes d'orthographe de NVDA."""
 	import globalVars
@@ -502,6 +509,25 @@ class PartiePhoenix(appModuleHandler.AppModule):
 		else:
 			# Translators: the message field has no misspelled word.
 			ui.message(_("No spelling errors"))
+
+	@script(gesture="kb:control+6")
+	def script_sixiemeServeur(self, gesture):
+		"""Ctrl+6 : sur un clavier où cette touche donne « - » (AZERTY), Phoenix ne fait rien (essai du 15/12, touche
+		envoyée sans NVDA : Ctrl+5 et Ctrl+7 changent de serveur, pas Ctrl+6). L'extension ouvre alors elle-même le
+		6e élément de la liste des serveurs, comme Phoenix pour les autres chiffres."""
+		document = documentPhoenixDuFocus() if estPhoenix(api.getFocusObject()) else None
+		if document is None or caractereDeLaTouche(0x36) != "-":
+			gesture.send()
+			return
+		try:
+			liste = pagePhoenix().serveurs(document._page)
+			if len(liste) < 6:
+				gesture.send()
+				return
+			document._activateNVDAObject(document._objetDeFiche(liste[5]))
+		except Exception:
+			log.debugWarning("discordAppAccess : 6e serveur introuvable", exc_info=True)
+			gesture.send()
 
 	@script(gestures=["kb:control+shift+m", "kb:control+shift+d"])
 	def script_basculeDiscord(self, gesture):

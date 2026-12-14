@@ -472,6 +472,15 @@ class Page(unittest.TestCase):
 		self.assertEqual(pagePhoenix.heureDuNom("Author , text , 11:39 PM"), "11:39 PM")
 		self.assertIsNone(pagePhoenix.heureDuNom("Auteur , texte sans heure"))
 
+	def test_serveurs_du_premier_niveau(self):
+		dossier = Noeud(Role.TREEVIEWITEM, "Dossier", focalisable=True, enfants=[
+			Noeud(Role.TREEVIEWITEM, "Dans le dossier", focalisable=True)])
+		noms = ["Messages privés", "Serveur 1", "Serveur 2"]
+		arbre = Noeud(Role.TREEVIEW, "Serveurs", focalisable=True,
+			enfants=[Noeud(Role.TREEVIEWITEM, n, focalisable=True) for n in noms] + [dossier])
+		page = pagePhoenix.construirePage(Noeud(Role.WINDOW, "Discord", enfants=[arbre]))
+		self.assertEqual([f.noeud.nom for f in pagePhoenix.serveurs(page)], noms + ["Dossier"])
+
 	def test_zone_d_edition_lue_une_fois(self):
 		edition = Noeud(Role.EDITABLETEXT, "Modifier le message", focalisable=True, valeur="texte du message")
 		champ = pagePhoenix.champDeFeuille(edition, "Modifier le message")
@@ -702,6 +711,35 @@ class Titres(unittest.TestCase):
 		self.assertIn("[heading 2] Discussion de salon-1", self._ligne("Discussion"))
 		self.assertIn("[heading 2] Liste des membres", self._ligne("Liste des membres"))
 		self.assertIn("[heading 3] BOT", self._ligne("BOT"))
+
+
+class SixiemeServeur(unittest.TestCase):
+	"""Ctrl+6 en AZERTY (« - ») : Phoenix ne fait rien, l'extension ouvre le 6e élément de la liste des serveurs."""
+
+	def _essai(self, fenetre, caractere):
+		envoyes, actives = [], []
+		page = pagePhoenix.construirePage(Noeud(Role.WINDOW, "Discord", enfants=[Noeud(Role.TREEVIEW, "Serveurs",
+			focalisable=True, enfants=[Noeud(Role.TREEVIEWITEM, "S%d" % n, focalisable=True) for n in range(1, 9)])]))
+		document = types.SimpleNamespace(_page=page, _objetDeFiche=lambda fiche: fiche.noeud.nom,
+			_activateNVDAObject=actives.append)
+		anciens = (phoenix.documentPhoenixDuFocus, phoenix.caractereDeLaTouche, sys.modules["api"].getFocusObject)
+		phoenix.documentPhoenixDuFocus = lambda: document
+		phoenix.caractereDeLaTouche = lambda vk: caractere
+		sys.modules["api"].getFocusObject = lambda: Objet(windowClassName=fenetre)
+		try:
+			phoenix.PartiePhoenix().script_sixiemeServeur(types.SimpleNamespace(send=lambda: envoyes.append(1)))
+		finally:
+			phoenix.documentPhoenixDuFocus, phoenix.caractereDeLaTouche, sys.modules["api"].getFocusObject = anciens
+		return actives, envoyes
+
+	def test_azerty_ouvre_le_sixieme(self):
+		self.assertEqual(self._essai("Zed::Window", "-"), (["S6"], []))
+
+	def test_autre_clavier_laisse_la_touche_a_discord(self):
+		self.assertEqual(self._essai("Zed::Window", "6"), ([], [1]))
+
+	def test_ancien_discord_inchange(self):
+		self.assertEqual(self._essai("Chrome_RenderWidgetHostHWND", "-"), ([], [1]))
 
 
 class Bascules(unittest.TestCase):
