@@ -146,3 +146,7 @@ toutes les informations, peut-être ailleurs aussi. Discord mis à jour le 10 d�
   corrections et remplacement du mot), « cela fonctionne ».
 - 1.3.1 officielle le 14/12 (demande du joueur) : correcteur, anciens messages, zone d'écriture lue une fois.
   GitHub latest = v1.3.1 ; Store : demande 1.3.1 = addon-datastore#13834 (envoyée par le joueur, attend comme #13831 l'approbation manuelle).
+- 1.3.2 (à essayer, pas publiée) : messages de plusieurs lignes (joueur, 14/12) : Phoenix met maintenant tout le
+  texte, retours à la ligne compris, dans un seul texte (« \nligne 1\nligne 2\n » entre la mention et le lien) ;
+  `Noeud.nom` étant nettoyé, tout tenait sur une ligne. `Noeud.brut` garde le nom donné par Phoenix, `_texte` fait
+  une ligne de page par ligne du message.

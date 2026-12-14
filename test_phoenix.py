@@ -436,6 +436,16 @@ class Page(unittest.TestCase):
 			Noeud(Role.LISTITEM, "salon-1", focalisable=True), Noeud(Role.LISTITEM, "salon-2", focalisable=True)])]))
 		self.assertIsNone(pagePhoenix.listeEnHaut(page, page.texte.index("salon-1")))
 
+	def test_message_de_plusieurs_lignes(self):
+		texte = Noeud(Role.STATICTEXT, " \nligne un\nligne deux\n")
+		ligne = Noeud(Role.GROUPING, enfants=[
+			Noeud(Role.BUTTON, "@mention", focalisable=True), texte,
+			Noeud(Role.LINK, "https://exemple.org", focalisable=True),
+		])
+		page = pagePhoenix.construirePage(Noeud(Role.WINDOW, "Discord", enfants=[ligne]))
+		lignes = [page.texte[d:f].strip() for d, f in (page.ligneDe(o) for o in sorted(set(page.debutsDeLigne)))]
+		self.assertEqual(lignes, ["@mention", "ligne un", "ligne deux", "https://exemple.org"])
+
 	def test_zone_d_edition_lue_une_fois(self):
 		edition = Noeud(Role.EDITABLETEXT, "Modifier le message", focalisable=True, valeur="texte du message")
 		champ = pagePhoenix.champDeFeuille(edition, "Modifier le message")

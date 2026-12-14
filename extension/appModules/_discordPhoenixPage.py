@@ -45,6 +45,8 @@ class Noeud:
 			element=None, rid=None, niveau=None):
 		self.role = role
 		self.nom = (nom or "").strip()
+		# Le nom tel que Phoenix le donne : ses retours à la ligne sont ceux du message.
+		self.brut = nom or ""
 		self.classe = classe or ""
 		self.focalisable = focalisable
 		self.etats = set(etats or ())
@@ -451,7 +453,14 @@ def _texte(ecrivain, noeud, profondeur, enLigne):
 	if not enLigne:
 		ecrivain.finLigne()
 	numero = ecrivain.ouvrir(noeud, None, profondeur)
-	ecrivain.segment(noeud.nom)
+	# Message de plusieurs lignes : Phoenix met tout le texte, retours à la ligne compris, dans un seul texte
+	# (« @mention » puis « \nligne 1\nligne 2\n » puis le lien). Chaque ligne du message est une ligne de la
+	# page, comme dans Chrome ; un retour au début ou à la fin coupe la ligne avant ou après.
+	for rang, ligne in enumerate(noeud.brut.split("\n")):
+		if rang:
+			ecrivain.finLigne()
+		if ligne.strip():
+			ecrivain.segment(ligne.strip())
 	ecrivain.fermer(numero)
 	if not enLigne:
 		ecrivain.finLigne()
