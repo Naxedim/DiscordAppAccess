@@ -295,6 +295,26 @@ class Correcteur(unittest.TestCase):
 		self.assertEqual(self._lu(phoenix.marquerFautes(["v"], 14, [(13, 3)])), "[v]")
 		self.assertEqual(self._lu(phoenix.marquerFautes(["un"], 5, [(13, 3)])), "un")
 
+	def test_remplacement_efface_puis_tape_apres_une_pause(self):
+		envois, plus_tard = [], []
+		sys.modules["winUser"] = types.SimpleNamespace(getForegroundWindow=lambda: 7, setForegroundWindow=lambda h: None)
+		module = phoenix.moduleCorrecteur()
+		ancien = module.envoyerTouches
+		module.envoyerTouches = envois.append
+		sys.modules["core"].callLater = lambda delai, fonction, *args: plus_tard.append((delai, fonction, args))
+		try:
+			zone = ZoneDEcriture("un fautte dé", 4)
+			zone.windowHandle = 7
+			phoenix.PartiePhoenix()._appliquerCorrection(zone, FauxVerificateur(), "fautte", ("remplacer", "faute"), None)
+		finally:
+			module.envoyerTouches = ancien
+			sys.modules["core"].callLater = lambda delai, fonction, *args: None
+		self.assertEqual(envois, [module.evenementsDeRemplacement(5, 6, "")])
+		self.assertEqual(len(plus_tard), 1)
+		delai, fonction, args = plus_tard[0]
+		self.assertGreater(delai, 0)
+		self.assertEqual(args, (module.evenementsDeRemplacement(0, 0, "faute"),))
+
 	def test_zone_d_ecriture_seulement_dans_phoenix(self):
 		class Uia:
 			role = Role.EDITABLETEXT

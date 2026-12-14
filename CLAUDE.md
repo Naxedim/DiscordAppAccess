@@ -138,3 +138,7 @@ toutes les informations, peut-être ailleurs aussi. Discord mis à jour le 10 d�
   la zone d'écriture de Phoenix a une classe de recouvrement (`ZoneDEcriturePhoenix`) dont le TextInfo marque les
   mots faux (« invalid-spelling » dans getTextWithFields, comme Chrome) ; NVDA les dit selon son réglage
   « fautes d'orthographe » (son ou parole). Seulement en mode formulaire (le mode navigation lit la page).
+- Remplacement d'un mot (joueur, 14/12) : le mot était effacé et rien n'était écrit. Essai de l'assistant dans
+  la zone vide du joueur : les lettres Unicode injectées passent, mais envoyées dans la même rafale que les
+  flèches et retours arrière, Phoenix les perd ; 30 ms entre les deux suffisent (`DELAI_LETTRES` = 60 ms).
+  ValuePattern.SetValue est accepté par Phoenix mais ne change rien : inutilisable.

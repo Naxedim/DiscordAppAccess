@@ -34,6 +34,7 @@ DELAIS_BASCULE = (300, 700)
 # (ms, le temps que Phoenix ait le caractère), et remplacement après la fermeture du menu.
 DELAI_VERIFICATION = 60
 DELAI_APRES_MENU = 250
+DELAI_LETTRES = 60
 # Caractères qui font partie d'un mot : taper autre chose vérifie le mot qui précède.
 LETTRES_DE_MOT = "'’-"
 
@@ -643,4 +644,7 @@ class PartiePhoenix(appModuleHandler.AppModule):
 			jouerSonDeFaute()
 			return
 		debut, fin = bornes
-		module.envoyerTouches(module.evenementsDeRemplacement(fin - lu[1], fin - debut, valeur))
+		# Effacer, puis taper après une pause : envoyées d'un seul coup, Phoenix perd les lettres (essai du 14/12 :
+		# le mot effacé, rien d'écrit ; avec 30 ms entre les deux, le mot est bien remplacé).
+		module.envoyerTouches(module.evenementsDeRemplacement(fin - lu[1], fin - debut, ""))
+		core.callLater(DELAI_LETTRES, module.envoyerTouches, module.evenementsDeRemplacement(0, 0, valeur))
