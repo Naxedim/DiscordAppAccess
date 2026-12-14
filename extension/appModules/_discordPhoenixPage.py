@@ -303,15 +303,6 @@ HEURE_EN_FIN = re.compile(r"\s*,[^,\n]{0,30}\d{1,2}[:h.]\d{2}(\s*[APap]\.?\s*[Mm
 HEURE = re.compile(r"\d{1,2}[:h.]\d{2}(\s*[APap]\.?\s*[Mm]\.?)?")
 
 
-def serveurs(page):
-	"""Les éléments du premier niveau de la liste des serveurs (« Messages privés » d'abord), dans l'ordre."""
-	elements = [f for f in page.fiches if f.noeud.role == Role.TREEVIEWITEM]
-	if not elements:
-		return []
-	niveau = min(f.profondeur for f in elements)
-	return [f for f in elements if f.profondeur == niveau]
-
-
 def heureDuNom(nom):
 	"""L'heure (sans la date) à la fin du nom d'un message, ou None."""
 	fin = HEURE_EN_FIN.search(nom or "")
