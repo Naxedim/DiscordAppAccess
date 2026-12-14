@@ -716,27 +716,46 @@ class Titres(unittest.TestCase):
 class SixiemeServeur(unittest.TestCase):
 	"""Ctrl+6 en AZERTY (« - ») : Phoenix ne fait rien, l'extension ouvre le 6e élément de la liste des serveurs."""
 
-	def _essai(self, fenetre, caractere):
-		envoyes, actives = [], []
-		page = pagePhoenix.construirePage(Noeud(Role.WINDOW, "Discord", enfants=[Noeud(Role.TREEVIEW, "Serveurs",
-			focalisable=True, enfants=[Noeud(Role.TREEVIEWITEM, "S%d" % n, focalisable=True) for n in range(1, 9)])]))
-		def objet(fiche):
-			return types.SimpleNamespace(UIASelectionItemPattern=types.SimpleNamespace(
-				Select=lambda: actives.append(fiche.noeud.nom)))
+	def _essai(self, fenetre, caractere, nombre=8):
+		envoyes, choisis = [], []
 
-		document = types.SimpleNamespace(_page=page, _objetDeFiche=objet, _activateNVDAObject=actives.append)
-		anciens = (phoenix.documentPhoenixDuFocus, phoenix.caractereDeLaTouche, sys.modules["api"].getFocusObject)
-		phoenix.documentPhoenixDuFocus = lambda: document
+		class Element:
+			def __init__(self, nom):
+				self.nom = nom
+
+			def GetCurrentPattern(self, motif):
+				element = self
+				return types.SimpleNamespace(QueryInterface=lambda i: types.SimpleNamespace(
+					Select=lambda: choisis.append(element.nom)))
+
+		class Liste:
+			Length = nombre
+
+			def GetElement(self, rang):
+				return Element("S%d" % (rang + 1))
+
+		arbre = types.SimpleNamespace(FindAll=lambda portee, condition: Liste())
+		racine = types.SimpleNamespace(FindFirst=lambda portee, condition: arbre)
+		client = types.SimpleNamespace(ElementFromHandle=lambda h: racine, CreatePropertyCondition=lambda *a: None)
+		_module("UIAHandler", handler=types.SimpleNamespace(clientObject=client), TreeScope_Descendants=4,
+			TreeScope_Children=2, UIA_ControlTypePropertyId=1, UIA_TreeControlTypeId=2, UIA_TreeItemControlTypeId=3,
+			UIA_SelectionItemPatternId=4, IUIAutomationSelectionItemPattern=object)
+		anciens = (phoenix.caractereDeLaTouche, sys.modules["api"].getFocusObject)
 		phoenix.caractereDeLaTouche = lambda vk: caractere
-		sys.modules["api"].getFocusObject = lambda: Objet(windowClassName=fenetre)
+		focus = Objet(windowClassName=fenetre)
+		focus.windowHandle = 1
+		sys.modules["api"].getFocusObject = lambda: focus
 		try:
 			phoenix.PartiePhoenix().script_sixiemeServeur(types.SimpleNamespace(send=lambda: envoyes.append(1)))
 		finally:
-			phoenix.documentPhoenixDuFocus, phoenix.caractereDeLaTouche, sys.modules["api"].getFocusObject = anciens
-		return actives, envoyes
+			phoenix.caractereDeLaTouche, sys.modules["api"].getFocusObject = anciens
+		return choisis, envoyes
 
 	def test_azerty_ouvre_le_sixieme(self):
 		self.assertEqual(self._essai("Zed::Window", "-"), (["S6"], []))
+
+	def test_liste_trop_courte_laisse_la_touche(self):
+		self.assertEqual(self._essai("Zed::Window", "-", nombre=4), ([], [1]))
 
 	def test_autre_clavier_laisse_la_touche_a_discord(self):
 		self.assertEqual(self._essai("Zed::Window", "6"), ([], [1]))

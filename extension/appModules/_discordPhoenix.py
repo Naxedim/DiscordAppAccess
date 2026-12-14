@@ -328,6 +328,36 @@ class ZoneDEcriturePhoenix(NVDAObject):
 		return texteAvecFautes(super()._get_TextInfo())
 
 
+def ouvrirServeur(fenetre, rang):
+	"""Ouvre l'élément de ce rang (0 = « Messages privés ») du premier niveau de la liste des serveurs de la fenêtre
+	de Phoenix, par la sélection UIA (Phoenix ouvre le serveur sélectionné, essai du 15/12 ; pas de touche
+	envoyée : Ctrl est encore tenu). Lu directement dans la fenêtre, pas dans la page du mode navigation, qui peut
+	ne pas être prête. Rend le rang ouvert, ou None (écrit au journal)."""
+	import UIAHandler
+	client = UIAHandler.handler.clientObject
+	racine = client.ElementFromHandle(fenetre)
+	arbre = racine.FindFirst(
+		UIAHandler.TreeScope_Descendants,
+		client.CreatePropertyCondition(UIAHandler.UIA_ControlTypePropertyId, UIAHandler.UIA_TreeControlTypeId),
+	)
+	if not arbre:
+		log.info("discordAppAccess : Ctrl+6, liste des serveurs introuvable")
+		return None
+	elements = arbre.FindAll(
+		UIAHandler.TreeScope_Children,
+		client.CreatePropertyCondition(UIAHandler.UIA_ControlTypePropertyId, UIAHandler.UIA_TreeItemControlTypeId),
+	)
+	if not elements or elements.Length <= rang:
+		log.info("discordAppAccess : Ctrl+6, liste des serveurs trop courte (%s)" % (elements.Length if elements else 0))
+		return None
+	element = elements.GetElement(rang)
+	motif = element.GetCurrentPattern(UIAHandler.UIA_SelectionItemPatternId).QueryInterface(
+		UIAHandler.IUIAutomationSelectionItemPattern)
+	motif.Select()
+	log.info("discordAppAccess : Ctrl+6, élément %d de la liste des serveurs ouvert" % (rang + 1))
+	return rang
+
+
 def caractereDeLaTouche(vk):
 	"""Le caractère que donne la touche sans Maj dans la disposition du clavier actuelle (« - » pour 6 en AZERTY)."""
 	import ctypes
@@ -515,28 +545,18 @@ class PartiePhoenix(appModuleHandler.AppModule):
 		"""Ctrl+6 : sur un clavier où cette touche donne « - » (AZERTY), Phoenix ne fait rien (essai du 15/12, touche
 		envoyée sans NVDA : Ctrl+5 et Ctrl+7 changent de serveur, pas Ctrl+6). L'extension ouvre alors elle-même le
 		6e élément de la liste des serveurs, comme Phoenix pour les autres chiffres."""
-		document = documentPhoenixDuFocus() if estPhoenix(api.getFocusObject()) else None
-		if document is None or caractereDeLaTouche(0x36) != "-":
-			log.info("discordAppAccess : Ctrl+6 laissé à Discord (document %s, touche %r)" % (
-				document is not None, caractereDeLaTouche(0x36)))
+		focus = api.getFocusObject()
+		touche = caractereDeLaTouche(0x36)
+		if not estPhoenix(focus) or touche != "-":
+			log.info("discordAppAccess : Ctrl+6 laissé à Discord (Phoenix %s, touche %r)" % (estPhoenix(focus), touche))
 			gesture.send()
 			return
 		try:
-			liste = pagePhoenix().serveurs(document._page)
-			if len(liste) < 6:
-				gesture.send()
-				return
-			serveur = document._objetDeFiche(liste[5])
-			log.info("discordAppAccess : Ctrl+6, ouverture du 6e élément de la liste des serveurs")
-			# Sélection UIA : Phoenix ouvre le serveur (essai du 15/12). Pas d'Entrée envoyée : Ctrl est encore
-			# tenu, Discord recevrait Ctrl+Entrée.
-			motif = getattr(serveur, "UIASelectionItemPattern", None)
-			if motif is not None:
-				motif.Select()
-			else:
-				document._activateNVDAObject(serveur)
+			rang = ouvrirServeur(_lire(focus, "windowHandle"), 5)
 		except Exception:
-			log.debugWarning("discordAppAccess : 6e serveur introuvable", exc_info=True)
+			log.warning("discordAppAccess : Ctrl+6, serveur impossible à ouvrir", exc_info=True)
+			rang = None
+		if rang is None:
 			gesture.send()
 
 	@script(gestures=["kb:control+shift+m", "kb:control+shift+d"])

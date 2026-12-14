@@ -173,3 +173,6 @@ toutes les informations, peut-être ailleurs aussi. Discord mis à jour le 10 d�
   Le serveur est maintenant ouvert par la sélection UIA (`UIASelectionItemPattern.Select()`), vérifiée de
   l'extérieur : Phoenix ouvre le serveur sélectionné. Journal (info) : « Ctrl+6, ouverture du 6e élément » ou
   « Ctrl+6 laissé à Discord ».
+- Ctrl+6, suite 2 : journal du 15/12, 0 h 22 : après un rechargement, « document False » (page du mode navigation
+  pas trouvée), puis trois Ctrl+6 sans trace. `ouvrirServeur` lit maintenant la liste directement dans la fenêtre
+  (UIA : Tree puis ses TreeItem enfants, SelectionItem.Select), sans la page ; chaque arrêt est écrit au journal.
