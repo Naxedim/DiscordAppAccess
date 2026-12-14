@@ -192,6 +192,16 @@ class Page(unittest.TestCase):
 		self.assertIsNone(pagePhoenix.listeEnHaut(page, edition))
 		self.assertIsNone(pagePhoenix.listeEnHaut(page, 0))
 
+	def test_chargement_des_les_premiers_messages(self):
+		messages = [Noeud(Role.LISTITEM, "", enfants=[Noeud(Role.GROUPING, "Auteur , message %d , 12:0%d" % (n, n),
+			focalisable=True, enfants=[_texte("message %d" % n)])]) for n in range(1, 6)]
+		page = pagePhoenix.construirePage(Noeud(Role.WINDOW, "Discord", enfants=[Noeud(Role.PANE, "Discord", enfants=[
+			Noeud(Role.GROUPING, "Salon", enfants=[Noeud(Role.LIST, "Messages", enfants=messages)])])]))
+		articles = [f for f in page.fiches if f.champ and f.champ.get("role") == Role.ARTICLE]
+		self.assertEqual(len(articles), 5)
+		self.assertEqual([pagePhoenix.listeEnHaut(page, a.debut) is not None for a in articles],
+			[True, True, True, False, False])
+
 	def test_haut_d_une_liste_sans_message(self):
 		page = pagePhoenix.construirePage(Noeud(Role.WINDOW, "Discord", enfants=[Noeud(Role.LIST, "Salons", enfants=[
 			Noeud(Role.LISTITEM, "salon-1", focalisable=True), Noeud(Role.LISTITEM, "salon-2", focalisable=True)])]))

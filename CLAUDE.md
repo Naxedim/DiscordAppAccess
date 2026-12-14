@@ -107,3 +107,6 @@ toutes les informations, peut-être ailleurs aussi. Discord mis à jour le 10 d�
   anciens messages en défilant. Curseur sur le premier message de la liste (ou avant, dans la liste) : 5 crans de
   molette vers le haut au milieu de la liste, au plus une fois par seconde, souris remise à sa place après 150 ms
   (`listeEnHaut` dans la page, `_curseurPose` dans le document). Les messages chargés arrivent à la relecture.
+- Journal du 14/12 à 22 h 30 : le chargement marche (liste 57 → 79 messages), mais il a fallu ~8 s et plusieurs
+  allers-retours : 5 crans n'amenaient pas la liste tout en haut, où seulement Phoenix charge. Maintenant 20 crans,
+  et le chargement part dès l'un des 3 premiers messages (`MESSAGES_EN_HAUT`), comme Discord dans Chrome.

@@ -819,20 +819,31 @@ def casesChangees(avant, apres):
 	return [apres[rid] for rid in apres if rid in avant and avant[rid][1] != apres[rid][1]]
 
 
+# Nombre de messages du haut de la liste où le curseur fait charger les plus anciens.
+MESSAGES_EN_HAUT = 3
+
+
 def listeEnHaut(page, decalage):
-	"""La fiche de la liste de messages dont le curseur est en haut (sur son premier message ou avant), sinon None.
+	"""La fiche de la liste de messages dont le curseur est en haut (sur l'un de ses MESSAGES_EN_HAUT premiers
+	messages, ou avant), sinon None.
 
 	Phoenix ne garde dans l'arbre que les messages chargés ; il charge les plus anciens quand on fait défiler la
-	liste vers le haut. Liste de messages = liste qui contient des articles (structure, jamais les textes).
+	liste vers le haut. Comme Discord dans Chrome, le chargement part un peu avant d'arriver au tout premier.
+	Liste de messages = liste qui contient des articles (structure, jamais les textes).
 	"""
 	for fiche in page.fichesContenant(decalage):
 		if fiche.noeud.role != Role.LIST or fiche.champ is None:
 			continue
+		rang = 0
 		for autre in page.fiches:
 			if autre.debut >= fiche.fin:
 				break
 			if autre.debut >= fiche.debut and autre.champ is not None and autre.champ.get("role") == Role.ARTICLE:
-				return fiche if decalage < autre.fin else None
+				if decalage < autre.fin:
+					return fiche
+				rang += 1
+				if rang >= MESSAGES_EN_HAUT:
+					return None
 		return None
 	return None
 

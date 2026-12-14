@@ -71,9 +71,10 @@ ROLES_VALIDES_PAR_ENTREE = {Role.TREEVIEWITEM}
 DELAI_ENTREE = 100
 DUREE_SANS_FORMULAIRE = 1.5
 # Haut de la liste des messages : Phoenix ne charge les plus anciens qu'en faisant défiler la liste (aucun motif
-# de défilement UIA). Quand le curseur arrive sur le premier message, la molette tourne vers le haut au-dessus de
+# de défilement UIA), et seulement une fois arrivé tout en haut (5 crans ne suffisaient pas, journal du 14/12).
+# Quand le curseur arrive sur l'un des premiers messages, la molette tourne vers le haut au-dessus de
 # la liste (crans de 120), au plus une fois par INTERVALLE_DEFILEMENT secondes ; la souris revient ensuite.
-CRANS_DEFILEMENT = 5
+CRANS_DEFILEMENT = 20
 INTERVALLE_DEFILEMENT = 1.0
 DELAI_RETOUR_SOURIS = 150
 
