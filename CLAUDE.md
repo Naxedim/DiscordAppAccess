@@ -100,4 +100,5 @@ toutes les informations, peut-être ailleurs aussi. Discord mis à jour le 10 d�
    lignes « Older app » des descriptions et `NVDA+alt+m` des repères vérifiés ; README : section « Older app ».
 - 1.3.0 officielle le 14/12 (demande du joueur), publiée directement sans préversion, avec la correction
   « Entrée sur un serveur ou un MP » (Phoenix n'offre que SelectionItem sur ces TreeItem : focus puis Entrée
-  envoyée, pas de mode formulaire pendant 1,5 s). Formulaire de l'Add-on Store ouvert pour le joueur.
+  envoyée, pas de mode formulaire pendant 1,5 s). Store : demande 1.3.0 = addon-datastore#13831 (attend
+  l'approbation manuelle du premier envoi) ; message posté sur #13787 (1.2.1) disant que la 1.3.0 la remplace.
