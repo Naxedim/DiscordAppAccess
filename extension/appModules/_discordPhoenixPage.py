@@ -296,6 +296,61 @@ def resteDuNom(noeud):
 	return noeud.nom[position:].strip() or None
 
 
+# Date et heure à la fin du nom d'un message (« …, 23:39 », « …, 03/10/2026 16:40 », « …, 11:39 PM »).
+HEURE_EN_FIN = re.compile(r"\s*,[^,\n]{0,30}\d{1,2}[:h.]\d{2}(\s*[APap]\.?\s*[Mm]\.?)?\s*$")
+
+
+def _feuilles(noeud):
+	"""Les textes des éléments sans enfant, dans l'ordre de l'arbre."""
+	if not noeud.enfants:
+		if noeud.nom:
+			yield noeud.nom
+		return
+	for enfant in noeud.enfants:
+		yield from _feuilles(enfant)
+
+
+def _resteDejaPris(noeud):
+	"""Vrai si un groupe sur une ligne dans ce noeud écrit déjà la suite de son nom (ancienne forme de Phoenix)."""
+	for enfant in noeud.enfants:
+		if enfant.role == Role.GROUPING and _enLigne(enfant) and resteDuNom(enfant):
+			return True
+		if _resteDejaPris(enfant):
+			return True
+	return False
+
+
+def suiteDuMessage(article, enfants):
+	"""Lignes d'un message que Phoenix ne met que dans le nom de l'article (après un lien, vu le 14/12 : le texte
+	s'arrête au lien dans l'arbre). Rend (rang du dernier enfant dont le texte est dans le nom, lignes), ou None.
+	Les textes du message sont cherchés dans le nom dans l'ordre ; on s'arrête au premier absent (réactions)."""
+	if not article.brut or _resteDejaPris(article):
+		return None
+	position, dernier = 0, None
+	for rang, enfant in enumerate(enfants):
+		trouveTout = True
+		for texte in _feuilles(enfant):
+			trouve = article.brut.find(texte, position)
+			if trouve < 0:
+				trouveTout = False
+				break
+			position, dernier = trouve + len(texte), rang
+		if not trouveTout:
+			break
+	if dernier is None:
+		return None
+	# La suite s'arrête où commence le texte d'un élément suivant (aperçu d'un lien, déjà lu par lui-même).
+	fin = len(article.brut)
+	for enfant in enfants[dernier + 1:]:
+		for texte in _feuilles(enfant):
+			trouve = article.brut.find(texte, position)
+			if 0 <= trouve < fin:
+				fin = trouve
+	reste = HEURE_EN_FIN.sub("", article.brut[position:fin])
+	lignes = [ligne.strip() for ligne in reste.split("\n") if ligne.strip()]
+	return (dernier, lignes) if lignes else None
+
+
 def enfantsAvecEtiquettes(noeud):
 	"""Les enfants, chacun avec le nom à lui donner. Un bouton sans nom prend le texte qui le suit, qui n'est
 	alors plus lu à part (boutons caméra, partage d'écran, activité)."""
@@ -534,8 +589,19 @@ def _parcourir(ecrivain, noeud, profondeur=0, enLigne=False, etiquette=None):
 		# Le titre d'une partie est avant ses listes : un texte dans une liste (un message) n'en est jamais un.
 		ecrivain.region["faits"].add("texte")
 	entete = _enteteDArticle(enfants) if champ is not None and champ.get("role") == Role.ARTICLE else None
+	suite = None
+	if champ is not None and champ.get("role") == Role.ARTICLE:
+		# Le texte du message sans l'en-tête (auteur, heure) ni la ligne d'une commande d'application.
+		debutTexte = entete[1] if entete is not None else 0
+		corps = [e for e, _ in enfants[debutTexte:]]
+		suite = suiteDuMessage(noeud, corps)
+		if suite is not None:
+			suite = (suite[0] + debutTexte, suite[1])
 	rang = 0
 	while rang < len(enfants):
+		if suite is not None and rang > suite[0]:
+			_ecrireLignes(ecrivain, suite[1])
+			suite = None
 		if entete is not None and rang == entete[0]:
 			_ligneDeTitre(
 				ecrivain, [e for e, _ in enfants[entete[0]:entete[1]]], profondeur + 1,
@@ -555,12 +621,21 @@ def _parcourir(ecrivain, noeud, profondeur=0, enLigne=False, etiquette=None):
 		else:
 			_parcourir(ecrivain, enfant, profondeur + 1, False, etiquetteEnfant)
 		rang += 1
+	if suite is not None:
+		_ecrireLignes(ecrivain, suite[1])
 	ecrivain.region = regionAvant
 	ecrivain.dialogue = dialogueAvant
 	ecrivain.finLigne()
 	if champ is not None:
 		ecrivain.pile.pop()
 	ecrivain.fermer(numero)
+
+
+def _ecrireLignes(ecrivain, lignes):
+	for ligne in lignes:
+		ecrivain.finLigne()
+		ecrivain.segment(ligne)
+	ecrivain.finLigne()
 
 
 def estTitreImbrique(noeud):

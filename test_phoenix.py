@@ -446,6 +446,23 @@ class Page(unittest.TestCase):
 		lignes = [page.texte[d:f].strip() for d, f in (page.ligneDe(o) for o in sorted(set(page.debutsDeLigne)))]
 		self.assertEqual(lignes, ["@mention", "ligne un", "ligne deux", "https://exemple.org"])
 
+	def test_lignes_apres_un_lien_prises_dans_le_nom(self):
+		# Phoenix arrête le texte au lien dans l'arbre ; la suite n'est que dans le nom du message.
+		corps = Noeud(Role.GROUPING, enfants=[
+			Noeud(Role.STATICTEXT, "ligne un\nvoici le lien :\n"),
+			Noeud(Role.LINK, "https://exemple.org", focalisable=True),
+		])
+		actions = Noeud(Role.GROUPING, "Actions", enfants=[Noeud(Role.BUTTON, "Réagir", focalisable=True)])
+		nom = "Auteur , ligne un\nvoici le lien :\nhttps://exemple.org\n\nligne trois\nligne quatre , 03/10/2026 16:40"
+		message = Noeud(Role.GROUPING, nom, focalisable=True, enfants=[corps, actions])
+		liste = Noeud(Role.LIST, "Messages", focalisable=True, enfants=[Noeud(Role.LISTITEM, enfants=[message])])
+		page = pagePhoenix.construirePage(Noeud(Role.WINDOW, "Discord", enfants=[liste]))
+		lignes = [page.texte[d:f].strip() for d, f in (page.ligneDe(o) for o in sorted(set(page.debutsDeLigne)))]
+		rang = lignes.index("https://exemple.org")
+		self.assertEqual(lignes[rang + 1:rang + 3], ["ligne trois", "ligne quatre"])
+		self.assertNotIn("16:40", page.texte)
+		self.assertEqual(page.texte.count("ligne trois"), 1)
+
 	def test_zone_d_edition_lue_une_fois(self):
 		edition = Noeud(Role.EDITABLETEXT, "Modifier le message", focalisable=True, valeur="texte du message")
 		champ = pagePhoenix.champDeFeuille(edition, "Modifier le message")

@@ -150,3 +150,8 @@ toutes les informations, peut-être ailleurs aussi. Discord mis à jour le 10 d�
   texte, retours à la ligne compris, dans un seul texte (« \nligne 1\nligne 2\n » entre la mention et le lien) ;
   `Noeud.nom` étant nettoyé, tout tenait sur une ligne. `Noeud.brut` garde le nom donné par Phoenix, `_texte` fait
   une ligne de page par ligne du message.
+- Lignes après un lien (joueur, 14/12) : dans l'arbre, Phoenix arrête le texte du message au lien ; la suite n'est
+  que dans le nom de l'article. `suiteDuMessage` cherche dans l'ordre les textes du message (sans l'en-tête) dans
+  le nom, prend ce qui suit le dernier trouvé, coupe au texte d'un élément suivant (aperçu de lien) et retire la
+  date et l'heure finales (`HEURE_EN_FIN`). Comparé sur trois arbres relevés : seules les lignes manquantes
+  s'ajoutent. Pas fait si un groupe en ligne écrit déjà la suite de son nom (ancienne forme, `resteDuNom`).
