@@ -519,6 +519,9 @@ class EntreeSurUnServeur(unittest.TestCase):
 		self.document._curseurPose(article.debut)
 		self.document._curseurPose(article.debut)
 		self.assertEqual(defiles, ["Messages"])
+		self.assertEqual(self.document._messagesAuDefilement, 1)
+		self.document._mesurerChargement(self.document._page)
+		self.assertEqual(self.document._messagesAuDefilement, 1)
 
 	def test_ailleurs_rien_ne_change(self):
 		bouton = types.SimpleNamespace(role=Role.BUTTON, parent=None)

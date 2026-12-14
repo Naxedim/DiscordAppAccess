@@ -380,6 +380,8 @@ class DocumentPhoenix(browseMode.BrowseModeDocumentTreeInterceptor):
 		self._racine = noeudDe(element)
 		page = pagePhoenix.construirePage(self._racine)
 		change = page.texte != self._page.texte
+		if change:
+			self._mesurerChargement(page)
 		self._page = page
 		self._objets = {}
 		if not change:
@@ -451,9 +453,21 @@ class DocumentPhoenix(browseMode.BrowseModeDocumentTreeInterceptor):
 			if fiche is None:
 				return
 			self._dernierDefilement = time.monotonic()
+			self._messagesAuDefilement = pagePhoenix.nombreDeMessages(self._page)
 			self._defiler(self._objetDeFiche(fiche))
 		except Exception:
 			log.debugWarning("discordAppAccess : défilement impossible", exc_info=True)
+
+	def _mesurerChargement(self, page):
+		"""Au journal : combien de temps Phoenix a mis à ajouter les anciens messages après le défilement."""
+		avant = getattr(self, "_messagesAuDefilement", None)
+		if avant is None:
+			return
+		apres = pagePhoenix.nombreDeMessages(page)
+		if apres > avant:
+			log.info("discordAppAccess : anciens messages chargés, %d -> %d, %.1f s après le défilement"
+				% (avant, apres, time.monotonic() - self._dernierDefilement))
+			self._messagesAuDefilement = None
 
 	def _defiler(self, liste):
 		lieu = getattr(liste, "location", None)
@@ -463,7 +477,8 @@ class DocumentPhoenix(browseMode.BrowseModeDocumentTreeInterceptor):
 		avant = winUser.getCursorPos()
 		winUser.setCursorPos(lieu[0] + lieu[2] // 2, lieu[1] + lieu[3] // 2)
 		mouseHandler.executeMouseEvent(winUser.MOUSEEVENTF_WHEEL, 0, 0, 120 * CRANS_DEFILEMENT)
-		log.debug("discordAppAccess : haut de la liste des messages, défilement vers le haut")
+		log.info("discordAppAccess : haut de la liste des messages (%d), défilement vers le haut"
+			% getattr(self, "_messagesAuDefilement", 0))
 		core.callLater(DELAI_RETOUR_SOURIS, winUser.setCursorPos, *avant)
 
 	def _envoyerEntree(self):

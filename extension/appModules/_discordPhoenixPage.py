@@ -819,6 +819,10 @@ def casesChangees(avant, apres):
 	return [apres[rid] for rid in apres if rid in avant and avant[rid][1] != apres[rid][1]]
 
 
+def nombreDeMessages(page):
+	return sum(1 for f in page.fiches if f.champ is not None and f.champ.get("role") == Role.ARTICLE)
+
+
 # Nombre de messages du haut de la liste où le curseur fait charger les plus anciens.
 MESSAGES_EN_HAUT = 3
 
