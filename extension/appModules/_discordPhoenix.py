@@ -343,19 +343,41 @@ def ouvrirServeur(fenetre, rang):
 	if not arbre:
 		log.info("discordAppAccess : Ctrl+6, liste des serveurs introuvable")
 		return None
+	# Les serveurs ne sont pas enfants directs de la liste (groupes entre les deux : journal du 15/12, 3 enfants) :
+	# tous les éléments de la liste, sauf ceux d'un dossier (un élément de liste parmi leurs parents).
 	elements = arbre.FindAll(
-		UIAHandler.TreeScope_Children,
+		UIAHandler.TreeScope_Descendants,
 		client.CreatePropertyCondition(UIAHandler.UIA_ControlTypePropertyId, UIAHandler.UIA_TreeItemControlTypeId),
 	)
-	if not elements or elements.Length <= rang:
-		log.info("discordAppAccess : Ctrl+6, liste des serveurs trop courte (%s)" % (elements.Length if elements else 0))
+	marcheur = client.RawViewWalker
+	premierNiveau = []
+	for numero in range(elements.Length if elements else 0):
+		element = elements.GetElement(numero)
+		if not _dansUnDossier(client, marcheur, element, arbre, UIAHandler.UIA_TreeItemControlTypeId):
+			premierNiveau.append(element)
+			if len(premierNiveau) > rang:
+				break
+	if len(premierNiveau) <= rang:
+		log.info("discordAppAccess : Ctrl+6, liste des serveurs trop courte (%d)" % len(premierNiveau))
 		return None
-	element = elements.GetElement(rang)
+	element = premierNiveau[rang]
 	motif = element.GetCurrentPattern(UIAHandler.UIA_SelectionItemPatternId).QueryInterface(
 		UIAHandler.IUIAutomationSelectionItemPattern)
 	motif.Select()
 	log.info("discordAppAccess : Ctrl+6, élément %d de la liste des serveurs ouvert" % (rang + 1))
 	return rang
+
+
+def _dansUnDossier(client, marcheur, element, arbre, typeElement):
+	"""Vrai si un élément de liste se trouve entre cet élément et la liste (serveur rangé dans un dossier)."""
+	parent = marcheur.GetParentElement(element)
+	for _pas in range(PROFONDEUR_MAX):
+		if not parent or client.CompareElements(parent, arbre):
+			return False
+		if parent.CurrentControlType == typeElement:
+			return True
+		parent = marcheur.GetParentElement(parent)
+	return False
 
 
 def caractereDeLaTouche(vk):

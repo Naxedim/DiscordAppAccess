@@ -176,3 +176,6 @@ toutes les informations, peut-être ailleurs aussi. Discord mis à jour le 10 d�
 - Ctrl+6, suite 2 : journal du 15/12, 0 h 22 : après un rechargement, « document False » (page du mode navigation
   pas trouvée), puis trois Ctrl+6 sans trace. `ouvrirServeur` lit maintenant la liste directement dans la fenêtre
   (UIA : Tree puis ses TreeItem enfants, SelectionItem.Select), sans la page ; chaque arrêt est écrit au journal.
+- Ctrl+6, suite 3 : journal « liste des serveurs trop courte (3) » : la liste n'a que 3 ou 4 enfants directs
+  (groupes). Les serveurs = tous ses TreeItem descendants sans TreeItem parent avant la liste (vérifié de
+  l'extérieur : 35, le 6e = le bon serveur).

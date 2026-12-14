@@ -736,7 +736,9 @@ class SixiemeServeur(unittest.TestCase):
 
 		arbre = types.SimpleNamespace(FindAll=lambda portee, condition: Liste())
 		racine = types.SimpleNamespace(FindFirst=lambda portee, condition: arbre)
-		client = types.SimpleNamespace(ElementFromHandle=lambda h: racine, CreatePropertyCondition=lambda *a: None)
+		client = types.SimpleNamespace(ElementFromHandle=lambda h: racine, CreatePropertyCondition=lambda *a: None,
+			RawViewWalker=types.SimpleNamespace(GetParentElement=lambda e: arbre),
+			CompareElements=lambda a, b: a is b)
 		_module("UIAHandler", handler=types.SimpleNamespace(clientObject=client), TreeScope_Descendants=4,
 			TreeScope_Children=2, UIA_ControlTypePropertyId=1, UIA_TreeControlTypeId=2, UIA_TreeItemControlTypeId=3,
 			UIA_SelectionItemPatternId=4, IUIAutomationSelectionItemPattern=object)
