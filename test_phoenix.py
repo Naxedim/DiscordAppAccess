@@ -861,6 +861,62 @@ class EntreeSurUnServeur(unittest.TestCase):
 		self.document.getAlternativeScript(None, "script")
 		self.assertEqual(relectures, [2, 1])
 
+	def test_echap_en_mode_formulaire_manuel_hors_de_la_boite(self):
+		ordre = []
+		cible = types.SimpleNamespace(setFocus=lambda: ordre.append("focus"))
+		geste = types.SimpleNamespace(send=lambda: ordre.append("échap"))
+		self.document._page = object()
+		self.document._selection = (0, 0)
+		self.document._objetDeFiche = lambda fiche: cible
+		self.document._decalagesDe = lambda obj: (5, 6)
+		self.document.passThrough = True
+		self.document.disableAutoPassThrough = True
+		page = self.module.pagePhoenix
+		anciens = page.ficheAFocaliserPourEchap, page.dansUneBoite
+		page.ficheAFocaliserPourEchap = lambda p, position: "fiche"
+		try:
+			# Focus hors de la boîte (sur un serveur) : focus dans la boîte, puis Échap.
+			page.dansUneBoite = lambda p, position: False
+			self.document.script_echap(geste)
+			self.assertEqual(ordre, ["focus", "échap"])
+			# Focus déjà dans la boîte : Échap tel quel.
+			ordre.clear()
+			page.dansUneBoite = lambda p, position: True
+			self.document.script_echap(geste)
+			self.assertEqual(ordre, ["échap"])
+		finally:
+			page.ficheAFocaliserPourEchap, page.dansUneBoite = anciens
+			self.document.disableAutoPassThrough = False
+
+	def test_focus_parasite_sur_un_serveur(self):
+		serveur = Noeud(Role.TREEVIEWITEM, "Serveur", focalisable=True)
+		membres = Noeud(Role.LIST, "Membres", enfants=[Noeud(Role.LISTITEM, "Personne", focalisable=True)])
+		page = pagePhoenix.construirePage(Noeud(Role.WINDOW, "Discord", enfants=[
+			Noeud(Role.TREEVIEW, "Serveurs", focalisable=True, enfants=[serveur]), membres]))
+		self.assertTrue(pagePhoenix.dansLaListeDesServeurs(page, page.texte.rindex("Serveur")))
+		dansLesMembres = page.texte.index("Personne")
+		self.assertFalse(pagePhoenix.dansLaListeDesServeurs(page, dansLesMembres))
+		self.document._page = page
+		self.document.passThrough = False
+		objet = types.SimpleNamespace(role=Role.TREEVIEWITEM)
+		# Juste après une flèche lue par NVDA, curseur dans les membres : ignoré.
+		self.document._selection = (dansLesMembres, dansLesMembres)
+		self.document._derniereToucheDeNavigation = self.module.time.monotonic()
+		self.assertTrue(self.document._focusParasite(objet))
+		# Curseur dans la liste des serveurs (Entrée sur un serveur) : suivi.
+		self.document._selection = (0, 0)
+		self.assertFalse(self.document._focusParasite(objet))
+		# Longtemps après la touche, ou touche laissée à Discord : suivi.
+		self.document._selection = (dansLesMembres, dansLesMembres)
+		self.document._derniereToucheDeNavigation = 0
+		self.assertFalse(self.document._focusParasite(objet))
+		# Autre chose qu'un serveur, ou mode formulaire : suivi.
+		self.document._derniereToucheDeNavigation = self.module.time.monotonic()
+		self.assertFalse(self.document._focusParasite(types.SimpleNamespace(role=Role.LISTITEM)))
+		self.document.passThrough = True
+		self.assertFalse(self.document._focusParasite(objet))
+		self.document.passThrough = False
+
 	def test_echap_met_le_focus_dans_la_boite_puis_part(self):
 		ordre = []
 		cible = types.SimpleNamespace(setFocus=lambda: ordre.append("focus"))

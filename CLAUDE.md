@@ -185,3 +185,12 @@ toutes les informations, peut-être ailleurs aussi. Discord mis à jour le 10 d�
   `script_echap` du document : focus sur l'élément du curseur s'il est dans la boîte (sinon le premier
   focalisable de la boîte, `ficheAFocaliserPourEchap`), puis Échap après 100 ms. Mode formulaire : comme NVDA.
   Échap est dans `__gestures` du document (une seule table par classe : la seconde écrase la première).
+- Liste des membres (joueur, 15/12, journal) : en mode navigation, le focus système resté sur un serveur, Phoenix
+  déplace ce focus au serveur voisin environ 0,8 s après une flèche lue par NVDA ailleurs (haut → serveur
+  précédent, bas → suivant) ; NVDA y emmenait le curseur. Cause dans Phoenix non trouvée (aucune touche renvoyée
+  par l'extension, aucun défilement). `event_gainFocus` du document ignore un focus sur un serveur arrivé moins
+  de 1,5 s après une touche lue par NVDA, curseur hors de la liste des serveurs (journal : « focus déplacé par
+  Discord dans la liste des serveurs, ignoré »).
+- Échap après NVDA+espace (mode formulaire manuel) : NVDA ne repasse pas en navigation, il envoie Échap à
+  Discord (règle de NVDA, `disableAutoPassThrough`) ; si le focus est hors de la boîte ouverte, l'extension l'y
+  met d'abord.

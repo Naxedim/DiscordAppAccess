@@ -69,6 +69,8 @@ PROFONDEUR_MAX = 60
 # mettent pas non plus.
 ROLES_VALIDES_PAR_ENTREE = {Role.TREEVIEWITEM}
 DELAI_ENTREE = 100
+# Focus donné par Phoenix à un serveur jusqu'à ce délai (s) après une touche lue par NVDA : ignoré.
+DUREE_FOCUS_PARASITE = 1.5
 DUREE_SANS_FORMULAIRE = 1.5
 # Haut de la liste des messages : Phoenix ne charge les plus anciens qu'en faisant défiler la liste (aucun motif
 # de défilement UIA), et seulement une fois arrivé tout en haut (5 crans ne suffisaient pas, journal du 14/12).
@@ -488,14 +490,44 @@ class DocumentPhoenix(browseMode.BrowseModeDocumentTreeInterceptor):
 			% (getattr(self, "_messagesAuDefilement", 0), "haut" if sens > 0 else "bas"))
 		core.callLater(DELAI_RETOUR_SOURIS, winUser.setCursorPos, *avant)
 
+	def event_gainFocus(self, obj, nextHandler):
+		"""En mode navigation, Phoenix déplace parfois le focus d'un serveur au voisin, un peu après une flèche
+		lue par NVDA dans une autre partie de la page (liste des membres, joueur, 15/12 : flèche haut,
+		0,8 s plus tard focus sur le serveur précédent). NVDA y emmenait le curseur : la place était perdue.
+		Ce focus-là est ignoré ; Entrée et Ctrl+6 ne sont pas touchés (curseur dans la liste ou sélection)."""
+		if self._focusParasite(obj):
+			log.info("discordAppAccess : focus déplacé par Discord dans la liste des serveurs, ignoré")
+			return
+		return super().event_gainFocus(obj, nextHandler)
+
+	def _focusParasite(self, obj):
+		try:
+			if self.passThrough or getattr(obj, "role", None) != controlTypes.Role.TREEVIEWITEM:
+				return False
+			if time.monotonic() - getattr(self, "_derniereToucheDeNavigation", 0) > DUREE_FOCUS_PARASITE:
+				return False
+			return not pagePhoenix.dansLaListeDesServeurs(self._page, self._selection[0])
+		except Exception:
+			log.debugWarning("discordAppAccess : focus non vérifié", exc_info=True)
+			return False
+
 	def script_echap(self, gesture):
 		"""Échap : Phoenix ne ferme une boîte de dialogue (boîte de réception, paramètres...) que si le focus est
 		dedans ; en mode navigation il est souvent resté ailleurs (liste des serveurs), Échap ne fermait rien
 		(joueur, 15/12). Le focus va d'abord dans la boîte, puis Échap part. En mode formulaire : comme NVDA."""
-		if self.passThrough:
+		if self.passThrough and not getattr(self, "disableAutoPassThrough", False):
 			return self.script_disablePassThrough(gesture)
 		try:
-			fiche = pagePhoenix.ficheAFocaliserPourEchap(self._page, self._selection[0])
+			position = self._selection[0]
+			if self.passThrough:
+				# Mode formulaire mis par NVDA+espace : NVDA envoie Échap à Discord. Si le focus est hors de la
+				# boîte ouverte (resté sur un serveur, journal du 15/12), il faut d'abord l'y mettre.
+				decalages = self._decalagesDe(api.getFocusObject())
+				if decalages is None or pagePhoenix.dansUneBoite(self._page, decalages[0]):
+					gesture.send()
+					return
+				position = decalages[0]
+			fiche = pagePhoenix.ficheAFocaliserPourEchap(self._page, position)
 			cible = self._objetDeFiche(fiche) if fiche is not None else None
 		except Exception:
 			log.debugWarning("discordAppAccess : boîte de dialogue introuvable pour Échap", exc_info=True)
@@ -518,6 +550,8 @@ class DocumentPhoenix(browseMode.BrowseModeDocumentTreeInterceptor):
 
 	def getAlternativeScript(self, gesture, script):
 		self._derniereTouche = time.monotonic()
+		if not self.passThrough and script is not None:
+			self._derniereToucheDeNavigation = self._derniereTouche
 		if self.passThrough:
 			# Mode formulaire (zone d'écriture) : la page ne sert pas. NVDA appelle cette fonction sur le fil du
 			# clavier avant de laisser passer la touche : une relecture ici retardait chaque lettre dans Discord

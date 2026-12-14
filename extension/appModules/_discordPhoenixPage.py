@@ -322,6 +322,19 @@ def ficheAFocaliserPourEchap(page, position):
 	return sousLeCurseur[-1] if sousLeCurseur else dedans[0]
 
 
+def dansUneBoite(page, position):
+	"""Vrai si la position est dans une boîte de dialogue de la page."""
+	return any(
+		f.champ is not None and f.champ.get("role") == Role.DIALOG and f.debut <= position < f.fin
+		for f in page.fiches
+	)
+
+
+def dansLaListeDesServeurs(page, position):
+	"""Vrai si la position est dans une arborescence (liste des serveurs) de la page."""
+	return any(f.noeud.role == Role.TREEVIEW and f.debut <= position < f.fin for f in page.fiches)
+
+
 def heureDuNom(nom):
 	"""L'heure (sans la date) à la fin du nom d'un message, ou None."""
 	fin = HEURE_EN_FIN.search(nom or "")
