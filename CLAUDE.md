@@ -142,3 +142,5 @@ toutes les informations, peut-être ailleurs aussi. Discord mis à jour le 10 d�
   la zone vide du joueur : les lettres Unicode injectées passent, mais envoyées dans la même rafale que les
   flèches et retours arrière, Phoenix les perd ; 30 ms entre les deux suffisent (`DELAI_LETTRES` = 60 ms).
   ValuePattern.SetValue est accepté par Phoenix mais ne change rien : inutilisable.
+- Essai du joueur (14/12, soir) : correcteur dans Phoenix (son à la frappe, fautes à la relecture, menu des
+  corrections et remplacement du mot), « cela fonctionne ».
