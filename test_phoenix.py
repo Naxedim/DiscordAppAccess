@@ -201,6 +201,9 @@ class Page(unittest.TestCase):
 		self.assertEqual(len(articles), 5)
 		self.assertEqual([pagePhoenix.listeEnHaut(page, a.debut) is not None for a in articles],
 			[True, True, True, False, False])
+		# Revenir aux messages récents : les 3 derniers.
+		self.assertEqual([pagePhoenix.listeEnBas(page, a.debut) is not None for a in articles],
+			[False, False, True, True, True])
 
 	def test_haut_d_une_liste_sans_message(self):
 		page = pagePhoenix.construirePage(Noeud(Role.WINDOW, "Discord", enfants=[Noeud(Role.LIST, "Salons", enfants=[
@@ -514,14 +517,32 @@ class EntreeSurUnServeur(unittest.TestCase):
 		defiles = []
 		self.document._page = pagePhoenix.construirePage(_fenetre())
 		self.document._objetDeFiche = lambda fiche: fiche.noeud.nom
-		self.document._defiler = defiles.append
+		self.document._defiler = lambda liste, sens: defiles.append((liste, sens))
 		article = [f for f in self.document._page.fiches if f.champ and f.champ.get("role") == Role.ARTICLE][0]
 		self.document._curseurPose(article.debut)
 		self.document._curseurPose(article.debut)
-		self.assertEqual(defiles, ["Messages"])
+		self.assertEqual(defiles, [("Messages", 1)])
 		self.assertEqual(self.document._messagesAuDefilement, 1)
 		self.document._mesurerChargement(self.document._page)
 		self.assertEqual(self.document._messagesAuDefilement, 1)
+
+	def test_vers_le_bas_seulement_apres_etre_remonte(self):
+		# Curseur sur le dernier de 5 messages : rien tant qu'on n'est pas remonté dans ce salon.
+		defiles = []
+		messages = [Noeud(Role.LISTITEM, "", enfants=[Noeud(Role.GROUPING, "Auteur , message %d , 12:0%d" % (n, n),
+			focalisable=True, enfants=[_texte("message %d" % n)])]) for n in range(1, 6)]
+		self.document._page = pagePhoenix.construirePage(Noeud(Role.WINDOW, "Discord", enfants=[Noeud(Role.PANE,
+			"Discord", enfants=[Noeud(Role.GROUPING, "Salon", enfants=[Noeud(Role.LIST, "Messages", enfants=messages)])])]))
+		self.document._objetDeFiche = lambda fiche: fiche.noeud.nom
+		self.document._defiler = lambda liste, sens: defiles.append(sens)
+		apres = [f for f in self.document._page.fiches if f.champ and f.champ.get("role") == Role.ARTICLE][-1].debut
+		self.document._remonte = False
+		self.document._dernierDefilement = 0
+		self.document._curseurPose(apres)
+		self.assertEqual(defiles, [])
+		self.document._remonte = True
+		self.document._curseurPose(apres)
+		self.assertEqual(defiles, [-1])
 
 	def test_ailleurs_rien_ne_change(self):
 		bouton = types.SimpleNamespace(role=Role.BUTTON, parent=None)

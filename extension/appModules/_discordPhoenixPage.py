@@ -852,6 +852,21 @@ def listeEnHaut(page, decalage):
 	return None
 
 
+def listeEnBas(page, decalage):
+	"""La fiche de la liste de messages dont le curseur est en bas (sur l'un de ses MESSAGES_EN_HAUT derniers
+	messages, ou après), sinon None. Après être remonté, Phoenix a retiré les messages récents : il les recharge
+	quand on fait défiler la liste vers le bas."""
+	for fiche in page.fichesContenant(decalage):
+		if fiche.noeud.role != Role.LIST or fiche.champ is None:
+			continue
+		articles = [f for f in page.fiches if fiche.debut <= f.debut < fiche.fin
+			and f.champ is not None and f.champ.get("role") == Role.ARTICLE]
+		if not articles:
+			return None
+		return fiche if decalage >= articles[-MESSAGES_EN_HAUT:][0].debut else None
+	return None
+
+
 def fichesDuType(page, type_, direction, decalage):
 	"""Les fiches d'un type, dans l'ordre où le mode navigation les parcourt depuis decalage (None : le début)."""
 	test = TYPES_RAPIDES.get(type_)

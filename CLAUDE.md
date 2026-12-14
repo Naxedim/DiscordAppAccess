@@ -110,3 +110,8 @@ toutes les informations, peut-être ailleurs aussi. Discord mis à jour le 10 d�
 - Journal du 14/12 à 22 h 30 : le chargement marche (liste 57 → 79 messages), mais il a fallu ~8 s et plusieurs
   allers-retours : 5 crans n'amenaient pas la liste tout en haut, où seulement Phoenix charge. Maintenant 20 crans,
   et le chargement part dès l'un des 3 premiers messages (`MESSAGES_EN_HAUT`), comme Discord dans Chrome.
+- Retour aux messages récents (joueur, 14/12 : « avant il y avait un bouton ») : aucun bouton dans l'arbre de
+  Phoenix (vu de l'extérieur). Après être remonté, Phoenix a retiré les récents ; sur l'un des 3 derniers
+  messages, molette vers le bas (`listeEnBas`), seulement si l'on est remonté dans ce salon (`_remonte`, remis à
+  faux au changement de salon). Journal (niveau info) : « liste des messages (N), défilement vers le haut/bas »
+  et « messages chargés, N -> M, X s après le défilement ».

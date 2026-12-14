@@ -344,6 +344,7 @@ class DocumentPhoenix(browseMode.BrowseModeDocumentTreeInterceptor):
 	def _relireApresChangement(self):
 		"""Changement de salon : relire tout de suite (la touche lit déjà le nouveau salon), puis encore un peu
 		après, Phoenix remplissant les messages après le titre."""
+		self._remonte = False
 		if self._relire():
 			braille.handler.handleUpdate(self)
 		for delai in DELAIS_APRES_CHANGEMENT:
@@ -449,12 +450,17 @@ class DocumentPhoenix(browseMode.BrowseModeDocumentTreeInterceptor):
 		try:
 			if time.monotonic() - getattr(self, "_dernierDefilement", 0) < INTERVALLE_DEFILEMENT:
 				return
-			fiche = pagePhoenix.listeEnHaut(self._page, decalage)
+			fiche, sens = pagePhoenix.listeEnHaut(self._page, decalage), 1
+			if fiche is None and getattr(self, "_remonte", False):
+				# Revenir aux messages récents : seulement après être remonté dans ce salon (en bas, rien à charger).
+				fiche, sens = pagePhoenix.listeEnBas(self._page, decalage), -1
 			if fiche is None:
 				return
 			self._dernierDefilement = time.monotonic()
 			self._messagesAuDefilement = pagePhoenix.nombreDeMessages(self._page)
-			self._defiler(self._objetDeFiche(fiche))
+			if sens > 0:
+				self._remonte = True
+			self._defiler(self._objetDeFiche(fiche), sens)
 		except Exception:
 			log.debugWarning("discordAppAccess : défilement impossible", exc_info=True)
 
@@ -464,21 +470,22 @@ class DocumentPhoenix(browseMode.BrowseModeDocumentTreeInterceptor):
 		if avant is None:
 			return
 		apres = pagePhoenix.nombreDeMessages(page)
-		if apres > avant:
-			log.info("discordAppAccess : anciens messages chargés, %d -> %d, %.1f s après le défilement"
+		if apres != avant:
+			log.info("discordAppAccess : messages chargés, %d -> %d, %.1f s après le défilement"
 				% (avant, apres, time.monotonic() - self._dernierDefilement))
 			self._messagesAuDefilement = None
 
-	def _defiler(self, liste):
+	def _defiler(self, liste, sens=1):
+		"""Molette au milieu de la liste : sens 1 vers le haut (anciens messages), -1 vers le bas (récents)."""
 		lieu = getattr(liste, "location", None)
 		if not lieu or lieu[2] <= 0 or lieu[3] <= 0:
 			return
 		import mouseHandler
 		avant = winUser.getCursorPos()
 		winUser.setCursorPos(lieu[0] + lieu[2] // 2, lieu[1] + lieu[3] // 2)
-		mouseHandler.executeMouseEvent(winUser.MOUSEEVENTF_WHEEL, 0, 0, 120 * CRANS_DEFILEMENT)
-		log.info("discordAppAccess : haut de la liste des messages (%d), défilement vers le haut"
-			% getattr(self, "_messagesAuDefilement", 0))
+		mouseHandler.executeMouseEvent(winUser.MOUSEEVENTF_WHEEL, 0, 0, sens * 120 * CRANS_DEFILEMENT)
+		log.info("discordAppAccess : liste des messages (%d), défilement vers le %s"
+			% (getattr(self, "_messagesAuDefilement", 0), "haut" if sens > 0 else "bas"))
 		core.callLater(DELAI_RETOUR_SOURIS, winUser.setCursorPos, *avant)
 
 	def _envoyerEntree(self):
