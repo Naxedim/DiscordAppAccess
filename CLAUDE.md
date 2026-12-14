@@ -98,3 +98,6 @@ toutes les informations, peut-être ailleurs aussi. Discord mis à jour le 10 d�
 4. `traductions.py` : retirer les phrases « Menu, press the arrow again », « {name}, submenu »,
    « Discord: return to the last menu option », « No menu to return to » (et leurs traductions), retirer les
    lignes « Older app » des descriptions et `NVDA+alt+m` des repères vérifiés ; README : section « Older app ».
+- 1.3.0 officielle le 14/12 (demande du joueur), publiée directement sans préversion, avec la correction
+  « Entrée sur un serveur ou un MP » (Phoenix n'offre que SelectionItem sur ces TreeItem : focus puis Entrée
+  envoyée, pas de mode formulaire pendant 1,5 s). Formulaire de l'Add-on Store ouvert pour le joueur.
