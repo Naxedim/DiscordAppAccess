@@ -52,6 +52,15 @@ msgstr "Discord App Access: ตรวจหาการอัปเดตบน 
 msgid "Checking for updates"
 msgstr "กำลังตรวจหาการอัปเดต"
 
+msgid "{name}, on"
+msgstr "{name} เปิด"
+
+msgid "{name}, off"
+msgstr "{name} ปิด"
+
+msgid "Refreshed"
+msgstr "รีเฟรชแล้ว"
+
 msgid "&Install now"
 msgstr "ติดตั้งทันที(&I)"
 

@@ -52,6 +52,15 @@ msgstr "Discord App Access: provjeri ažuriranja na GitHubu"
 msgid "Checking for updates"
 msgstr "Provjera ažuriranja"
 
+msgid "{name}, on"
+msgstr "{name}, uključeno"
+
+msgid "{name}, off"
+msgstr "{name}, isključeno"
+
+msgid "Refreshed"
+msgstr "Osvježeno"
+
 msgid "&Install now"
 msgstr "&Instaliraj sada"
 

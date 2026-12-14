@@ -58,7 +58,7 @@ dits = []
 _module("ui", message=dits.append)
 _rien = lambda *a, **k: None
 _module("logHandler", log=types.SimpleNamespace(debug=_rien, debugWarning=_rien, info=_rien, warning=_rien, error=_rien))
-_module("appModules", __path__=[])
+_module("appModules", __path__=[os.path.join(ICI, "extension", "appModules")])
 _module("NVDAObjects", NVDAObject=_Base)
 _module("scriptHandler", script=lambda **kw: (lambda f: f))
 
@@ -70,6 +70,7 @@ def _charger(nom, *chemin):
 
 
 discord = _charger("discordAppAccess", "appModules", "discord.py")
+ancien = discord.ancien
 maj = _charger("discordAppAccessUpdate", "globalPlugins", "discordAppAccessUpdate.py")
 
 
@@ -80,21 +81,21 @@ class Faux:
 
 class Essais(unittest.TestCase):
 	def test_ajoute_seulement_les_textes_absents(self):
-		self.assertEqual(discord.completer("Volume", ["volume", "80 %"]), "Volume, 80 %")
+		self.assertEqual(ancien.completer("Volume", ["volume", "80 %"]), "Volume, 80 %")
 
 	def test_nom_vide(self):
-		self.assertEqual(discord.completer(None, ["Profil"]), "Profil")
+		self.assertEqual(ancien.completer(None, ["Profil"]), "Profil")
 
 	def test_textes_imbriques(self):
 		obj = Faux(Role.MENUITEM, children=[
 			Faux(Role.GROUPING, children=[Faux(Role.STATICTEXT, "Rôles")]),
 			Faux(Role.STATICTEXT, "3"),
 		])
-		self.assertEqual(discord.textesInternes(obj), ["Rôles", "3"])
+		self.assertEqual(ancien.textesInternes(obj), ["Rôles", "3"])
 
 	def test_surcouche_sur_les_elements_de_menu_seulement(self):
 		module = discord.AppModule()
-		for role, attendu in ((Role.MENUITEM, [discord.ElementDeMenu]), (Role.SLIDER, [discord.CurseurDeMenu, discord.ElementDeMenu]), (Role.GROUPING, [])):
+		for role, attendu in ((Role.MENUITEM, [ancien.ElementDeMenu]), (Role.SLIDER, [ancien.CurseurDeMenu, ancien.ElementDeMenu]), (Role.GROUPING, [])):
 			classes = []
 			module.chooseNVDAObjectOverlayClasses(Faux(role), classes)
 			self.assertEqual(classes, attendu)
@@ -102,7 +103,7 @@ class Essais(unittest.TestCase):
 	def test_rapport_contient_tout_le_menu(self):
 		premier = Faux(Role.MENUITEM, "Profil")
 		menu = Faux(Role.MENU, "Actions", [premier, Faux(Role.MENUITEM, "Mentionner")])
-		texte = discord.texteDuRapport(premier, [menu])
+		texte = ancien.texteDuRapport(premier, [menu])
 		self.assertIn("nom='Mentionner'", texte)
 
 	def test_menu_force_le_mode_formulaire(self):
@@ -139,13 +140,13 @@ class Essais(unittest.TestCase):
 
 	def test_bas_sur_le_volume_rend_la_fleche_au_menu(self):
 		suite = []
-		curseur = discord.CurseurDeMenu()
+		curseur = ancien.CurseurDeMenu()
 		curseur.appModule = discord.AppModule()
 		menu = Faux(Role.MENU, "Actions")
 		menu.treeInterceptor = None
 		menu.setFocus = lambda: suite.append("menu")
-		discord.api.getFocusAncestors = lambda: [menu]
-		discord.api.getFocusObject = lambda: menu
+		ancien.api.getFocusAncestors = lambda: [menu]
+		ancien.api.getFocusObject = lambda: menu
 		curseur.script_optionSuivante(types.SimpleNamespace(send=lambda: suite.append("flèche")))
 		self.assertEqual((suite, dits[-1]), (["menu", "flèche"], "Menu, refais la flèche"))
 		lus = []
@@ -171,12 +172,12 @@ class Essais(unittest.TestCase):
 		phrase.IA2Attributes = {"class": "hiddenVisually_FX8kaC"}
 		bouton = Faux(Role.BUTTON)
 		bouton.next = phrase
-		self.assertEqual(discord.etiquetteCachee(bouton), "Partage ton écran")
+		self.assertEqual(ancien.etiquetteCachee(bouton), "Partage ton écran")
 		phrase.IA2Attributes = {"class": "wrapper"}
-		self.assertIsNone(discord.etiquetteCachee(bouton))
+		self.assertIsNone(ancien.etiquetteCachee(bouton))
 		phrase.IA2Attributes = {"class": "hiddenVisually_FX8kaC"}
 		bouton.next, bouton.parent = None, Faux(Role.GROUPING, children=[bouton, phrase])
-		self.assertEqual(discord.etiquetteCachee(bouton), "Partage ton écran")
+		self.assertEqual(ancien.etiquetteCachee(bouton), "Partage ton écran")
 
 	def test_phrase_ecrite_dans_le_bouton_vide_seulement(self):
 		def bouton(texte, **champ):
@@ -187,9 +188,9 @@ class Essais(unittest.TestCase):
 			return [m for m in champs if isinstance(m, str)]
 
 		champs = bouton(" ", role=Role.TOGGLEBUTTON) + bouton("Déconnecter") + bouton(" ", name="Krisp")
-		self.assertEqual(textes(discord.nommerBoutons(champs, lambda c: "Caméra non disponible")),
+		self.assertEqual(textes(ancien.nommerBoutons(champs, lambda c: "Caméra non disponible")),
 			["Caméra non disponible", "Déconnecter", " "])
-		self.assertEqual(textes(discord.nommerBoutons(bouton(" "), lambda c: None)), [" "])
+		self.assertEqual(textes(ancien.nommerBoutons(bouton(" "), lambda c: None)), [" "])
 
 	def _serveurs(self):
 		def faux(role, classe="", enfants=(), etats=()):
@@ -221,11 +222,11 @@ class Essais(unittest.TestCase):
 			def _set_selection(self, info):
 				self._selection = info
 
-		return discord.completerTampon(Base, object)()
+		return ancien.completerTampon(Base, object)()
 
 	def test_mode_formulaire_tant_que_le_focus_est_dans_les_serveurs(self):
 		liste, serveur, _ = self._serveurs()
-		tampon, raison = self._tampon(), discord.controlTypes.OutputReason
+		tampon, raison = self._tampon(), ancien.controlTypes.OutputReason
 		self.assertTrue(tampon.shouldPassThrough(serveur, reason=raison.FOCUS))
 		self.assertFalse(tampon.shouldPassThrough(serveur, reason=raison.CARET))
 		self.assertFalse(tampon.shouldPassThrough(Faux(Role.BUTTON), reason=raison.FOCUS))
@@ -339,20 +340,45 @@ class Essais(unittest.TestCase):
 		try:
 			combine = _charger("discordAppAccessAvecAutre", "appModules", "discord.py")
 		finally:
-			sys.modules["appModules"].__path__ = []
-		self.assertEqual(combine.AppModule.__mro__[1].__module__, autre.__name__)
+			sys.modules["appModules"].__path__ = [nous]
+		# Ancienne application, puis nouvelle, puis l'autre extension.
+		self.assertEqual([c.__module__ for c in combine.AppModule.__mro__[1:4]],
+			["appModules._discordAncien", "appModules._discordPhoenix", autre.__name__])
 		module, classes, suite = combine.AppModule(), [], []
 		module.chooseNVDAObjectOverlayClasses(Faux(Role.BUTTON), classes)
-		self.assertEqual(classes, [combine.BoutonSansNom, "autre"])
+		self.assertEqual(classes, [ancien.BoutonSansNom, "autre"])
 		module.event_gainFocus(Faux(Role.BUTTON, "Déconnecter"), lambda: suite.append(1))
 		self.assertEqual((getattr(module, "vu", False), suite), (True, [1]))
+
+	def test_ancienne_extension_phoenix_jamais_heritee(self):
+		# Discord Phoenix Access (extension à part, réunie dans celle-ci) : son module ferait tout en double.
+		racine = tempfile.mkdtemp(prefix="essai-reunie-")
+		dossier = os.path.join(racine, "discordPhoenixAccess", "appModules")
+		os.makedirs(dossier)
+		with open(os.path.join(dossier, "discord.py"), "w", encoding="utf-8") as f:
+			f.write("class AppModule: pass\n")
+		self.assertIsNone(discord.moduleDUneAutreExtension([dossier], [], discord._chargerFichier))
+
+	def test_rapport_selon_l_application(self):
+		vus = []
+		ancien.api.getFocusObject = lambda: Faux(Role.BUTTON, "Envoyer")
+		ancien.api.getFocusAncestors = lambda: []
+		ancien_ui = discord.ui.message
+		discord.ui.message = vus.append
+		try:
+			discord.AppModule().script_rapport(None)
+		finally:
+			discord.ui.message = ancien_ui
+		self.assertEqual(vus, [_("Discord report saved")])
+		dossier = os.path.join(sys.modules["globalVars"].appArgs.configPath, "discordAppAccess-reports")
+		self.assertTrue(any(n.startswith("rapport-") for n in os.listdir(dossier)))
 
 	def test_installation_par_le_store_reconnue(self):
 		self.assertFalse(maj.installeeParLeStore("discordAppAccess"))
 
 	def test_arbre_limite(self):
 		menu = Faux(Role.MENU, children=[Faux(Role.MENUITEM, "x") for _ in range(1000)])
-		self.assertLessEqual(len(discord.arbre(menu)), discord.ELEMENTS_MAX)
+		self.assertLessEqual(len(ancien.arbre(menu)), ancien.ELEMENTS_MAX)
 
 
 if __name__ == "__main__":

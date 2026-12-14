@@ -52,6 +52,15 @@ msgstr "Discord App Access: periksa pembaruan di GitHub"
 msgid "Checking for updates"
 msgstr "Memeriksa pembaruan"
 
+msgid "{name}, on"
+msgstr "{name}, aktif"
+
+msgid "{name}, off"
+msgstr "{name}, nonaktif"
+
+msgid "Refreshed"
+msgstr "Diperbarui"
+
 msgid "&Install now"
 msgstr "&Pasang sekarang"
 

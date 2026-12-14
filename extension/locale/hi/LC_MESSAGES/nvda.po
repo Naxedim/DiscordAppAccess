@@ -52,6 +52,15 @@ msgstr "Discord App Access: GitHub पर अपडेट जाँचें"
 msgid "Checking for updates"
 msgstr "अपडेट की जाँच हो रही है"
 
+msgid "{name}, on"
+msgstr "{name}, चालू"
+
+msgid "{name}, off"
+msgstr "{name}, बंद"
+
+msgid "Refreshed"
+msgstr "ताज़ा किया गया"
+
 msgid "&Install now"
 msgstr "अभी स्थापित करें(&I)"
 

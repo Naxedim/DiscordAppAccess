@@ -52,6 +52,15 @@ msgstr "Discord App Access: vyhledat aktualizace na GitHubu"
 msgid "Checking for updates"
 msgstr "Vyhledávání aktualizací"
 
+msgid "{name}, on"
+msgstr "{name}, zapnuto"
+
+msgid "{name}, off"
+msgstr "{name}, vypnuto"
+
+msgid "Refreshed"
+msgstr "Obnoveno"
+
 msgid "&Install now"
 msgstr "&Instalovat nyní"
 

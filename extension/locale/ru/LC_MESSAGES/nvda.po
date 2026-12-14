@@ -52,6 +52,15 @@ msgstr "Discord App Access: проверить обновления на GitHub"
 msgid "Checking for updates"
 msgstr "Проверка обновлений"
 
+msgid "{name}, on"
+msgstr "{name}, вкл."
+
+msgid "{name}, off"
+msgstr "{name}, выкл."
+
+msgid "Refreshed"
+msgstr "Обновлено"
+
 msgid "&Install now"
 msgstr "&Установить сейчас"
 

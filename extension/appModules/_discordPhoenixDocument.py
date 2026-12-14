@@ -1,0 +1,483 @@
+# -*- coding: utf-8 -*-
+"""Discord App Access, nouvelle application Discord (Phoenix) : le mode navigation de Phoenix, comme sur une page web.
+
+L'arbre UIAutomation de la fenêtre est lu d'un seul coup (une requête de cache, environ 30 ms pour
+900 éléments), écrit en page par _discordPhoenixPage, puis relu toutes les DELAI_RELECTURE ms tant que
+le focus est dans Phoenix, et avant une touche si la lecture date de plus de AGE_MAX_AVANT_TOUCHE. NVDA s'en sert comme d'une page : flèches, touches rapides, NVDA+F7, Entrée.
+"""
+
+import time
+
+import addonHandler
+import api
+import braille
+import browseMode
+import controlTypes
+import textInfos
+import textInfos.offsets
+import winUser
+import wx
+from logHandler import log
+
+try:
+	from scriptHandler import isScriptWaiting
+except ImportError:  # pragma: no cover
+	def isScriptWaiting():
+		return False
+
+from . import _discordPhoenixPage as pagePhoenix
+
+addonHandler.initTranslation()
+
+Role = controlTypes.Role
+State = controlTypes.State
+
+# Propriétés UIAutomation lues pour chaque élément (numéros fixes de UIAutomationClient).
+UIA_RUNTIME_ID = 30000
+UIA_CONTROL_TYPE = 30003
+UIA_NAME = 30005
+UIA_IS_KEYBOARD_FOCUSABLE = 30009
+UIA_IS_ENABLED = 30010
+UIA_CLASS_NAME = 30012
+UIA_IS_PASSWORD = 30019
+UIA_VALUE = 30045
+UIA_EXPAND_COLLAPSE = 30070
+UIA_IS_SELECTED = 30079
+UIA_TOGGLE = 30086
+UIA_HEADING_LEVEL = 30173
+PROPRIETES = (
+	UIA_RUNTIME_ID, UIA_CONTROL_TYPE, UIA_NAME, UIA_IS_KEYBOARD_FOCUSABLE, UIA_IS_ENABLED, UIA_CLASS_NAME,
+	UIA_IS_PASSWORD, UIA_VALUE, UIA_EXPAND_COLLAPSE, UIA_IS_SELECTED, UIA_TOGGLE, UIA_HEADING_LEVEL,
+)
+TREE_SCOPE_SUBTREE = 7
+# UIA_HeadingLevel1 vaut 80051, ... jusqu'à 80059.
+NIVEAU_TITRE_1 = 80051
+
+DELAI_RELECTURE = 500
+# Pas de relecture juste après une touche : NVDA reste vif.
+CALME_APRES_TOUCHE = 0.25
+# Avant une touche, une page lue il y a plus longtemps est relue d'abord (nouveaux messages même en naviguant
+# sans pause) : ~30 ms de lecture UIA + ~3 ms de page.
+AGE_MAX_AVANT_TOUCHE = 0.3
+# Relectures après un changement de salon (millisecondes) : Phoenix remplit les messages après le titre.
+DELAIS_APRES_CHANGEMENT = (300, 900)
+PROFONDEUR_MAX = 60
+
+
+def _valeur(element, propriete, type_):
+	"""La valeur en cache, ou None si l'élément ne la fournit pas.
+
+	Ex avec ignoreDefaultValue : sans lui, UIA rend la valeur par défaut d'une propriété non fournie,
+	et l'état de bascule par défaut est « indéterminé » (tous les boutons étaient lus « semi-coché »).
+	"""
+	try:
+		valeur = element.GetCachedPropertyValueEx(propriete, True)
+	except Exception:
+		return None
+	if type_ is bool:
+		return valeur if isinstance(valeur, bool) else None
+	if type_ is int:
+		return valeur if isinstance(valeur, int) and not isinstance(valeur, bool) else None
+	if type_ is tuple:
+		return tuple(valeur) if isinstance(valeur, (tuple, list)) and valeur else None
+	return valeur if isinstance(valeur, type_) else None
+
+
+def roleUIA(typeDeControle):
+	import UIAHandler
+	return UIAHandler.UIAControlTypesToNVDARoles.get(typeDeControle, Role.UNKNOWN)
+
+
+def noeudDe(element, profondeur=0):
+	"""Un Noeud (avec ses enfants) d'après un élément UIA lu avec la requête de cache."""
+	role = roleUIA(_valeur(element, UIA_CONTROL_TYPE, int))
+	nom = _valeur(element, UIA_NAME, str) or ""
+	role, etats = pagePhoenix.roleEtEtatsDeBascule(
+		role, _valeur(element, UIA_TOGGLE, int), _valeur(element, UIA_EXPAND_COLLAPSE, int), bool(nom.strip())
+	)
+	if _valeur(element, UIA_IS_ENABLED, bool) is False:
+		etats.add(State.UNAVAILABLE)
+	if _valeur(element, UIA_IS_PASSWORD, bool):
+		etats.add(State.PROTECTED)
+	if _valeur(element, UIA_IS_SELECTED, bool):
+		etats.add(State.SELECTED)
+	niveau = _valeur(element, UIA_HEADING_LEVEL, int)
+	if niveau and NIVEAU_TITRE_1 <= niveau <= NIVEAU_TITRE_1 + 8:
+		# Le rôle reste celui de Phoenix (texte) : les règles de la page (faites sur l'arbre vu de l'extérieur,
+		# où ces titres sont des textes) s'appliquent ; le niveau de Phoenix ne sert que si aucune ne donne de titre.
+		niveau = niveau - NIVEAU_TITRE_1 + 1
+	else:
+		niveau = None
+	rid = _valeur(element, UIA_RUNTIME_ID, tuple)
+	enfants = []
+	if profondeur < PROFONDEUR_MAX:
+		try:
+			tableau = element.GetCachedChildren()
+		except Exception:
+			tableau = None
+		if tableau:
+			for rang in range(tableau.Length):
+				enfants.append(noeudDe(tableau.GetElement(rang), profondeur + 1))
+	return pagePhoenix.Noeud(
+		role,
+		nom=nom,
+		classe=_valeur(element, UIA_CLASS_NAME, str) or "",
+		focalisable=bool(_valeur(element, UIA_IS_KEYBOARD_FOCUSABLE, bool)),
+		etats=etats,
+		valeur=_valeur(element, UIA_VALUE, str) or None,
+		enfants=enfants,
+		element=element,
+		rid=tuple(rid) if rid else None,
+		niveau=niveau,
+	)
+
+
+def _requeteDeCache():
+	import UIAHandler
+	requete = UIAHandler.handler.baseCacheRequest.Clone()
+	for propriete in PROPRIETES:
+		try:
+			requete.AddProperty(propriete)
+		except Exception:
+			log.debugWarning("discordAppAccess : propriété UIA %d refusée" % propriete)
+	requete.TreeScope = TREE_SCOPE_SUBTREE
+	requete.TreeFilter = UIAHandler.handler.clientObject.RawViewCondition
+	return requete
+
+
+def ridDe(obj):
+	try:
+		return tuple(obj.UIAElement.GetRuntimeId())
+	except Exception:
+		return None
+
+
+class TextePhoenix(browseMode.BrowseModeDocumentTextInfo, textInfos.offsets.OffsetsTextInfo):
+	# Décalages en caractères Python (les émojis comptent pour un).
+	encoding = None
+
+	def allowMoveToUnitOffsetPastEnd(self, unit):
+		return False
+
+	def _page(self):
+		return self.obj._page
+
+	def _getStoryText(self):
+		return self._page().texte
+
+	def _getStoryLength(self):
+		return len(self._page().texte)
+
+	def _getTextRange(self, start, end):
+		return self._page().texte[start:end]
+
+	def _getCaretOffset(self):
+		return self.obj._selection[0]
+
+	def _setCaretOffset(self, offset):
+		self.obj._selection = (offset, offset)
+
+	def _getSelectionOffsets(self):
+		return self.obj._selection
+
+	def _setSelectionOffsets(self, start, end):
+		self.obj._selection = (start, end)
+
+	def _getLineOffsets(self, offset):
+		return self._page().ligneDe(offset)
+
+	def _getParagraphOffsets(self, offset):
+		return self._page().ligneDe(offset)
+
+	def _getLineNumFromOffset(self, offset):
+		return None
+
+	def _getNVDAObjectFromOffset(self, offset):
+		return self.obj._objetA(offset)
+
+	def _getOffsetsFromNVDAObject(self, obj):
+		return self.obj._decalagesDe(obj)
+
+	def _getUnitOffsets(self, unit, offset):
+		if unit == textInfos.UNIT_CONTROLFIELD:
+			fiches = self._page().fichesContenant(offset, lambda f: f.champ is not None)
+			if fiches:
+				return fiches[0].debut, fiches[0].fin
+			return self._page().ligneDe(offset)
+		return super()._getUnitOffsets(unit, offset)
+
+	def getTextWithFields(self, formatConfig=None):
+		if self._startOffset == self._endOffset:
+			return []
+		sortie = []
+		for element in self._page().champsEntre(self._startOffset, self._endOffset):
+			if isinstance(element, str):
+				sortie.append(element)
+			elif element[0] == "start":
+				sortie.append(textInfos.FieldCommand("controlStart", textInfos.ControlField(element[1])))
+			else:
+				sortie.append(textInfos.FieldCommand("controlEnd", None))
+		return sortie
+
+
+class ElementRapide(browseMode.TextInfoQuickNavItem):
+	def __init__(self, itemType, document, fiche):
+		self.fiche = fiche
+		info = document.makeTextInfo(textInfos.offsets.Offsets(fiche.debut, fiche.fin))
+		super().__init__(itemType, document, info)
+
+	@property
+	def obj(self):
+		return self.document._objetDeFiche(self.fiche)
+
+	@property
+	def label(self):
+		champ = self.fiche.champ or {}
+		return self._getLabelForProperties(lambda propriete: champ.get(propriete))
+
+
+class DocumentPhoenix(browseMode.BrowseModeDocumentTreeInterceptor):
+	TextInfo = TextePhoenix
+	# NVDA gère lui-même le curseur : chaque focus le déplace.
+	_focusEventMustUpdateCaretPosition = True
+
+	def __init__(self, rootNVDAObject):
+		self._page = pagePhoenix.Page()
+		self._selection = (0, 0)
+		self._objets = {}
+		self._minuteur = None
+		self._requete = None
+		self._titre = None
+		super().__init__(rootNVDAObject)
+		self._relire()
+		self._programmer()
+
+	def _get_isAlive(self):
+		try:
+			return bool(winUser.isWindow(self.rootNVDAObject.windowHandle))
+		except Exception:
+			return False
+
+	isReady = True
+
+	def __contains__(self, obj):
+		try:
+			return obj.windowHandle == self.rootNVDAObject.windowHandle
+		except Exception:
+			return False
+
+	def _get_documentConstantIdentifier(self):
+		return None
+
+	def terminate(self):
+		if self._minuteur is not None:
+			self._minuteur.Stop()
+			self._minuteur = None
+		super().terminate()
+
+	# Lecture de l'arbre.
+
+	def _ancre(self, decalage=None):
+		"""L'élément sous ce décalage (le curseur par défaut) et la place dans cet élément, pour le retrouver
+		après relecture."""
+		if decalage is None:
+			decalage = self._selection[0]
+		for fiche in self._page.fichesContenant(max(decalage - 1, 0) if decalage == len(self._page.texte) else decalage):
+			if fiche.noeud.rid is not None:
+				return fiche.noeud.rid, decalage - fiche.debut
+		return None
+
+	def _retrouver(self, page, ancre, ancien, fin=False):
+		"""Le décalage d'une ancre dans la nouvelle page (fin : la fin d'une sélection peut être au bout de
+		l'élément)."""
+		longueur = len(page.texte)
+		if ancre is not None:
+			fiche = page.parRid.get(ancre[0])
+			if fiche is not None:
+				borne = fiche.fin if fin else max(fiche.fin - 1, fiche.debut)
+				return max(min(fiche.debut + ancre[1], borne), 0)
+		return max(min(ancien, longueur if fin else longueur - 1), 0)
+
+	def _titreDeFenetre(self):
+		try:
+			return winUser.getWindowText(self.rootNVDAObject.windowHandle)
+		except Exception:
+			return None
+
+	def _salonChange(self):
+		"""Le titre de la fenêtre suit le salon (« #salon | serveur - Discord », « @pseudo - Discord ») : le lire
+		ne coûte presque rien, on le compare à chaque touche."""
+		titre = self._titreDeFenetre()
+		return titre is not None and titre != self._titre
+
+	def _relireApresChangement(self):
+		"""Changement de salon : relire tout de suite (la touche lit déjà le nouveau salon), puis encore un peu
+		après, Phoenix remplissant les messages après le titre."""
+		if self._relire():
+			braille.handler.handleUpdate(self)
+		for delai in DELAIS_APRES_CHANGEMENT:
+			try:
+				wx.CallLater(delai, self._relireSiVivant)
+			except Exception:
+				pass
+
+	def _relireSiVivant(self):
+		try:
+			if self.isAlive and not self._lectureContinue() and self._relire():
+				braille.handler.handleUpdate(self)
+		except Exception:
+			log.debugWarning("discordAppAccess : relecture impossible", exc_info=True)
+
+	def _relire(self):
+		debutLecture = time.monotonic()
+		try:
+			return self._relireSansMesure()
+		finally:
+			self._derniereLecture = time.monotonic()
+			duree = self._derniereLecture - debutLecture
+			if duree > 0.15:
+				log.debug("discordAppAccess : relecture lente, %d ms" % (duree * 1000))
+
+	def _relireSansMesure(self):
+		self._titre = self._titreDeFenetre()
+		debut, fin = self._selection
+		ancre = self._ancre(debut)
+		ancreFin = self._ancre(fin) if fin != debut else None
+		if self._requete is None:
+			self._requete = _requeteDeCache()
+		element = self.rootNVDAObject.UIAElement.BuildUpdatedCache(self._requete)
+		self._racine = noeudDe(element)
+		page = pagePhoenix.construirePage(self._racine)
+		change = page.texte != self._page.texte
+		self._page = page
+		self._objets = {}
+		if not change:
+			# Même texte : la sélection (maj+flèches, comme dans une page web) reste telle quelle.
+			return False
+		nouveauDebut = self._retrouver(page, ancre, debut)
+		if fin == debut:
+			self._selection = (nouveauDebut, nouveauDebut)
+		else:
+			nouvelleFin = self._retrouver(page, ancreFin, fin, fin=True)
+			self._selection = (nouveauDebut, max(nouvelleFin, nouveauDebut))
+		return change
+
+	def _programmer(self):
+		try:
+			self._minuteur = wx.CallLater(DELAI_RELECTURE, self._tic)
+		except Exception:
+			log.debugWarning("discordAppAccess : minuteur impossible", exc_info=True)
+
+	def _tic(self):
+		self._minuteur = None
+		if not self.isAlive:
+			return
+		try:
+			focus = api.getFocusObject()
+			calme = time.monotonic() - getattr(self, "_derniereTouche", 0) > CALME_APRES_TOUCHE
+			if focus in self and self._salonChange() and not isScriptWaiting():
+				# Nouveau salon : sans attendre que les touches se calment (journal du 14/12 : l'ancien salon
+				# restait lu plusieurs secondes en naviguant).
+				self._relireApresChangement()
+			elif focus in self and calme and not isScriptWaiting() and not self._lectureContinue():
+				if self._relire():
+					braille.handler.handleUpdate(self)
+		except Exception:
+			log.debugWarning("discordAppAccess : relecture impossible", exc_info=True)
+		self._programmer()
+
+	def _lectureContinue(self):
+		try:
+			import sayAll
+			return sayAll.SayAllHandler.isRunning()
+		except Exception:
+			return False
+
+	def getAlternativeScript(self, gesture, script):
+		self._derniereTouche = time.monotonic()
+		try:
+			if self._salonChange():
+				self._relireApresChangement()
+			elif (
+				time.monotonic() - getattr(self, "_derniereLecture", 0) > AGE_MAX_AVANT_TOUCHE
+				and not self._lectureContinue()
+			):
+				if self._relire():
+					braille.handler.handleUpdate(self)
+		except Exception:
+			log.debugWarning("discordAppAccess : relecture impossible", exc_info=True)
+		return super().getAlternativeScript(gesture, script)
+
+	def texteDuRapport(self):
+		"""La page lue par NVDA et l'arbre de Phoenix d'où elle vient, relus à l'instant."""
+		self._relire()
+		return "\n".join([
+			"Page du mode navigation (curseur au caractère %d) :" % self._selection[0],
+			pagePhoenix.decrirePage(self._page, True),
+			"",
+			"Arbre de Phoenix vu par NVDA :",
+		] + pagePhoenix.decrireArbre(self._racine)) + "\n"
+
+	def casesACocher(self):
+		"""Les cases à cocher (micro, son) lues à l'instant."""
+		if self._relire():
+			braille.handler.handleUpdate(self)
+		return pagePhoenix.casesACocher(self._page)
+
+	# Correspondance page <-> objets NVDA.
+
+	def _objetDeFiche(self, fiche):
+		cle = id(fiche)
+		obj = self._objets.get(cle)
+		if obj is None and fiche.noeud.element is not None:
+			from NVDAObjects.UIA import UIA
+			try:
+				obj = UIA(windowHandle=self.rootNVDAObject.windowHandle, UIAElement=fiche.noeud.element)
+			except Exception:
+				log.debugWarning("discordAppAccess : objet introuvable", exc_info=True)
+				obj = None
+			self._objets[cle] = obj
+		return obj
+
+	def _objetA(self, decalage):
+		for fiche in self._page.fichesContenant(decalage):
+			obj = self._objetDeFiche(fiche)
+			if obj is not None:
+				return obj
+		return self.rootNVDAObject
+
+	def _decalagesDe(self, obj, relire=True):
+		if obj == self.rootNVDAObject:
+			return 0, len(self._page.texte)
+		courant = obj
+		for _ in range(8):
+			rid = ridDe(courant)
+			fiche = self._page.parRid.get(rid) if rid else None
+			if fiche is not None and fiche.fin > fiche.debut:
+				return fiche.debut, fiche.fin
+			courant = getattr(courant, "parent", None)
+			if courant is None or courant == self.rootNVDAObject:
+				break
+		if relire:
+			# Élément apparu depuis la dernière lecture (menu, fenêtre de profil) : on relit tout.
+			self._relire()
+			return self._decalagesDe(obj, relire=False)
+		raise LookupError
+
+	# Touches rapides et liste des éléments.
+
+	def _iterNodesByType(self, nodeType, direction="next", pos=None):
+		decalage = pos._startOffset if pos is not None else None
+		for fiche in pagePhoenix.fichesDuType(self._page, nodeType, direction, decalage):
+			yield ElementRapide(nodeType, self, fiche)
+
+	def script_refreshBuffer(self, gesture):
+		self._relire()
+		braille.handler.handleUpdate(self)
+		import ui
+		# Translators: the Discord Phoenix page was read again.
+		ui.message(_("Refreshed"))
+
+	__gestures = {
+		"kb:NVDA+f5": "refreshBuffer",
+	}

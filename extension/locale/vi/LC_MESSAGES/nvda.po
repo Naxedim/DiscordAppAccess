@@ -52,6 +52,15 @@ msgstr "Discord App Access: kiểm tra cập nhật trên GitHub"
 msgid "Checking for updates"
 msgstr "Đang kiểm tra cập nhật"
 
+msgid "{name}, on"
+msgstr "{name}, bật"
+
+msgid "{name}, off"
+msgstr "{name}, tắt"
+
+msgid "Refreshed"
+msgstr "Đã làm mới"
+
 msgid "&Install now"
 msgstr "&Cài đặt ngay"
 

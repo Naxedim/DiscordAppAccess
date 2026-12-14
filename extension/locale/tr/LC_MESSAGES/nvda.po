@@ -52,6 +52,15 @@ msgstr "Discord App Access: GitHub'da güncellemeleri denetle"
 msgid "Checking for updates"
 msgstr "Güncellemeler denetleniyor"
 
+msgid "{name}, on"
+msgstr "{name}, açık"
+
+msgid "{name}, off"
+msgstr "{name}, kapalı"
+
+msgid "Refreshed"
+msgstr "Yenilendi"
+
 msgid "&Install now"
 msgstr "Şimdi y&ükle"
 

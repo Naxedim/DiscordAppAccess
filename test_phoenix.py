@@ -1,0 +1,442 @@
+# -*- coding: utf-8 -*-
+"""Essais de la partie de Discord App Access pour la nouvelle application Discord (Phoenix), avec de faux modules NVDA."""
+
+import builtins
+import enum
+import importlib.util
+import os
+import sys
+import tempfile
+import types
+import unittest
+
+ICI = os.path.dirname(os.path.abspath(__file__))
+EXTENSION = os.path.join(ICI, "extension")
+sys.path.insert(0, ICI)
+# page_phoenix installe un faux controlTypes complet et charge la fabrique de page de l'extension.
+import page_phoenix  # noqa: E402
+
+Role = page_phoenix.Role
+State = page_phoenix.State
+pagePhoenix = page_phoenix.pagePhoenix
+Noeud = pagePhoenix.Noeud
+
+
+def _module(nom, **contenu):
+	module = types.ModuleType(nom)
+	module.__dict__.update(contenu)
+	sys.modules[nom] = module
+	return module
+
+
+class _Base:
+	pass
+
+
+builtins._ = lambda texte: texte
+_module("addonHandler", initTranslation=lambda: None, getCodeAddon=lambda: None)
+_module("api", getFocusObject=lambda: None, getFocusAncestors=lambda: [])
+_module("appModuleHandler", AppModule=_Base)
+_module("globalVars", appArgs=types.SimpleNamespace(configPath=tempfile.gettempdir()))
+_module("globalPluginHandler", GlobalPlugin=_Base)
+_module("ui", message=lambda texte: None)
+_module("core", callLater=lambda delai, fonction, *args: None)
+_journal = types.SimpleNamespace(info=lambda *a, **k: None, warning=lambda *a, **k: None, error=lambda *a, **k: None,
+	debug=lambda *a, **k: None, debugWarning=lambda *a, **k: None)
+_module("logHandler", log=_journal)
+_module("NVDAObjects", NVDAObject=_Base)
+_module("scriptHandler", script=lambda **k: (lambda f: f))
+_module("appModules").__path__ = [os.path.join(EXTENSION, "appModules")]
+
+
+def _charger(nom, chemin):
+	spec = importlib.util.spec_from_file_location(nom, chemin)
+	module = importlib.util.module_from_spec(spec)
+	spec.loader.exec_module(module)
+	return module
+
+
+phoenix = _charger("phoenix_discord", os.path.join(EXTENSION, "appModules", "_discordPhoenix.py"))
+
+
+class Objet:
+	def __init__(self, role=None, name="", windowClassName="Zed::Window", next=None):
+		self.role, self.name, self.windowClassName, self.next = role, name, windowClassName, next
+
+
+class Essais(unittest.TestCase):
+	def test_bouton_sans_nom_prend_le_texte_suivant(self):
+		texte = Objet(Role.STATICTEXT, "Caméra non disponible")
+		self.assertEqual(phoenix.etiquetteSuivante(Objet(Role.BUTTON, next=texte)), "Caméra non disponible")
+
+	def test_pas_de_nom_si_le_suivant_n_est_pas_un_texte(self):
+		self.assertIsNone(phoenix.etiquetteSuivante(Objet(Role.BUTTON, next=Objet(Role.BUTTON, "Soundboard"))))
+		self.assertIsNone(phoenix.etiquetteSuivante(Objet(Role.BUTTON)))
+
+	def test_seulement_la_fenetre_phoenix(self):
+		self.assertTrue(phoenix.estPhoenix(Objet()))
+		self.assertFalse(phoenix.estPhoenix(Objet(windowClassName="Chrome_RenderWidgetHostHWND")))
+
+	def test_overlay_seulement_dans_phoenix(self):
+		app = phoenix.PartiePhoenix()
+		liste = []
+		app.chooseNVDAObjectOverlayClasses(Objet(Role.BUTTON), liste)
+		self.assertEqual(liste, [phoenix.BoutonSansNom])
+		liste = []
+		app.chooseNVDAObjectOverlayClasses(Objet(Role.BUTTON, windowClassName="Chrome_WidgetWin_1"), liste)
+		self.assertEqual(liste, [])
+
+
+def _texte(nom):
+	return Noeud(Role.STATICTEXT, nom)
+
+
+def _fenetre():
+	"""Une petite fenêtre Phoenix : serveurs, salon avec deux messages, boutons sans nom, zone d'édition."""
+	entete = Noeud(Role.STATICTEXT, "Auteur 12:00", enfants=[
+		Noeud(Role.BUTTON, "Auteur", focalisable=True, etats={State.COLLAPSED}),
+		_texte("12:00"), _texte("lundi 14 décembre 2026 12:00"),
+	])
+	message = Noeud(Role.LISTITEM, "", enfants=[
+		Noeud(Role.SEPARATOR, "14 décembre 2026", focalisable=True),
+		Noeud(Role.GROUPING, "Auteur , bonjour 🙂 , 12:00", focalisable=True, rid=(9, 1), enfants=[
+			entete,
+			Noeud(Role.GROUPING, "bonjour 🙂\net la suite", enfants=[_texte("bonjour"), Noeud(Role.BUTTON, "🙂", focalisable=True)]),
+		]),
+	])
+	return Noeud(Role.WINDOW, "Discord", enfants=[Noeud(Role.PANE, "Discord", enfants=[
+		Noeud(Role.GROUPING, "Serveurs", enfants=[Noeud(Role.TREEVIEW, "", enfants=[
+			Noeud(Role.TREEVIEWITEM, "3 mentions, Serveur", focalisable=True, rid=(9, 2)),
+			Noeud(Role.STATICTEXT, "Serveur", classe="mana-tooltip-text"),
+			_texte("3"),
+		])]),
+		Noeud(Role.GROUPING, "Salon", enfants=[
+			Noeud(Role.LIST, "Messages", enfants=[message]),
+			Noeud(Role.EDITABLETEXT, "Envoyer un message", focalisable=True, rid=(9, 3)),
+			Noeud(Role.BUTTON, "", focalisable=True), _texte("Caméra non disponible"),
+		]),
+	])])
+
+
+class Page(unittest.TestCase):
+	def setUp(self):
+		self.page = pagePhoenix.construirePage(_fenetre())
+		self.lignes = page_phoenix.montrer(self.page).split("\n")
+
+	def test_lignes_comme_une_page(self):
+		self.assertEqual(self.lignes, [
+			"[navigation « Serveurs »] [treeview] [treeviewitem] 3 mentions, Serveur",
+			"[main « Salon »] [list de 1 readonly] [separator] 14 décembre 2026",
+			"[listitem] [article] [heading 3] Auteur 12:00",
+			"bonjour [button] 🙂",
+			"et la suite",
+			"[editabletext « Envoyer un message »]",
+			"[button] Caméra non disponible",
+		])
+
+	def test_lignes_couvrent_le_texte(self):
+		for numero, debut in enumerate(self.page.debutsDeLigne):
+			fin = self.page.ligneDe(debut)[1]
+			self.assertTrue(self.page.texte[debut:fin].endswith("\n"), numero)
+			self.assertEqual(self.page.ligneDe(fin - 1), (debut, fin))
+
+	def test_champs_bien_imbriques(self):
+		profondeur = 0
+		for element in self.page.champsEntre(0, len(self.page.texte)):
+			if isinstance(element, tuple):
+				profondeur += 1 if element[0] == "start" else -1
+				self.assertGreaterEqual(profondeur, 0)
+		self.assertEqual(profondeur, 0)
+
+	def test_morceau_de_ligne_garde_ses_conteneurs(self):
+		debut, fin = self.page.ligneDe(self.page.texte.index("bonjour"))
+		champs = [e[1] for e in self.page.champsEntre(debut, fin) if isinstance(e, tuple) and e[0] == "start"]
+		self.assertEqual(champs[0]["name"], "Salon")
+		self.assertFalse(champs[0]["_startOfNode"])
+
+	def test_retrouver_un_element_par_son_identifiant(self):
+		fiche = self.page.parRid[(9, 3)]
+		self.assertEqual(fiche.champ["role"], Role.EDITABLETEXT)
+		self.assertTrue(fiche.champ["alwaysReportName"])
+		message = self.page.parRid[(9, 1)]
+		self.assertIn("bonjour", self.page.texte[message.debut:message.fin])
+
+	def test_touches_rapides(self):
+		titres = pagePhoenix.fichesDuType(self.page, "heading", "next", None)
+		self.assertEqual(len(titres), 1)
+		regions = pagePhoenix.fichesDuType(self.page, "landmark", "next", None)
+		self.assertEqual([f.champ["name"] for f in regions], ["Serveurs", "Salon"])
+		boutons = pagePhoenix.fichesDuType(self.page, "button", "previous", len(self.page.texte))
+		self.assertEqual(self.page.texte[boutons[0].debut:boutons[0].fin], "Caméra non disponible")
+		with self.assertRaises(NotImplementedError):
+			pagePhoenix.fichesDuType(self.page, "table", "next", None)
+
+	def test_element_focalisable_autour_du_curseur(self):
+		decalage = self.page.texte.index("bonjour")
+		autour = pagePhoenix.fichesDuType(self.page, "focusable", "up", decalage)
+		self.assertEqual(autour[0].noeud.rid, (9, 1))
+
+	def test_page_vide(self):
+		page = pagePhoenix.construirePage(Noeud(Role.WINDOW, ""))
+		self.assertEqual(page.texte, "\n")
+		self.assertEqual(page.ligneDe(0), (0, 1))
+		self.assertEqual(page.champsEntre(0, 1), ["\n"])
+
+	def test_touche_i_arrive_sur_le_message(self):
+		elements = pagePhoenix.fichesDuType(self.page, "listItem", "next", None)
+		self.assertTrue(self.page.texte[elements[0].debut:].startswith("Auteur 12:00"))
+
+	def test_entete_a_plat_devient_un_titre(self):
+		article = Noeud(Role.GROUPING, "Personne , salut , 13:00", focalisable=True, enfants=[
+			Noeud(Role.BUTTON, "Aller à la réponse", focalisable=True),
+			Noeud(Role.BUTTON, "Personne", focalisable=True), _texte("13:00"), _texte("mardi 15 décembre 2026 13:00"),
+			_texte("salut"),
+		])
+		page = pagePhoenix.construirePage(Noeud(Role.PANE, "", enfants=[Noeud(Role.PANE, "", enfants=[
+			Noeud(Role.GROUPING, "Salon", enfants=[Noeud(Role.LIST, "", enfants=[Noeud(Role.LISTITEM, "", enfants=[article])])]),
+		])]))
+		lignes = page_phoenix.montrer(page).split("\n")
+		self.assertIn("[heading 3] Personne 13:00", lignes)
+		self.assertIn("salut", lignes)
+
+	def test_ligne_de_commande_tue(self):
+		# « pseudo a utilisé me » (commande /me) : pas lue, le titre est l'en-tête de l'application.
+		article = Noeud(Role.GROUPING, "Appli Application , Auteur rit , 10:51", focalisable=True, enfants=[
+			Noeud(Role.GROUPING, "", enfants=[
+				Noeud(Role.BUTTON, "Auteur", focalisable=True), _texte(" a utilisé "), Noeud(Role.BUTTON, "me", focalisable=True)]),
+			Noeud(Role.STATICTEXT, "Appli 10:51", enfants=[Noeud(Role.BUTTON, "Appli", focalisable=True), _texte("10:51")]),
+			_texte("Auteur rit"),
+		])
+		page = pagePhoenix.construirePage(Noeud(Role.PANE, "", enfants=[Noeud(Role.PANE, "", enfants=[
+			Noeud(Role.GROUPING, "Salon", enfants=[Noeud(Role.LIST, "", enfants=[Noeud(Role.LISTITEM, "", enfants=[article])])]),
+		])]))
+		texte = page_phoenix.montrer(page)
+		self.assertNotIn("utilisé", texte)
+		self.assertIn("[heading 3] Appli 10:51", texte)
+
+	def test_message_est_un_article(self):
+		self.assertEqual(self.page.parRid[(9, 1)].champ["role"], Role.ARTICLE)
+		self.assertNotIn("name", self.page.parRid[(9, 1)].champ)
+
+	def test_nom_pas_repete_sur_un_bouton(self):
+		boutons = pagePhoenix.fichesDuType(self.page, "button", "next", None)
+		self.assertTrue(all("name" not in f.champ for f in boutons))
+
+	def test_deja_dit(self):
+		self.assertTrue(pagePhoenix.dejaDit("3", "3 mentions, Serveur"))
+		self.assertFalse(pagePhoenix.dejaDit("3", "13 mentions, Serveur"))
+
+
+class Menus(unittest.TestCase):
+	"""Menus de la touche Applications (relevés dans Phoenix le 14/12) : Phoenix bloque les flèches sur leurs cases."""
+
+	def _option(self, role, nom, focalisable=True, etats=(), enfants=()):
+		option = Objet(role, nom)
+		option.states = set(etats) | ({State.FOCUSABLE} if focalisable else set())
+		option.children = list(enfants)
+		for enfant in enfants:
+			enfant.parent = option
+		return option
+
+	def setUp(self):
+		self.curseur = self._option(Role.SLIDER, "Volume de l'utilisateur")
+		self.profil = self._option(Role.MENUITEM, "Profil")
+		self.volume = self._option(Role.MENUITEM, "Volume de l'utilisateur", False, enfants=[self.curseur])
+		self.muet = self._option(Role.CHECKBOX, "Rendre muet")
+		self.roles = self._option(Role.MENUITEM, "Rôles", etats={State.EXPANDED})
+		self.menu = self._option(Role.POPUPMENU, "Actions", enfants=[
+			self.profil, self._option(Role.SEPARATOR, "", False), self.volume, self.muet, self.roles])
+		self.bot = self._option(Role.CHECKBOX, "BOT")
+		self.sousMenu = self._option(Role.POPUPMENU, "Rôles", enfants=[self.bot])
+		self.fenetre = self._option(Role.WINDOW, "Discord", enfants=[self.menu, self.sousMenu])
+
+	def test_options_dans_l_ordre_avec_le_curseur_de_volume(self):
+		self.assertEqual(phoenix.optionsDuMenu(self.menu), [self.profil, self.curseur, self.muet, self.roles])
+
+	def test_retour_a_l_option_qui_a_ouvert_le_sous_menu(self):
+		self.assertIs(phoenix.optionQuiOuvre(self.sousMenu), self.roles)
+		self.roles.states.discard(State.EXPANDED)
+		self.assertIsNone(phoenix.optionQuiOuvre(self.sousMenu))
+
+	def test_case_de_menu_choisie_dans_un_menu(self):
+		liste = []
+		phoenix.PartiePhoenix().chooseNVDAObjectOverlayClasses(self.muet, liste)
+		self.assertIn(phoenix.CaseDeMenuPhoenix, liste)
+
+	def test_page_du_menu(self):
+		page = pagePhoenix.construirePage(Noeud(Role.WINDOW, "Discord", enfants=[Noeud(Role.POPUPMENU, "Actions", focalisable=True, enfants=[
+			Noeud(Role.MENUITEM, "Profil", focalisable=True),
+			Noeud(Role.MENUITEM, "Volume de l'utilisateur", enfants=[
+				Noeud(Role.SLIDER, "Volume de l'utilisateur", focalisable=True, valeur="90%")]),
+			Noeud(Role.CHECKBOX, "Rendre muet", focalisable=True),
+		])]))
+		lignes = page_phoenix.montrer(page).split("\n")
+		self.assertIn("[slider « Volume de l'utilisateur »] 90%", lignes)
+		self.assertIn("[checkmenuitem] Rendre muet", lignes)
+
+
+class Fenetres(unittest.TestCase):
+	"""Boîte de réception et paramètres : boîtes de dialogue, titres comme dans la page web."""
+
+	def test_boite_de_reception(self):
+		fenetre = Noeud(Role.WINDOW, "Discord", enfants=[
+			Noeud(Role.PANE, "Discord", focalisable=True),
+			Noeud(Role.WINDOW, "Boîte de réception", focalisable=True, enfants=[
+				_texte("Boîte de réception"),
+				Noeud(Role.LISTITEM, "", enfants=[
+					Noeud(Role.STATICTEXT, "salon-2", enfants=[Noeud(Role.BUTTON, "salon-2", focalisable=True)]),
+					Noeud(Role.BUTTON, "Aller au message", focalisable=True),
+				]),
+				Noeud(Role.GROUPING, "Personne , salut , Hier", focalisable=True, enfants=[
+					Noeud(Role.STATICTEXT, "Personne Hier", enfants=[Noeud(Role.BUTTON, "Personne", focalisable=True), _texte("Hier")]),
+					_texte("salut"),
+				]),
+			]),
+		])
+		lignes = page_phoenix.montrer(pagePhoenix.construirePage(fenetre)).split("\n")
+		self.assertIn("[dialog « Boîte de réception »] [heading 1] Boîte de réception", lignes)
+		self.assertIn("[listitem] [heading 2] [button] salon-2", lignes)
+		self.assertIn("[article] [heading 2] Personne Hier", lignes)
+
+	def test_titres_des_parametres(self):
+		titre = lambda nom: Noeud(Role.STATICTEXT, nom, enfants=[_texte(nom)])
+		fenetre = Noeud(Role.WINDOW, "Discord", enfants=[Noeud(Role.WINDOW, "", focalisable=True, enfants=[
+			titre("Voix & Vidéo"),
+			Noeud(Role.GROUPING, "", enfants=[titre("Voix"), Noeud(Role.RADIOBUTTON, "Studio", focalisable=True, enfants=[
+				_texte("Studio"), _texte("Audio pur")])]),
+		])])
+		lignes = page_phoenix.montrer(pagePhoenix.construirePage(fenetre)).split("\n")
+		self.assertIn("[dialog] [heading 1] Voix & Vidéo", lignes)
+		self.assertIn("[heading 2] Voix", lignes)
+		self.assertIn("[radiobutton] Studio Audio pur", lignes)
+
+	def test_titres_simples_comme_chrome(self):
+		# Conversation privée : titre 1 au nom de la personne (bouton dans Phoenix, texte dans Chrome) ; titre 2
+		# « Messages privés » sans ses boutons, qui viennent après.
+		fenetre = Noeud(Role.WINDOW, "Discord", enfants=[Noeud(Role.PANE, "Discord", focalisable=True, enfants=[
+			Noeud(Role.GROUPING, "Salons privés", enfants=[
+				Noeud(Role.LIST, "Messages privés", focalisable=True, enfants=[
+					Noeud(Role.LISTITEM, "", enfants=[Noeud(Role.LINK, "Amis", focalisable=True)]),
+					Noeud(Role.STATICTEXT, "Messages privés Plus Créer un MP", enfants=[
+						_texte("Messages privés"), Noeud(Role.BUTTON, "Plus", focalisable=True),
+						Noeud(Role.BUTTON, "Créer un MP", focalisable=True)]),
+				]),
+			]),
+			Noeud(Role.GROUPING, "En-tête du salon", enfants=[
+				_texte("Message privé"),
+				Noeud(Role.STATICTEXT, "Personne", niveau=1, enfants=[Noeud(Role.BUTTON, "Personne", focalisable=True)]),
+			]),
+			Noeud(Role.GROUPING, "Personne (salon)", enfants=[_texte("Discussion de Personne"), Noeud(Role.DOCUMENT, "")]),
+		])])
+		lignes = page_phoenix.montrer(pagePhoenix.construirePage(fenetre)).split("\n")
+		self.assertTrue(any(l.endswith("[heading 2] Messages privés") for l in lignes), lignes)
+		self.assertIn("[button] Plus", lignes)
+		self.assertIn("[heading 1] Personne", lignes)
+
+	def test_niveau_donne_par_phoenix(self):
+		# Dans NVDA, Phoenix marque ses titres (niveau UIA) : un texte qu'aucune règle ne prend garde ce niveau.
+		texte = Noeud(Role.STATICTEXT, "Activité en cours", niveau=2)
+		fenetre = Noeud(Role.WINDOW, "Discord", enfants=[Noeud(Role.WINDOW, "Profil de Personne", focalisable=True, enfants=[
+			_texte("Profil de Personne"), Noeud(Role.BUTTON, "Plus", focalisable=True), texte,
+		])])
+		lignes = page_phoenix.montrer(pagePhoenix.construirePage(fenetre)).split("\n")
+		self.assertIn("[heading 2] Activité en cours", lignes)
+
+	def test_profil_comme_chrome(self):
+		# Chrome : rôles = simples éléments de liste, parties nommées = groupes (pas de régions).
+		titre = lambda nom: Noeud(Role.STATICTEXT, nom, enfants=[_texte(nom)])
+		fenetre = Noeud(Role.WINDOW, "Discord", enfants=[Noeud(Role.WINDOW, "Profil de Personne", focalisable=True, enfants=[
+			_texte("Profil de Personne"),
+			Noeud(Role.GROUPING, "Bio", enfants=[titre("Bio"), Noeud(Role.GROUPING, "Salut", enfants=[_texte("Salut")])]),
+			Noeud(Role.LIST, "Rôles", enfants=[
+				Noeud(Role.LISTITEM, "Joueurs", focalisable=True, enfants=[
+					_texte("Joueurs"), Noeud(Role.BUTTON, "Supprimer le rôle de Joueurs", focalisable=True)]),
+			]),
+		])])
+		lignes = page_phoenix.montrer(pagePhoenix.construirePage(fenetre)).split("\n")
+		self.assertIn("[grouping « Bio »] [heading 2] Bio", lignes)
+		self.assertTrue(any(l.endswith("[listitem] Joueurs") for l in lignes), lignes)
+
+
+class Titres(unittest.TestCase):
+	"""Titres et régions de la page web de l'ancien Discord (relevés dans Chrome le 14/12)."""
+
+	def setUp(self):
+		fenetre = Noeud(Role.WINDOW, "Discord", enfants=[Noeud(Role.GROUPING, "", enfants=[
+			Noeud(Role.GROUPING, "Serveurs", enfants=[Noeud(Role.TREEVIEW, "", enfants=[
+				Noeud(Role.TREEVIEWITEM, "Serveur", focalisable=True)])]),
+			Noeud(Role.GROUPING, "Serveur (serveur)", enfants=[
+				Noeud(Role.BUTTON, "Serveur, actions du serveur", focalisable=True),
+				_texte("Salons"),
+				Noeud(Role.LIST, "Salons", enfants=[
+					Noeud(Role.LISTITEM, "", enfants=[
+						Noeud(Role.BUTTON, "Catégorie (catégorie)", focalisable=True, etats={State.EXPANDED})]),
+					Noeud(Role.LISTITEM, "", enfants=[Noeud(Role.LINK, "salon-1", focalisable=True)]),
+				]),
+			]),
+			Noeud(Role.GROUPING, "En-tête du salon", enfants=[
+				Noeud(Role.STATICTEXT, "Serveur: salon-1", enfants=[_texte("Serveur"), _texte("salon-1")])]),
+			Noeud(Role.GROUPING, "salon-1 (salon)", enfants=[
+				_texte("Discussion de salon-1"), Noeud(Role.DOCUMENT, "", enfants=[_texte("vide")])]),
+			Noeud(Role.GROUPING, "Membres", enfants=[
+				_texte("Liste des membres"),
+				Noeud(Role.LIST, "Membres", enfants=[
+					Noeud(Role.STATICTEXT, "BOT — 1", enfants=[_texte("BOT"), _texte("— 1")]),
+					Noeud(Role.LISTITEM, "", enfants=[Noeud(Role.BUTTON, "Robot", focalisable=True)]),
+				]),
+			]),
+		])])
+		self.lignes = page_phoenix.montrer(pagePhoenix.construirePage(fenetre)).split("\n")
+
+	def _ligne(self, morceau):
+		return next(ligne for ligne in self.lignes if morceau in ligne)
+
+	def test_regions_comme_la_page_web(self):
+		self.assertIn("[navigation « Serveurs »]", self._ligne("Serveurs"))
+		self.assertIn("[navigation « Serveur (serveur) »]", self._ligne("Serveur (serveur)"))
+		self.assertIn("[main « salon-1 (salon) »]", self._ligne("salon-1 (salon)"))
+		self.assertIn("[complementary « Membres »]", self._ligne("« Membres »"))
+
+	def test_niveaux_de_titre(self):
+		self.assertIn("[navigation « Serveur (serveur) »] [button] Serveur, actions du serveur", self._ligne("actions du serveur"))
+		self.assertIn("[heading 2] Salons", self._ligne("Salons"))
+		self.assertIn("[heading 3] [button expanded] Catégorie", self._ligne("Catégorie"))
+		self.assertIn("[heading 1]", self._ligne("Serveur: salon-1") if any("Serveur: salon-1" in l for l in self.lignes) else self._ligne("heading 1"))
+		self.assertIn("[heading 2] Discussion de salon-1", self._ligne("Discussion"))
+		self.assertIn("[heading 2] Liste des membres", self._ligne("Liste des membres"))
+		self.assertIn("[heading 3] BOT", self._ligne("BOT"))
+
+
+class Bascules(unittest.TestCase):
+	def test_valeur_absente_jamais_semi_cochee(self):
+		self.assertEqual(pagePhoenix.roleEtEtatsDeBascule(Role.BUTTON, None, None), (Role.BUTTON, set()))
+		role, etats = pagePhoenix.roleEtEtatsDeBascule(Role.LIST, 2, None)
+		self.assertEqual(etats, set())
+
+	def test_micro_et_son_sont_des_interrupteurs(self):
+		self.assertEqual(pagePhoenix.roleEtEtatsDeBascule(Role.BUTTON, 0, None), (Role.SWITCH, set()))
+		self.assertEqual(pagePhoenix.roleEtEtatsDeBascule(Role.BUTTON, 1, None), (Role.SWITCH, {State.ON}))
+
+	def test_reaction_reste_un_bouton(self):
+		self.assertEqual(pagePhoenix.roleEtEtatsDeBascule(Role.BUTTON, 1, 0), (Role.TOGGLEBUTTON, {State.PRESSED, State.COLLAPSED}))
+
+	def _page(self, muet, sourdine):
+		cases = [
+			Noeud(Role.SWITCH, "Rendre muet", focalisable=True, etats={State.ON} if muet else set(), rid=(1,)),
+			Noeud(Role.SWITCH, "Mettre en sourdine", focalisable=True, etats={State.ON} if sourdine else set(), rid=(2,)),
+			Noeud(Role.SWITCH, "", focalisable=True, rid=(3,)), _texte("Partage ton écran"),
+		]
+		return pagePhoenix.construirePage(Noeud(Role.GROUPING, "", enfants=cases))
+
+	def test_case_sans_nom_prend_le_texte_suivant(self):
+		self.assertEqual(pagePhoenix.casesACocher(self._page(False, False))[(3,)], ("Partage ton écran", False))
+
+	def test_annonce_de_ce_qui_a_change(self):
+		avant = pagePhoenix.casesACocher(self._page(False, False))
+		apres = pagePhoenix.casesACocher(self._page(True, False))
+		self.assertEqual(pagePhoenix.casesChangees(avant, apres), [("Rendre muet", True)])
+		self.assertEqual(pagePhoenix.casesChangees(apres, apres), [])
+
+
+if __name__ == "__main__":
+	unittest.main()

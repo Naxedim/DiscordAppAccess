@@ -52,6 +52,15 @@ msgstr "Discord App Access: tikrinti naujinimus GitHub"
 msgid "Checking for updates"
 msgstr "Tikrinami naujinimai"
 
+msgid "{name}, on"
+msgstr "{name}, įjungta"
+
+msgid "{name}, off"
+msgstr "{name}, išjungta"
+
+msgid "Refreshed"
+msgstr "Atnaujinta"
+
 msgid "&Install now"
 msgstr "Į&diegti dabar"
 

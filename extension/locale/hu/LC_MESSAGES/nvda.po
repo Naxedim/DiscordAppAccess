@@ -52,6 +52,15 @@ msgstr "Discord App Access: frissítés keresése a GitHubon"
 msgid "Checking for updates"
 msgstr "Frissítés keresése"
 
+msgid "{name}, on"
+msgstr "{name}, be"
+
+msgid "{name}, off"
+msgstr "{name}, ki"
+
+msgid "Refreshed"
+msgstr "Frissítve"
+
 msgid "&Install now"
 msgstr "&Telepítés most"
 

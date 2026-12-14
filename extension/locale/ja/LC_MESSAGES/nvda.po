@@ -52,6 +52,15 @@ msgstr "Discord App Access: GitHub で更新を確認"
 msgid "Checking for updates"
 msgstr "更新を確認しています"
 
+msgid "{name}, on"
+msgstr "{name}、オン"
+
+msgid "{name}, off"
+msgstr "{name}、オフ"
+
+msgid "Refreshed"
+msgstr "更新しました"
+
 msgid "&Install now"
 msgstr "今すぐインストール(&I)"
 

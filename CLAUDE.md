@@ -62,3 +62,39 @@ toutes les informations, peut-être ailleurs aussi. Discord mis à jour le 10 d�
 - 1.2.1 (préversion) : NVDA lisait le titre et le bouton de la boîte, jamais son texte. Le globalPlugin dit la
   question dans event_gainFocus quand le focus entre dans la boîte (avant le bouton), une fois ; annonce de secours
   après 1,5 s si le focus n'y entre pas. Recherche 5 s après le démarrage (20 s trop long pour le joueur).
+
+## 1.3.0 : les deux extensions réunies (demande du joueur, 14/12)
+- Discord Phoenix Access (`D:\MOD access\discord phoenix NVDA`, jamais publiée) est réunie ici : une seule
+  extension, une seule mise à jour automatique. Son historique (versions 0.1.0 à 1.0.3, ce qui a été vérifié dans
+  Phoenix) reste dans le CLAUDE.md de ce dossier-là, à lire avant de toucher à la partie Phoenix.
+- **Aucun pseudo, aucun nom de serveur, aucun nom de salon** dans le code, les commentaires ou les essais
+  (dépôt public ; règle du joueur). Essais : mots neutres (Auteur, Personne, Serveur, salon-1).
+- Fichiers (`extension/appModules/`) :
+  - `discord.py` : aiguillage. `class AppModule(ancien.PartieAncienne, phoenix.PartiePhoenix, autre)` ; le
+    rapport NVDA+alt+r (texte de la partie de l'application du focus). Hérite de Discord Message Hotkeys, jamais
+    de l'ancienne extension `discordPhoenixAccess` si elle est encore installée (elle ferait tout en double).
+  - `_discordPhoenix.py`, `_discordPhoenixPage.py`, `_discordPhoenixDocument.py` : nouvelle application,
+    seulement les fenêtres `Zed::Window`.
+  - `_discordAncien.py` : ancienne application.
+  - `_discordCommun.py` : trace (`discordAppAccess-reports/trace.txt`), dossier des rapports, `estPhoenix`.
+- Comportement gardé tel que le joueur l'a essayé avec les deux extensions : la partie ancienne passe
+  d'abord et agit sur TOUS les éléments, y compris ceux de Phoenix (mode formulaire forcé sur les menus, noms
+  d'options complétés, flèches haut/bas du volume, retour dans le menu).
+- NVDA+alt+p (rapport Phoenix) n'existe plus : NVDA+alt+r fait le rapport dans les deux applications.
+- Essais : `python test_discord.py` (ancienne application, ordre des modules, rapport) et
+  `python test_phoenix.py` (nouvelle). Outils Phoenix : `page_phoenix.py`, `arbre_phoenix.ps1`,
+  `piloter_phoenix.ps1` (voir le CLAUDE.md de l'ancien dossier Phoenix). Leurs sorties ont des noms : jamais
+  committées.
+- Chez le joueur : désinstaller l'extension Discord Phoenix Access une fois la 1.3.0 installée.
+
+## Retirer l'ancien Discord (quand tout le monde sera passé à la nouvelle application)
+1. Supprimer `extension/appModules/_discordAncien.py` ; dans `discord.py`, retirer `ancien = …`,
+   `ancien.PartieAncienne` des bases d'`AppModule` et la branche `ancien` du rapport.
+2. Avant, vérifier dans Phoenix (avec le joueur) ce que la partie ancienne y faisait aussi : menus en mode
+   formulaire, noms d'options, volume (haut/bas), retour dans le menu. Ce qui sert encore passe dans
+   `_discordPhoenix.py`.
+3. Essais : retirer de `test_discord.py` ceux de l'ancienne application (garder ordre des modules, rapport,
+   mise à jour).
+4. `traductions.py` : retirer les phrases « Menu, press the arrow again », « {name}, submenu »,
+   « Discord: return to the last menu option », « No menu to return to » (et leurs traductions), retirer les
+   lignes « Older app » des descriptions et `NVDA+alt+m` des repères vérifiés ; README : section « Older app ».

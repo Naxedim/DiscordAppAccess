@@ -1,12 +1,35 @@
 # Discord App Access
 
-An NVDA add-on that makes the Discord desktop app easier to use with a screen reader.
-It works in every Discord language: it relies on the structure of the app, never on its texts.
+An NVDA add-on that makes both Discord desktop apps easier to use with a screen reader:
+
+- the **new app**, written in Rust (Discord calls it Phoenix; it can be chosen in Settings > Phoenix),
+- the **older app** (built on Chromium), still used by most people.
+
+It works in every Discord language: it relies on the structure of the apps, never on their texts.
 Its own messages are translated into the 30 languages of Discord.
 
 *Français plus bas.*
 
-## Features
+## New app (Phoenix)
+
+The new app no longer gives NVDA a web page: without this add-on, there is no browse mode at all.
+The add-on builds one, modelled on Discord in a web browser (same headings, regions, lists and roles).
+
+- Browse mode, as on a web page and in the older app: the arrows read the window, quick navigation keys work
+  (H for each message, D for regions, B, K, E, F, I...), NVDA+F7 lists the elements, Enter activates,
+  Shift with the arrows selects text, NVDA+F5 reads everything again.
+- The page follows Discord without delay: when you switch channels (Discord changes the window title, the add-on
+  reads the page again at once) and when new messages arrive.
+- Each message is a list item with an article; its header (author and time) is a level 3 heading, read as text,
+  as in the browser. Lines such as "someone used /me" above an app message are not read.
+- The inbox, settings, Soundboard and screen share are dialogs with the headings of the web page.
+- Microphone and sound are switches (X key), as in the older app; Ctrl+Shift+M and Ctrl+Shift+D say what changed.
+- Applications key (and Shift+F10): the menu of the element you are on (the new app opens the menu of the
+  element under the mouse). In menus, the arrows no longer get stuck on checkboxes; left arrow in a submenu goes
+  back to the option that opened it.
+- The camera, screen share and activity buttons say what they do.
+
+## Older app
 
 - Context menus (Applications key on a person, a channel or a message) are read in full,
   including the parts Discord leaves out of the option name.
@@ -15,6 +38,9 @@ Its own messages are translated into the 30 languages of Discord.
   to the menu.
 - The camera, screen share and activity buttons say what they do (Discord gives them no name).
 - The server list switches to focus mode automatically: one server per line.
+
+## Both apps
+
 - Update check: once a day, the add-on looks for a newer release on GitHub and asks before installing it.
   The dialog offers Install now, Tomorrow (also Escape) or Remind me in 7 days, in the 30 languages of Discord.
   This check is off when the add-on was installed from the NVDA Add-on Store, which handles updates itself.
@@ -25,13 +51,15 @@ Its own messages are translated into the 30 languages of Discord.
 
 | Key | Action |
 | --- | --- |
-| NVDA+alt+m | Return to the last menu option |
-| NVDA+alt+r | Write a report about the current element and menu (to report a bug) |
+| NVDA+alt+r | Write a report about the current element (to report a bug), in both apps |
+| NVDA+alt+m | Older app: return to the last menu option |
+| Ctrl+Shift+M, Ctrl+Shift+D | New app: Discord's own keys (microphone, sound); NVDA says what changed |
+| Applications, Shift+F10 | New app: menu of the element you are on |
 
 A manual update check can be assigned a key in NVDA's Input gestures, category Discord.
 
-Reports are written to `%APPDATA%\nvda\discordAppAccess-reports`. They may contain names of people
-and servers: read them before sharing.
+Reports are written to `%APPDATA%\nvda\discordAppAccess-reports`. They may contain names of people,
+servers and channels: read them before sharing.
 
 ## Installation
 
@@ -40,7 +68,15 @@ and open it. If you used the earlier add-on named `discordAccess`, remove it fir
 
 ## Development
 
-- Sources: `extension/`. Tests: `python test_discord.py`.
+- Sources: `extension/appModules/`:
+  - `discord.py`: the Discord module of NVDA; it hands each element to the part of its app;
+  - `_discordPhoenix.py`, `_discordPhoenixPage.py`, `_discordPhoenixDocument.py`: the new app (window class
+    `Zed::Window`); the page is written by pure Python code, tested without NVDA;
+  - `_discordAncien.py`: the older app;
+  - `_discordCommun.py`: trace and report folder.
+- Tests: `python test_discord.py` (older app, module order, report) and `python test_phoenix.py` (new app).
+- Look at the page of the open new app without NVDA: `python page_phoenix.py` (reads the window with
+  `arbre_phoenix.ps1`).
 - Translations: `traductions.py` writes `extension/locale` (`python traductions.py --verifier` checks them).
 - Build: the `.po` files are compiled into `.mo` files in the `.nvda-addon` package.
 
@@ -50,15 +86,32 @@ License: GNU GPL v2 (see `LICENSE`).
 
 # Discord App Access (français)
 
-Extension NVDA qui rend l'application Discord plus facile à utiliser avec un lecteur d'écran, dans toutes les
-langues de Discord.
+Extension NVDA qui rend les deux applications Discord pour ordinateur plus faciles à utiliser avec un lecteur
+d'écran, dans toutes les langues de Discord : la **nouvelle**, écrite en Rust (Phoenix, à choisir dans
+Paramètres > Phoenix), et l'**ancienne**.
 
+Nouvelle application (Phoenix) :
+- Mode navigation comme sur une page web et dans l'ancienne application : flèches, touches de navigation rapide
+  (H pour chaque message, D pour les régions, B, K, E, F, I...), NVDA+F7, Entrée, Maj + flèches pour
+  sélectionner du texte, NVDA+F5 pour tout relire.
+- La page suit Discord sans attendre : au changement de salon et à l'arrivée de nouveaux messages.
+- Messages, titres et régions comme dans Discord ouvert dans un navigateur ; la boîte de réception, les
+  paramètres, la Soundboard et le partage d'écran sont des boîtes de dialogue.
+- Micro et son sont des interrupteurs (touche X) ; Ctrl+Maj+M et Ctrl+Maj+D disent ce qui a changé.
+- Touche Applications (et Maj+F10) : le menu de l'élément où l'on se trouve ; les flèches ne restent plus
+  bloquées sur les cases des menus.
+- Boutons caméra, partage d'écran et activité nommés.
+
+Ancienne application :
 - Menus contextuels (touche Applications sur une personne, un salon, un message) lus en entier.
 - Volume d'un utilisateur : gauche et droite règlent, haut et bas passent à l'option suivante du menu.
 - Boutons caméra, partage d'écran et activité nommés.
 - Liste des serveurs en mode formulaire automatique : une ligne par serveur.
+- NVDA+alt+m : revenir à la dernière option du menu.
+
+Les deux applications :
+- NVDA+alt+r : écrire un rapport sur l'élément en cours.
 - Recherche de mise à jour sur GitHub une fois par jour, avec une question avant toute installation :
   Installer maintenant, Demain (aussi Échap) ou Me le rappeler dans 7 jours
   (pas quand l'extension vient de l'Add-on Store, qui gère lui-même les mises à jour).
-- NVDA+alt+m : revenir à la dernière option du menu. NVDA+alt+r : écrire un rapport.
 - Fonctionne avec l'extension Discord Message Hotkeys.

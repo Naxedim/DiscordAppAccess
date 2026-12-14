@@ -1,0 +1,348 @@
+# -*- coding: utf-8 -*-
+"""Discord App Access, partie de la NOUVELLE application Discord, écrite en Rust (« Phoenix »).
+
+Phoenix n'est plus un navigateur Chromium : sa fenêtre est de classe « Zed::Window » et parle à NVDA
+par UIAutomation (bibliothèque AccessKit), sans IA2 ni mode navigation. Cette partie ne touche qu'aux
+éléments de cette fenêtre (la page du mode navigation est dans _discordPhoenixPage.py et
+_discordPhoenixDocument.py) ; l'ancienne application est dans _discordAncien.py.
+"""
+
+import importlib
+
+import addonHandler
+import api
+import appModuleHandler
+import controlTypes
+import core
+import ui
+from logHandler import log
+from NVDAObjects import NVDAObject
+from scriptHandler import script
+
+from appModules._discordCommun import _lire, estPhoenix, tracer
+
+addonHandler.initTranslation()
+
+Role = controlTypes.Role
+
+ROLES_BOUTON = {Role.BUTTON, Role.TOGGLEBUTTON}
+# Millisecondes après ctrl+maj+M ou D : Discord change la case, on relit (deux essais si rien n'a encore changé).
+DELAIS_BASCULE = (300, 700)
+
+PROFONDEUR_MAX = 8
+ELEMENTS_MAX = 400
+
+
+def etiquetteSuivante(obj):
+	"""Le texte qui suit un bouton sans nom (caméra, partage d'écran, activité), ou None."""
+	suivant = _lire(obj, "next")
+	if suivant is None or _lire(suivant, "role") != Role.STATICTEXT:
+		return None
+	return (_lire(suivant, "name") or "").strip() or None
+
+
+class BoutonSansNom(NVDAObject):
+	"""Phoenix laisse ces boutons sans nom ; leur phrase est dans le texte d'à côté."""
+
+	def _get_name(self):
+		nom = super().name
+		if nom:
+			return nom
+		try:
+			return etiquetteSuivante(self) or nom
+		except Exception:
+			log.debugWarning("discordAppAccess : nom du bouton illisible", exc_info=True)
+			return nom
+
+
+class InterrupteurPhoenix(NVDAObject):
+	"""Micro et son : role="switch" dans la page web de l'ancien Discord, « interrupteur activé » avec NVDA."""
+
+	def _get_role(self):
+		return Role.SWITCH
+
+	def _get_states(self):
+		etats = set(super().states)
+		active = bool(etats & {controlTypes.State.PRESSED, controlTypes.State.CHECKED})
+		etats -= {controlTypes.State.PRESSED, controlTypes.State.CHECKED, controlTypes.State.CHECKABLE}
+		if active:
+			etats.add(controlTypes.State.ON)
+		return etats
+
+
+def optionsDuMenu(menu):
+	"""Les options focalisables d'un menu, dans l'ordre ; une option qui contient un curseur (volume de
+	l'utilisateur) compte par son curseur, seul à prendre le focus."""
+	options = []
+	for enfant in _lire(menu, "children") or ():
+		etats = _lire(enfant, "states") or ()
+		if controlTypes.State.FOCUSABLE in etats:
+			options.append(enfant)
+			continue
+		for petit in _lire(enfant, "children") or ():
+			if controlTypes.State.FOCUSABLE in (_lire(petit, "states") or ()):
+				options.append(petit)
+				break
+	return options
+
+
+class CaseDeMenuPhoenix(NVDAObject):
+	"""Case dans un menu de la touche Applications (« Rendre muet » sur une personne). Comme dans la page web,
+	un élément de menu à cocher. Phoenix y bloque les flèches (le focus ne bouge plus, vu le 14/12) : haut et bas
+	passent à l'option voisine en lui donnant le focus, ce que Phoenix suit."""
+
+	def _get_role(self):
+		return Role.CHECKMENUITEM
+
+	def _voisine(self, pas):
+		menu = _lire(self, "parent")
+		options = optionsDuMenu(menu) if menu is not None else []
+		for rang, option in enumerate(options):
+			if option == self:
+				return options[(rang + pas) % len(options)]
+		return None
+
+	def _aller(self, gesture, pas):
+		try:
+			voisine = self._voisine(pas)
+		except Exception:
+			log.debugWarning("discordAppAccess : menu illisible", exc_info=True)
+			voisine = None
+		if voisine is None:
+			gesture.send()
+			return
+		voisine.setFocus()
+
+	def script_suivante(self, gesture):
+		self._aller(gesture, 1)
+
+	def script_precedente(self, gesture):
+		self._aller(gesture, -1)
+
+	def script_retour(self, gesture):
+		"""Dans un sous-menu (« Rôles ») : retour à l'option dépliée du menu qui l'a ouvert."""
+		try:
+			option = optionQuiOuvre(_lire(self, "parent"))
+		except Exception:
+			log.debugWarning("discordAppAccess : menu illisible", exc_info=True)
+			option = None
+		if option is None:
+			gesture.send()
+			return
+		option.setFocus()
+
+	__gestures = {"kb:downArrow": "suivante", "kb:upArrow": "precedente", "kb:leftArrow": "retour"}
+
+
+def optionQuiOuvre(sousMenu):
+	"""L'option dépliée, du même nom, d'un autre menu ouvert : celle qui a ouvert ce sous-menu, ou None."""
+	nom = _lire(sousMenu, "name")
+	fenetre = _lire(sousMenu, "parent")
+	if not nom or fenetre is None:
+		return None
+	for menu in _lire(fenetre, "children") or ():
+		if menu == sousMenu or _lire(menu, "role") != Role.POPUPMENU:
+			continue
+		for option in _lire(menu, "children") or ():
+			if _lire(option, "name") == nom and controlTypes.State.EXPANDED in (_lire(option, "states") or ()):
+				return option
+	return None
+
+
+def centreDe(obj):
+	"""Le milieu de l'élément à l'écran, ou None s'il n'est pas visible dans sa fenêtre."""
+	lieu = _lire(obj, "location")
+	if not lieu or lieu[2] <= 0 or lieu[3] <= 0:
+		return None
+	x, y = lieu[0] + lieu[2] // 2, lieu[1] + lieu[3] // 2
+	racine = _lire(api.getForegroundObject(), "location")
+	if racine and not (racine[0] <= x < racine[0] + racine[2] and racine[1] <= y < racine[1] + racine[3]):
+		return None
+	return x, y
+
+
+def estRacinePhoenix(obj):
+	"""L'élément UIA de la fenêtre Phoenix elle-même : c'est lui qui porte la page du mode navigation."""
+	return estPhoenix(obj) and bool(_lire(obj, "UIAIsWindowElement")) and _lire(obj, "UIAElement") is not None
+
+
+def pagePhoenix():
+	import importlib
+	return importlib.import_module("appModules._discordPhoenixPage")
+
+
+def documentPhoenixDuFocus():
+	"""Le document du mode navigation de Phoenix qui contient le focus, ou None."""
+	document = _lire(api.getFocusObject(), "treeInterceptor")
+	return document if hasattr(document, "casesACocher") else None
+
+
+class RacinePhoenix(NVDAObject):
+	"""La fenêtre de Phoenix se lit comme une page web (mode navigation), comme l'ancien Discord."""
+
+	def _get_treeInterceptorClass(self):
+		import importlib
+		return importlib.import_module("appModules._discordPhoenixDocument").DocumentPhoenix
+
+
+def decrire(obj):
+	"""Une ligne qui résume ce que NVDA et UIAutomation savent d'un élément."""
+	role = _lire(obj, "role")
+	morceaux = ["rôle=%s" % getattr(role, "name", role), "nom=%r" % _lire(obj, "name")]
+	for attribut, titre in (
+		("description", "description"),
+		("value", "valeur"),
+		("UIAClassName", "classe"),
+		("UIAAutomationId", "id"),
+	):
+		valeur = _lire(obj, attribut)
+		if valeur:
+			morceaux.append("%s=%r" % (titre, valeur))
+	etats = _lire(obj, "states") or set()
+	if etats:
+		morceaux.append("états=%s" % ",".join(sorted(str(getattr(e, "name", e)) for e in etats)))
+	return " ; ".join(morceaux)
+
+
+def arbre(obj, profondeur=0, compte=None):
+	compte = [0] if compte is None else compte
+	compte[0] += 1
+	if compte[0] > ELEMENTS_MAX:
+		return []
+	lignes = ["  " * profondeur + decrire(obj)]
+	if profondeur < PROFONDEUR_MAX:
+		for enfant in _lire(obj, "children") or []:
+			lignes.extend(arbre(enfant, profondeur + 1, compte))
+	return lignes
+
+
+def texteDuRapport(focus, ancetres):
+	"""Le rapport de NVDA+alt+r dans Phoenix : l'élément, ses ancêtres, ce qui l'entoure, puis la page du mode
+	navigation et l'arbre de Phoenix tels que NVDA les voit."""
+	lignes = ["Élément en cours :", decrire(focus), "", "Ancêtres (du plus loin au plus proche) :"]
+	lignes.extend(decrire(a) for a in ancetres)
+	parent = _lire(focus, "parent")
+	racine = _lire(parent, "parent") or parent or focus
+	lignes.extend(["", "Contenu autour :"])
+	lignes.extend(arbre(racine))
+	texte = "\n".join(lignes) + "\n"
+	document = documentPhoenixDuFocus()
+	if document is not None:
+		texte += "\n" + document.texteDuRapport()
+	return texte
+
+
+def fermerLesAnciennesPages():
+	"""Après un rechargement des extensions (NVDA+ctrl+F3) ou une mise à jour, la page ouverte garde le code
+	d'avant tant que la fenêtre de Phoenix existe : on la ferme, NVDA en refait une avec le nouveau code."""
+	import treeInterceptorHandler
+	actuelle = importlib.import_module("appModules._discordPhoenixDocument").DocumentPhoenix
+	for page in list(treeInterceptorHandler.runningTable):
+		if type(page).__name__ == "DocumentPhoenix" and type(page) is not actuelle:
+			treeInterceptorHandler.killTreeInterceptor(page)
+
+
+class PartiePhoenix(appModuleHandler.AppModule):
+	"""Ce que l'extension fait dans la nouvelle application (fenêtres Zed::Window seulement)."""
+
+	def __init__(self, *args, **kwargs):
+		super().__init__(*args, **kwargs)
+		try:
+			fermerLesAnciennesPages()
+		except Exception:
+			log.debugWarning("discordAppAccess : anciennes pages non fermées", exc_info=True)
+
+	def chooseNVDAObjectOverlayClasses(self, obj, clsList):
+		suite = getattr(super(), "chooseNVDAObjectOverlayClasses", None)
+		if suite is not None:
+			suite(obj, clsList)
+		if not estPhoenix(obj):
+			return
+		if estRacinePhoenix(obj):
+			clsList.insert(0, RacinePhoenix)
+		role = _lire(obj, "role")
+		if role in ROLES_BOUTON:
+			clsList.insert(0, BoutonSansNom)
+		etats = _lire(obj, "states") or ()
+		if (
+			role == Role.TOGGLEBUTTON and (_lire(obj, "name") or "").strip()
+			and controlTypes.State.COLLAPSED not in etats and controlTypes.State.EXPANDED not in etats
+		):
+			clsList.insert(0, InterrupteurPhoenix)
+		if role == Role.CHECKBOX and _lire(_lire(obj, "parent"), "role") == Role.POPUPMENU:
+			clsList.insert(0, CaseDeMenuPhoenix)
+
+	def event_gainFocus(self, obj, nextHandler):
+		if estPhoenix(obj):
+			role = _lire(obj, "role")
+			tracer("focus %s %r" % (getattr(role, "name", role), _lire(obj, "name")))
+		suite = getattr(super(), "event_gainFocus", None)
+		if suite is not None:
+			suite(obj, nextHandler)
+		else:
+			nextHandler()
+
+	@script(gestures=["kb:control+shift+m", "kb:control+shift+d"])
+	def script_basculeDiscord(self, gesture):
+		"""Raccourcis de Discord pour couper le micro et le son : la touche passe, puis NVDA dit ce qui a changé."""
+		document = documentPhoenixDuFocus()
+		if document is None:
+			gesture.send()
+			return
+		try:
+			avant = document.casesACocher()
+		except Exception:
+			log.debugWarning("discordAppAccess : cases illisibles", exc_info=True)
+			gesture.send()
+			return
+		gesture.send()
+		core.callLater(DELAIS_BASCULE[0], self._annoncerBascule, document, avant, 1)
+
+	def _annoncerBascule(self, document, avant, essai):
+		try:
+			changees = pagePhoenix().casesChangees(avant, document.casesACocher())
+		except Exception:
+			log.debugWarning("discordAppAccess : cases illisibles", exc_info=True)
+			return
+		if not changees and essai < len(DELAIS_BASCULE):
+			core.callLater(DELAIS_BASCULE[essai], self._annoncerBascule, document, avant, essai + 1)
+			return
+		for texte, active in changees:
+			# Translators: a Discord switch (microphone, sound) changed; {name} is its label.
+			ui.message((_("{name}, on") if active else _("{name}, off")).format(name=texte))
+
+	@script(gestures=["kb:applications", "kb:shift+f10"])
+	def script_menuContextuel(self, gesture):
+		"""Phoenix ouvre le menu de l'élément sous la souris, pas celui du focus (vu le 14/12 : la touche donnait
+		le menu du profil). Comme dans la page web, le menu doit être celui de l'élément en cours : le focus
+		y va, puis un clic droit en son milieu."""
+		focus = api.getFocusObject()
+		if not estPhoenix(focus):
+			# Ancien Discord (Chromium) : ce que fait le mode navigation de NVDA (script_passThrough), sinon le
+			# menu s'ouvrirait sur le focus du système et pas sur l'élément lu.
+			page = getattr(focus, "treeInterceptor", None)
+			if page is not None and not page.passThrough and hasattr(page, "script_passThrough"):
+				page.script_passThrough(gesture)
+			else:
+				gesture.send()
+			return
+		cible = focus
+		document = documentPhoenixDuFocus()
+		if document is not None and not document.passThrough:
+			try:
+				cible = document.currentFocusableNVDAObject or focus
+			except Exception:
+				log.debugWarning("discordAppAccess : élément du curseur introuvable", exc_info=True)
+		position = centreDe(cible)
+		if position is None:
+			gesture.send()
+			return
+		if cible != focus:
+			try:
+				cible.setFocus()
+			except Exception:
+				log.debugWarning("discordAppAccess : focus impossible", exc_info=True)
+		import mouseHandler
+		import winUser
+		winUser.setCursorPos(*position)
+		mouseHandler.doSecondaryClick()

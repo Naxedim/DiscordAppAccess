@@ -52,6 +52,15 @@ msgstr "Discord App Access: GitHub에서 업데이트 확인"
 msgid "Checking for updates"
 msgstr "업데이트 확인 중"
 
+msgid "{name}, on"
+msgstr "{name}, 켜짐"
+
+msgid "{name}, off"
+msgstr "{name}, 꺼짐"
+
+msgid "Refreshed"
+msgstr "새로 고침됨"
+
 msgid "&Install now"
 msgstr "지금 설치(&I)"
 

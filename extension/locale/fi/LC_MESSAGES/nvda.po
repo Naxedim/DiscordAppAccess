@@ -52,6 +52,15 @@ msgstr "Discord App Access: tarkista päivitykset GitHubista"
 msgid "Checking for updates"
 msgstr "Tarkistetaan päivityksiä"
 
+msgid "{name}, on"
+msgstr "{name}, päällä"
+
+msgid "{name}, off"
+msgstr "{name}, pois"
+
+msgid "Refreshed"
+msgstr "Päivitetty"
+
 msgid "&Install now"
 msgstr "&Asenna nyt"
 

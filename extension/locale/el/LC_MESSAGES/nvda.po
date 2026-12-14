@@ -52,6 +52,15 @@ msgstr "Discord App Access: έλεγχος για ενημερώσεις στο 
 msgid "Checking for updates"
 msgstr "Έλεγχος για ενημερώσεις"
 
+msgid "{name}, on"
+msgstr "{name}, ενεργό"
+
+msgid "{name}, off"
+msgstr "{name}, ανενεργό"
+
+msgid "Refreshed"
+msgstr "Ανανεώθηκε"
+
 msgid "&Install now"
 msgstr "&Εγκατάσταση τώρα"
 
