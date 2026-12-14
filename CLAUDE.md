@@ -169,3 +169,7 @@ toutes les informations, peut-être ailleurs aussi. Discord mis à jour le 10 d�
   Phoenix, si la touche 6 donne « - » (`caractereDeLaTouche`, MapVirtualKeyW), l'extension ouvre le 6e élément du
   premier niveau de la liste des serveurs (`serveurs(page)`, focus puis Entrée comme l'Entrée sur un serveur).
   Sinon et dans l'ancien Discord, la touche passe telle quelle.
+- Ctrl+6, suite (joueur : « toujours pas ») : focus + Entrée envoyée pendant que Ctrl est encore tenu = Ctrl+Entrée.
+  Le serveur est maintenant ouvert par la sélection UIA (`UIASelectionItemPattern.Select()`), vérifiée de
+  l'extérieur : Phoenix ouvre le serveur sélectionné. Journal (info) : « Ctrl+6, ouverture du 6e élément » ou
+  « Ctrl+6 laissé à Discord ».

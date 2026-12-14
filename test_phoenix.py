@@ -720,8 +720,11 @@ class SixiemeServeur(unittest.TestCase):
 		envoyes, actives = [], []
 		page = pagePhoenix.construirePage(Noeud(Role.WINDOW, "Discord", enfants=[Noeud(Role.TREEVIEW, "Serveurs",
 			focalisable=True, enfants=[Noeud(Role.TREEVIEWITEM, "S%d" % n, focalisable=True) for n in range(1, 9)])]))
-		document = types.SimpleNamespace(_page=page, _objetDeFiche=lambda fiche: fiche.noeud.nom,
-			_activateNVDAObject=actives.append)
+		def objet(fiche):
+			return types.SimpleNamespace(UIASelectionItemPattern=types.SimpleNamespace(
+				Select=lambda: actives.append(fiche.noeud.nom)))
+
+		document = types.SimpleNamespace(_page=page, _objetDeFiche=objet, _activateNVDAObject=actives.append)
 		anciens = (phoenix.documentPhoenixDuFocus, phoenix.caractereDeLaTouche, sys.modules["api"].getFocusObject)
 		phoenix.documentPhoenixDuFocus = lambda: document
 		phoenix.caractereDeLaTouche = lambda vk: caractere

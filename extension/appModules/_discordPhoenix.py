@@ -517,6 +517,8 @@ class PartiePhoenix(appModuleHandler.AppModule):
 		6e élément de la liste des serveurs, comme Phoenix pour les autres chiffres."""
 		document = documentPhoenixDuFocus() if estPhoenix(api.getFocusObject()) else None
 		if document is None or caractereDeLaTouche(0x36) != "-":
+			log.info("discordAppAccess : Ctrl+6 laissé à Discord (document %s, touche %r)" % (
+				document is not None, caractereDeLaTouche(0x36)))
 			gesture.send()
 			return
 		try:
@@ -524,7 +526,15 @@ class PartiePhoenix(appModuleHandler.AppModule):
 			if len(liste) < 6:
 				gesture.send()
 				return
-			document._activateNVDAObject(document._objetDeFiche(liste[5]))
+			serveur = document._objetDeFiche(liste[5])
+			log.info("discordAppAccess : Ctrl+6, ouverture du 6e élément de la liste des serveurs")
+			# Sélection UIA : Phoenix ouvre le serveur (essai du 15/12). Pas d'Entrée envoyée : Ctrl est encore
+			# tenu, Discord recevrait Ctrl+Entrée.
+			motif = getattr(serveur, "UIASelectionItemPattern", None)
+			if motif is not None:
+				motif.Select()
+			else:
+				document._activateNVDAObject(serveur)
 		except Exception:
 			log.debugWarning("discordAppAccess : 6e serveur introuvable", exc_info=True)
 			gesture.send()
