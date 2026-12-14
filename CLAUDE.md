@@ -115,3 +115,4 @@ toutes les informations, peut-être ailleurs aussi. Discord mis à jour le 10 d�
   messages, molette vers le bas (`listeEnBas`), seulement si l'on est remonté dans ce salon (`_remonte`, remis à
   faux au changement de salon). Journal (niveau info) : « liste des messages (N), défilement vers le haut/bas »
   et « messages chargés, N -> M, X s après le défilement ».
+- Essai du joueur (14/12, soir) : anciens messages et retour aux récents dans Phoenix, « cela fonctionne ».
