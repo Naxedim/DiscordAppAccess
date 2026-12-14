@@ -497,6 +497,11 @@ class DocumentPhoenix(browseMode.BrowseModeDocumentTreeInterceptor):
 
 	def getAlternativeScript(self, gesture, script):
 		self._derniereTouche = time.monotonic()
+		if self.passThrough:
+			# Mode formulaire (zone d'écriture) : la page ne sert pas. NVDA appelle cette fonction sur le fil du
+			# clavier avant de laisser passer la touche : une relecture ici retardait chaque lettre dans Discord
+			# (latence en écrivant, joueur, 15/12). La relecture régulière suffit.
+			return super().getAlternativeScript(gesture, script)
 		try:
 			if self._salonChange():
 				self._relireApresChangement()

@@ -764,6 +764,22 @@ class EntreeSurUnServeur(unittest.TestCase):
 		self.serveur = types.SimpleNamespace(role=Role.TREEVIEWITEM, parent=None, focus=[])
 		self.serveur.setFocus = lambda: self.serveur.focus.append(1)
 
+	def test_aucune_relecture_avant_une_touche_en_mode_formulaire(self):
+		base = self.module.DocumentPhoenix.__mro__[1]
+		base.getAlternativeScript = lambda self, gesture, script: script
+		relectures = []
+		self.document._relire = lambda: relectures.append(1)
+		self.document._salonChange = lambda: relectures.append(2)
+		self.document._lectureContinue = lambda: False
+		self.document._derniereLecture = 0
+		self.document.passThrough = True
+		self.assertEqual(self.document.getAlternativeScript(None, "script"), "script")
+		self.assertEqual(relectures, [])
+		# En mode navigation, la page est toujours relue avant la touche si elle est vieille.
+		self.document.passThrough = False
+		self.document.getAlternativeScript(None, "script")
+		self.assertEqual(relectures, [2, 1])
+
 	def test_entree_valide_sans_mode_formulaire(self):
 		texte = types.SimpleNamespace(role=Role.STATICTEXT, parent=self.serveur)
 		self.assertFalse(self.document.shouldPassThrough(texte))

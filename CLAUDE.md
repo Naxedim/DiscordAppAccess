@@ -155,3 +155,7 @@ toutes les informations, peut-être ailleurs aussi. Discord mis à jour le 10 d�
   le nom, prend ce qui suit le dernier trouvé, coupe au texte d'un élément suivant (aperçu de lien) et retire la
   date et l'heure finales (`HEURE_EN_FIN`). Comparé sur trois arbres relevés : seules les lignes manquantes
   s'ajoutent. Pas fait si un groupe en ligne écrit déjà la suite de son nom (ancienne forme, `resteDuNom`).
+- Latence en écrivant (joueur, 15/12) : NVDA appelle `getAlternativeScript` du document sur le fil du clavier,
+  avant de laisser passer la touche, même en mode formulaire. La relecture de la page faite là (si elle avait plus
+  de 0,3 s) retardait chaque lettre dans Discord. En mode formulaire, plus rien n'y est fait. Journal : la parole
+  des lettres restait rapide (médiane 21 ms), le retard était dans Discord.
