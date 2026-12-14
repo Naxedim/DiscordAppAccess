@@ -243,6 +243,90 @@ def motFautif(obj, verificateur, avantLeCurseur=False):
 	return texte, curseur, bornes[0], bornes[1]
 
 
+_fautesConnues = {}
+
+
+def fautesDuTexte(verificateur, texte):
+	"""Les fautes du texte entier, gardées pour le dernier texte lu (chaque lecture de NVDA en redemande)."""
+	cle = (verificateur.langue, texte)
+	if cle not in _fautesConnues:
+		_fautesConnues.clear()
+		_fautesConnues[cle] = verificateur.fautes(texte)
+	return _fautesConnues[cle]
+
+
+def marquerFautes(champs, debut, fautes):
+	"""Marque les mots faux dans un texte lu par NVDA (getTextWithFields), comme le fait Chrome : un changement
+	de format « invalid-spelling » avant le mot, l'ancien format après. NVDA dit alors chaque faute selon son
+	réglage (son ou parole), à la relecture par mot, ligne, tout lire. debut : position du texte lu dans la zone ;
+	fautes : (début, longueur) dans la zone."""
+	import textInfos
+	zones = [(d, d + longueur) for d, longueur in fautes]
+	resultat = []
+	position = debut
+	format = textInfos.FormatField()
+	for champ in champs:
+		if isinstance(champ, textInfos.FieldCommand):
+			if champ.command == "formatChange" and champ.field is not None:
+				format = champ.field
+			resultat.append(champ)
+			continue
+		if not isinstance(champ, str) or not champ:
+			resultat.append(champ)
+			continue
+		fin = position + len(champ)
+		coupes = sorted({position, fin} | {b for zone in zones for b in zone if position < b < fin})
+		for a, b in zip(coupes, coupes[1:]):
+			morceau = champ[a - position:b - position]
+			if any(d <= a and b <= f for d, f in zones):
+				marque = textInfos.FormatField(format)
+				marque["invalid-spelling"] = True
+				resultat.append(textInfos.FieldCommand("formatChange", marque))
+				resultat.append(morceau)
+				resultat.append(textInfos.FieldCommand("formatChange", textInfos.FormatField(format)))
+			else:
+				resultat.append(morceau)
+		position = fin
+	return resultat
+
+
+class TexteAvecFautes:
+	"""Texte de la zone d'écriture de Phoenix, avec les fautes du correcteur de Windows marquées."""
+
+	def getTextWithFields(self, formatConfig=None):
+		champs = super().getTextWithFields(formatConfig)
+		try:
+			verificateur = correcteur()
+			if verificateur is None:
+				return champs
+			import textInfos
+			tout = self.obj.makeTextInfo(textInfos.POSITION_ALL)
+			fautes = fautesDuTexte(verificateur, tout.text or "")
+			if not fautes:
+				return champs
+			tout.setEndPoint(self, "endToStart")
+			return marquerFautes(champs, len(tout.text or ""), fautes)
+		except Exception:
+			log.debugWarning("discordAppAccess : fautes non marquées", exc_info=True)
+			return champs
+
+
+_textesAvecFautes = {}
+
+
+def texteAvecFautes(base):
+	if base not in _textesAvecFautes:
+		_textesAvecFautes[base] = type("TexteAvecFautes" + base.__name__, (TexteAvecFautes, base), {})
+	return _textesAvecFautes[base]
+
+
+class ZoneDEcriturePhoenix(NVDAObject):
+	"""Zone d'écriture de Phoenix : NVDA y lit les fautes d'orthographe (Phoenix ne les signale pas)."""
+
+	def _get_TextInfo(self):
+		return texteAvecFautes(super()._get_TextInfo())
+
+
 def jouerSonDeFaute():
 	"""Le son des fautes d'orthographe de NVDA."""
 	import globalVars
@@ -355,6 +439,8 @@ class PartiePhoenix(appModuleHandler.AppModule):
 		role = _lire(obj, "role")
 		if role in ROLES_BOUTON:
 			clsList.insert(0, BoutonSansNom)
+		if role == Role.EDITABLETEXT and hasattr(obj, "_get_TextInfo"):
+			clsList.insert(0, ZoneDEcriturePhoenix)
 		etats = _lire(obj, "states") or ()
 		if (
 			role == Role.TOGGLEBUTTON and (_lire(obj, "name") or "").strip()
@@ -474,7 +560,10 @@ class PartiePhoenix(appModuleHandler.AppModule):
 			verificateur = correcteur()
 			faute = motFautif(focus, verificateur) if verificateur is not None else None
 			if faute is not None:
-				self._menuCorrecteur(focus, verificateur, faute, position)
+				# Après la commande, jamais pendant : un menu ouvert dans un script bloque le cœur de NVDA
+				# (journal du 14/12 : NVDA figé 9,5 s, watchdog). NVDA ouvre ses propres menus ainsi.
+				import wx
+				wx.CallAfter(self._menuCorrecteur, focus, verificateur, faute, position)
 				return
 		if position is None:
 			gesture.send()

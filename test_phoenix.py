@@ -252,6 +252,64 @@ class Correcteur(unittest.TestCase):
 		self.assertEqual(self._taper(ZoneDEcriture("fautte ", 7, "Chrome_RenderWidgetHostHWND"), " "), ["suite"])
 		self.assertEqual(self._taper(ZoneDEcriture("faut", 4), "t"), ["suite"])
 
+	def _fauxTextInfos(self):
+		module = sys.modules["textInfos"]
+
+		class FormatField(dict):
+			pass
+
+		class FieldCommand:
+			def __init__(self, command, field):
+				self.command, self.field = command, field
+
+		module.FormatField, module.FieldCommand = FormatField, FieldCommand
+		return module
+
+	def _lu(self, champs):
+		"""Le texte lu, avec [faute] autour des mots marqués."""
+		texte, faux = "", False
+		for champ in champs:
+			if isinstance(champ, str):
+				texte += champ
+			elif champ.command == "formatChange":
+				nouveau = bool(champ.field.get("invalid-spelling"))
+				if nouveau != faux:
+					texte += "[" if nouveau else "]"
+				faux = nouveau
+		return texte
+
+	def test_relecture_marque_chaque_faute(self):
+		ti = self._fauxTextInfos()
+		texte = "juse un test avc dé"
+		fautes = [(0, 4), (13, 3)]
+		self.assertEqual(self._lu(phoenix.marquerFautes([texte], 0, fautes)), "[juse] un test [avc] dé")
+		# Une ligne lue à partir du milieu, avec un format de Phoenix gardé autour de la faute.
+		gras = ti.FieldCommand("formatChange", ti.FormatField(bold=True))
+		champs = phoenix.marquerFautes([gras, "st avc", "dé"], 10, fautes)
+		self.assertEqual(self._lu(champs), "st [avc]dé")
+		self.assertTrue(all(c.field.get("bold") for c in champs if not isinstance(c, str)))
+
+	def test_faute_coupee_par_la_lecture(self):
+		self._fauxTextInfos()
+		# Lecture lettre par lettre : la lettre d'un mot faux est dans la faute, comme dans Chrome.
+		self.assertEqual(self._lu(phoenix.marquerFautes(["v"], 14, [(13, 3)])), "[v]")
+		self.assertEqual(self._lu(phoenix.marquerFautes(["un"], 5, [(13, 3)])), "un")
+
+	def test_zone_d_ecriture_seulement_dans_phoenix(self):
+		class Uia:
+			role = Role.EDITABLETEXT
+
+			def __init__(self, fenetre):
+				self.windowClassName = fenetre
+
+			def _get_TextInfo(self):
+				return object
+
+		for fenetre, attendu in (("Zed::Window", True), ("Chrome_RenderWidgetHostHWND", False)):
+			classes = []
+			phoenix.PartiePhoenix().chooseNVDAObjectOverlayClasses(Uia(fenetre), classes)
+			self.assertEqual(phoenix.ZoneDEcriturePhoenix in classes, attendu)
+
 	@unittest.skipUnless(sys.platform == "win32", "correcteur de Windows")
 	def test_vrai_correcteur_de_windows(self):
 		import ctypes

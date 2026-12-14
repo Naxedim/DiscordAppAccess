@@ -132,3 +132,9 @@ toutes les informations, peut-être ailleurs aussi. Discord mis à jour le 10 d�
 - Zone « Modifier le message » : journal complet du 14/12, c'est bien une zone d'édition, Entrée y passe en mode
   formulaire. Son texte était lu deux fois (valeur dans le champ ET dans la page) : corrigé. Pas encore vu si le
   mode formulaire arrive seul à l'ouverture de « Modifier ».
+- Essai du joueur (14/12, 23 h) : son à la fin d'un mot faux OK. Touche Applications sur la faute : NVDA figé
+  9,5 s (watchdog, pile dans `GetPopupMenuSelectionFromUser` appelé depuis le script) : un menu modal ouvert
+  pendant un script bloque le cœur de NVDA ; ouvert maintenant par `wx.CallAfter`. Relecture sans les fautes :
+  la zone d'écriture de Phoenix a une classe de recouvrement (`ZoneDEcriturePhoenix`) dont le TextInfo marque les
+  mots faux (« invalid-spelling » dans getTextWithFields, comme Chrome) ; NVDA les dit selon son réglage
+  « fautes d'orthographe » (son ou parole). Seulement en mode formulaire (le mode navigation lit la page).
