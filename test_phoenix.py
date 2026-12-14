@@ -472,6 +472,25 @@ class Page(unittest.TestCase):
 		self.assertEqual(pagePhoenix.heureDuNom("Author , text , 11:39 PM"), "11:39 PM")
 		self.assertIsNone(pagePhoenix.heureDuNom("Auteur , texte sans heure"))
 
+	def test_echap_vise_la_boite_de_dialogue(self):
+		serveur = Noeud(Role.TREEVIEWITEM, "Serveur", focalisable=True)
+		arbre = Noeud(Role.TREEVIEW, "Serveurs", focalisable=True, enfants=[serveur])
+		fenetre = Noeud(Role.WINDOW, "Boîte de réception", enfants=[
+			Noeud(Role.STATICTEXT, "Boîte de réception"),
+			Noeud(Role.BUTTON, "Mentions", focalisable=True),
+			Noeud(Role.BUTTON, "Tout marquer comme lu", focalisable=True),
+		])
+		page = pagePhoenix.construirePage(Noeud(Role.WINDOW, "Discord", enfants=[arbre, fenetre]))
+		self.assertTrue(any(f.champ and f.champ.get("role") == Role.DIALOG for f in page.fiches))
+		# Curseur hors de la boîte (liste des serveurs) : premier élément de la boîte.
+		self.assertEqual(pagePhoenix.ficheAFocaliserPourEchap(page, 0).noeud.nom, "Mentions")
+		# Curseur sur un bouton de la boîte : ce bouton.
+		position = page.texte.index("Tout marquer")
+		self.assertEqual(pagePhoenix.ficheAFocaliserPourEchap(page, position).noeud.nom, "Tout marquer comme lu")
+		# Pas de boîte de dialogue : rien.
+		seule = pagePhoenix.construirePage(Noeud(Role.WINDOW, "Discord", enfants=[arbre]))
+		self.assertIsNone(pagePhoenix.ficheAFocaliserPourEchap(seule, 0))
+
 	def test_zone_d_edition_lue_une_fois(self):
 		edition = Noeud(Role.EDITABLETEXT, "Modifier le message", focalisable=True, valeur="texte du message")
 		champ = pagePhoenix.champDeFeuille(edition, "Modifier le message")
@@ -841,6 +860,34 @@ class EntreeSurUnServeur(unittest.TestCase):
 		self.document.passThrough = False
 		self.document.getAlternativeScript(None, "script")
 		self.assertEqual(relectures, [2, 1])
+
+	def test_echap_met_le_focus_dans_la_boite_puis_part(self):
+		ordre = []
+		cible = types.SimpleNamespace(setFocus=lambda: ordre.append("focus"))
+		geste = types.SimpleNamespace(send=lambda: ordre.append("échap"))
+		self.document._page = object()
+		self.document._selection = (0, 0)
+		self.document._objetDeFiche = lambda fiche: cible
+		ancien = self.module.pagePhoenix.ficheAFocaliserPourEchap
+		self.module.pagePhoenix.ficheAFocaliserPourEchap = lambda page, position: "fiche"
+		try:
+			self.document.passThrough = False
+			self.document.script_echap(geste)
+			self.assertEqual(ordre, ["focus", "échap"])
+			# Mode formulaire : ce que fait NVDA (retour au mode navigation).
+			ordre.clear()
+			self.document.script_disablePassThrough = lambda g: ordre.append("navigation")
+			self.document.passThrough = True
+			self.document.script_echap(geste)
+			self.assertEqual(ordre, ["navigation"])
+			# Aucune boîte : Échap part tel quel.
+			ordre.clear()
+			self.document.passThrough = False
+			self.module.pagePhoenix.ficheAFocaliserPourEchap = lambda page, position: None
+			self.document.script_echap(geste)
+			self.assertEqual(ordre, ["échap"])
+		finally:
+			self.module.pagePhoenix.ficheAFocaliserPourEchap = ancien
 
 	def test_entree_valide_sans_mode_formulaire(self):
 		texte = types.SimpleNamespace(role=Role.STATICTEXT, parent=self.serveur)

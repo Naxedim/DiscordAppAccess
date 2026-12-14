@@ -180,3 +180,8 @@ toutes les informations, peut-être ailleurs aussi. Discord mis à jour le 10 d�
   (groupes). Les serveurs = tous ses TreeItem descendants sans TreeItem parent avant la liste (vérifié de
   l'extérieur : 35, le 6e = le bon serveur).
 - Essai du joueur (15/12) : Ctrl+6 ouvre le 6e serveur, « fonctionne ».
+- Échap (joueur, 15/12 : boîte de réception, paramètres) : en mode navigation NVDA envoie Échap, mais le focus
+  système est resté ailleurs (liste des serveurs) et Phoenix ne ferme une boîte que si le focus y est.
+  `script_echap` du document : focus sur l'élément du curseur s'il est dans la boîte (sinon le premier
+  focalisable de la boîte, `ficheAFocaliserPourEchap`), puis Échap après 100 ms. Mode formulaire : comme NVDA.
+  Échap est dans `__gestures` du document (une seule table par classe : la seconde écrase la première).

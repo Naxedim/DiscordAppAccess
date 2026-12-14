@@ -488,6 +488,27 @@ class DocumentPhoenix(browseMode.BrowseModeDocumentTreeInterceptor):
 			% (getattr(self, "_messagesAuDefilement", 0), "haut" if sens > 0 else "bas"))
 		core.callLater(DELAI_RETOUR_SOURIS, winUser.setCursorPos, *avant)
 
+	def script_echap(self, gesture):
+		"""Échap : Phoenix ne ferme une boîte de dialogue (boîte de réception, paramètres...) que si le focus est
+		dedans ; en mode navigation il est souvent resté ailleurs (liste des serveurs), Échap ne fermait rien
+		(joueur, 15/12). Le focus va d'abord dans la boîte, puis Échap part. En mode formulaire : comme NVDA."""
+		if self.passThrough:
+			return self.script_disablePassThrough(gesture)
+		try:
+			fiche = pagePhoenix.ficheAFocaliserPourEchap(self._page, self._selection[0])
+			cible = self._objetDeFiche(fiche) if fiche is not None else None
+		except Exception:
+			log.debugWarning("discordAppAccess : boîte de dialogue introuvable pour Échap", exc_info=True)
+			cible = None
+		if cible is None:
+			gesture.send()
+			return
+		try:
+			cible.setFocus()
+		except Exception:
+			log.debugWarning("discordAppAccess : focus impossible avant Échap", exc_info=True)
+		core.callLater(DELAI_ENTREE, gesture.send)
+
 	def _envoyerEntree(self):
 		import keyboardHandler
 		try:
@@ -587,4 +608,5 @@ class DocumentPhoenix(browseMode.BrowseModeDocumentTreeInterceptor):
 
 	__gestures = {
 		"kb:NVDA+f5": "refreshBuffer",
+		"kb:escape": "echap",
 	}

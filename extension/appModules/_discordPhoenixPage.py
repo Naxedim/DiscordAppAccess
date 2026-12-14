@@ -303,6 +303,25 @@ HEURE_EN_FIN = re.compile(r"\s*,[^,\n]{0,30}\d{1,2}[:h.]\d{2}(\s*[APap]\.?\s*[Mm
 HEURE = re.compile(r"\d{1,2}[:h.]\d{2}(\s*[APap]\.?\s*[Mm]\.?)?")
 
 
+def ficheAFocaliserPourEchap(page, position):
+	"""Échap en mode navigation : la boîte de dialogue à fermer (celle du curseur, sinon la dernière ouverte) et
+	l'élément où mettre le focus avant d'envoyer Échap (celui du curseur s'il est dans la boîte, sinon le premier
+	élément focalisable de la boîte). None s'il n'y a pas de boîte de dialogue ou rien à focaliser."""
+	dialogues = [f for f in page.fiches if f.champ is not None and f.champ.get("role") == Role.DIALOG]
+	if not dialogues:
+		return None
+	autour = [d for d in dialogues if d.debut <= position < d.fin]
+	dialogue = autour[-1] if autour else dialogues[-1]
+	dedans = [
+		f for f in page.fiches
+		if f.noeud.focalisable and f is not dialogue and dialogue.debut <= f.debut and f.fin <= dialogue.fin
+	]
+	if not dedans:
+		return dialogue if dialogue.noeud.focalisable else None
+	sousLeCurseur = [f for f in dedans if f.debut <= position < f.fin]
+	return sousLeCurseur[-1] if sousLeCurseur else dedans[0]
+
+
 def heureDuNom(nom):
 	"""L'heure (sans la date) à la fin du nom d'un message, ou None."""
 	fin = HEURE_EN_FIN.search(nom or "")
