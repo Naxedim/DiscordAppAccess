@@ -13,6 +13,7 @@ import api
 import braille
 import browseMode
 import controlTypes
+import core
 import textInfos
 import textInfos.offsets
 import winUser
@@ -62,6 +63,27 @@ AGE_MAX_AVANT_TOUCHE = 0.3
 # Relectures après un changement de salon (millisecondes) : Phoenix remplit les messages après le titre.
 DELAIS_APRES_CHANGEMENT = (300, 900)
 PROFONDEUR_MAX = 60
+# Entrée sur un serveur ou un MP de la liste des serveurs : Phoenix n'y offre que la sélection (pas de clic).
+# L'extension donne le focus à l'élément puis lui envoie Entrée (millisecondes), sans mode formulaire :
+# pendant DUREE_SANS_FORMULAIRE secondes, les focus qui suivent (zone d'édition du salon ouvert) ne le
+# mettent pas non plus.
+ROLES_VALIDES_PAR_ENTREE = {Role.TREEVIEWITEM}
+DELAI_ENTREE = 100
+DUREE_SANS_FORMULAIRE = 1.5
+
+
+def elementAValider(obj, profondeur=4):
+	"""L'élément de la liste des serveurs qui contient obj (ou obj lui-même), sinon None."""
+	for _ in range(profondeur):
+		if obj is None:
+			return None
+		try:
+			if obj.role in ROLES_VALIDES_PAR_ENTREE:
+				return obj
+			obj = obj.parent
+		except Exception:
+			return None
+	return None
 
 
 def _valeur(element, propriete, type_):
@@ -392,6 +414,30 @@ class DocumentPhoenix(browseMode.BrowseModeDocumentTreeInterceptor):
 			return sayAll.SayAllHandler.isRunning()
 		except Exception:
 			return False
+
+	# Entrée sur un serveur : valider directement, sans mode formulaire.
+
+	def shouldPassThrough(self, obj, reason=None):
+		if reason is None and elementAValider(obj) is not None:
+			return False
+		if reason == controlTypes.OutputReason.FOCUS and time.monotonic() < getattr(self, "_sansFormulaireJusqua", 0):
+			return False
+		return super().shouldPassThrough(obj, reason=reason)
+
+	def _activateNVDAObject(self, obj):
+		element = elementAValider(obj)
+		if element is None:
+			return super()._activateNVDAObject(obj)
+		self._sansFormulaireJusqua = time.monotonic() + DUREE_SANS_FORMULAIRE
+		element.setFocus()
+		core.callLater(DELAI_ENTREE, self._envoyerEntree)
+
+	def _envoyerEntree(self):
+		import keyboardHandler
+		try:
+			keyboardHandler.KeyboardInputGesture.fromName("enter").send()
+		except Exception:
+			log.debugWarning("discordAppAccess : Entrée non envoyée", exc_info=True)
 
 	def getAlternativeScript(self, gesture, script):
 		self._derniereTouche = time.monotonic()

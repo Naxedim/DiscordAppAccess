@@ -438,5 +438,60 @@ class Bascules(unittest.TestCase):
 		self.assertEqual(pagePhoenix.casesChangees(apres, apres), [])
 
 
+def _documentPhoenix():
+	"""Le module du document de Phoenix, chargé avec de faux modules NVDA (mode navigation, clavier)."""
+	controlTypes = sys.modules["controlTypes"]
+	if not hasattr(controlTypes, "OutputReason"):
+		controlTypes.OutputReason = enum.Enum("OutputReason", "FOCUS CARET QUICKNAV")
+
+	class Interceptor:
+		actives = []
+
+		def shouldPassThrough(self, obj, reason=None):
+			return True
+
+		def _activateNVDAObject(self, obj):
+			self.actives.append(obj)
+
+	offsets = _module("textInfos.offsets", OffsetsTextInfo=type("OffsetsTextInfo", (), {}), Offsets=tuple)
+	_module("textInfos", offsets=offsets, FieldCommand=object, ControlField=dict, UNIT_CONTROLFIELD="controlField")
+	_module("browseMode", BrowseModeDocumentTreeInterceptor=Interceptor,
+		BrowseModeDocumentTextInfo=type("BrowseModeDocumentTextInfo", (), {}), TextInfoQuickNavItem=object)
+	for nom in ("braille", "winUser", "wx"):
+		_module(nom)
+	envois = []
+	_module("keyboardHandler", KeyboardInputGesture=types.SimpleNamespace(
+		fromName=lambda nom: types.SimpleNamespace(send=lambda: envois.append(nom))))
+	sys.modules["core"].callLater = lambda delai, fonction, *args: fonction(*args)
+	module = importlib.import_module("appModules._discordPhoenixDocument")
+	return module, envois
+
+
+class EntreeSurUnServeur(unittest.TestCase):
+	"""Entrée sur un serveur ou un MP de la liste : validé tout de suite, sans mode formulaire (demande du joueur)."""
+
+	def setUp(self):
+		self.module, self.envois = _documentPhoenix()
+		self.document = self.module.DocumentPhoenix.__new__(self.module.DocumentPhoenix)
+		self.serveur = types.SimpleNamespace(role=Role.TREEVIEWITEM, parent=None, focus=[])
+		self.serveur.setFocus = lambda: self.serveur.focus.append(1)
+
+	def test_entree_valide_sans_mode_formulaire(self):
+		texte = types.SimpleNamespace(role=Role.STATICTEXT, parent=self.serveur)
+		self.assertFalse(self.document.shouldPassThrough(texte))
+		self.document._activateNVDAObject(texte)
+		self.assertEqual((self.serveur.focus, self.envois), ([1], ["enter"]))
+		# Le focus qui suit (le serveur, puis la zone d'édition du salon ouvert) ne met pas le mode formulaire.
+		focus = self.module.controlTypes.OutputReason.FOCUS
+		self.assertFalse(self.document.shouldPassThrough(self.serveur, focus))
+
+	def test_ailleurs_rien_ne_change(self):
+		bouton = types.SimpleNamespace(role=Role.BUTTON, parent=None)
+		self.assertTrue(self.document.shouldPassThrough(bouton))
+		self.document._activateNVDAObject(bouton)
+		self.assertEqual(self.envois, [])
+		self.assertIn(bouton, self.module.DocumentPhoenix.actives)
+
+
 if __name__ == "__main__":
 	unittest.main()
