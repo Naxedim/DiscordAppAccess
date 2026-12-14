@@ -159,3 +159,4 @@ toutes les informations, peut-être ailleurs aussi. Discord mis à jour le 10 d�
   avant de laisser passer la touche, même en mode formulaire. La relecture de la page faite là (si elle avait plus
   de 0,3 s) retardait chaque lettre dans Discord. En mode formulaire, plus rien n'y est fait. Journal : la parole
   des lettres restait rapide (médiane 21 ms), le retard était dans Discord.
+- Essai du joueur (15/12) : latence en écrivant, « c'est mieux ».
