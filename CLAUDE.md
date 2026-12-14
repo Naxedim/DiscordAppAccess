@@ -179,3 +179,4 @@ toutes les informations, peut-être ailleurs aussi. Discord mis à jour le 10 d�
 - Ctrl+6, suite 3 : journal « liste des serveurs trop courte (3) » : la liste n'a que 3 ou 4 enfants directs
   (groupes). Les serveurs = tous ses TreeItem descendants sans TreeItem parent avant la liste (vérifié de
   l'extérieur : 35, le 6e = le bon serveur).
+- Essai du joueur (15/12) : Ctrl+6 ouvre le 6e serveur, « fonctionne ».
