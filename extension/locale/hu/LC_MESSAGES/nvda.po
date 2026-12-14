@@ -61,6 +61,39 @@ msgstr "{name}, ki"
 msgid "Refreshed"
 msgstr "Frissítve"
 
+msgid "Discord: list the spelling errors of the message field"
+msgstr "Discord: az üzenetmező helyesírási hibáinak felsorolása"
+
+msgid "Not in a text field"
+msgstr "Nem szövegmezőben van"
+
+msgid "Windows spell checker unavailable"
+msgstr "A Windows helyesírás-ellenőrzője nem érhető el"
+
+msgid "Spelling errors: {words}"
+msgstr "Helyesírási hibák: {words}"
+
+msgid "No spelling errors"
+msgstr "Nincs helyesírási hiba"
+
+msgid "No suggestions"
+msgstr "Nincs javaslat"
+
+msgid "&Ignore"
+msgstr "&Kihagyás"
+
+msgid "&Add to dictionary"
+msgstr "&Hozzáadás a szótárhoz"
+
+msgid "&Discord menu"
+msgstr "&Discord menü"
+
+msgid "Ignored: {word}"
+msgstr "Kihagyva: {word}"
+
+msgid "Added to dictionary: {word}"
+msgstr "Hozzáadva a szótárhoz: {word}"
+
 msgid "&Install now"
 msgstr "&Telepítés most"
 

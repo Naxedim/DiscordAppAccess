@@ -61,6 +61,39 @@ msgstr "{name}, isključeno"
 msgid "Refreshed"
 msgstr "Osvježeno"
 
+msgid "Discord: list the spelling errors of the message field"
+msgstr "Discord: navedi pravopisne pogreške u polju poruke"
+
+msgid "Not in a text field"
+msgstr "Nije u tekstualnom polju"
+
+msgid "Windows spell checker unavailable"
+msgstr "Windowsova provjera pravopisa nije dostupna"
+
+msgid "Spelling errors: {words}"
+msgstr "Pravopisne pogreške: {words}"
+
+msgid "No spelling errors"
+msgstr "Nema pravopisnih pogrešaka"
+
+msgid "No suggestions"
+msgstr "Nema prijedloga"
+
+msgid "&Ignore"
+msgstr "&Zanemari"
+
+msgid "&Add to dictionary"
+msgstr "&Dodaj u rječnik"
+
+msgid "&Discord menu"
+msgstr "&Izbornik Discorda"
+
+msgid "Ignored: {word}"
+msgstr "Zanemareno: {word}"
+
+msgid "Added to dictionary: {word}"
+msgstr "Dodano u rječnik: {word}"
+
 msgid "&Install now"
 msgstr "&Instaliraj sada"
 

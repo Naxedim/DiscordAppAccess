@@ -61,6 +61,39 @@ msgstr "{name}, изключено"
 msgid "Refreshed"
 msgstr "Обновено"
 
+msgid "Discord: list the spelling errors of the message field"
+msgstr "Discord: изброяване на правописните грешки в полето за съобщение"
+
+msgid "Not in a text field"
+msgstr "Не е в текстово поле"
+
+msgid "Windows spell checker unavailable"
+msgstr "Проверката на правописа на Windows не е налична"
+
+msgid "Spelling errors: {words}"
+msgstr "Правописни грешки: {words}"
+
+msgid "No spelling errors"
+msgstr "Няма правописни грешки"
+
+msgid "No suggestions"
+msgstr "Няма предложения"
+
+msgid "&Ignore"
+msgstr "&Пропусни"
+
+msgid "&Add to dictionary"
+msgstr "&Добави в речника"
+
+msgid "&Discord menu"
+msgstr "&Меню на Discord"
+
+msgid "Ignored: {word}"
+msgstr "Пропуснато: {word}"
+
+msgid "Added to dictionary: {word}"
+msgstr "Добавено в речника: {word}"
+
 msgid "&Install now"
 msgstr "&Инсталиране сега"
 

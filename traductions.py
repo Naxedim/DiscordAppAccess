@@ -33,6 +33,17 @@ PHRASES = [
 	"{name}, on",
 	"{name}, off",
 	"Refreshed",
+	"Discord: list the spelling errors of the message field",
+	"Not in a text field",
+	"Windows spell checker unavailable",
+	"Spelling errors: {words}",
+	"No spelling errors",
+	"No suggestions",
+	"&Ignore",
+	"&Add to dictionary",
+	"&Discord menu",
+	"Ignored: {word}",
+	"Added to dictionary: {word}",
 ]
 
 # Dans l'ordre de PHRASES.
@@ -56,6 +67,17 @@ TRADUCTIONS = {
 		"{name}, activé",
 		"{name}, désactivé",
 		"Actualisé",
+		"Discord : énumérer les fautes d'orthographe de la zone d'écriture",
+		"Pas dans une zone d'écriture",
+		"Correcteur de Windows indisponible",
+		"Fautes : {words}",
+		"Aucune faute",
+		"Aucune proposition",
+		"&Ignorer",
+		"&Ajouter au dictionnaire",
+		"Menu de &Discord",
+		"Ignoré : {word}",
+		"Ajouté au dictionnaire : {word}",
 	],
 	"de": [
 		"Menü, Pfeiltaste erneut drücken",
@@ -76,6 +98,17 @@ TRADUCTIONS = {
 		"{name}, an",
 		"{name}, aus",
 		"Aktualisiert",
+		"Discord: Rechtschreibfehler des Nachrichtenfelds auflisten",
+		"Nicht in einem Textfeld",
+		"Windows-Rechtschreibprüfung nicht verfügbar",
+		"Rechtschreibfehler: {words}",
+		"Keine Rechtschreibfehler",
+		"Keine Vorschläge",
+		"&Ignorieren",
+		"&Zum Wörterbuch hinzufügen",
+		"&Discord-Menü",
+		"Ignoriert: {word}",
+		"Zum Wörterbuch hinzugefügt: {word}",
 	],
 	"es": [
 		"Menú, pulsa la flecha otra vez",
@@ -96,6 +129,17 @@ TRADUCTIONS = {
 		"{name}, activado",
 		"{name}, desactivado",
 		"Actualizado",
+		"Discord: enumerar las faltas de ortografía del campo de mensaje",
+		"No estás en un campo de texto",
+		"Corrector ortográfico de Windows no disponible",
+		"Faltas de ortografía: {words}",
+		"Sin faltas de ortografía",
+		"Sin sugerencias",
+		"&Omitir",
+		"&Agregar al diccionario",
+		"Menú de &Discord",
+		"Omitido: {word}",
+		"Agregado al diccionario: {word}",
 	],
 	"pt_BR": [
 		"Menu, pressione a seta novamente",
@@ -116,6 +160,17 @@ TRADUCTIONS = {
 		"{name}, ativado",
 		"{name}, desativado",
 		"Atualizado",
+		"Discord: listar os erros de ortografia do campo de mensagem",
+		"Não está em um campo de texto",
+		"Verificador ortográfico do Windows indisponível",
+		"Erros de ortografia: {words}",
+		"Nenhum erro de ortografia",
+		"Nenhuma sugestão",
+		"&Ignorar",
+		"&Adicionar ao dicionário",
+		"Menu do &Discord",
+		"Ignorado: {word}",
+		"Adicionado ao dicionário: {word}",
 	],
 	"it": [
 		"Menu, premi di nuovo la freccia",
@@ -136,6 +191,17 @@ TRADUCTIONS = {
 		"{name}, attivato",
 		"{name}, disattivato",
 		"Aggiornato",
+		"Discord: elenca gli errori di ortografia del campo del messaggio",
+		"Non in un campo di testo",
+		"Controllo ortografico di Windows non disponibile",
+		"Errori di ortografia: {words}",
+		"Nessun errore di ortografia",
+		"Nessun suggerimento",
+		"&Ignora",
+		"&Aggiungi al dizionario",
+		"Menu di &Discord",
+		"Ignorato: {word}",
+		"Aggiunto al dizionario: {word}",
 	],
 	"nl": [
 		"Menu, druk opnieuw op de pijl",
@@ -156,6 +222,17 @@ TRADUCTIONS = {
 		"{name}, aan",
 		"{name}, uit",
 		"Vernieuwd",
+		"Discord: spelfouten van het berichtveld opsommen",
+		"Niet in een tekstveld",
+		"Windows-spellingcontrole niet beschikbaar",
+		"Spelfouten: {words}",
+		"Geen spelfouten",
+		"Geen suggesties",
+		"&Negeren",
+		"&Toevoegen aan woordenboek",
+		"&Discord-menu",
+		"Genegeerd: {word}",
+		"Toegevoegd aan woordenboek: {word}",
 	],
 	"pl": [
 		"Menu, naciśnij strzałkę ponownie",
@@ -176,6 +253,17 @@ TRADUCTIONS = {
 		"{name}, włączone",
 		"{name}, wyłączone",
 		"Odświeżono",
+		"Discord: wyświetl błędy pisowni w polu wiadomości",
+		"Nie w polu tekstowym",
+		"Sprawdzanie pisowni systemu Windows jest niedostępne",
+		"Błędy pisowni: {words}",
+		"Brak błędów pisowni",
+		"Brak sugestii",
+		"&Ignoruj",
+		"&Dodaj do słownika",
+		"&Menu Discorda",
+		"Zignorowano: {word}",
+		"Dodano do słownika: {word}",
 	],
 	"ru": [
 		"Меню, нажмите стрелку ещё раз",
@@ -196,6 +284,17 @@ TRADUCTIONS = {
 		"{name}, вкл.",
 		"{name}, выкл.",
 		"Обновлено",
+		"Discord: перечислить орфографические ошибки в поле сообщения",
+		"Не в текстовом поле",
+		"Проверка орфографии Windows недоступна",
+		"Орфографические ошибки: {words}",
+		"Орфографических ошибок нет",
+		"Нет вариантов",
+		"&Пропустить",
+		"&Добавить в словарь",
+		"&Меню Discord",
+		"Пропущено: {word}",
+		"Добавлено в словарь: {word}",
 	],
 	"uk": [
 		"Меню, натисніть стрілку ще раз",
@@ -216,6 +315,17 @@ TRADUCTIONS = {
 		"{name}, увімк.",
 		"{name}, вимк.",
 		"Оновлено",
+		"Discord: перелічити орфографічні помилки в полі повідомлення",
+		"Не в текстовому полі",
+		"Перевірка правопису Windows недоступна",
+		"Орфографічні помилки: {words}",
+		"Орфографічних помилок немає",
+		"Немає варіантів",
+		"&Пропустити",
+		"&Додати до словника",
+		"&Меню Discord",
+		"Пропущено: {word}",
+		"Додано до словника: {word}",
 	],
 	"tr": [
 		"Menü, ok tuşuna yeniden basın",
@@ -236,6 +346,17 @@ TRADUCTIONS = {
 		"{name}, açık",
 		"{name}, kapalı",
 		"Yenilendi",
+		"Discord: ileti alanındaki yazım hatalarını listele",
+		"Metin alanında değil",
+		"Windows yazım denetleyicisi kullanılamıyor",
+		"Yazım hataları: {words}",
+		"Yazım hatası yok",
+		"Öneri yok",
+		"&Yoksay",
+		"Sözlüğe &ekle",
+		"&Discord menüsü",
+		"Yoksayıldı: {word}",
+		"Sözlüğe eklendi: {word}",
 	],
 	"cs": [
 		"Nabídka, stiskněte šipku znovu",
@@ -256,6 +377,17 @@ TRADUCTIONS = {
 		"{name}, zapnuto",
 		"{name}, vypnuto",
 		"Obnoveno",
+		"Discord: vypsat pravopisné chyby v poli zprávy",
+		"Ne v textovém poli",
+		"Kontrola pravopisu Windows není k dispozici",
+		"Pravopisné chyby: {words}",
+		"Žádné pravopisné chyby",
+		"Žádné návrhy",
+		"&Ignorovat",
+		"&Přidat do slovníku",
+		"Nabídka &Discord",
+		"Ignorováno: {word}",
+		"Přidáno do slovníku: {word}",
 	],
 	"hu": [
 		"Menü, nyomja meg újra a nyilat",
@@ -276,6 +408,17 @@ TRADUCTIONS = {
 		"{name}, be",
 		"{name}, ki",
 		"Frissítve",
+		"Discord: az üzenetmező helyesírási hibáinak felsorolása",
+		"Nem szövegmezőben van",
+		"A Windows helyesírás-ellenőrzője nem érhető el",
+		"Helyesírási hibák: {words}",
+		"Nincs helyesírási hiba",
+		"Nincs javaslat",
+		"&Kihagyás",
+		"&Hozzáadás a szótárhoz",
+		"&Discord menü",
+		"Kihagyva: {word}",
+		"Hozzáadva a szótárhoz: {word}",
 	],
 	"ro": [
 		"Meniu, apăsați din nou săgeata",
@@ -296,6 +439,17 @@ TRADUCTIONS = {
 		"{name}, activat",
 		"{name}, dezactivat",
 		"Reîmprospătat",
+		"Discord: listează greșelile de ortografie din câmpul de mesaj",
+		"Nu sunteți într-un câmp de text",
+		"Verificatorul ortografic Windows nu este disponibil",
+		"Greșeli de ortografie: {words}",
+		"Nicio greșeală de ortografie",
+		"Nicio sugestie",
+		"&Ignoră",
+		"&Adaugă în dicționar",
+		"Meniul &Discord",
+		"Ignorat: {word}",
+		"Adăugat în dicționar: {word}",
 	],
 	"fi": [
 		"Valikko, paina nuolta uudelleen",
@@ -316,6 +470,17 @@ TRADUCTIONS = {
 		"{name}, päällä",
 		"{name}, pois",
 		"Päivitetty",
+		"Discord: luettele viestikentän kirjoitusvirheet",
+		"Ei tekstikentässä",
+		"Windowsin oikoluku ei ole käytettävissä",
+		"Kirjoitusvirheet: {words}",
+		"Ei kirjoitusvirheitä",
+		"Ei ehdotuksia",
+		"&Ohita",
+		"&Lisää sanakirjaan",
+		"&Discord-valikko",
+		"Ohitettu: {word}",
+		"Lisätty sanakirjaan: {word}",
 	],
 	"sv": [
 		"Meny, tryck på pilen igen",
@@ -336,6 +501,17 @@ TRADUCTIONS = {
 		"{name}, på",
 		"{name}, av",
 		"Uppdaterad",
+		"Discord: lista stavfelen i meddelandefältet",
+		"Inte i ett textfält",
+		"Windows stavningskontroll är inte tillgänglig",
+		"Stavfel: {words}",
+		"Inga stavfel",
+		"Inga förslag",
+		"&Ignorera",
+		"&Lägg till i ordlistan",
+		"&Discord-meny",
+		"Ignorerat: {word}",
+		"Tillagt i ordlistan: {word}",
 	],
 	"da": [
 		"Menu, tryk på pilen igen",
@@ -356,6 +532,17 @@ TRADUCTIONS = {
 		"{name}, til",
 		"{name}, fra",
 		"Opdateret",
+		"Discord: vis stavefejlene i beskedfeltet",
+		"Ikke i et tekstfelt",
+		"Windows' stavekontrol er ikke tilgængelig",
+		"Stavefejl: {words}",
+		"Ingen stavefejl",
+		"Ingen forslag",
+		"&Ignorer",
+		"&Tilføj til ordbogen",
+		"&Discord-menu",
+		"Ignoreret: {word}",
+		"Tilføjet til ordbogen: {word}",
 	],
 	"nb_NO": [
 		"Meny, trykk på pilen igjen",
@@ -376,6 +563,17 @@ TRADUCTIONS = {
 		"{name}, på",
 		"{name}, av",
 		"Oppdatert",
+		"Discord: list opp stavefeilene i meldingsfeltet",
+		"Ikke i et tekstfelt",
+		"Windows' stavekontroll er ikke tilgjengelig",
+		"Stavefeil: {words}",
+		"Ingen stavefeil",
+		"Ingen forslag",
+		"&Ignorer",
+		"&Legg til i ordboken",
+		"&Discord-meny",
+		"Ignorert: {word}",
+		"Lagt til i ordboken: {word}",
 	],
 	"hr": [
 		"Izbornik, ponovno pritisnite strelicu",
@@ -396,6 +594,17 @@ TRADUCTIONS = {
 		"{name}, uključeno",
 		"{name}, isključeno",
 		"Osvježeno",
+		"Discord: navedi pravopisne pogreške u polju poruke",
+		"Nije u tekstualnom polju",
+		"Windowsova provjera pravopisa nije dostupna",
+		"Pravopisne pogreške: {words}",
+		"Nema pravopisnih pogrešaka",
+		"Nema prijedloga",
+		"&Zanemari",
+		"&Dodaj u rječnik",
+		"&Izbornik Discorda",
+		"Zanemareno: {word}",
+		"Dodano u rječnik: {word}",
 	],
 	"lt": [
 		"Meniu, dar kartą paspauskite rodyklę",
@@ -416,6 +625,17 @@ TRADUCTIONS = {
 		"{name}, įjungta",
 		"{name}, išjungta",
 		"Atnaujinta",
+		"Discord: išvardyti žinutės lauko rašybos klaidas",
+		"Ne teksto lauke",
+		"Windows rašybos tikrintuvas nepasiekiamas",
+		"Rašybos klaidos: {words}",
+		"Rašybos klaidų nėra",
+		"Pasiūlymų nėra",
+		"&Ignoruoti",
+		"&Pridėti į žodyną",
+		"&Discord meniu",
+		"Ignoruota: {word}",
+		"Pridėta į žodyną: {word}",
 	],
 	"el": [
 		"Μενού, πατήστε ξανά το βέλος",
@@ -436,6 +656,17 @@ TRADUCTIONS = {
 		"{name}, ενεργό",
 		"{name}, ανενεργό",
 		"Ανανεώθηκε",
+		"Discord: καταχώριση των ορθογραφικών λαθών του πεδίου μηνύματος",
+		"Όχι σε πεδίο κειμένου",
+		"Ο ορθογραφικός έλεγχος των Windows δεν είναι διαθέσιμος",
+		"Ορθογραφικά λάθη: {words}",
+		"Κανένα ορθογραφικό λάθος",
+		"Καμία πρόταση",
+		"&Παράβλεψη",
+		"Προσθήκη στο &λεξικό",
+		"Μενού &Discord",
+		"Παραβλέφθηκε: {word}",
+		"Προστέθηκε στο λεξικό: {word}",
 	],
 	"bg": [
 		"Меню, натиснете стрелката отново",
@@ -456,6 +687,17 @@ TRADUCTIONS = {
 		"{name}, включено",
 		"{name}, изключено",
 		"Обновено",
+		"Discord: изброяване на правописните грешки в полето за съобщение",
+		"Не е в текстово поле",
+		"Проверката на правописа на Windows не е налична",
+		"Правописни грешки: {words}",
+		"Няма правописни грешки",
+		"Няма предложения",
+		"&Пропусни",
+		"&Добави в речника",
+		"&Меню на Discord",
+		"Пропуснато: {word}",
+		"Добавено в речника: {word}",
 	],
 	"ja": [
 		"メニュー、矢印キーをもう一度押してください",
@@ -476,6 +718,17 @@ TRADUCTIONS = {
 		"{name}、オン",
 		"{name}、オフ",
 		"更新しました",
+		"Discord: メッセージ欄のスペルミスを一覧表示",
+		"テキスト欄ではありません",
+		"Windows のスペルチェックを利用できません",
+		"スペルミス: {words}",
+		"スペルミスはありません",
+		"候補はありません",
+		"無視(&I)",
+		"辞書に追加(&A)",
+		"Discord メニュー(&D)",
+		"無視しました: {word}",
+		"辞書に追加しました: {word}",
 	],
 	"ko": [
 		"메뉴, 화살표를 다시 누르세요",
@@ -496,6 +749,17 @@ TRADUCTIONS = {
 		"{name}, 켜짐",
 		"{name}, 꺼짐",
 		"새로 고침됨",
+		"Discord: 메시지 입력란의 맞춤법 오류 목록 보기",
+		"텍스트 입력란이 아닙니다",
+		"Windows 맞춤법 검사기를 사용할 수 없습니다",
+		"맞춤법 오류: {words}",
+		"맞춤법 오류 없음",
+		"추천 항목 없음",
+		"무시(&I)",
+		"사전에 추가(&A)",
+		"Discord 메뉴(&D)",
+		"무시함: {word}",
+		"사전에 추가함: {word}",
 	],
 	"zh_CN": [
 		"菜单，请再按一次方向键",
@@ -516,6 +780,17 @@ TRADUCTIONS = {
 		"{name}，开",
 		"{name}，关",
 		"已刷新",
+		"Discord：列出消息输入框中的拼写错误",
+		"不在文本框中",
+		"Windows 拼写检查器不可用",
+		"拼写错误：{words}",
+		"没有拼写错误",
+		"没有建议",
+		"忽略(&I)",
+		"添加到词典(&A)",
+		"Discord 菜单(&D)",
+		"已忽略：{word}",
+		"已添加到词典：{word}",
 	],
 	"zh_TW": [
 		"選單，請再按一次方向鍵",
@@ -536,6 +811,17 @@ TRADUCTIONS = {
 		"{name}，開",
 		"{name}，關",
 		"已重新整理",
+		"Discord：列出訊息輸入框中的拼字錯誤",
+		"不在文字方塊中",
+		"Windows 拼字檢查程式無法使用",
+		"拼字錯誤：{words}",
+		"沒有拼字錯誤",
+		"沒有建議",
+		"略過(&I)",
+		"加入字典(&A)",
+		"Discord 功能表(&D)",
+		"已略過：{word}",
+		"已加入字典：{word}",
 	],
 	"vi": [
 		"Menu, hãy nhấn lại phím mũi tên",
@@ -556,6 +842,17 @@ TRADUCTIONS = {
 		"{name}, bật",
 		"{name}, tắt",
 		"Đã làm mới",
+		"Discord: liệt kê các lỗi chính tả của ô tin nhắn",
+		"Không ở trong ô văn bản",
+		"Trình kiểm tra chính tả của Windows không khả dụng",
+		"Lỗi chính tả: {words}",
+		"Không có lỗi chính tả",
+		"Không có gợi ý",
+		"&Bỏ qua",
+		"&Thêm vào từ điển",
+		"Menu &Discord",
+		"Đã bỏ qua: {word}",
+		"Đã thêm vào từ điển: {word}",
 	],
 	"th": [
 		"เมนู กดลูกศรอีกครั้ง",
@@ -576,6 +873,17 @@ TRADUCTIONS = {
 		"{name} เปิด",
 		"{name} ปิด",
 		"รีเฟรชแล้ว",
+		"Discord: แสดงรายการคำสะกดผิดของช่องข้อความ",
+		"ไม่ได้อยู่ในช่องข้อความ",
+		"ตัวตรวจการสะกดของ Windows ไม่พร้อมใช้งาน",
+		"คำสะกดผิด: {words}",
+		"ไม่มีคำสะกดผิด",
+		"ไม่มีคำแนะนำ",
+		"ข้าม (&I)",
+		"เพิ่มในพจนานุกรม (&A)",
+		"เมนู Discord (&D)",
+		"ข้ามแล้ว: {word}",
+		"เพิ่มในพจนานุกรมแล้ว: {word}",
 	],
 	"hi": [
 		"मेनू, तीर कुंजी फिर से दबाएँ",
@@ -596,6 +904,17 @@ TRADUCTIONS = {
 		"{name}, चालू",
 		"{name}, बंद",
 		"ताज़ा किया गया",
+		"Discord: संदेश फ़ील्ड की वर्तनी की त्रुटियों की सूची बनाएँ",
+		"टेक्स्ट फ़ील्ड में नहीं हैं",
+		"Windows वर्तनी जाँचक उपलब्ध नहीं है",
+		"वर्तनी की त्रुटियाँ: {words}",
+		"कोई वर्तनी त्रुटि नहीं",
+		"कोई सुझाव नहीं",
+		"अनदेखा करें (&I)",
+		"शब्दकोश में जोड़ें (&A)",
+		"Discord मेनू (&D)",
+		"अनदेखा किया: {word}",
+		"शब्दकोश में जोड़ा गया: {word}",
 	],
 	"id": [
 		"Menu, tekan panah lagi",
@@ -616,6 +935,17 @@ TRADUCTIONS = {
 		"{name}, aktif",
 		"{name}, nonaktif",
 		"Diperbarui",
+		"Discord: daftar kesalahan ejaan di kolom pesan",
+		"Tidak di kolom teks",
+		"Pemeriksa ejaan Windows tidak tersedia",
+		"Kesalahan ejaan: {words}",
+		"Tidak ada kesalahan ejaan",
+		"Tidak ada saran",
+		"&Abaikan",
+		"&Tambahkan ke kamus",
+		"Menu &Discord",
+		"Diabaikan: {word}",
+		"Ditambahkan ke kamus: {word}",
 	],
 }
 
@@ -627,6 +957,7 @@ DESCRIPTIONS = {
 - New app: the page follows Discord without delay, when you switch channels and when new messages arrive.
 - New app: the inbox, settings, Soundboard and screen share are dialogs with the same headings and regions as Discord in a web browser.
 - New app: microphone and sound are switches (X key), as in the older app; Ctrl+Shift+M and Ctrl+Shift+D say what changed. Applications key: the menu of the element you are on; the arrows no longer get stuck on menu checkboxes.
+- New app: spelling with the Windows spell checker, in your language (this app does not report errors to NVDA): a sound when you type a misspelled word, NVDA+alt+f lists the errors of the field, and the Applications key on a misspelled word offers corrections.
 - Older app: context menus (Applications key on a person, a channel or a message): each option is read in full, and an option that opens a submenu is announced as such.
 - Older app: user volume in a menu: left and right arrows adjust it, up and down arrows move to the other options.
 - Older app: if Discord drops the focus on the page while a menu is open, the focus goes back to the last option (NVDA+alt+m does it by hand).
@@ -640,6 +971,7 @@ DESCRIPTIONS = {
 - Nouvelle application : la page suit Discord sans attendre, au changement de salon et à l'arrivée de nouveaux messages.
 - Nouvelle application : la boîte de réception, les paramètres, la Soundboard et le partage d'écran sont des boîtes de dialogue avec les mêmes titres et régions que Discord dans un navigateur web.
 - Nouvelle application : micro et son sont des interrupteurs (touche X), comme dans l'ancienne ; Ctrl+Maj+M et Ctrl+Maj+D disent ce qui a changé. Touche Applications : le menu de l'élément où l'on se trouve ; les flèches ne restent plus bloquées sur les cases des menus.
+- Nouvelle application : orthographe avec le correcteur de Windows, dans votre langue (cette application ne signale pas les fautes à NVDA) : un son quand vous tapez un mot faux, NVDA+alt+f énumère les fautes de la zone, et la touche Applications sur un mot faux propose les corrections.
 - Ancienne application : menus contextuels (touche Applications sur une personne, un salon ou un message) : chaque option est lue en entier, et une option qui ouvre un sous-menu est annoncée comme telle.
 - Ancienne application : volume d'un utilisateur dans un menu : gauche et droite le règlent, haut et bas passent aux autres options.
 - Ancienne application : si Discord lâche le focus sur la page alors qu'un menu est ouvert, le focus revient sur la dernière option (NVDA+alt+m le fait à la main).
@@ -653,6 +985,7 @@ DESCRIPTIONS = {
 - Neue App: Die Seite folgt Discord ohne Verzögerung, beim Wechsel des Kanals und wenn neue Nachrichten eintreffen.
 - Neue App: Posteingang, Einstellungen, Soundboard und Bildschirmübertragung sind Dialoge mit denselben Überschriften und Bereichen wie Discord in einem Webbrowser.
 - Neue App: Mikrofon und Ton sind Schalter (Taste X), wie in der älteren App; Strg+Umschalt+M und Strg+Umschalt+D sagen, was sich geändert hat. Kontextmenütaste: das Menü des Elements, auf dem man steht; die Pfeiltasten bleiben nicht mehr an Menü-Kontrollkästchen hängen.
+- Neue App: Rechtschreibprüfung mit der Windows-Rechtschreibprüfung, in Ihrer Sprache (diese App meldet Fehler nicht an NVDA): ein Ton, wenn Sie ein falsch geschriebenes Wort tippen, NVDA+alt+f listet die Fehler des Feldes auf, und die Kontextmenütaste auf einem falsch geschriebenen Wort bietet Korrekturen an.
 - Ältere App: Kontextmenüs (Kontextmenütaste auf einer Person, einem Kanal oder einer Nachricht): jede Option wird vollständig vorgelesen, und eine Option, die ein Untermenü öffnet, wird als solche angesagt.
 - Ältere App: Benutzerlautstärke in einem Menü: Pfeil links und rechts stellen sie ein, Pfeil hoch und runter wechseln zu den anderen Optionen.
 - Ältere App: Wenn Discord den Fokus auf die Seite fallen lässt, während ein Menü offen ist, kehrt der Fokus zur letzten Option zurück (NVDA+Alt+M tut dies von Hand).
@@ -666,6 +999,7 @@ DESCRIPTIONS = {
 - Aplicación nueva: la página sigue a Discord sin esperar, al cambiar de canal y cuando llegan mensajes nuevos.
 - Aplicación nueva: la bandeja de entrada, los ajustes, la Soundboard y compartir pantalla son cuadros de diálogo con los mismos títulos y regiones que Discord en un navegador web.
 - Aplicación nueva: el micrófono y el sonido son interruptores (tecla X), como en la antigua; Ctrl+Mayús+M y Ctrl+Mayús+D dicen lo que ha cambiado. Tecla Aplicaciones: el menú del elemento en el que estás; las flechas ya no se quedan atascadas en las casillas de los menús.
+- Aplicación nueva: ortografía con el corrector de Windows, en tu idioma (esta aplicación no comunica los errores a NVDA): un sonido cuando escribes una palabra mal escrita, NVDA+alt+f enumera los errores del campo, y la tecla Aplicaciones sobre una palabra mal escrita ofrece correcciones.
 - Aplicación antigua: menús contextuales (tecla Aplicaciones sobre una persona, un canal o un mensaje): cada opción se lee completa, y una opción que abre un submenú se anuncia como tal.
 - Aplicación antigua: volumen de un usuario en un menú: las flechas izquierda y derecha lo ajustan, arriba y abajo pasan a las demás opciones.
 - Aplicación antigua: si Discord deja el foco en la página mientras un menú está abierto, el foco vuelve a la última opción (NVDA+alt+m lo hace a mano).
@@ -679,6 +1013,7 @@ DESCRIPTIONS = {
 - Aplicativo novo: a página acompanha o Discord sem demora, ao trocar de canal e quando chegam novas mensagens.
 - Aplicativo novo: a caixa de entrada, as configurações, o Soundboard e o compartilhamento de tela são caixas de diálogo com os mesmos títulos e regiões que o Discord em um navegador da web.
 - Aplicativo novo: o microfone e o som são interruptores (tecla X), como no antigo; Ctrl+Shift+M e Ctrl+Shift+D dizem o que mudou. Tecla Aplicações: o menu do elemento em que você está; as setas não ficam mais presas nas caixas de seleção dos menus.
+- Aplicativo novo: ortografia com o corretor ortográfico do Windows, no seu idioma (este aplicativo não informa os erros ao NVDA): um som quando você digita uma palavra errada, NVDA+alt+f lista os erros do campo, e a tecla Aplicações sobre uma palavra errada oferece correções.
 - Aplicativo antigo: menus de contexto (tecla Aplicações sobre uma pessoa, um canal ou uma mensagem): cada opção é lida por completo, e uma opção que abre um submenu é anunciada como tal.
 - Aplicativo antigo: volume de um usuário em um menu: as setas esquerda e direita o ajustam, para cima e para baixo passam às outras opções.
 - Aplicativo antigo: se o Discord largar o foco na página enquanto um menu está aberto, o foco volta à última opção (NVDA+alt+m faz isso manualmente).
@@ -692,6 +1027,7 @@ DESCRIPTIONS = {
 - App nuova: la pagina segue Discord senza attese, quando si cambia canale e quando arrivano nuovi messaggi.
 - App nuova: la posta in arrivo, le impostazioni, la Soundboard e la condivisione dello schermo sono finestre di dialogo con gli stessi titoli e le stesse regioni di Discord in un browser web.
 - App nuova: microfono e audio sono interruttori (tasto X), come nell'app vecchia; Ctrl+Maiusc+M e Ctrl+Maiusc+D dicono cosa è cambiato. Tasto Applicazioni: il menu dell'elemento su cui ci si trova; le frecce non restano più bloccate sulle caselle dei menu.
+- App nuova: ortografia con il controllo ortografico di Windows, nella tua lingua (questa app non segnala gli errori a NVDA): un suono quando scrivi una parola sbagliata, NVDA+alt+f elenca gli errori del campo, e il tasto Applicazioni su una parola sbagliata propone le correzioni.
 - App vecchia: menu contestuali (tasto Applicazioni su una persona, un canale o un messaggio): ogni opzione viene letta per intero, e un'opzione che apre un sottomenu viene annunciata come tale.
 - App vecchia: volume di un utente in un menu: le frecce sinistra e destra lo regolano, su e giù passano alle altre opzioni.
 - App vecchia: se Discord lascia il focus sulla pagina mentre un menu è aperto, il focus torna all'ultima opzione (NVDA+alt+m lo fa a mano).
@@ -705,6 +1041,7 @@ DESCRIPTIONS = {
 - Nieuwe app: de pagina volgt Discord zonder vertraging, bij het wisselen van kanaal en wanneer er nieuwe berichten binnenkomen.
 - Nieuwe app: het postvak, de instellingen, de Soundboard en scherm delen zijn dialoogvensters met dezelfde koppen en regio's als Discord in een webbrowser.
 - Nieuwe app: microfoon en geluid zijn schakelaars (toets X), zoals in de oudere app; Ctrl+Shift+M en Ctrl+Shift+D zeggen wat er veranderd is. Toepassingstoets: het menu van het element waarop u staat; de pijltjestoetsen blijven niet meer hangen op selectievakjes in menu's.
+- Nieuwe app: spelling met de spellingcontrole van Windows, in uw taal (deze app meldt fouten niet aan NVDA): een geluid wanneer u een verkeerd gespeld woord typt, NVDA+alt+f toont de fouten van het veld in een lijst, en de Toepassingstoets op een verkeerd gespeld woord biedt correcties aan.
 - Oudere app: contextmenu's (Toepassingstoets op een persoon, een kanaal of een bericht): elke optie wordt volledig voorgelezen, en een optie die een submenu opent wordt als zodanig gemeld.
 - Oudere app: gebruikersvolume in een menu: pijl links en rechts stellen het in, pijl omhoog en omlaag gaan naar de andere opties.
 - Oudere app: als Discord de focus op de pagina laat vallen terwijl een menu open is, gaat de focus terug naar de laatste optie (NVDA+alt+m doet dit met de hand).
@@ -718,6 +1055,7 @@ DESCRIPTIONS = {
 - Nowa aplikacja: strona nadąża za Discordem bez opóźnienia, przy zmianie kanału i gdy przychodzą nowe wiadomości.
 - Nowa aplikacja: skrzynka odbiorcza, ustawienia, Soundboard i udostępnianie ekranu są oknami dialogowymi z tymi samymi nagłówkami i regionami co Discord w przeglądarce internetowej.
 - Nowa aplikacja: mikrofon i dźwięk są przełącznikami (klawisz X), jak w starszej aplikacji; Ctrl+Shift+M i Ctrl+Shift+D mówią, co się zmieniło. Klawisz Aplikacje: menu elementu, na którym jesteś; strzałki nie zacinają się już na polach wyboru w menu.
+- Nowa aplikacja: pisownia z użyciem sprawdzania pisowni systemu Windows, w Twoim języku (ta aplikacja nie zgłasza błędów NVDA): dźwięk, gdy wpisujesz błędnie napisane słowo, NVDA+alt+f wyświetla listę błędów pola, a klawisz Aplikacje na błędnym słowie podpowiada poprawki.
 - Starsza aplikacja: menu kontekstowe (klawisz Aplikacje na osobie, kanale lub wiadomości): każda opcja jest czytana w całości, a opcja otwierająca podmenu jest tak oznajmiana.
 - Starsza aplikacja: głośność użytkownika w menu: strzałki w lewo i w prawo ją zmieniają, w górę i w dół przechodzą do innych opcji.
 - Starsza aplikacja: jeśli Discord upuści fokus na stronę, gdy menu jest otwarte, fokus wraca do ostatniej opcji (NVDA+alt+m robi to ręcznie).
@@ -731,6 +1069,7 @@ DESCRIPTIONS = {
 - Новое приложение: страница следует за Discord без задержки, при смене канала и при поступлении новых сообщений.
 - Новое приложение: входящие, настройки, Soundboard и демонстрация экрана являются диалогами с теми же заголовками и областями, что и Discord в веб-браузере.
 - Новое приложение: микрофон и звук являются переключателями (клавиша X), как в старом приложении; Ctrl+Shift+M и Ctrl+Shift+D сообщают, что изменилось. Клавиша Приложения: меню элемента, на котором вы находитесь; стрелки больше не застревают на флажках в меню.
+- Новое приложение: проверка орфографии средствами Windows, на вашем языке (это приложение не сообщает об ошибках NVDA): звук при вводе слова с ошибкой, NVDA+alt+f перечисляет ошибки поля, а клавиша Приложения на слове с ошибкой предлагает исправления.
 - Старое приложение: контекстные меню (клавиша Приложения на человеке, канале или сообщении): каждый пункт читается полностью, а пункт, открывающий подменю, объявляется как подменю.
 - Старое приложение: громкость пользователя в меню: стрелки влево и вправо её меняют, вверх и вниз переходят к другим пунктам.
 - Старое приложение: если Discord сбрасывает фокус на страницу, пока меню открыто, фокус возвращается на последний пункт (NVDA+alt+m делает это вручную).
@@ -744,6 +1083,7 @@ DESCRIPTIONS = {
 - Нова програма: сторінка йде за Discord без затримки, при зміні каналу та коли надходять нові повідомлення.
 - Нова програма: вхідні, налаштування, Soundboard і демонстрація екрана є діалогами з тими самими заголовками та областями, що й Discord у вебпереглядачі.
 - Нова програма: мікрофон і звук є перемикачами (клавіша X), як у старій програмі; Ctrl+Shift+M і Ctrl+Shift+D повідомляють, що змінилося. Клавіша Програми: меню елемента, на якому ви перебуваєте; стрілки більше не застрягають на прапорцях у меню.
+- Нова програма: перевірка правопису засобами Windows, вашою мовою (ця програма не повідомляє про помилки NVDA): звук, коли ви вводите слово з помилкою, NVDA+alt+f перелічує помилки поля, а клавіша Програми на слові з помилкою пропонує виправлення.
 - Стара програма: контекстні меню (клавіша Програми на людині, каналі чи повідомленні): кожен пункт читається повністю, а пункт, що відкриває підменю, оголошується як підменю.
 - Стара програма: гучність користувача в меню: стрілки вліво і вправо її змінюють, вгору і вниз переходять до інших пунктів.
 - Стара програма: якщо Discord скидає фокус на сторінку, поки меню відкрите, фокус повертається на останній пункт (NVDA+alt+m робить це вручну).
@@ -757,6 +1097,7 @@ DESCRIPTIONS = {
 - Yeni uygulama: sayfa, kanal değiştirdiğinizde ve yeni mesajlar geldiğinde Discord'u gecikmeden izler.
 - Yeni uygulama: gelen kutusu, ayarlar, Soundboard ve ekran paylaşımı, bir web tarayıcısındaki Discord ile aynı başlıklara ve bölgelere sahip iletişim kutularıdır.
 - Yeni uygulama: mikrofon ve ses, eski uygulamadaki gibi anahtarlardır (X tuşu); Ctrl+Shift+M ve Ctrl+Shift+D neyin değiştiğini söyler. Uygulama tuşu: üzerinde bulunduğunuz öğenin menüsü; oklar artık menülerdeki onay kutularında takılmaz.
+- Yeni uygulama: Windows yazım denetleyicisiyle yazım denetimi, kendi dilinizde (bu uygulama hataları NVDA'ya bildirmez): yanlış yazılmış bir sözcük yazdığınızda bir ses, NVDA+alt+f alandaki hataları listeler ve yanlış yazılmış bir sözcükte Uygulama tuşu düzeltmeler önerir.
 - Eski uygulama: bağlam menüleri (bir kişi, kanal veya mesaj üzerinde Uygulama tuşu): her seçenek tam olarak okunur ve alt menü açan bir seçenek bu şekilde bildirilir.
 - Eski uygulama: bir menüdeki kullanıcı ses düzeyi: sol ve sağ ok ayarlar, yukarı ve aşağı ok diğer seçeneklere geçer.
 - Eski uygulama: bir menü açıkken Discord odağı sayfaya bırakırsa, odak son seçeneğe döner (NVDA+alt+m bunu elle yapar).
@@ -770,6 +1111,7 @@ DESCRIPTIONS = {
 - Nová aplikace: stránka sleduje Discord bez zpoždění, při změně kanálu i při příchodu nových zpráv.
 - Nová aplikace: doručená pošta, nastavení, Soundboard a sdílení obrazovky jsou dialogová okna se stejnými nadpisy a oblastmi jako Discord ve webovém prohlížeči.
 - Nová aplikace: mikrofon a zvuk jsou přepínače (klávesa X), jako ve staré aplikaci; Ctrl+Shift+M a Ctrl+Shift+D řeknou, co se změnilo. Klávesa Aplikace: nabídka prvku, na kterém jste; šipky už neváznou na zaškrtávacích polích v nabídkách.
+- Nová aplikace: pravopis pomocí kontroly pravopisu systému Windows, ve vašem jazyce (tato aplikace chyby NVDA neohlašuje): zvuk, když napíšete slovo s chybou, NVDA+alt+f vypíše chyby pole a klávesa Aplikace na slově s chybou nabídne opravy.
 - Stará aplikace: místní nabídky (klávesa Aplikace na osobě, kanálu nebo zprávě): každá položka se přečte celá a položka, která otevírá podnabídku, je tak ohlášena.
 - Stará aplikace: hlasitost uživatele v nabídce: šipky vlevo a vpravo ji nastavují, nahoru a dolů přecházejí na další položky.
 - Stará aplikace: pokud Discord pustí fokus na stránku, zatímco je nabídka otevřená, fokus se vrátí na poslední položku (NVDA+alt+m to udělá ručně).
@@ -783,6 +1125,7 @@ DESCRIPTIONS = {
 - Új alkalmazás: az oldal késlekedés nélkül követi a Discordot, csatornaváltáskor és új üzenetek érkezésekor.
 - Új alkalmazás: a beérkezett üzenetek, a beállítások, a Soundboard és a képernyőmegosztás párbeszédablakok, ugyanazokkal a címsorokkal és régiókkal, mint a Discord egy webböngészőben.
 - Új alkalmazás: a mikrofon és a hang kapcsolók (X billentyű), mint a régi alkalmazásban; a Ctrl+Shift+M és a Ctrl+Shift+D megmondja, mi változott. Alkalmazás billentyű: annak az elemnek a menüje, amelyiken áll; a nyilak már nem akadnak el a menük jelölőnégyzetein.
+- Új alkalmazás: helyesírás-ellenőrzés a Windows helyesírás-ellenőrzőjével, az Ön nyelvén (ez az alkalmazás nem jelzi a hibákat az NVDA-nak): hang, ha hibásan írt szót gépel, az NVDA+alt+f felsorolja a mező hibáit, a hibás szón az Alkalmazás billentyű pedig javításokat kínál.
 - Régi alkalmazás: helyi menük (Alkalmazás billentyű egy személyen, csatornán vagy üzeneten): minden menüpont teljesen felolvasásra kerül, az almenüt nyitó menüpont pedig almenüként jelenik meg.
 - Régi alkalmazás: felhasználó hangereje egy menüben: a bal és jobb nyíl állítja, a fel és le nyíl a többi menüpontra lép.
 - Régi alkalmazás: ha a Discord a lapra ejti a fókuszt, miközben egy menü nyitva van, a fókusz visszatér az utolsó menüpontra (NVDA+alt+m kézzel teszi ezt).
@@ -796,6 +1139,7 @@ DESCRIPTIONS = {
 - Aplicația nouă: pagina urmărește Discord fără întârziere, la schimbarea canalului și la sosirea mesajelor noi.
 - Aplicația nouă: căsuța de primire, setările, Soundboard și partajarea ecranului sunt casete de dialog cu aceleași titluri și regiuni ca Discord într-un browser web.
 - Aplicația nouă: microfonul și sunetul sunt comutatoare (tasta X), ca în aplicația veche; Ctrl+Shift+M și Ctrl+Shift+D spun ce s-a schimbat. Tasta Aplicații: meniul elementului pe care vă aflați; săgețile nu mai rămân blocate pe casetele de selectare din meniuri.
+- Aplicația nouă: ortografie cu verificatorul ortografic Windows, în limba dvs. (această aplicație nu raportează greșelile către NVDA): un sunet când tastați un cuvânt greșit, NVDA+alt+f listează greșelile câmpului, iar tasta Aplicații pe un cuvânt greșit oferă corecturi.
 - Aplicația veche: meniuri contextuale (tasta Aplicații pe o persoană, un canal sau un mesaj): fiecare opțiune este citită complet, iar o opțiune care deschide un submeniu este anunțată ca atare.
 - Aplicația veche: volumul unui utilizator într-un meniu: săgețile stânga și dreapta îl reglează, sus și jos trec la celelalte opțiuni.
 - Aplicația veche: dacă Discord lasă focusul pe pagină cât timp un meniu este deschis, focusul revine la ultima opțiune (NVDA+alt+m face asta manual).
@@ -809,6 +1153,7 @@ DESCRIPTIONS = {
 - Uusi sovellus: sivu seuraa Discordia viiveettä, kanavaa vaihdettaessa ja uusien viestien saapuessa.
 - Uusi sovellus: saapuneet, asetukset, Soundboard ja näytön jako ovat valintaikkunoita, joissa on samat otsikot ja alueet kuin Discordissa verkkoselaimessa.
 - Uusi sovellus: mikrofoni ja ääni ovat kytkimiä (X-näppäin), kuten vanhassa sovelluksessa; Ctrl+Vaihto+M ja Ctrl+Vaihto+D kertovat, mikä muuttui. Sovellusnäppäin: sen elementin valikko, jonka kohdalla olet; nuolet eivät enää jää jumiin valikoiden valintaruutuihin.
+- Uusi sovellus: oikoluku Windowsin oikolukuohjelmalla, omalla kielelläsi (tämä sovellus ei ilmoita virheitä NVDA:lle): ääni, kun kirjoitat väärin kirjoitetun sanan, NVDA+alt+f luettelee kentän virheet, ja Sovellusnäppäin väärin kirjoitetun sanan kohdalla ehdottaa korjauksia.
 - Vanha sovellus: pikavalikot (Sovellusnäppäin henkilön, kanavan tai viestin kohdalla): jokainen vaihtoehto luetaan kokonaan, ja alivalikon avaava vaihtoehto ilmoitetaan alivalikkona.
 - Vanha sovellus: käyttäjän äänenvoimakkuus valikossa: vasen ja oikea nuoli säätävät sitä, ylä- ja alanuoli siirtyvät muihin vaihtoehtoihin.
 - Vanha sovellus: jos Discord pudottaa kohdistuksen sivulle valikon ollessa auki, kohdistus palaa viimeiseen vaihtoehtoon (NVDA+alt+m tekee sen käsin).
@@ -822,6 +1167,7 @@ DESCRIPTIONS = {
 - Nya appen: sidan följer Discord utan fördröjning, när du byter kanal och när nya meddelanden kommer.
 - Nya appen: inkorgen, inställningarna, Soundboard och skärmdelning är dialogrutor med samma rubriker och regioner som Discord i en webbläsare.
 - Nya appen: mikrofon och ljud är omkopplare (tangent X), som i den äldre appen; Ctrl+Skift+M och Ctrl+Skift+D säger vad som ändrats. Programtangenten: menyn för elementet du står på; pilarna fastnar inte längre på kryssrutorna i menyerna.
+- Nya appen: stavning med Windows stavningskontroll, på ditt språk (den här appen rapporterar inte fel till NVDA): ett ljud när du skriver ett felstavat ord, NVDA+alt+f listar fältets fel, och Programtangenten på ett felstavat ord erbjuder rättelser.
 - Äldre appen: snabbmenyer (Programtangenten på en person, en kanal eller ett meddelande): varje alternativ läses i sin helhet, och ett alternativ som öppnar en undermeny meddelas som sådant.
 - Äldre appen: användarvolym i en meny: vänster- och högerpil justerar den, upp- och nedpil går till de andra alternativen.
 - Äldre appen: om Discord släpper fokus på sidan medan en meny är öppen, går fokus tillbaka till det senaste alternativet (NVDA+alt+m gör det för hand).
@@ -835,6 +1181,7 @@ DESCRIPTIONS = {
 - Ny app: siden følger Discord uden forsinkelse, når du skifter kanal, og når nye beskeder kommer.
 - Ny app: indbakken, indstillingerne, Soundboard og skærmdeling er dialogbokse med de samme overskrifter og områder som Discord i en webbrowser.
 - Ny app: mikrofon og lyd er kontakter (tasten X), som i den ældre app; Ctrl+Skift+M og Ctrl+Skift+D siger, hvad der er ændret. Programtasten: menuen for det element, du står på; pilene hænger ikke længere fast på afkrydsningsfelterne i menuerne.
+- Ny app: stavning med Windows' stavekontrol, på dit sprog (denne app melder ikke fejl til NVDA): en lyd, når du skriver et forkert stavet ord, NVDA+alt+f viser feltets fejl på en liste, og Programtasten på et forkert stavet ord tilbyder rettelser.
 - Ældre app: genvejsmenuer (Programtasten på en person, en kanal eller en besked): hver indstilling læses helt, og en indstilling, der åbner en undermenu, annonceres som sådan.
 - Ældre app: brugerlydstyrke i en menu: venstre og højre pil justerer den, op og ned pil går til de andre indstillinger.
 - Ældre app: hvis Discord taber fokus på siden, mens en menu er åben, går fokus tilbage til den sidste indstilling (NVDA+alt+m gør det manuelt).
@@ -848,6 +1195,7 @@ DESCRIPTIONS = {
 - Ny app: siden følger Discord uten forsinkelse, når du bytter kanal og når nye meldinger kommer.
 - Ny app: innboksen, innstillingene, Soundboard og skjermdeling er dialogbokser med de samme overskriftene og områdene som Discord i en nettleser.
 - Ny app: mikrofon og lyd er brytere (tasten X), som i den eldre appen; Ctrl+Skift+M og Ctrl+Skift+D sier hva som er endret. Programtasten: menyen til elementet du står på; pilene setter seg ikke lenger fast på avmerkingsboksene i menyene.
+- Ny app: staving med Windows' stavekontroll, på ditt språk (denne appen melder ikke feil til NVDA): en lyd når du skriver et feilstavet ord, NVDA+alt+f viser feltets feil i en liste, og Programtasten på et feilstavet ord tilbyr rettinger.
 - Eldre app: hurtigmenyer (Programtasten på en person, en kanal eller en melding): hvert valg leses i sin helhet, og et valg som åpner en undermeny annonseres som det.
 - Eldre app: brukervolum i en meny: venstre og høyre pil justerer det, opp og ned pil går til de andre valgene.
 - Eldre app: hvis Discord slipper fokus på siden mens en meny er åpen, går fokus tilbake til det siste valget (NVDA+alt+m gjør det for hånd).
@@ -861,6 +1209,7 @@ DESCRIPTIONS = {
 - Nova aplikacija: stranica prati Discord bez odgode, pri promjeni kanala i kad stignu nove poruke.
 - Nova aplikacija: pristigla pošta, postavke, Soundboard i dijeljenje zaslona dijaloški su okviri s istim naslovima i regijama kao Discord u web-pregledniku.
 - Nova aplikacija: mikrofon i zvuk su prekidači (tipka X), kao u starijoj aplikaciji; Ctrl+Shift+M i Ctrl+Shift+D govore što se promijenilo. Tipka Aplikacije: izbornik elementa na kojem se nalazite; strelice se više ne zaglavljuju na potvrdnim okvirima u izbornicima.
+- Nova aplikacija: pravopis uz Windowsovu provjeru pravopisa, na vašem jeziku (ova aplikacija ne prijavljuje pogreške NVDA-u): zvuk kad upišete pogrešno napisanu riječ, NVDA+alt+f navodi pogreške polja, a tipka Aplikacije na pogrešno napisanoj riječi nudi ispravke.
 - Starija aplikacija: kontekstni izbornici (tipka Aplikacije na osobi, kanalu ili poruci): svaka se opcija čita u cijelosti, a opcija koja otvara podizbornik najavljuje se kao takva.
 - Starija aplikacija: glasnoća korisnika u izborniku: strelice lijevo i desno je podešavaju, gore i dolje prelaze na druge opcije.
 - Starija aplikacija: ako Discord ispusti fokus na stranicu dok je izbornik otvoren, fokus se vraća na posljednju opciju (NVDA+alt+m to radi ručno).
@@ -874,6 +1223,7 @@ DESCRIPTIONS = {
 - Nauja programa: puslapis seka Discord be uždelsimo, keičiant kanalą ir gavus naujų žinučių.
 - Nauja programa: gautieji, nustatymai, Soundboard ir ekrano bendrinimas yra dialogo langai su tomis pačiomis antraštėmis ir sritimis kaip Discord interneto naršyklėje.
 - Nauja programa: mikrofonas ir garsas yra jungikliai (klavišas X), kaip senesnėje programoje; Ctrl+Shift+M ir Ctrl+Shift+D pasako, kas pasikeitė. Programų klavišas: elemento, kuriame esate, meniu; rodyklės nebstrigsta ties meniu žymės langeliais.
+- Nauja programa: rašyba su Windows rašybos tikrintuvu, jūsų kalba (ši programa apie klaidas NVDA nepraneša): garsas, kai įvedate neteisingai parašytą žodį, NVDA+alt+f išvardija lauko klaidas, o Programų klavišas ant neteisingai parašyto žodžio siūlo taisymus.
 - Senesnė programa: kontekstiniai meniu (Programų klavišas ant asmens, kanalo ar žinutės): kiekviena parinktis perskaitoma visa, o parinktis, atverianti pomeniu, taip ir pranešama.
 - Senesnė programa: naudotojo garsumas meniu: rodyklės kairėn ir dešinėn jį reguliuoja, aukštyn ir žemyn pereina prie kitų parinkčių.
 - Senesnė programa: jei Discord numeta židinį ant puslapio, kol meniu atvertas, židinys grįžta į paskutinę parinktį (NVDA+alt+m tai padaro rankiniu būdu).
@@ -887,6 +1237,7 @@ DESCRIPTIONS = {
 - Νέα εφαρμογή: η σελίδα ακολουθεί το Discord χωρίς καθυστέρηση, όταν αλλάζετε κανάλι και όταν φτάνουν νέα μηνύματα.
 - Νέα εφαρμογή: τα εισερχόμενα, οι ρυθμίσεις, το Soundboard και η κοινή χρήση οθόνης είναι παράθυρα διαλόγου με τις ίδιες επικεφαλίδες και περιοχές με το Discord σε ένα πρόγραμμα περιήγησης.
 - Νέα εφαρμογή: το μικρόφωνο και ο ήχος είναι διακόπτες (πλήκτρο X), όπως στην παλιά εφαρμογή· το Ctrl+Shift+M και το Ctrl+Shift+D λένε τι άλλαξε. Πλήκτρο Εφαρμογών: το μενού του στοιχείου όπου βρίσκεστε· τα βέλη δεν κολλούν πια στα πλαίσια ελέγχου των μενού.
+- Νέα εφαρμογή: ορθογραφία με τον ορθογραφικό έλεγχο των Windows, στη γλώσσα σας (αυτή η εφαρμογή δεν αναφέρει τα λάθη στο NVDA): ένας ήχος όταν πληκτρολογείτε μια λέξη με λάθος, το NVDA+alt+f απαριθμεί τα λάθη του πεδίου, και το πλήκτρο Εφαρμογών σε μια λέξη με λάθος προτείνει διορθώσεις.
 - Παλιά εφαρμογή: μενού περιβάλλοντος (πλήκτρο Εφαρμογών σε ένα άτομο, ένα κανάλι ή ένα μήνυμα): κάθε επιλογή διαβάζεται ολόκληρη, και μια επιλογή που ανοίγει υπομενού ανακοινώνεται ως τέτοια.
 - Παλιά εφαρμογή: ένταση χρήστη σε μενού: τα βέλη αριστερά και δεξιά τη ρυθμίζουν, πάνω και κάτω πηγαίνουν στις άλλες επιλογές.
 - Παλιά εφαρμογή: αν το Discord αφήσει την εστίαση στη σελίδα ενώ ένα μενού είναι ανοιχτό, η εστίαση επιστρέφει στην τελευταία επιλογή (το NVDA+alt+m το κάνει χειροκίνητα).
@@ -900,6 +1251,7 @@ DESCRIPTIONS = {
 - Ново приложение: страницата следва Discord без забавяне, при смяна на канала и при пристигане на нови съобщения.
 - Ново приложение: входящите, настройките, Soundboard и споделянето на екрана са диалогови прозорци със същите заглавия и региони като Discord в уеб браузър.
 - Ново приложение: микрофонът и звукът са превключватели (клавиш X), както в старото приложение; Ctrl+Shift+M и Ctrl+Shift+D казват какво се е променило. Клавиш Приложения: менюто на елемента, на който се намирате; стрелките вече не заседават върху квадратчетата в менютата.
+- Ново приложение: правопис с проверката на правописа на Windows, на вашия език (това приложение не съобщава грешките на NVDA): звук, когато въведете дума с грешка, NVDA+alt+f изброява грешките в полето, а клавишът Приложения върху дума с грешка предлага поправки.
 - Старо приложение: контекстни менюта (клавиш Приложения върху човек, канал или съобщение): всяка опция се прочита изцяло, а опция, която отваря подменю, се обявява като такава.
 - Старо приложение: сила на звука на потребител в меню: стрелките наляво и надясно я настройват, нагоре и надолу преминават към другите опции.
 - Старо приложение: ако Discord изпусне фокуса върху страницата, докато меню е отворено, фокусът се връща на последната опция (NVDA+alt+m го прави ръчно).
@@ -913,6 +1265,7 @@ DESCRIPTIONS = {
 - 新しいアプリ: ページは、チャンネルを切り替えたときや新しいメッセージが届いたときに、遅れずに Discord に追従します。
 - 新しいアプリ: 受信トレイ、設定、Soundboard、画面共有は、Web ブラウザーの Discord と同じ見出しとリージョンを持つダイアログです。
 - 新しいアプリ: マイクと音声は従来のアプリと同じくスイッチ (X キー) で、Ctrl+Shift+M と Ctrl+Shift+D で変更内容を読み上げます。アプリケーションキー: いま選んでいる要素のメニュー。矢印キーがメニューのチェックボックスで止まることはなくなりました。
+- 新しいアプリ: Windows のスペルチェックによるスペル確認、お使いの言語で (このアプリは誤りを NVDA に通知しません): 綴りの誤った単語を入力すると音が鳴り、NVDA+alt+f で入力欄の誤りを一覧表示し、綴りの誤った単語の上でアプリケーションキーを押すと修正候補を表示します。
 - 従来のアプリ: コンテキストメニュー (人、チャンネル、メッセージの上でアプリケーションキー): 各項目を最後まで読み上げ、サブメニューを開く項目はサブメニューとして伝えます。
 - 従来のアプリ: メニュー内のユーザー音量: 左右の矢印で調整し、上下の矢印でほかの項目に移動します。
 - 従来のアプリ: メニューが開いたまま Discord がフォーカスをページに落とした場合、フォーカスは最後の項目に戻ります (NVDA+alt+m で手動でも戻せます)。
@@ -926,6 +1279,7 @@ DESCRIPTIONS = {
 - 새 앱: 채널을 바꿀 때와 새 메시지가 올 때, 페이지가 지연 없이 Discord를 따라갑니다.
 - 새 앱: 받은 편지함, 설정, Soundboard, 화면 공유는 웹 브라우저의 Discord와 같은 제목과 영역을 가진 대화 상자입니다.
 - 새 앱: 마이크와 소리는 이전 앱처럼 스위치 (X 키)이며, Ctrl+Shift+M과 Ctrl+Shift+D가 바뀐 내용을 알려 줍니다. 애플리케이션 키: 현재 위치한 요소의 메뉴. 화살표 키가 메뉴의 확인란에서 멈추는 일이 더 이상 없습니다.
+- 새 앱: Windows 맞춤법 검사기로 사용자의 언어에서 맞춤법 확인 (이 앱은 오류를 NVDA에 알리지 않습니다): 철자가 틀린 단어를 입력하면 소리가 나고, NVDA+alt+f는 입력란의 오류를 목록으로 보여 주며, 철자가 틀린 단어에서 애플리케이션 키를 누르면 수정 제안을 보여 줍니다.
 - 이전 앱: 컨텍스트 메뉴 (사람, 채널 또는 메시지에서 애플리케이션 키): 각 항목을 끝까지 읽고, 하위 메뉴를 여는 항목은 하위 메뉴로 알립니다.
 - 이전 앱: 메뉴의 사용자 볼륨: 왼쪽과 오른쪽 화살표로 조절하고, 위와 아래 화살표로 다른 항목으로 이동합니다.
 - 이전 앱: 메뉴가 열린 상태에서 Discord가 포커스를 페이지로 놓치면, 포커스가 마지막 항목으로 돌아갑니다 (NVDA+alt+m으로 직접 할 수도 있습니다).
@@ -939,6 +1293,7 @@ DESCRIPTIONS = {
 - 新应用：切换频道和收到新消息时，页面会立即跟随 Discord。
 - 新应用：收件箱、设置、Soundboard 和屏幕共享都是对话框，标题和区域与网页浏览器中的 Discord 相同。
 - 新应用：麦克风和声音与旧应用一样是开关（X 键）；Ctrl+Shift+M 和 Ctrl+Shift+D 会说明发生了什么变化。应用程序键：所在元素的菜单；方向键不再卡在菜单的复选框上。
+- 新应用：使用 Windows 拼写检查器检查您所用语言的拼写（此应用不会向 NVDA 报告错误）：输入拼错的单词时会有提示音，NVDA+alt+f 列出输入框中的错误，在拼错的单词上按应用程序键会提供更正建议。
 - 旧应用：上下文菜单（在用户、频道或消息上按应用程序键）：完整朗读每个选项，打开子菜单的选项会报告为子菜单。
 - 旧应用：菜单中的用户音量：左右方向键调节音量，上下方向键移到其他选项。
 - 旧应用：如果菜单打开时 Discord 把焦点丢到页面上，焦点会回到最后一个选项（也可用 NVDA+alt+m 手动返回）。
@@ -952,6 +1307,7 @@ DESCRIPTIONS = {
 - 新應用程式：切換頻道和收到新訊息時，頁面會立即跟隨 Discord。
 - 新應用程式：收件匣、設定、Soundboard 和螢幕分享都是對話方塊，標題和區域與網頁瀏覽器中的 Discord 相同。
 - 新應用程式：麥克風和聲音與舊應用程式一樣是開關（X 鍵）；Ctrl+Shift+M 和 Ctrl+Shift+D 會說明發生了什麼變化。應用程式鍵：所在元素的功能表；方向鍵不再卡在功能表的核取方塊上。
+- 新應用程式：使用 Windows 拼字檢查程式檢查您所用語言的拼字（此應用程式不會向 NVDA 回報錯誤）：輸入拼錯的單字時會有提示音，NVDA+alt+f 列出輸入框中的錯誤，在拼錯的單字上按應用程式鍵會提供更正建議。
 - 舊應用程式：快顯功能表（在使用者、頻道或訊息上按應用程式鍵）：完整讀出每個選項，開啟子選單的選項會報讀為子選單。
 - 舊應用程式：功能表中的使用者音量：左右方向鍵調整音量，上下方向鍵移到其他選項。
 - 舊應用程式：如果功能表開啟時 Discord 把焦點丟到頁面上，焦點會回到最後一個選項（也可用 NVDA+alt+m 手動返回）。
@@ -965,6 +1321,7 @@ DESCRIPTIONS = {
 - Ứng dụng mới: trang theo kịp Discord không chậm trễ, khi bạn đổi kênh và khi có tin nhắn mới.
 - Ứng dụng mới: hộp thư đến, cài đặt, Soundboard và chia sẻ màn hình là các hộp thoại có cùng tiêu đề và vùng như Discord trong trình duyệt web.
 - Ứng dụng mới: micro và âm thanh là các công tắc (phím X), như trong ứng dụng cũ; Ctrl+Shift+M và Ctrl+Shift+D cho biết điều gì đã thay đổi. Phím Ứng dụng: menu của phần tử bạn đang đứng; các mũi tên không còn bị kẹt ở các hộp kiểm trong menu.
+- Ứng dụng mới: chính tả bằng trình kiểm tra chính tả của Windows, theo ngôn ngữ của bạn (ứng dụng này không báo lỗi cho NVDA): có âm thanh khi bạn gõ một từ sai chính tả, NVDA+alt+f liệt kê các lỗi của ô, và phím Ứng dụng trên một từ sai chính tả sẽ đề xuất cách sửa.
 - Ứng dụng cũ: menu ngữ cảnh (phím Ứng dụng trên một người, một kênh hoặc một tin nhắn): mỗi tùy chọn được đọc đầy đủ, và tùy chọn mở menu con được thông báo là menu con.
 - Ứng dụng cũ: âm lượng người dùng trong menu: mũi tên trái và phải điều chỉnh, mũi tên lên và xuống chuyển sang các tùy chọn khác.
 - Ứng dụng cũ: nếu Discord thả tiêu điểm vào trang khi menu đang mở, tiêu điểm sẽ quay lại tùy chọn cuối cùng (NVDA+alt+m làm việc này thủ công).
@@ -978,6 +1335,7 @@ DESCRIPTIONS = {
 - แอปใหม่: หน้าจะติดตาม Discord โดยไม่ล่าช้า เมื่อเปลี่ยนช่องและเมื่อมีข้อความใหม่เข้ามา
 - แอปใหม่: กล่องจดหมายเข้า การตั้งค่า Soundboard และการแชร์หน้าจอเป็นกล่องโต้ตอบที่มีหัวเรื่องและภูมิภาคเหมือนกับ Discord ในเว็บเบราว์เซอร์
 - แอปใหม่: ไมโครโฟนและเสียงเป็นสวิตช์ (ปุ่ม X) เหมือนในแอปเก่า Ctrl+Shift+M และ Ctrl+Shift+D บอกว่าอะไรเปลี่ยนไป ปุ่มแอปพลิเคชัน: เมนูขององค์ประกอบที่คุณอยู่ ลูกศรจะไม่ติดอยู่ที่ช่องทำเครื่องหมายในเมนูอีกต่อไป
+- แอปใหม่: การสะกดด้วยตัวตรวจการสะกดของ Windows ในภาษาของคุณ (แอปนี้ไม่รายงานข้อผิดพลาดให้ NVDA): มีเสียงเมื่อคุณพิมพ์คำที่สะกดผิด NVDA+alt+f แสดงรายการข้อผิดพลาดของช่อง และปุ่มแอปพลิเคชันบนคำที่สะกดผิดจะเสนอการแก้ไข
 - แอปเก่า: เมนูบริบท (ปุ่มแอปพลิเคชันบนบุคคล ช่อง หรือข้อความ): อ่านแต่ละตัวเลือกครบถ้วน และตัวเลือกที่เปิดเมนูย่อยจะแจ้งว่าเป็นเมนูย่อย
 - แอปเก่า: ระดับเสียงของผู้ใช้ในเมนู: ลูกศรซ้ายและขวาใช้ปรับ ลูกศรขึ้นและลงใช้ไปยังตัวเลือกอื่น
 - แอปเก่า: หาก Discord ทิ้งโฟกัสไว้ที่หน้าเว็บขณะที่เมนูยังเปิดอยู่ โฟกัสจะกลับไปที่ตัวเลือกล่าสุด (NVDA+alt+m ทำได้ด้วยตนเอง)
@@ -991,6 +1349,7 @@ DESCRIPTIONS = {
 - नया ऐप: चैनल बदलने पर और नए संदेश आने पर, पेज बिना देरी के Discord के साथ चलता है।
 - नया ऐप: इनबॉक्स, सेटिंग, Soundboard और स्क्रीन साझा करना ऐसे संवाद हैं जिनके शीर्षक और क्षेत्र वेब ब्राउज़र में Discord जैसे ही हैं।
 - नया ऐप: माइक्रोफ़ोन और ध्वनि पुराने ऐप की तरह स्विच हैं (X कुंजी); Ctrl+Shift+M और Ctrl+Shift+D बताते हैं कि क्या बदला। एप्लिकेशन कुंजी: जिस तत्व पर आप हैं उसका मेनू; तीर अब मेनू के चेकबॉक्स पर अटकते नहीं।
+- नया ऐप: Windows वर्तनी जाँचक से आपकी भाषा में वर्तनी की जाँच (यह ऐप त्रुटियाँ NVDA को नहीं बताता): गलत वर्तनी वाला शब्द टाइप करने पर एक ध्वनि, NVDA+alt+f फ़ील्ड की त्रुटियों की सूची बनाता है, और गलत वर्तनी वाले शब्द पर एप्लिकेशन कुंजी सुधार सुझाती है।
 - पुराना ऐप: संदर्भ मेनू (किसी व्यक्ति, चैनल या संदेश पर एप्लिकेशन कुंजी): हर विकल्प पूरा पढ़ा जाता है, और उप-मेनू खोलने वाला विकल्प उप-मेनू के रूप में बताया जाता है।
 - पुराना ऐप: मेनू में उपयोगकर्ता की आवाज़: बाएँ और दाएँ तीर उसे बदलते हैं, ऊपर और नीचे तीर दूसरे विकल्पों पर जाते हैं।
 - पुराना ऐप: अगर मेनू खुला रहते Discord फ़ोकस को पेज पर छोड़ देता है, तो फ़ोकस अंतिम विकल्प पर लौट आता है (NVDA+alt+m यह हाथ से करता है)।
@@ -1004,6 +1363,7 @@ DESCRIPTIONS = {
 - Aplikasi baru: halaman mengikuti Discord tanpa jeda, saat berpindah saluran dan saat pesan baru masuk.
 - Aplikasi baru: kotak masuk, pengaturan, Soundboard, dan berbagi layar adalah dialog dengan judul dan wilayah yang sama seperti Discord di peramban web.
 - Aplikasi baru: mikrofon dan suara adalah sakelar (tombol X), seperti di aplikasi lama; Ctrl+Shift+M dan Ctrl+Shift+D menyebutkan apa yang berubah. Tombol Aplikasi: menu elemen tempat Anda berada; panah tidak lagi tersangkut di kotak centang menu.
+- Aplikasi baru: ejaan dengan pemeriksa ejaan Windows, dalam bahasa Anda (aplikasi ini tidak melaporkan kesalahan ke NVDA): terdengar suara saat Anda mengetik kata yang salah eja, NVDA+alt+f mendaftar kesalahan di kolom, dan tombol Aplikasi pada kata yang salah eja menawarkan perbaikan.
 - Aplikasi lama: menu konteks (tombol Aplikasi pada orang, saluran, atau pesan): setiap opsi dibaca lengkap, dan opsi yang membuka submenu diumumkan sebagai submenu.
 - Aplikasi lama: volume pengguna di menu: panah kiri dan kanan mengaturnya, panah atas dan bawah berpindah ke opsi lain.
 - Aplikasi lama: jika Discord menjatuhkan fokus ke halaman saat menu terbuka, fokus kembali ke opsi terakhir (NVDA+alt+m melakukannya secara manual).
@@ -1124,7 +1484,7 @@ def verifier():
 	for langue, texte in DESCRIPTIONS.items():
 		if len(texte.split("\n")) != len(modele):
 			erreurs.append("%s : la description n'a pas %d lignes" % (langue, len(modele)))
-		for repere in ("NVDA+alt+m", "NVDA+alt+r", "NVDA+F7", "Phoenix", "Rust", "7", "GitHub", "Discord Message Hotkeys"):
+		for repere in ("NVDA+alt+m", "NVDA+alt+r", "NVDA+F7", "Phoenix", "Rust", "7", "GitHub", "Discord Message Hotkeys", "NVDA+alt+f"):
 			if repere.lower() not in texte.lower():
 				erreurs.append("%s : %r manque dans la description" % (langue, repere))
 	for langue, textes in TRADUCTIONS.items():
@@ -1136,6 +1496,11 @@ def verifier():
 				erreurs.append("%s : variables différentes dans %r" % (langue, traduction))
 			if source.count("&") != traduction.count("&"):
 				erreurs.append("%s : lettre de raccourci (&) manquante dans %r" % (langue, traduction))
+		# Les trois choix du menu des corrections : une lettre de raccourci chacun.
+		menu = [textes[PHRASES.index(p)] for p in ("&Ignore", "&Add to dictionary", "&Discord menu")]
+		lettresMenu = [t[t.index("&") + 1].lower() for t in menu if "&" in t]
+		if len(set(lettresMenu)) != len(lettresMenu):
+			erreurs.append("%s : deux choix du menu des corrections ont la même lettre" % langue)
 		lettres = [t[t.index("&") + 1].lower() for t in BOUTONS[langue]]
 		if len(set(lettres)) != len(lettres):
 			erreurs.append("%s : deux boutons ont la même lettre de raccourci" % langue)

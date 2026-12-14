@@ -61,6 +61,39 @@ msgstr "{name}, pois"
 msgid "Refreshed"
 msgstr "Päivitetty"
 
+msgid "Discord: list the spelling errors of the message field"
+msgstr "Discord: luettele viestikentän kirjoitusvirheet"
+
+msgid "Not in a text field"
+msgstr "Ei tekstikentässä"
+
+msgid "Windows spell checker unavailable"
+msgstr "Windowsin oikoluku ei ole käytettävissä"
+
+msgid "Spelling errors: {words}"
+msgstr "Kirjoitusvirheet: {words}"
+
+msgid "No spelling errors"
+msgstr "Ei kirjoitusvirheitä"
+
+msgid "No suggestions"
+msgstr "Ei ehdotuksia"
+
+msgid "&Ignore"
+msgstr "&Ohita"
+
+msgid "&Add to dictionary"
+msgstr "&Lisää sanakirjaan"
+
+msgid "&Discord menu"
+msgstr "&Discord-valikko"
+
+msgid "Ignored: {word}"
+msgstr "Ohitettu: {word}"
+
+msgid "Added to dictionary: {word}"
+msgstr "Lisätty sanakirjaan: {word}"
+
 msgid "&Install now"
 msgstr "&Asenna nyt"
 

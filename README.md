@@ -27,6 +27,11 @@ The add-on builds one, modelled on Discord in a web browser (same headings, regi
 - Applications key (and Shift+F10): the menu of the element you are on (the new app opens the menu of the
   element under the mouse). In menus, the arrows no longer get stuck on checkboxes; left arrow in a submenu goes
   back to the option that opened it.
+- Spelling: the new app does not tell NVDA which words are misspelled, so the add-on uses the Windows spell
+  checker (the one Edge and Word use), in your NVDA language, or your Windows language if NVDA's has no
+  dictionary. In the message field: NVDA's spelling error sound when you type a misspelled word, NVDA+alt+f
+  lists the errors, and the Applications key on a misspelled word opens a menu with the corrections, Ignore,
+  Add to dictionary and Discord's own menu.
 - The camera, screen share and activity buttons say what they do.
 
 ## Older app
@@ -54,7 +59,8 @@ The add-on builds one, modelled on Discord in a web browser (same headings, regi
 | NVDA+alt+r | Write a report about the current element (to report a bug), in both apps |
 | NVDA+alt+m | Older app: return to the last menu option |
 | Ctrl+Shift+M, Ctrl+Shift+D | New app: Discord's own keys (microphone, sound); NVDA says what changed |
-| Applications, Shift+F10 | New app: menu of the element you are on |
+| Applications, Shift+F10 | New app: menu of the element you are on; on a misspelled word, the corrections |
+| NVDA+alt+f | List the spelling errors of the message field |
 
 A manual update check can be assigned a key in NVDA's Input gestures, category Discord.
 
@@ -100,6 +106,11 @@ Nouvelle application (Phoenix) :
 - Micro et son sont des interrupteurs (touche X) ; Ctrl+Maj+M et Ctrl+Maj+D disent ce qui a changé.
 - Touche Applications (et Maj+F10) : le menu de l'élément où l'on se trouve ; les flèches ne restent plus
   bloquées sur les cases des menus.
+- Orthographe : la nouvelle application ne dit pas à NVDA quels mots sont faux ; l'extension se sert du
+  correcteur de Windows (celui d'Edge et de Word), dans la langue de NVDA, ou celle de Windows si NVDA est dans
+  une langue sans dictionnaire. Dans la zone d'écriture : le son des fautes de NVDA quand vous tapez un mot faux,
+  NVDA+alt+f énumère les fautes, et la touche Applications sur un mot faux ouvre un menu avec les corrections,
+  Ignorer, Ajouter au dictionnaire et le menu de Discord.
 - Boutons caméra, partage d'écran et activité nommés.
 
 Ancienne application :

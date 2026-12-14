@@ -61,6 +61,39 @@ msgstr "{name}, uit"
 msgid "Refreshed"
 msgstr "Vernieuwd"
 
+msgid "Discord: list the spelling errors of the message field"
+msgstr "Discord: spelfouten van het berichtveld opsommen"
+
+msgid "Not in a text field"
+msgstr "Niet in een tekstveld"
+
+msgid "Windows spell checker unavailable"
+msgstr "Windows-spellingcontrole niet beschikbaar"
+
+msgid "Spelling errors: {words}"
+msgstr "Spelfouten: {words}"
+
+msgid "No spelling errors"
+msgstr "Geen spelfouten"
+
+msgid "No suggestions"
+msgstr "Geen suggesties"
+
+msgid "&Ignore"
+msgstr "&Negeren"
+
+msgid "&Add to dictionary"
+msgstr "&Toevoegen aan woordenboek"
+
+msgid "&Discord menu"
+msgstr "&Discord-menu"
+
+msgid "Ignored: {word}"
+msgstr "Genegeerd: {word}"
+
+msgid "Added to dictionary: {word}"
+msgstr "Toegevoegd aan woordenboek: {word}"
+
 msgid "&Install now"
 msgstr "Nu &installeren"
 

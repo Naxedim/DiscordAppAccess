@@ -61,6 +61,39 @@ msgstr "{name} ปิด"
 msgid "Refreshed"
 msgstr "รีเฟรชแล้ว"
 
+msgid "Discord: list the spelling errors of the message field"
+msgstr "Discord: แสดงรายการคำสะกดผิดของช่องข้อความ"
+
+msgid "Not in a text field"
+msgstr "ไม่ได้อยู่ในช่องข้อความ"
+
+msgid "Windows spell checker unavailable"
+msgstr "ตัวตรวจการสะกดของ Windows ไม่พร้อมใช้งาน"
+
+msgid "Spelling errors: {words}"
+msgstr "คำสะกดผิด: {words}"
+
+msgid "No spelling errors"
+msgstr "ไม่มีคำสะกดผิด"
+
+msgid "No suggestions"
+msgstr "ไม่มีคำแนะนำ"
+
+msgid "&Ignore"
+msgstr "ข้าม (&I)"
+
+msgid "&Add to dictionary"
+msgstr "เพิ่มในพจนานุกรม (&A)"
+
+msgid "&Discord menu"
+msgstr "เมนู Discord (&D)"
+
+msgid "Ignored: {word}"
+msgstr "ข้ามแล้ว: {word}"
+
+msgid "Added to dictionary: {word}"
+msgstr "เพิ่มในพจนานุกรมแล้ว: {word}"
+
 msgid "&Install now"
 msgstr "ติดตั้งทันที(&I)"
 

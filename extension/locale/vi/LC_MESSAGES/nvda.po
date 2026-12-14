@@ -61,6 +61,39 @@ msgstr "{name}, tắt"
 msgid "Refreshed"
 msgstr "Đã làm mới"
 
+msgid "Discord: list the spelling errors of the message field"
+msgstr "Discord: liệt kê các lỗi chính tả của ô tin nhắn"
+
+msgid "Not in a text field"
+msgstr "Không ở trong ô văn bản"
+
+msgid "Windows spell checker unavailable"
+msgstr "Trình kiểm tra chính tả của Windows không khả dụng"
+
+msgid "Spelling errors: {words}"
+msgstr "Lỗi chính tả: {words}"
+
+msgid "No spelling errors"
+msgstr "Không có lỗi chính tả"
+
+msgid "No suggestions"
+msgstr "Không có gợi ý"
+
+msgid "&Ignore"
+msgstr "&Bỏ qua"
+
+msgid "&Add to dictionary"
+msgstr "&Thêm vào từ điển"
+
+msgid "&Discord menu"
+msgstr "Menu &Discord"
+
+msgid "Ignored: {word}"
+msgstr "Đã bỏ qua: {word}"
+
+msgid "Added to dictionary: {word}"
+msgstr "Đã thêm vào từ điển: {word}"
+
 msgid "&Install now"
 msgstr "&Cài đặt ngay"
 

@@ -61,6 +61,39 @@ msgstr "{name}, vypnuto"
 msgid "Refreshed"
 msgstr "Obnoveno"
 
+msgid "Discord: list the spelling errors of the message field"
+msgstr "Discord: vypsat pravopisné chyby v poli zprávy"
+
+msgid "Not in a text field"
+msgstr "Ne v textovém poli"
+
+msgid "Windows spell checker unavailable"
+msgstr "Kontrola pravopisu Windows není k dispozici"
+
+msgid "Spelling errors: {words}"
+msgstr "Pravopisné chyby: {words}"
+
+msgid "No spelling errors"
+msgstr "Žádné pravopisné chyby"
+
+msgid "No suggestions"
+msgstr "Žádné návrhy"
+
+msgid "&Ignore"
+msgstr "&Ignorovat"
+
+msgid "&Add to dictionary"
+msgstr "&Přidat do slovníku"
+
+msgid "&Discord menu"
+msgstr "Nabídka &Discord"
+
+msgid "Ignored: {word}"
+msgstr "Ignorováno: {word}"
+
+msgid "Added to dictionary: {word}"
+msgstr "Přidáno do slovníku: {word}"
+
 msgid "&Install now"
 msgstr "&Instalovat nyní"
 

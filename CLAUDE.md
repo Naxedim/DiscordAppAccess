@@ -121,3 +121,14 @@ toutes les informations, peut-être ailleurs aussi. Discord mis à jour le 10 d�
   `positionDuCurseurDEcriture`. Fautes non annoncées par NVDA : la zone (UIA, TextPattern) a été lue vide de
   l'extérieur, impossible de voir si Phoenix signale les fautes (annotations) ; l'ancien client Chromium le
   faisait. À vérifier avec un mot fautif tapé par le joueur (rapport NVDA+alt+r dans la zone).
+- Correcteur d'orthographe (joueur, 14/12) : Phoenix ne donne AUCUN attribut de texte à sa zone d'écriture (lu de
+  l'extérieur avec une phrase fautive : soulignement, couleur, police « non pris en charge »), donc NVDA ne peut
+  pas voir les fautes. L'extension utilise le correcteur de Windows (ISpellCheckerFactory en ctypes pur,
+  `_discordPhoenixCorrecteur.py`), celui d'Edge et Chrome sous Windows, langue de NVDA puis de Windows (demande du
+  joueur). Phoenix seulement pour le son à la frappe (`event_typedCharacter`, son `textError.wav` de NVDA) et le
+  menu de la touche Applications sur un mot faux (menu wx de NVDA : propositions, Ignorer, Ajouter au
+  dictionnaire, Menu de Discord ; remplacement par touches injectées : droite, retour arrière, caractères
+  Unicode). NVDA+alt+f énumère les fautes dans les deux applications. Ancien Discord : rien d'autre ne change.
+- Zone « Modifier le message » : journal complet du 14/12, c'est bien une zone d'édition, Entrée y passe en mode
+  formulaire. Son texte était lu deux fois (valeur dans le champ ET dans la page) : corrigé. Pas encore vu si le
+  mode formulaire arrive seul à l'ouverture de « Modifier ».

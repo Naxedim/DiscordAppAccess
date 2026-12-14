@@ -61,6 +61,39 @@ msgstr "{name}, nonaktif"
 msgid "Refreshed"
 msgstr "Diperbarui"
 
+msgid "Discord: list the spelling errors of the message field"
+msgstr "Discord: daftar kesalahan ejaan di kolom pesan"
+
+msgid "Not in a text field"
+msgstr "Tidak di kolom teks"
+
+msgid "Windows spell checker unavailable"
+msgstr "Pemeriksa ejaan Windows tidak tersedia"
+
+msgid "Spelling errors: {words}"
+msgstr "Kesalahan ejaan: {words}"
+
+msgid "No spelling errors"
+msgstr "Tidak ada kesalahan ejaan"
+
+msgid "No suggestions"
+msgstr "Tidak ada saran"
+
+msgid "&Ignore"
+msgstr "&Abaikan"
+
+msgid "&Add to dictionary"
+msgstr "&Tambahkan ke kamus"
+
+msgid "&Discord menu"
+msgstr "Menu &Discord"
+
+msgid "Ignored: {word}"
+msgstr "Diabaikan: {word}"
+
+msgid "Added to dictionary: {word}"
+msgstr "Ditambahkan ke kamus: {word}"
+
 msgid "&Install now"
 msgstr "&Pasang sekarang"
 

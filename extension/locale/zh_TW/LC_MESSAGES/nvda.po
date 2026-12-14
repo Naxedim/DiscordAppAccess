@@ -61,6 +61,39 @@ msgstr "{name}，關"
 msgid "Refreshed"
 msgstr "已重新整理"
 
+msgid "Discord: list the spelling errors of the message field"
+msgstr "Discord：列出訊息輸入框中的拼字錯誤"
+
+msgid "Not in a text field"
+msgstr "不在文字方塊中"
+
+msgid "Windows spell checker unavailable"
+msgstr "Windows 拼字檢查程式無法使用"
+
+msgid "Spelling errors: {words}"
+msgstr "拼字錯誤：{words}"
+
+msgid "No spelling errors"
+msgstr "沒有拼字錯誤"
+
+msgid "No suggestions"
+msgstr "沒有建議"
+
+msgid "&Ignore"
+msgstr "略過(&I)"
+
+msgid "&Add to dictionary"
+msgstr "加入字典(&A)"
+
+msgid "&Discord menu"
+msgstr "Discord 功能表(&D)"
+
+msgid "Ignored: {word}"
+msgstr "已略過：{word}"
+
+msgid "Added to dictionary: {word}"
+msgstr "已加入字典：{word}"
+
 msgid "&Install now"
 msgstr "立即安裝(&I)"
 

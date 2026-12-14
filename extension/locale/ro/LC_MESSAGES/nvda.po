@@ -61,6 +61,39 @@ msgstr "{name}, dezactivat"
 msgid "Refreshed"
 msgstr "Reîmprospătat"
 
+msgid "Discord: list the spelling errors of the message field"
+msgstr "Discord: listează greșelile de ortografie din câmpul de mesaj"
+
+msgid "Not in a text field"
+msgstr "Nu sunteți într-un câmp de text"
+
+msgid "Windows spell checker unavailable"
+msgstr "Verificatorul ortografic Windows nu este disponibil"
+
+msgid "Spelling errors: {words}"
+msgstr "Greșeli de ortografie: {words}"
+
+msgid "No spelling errors"
+msgstr "Nicio greșeală de ortografie"
+
+msgid "No suggestions"
+msgstr "Nicio sugestie"
+
+msgid "&Ignore"
+msgstr "&Ignoră"
+
+msgid "&Add to dictionary"
+msgstr "&Adaugă în dicționar"
+
+msgid "&Discord menu"
+msgstr "Meniul &Discord"
+
+msgid "Ignored: {word}"
+msgstr "Ignorat: {word}"
+
+msgid "Added to dictionary: {word}"
+msgstr "Adăugat în dicționar: {word}"
+
 msgid "&Install now"
 msgstr "&Instalează acum"
 

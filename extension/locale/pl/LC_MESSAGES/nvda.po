@@ -61,6 +61,39 @@ msgstr "{name}, wyłączone"
 msgid "Refreshed"
 msgstr "Odświeżono"
 
+msgid "Discord: list the spelling errors of the message field"
+msgstr "Discord: wyświetl błędy pisowni w polu wiadomości"
+
+msgid "Not in a text field"
+msgstr "Nie w polu tekstowym"
+
+msgid "Windows spell checker unavailable"
+msgstr "Sprawdzanie pisowni systemu Windows jest niedostępne"
+
+msgid "Spelling errors: {words}"
+msgstr "Błędy pisowni: {words}"
+
+msgid "No spelling errors"
+msgstr "Brak błędów pisowni"
+
+msgid "No suggestions"
+msgstr "Brak sugestii"
+
+msgid "&Ignore"
+msgstr "&Ignoruj"
+
+msgid "&Add to dictionary"
+msgstr "&Dodaj do słownika"
+
+msgid "&Discord menu"
+msgstr "&Menu Discorda"
+
+msgid "Ignored: {word}"
+msgstr "Zignorowano: {word}"
+
+msgid "Added to dictionary: {word}"
+msgstr "Dodano do słownika: {word}"
+
 msgid "&Install now"
 msgstr "&Zainstaluj teraz"
 

@@ -61,6 +61,39 @@ msgstr "{name}, išjungta"
 msgid "Refreshed"
 msgstr "Atnaujinta"
 
+msgid "Discord: list the spelling errors of the message field"
+msgstr "Discord: išvardyti žinutės lauko rašybos klaidas"
+
+msgid "Not in a text field"
+msgstr "Ne teksto lauke"
+
+msgid "Windows spell checker unavailable"
+msgstr "Windows rašybos tikrintuvas nepasiekiamas"
+
+msgid "Spelling errors: {words}"
+msgstr "Rašybos klaidos: {words}"
+
+msgid "No spelling errors"
+msgstr "Rašybos klaidų nėra"
+
+msgid "No suggestions"
+msgstr "Pasiūlymų nėra"
+
+msgid "&Ignore"
+msgstr "&Ignoruoti"
+
+msgid "&Add to dictionary"
+msgstr "&Pridėti į žodyną"
+
+msgid "&Discord menu"
+msgstr "&Discord meniu"
+
+msgid "Ignored: {word}"
+msgstr "Ignoruota: {word}"
+
+msgid "Added to dictionary: {word}"
+msgstr "Pridėta į žodyną: {word}"
+
 msgid "&Install now"
 msgstr "Į&diegti dabar"
 

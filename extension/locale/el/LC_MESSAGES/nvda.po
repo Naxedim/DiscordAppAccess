@@ -61,6 +61,39 @@ msgstr "{name}, ανενεργό"
 msgid "Refreshed"
 msgstr "Ανανεώθηκε"
 
+msgid "Discord: list the spelling errors of the message field"
+msgstr "Discord: καταχώριση των ορθογραφικών λαθών του πεδίου μηνύματος"
+
+msgid "Not in a text field"
+msgstr "Όχι σε πεδίο κειμένου"
+
+msgid "Windows spell checker unavailable"
+msgstr "Ο ορθογραφικός έλεγχος των Windows δεν είναι διαθέσιμος"
+
+msgid "Spelling errors: {words}"
+msgstr "Ορθογραφικά λάθη: {words}"
+
+msgid "No spelling errors"
+msgstr "Κανένα ορθογραφικό λάθος"
+
+msgid "No suggestions"
+msgstr "Καμία πρόταση"
+
+msgid "&Ignore"
+msgstr "&Παράβλεψη"
+
+msgid "&Add to dictionary"
+msgstr "Προσθήκη στο &λεξικό"
+
+msgid "&Discord menu"
+msgstr "Μενού &Discord"
+
+msgid "Ignored: {word}"
+msgstr "Παραβλέφθηκε: {word}"
+
+msgid "Added to dictionary: {word}"
+msgstr "Προστέθηκε στο λεξικό: {word}"
+
 msgid "&Install now"
 msgstr "&Εγκατάσταση τώρα"
 

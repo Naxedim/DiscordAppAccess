@@ -61,6 +61,39 @@ msgstr "{name}, вимк."
 msgid "Refreshed"
 msgstr "Оновлено"
 
+msgid "Discord: list the spelling errors of the message field"
+msgstr "Discord: перелічити орфографічні помилки в полі повідомлення"
+
+msgid "Not in a text field"
+msgstr "Не в текстовому полі"
+
+msgid "Windows spell checker unavailable"
+msgstr "Перевірка правопису Windows недоступна"
+
+msgid "Spelling errors: {words}"
+msgstr "Орфографічні помилки: {words}"
+
+msgid "No spelling errors"
+msgstr "Орфографічних помилок немає"
+
+msgid "No suggestions"
+msgstr "Немає варіантів"
+
+msgid "&Ignore"
+msgstr "&Пропустити"
+
+msgid "&Add to dictionary"
+msgstr "&Додати до словника"
+
+msgid "&Discord menu"
+msgstr "&Меню Discord"
+
+msgid "Ignored: {word}"
+msgstr "Пропущено: {word}"
+
+msgid "Added to dictionary: {word}"
+msgstr "Додано до словника: {word}"
+
 msgid "&Install now"
 msgstr "&Встановити зараз"
 

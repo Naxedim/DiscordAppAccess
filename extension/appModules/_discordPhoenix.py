@@ -8,6 +8,7 @@ _discordPhoenixDocument.py) ; l'ancienne application est dans _discordAncien.py.
 """
 
 import importlib
+import os
 
 import addonHandler
 import api
@@ -28,6 +29,13 @@ Role = controlTypes.Role
 ROLES_BOUTON = {Role.BUTTON, Role.TOGGLEBUTTON}
 # Millisecondes après ctrl+maj+M ou D : Discord change la case, on relit (deux essais si rien n'a encore changé).
 DELAIS_BASCULE = (300, 700)
+
+# Correcteur d'orthographe (Phoenix ne signale pas les fautes à NVDA) : vérification du mot tapé après ce délai
+# (ms, le temps que Phoenix ait le caractère), et remplacement après la fermeture du menu.
+DELAI_VERIFICATION = 60
+DELAI_APRES_MENU = 250
+# Caractères qui font partie d'un mot : taper autre chose vérifie le mot qui précède.
+LETTRES_DE_MOT = "'’-"
 
 PROFONDEUR_MAX = 8
 ELEMENTS_MAX = 400
@@ -184,6 +192,67 @@ def positionDuCurseurDEcriture(obj):
 	return gauche + largeur // 2, haut + hauteur // 2
 
 
+def moduleCorrecteur():
+	return importlib.import_module("appModules._discordPhoenixCorrecteur")
+
+
+_correcteurs = {}
+
+
+def correcteur():
+	"""Le correcteur de Windows dans la langue de l'utilisateur : celle de NVDA, sinon celle de Windows.
+	None si Windows n'a de dictionnaire pour aucune des deux."""
+	import languageHandler
+	module = moduleCorrecteur()
+	langues = tuple(module.langues(languageHandler.getLanguage(), module.langueDeWindows()))
+	if langues not in _correcteurs:
+		try:
+			_correcteurs[langues] = module.Correcteur(langues)
+			log.info("discordAppAccess : correcteur de Windows, langue %s" % _correcteurs[langues].langue)
+		except Exception:
+			log.warning("discordAppAccess : correcteur de Windows indisponible pour %r" % (langues,), exc_info=True)
+			_correcteurs[langues] = None
+	return _correcteurs[langues]
+
+
+def texteEtCurseur(obj):
+	"""(texte de la zone d'écriture, position du curseur d'écriture), ou None."""
+	if _lire(obj, "role") != Role.EDITABLETEXT:
+		return None
+	import textInfos
+	try:
+		texte = obj.makeTextInfo(textInfos.POSITION_ALL).text or ""
+		avant = obj.makeTextInfo(textInfos.POSITION_ALL)
+		avant.setEndPoint(obj.makeTextInfo(textInfos.POSITION_CARET), "endToStart")
+		return texte, len(avant.text or "")
+	except Exception:
+		log.debugWarning("discordAppAccess : texte de la zone d'écriture illisible", exc_info=True)
+		return None
+
+
+def motFautif(obj, verificateur, avantLeCurseur=False):
+	"""Le mot du curseur d'écriture s'il est faux : (texte, curseur, début, fin), sinon None.
+	avantLeCurseur : le mot qui finit juste avant le caractère qu'on vient de taper."""
+	lu = texteEtCurseur(obj)
+	if lu is None:
+		return None
+	texte, curseur = lu
+	bornes = moduleCorrecteur().motAutour(texte, curseur - 1 if avantLeCurseur else curseur)
+	if bornes is None or not verificateur.fautes(texte[bornes[0]:bornes[1]]):
+		return None
+	return texte, curseur, bornes[0], bornes[1]
+
+
+def jouerSonDeFaute():
+	"""Le son des fautes d'orthographe de NVDA."""
+	import globalVars
+	import nvwave
+	try:
+		nvwave.playWaveFile(os.path.join(globalVars.appDir, "waves", "textError.wav"))
+	except Exception:
+		log.debugWarning("discordAppAccess : son de faute impossible", exc_info=True)
+
+
 def estRacinePhoenix(obj):
 	"""L'élément UIA de la fenêtre Phoenix elle-même : c'est lui qui porte la page du mode navigation."""
 	return estPhoenix(obj) and bool(_lire(obj, "UIAIsWindowElement")) and _lire(obj, "UIAElement") is not None
@@ -305,6 +374,48 @@ class PartiePhoenix(appModuleHandler.AppModule):
 		else:
 			nextHandler()
 
+	def event_typedCharacter(self, obj, nextHandler, ch):
+		suite = getattr(super(), "event_typedCharacter", None)
+		if suite is not None:
+			suite(obj, nextHandler, ch)
+		else:
+			nextHandler()
+		# Fin d'un mot dans la zone d'écriture de Phoenix seulement (l'ancien Discord signale ses fautes à NVDA) :
+		# le son des fautes de NVDA si le mot est faux.
+		if ch and not ch.isalnum() and ch not in LETTRES_DE_MOT and estPhoenix(obj):
+			if _lire(obj, "role") == Role.EDITABLETEXT:
+				core.callLater(DELAI_VERIFICATION, self._verifierMotTape, obj)
+
+	def _verifierMotTape(self, obj):
+		verificateur = correcteur()
+		if verificateur is not None and motFautif(obj, verificateur, avantLeCurseur=True) is not None:
+			jouerSonDeFaute()
+
+	@script(
+		# Translators: input help for the command that lists the spelling errors of the message field.
+		description=_("Discord: list the spelling errors of the message field"),
+		gesture="kb:NVDA+alt+f",
+	)
+	def script_fautes(self, gesture):
+		lu = texteEtCurseur(api.getFocusObject())
+		if lu is None:
+			# Translators: the spelling command was used outside a text field.
+			ui.message(_("Not in a text field"))
+			return
+		verificateur = correcteur()
+		if verificateur is None:
+			# Translators: Windows has no spelling dictionary for the user's language.
+			ui.message(_("Windows spell checker unavailable"))
+			return
+		texte = lu[0]
+		fautes = [texte[debut:debut + longueur] for debut, longueur in verificateur.fautes(texte)]
+		if fautes:
+			# Translators: the misspelled words of the message field; {words} is the list.
+			ui.message(_("Spelling errors: {words}").format(words=", ".join(fautes)))
+		else:
+			# Translators: the message field has no misspelled word.
+			ui.message(_("No spelling errors"))
+
 	@script(gestures=["kb:control+shift+m", "kb:control+shift+d"])
 	def script_basculeDiscord(self, gesture):
 		"""Raccourcis de Discord pour couper le micro et le son : la touche passe, puis NVDA dit ce qui a changé."""
@@ -358,9 +469,19 @@ class PartiePhoenix(appModuleHandler.AppModule):
 				log.debugWarning("discordAppAccess : élément du curseur introuvable", exc_info=True)
 		# Zone d'écriture : le menu du mot sous le curseur d'écriture (correcteur), comme dans l'ancien Discord.
 		position = (positionDuCurseurDEcriture(cible) if cible == focus else None) or centreDe(cible)
+		if cible == focus and _lire(focus, "role") == Role.EDITABLETEXT:
+			# Mot faux sous le curseur : le menu des corrections (Phoenix n'en a pas).
+			verificateur = correcteur()
+			faute = motFautif(focus, verificateur) if verificateur is not None else None
+			if faute is not None:
+				self._menuCorrecteur(focus, verificateur, faute, position)
+				return
 		if position is None:
 			gesture.send()
 			return
+		self._clicDroit(cible, focus, position)
+
+	def _clicDroit(self, cible, focus, position):
 		if cible != focus:
 			try:
 				cible.setFocus()
@@ -370,3 +491,67 @@ class PartiePhoenix(appModuleHandler.AppModule):
 		import winUser
 		winUser.setCursorPos(*position)
 		mouseHandler.doSecondaryClick()
+
+	def _menuCorrecteur(self, obj, verificateur, faute, position):
+		"""Menu des corrections du mot faux : un menu de NVDA, ouvert comme celui de NVDA+N."""
+		import gui
+		import wx
+		texte, _curseur, debut, fin = faute
+		mot = texte[debut:fin]
+		menu = wx.Menu()
+		choix = {}
+		suggestions = verificateur.suggestions(mot)
+		for suggestion in suggestions:
+			choix[menu.Append(wx.ID_ANY, suggestion).GetId()] = ("remplacer", suggestion)
+		if not suggestions:
+			# Translators: spelling menu, the Windows spell checker has no suggestion for the word.
+			menu.Append(wx.ID_ANY, _("No suggestions")).Enable(False)
+		menu.AppendSeparator()
+		# Translators: spelling menu item, ignore this word until Windows restarts.
+		choix[menu.Append(wx.ID_ANY, _("&Ignore")).GetId()] = ("ignorer", None)
+		# Translators: spelling menu item, add the word to the Windows dictionary.
+		choix[menu.Append(wx.ID_ANY, _("&Add to dictionary")).GetId()] = ("ajouter", None)
+		if position is not None:
+			# Translators: spelling menu item, open Discord's own context menu instead.
+			choix[menu.Append(wx.ID_ANY, _("&Discord menu")).GetId()] = ("discord", None)
+		gui.mainFrame.prePopup()
+		try:
+			retenu = gui.mainFrame.GetPopupMenuSelectionFromUser(menu)
+		finally:
+			gui.mainFrame.postPopup()
+			menu.Destroy()
+		action = choix.get(retenu)
+		if action is not None:
+			core.callLater(DELAI_APRES_MENU, self._appliquerCorrection, obj, verificateur, mot, action, position)
+
+	def _appliquerCorrection(self, obj, verificateur, mot, action, position, essai=0):
+		import winUser
+		genre, valeur = action
+		if genre == "ignorer":
+			verificateur.ignorer(mot)
+			# Translators: the word is no longer reported as a spelling error.
+			ui.message(_("Ignored: {word}").format(word=mot))
+			return
+		if genre == "ajouter":
+			verificateur.ajouter(mot)
+			# Translators: the word was added to the Windows dictionary.
+			ui.message(_("Added to dictionary: {word}").format(word=mot))
+			return
+		fenetre = _lire(obj, "windowHandle")
+		if fenetre and winUser.getForegroundWindow() != fenetre and essai == 0:
+			# Le menu de NVDA est fermé : Discord doit être au premier plan avant les touches.
+			winUser.setForegroundWindow(fenetre)
+			core.callLater(DELAI_APRES_MENU, self._appliquerCorrection, obj, verificateur, mot, action, position, 1)
+			return
+		if genre == "discord":
+			self._clicDroit(obj, obj, position)
+			return
+		module = moduleCorrecteur()
+		lu = texteEtCurseur(obj)
+		bornes = module.motAutour(lu[0], lu[1]) if lu else None
+		if bornes is None or lu[0][bornes[0]:bornes[1]] != mot:
+			# Le texte a changé pendant le menu : rien n'est remplacé.
+			jouerSonDeFaute()
+			return
+		debut, fin = bornes
+		module.envoyerTouches(module.evenementsDeRemplacement(fin - lu[1], fin - debut, valeur))

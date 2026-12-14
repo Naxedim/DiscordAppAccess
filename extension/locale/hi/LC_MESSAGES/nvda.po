@@ -61,6 +61,39 @@ msgstr "{name}, बंद"
 msgid "Refreshed"
 msgstr "ताज़ा किया गया"
 
+msgid "Discord: list the spelling errors of the message field"
+msgstr "Discord: संदेश फ़ील्ड की वर्तनी की त्रुटियों की सूची बनाएँ"
+
+msgid "Not in a text field"
+msgstr "टेक्स्ट फ़ील्ड में नहीं हैं"
+
+msgid "Windows spell checker unavailable"
+msgstr "Windows वर्तनी जाँचक उपलब्ध नहीं है"
+
+msgid "Spelling errors: {words}"
+msgstr "वर्तनी की त्रुटियाँ: {words}"
+
+msgid "No spelling errors"
+msgstr "कोई वर्तनी त्रुटि नहीं"
+
+msgid "No suggestions"
+msgstr "कोई सुझाव नहीं"
+
+msgid "&Ignore"
+msgstr "अनदेखा करें (&I)"
+
+msgid "&Add to dictionary"
+msgstr "शब्दकोश में जोड़ें (&A)"
+
+msgid "&Discord menu"
+msgstr "Discord मेनू (&D)"
+
+msgid "Ignored: {word}"
+msgstr "अनदेखा किया: {word}"
+
+msgid "Added to dictionary: {word}"
+msgstr "शब्दकोश में जोड़ा गया: {word}"
+
 msgid "&Install now"
 msgstr "अभी स्थापित करें(&I)"
 

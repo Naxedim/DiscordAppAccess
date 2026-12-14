@@ -61,6 +61,39 @@ msgstr "{name}, aus"
 msgid "Refreshed"
 msgstr "Aktualisiert"
 
+msgid "Discord: list the spelling errors of the message field"
+msgstr "Discord: Rechtschreibfehler des Nachrichtenfelds auflisten"
+
+msgid "Not in a text field"
+msgstr "Nicht in einem Textfeld"
+
+msgid "Windows spell checker unavailable"
+msgstr "Windows-Rechtschreibprüfung nicht verfügbar"
+
+msgid "Spelling errors: {words}"
+msgstr "Rechtschreibfehler: {words}"
+
+msgid "No spelling errors"
+msgstr "Keine Rechtschreibfehler"
+
+msgid "No suggestions"
+msgstr "Keine Vorschläge"
+
+msgid "&Ignore"
+msgstr "&Ignorieren"
+
+msgid "&Add to dictionary"
+msgstr "&Zum Wörterbuch hinzufügen"
+
+msgid "&Discord menu"
+msgstr "&Discord-Menü"
+
+msgid "Ignored: {word}"
+msgstr "Ignoriert: {word}"
+
+msgid "Added to dictionary: {word}"
+msgstr "Zum Wörterbuch hinzugefügt: {word}"
+
 msgid "&Install now"
 msgstr "Jetzt &installieren"
 

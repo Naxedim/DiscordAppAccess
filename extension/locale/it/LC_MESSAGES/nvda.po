@@ -61,6 +61,39 @@ msgstr "{name}, disattivato"
 msgid "Refreshed"
 msgstr "Aggiornato"
 
+msgid "Discord: list the spelling errors of the message field"
+msgstr "Discord: elenca gli errori di ortografia del campo del messaggio"
+
+msgid "Not in a text field"
+msgstr "Non in un campo di testo"
+
+msgid "Windows spell checker unavailable"
+msgstr "Controllo ortografico di Windows non disponibile"
+
+msgid "Spelling errors: {words}"
+msgstr "Errori di ortografia: {words}"
+
+msgid "No spelling errors"
+msgstr "Nessun errore di ortografia"
+
+msgid "No suggestions"
+msgstr "Nessun suggerimento"
+
+msgid "&Ignore"
+msgstr "&Ignora"
+
+msgid "&Add to dictionary"
+msgstr "&Aggiungi al dizionario"
+
+msgid "&Discord menu"
+msgstr "Menu di &Discord"
+
+msgid "Ignored: {word}"
+msgstr "Ignorato: {word}"
+
+msgid "Added to dictionary: {word}"
+msgstr "Aggiunto al dizionario: {word}"
+
 msgid "&Install now"
 msgstr "&Installa ora"
 

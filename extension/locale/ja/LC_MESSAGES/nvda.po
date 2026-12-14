@@ -61,6 +61,39 @@ msgstr "{name}、オフ"
 msgid "Refreshed"
 msgstr "更新しました"
 
+msgid "Discord: list the spelling errors of the message field"
+msgstr "Discord: メッセージ欄のスペルミスを一覧表示"
+
+msgid "Not in a text field"
+msgstr "テキスト欄ではありません"
+
+msgid "Windows spell checker unavailable"
+msgstr "Windows のスペルチェックを利用できません"
+
+msgid "Spelling errors: {words}"
+msgstr "スペルミス: {words}"
+
+msgid "No spelling errors"
+msgstr "スペルミスはありません"
+
+msgid "No suggestions"
+msgstr "候補はありません"
+
+msgid "&Ignore"
+msgstr "無視(&I)"
+
+msgid "&Add to dictionary"
+msgstr "辞書に追加(&A)"
+
+msgid "&Discord menu"
+msgstr "Discord メニュー(&D)"
+
+msgid "Ignored: {word}"
+msgstr "無視しました: {word}"
+
+msgid "Added to dictionary: {word}"
+msgstr "辞書に追加しました: {word}"
+
 msgid "&Install now"
 msgstr "今すぐインストール(&I)"
 

@@ -61,6 +61,39 @@ msgstr "{name}, kapalı"
 msgid "Refreshed"
 msgstr "Yenilendi"
 
+msgid "Discord: list the spelling errors of the message field"
+msgstr "Discord: ileti alanındaki yazım hatalarını listele"
+
+msgid "Not in a text field"
+msgstr "Metin alanında değil"
+
+msgid "Windows spell checker unavailable"
+msgstr "Windows yazım denetleyicisi kullanılamıyor"
+
+msgid "Spelling errors: {words}"
+msgstr "Yazım hataları: {words}"
+
+msgid "No spelling errors"
+msgstr "Yazım hatası yok"
+
+msgid "No suggestions"
+msgstr "Öneri yok"
+
+msgid "&Ignore"
+msgstr "&Yoksay"
+
+msgid "&Add to dictionary"
+msgstr "Sözlüğe &ekle"
+
+msgid "&Discord menu"
+msgstr "&Discord menüsü"
+
+msgid "Ignored: {word}"
+msgstr "Yoksayıldı: {word}"
+
+msgid "Added to dictionary: {word}"
+msgstr "Sözlüğe eklendi: {word}"
+
 msgid "&Install now"
 msgstr "Şimdi y&ükle"
 

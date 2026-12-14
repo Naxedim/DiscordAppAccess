@@ -61,6 +61,39 @@ msgstr "{name}, av"
 msgid "Refreshed"
 msgstr "Uppdaterad"
 
+msgid "Discord: list the spelling errors of the message field"
+msgstr "Discord: lista stavfelen i meddelandefältet"
+
+msgid "Not in a text field"
+msgstr "Inte i ett textfält"
+
+msgid "Windows spell checker unavailable"
+msgstr "Windows stavningskontroll är inte tillgänglig"
+
+msgid "Spelling errors: {words}"
+msgstr "Stavfel: {words}"
+
+msgid "No spelling errors"
+msgstr "Inga stavfel"
+
+msgid "No suggestions"
+msgstr "Inga förslag"
+
+msgid "&Ignore"
+msgstr "&Ignorera"
+
+msgid "&Add to dictionary"
+msgstr "&Lägg till i ordlistan"
+
+msgid "&Discord menu"
+msgstr "&Discord-meny"
+
+msgid "Ignored: {word}"
+msgstr "Ignorerat: {word}"
+
+msgid "Added to dictionary: {word}"
+msgstr "Tillagt i ordlistan: {word}"
+
 msgid "&Install now"
 msgstr "&Installera nu"
 

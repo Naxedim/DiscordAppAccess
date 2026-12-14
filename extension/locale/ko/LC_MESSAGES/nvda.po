@@ -61,6 +61,39 @@ msgstr "{name}, 꺼짐"
 msgid "Refreshed"
 msgstr "새로 고침됨"
 
+msgid "Discord: list the spelling errors of the message field"
+msgstr "Discord: 메시지 입력란의 맞춤법 오류 목록 보기"
+
+msgid "Not in a text field"
+msgstr "텍스트 입력란이 아닙니다"
+
+msgid "Windows spell checker unavailable"
+msgstr "Windows 맞춤법 검사기를 사용할 수 없습니다"
+
+msgid "Spelling errors: {words}"
+msgstr "맞춤법 오류: {words}"
+
+msgid "No spelling errors"
+msgstr "맞춤법 오류 없음"
+
+msgid "No suggestions"
+msgstr "추천 항목 없음"
+
+msgid "&Ignore"
+msgstr "무시(&I)"
+
+msgid "&Add to dictionary"
+msgstr "사전에 추가(&A)"
+
+msgid "&Discord menu"
+msgstr "Discord 메뉴(&D)"
+
+msgid "Ignored: {word}"
+msgstr "무시함: {word}"
+
+msgid "Added to dictionary: {word}"
+msgstr "사전에 추가함: {word}"
+
 msgid "&Install now"
 msgstr "지금 설치(&I)"
 

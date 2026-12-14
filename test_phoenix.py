@@ -159,6 +159,113 @@ def _fenetre():
 	])])
 
 
+correcteurModule = importlib.import_module("appModules._discordPhoenixCorrecteur")
+
+
+class FauxVerificateur:
+	"""Correcteur sans Windows : les mots de FAUX sont des fautes."""
+	FAUX = {"fautte", "avc"}
+
+	def fautes(self, texte):
+		resultat, rang = [], 0
+		for mot in texte.split(" "):
+			if mot in self.FAUX:
+				resultat.append((rang, len(mot)))
+			rang += len(mot) + 1
+		return resultat
+
+
+class ZoneDEcriture:
+	"""Zone d'écriture : texte et curseur, lus par makeTextInfo comme dans NVDA."""
+
+	class Info:
+		def __init__(self, zone, debut, fin):
+			self.zone, self.debut, self.fin = zone, debut, fin
+
+		@property
+		def text(self):
+			return self.zone.texte[self.debut:self.fin]
+
+		def setEndPoint(self, autre, quoi):
+			self.fin = autre.debut
+
+	def __init__(self, texte, curseur, fenetre="Zed::Window"):
+		self.texte, self.curseur = texte, curseur
+		self.role, self.windowClassName = Role.EDITABLETEXT, fenetre
+
+	def makeTextInfo(self, position):
+		if position == "caret":
+			return self.Info(self, self.curseur, self.curseur)
+		return self.Info(self, 0, len(self.texte))
+
+
+class Correcteur(unittest.TestCase):
+	def setUp(self):
+		sys.modules.setdefault("textInfos", types.ModuleType("textInfos"))
+		sys.modules["textInfos"].POSITION_ALL = "all"
+		sys.modules["textInfos"].POSITION_CARET = "caret"
+
+	def test_mot_autour_du_curseur(self):
+		texte = "un test avc dé"
+		self.assertEqual(correcteurModule.motAutour(texte, 9), (8, 11))
+		self.assertEqual(correcteurModule.motAutour(texte, 11), (8, 11))  # juste après le mot
+		self.assertIsNone(correcteurModule.motAutour("a  b", 2))
+		self.assertEqual(correcteurModule.motAutour("l'avion", 3), (0, 7))
+
+	def test_langue_de_l_utilisateur_d_abord(self):
+		self.assertEqual(correcteurModule.langues("de_DE", "fr-FR"), ["de-DE", "de", "fr-FR", "fr"])
+		self.assertEqual(correcteurModule.langues("en", None), ["en"])
+
+	def test_positions_avec_un_emoji(self):
+		texte = "\U0001F600 avc"
+		self.assertEqual(correcteurModule._enCaracteresPython(texte, [(3, 3)]), [(2, 3)])
+
+	def test_touches_de_remplacement(self):
+		touches = correcteurModule.evenementsDeRemplacement(2, 3, "é")
+		vk = correcteurModule
+		self.assertEqual(touches[:4], [(vk.VK_DROITE, 0, 1), (vk.VK_DROITE, 0, 3)] * 2)
+		self.assertEqual([t[0] for t in touches[4:10]], [vk.VK_RETOUR_ARRIERE] * 6)
+		self.assertEqual(touches[10:], [(0, 0xE9, 4), (0, 0xE9, 6)])
+		self.assertEqual(len(correcteurModule.evenementsDeRemplacement(0, 1, "\U0001F600")), 6)
+
+	def test_mot_faux_au_curseur(self):
+		zone = ZoneDEcriture("un test avc dé", 9)
+		self.assertEqual(phoenix.motFautif(zone, FauxVerificateur()), ("un test avc dé", 9, 8, 11))
+		self.assertIsNone(phoenix.motFautif(ZoneDEcriture("un test avc dé", 4), FauxVerificateur()))
+
+	def test_mot_tape_verifie_a_l_espace(self):
+		zone = ZoneDEcriture("un fautte ", 10)
+		self.assertIsNotNone(phoenix.motFautif(zone, FauxVerificateur(), avantLeCurseur=True))
+
+	def _taper(self, zone, ch):
+		appels = []
+		sys.modules["core"].callLater = lambda delai, fonction, *args: appels.append(fonction)
+		try:
+			phoenix.PartiePhoenix().event_typedCharacter(zone, lambda: appels.append("suite"), ch)
+		finally:
+			sys.modules["core"].callLater = lambda delai, fonction, *args: None
+		return appels
+
+	def test_frappe_verifiee_seulement_dans_phoenix(self):
+		self.assertEqual(len(self._taper(ZoneDEcriture("fautte ", 7), " ")), 2)
+		# Ancien Discord (Chromium) : rien de plus que NVDA, il signale ses fautes lui-même.
+		self.assertEqual(self._taper(ZoneDEcriture("fautte ", 7, "Chrome_RenderWidgetHostHWND"), " "), ["suite"])
+		self.assertEqual(self._taper(ZoneDEcriture("faut", 4), "t"), ["suite"])
+
+	@unittest.skipUnless(sys.platform == "win32", "correcteur de Windows")
+	def test_vrai_correcteur_de_windows(self):
+		import ctypes
+		ctypes.windll.ole32.CoInitialize(None)
+		try:
+			verificateur = correcteurModule.Correcteur(["fr-FR", "fr", "en-US", "en"])
+		except OSError:
+			self.skipTest("aucun dictionnaire")
+		texte = "un test avc dé fautte" if verificateur.langue.startswith("fr") else "a tset"
+		self.assertTrue(verificateur.fautes(texte))
+		if verificateur.langue.startswith("fr"):
+			self.assertIn("faute", verificateur.suggestions("fautte"))
+
+
 class Page(unittest.TestCase):
 	def setUp(self):
 		self.page = pagePhoenix.construirePage(_fenetre())
