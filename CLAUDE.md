@@ -144,3 +144,5 @@ toutes les informations, peut-être ailleurs aussi. Discord mis à jour le 10 d�
   ValuePattern.SetValue est accepté par Phoenix mais ne change rien : inutilisable.
 - Essai du joueur (14/12, soir) : correcteur dans Phoenix (son à la frappe, fautes à la relecture, menu des
   corrections et remplacement du mot), « cela fonctionne ».
+- 1.3.1 officielle le 14/12 (demande du joueur) : correcteur, anciens messages, zone d'écriture lue une fois.
+  GitHub latest = v1.3.1 ; formulaire du Store ouvert, à valider par le joueur (chaîne « stable » à la main).
