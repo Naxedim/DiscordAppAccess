@@ -116,3 +116,8 @@ toutes les informations, peut-être ailleurs aussi. Discord mis à jour le 10 d�
   faux au changement de salon). Journal (niveau info) : « liste des messages (N), défilement vers le haut/bas »
   et « messages chargés, N -> M, X s après le défilement ».
 - Essai du joueur (14/12, soir) : anciens messages et retour aux récents dans Phoenix, « cela fonctionne ».
+- Correcteur dans la zone d'écriture (joueur, 14/12) : la touche Applications faisait le clic droit au milieu de
+  la zone, pas sur le mot. Maintenant au milieu du caractère du curseur d'écriture (celui d'avant en fin de mot),
+  `positionDuCurseurDEcriture`. Fautes non annoncées par NVDA : la zone (UIA, TextPattern) a été lue vide de
+  l'extérieur, impossible de voir si Phoenix signale les fautes (annotations) ; l'ancien client Chromium le
+  faisait. À vérifier avec un mot fautif tapé par le joueur (rapport NVDA+alt+r dans la zone).

@@ -87,6 +87,47 @@ class Essais(unittest.TestCase):
 		self.assertEqual(liste, [])
 
 
+class CurseurDEcriture(unittest.TestCase):
+	"""Touche Applications dans la zone d'écriture : clic droit sur le mot du curseur (menu du correcteur)."""
+
+	class Info:
+		def __init__(self, textes, rangs, rang):
+			self.textes, self.rangs, self.rang = textes, rangs, rang
+
+		def expand(self, unite):
+			pass
+
+		def move(self, unite, pas):
+			self.rang += pas
+			return pas
+
+		@property
+		def text(self):
+			return self.textes[self.rang] if 0 <= self.rang < len(self.textes) else ""
+
+		@property
+		def boundingRects(self):
+			return [self.rangs[self.rang]] if 0 <= self.rang < len(self.rangs) else []
+
+	def _edition(self, rang):
+		sys.modules.setdefault("textInfos", types.ModuleType("textInfos"))
+		sys.modules["textInfos"].POSITION_CARET = "caret"
+		sys.modules["textInfos"].UNIT_CHARACTER = "character"
+		textes, rangs = ["b", "o", "n"], [(100, 10, 8, 20), (108, 10, 8, 20), (116, 10, 8, 20)]
+		edition = types.SimpleNamespace(role=Role.EDITABLETEXT)
+		edition.makeTextInfo = lambda position: self.Info(textes, rangs, rang)
+		return edition
+
+	def test_milieu_du_caractere_du_curseur(self):
+		self.assertEqual(phoenix.positionDuCurseurDEcriture(self._edition(1)), (112, 20))
+
+	def test_fin_de_mot_prend_le_caractere_d_avant(self):
+		self.assertEqual(phoenix.positionDuCurseurDEcriture(self._edition(3)), (120, 20))
+
+	def test_rien_hors_d_une_zone_d_edition(self):
+		self.assertIsNone(phoenix.positionDuCurseurDEcriture(types.SimpleNamespace(role=Role.BUTTON)))
+
+
 def _texte(nom):
 	return Noeud(Role.STATICTEXT, nom)
 

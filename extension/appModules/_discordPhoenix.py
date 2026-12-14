@@ -161,6 +161,29 @@ def centreDe(obj):
 	return x, y
 
 
+def positionDuCurseurDEcriture(obj):
+	"""Dans une zone d'édition : le milieu du caractère où se trouve le curseur d'écriture (celui d'avant s'il
+	est en fin de mot), pour que le clic droit vise le mot du correcteur. None ailleurs ou si illisible."""
+	if _lire(obj, "role") != Role.EDITABLETEXT:
+		return None
+	import textInfos
+	try:
+		info = obj.makeTextInfo(textInfos.POSITION_CARET)
+		info.expand(textInfos.UNIT_CHARACTER)
+		if not (info.text or "").strip():
+			info = obj.makeTextInfo(textInfos.POSITION_CARET)
+			if info.move(textInfos.UNIT_CHARACTER, -1):
+				info.expand(textInfos.UNIT_CHARACTER)
+		rects = list(info.boundingRects or ())
+	except Exception:
+		log.debugWarning("discordAppAccess : curseur d'écriture introuvable", exc_info=True)
+		return None
+	if not rects:
+		return None
+	gauche, haut, largeur, hauteur = rects[0][:4]
+	return gauche + largeur // 2, haut + hauteur // 2
+
+
 def estRacinePhoenix(obj):
 	"""L'élément UIA de la fenêtre Phoenix elle-même : c'est lui qui porte la page du mode navigation."""
 	return estPhoenix(obj) and bool(_lire(obj, "UIAIsWindowElement")) and _lire(obj, "UIAElement") is not None
@@ -333,7 +356,8 @@ class PartiePhoenix(appModuleHandler.AppModule):
 				cible = document.currentFocusableNVDAObject or focus
 			except Exception:
 				log.debugWarning("discordAppAccess : élément du curseur introuvable", exc_info=True)
-		position = centreDe(cible)
+		# Zone d'écriture : le menu du mot sous le curseur d'écriture (correcteur), comme dans l'ancien Discord.
+		position = (positionDuCurseurDEcriture(cible) if cible == focus else None) or centreDe(cible)
 		if position is None:
 			gesture.send()
 			return
