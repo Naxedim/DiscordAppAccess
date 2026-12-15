@@ -431,6 +431,8 @@ def lirePing(fenetre):
 		ui.message(_("Not connected to a voice channel"))
 		return
 	avant = len(_fenetresUIA(marcheur, racine))
+	log.info("discordAppAccess : ping, racine %r, bouton %r, fenêtres avant %d" % (
+		racine.CurrentName, bouton.CurrentName, avant))
 	invoquer = lambda: bouton.GetCurrentPattern(UIAHandler.UIA_InvokePatternId).QueryInterface(
 		UIAHandler.IUIAutomationInvokePattern).Invoke()
 	if avant == 0:
@@ -440,6 +442,11 @@ def lirePing(fenetre):
 		try:
 			fenetres = _fenetresUIA(marcheur, racine)
 			lignes = lignesDuPing(marcheur, fenetres[-1]) if fenetres else []
+			# Journal (joueur, 15/12 : « Ping unavailable » alors que la fenêtre s'ouvre) : ce qui est vu.
+			log.info("discordAppAccess : ping, essai %d, %d fenêtre(s), enfants %r, lignes %r" % (
+				essai, len(fenetres),
+				[(e.CurrentControlType, e.CurrentName) for e in _enfantsUIA(marcheur, fenetres[-1])] if fenetres else None,
+				lignes))
 			if not lignes and essai < ESSAIS_PING:
 				core.callLater(DELAI_PING, lire, essai + 1)
 				return
