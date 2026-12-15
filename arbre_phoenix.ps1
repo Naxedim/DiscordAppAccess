@@ -26,7 +26,8 @@ $cache.Pop()
 
 function Lire-Propriete($e, $p) {
 	$v = $e.GetCachedPropertyValue($p, $true)
-	if ($v -eq [System.Windows.Automation.AutomationElement]::NotSupported) { return $null }
+	# ReferenceEquals : avec -eq, True -eq NotSupported est vrai (conversion en booléen) et « choisi » était perdu.
+	if ([object]::ReferenceEquals($v, [System.Windows.Automation.AutomationElement]::NotSupported)) { return $null }
 	return $v
 }
 
