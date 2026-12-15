@@ -533,6 +533,15 @@ class Page(unittest.TestCase):
 		self.assertEqual([l for l in lignes if l], [
 			"Voir ton profil grâce au tag, ou postuler .", "Ton profil est privé.", "Modifier"])
 
+	def test_titre_par_sa_classe(self):
+		# Titre d'une section des paramètres du serveur : seulement sa classe dans l'arbre de Phoenix.
+		partie = Noeud(Role.GROUPING, "", enfants=[
+			Noeud(Role.STATICTEXT, "Intro"), Noeud(Role.STATICTEXT, "Section", classe=pagePhoenix.CLASSE_TITRE),
+			Noeud(Role.STATICTEXT, "Texte"), Noeud(Role.BUTTON, "Bouton", focalisable=True)])
+		page = pagePhoenix.construirePage(Noeud(Role.WINDOW, "Discord", enfants=[partie]))
+		titres = [(f.noeud.nom, f.champ.get("level")) for f in page.fiches if f.champ and f.champ.get("role") == Role.HEADING]
+		self.assertEqual(titres, [("Section", 2)])
+
 	def test_pas_de_parenthese_seule(self):
 		# Groupe « Dans un salon vocal (salon-1) » qui ne contient que « salon-1 » : pas de ligne « ) ».
 		groupe = Noeud(Role.GROUPING, "Dans un salon vocal (salon-1)", enfants=[_texte("salon-1")])

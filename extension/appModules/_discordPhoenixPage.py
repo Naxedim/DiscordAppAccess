@@ -31,6 +31,8 @@ ROLES_CONTENEUR = {
 }
 # Textes d'infobulle que Phoenix garde dans l'arbre (un par serveur dans la liste des serveurs).
 CLASSES_IGNOREES = {"mana-tooltip-text"}
+# Classe des titres de Phoenix (paramètres du serveur), sans niveau ni rôle de titre dans l'arbre UIA.
+CLASSE_TITRE = "mana-heading-named-by-text"
 # Un groupe de petits éléments (texte d'un message avec ses émojis) tient sur une seule ligne.
 ENFANTS_EN_LIGNE_MAX = 12
 NOEUDS_MAX = 6000
@@ -295,6 +297,9 @@ def _enLigne(noeud):
 	# Interrupteurs (micro, son) : panneau du bas, jamais un texte de message. En sourdine, Phoenix y ajoute un
 	# texte (« Ne plus rendre muet ») et tout le panneau tenait sur une ligne (15/12).
 	if any(e.role == Role.SWITCH for e in noeud.enfants):
+		return False
+	# Un titre (classe de titre de Phoenix) est sur sa ligne.
+	if any(e.classe == CLASSE_TITRE for e in noeud.enfants):
 		return False
 	enfants = noeud.enfants
 	# Partie titrée d'un profil (« Membre depuis » + la date, « Note » + la zone) : titre 2 puis le reste sur ses
@@ -736,6 +741,10 @@ def _parcourir(ecrivain, noeud, profondeur=0, enLigne=False, etiquette=None):
 		niveau = niveauDeTitre(ecrivain.region, noeud, enfants, rang, ecrivain.dialogue)
 		if niveau is None and enfant.niveau and enfant.role == Role.STATICTEXT:
 			niveau = enfant.niveau  # titre marqué par Phoenix lui-même, qu'aucune règle ne prend
+		if niveau is None and enfant.role == Role.STATICTEXT and enfant.nom and enfant.classe == CLASSE_TITRE:
+			# Titres des paramètres du serveur (« Membres récents », « Rôles », « Webhooks ») : Phoenix ne les
+			# marque que par leur classe ; l'ancien Discord en fait des titres (comparaison du 15/12).
+			niveau = 2
 		if niveau is not None:
 			_ligneDeTitre(ecrivain, [enfant], profondeur + 1, niveau, etiquetteEnfant)
 		else:
