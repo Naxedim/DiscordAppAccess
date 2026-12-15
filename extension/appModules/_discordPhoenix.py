@@ -34,6 +34,9 @@ DELAIS_BASCULE = (300, 700)
 # (ms, le temps que Phoenix ait le caractère), et remplacement après la fermeture du menu.
 DELAI_VERIFICATION = 60
 DELAI_APRES_MENU = 250
+# Menu ouvert : attente avant de mettre le focus sur sa première option (que NVDA ait dit « menu »).
+DELAI_PREMIERE_OPTION = 50
+ROLES_OPTION_DE_MENU = {Role.MENUITEM, Role.CHECKMENUITEM, Role.RADIOMENUITEM, Role.CHECKBOX}
 DELAI_LETTRES = 60
 # Caractères qui font partie d'un mot : taper autre chose vérifie le mot qui précède.
 LETTRES_DE_MOT = "'’-"
@@ -427,6 +430,29 @@ def jouerSonDeFaute():
 		log.debugWarning("discordAppAccess : son de faute impossible", exc_info=True)
 
 
+def premiereOptionDuMenu(menu):
+	"""Menu de Phoenix ouvert : le focus est sur le menu lui-même, NVDA ne dit que « menu ». Dans l'ancien Discord
+	(Chrome), le focus arrive sur la première option. Phoenix suit un focus UIA posé sur une option (essai du
+	15/12 : focus sur la 3e, flèche haut donne la 2e)."""
+	try:
+		if api.getFocusObject() != menu:
+			return
+		enfant = _lire(menu, "firstChild")
+		for _ in range(ELEMENTS_MAX):
+			if enfant is None:
+				return
+			etats = _lire(enfant, "states") or ()
+			if (
+				_lire(enfant, "role") in ROLES_OPTION_DE_MENU and controlTypes.State.FOCUSABLE in etats
+				and controlTypes.State.UNAVAILABLE not in etats
+			):
+				enfant.setFocus()
+				return
+			enfant = _lire(enfant, "next")
+	except Exception:
+		log.debugWarning("discordAppAccess : première option du menu non atteinte", exc_info=True)
+
+
 def echoSeulementEnEdition():
 	"""Vrai si NVDA dit les caractères tapés dans les zones d'édition seulement (réglage du clavier)."""
 	try:
@@ -583,6 +609,8 @@ class PartiePhoenix(appModuleHandler.AppModule):
 			suite(obj, nextHandler)
 		else:
 			nextHandler()
+		if estPhoenix(obj) and _lire(obj, "role") == Role.POPUPMENU:
+			core.callLater(DELAI_PREMIERE_OPTION, premiereOptionDuMenu, obj)
 
 	def event_typedCharacter(self, obj, nextHandler, ch):
 		suite = getattr(super(), "event_typedCharacter", None)
