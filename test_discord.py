@@ -376,6 +376,16 @@ class Essais(unittest.TestCase):
 	def test_installation_par_le_store_reconnue(self):
 		self.assertFalse(maj.installeeParLeStore("discordAppAccess"))
 
+	def test_duree_d_appel_non_relue(self):
+		# Phoenix : seule la durée change dans le nom du salon vocal, NVDA ne le relit pas.
+		sansNombres = discord.phoenix.sansNombres
+		self.assertEqual(
+			sansNombres("Salon (salon vocal), Personne, durée de l'appel 0\xa0minute, 15\xa0secondes"),
+			sansNombres("Salon (salon vocal), Personne, durée de l'appel 1\xa0minute, 0\xa0seconde"))
+		self.assertNotEqual(
+			sansNombres("Salon (salon vocal), Personne, durée 1\xa0minute"),
+			sansNombres("Salon (salon vocal), Personne, Autre, durée 1\xa0minute"))
+
 	def test_arbre_limite(self):
 		menu = Faux(Role.MENU, children=[Faux(Role.MENUITEM, "x") for _ in range(1000)])
 		self.assertLessEqual(len(ancien.arbre(menu)), ancien.ELEMENTS_MAX)

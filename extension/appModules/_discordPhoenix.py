@@ -430,6 +430,12 @@ def jouerSonDeFaute():
 		log.debugWarning("discordAppAccess : son de faute impossible", exc_info=True)
 
 
+def sansNombres(texte):
+	"""Le texte sans ses nombres ni le mot qui suit chacun (« 0 minute, 15 secondes » -> « #, # »)."""
+	import re
+	return re.sub(r"\d+(?:\s|\xa0)*\w*", "#", texte or "")
+
+
 def premiereOptionDuMenu(menu):
 	"""Menu de Phoenix ouvert : le focus est sur le menu lui-même, NVDA ne dit que « menu ». Dans l'ancien Discord
 	(Chrome), le focus arrive sur la première option. Phoenix suit un focus UIA posé sur une option (essai du
@@ -609,8 +615,25 @@ class PartiePhoenix(appModuleHandler.AppModule):
 			suite(obj, nextHandler)
 		else:
 			nextHandler()
+		if estPhoenix(obj):
+			self._nomDuFocus = (obj, _lire(obj, "name") or "")
 		if estPhoenix(obj) and _lire(obj, "role") == Role.POPUPMENU:
 			core.callLater(DELAI_PREMIERE_OPTION, premiereOptionDuMenu, obj)
+
+	def event_nameChange(self, obj, nextHandler):
+		if estPhoenix(obj) and obj == api.getFocusObject():
+			nom = _lire(obj, "name") or ""
+			avant = getattr(self, "_nomDuFocus", None)
+			self._nomDuFocus = (obj, nom)
+			if avant is not None and avant[0] == obj and avant[1] != nom and sansNombres(avant[1]) == sansNombres(nom):
+				# Salon vocal où l'on est : Phoenix change son nom toutes les 15 s (« durée de l'appel 0 minute,
+				# 15 secondes ») et NVDA le relisait en coupant la lecture (essai de l'assistant, 15/12).
+				return
+		suite = getattr(super(), "event_nameChange", None)
+		if suite is not None:
+			suite(obj, nextHandler)
+		else:
+			nextHandler()
 
 	def event_typedCharacter(self, obj, nextHandler, ch):
 		suite = getattr(super(), "event_typedCharacter", None)
