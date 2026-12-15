@@ -225,3 +225,10 @@ toutes les informations, peut-être ailleurs aussi. Discord mis à jour le 10 d�
 - Échap après NVDA+espace (mode formulaire manuel) : NVDA ne repasse pas en navigation, il envoie Échap à
   Discord (règle de NVDA, `disableAutoPassThrough`) ; si le focus est hors de la boîte ouverte, l'extension l'y
   met d'abord.
+- Paramètres du serveur (comparaison des 18 onglets ancien / Phoenix, 15/12, relevés UIA sans toucher aux
+  réglages) : presque tout se lit pareil. Corrigé : paragraphe dont les liens sont les enfants (texte perdu),
+  lien répété en fin de texte, titres marqués seulement par la classe `mana-heading-named-by-text` (titres 2),
+  phrase découpée en un texte par mot (« Activer la communauté »). Pas faisable : Phoenix ne donne pas
+  « 0/2 boosts » (Autocollants) ni les dates exactes et « Invité(e) par » des membres (pas de vrai tableau).
+  Phoenix a planté trois fois (heap corruption, journal `phoenix/logs/discord-desktop.log`) pendant un relevé
+  UIA complet juste après un changement d'onglet ; jamais avec NVDA seul : attendre 4 s ou plus avant un relevé.
