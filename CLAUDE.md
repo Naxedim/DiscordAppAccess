@@ -196,6 +196,18 @@ toutes les informations, peut-être ailleurs aussi. Discord mis à jour le 10 d�
   Un groupe qui contient des TreeItem n'est plus mis sur une ligne (essai `test_mp_non_lus_un_par_ligne`).
 - Comparaison complète ancien / Phoenix par NVDA (15/12) : `rapports/comparaison-ancien-phoenix-2026-12-15.md`
   (noms dedans, jamais committé). Liste des corrections proposées au joueur dans ce rapport.
+- Corrections issues de la comparaison (15/12, 1.3.2, à essayer par le joueur ; vérifiées sur arbres relevés
+  et essais, pas encore dans NVDA) : listes d'amis/MP/membres chargées par molette au bord (`bordDeListe`) ;
+  touche Applications : élément d'une liste rendu visible avant le clic droit (`_clicDroitVisible`, une liste de
+  Phoenix a la taille de sa partie visible) ; Échap dans la zone d'écriture = mode navigation ; nom, pseudo,
+  statut sous « Gérer le profil » ; fenêtres internes = DIALOG (`FenetreDePhoenix`) ; profil : titres 2,
+  badges un par ligne ; panneau du bas jamais « main » ; caméra/partage = boutons bascule.
+  Restent (relevés à faire dans Phoenix, pas pendant que le joueur s'en sert) : sous-menu du statut qui se
+  referme, 1re option des menus, « Ton statut » et « 200 Orbs » en titres, « ) » et « Voir le profil du jeu »
+  ×4 sur la page Amis, Ctrl+K sans position, paramètres (valeurs doublées, radio « sélectionné non coché »),
+  durée d'appel qui coupe la lecture.
+- Installer chaque version construite : `boite a outils\nvda\installer_extension.py FICHIER` ; le joueur
+  relance NVDA. Ne pas piloter Phoenix pendant que le joueur l'utilise (dernière touche dans nvda.log).
 - Échap après NVDA+espace (mode formulaire manuel) : NVDA ne repasse pas en navigation, il envoie Échap à
   Discord (règle de NVDA, `disableAutoPassThrough`) ; si le focus est hors de la boîte ouverte, l'extension l'y
   met d'abord.
