@@ -209,7 +209,13 @@ toutes les informations, peut-être ailleurs aussi. Discord mis à jour le 10 d�
   une zone d'édition pour NVDA) ; radio choisi = CHECKED ; valeurs plus dans le champ ; menu ouvert = focus
   sur sa 1re option (Phoenix suit le focus UIA) ; durée d'appel : nameChange du focus où seuls les nombres
   changent ignoré (toutes les 15 s). Phoenix ne marque aucun thème choisi dans Apparence sauf
-  « Synchroniser » : rien à lire de plus. Restent (à vérifier d'abord) : tag de serveur, ping vocal.
+  « Synchroniser » : rien à lire de plus. Reste (à vérifier d'abord) : tag de serveur.
+- Catégories de salons (joueur, 15/12) : Entrée en mode navigation les replie/déplie par le motif UIA
+  ExpandCollapse (`replierOuDeplier`, bouton réduit/développé dans un élément de liste, hors fenêtre).
+- Ping (joueur, 15/12) : Phoenix ne le montre que dans la fenêtre « Détails de la voix ». NVDA+alt+p
+  (`lirePing`) l'ouvre par Invoke, lit les lignes chiffrées, la referme par Invoke ; pas en vocal = message.
+  Essais de l'assistant : ne pas ramener Phoenix au premier plan pendant que le joueur tape (une lettre est
+  partie dans la zone de message le 15/12) ; préférer les motifs UIA, qui n'envoient aucune touche.
 - Installer chaque version construite : `boite a outils\nvda\installer_extension.py FICHIER` ; le joueur
   relance NVDA. Ne pas piloter Phoenix pendant que le joueur l'utilise (dernière touche dans nvda.log).
 - Échap après NVDA+espace (mode formulaire manuel) : NVDA ne repasse pas en navigation, il envoie Échap à
