@@ -1010,6 +1010,36 @@ def listeEnBas(page, decalage):
 	return None
 
 
+# Liste d'amis, de MP, de membres : Phoenix n'y garde qu'une fenêtre d'une trentaine d'éléments et charge la suite
+# en défilant (vu de l'extérieur le 15/12 : 64 amis annoncés, 35 dans l'arbre ; après défilement vers le bas, la
+# fin de la liste arrive et le haut s'en va). En dessous de ce nombre d'éléments, la liste n'est pas coupée.
+ELEMENTS_AU_BORD = 3
+ELEMENTS_MIN_LISTE_COUPEE = 8
+
+
+def bordDeListe(page, decalage):
+	"""(fiche de la liste, sens) quand le curseur est sur l'un des premiers (sens 1, défiler vers le haut) ou des
+	derniers (sens -1, vers le bas) éléments d'une liste sans messages, sinon (None, 0).
+	Les éléments comptés sont ceux de la liste elle-même, pas ceux d'une liste incluse."""
+	for fiche in page.fichesContenant(decalage):
+		if fiche.noeud.role != Role.LIST or fiche.champ is None:
+			continue
+		dedans = [f for f in page.fiches if fiche.debut <= f.debut < fiche.fin and f is not fiche and f.champ is not None]
+		if any(f.champ.get("role") == Role.ARTICLE for f in dedans):
+			return None, 0
+		incluses = [f for f in dedans if f.noeud.role == Role.LIST]
+		elements = [f for f in dedans if f.champ.get("role") == Role.LISTITEM
+			and not any(l.debut <= f.debut < l.fin for l in incluses)]
+		if len(elements) < ELEMENTS_MIN_LISTE_COUPEE:
+			return None, 0
+		if decalage >= elements[-ELEMENTS_AU_BORD].debut:
+			return fiche, -1
+		if decalage < elements[ELEMENTS_AU_BORD - 1].fin:
+			return fiche, 1
+		return None, 0
+	return None, 0
+
+
 def fichesDuType(page, type_, direction, decalage):
 	"""Les fiches d'un type, dans l'ordre où le mode navigation les parcourt depuis decalage (None : le début)."""
 	test = TYPES_RAPIDES.get(type_)

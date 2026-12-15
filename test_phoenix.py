@@ -436,6 +436,19 @@ class Page(unittest.TestCase):
 			Noeud(Role.LISTITEM, "salon-1", focalisable=True), Noeud(Role.LISTITEM, "salon-2", focalisable=True)])]))
 		self.assertIsNone(pagePhoenix.listeEnHaut(page, page.texte.index("salon-1")))
 
+	def test_bords_d_une_liste_d_amis(self):
+		# Liste coupée par Phoenix : défiler vers le bas sur les 3 derniers, vers le haut sur les 3 premiers.
+		amis = [Noeud(Role.LISTITEM, enfants=[Noeud(Role.BUTTON, "Personne %d" % n, focalisable=True)]) for n in range(1, 11)]
+		page = pagePhoenix.construirePage(Noeud(Role.WINDOW, "Discord", enfants=[Noeud(Role.LIST, "Amis", enfants=amis)]))
+		sens = [pagePhoenix.bordDeListe(page, page.texte.index("Personne %d\n" % n))[1] for n in range(1, 11)]
+		self.assertEqual(sens, [1, 1, 1, 0, 0, 0, 0, -1, -1, -1])
+		# Liste courte (salons) ou liste de messages : rien.
+		courte = pagePhoenix.construirePage(Noeud(Role.WINDOW, "Discord", enfants=[Noeud(Role.LIST, "Salons", enfants=amis[:4])]))
+		self.assertEqual(pagePhoenix.bordDeListe(courte, courte.texte.index("Personne 4"))[1], 0)
+		messages = pagePhoenix.construirePage(_fenetre())
+		article = [f for f in messages.fiches if f.champ and f.champ.get("role") == Role.ARTICLE][0]
+		self.assertEqual(pagePhoenix.bordDeListe(messages, article.debut)[1], 0)
+
 	def test_mp_non_lus_un_par_ligne(self):
 		# Groupe des MP non lus en haut de la liste des serveurs : un élément par ligne (Entrée ouvre le bon).
 		def mp(nom):

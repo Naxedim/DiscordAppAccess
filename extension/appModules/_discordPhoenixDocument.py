@@ -78,6 +78,9 @@ DUREE_SANS_FORMULAIRE = 1.5
 # la liste (crans de 120), au plus une fois par INTERVALLE_DEFILEMENT secondes ; la souris revient ensuite.
 CRANS_DEFILEMENT = 20
 INTERVALLE_DEFILEMENT = 1.0
+# Liste d'amis, de MP, de membres : 10 crans font arriver une nouvelle fenêtre qui chevauche encore l'ancienne
+# (vu de l'extérieur le 15/12) ; 5 pour garder une marge.
+CRANS_LISTE = 5
 DELAI_RETOUR_SOURIS = 150
 
 
@@ -457,6 +460,7 @@ class DocumentPhoenix(browseMode.BrowseModeDocumentTreeInterceptor):
 				# Revenir aux messages récents : seulement après être remonté dans ce salon (en bas, rien à charger).
 				fiche, sens = pagePhoenix.listeEnBas(self._page, decalage), -1
 			if fiche is None:
+				self._bordDeListe(decalage)
 				return
 			self._dernierDefilement = time.monotonic()
 			self._messagesAuDefilement = pagePhoenix.nombreDeMessages(self._page)
@@ -465,6 +469,21 @@ class DocumentPhoenix(browseMode.BrowseModeDocumentTreeInterceptor):
 			self._defiler(self._objetDeFiche(fiche), sens)
 		except Exception:
 			log.debugWarning("discordAppAccess : défilement impossible", exc_info=True)
+
+	def _bordDeListe(self, decalage):
+		"""Liste d'amis, de MP ou de membres : au bord, la faire défiler pour que Phoenix charge la suite. Vers le
+		haut seulement si l'extension l'a déjà fait descendre (au départ, la liste est en haut)."""
+		fiche, sens = pagePhoenix.bordDeListe(self._page, decalage)
+		if fiche is None:
+			return
+		descendues = self.__dict__.setdefault("_listesDescendues", set())
+		cle = tuple(fiche.noeud.rid or ())
+		if sens > 0 and cle not in descendues:
+			return
+		if sens < 0:
+			descendues.add(cle)
+		self._dernierDefilement = time.monotonic()
+		self._defiler(self._objetDeFiche(fiche), sens, CRANS_LISTE, "liste")
 
 	def _mesurerChargement(self, page):
 		"""Au journal : combien de temps Phoenix a mis à ajouter les anciens messages après le défilement."""
@@ -477,7 +496,7 @@ class DocumentPhoenix(browseMode.BrowseModeDocumentTreeInterceptor):
 				% (avant, apres, time.monotonic() - self._dernierDefilement))
 			self._messagesAuDefilement = None
 
-	def _defiler(self, liste, sens=1):
+	def _defiler(self, liste, sens=1, crans=CRANS_DEFILEMENT, quoi="liste des messages"):
 		"""Molette au milieu de la liste : sens 1 vers le haut (anciens messages), -1 vers le bas (récents)."""
 		lieu = getattr(liste, "location", None)
 		if not lieu or lieu[2] <= 0 or lieu[3] <= 0:
@@ -485,9 +504,9 @@ class DocumentPhoenix(browseMode.BrowseModeDocumentTreeInterceptor):
 		import mouseHandler
 		avant = winUser.getCursorPos()
 		winUser.setCursorPos(lieu[0] + lieu[2] // 2, lieu[1] + lieu[3] // 2)
-		mouseHandler.executeMouseEvent(winUser.MOUSEEVENTF_WHEEL, 0, 0, sens * 120 * CRANS_DEFILEMENT)
-		log.info("discordAppAccess : liste des messages (%d), défilement vers le %s"
-			% (getattr(self, "_messagesAuDefilement", 0), "haut" if sens > 0 else "bas"))
+		mouseHandler.executeMouseEvent(winUser.MOUSEEVENTF_WHEEL, 0, 0, sens * 120 * crans)
+		log.info("discordAppAccess : %s (%d), défilement vers le %s"
+			% (quoi, getattr(self, "_messagesAuDefilement", 0) or 0, "haut" if sens > 0 else "bas"))
 		core.callLater(DELAI_RETOUR_SOURIS, winUser.setCursorPos, *avant)
 
 	def event_gainFocus(self, obj, nextHandler):
