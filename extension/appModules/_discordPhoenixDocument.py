@@ -27,6 +27,7 @@ except ImportError:  # pragma: no cover
 		return False
 
 from . import _discordPhoenixPage as pagePhoenix
+from ._discordCommun import messageDeMolette, posterMessages
 
 addonHandler.initTranslation()
 
@@ -78,13 +79,12 @@ DUREE_SANS_FORMULAIRE = 1.5
 # Haut de la liste des messages : Phoenix ne charge les plus anciens qu'en faisant défiler la liste (aucun motif
 # de défilement UIA), et seulement une fois arrivé tout en haut (5 crans ne suffisaient pas, journal du 14/12).
 # Quand le curseur arrive sur l'un des premiers messages, la molette tourne vers le haut au-dessus de
-# la liste (crans de 120), au plus une fois par INTERVALLE_DEFILEMENT secondes ; la souris revient ensuite.
+# la liste (crans de 120, message posté à la fenêtre), au plus une fois par INTERVALLE_DEFILEMENT secondes.
 CRANS_DEFILEMENT = 20
 INTERVALLE_DEFILEMENT = 1.0
 # Liste d'amis, de MP, de membres : 10 crans font arriver une nouvelle fenêtre qui chevauche encore l'ancienne
 # (vu de l'extérieur le 15/12) ; 5 pour garder une marge.
 CRANS_LISTE = 5
-DELAI_RETOUR_SOURIS = 150
 
 
 def elementAValider(obj, profondeur=4):
@@ -644,13 +644,12 @@ class DocumentPhoenix(browseMode.BrowseModeDocumentTreeInterceptor):
 		lieu = getattr(liste, "location", None)
 		if not lieu or lieu[2] <= 0 or lieu[3] <= 0:
 			return
-		import mouseHandler
-		avant = winUser.getCursorPos()
-		winUser.setCursorPos(lieu[0] + lieu[2] // 2, lieu[1] + lieu[3] // 2)
-		mouseHandler.executeMouseEvent(winUser.MOUSEEVENTF_WHEEL, 0, 0, sens * 120 * crans)
-		log.info("discordAppAccess : %s (%d), défilement vers le %s"
-			% (quoi, getattr(self, "_messagesAuDefilement", 0) or 0, "haut" if sens > 0 else "bas"))
-		core.callLater(DELAI_RETOUR_SOURIS, winUser.setCursorPos, *avant)
+		# Molette postée à la fenêtre au milieu de la liste : le pointeur ne bouge pas (voir posterMessages).
+		centre = (lieu[0] + lieu[2] // 2, lieu[1] + lieu[3] // 2)
+		postes = posterMessages(getattr(liste, "windowHandle", None), [messageDeMolette(*centre, sens * crans)])
+		log.info("discordAppAccess : %s (%d), défilement vers le %s%s"
+			% (quoi, getattr(self, "_messagesAuDefilement", 0) or 0, "haut" if sens > 0 else "bas",
+				"" if postes else ", message refusé"))
 
 	def event_gainFocus(self, obj, nextHandler):
 		"""En mode navigation, Phoenix déplace parfois le focus d'un serveur au voisin, un peu après une flèche

@@ -198,52 +198,23 @@ def motAutour(texte, position):
 	return debut, fin
 
 
-# Remplacer un mot : flèches droite jusqu'à sa fin, retour arrière sur toute sa longueur, puis le mot corrigé
-# tapé en caractères Unicode. Un seul SendInput : l'ordre est garanti. NVDA ignore ces touches injectées.
+# Remplacer un mot : flèches droite jusqu'à sa fin, retour arrière sur toute sa longueur, puis le mot corrigé.
+# Ce sont des messages postés à la fenêtre de Phoenix (WM_KEYDOWN/UP, WM_CHAR), pas de vraies touches : ils
+# passent dans l'ordre, d'un seul coup (SendInput perdait les lettres envoyées avec les retours arrière, 14/12),
+# sans dépendre des touches que tient l'utilisateur ni passer par NVDA (essai de l'assistant, 15/12).
 VK_DROITE, VK_RETOUR_ARRIERE = 0x27, 0x08
-TOUCHE_ETENDUE, TOUCHE_RELACHEE, TOUCHE_UNICODE = 0x1, 0x2, 0x4
+WM_KEYDOWN, WM_KEYUP, WM_CHAR = 0x0100, 0x0101, 0x0102
+# lParam : une répétition ; au relâchement, touche déjà enfoncée et relâchée (bits 30 et 31).
+APPUI, RELACHE = 0x00000001, 0xC0000001
 
 
-def evenementsDeRemplacement(versLaFin, aEffacer, texte):
-	"""Les touches (vk, scan, drapeaux) qui remplacent le mot : appuis et relâchements."""
-	evenements = []
-	for vk, nombre, drapeaux in ((VK_DROITE, versLaFin, TOUCHE_ETENDUE), (VK_RETOUR_ARRIERE, aEffacer, 0)):
+def messagesDeRemplacement(versLaFin, aEffacer, texte):
+	"""Les messages (message, wParam, lParam) qui remplacent le mot."""
+	messages = []
+	for vk, nombre in ((VK_DROITE, versLaFin), (VK_RETOUR_ARRIERE, aEffacer)):
 		for _rang in range(max(0, nombre)):
-			evenements += [(vk, 0, drapeaux), (vk, 0, drapeaux | TOUCHE_RELACHEE)]
+			messages += [(WM_KEYDOWN, vk, APPUI), (WM_KEYUP, vk, RELACHE)]
 	octets = texte.encode("utf-16-le")
 	for rang in range(0, len(octets), 2):
-		unite = int.from_bytes(octets[rang:rang + 2], "little")
-		evenements += [(0, unite, TOUCHE_UNICODE), (0, unite, TOUCHE_UNICODE | TOUCHE_RELACHEE)]
-	return evenements
-
-
-class _ClavierInput(ctypes.Structure):
-	_fields_ = [
-		("wVk", ctypes.c_ushort), ("wScan", ctypes.c_ushort), ("dwFlags", c_ulong), ("time", c_ulong),
-		("dwExtraInfo", ctypes.c_size_t),
-	]
-
-
-class _SourisInput(ctypes.Structure):
-	_fields_ = [
-		("dx", c_long), ("dy", c_long), ("mouseData", c_ulong), ("dwFlags", c_ulong), ("time", c_ulong),
-		("dwExtraInfo", ctypes.c_size_t),
-	]
-
-
-class _Union(ctypes.Union):
-	_fields_ = [("ki", _ClavierInput), ("mi", _SourisInput)]
-
-
-class _Input(ctypes.Structure):
-	_fields_ = [("type", c_ulong), ("u", _Union)]
-
-
-def envoyerTouches(evenements):
-	if not evenements:
-		return 0
-	tableau = (_Input * len(evenements))()
-	for rang, (vk, scan, drapeaux) in enumerate(evenements):
-		tableau[rang].type = 1  # INPUT_KEYBOARD
-		tableau[rang].u.ki = _ClavierInput(vk, scan, drapeaux, 0, 0)
-	return ctypes.windll.user32.SendInput(len(evenements), tableau, ctypes.sizeof(_Input))
+		messages.append((WM_CHAR, int.from_bytes(octets[rang:rang + 2], "little"), APPUI))
+	return messages

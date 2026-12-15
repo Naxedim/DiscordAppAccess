@@ -20,7 +20,7 @@ from logHandler import log
 from NVDAObjects import NVDAObject
 from scriptHandler import script
 
-from appModules._discordCommun import _lire, estPhoenix, tracer
+from appModules._discordCommun import _lire, estPhoenix, messageDeMolette, posterMessages, tracer
 
 addonHandler.initTranslation()
 
@@ -40,7 +40,6 @@ DELAI_PREMIERE_OPTION = 50
 DELAI_PING = 200
 ESSAIS_PING = 10
 ROLES_OPTION_DE_MENU = {Role.MENUITEM, Role.CHECKMENUITEM, Role.RADIOMENUITEM, Role.CHECKBOX}
-DELAI_LETTRES = 60
 # Caractères qui font partie d'un mot : taper autre chose vérifie le mot qui précède.
 LETTRES_DE_MOT = "'’-"
 
@@ -936,13 +935,9 @@ class PartiePhoenix(appModuleHandler.AppModule):
 			# Translators: the element under the browse cursor could not be scrolled into view for its menu.
 			ui.message(_("Element not visible, menu not opened"))
 			return True
-		import mouseHandler
-		import winUser
-		avant = winUser.getCursorPos()
-		winUser.setCursorPos((vue.left + vue.right) // 2, (vue.top + vue.bottom) // 2)
 		sens = 1 if y < vue.top else -1
-		mouseHandler.executeMouseEvent(winUser.MOUSEEVENTF_WHEEL, 0, 0, sens * 120 * CRANS_VERS_ELEMENT)
-		winUser.setCursorPos(*avant)
+		centre = ((vue.left + vue.right) // 2, (vue.top + vue.bottom) // 2)
+		posterMessages(_lire(cible, "windowHandle"), [messageDeMolette(*centre, sens * CRANS_VERS_ELEMENT)])
 		core.callLater(DELAI_APRES_DEFILEMENT, self._clicDroitVisible, cible, essais - 1)
 		return True
 
@@ -1008,7 +1003,7 @@ class PartiePhoenix(appModuleHandler.AppModule):
 			jouerSonDeFaute()
 			return
 		debut, fin = bornes
-		# Effacer, puis taper après une pause : envoyées d'un seul coup, Phoenix perd les lettres (essai du 14/12 :
-		# le mot effacé, rien d'écrit ; avec 30 ms entre les deux, le mot est bien remplacé).
-		module.envoyerTouches(module.evenementsDeRemplacement(fin - lu[1], fin - debut, ""))
-		core.callLater(DELAI_LETTRES, module.envoyerTouches, module.evenementsDeRemplacement(0, 0, valeur))
+		# Messages postés à la fenêtre : tout part d'un seul coup, dans l'ordre (voir messagesDeRemplacement).
+		messages = module.messagesDeRemplacement(fin - lu[1], fin - debut, valeur)
+		postes = posterMessages(fenetre, messages) if fenetre else 0
+		log.info("discordAppAccess : correction, %d messages sur %d postés" % (postes, len(messages)))

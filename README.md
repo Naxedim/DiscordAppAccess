@@ -61,12 +61,13 @@ window it opens). In these cases only, the add-on acts as a user would, inside D
 
 - **Mouse wheel**: to load older messages when you reach the top of a channel, to bring the recent ones back,
   to load the rest of a friends, direct messages or members list, and to scroll an item of a list into view
-  before its menu opens. The mouse pointer is moved over the list, the wheel turns, and the pointer goes back
-  to where it was.
+  before its menu opens. The wheel message is posted to Discord's window: the mouse pointer does not move.
 - **Right click**: the Applications key and Shift+F10 open the menu of the element you are on by a right click
   at its place (the new app opens the menu of the element under the mouse).
 - **Keys**: replacing a misspelled word types the correction (the value pattern of the message field changes
-  nothing); Enter is sent to open a server or a direct message, a button with a menu, or a window; Escape is
+  nothing, and selecting text through UI Automation is ignored). These keys are messages posted to Discord's
+  window, not real key presses: they arrive in order, keys you are holding do not mix with them, and NVDA does
+  not see them. Enter is sent to open a server or a direct message, a button with a menu, or a window; Escape is
   sent after the focus is put back in a dialog so that Discord closes it.
 
 Wherever the new app offers a UI Automation pattern (Invoke, Select, ExpandCollapse), the add-on uses it
@@ -165,10 +166,12 @@ moyen pour certaines actions. Dans ces cas-là seulement, l'extension agit comme
 de Discord :
 - **Molette de la souris** : charger les anciens messages en haut d'un salon, revenir aux récents, charger la
   suite des listes d'amis, de messages privés et de membres, rendre visible un élément d'une liste avant
-  d'ouvrir son menu. Le pointeur passe sur la liste, la molette tourne, puis le pointeur revient à sa place.
+  d'ouvrir son menu. La molette est un message envoyé à la fenêtre de Discord : le pointeur ne bouge pas.
 - **Clic droit** : la touche Applications et Maj+F10 ouvrent le menu de l'élément où l'on se trouve par un
   clic droit à sa place (la nouvelle application ouvre le menu de l'élément sous la souris).
-- **Touches** : remplacer un mot faux tape la correction ; Entrée est envoyée pour ouvrir un serveur ou un
+- **Touches** : remplacer un mot faux tape la correction, par des messages envoyés à la fenêtre de Discord et
+  non de vraies touches : ils arrivent dans l'ordre, les touches que vous tenez ne s'y mêlent pas et NVDA ne
+  les entend pas ; Entrée est envoyée pour ouvrir un serveur ou un
   message privé, un bouton à menu ou une fenêtre ; Échap est envoyée après avoir remis le focus dans une boîte
   de dialogue, pour que Discord la ferme.
 

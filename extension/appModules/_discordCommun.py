@@ -15,6 +15,34 @@ TRACE_MAX = 200000
 CLASSE_FENETRE_PHOENIX = "Zed::Window"
 
 
+WM_MOUSEWHEEL = 0x020A
+
+
+def messageDeMolette(x, y, crans):
+	"""(message, wParam, lParam) d'un tour de molette au point d'écran (x, y) ; crans > 0 vers le haut."""
+	return (WM_MOUSEWHEEL, ((120 * crans) & 0xFFFF) << 16, ((y & 0xFFFF) << 16) | (x & 0xFFFF))
+
+
+def posterMessages(fenetre, messages):
+	"""Poste les messages (message, wParam, lParam) à la fenêtre, dans l'ordre, sans attendre.
+
+	Pour Phoenix, à la place de vraies touches ou d'une vraie molette : rien ne passe par le clavier, la souris ou
+	NVDA, le pointeur ne bouge pas, les touches tenues par l'utilisateur ne s'y mêlent pas (essais du 15/12 :
+	défilement, lettres, flèches et retour arrière acceptés ; une fenêtre cachée ne défile pas). Rend le nombre
+	de messages postés."""
+	import ctypes
+	from ctypes import wintypes
+	# Une bibliothèque à nous : changer les types de la fonction partagée de ctypes.windll toucherait NVDA.
+	poster = ctypes.WinDLL("user32").PostMessageW
+	poster.argtypes = (wintypes.HWND, wintypes.UINT, wintypes.WPARAM, wintypes.LPARAM)
+	poster.restype = wintypes.BOOL
+	postes = 0
+	for message, wParam, lParam in messages:
+		if poster(fenetre, message, wParam, lParam):
+			postes += 1
+	return postes
+
+
 def _lire(obj, attribut):
 	try:
 		return getattr(obj, attribut)

@@ -160,6 +160,7 @@ def _fenetre():
 
 
 correcteurModule = importlib.import_module("appModules._discordPhoenixCorrecteur")
+communModule = importlib.import_module("appModules._discordCommun")
 
 
 class FauxVerificateur:
@@ -220,13 +221,20 @@ class Correcteur(unittest.TestCase):
 		texte = "\U0001F600 avc"
 		self.assertEqual(correcteurModule._enCaracteresPython(texte, [(3, 3)]), [(2, 3)])
 
-	def test_touches_de_remplacement(self):
-		touches = correcteurModule.evenementsDeRemplacement(2, 3, "é")
-		vk = correcteurModule
-		self.assertEqual(touches[:4], [(vk.VK_DROITE, 0, 1), (vk.VK_DROITE, 0, 3)] * 2)
-		self.assertEqual([t[0] for t in touches[4:10]], [vk.VK_RETOUR_ARRIERE] * 6)
-		self.assertEqual(touches[10:], [(0, 0xE9, 4), (0, 0xE9, 6)])
-		self.assertEqual(len(correcteurModule.evenementsDeRemplacement(0, 1, "\U0001F600")), 6)
+	def test_messages_de_remplacement(self):
+		c = correcteurModule
+		messages = c.messagesDeRemplacement(2, 3, "é")
+		self.assertEqual(messages[:4], [(c.WM_KEYDOWN, c.VK_DROITE, c.APPUI), (c.WM_KEYUP, c.VK_DROITE, c.RELACHE)] * 2)
+		self.assertEqual([m[1] for m in messages[4:10]], [c.VK_RETOUR_ARRIERE] * 6)
+		self.assertEqual(messages[10:], [(c.WM_CHAR, 0xE9, c.APPUI)])
+		# Un émoji : ses deux unités UTF-16, une par WM_CHAR.
+		self.assertEqual([m[1] for m in c.messagesDeRemplacement(0, 0, "\U0001F600")], [0xD83D, 0xDE00])
+
+	def test_message_de_molette(self):
+		message, wParam, lParam = communModule.messageDeMolette(300, 500, 20)
+		self.assertEqual((message, wParam >> 16, lParam & 0xFFFF, lParam >> 16), (0x020A, 2400, 300, 500))
+		# Vers le bas : delta négatif sur 16 bits.
+		self.assertEqual(communModule.messageDeMolette(300, 500, -5)[1] >> 16, (-600) & 0xFFFF)
 
 	def test_mot_faux_au_curseur(self):
 		zone = ZoneDEcriture("un test avc dé", 9)
@@ -295,25 +303,22 @@ class Correcteur(unittest.TestCase):
 		self.assertEqual(self._lu(phoenix.marquerFautes(["v"], 14, [(13, 3)])), "[v]")
 		self.assertEqual(self._lu(phoenix.marquerFautes(["un"], 5, [(13, 3)])), "un")
 
-	def test_remplacement_efface_puis_tape_apres_une_pause(self):
+	def test_remplacement_poste_tout_d_un_coup(self):
 		envois, plus_tard = [], []
 		sys.modules["winUser"] = types.SimpleNamespace(getForegroundWindow=lambda: 7, setForegroundWindow=lambda h: None)
 		module = phoenix.moduleCorrecteur()
-		ancien = module.envoyerTouches
-		module.envoyerTouches = envois.append
+		ancien = phoenix.posterMessages
+		phoenix.posterMessages = lambda fenetre, messages: envois.append((fenetre, messages)) or len(messages)
 		sys.modules["core"].callLater = lambda delai, fonction, *args: plus_tard.append((delai, fonction, args))
 		try:
 			zone = ZoneDEcriture("un fautte dé", 4)
 			zone.windowHandle = 7
 			phoenix.PartiePhoenix()._appliquerCorrection(zone, FauxVerificateur(), "fautte", ("remplacer", "faute"), None)
 		finally:
-			module.envoyerTouches = ancien
+			phoenix.posterMessages = ancien
 			sys.modules["core"].callLater = lambda delai, fonction, *args: None
-		self.assertEqual(envois, [module.evenementsDeRemplacement(5, 6, "")])
-		self.assertEqual(len(plus_tard), 1)
-		delai, fonction, args = plus_tard[0]
-		self.assertGreater(delai, 0)
-		self.assertEqual(args, (module.evenementsDeRemplacement(0, 0, "faute"),))
+		self.assertEqual(envois, [(7, module.messagesDeRemplacement(5, 6, "faute"))])
+		self.assertEqual(plus_tard, [])
 
 	def test_zone_d_ecriture_seulement_dans_phoenix(self):
 		class Uia:
