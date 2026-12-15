@@ -94,6 +94,9 @@ msgstr "無視しました: {word}"
 msgid "Added to dictionary: {word}"
 msgstr "辞書に追加しました: {word}"
 
+msgid "Element not visible, menu not opened"
+msgstr "要素が表示されていないため、メニューを開けませんでした"
+
 msgid "&Install now"
 msgstr "今すぐインストール(&I)"
 

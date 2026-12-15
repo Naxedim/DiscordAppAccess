@@ -94,6 +94,9 @@ msgstr "अनदेखा किया: {word}"
 msgid "Added to dictionary: {word}"
 msgstr "शब्दकोश में जोड़ा गया: {word}"
 
+msgid "Element not visible, menu not opened"
+msgstr "तत्व दिखाई नहीं दे रहा, मेनू नहीं खुला"
+
 msgid "&Install now"
 msgstr "अभी स्थापित करें(&I)"
 

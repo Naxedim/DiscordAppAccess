@@ -94,6 +94,9 @@ msgstr "已忽略：{word}"
 msgid "Added to dictionary: {word}"
 msgstr "已添加到词典：{word}"
 
+msgid "Element not visible, menu not opened"
+msgstr "元素不可见，未打开菜单"
+
 msgid "&Install now"
 msgstr "立即安装(&I)"
 

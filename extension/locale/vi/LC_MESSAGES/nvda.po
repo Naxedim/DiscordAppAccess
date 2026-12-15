@@ -94,6 +94,9 @@ msgstr "Đã bỏ qua: {word}"
 msgid "Added to dictionary: {word}"
 msgstr "Đã thêm vào từ điển: {word}"
 
+msgid "Element not visible, menu not opened"
+msgstr "Phần tử không hiển thị, chưa mở menu"
+
 msgid "&Install now"
 msgstr "&Cài đặt ngay"
 

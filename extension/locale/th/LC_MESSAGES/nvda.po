@@ -94,6 +94,9 @@ msgstr "ข้ามแล้ว: {word}"
 msgid "Added to dictionary: {word}"
 msgstr "เพิ่มในพจนานุกรมแล้ว: {word}"
 
+msgid "Element not visible, menu not opened"
+msgstr "มองไม่เห็นองค์ประกอบ ไม่ได้เปิดเมนู"
+
 msgid "&Install now"
 msgstr "ติดตั้งทันที(&I)"
 

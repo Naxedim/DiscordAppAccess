@@ -94,6 +94,9 @@ msgstr "무시함: {word}"
 msgid "Added to dictionary: {word}"
 msgstr "사전에 추가함: {word}"
 
+msgid "Element not visible, menu not opened"
+msgstr "요소가 보이지 않아 메뉴를 열지 않았습니다"
+
 msgid "&Install now"
 msgstr "지금 설치(&I)"
 

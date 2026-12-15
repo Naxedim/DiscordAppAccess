@@ -94,6 +94,9 @@ msgstr "Genegeerd: {word}"
 msgid "Added to dictionary: {word}"
 msgstr "Toegevoegd aan woordenboek: {word}"
 
+msgid "Element not visible, menu not opened"
+msgstr "Element niet zichtbaar, menu niet geopend"
+
 msgid "&Install now"
 msgstr "Nu &installeren"
 

@@ -94,6 +94,9 @@ msgstr "Yoksayıldı: {word}"
 msgid "Added to dictionary: {word}"
 msgstr "Sözlüğe eklendi: {word}"
 
+msgid "Element not visible, menu not opened"
+msgstr "Öğe görünmüyor, menü açılmadı"
+
 msgid "&Install now"
 msgstr "Şimdi y&ükle"
 

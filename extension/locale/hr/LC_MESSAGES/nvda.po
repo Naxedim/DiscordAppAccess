@@ -94,6 +94,9 @@ msgstr "Zanemareno: {word}"
 msgid "Added to dictionary: {word}"
 msgstr "Dodano u rječnik: {word}"
 
+msgid "Element not visible, menu not opened"
+msgstr "Element nije vidljiv, izbornik nije otvoren"
+
 msgid "&Install now"
 msgstr "&Instaliraj sada"
 

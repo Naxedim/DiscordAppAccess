@@ -94,6 +94,9 @@ msgstr "Omitido: {word}"
 msgid "Added to dictionary: {word}"
 msgstr "Agregado al diccionario: {word}"
 
+msgid "Element not visible, menu not opened"
+msgstr "Elemento no visible, menú no abierto"
+
 msgid "&Install now"
 msgstr "&Instalar ahora"
 

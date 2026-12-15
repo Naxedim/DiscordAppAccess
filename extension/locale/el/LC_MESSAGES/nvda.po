@@ -94,6 +94,9 @@ msgstr "Παραβλέφθηκε: {word}"
 msgid "Added to dictionary: {word}"
 msgstr "Προστέθηκε στο λεξικό: {word}"
 
+msgid "Element not visible, menu not opened"
+msgstr "Το στοιχείο δεν είναι ορατό, το μενού δεν άνοιξε"
+
 msgid "&Install now"
 msgstr "&Εγκατάσταση τώρα"
 

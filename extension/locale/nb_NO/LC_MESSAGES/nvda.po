@@ -94,6 +94,9 @@ msgstr "Ignorert: {word}"
 msgid "Added to dictionary: {word}"
 msgstr "Lagt til i ordboken: {word}"
 
+msgid "Element not visible, menu not opened"
+msgstr "Elementet er ikke synlig, menyen ble ikke åpnet"
+
 msgid "&Install now"
 msgstr "&Installer nå"
 

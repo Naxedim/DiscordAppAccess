@@ -94,6 +94,9 @@ msgstr "Ignorat: {word}"
 msgid "Added to dictionary: {word}"
 msgstr "Adăugat în dicționar: {word}"
 
+msgid "Element not visible, menu not opened"
+msgstr "Elementul nu este vizibil, meniul nu a fost deschis"
+
 msgid "&Install now"
 msgstr "&Instalează acum"
 

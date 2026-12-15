@@ -44,6 +44,7 @@ PHRASES = [
 	"&Discord menu",
 	"Ignored: {word}",
 	"Added to dictionary: {word}",
+	"Element not visible, menu not opened",
 ]
 
 # Dans l'ordre de PHRASES.
@@ -78,6 +79,7 @@ TRADUCTIONS = {
 		"Menu de &Discord",
 		"Ignoré : {word}",
 		"Ajouté au dictionnaire : {word}",
+		"Élément pas visible, menu non ouvert",
 	],
 	"de": [
 		"Menü, Pfeiltaste erneut drücken",
@@ -109,6 +111,7 @@ TRADUCTIONS = {
 		"&Discord-Menü",
 		"Ignoriert: {word}",
 		"Zum Wörterbuch hinzugefügt: {word}",
+		"Element nicht sichtbar, Menü nicht geöffnet",
 	],
 	"es": [
 		"Menú, pulsa la flecha otra vez",
@@ -140,6 +143,7 @@ TRADUCTIONS = {
 		"Menú de &Discord",
 		"Omitido: {word}",
 		"Agregado al diccionario: {word}",
+		"Elemento no visible, menú no abierto",
 	],
 	"pt_BR": [
 		"Menu, pressione a seta novamente",
@@ -171,6 +175,7 @@ TRADUCTIONS = {
 		"Menu do &Discord",
 		"Ignorado: {word}",
 		"Adicionado ao dicionário: {word}",
+		"Elemento não visível, menu não aberto",
 	],
 	"it": [
 		"Menu, premi di nuovo la freccia",
@@ -202,6 +207,7 @@ TRADUCTIONS = {
 		"Menu di &Discord",
 		"Ignorato: {word}",
 		"Aggiunto al dizionario: {word}",
+		"Elemento non visibile, menu non aperto",
 	],
 	"nl": [
 		"Menu, druk opnieuw op de pijl",
@@ -233,6 +239,7 @@ TRADUCTIONS = {
 		"&Discord-menu",
 		"Genegeerd: {word}",
 		"Toegevoegd aan woordenboek: {word}",
+		"Element niet zichtbaar, menu niet geopend",
 	],
 	"pl": [
 		"Menu, naciśnij strzałkę ponownie",
@@ -264,6 +271,7 @@ TRADUCTIONS = {
 		"&Menu Discorda",
 		"Zignorowano: {word}",
 		"Dodano do słownika: {word}",
+		"Element niewidoczny, menu nie zostało otwarte",
 	],
 	"ru": [
 		"Меню, нажмите стрелку ещё раз",
@@ -295,6 +303,7 @@ TRADUCTIONS = {
 		"&Меню Discord",
 		"Пропущено: {word}",
 		"Добавлено в словарь: {word}",
+		"Элемент не виден, меню не открыто",
 	],
 	"uk": [
 		"Меню, натисніть стрілку ще раз",
@@ -326,6 +335,7 @@ TRADUCTIONS = {
 		"&Меню Discord",
 		"Пропущено: {word}",
 		"Додано до словника: {word}",
+		"Елемент не видно, меню не відкрито",
 	],
 	"tr": [
 		"Menü, ok tuşuna yeniden basın",
@@ -357,6 +367,7 @@ TRADUCTIONS = {
 		"&Discord menüsü",
 		"Yoksayıldı: {word}",
 		"Sözlüğe eklendi: {word}",
+		"Öğe görünmüyor, menü açılmadı",
 	],
 	"cs": [
 		"Nabídka, stiskněte šipku znovu",
@@ -388,6 +399,7 @@ TRADUCTIONS = {
 		"Nabídka &Discord",
 		"Ignorováno: {word}",
 		"Přidáno do slovníku: {word}",
+		"Prvek není viditelný, nabídka nebyla otevřena",
 	],
 	"hu": [
 		"Menü, nyomja meg újra a nyilat",
@@ -419,6 +431,7 @@ TRADUCTIONS = {
 		"&Discord menü",
 		"Kihagyva: {word}",
 		"Hozzáadva a szótárhoz: {word}",
+		"Az elem nem látható, a menü nem nyílt meg",
 	],
 	"ro": [
 		"Meniu, apăsați din nou săgeata",
@@ -450,6 +463,7 @@ TRADUCTIONS = {
 		"Meniul &Discord",
 		"Ignorat: {word}",
 		"Adăugat în dicționar: {word}",
+		"Elementul nu este vizibil, meniul nu a fost deschis",
 	],
 	"fi": [
 		"Valikko, paina nuolta uudelleen",
@@ -481,6 +495,7 @@ TRADUCTIONS = {
 		"&Discord-valikko",
 		"Ohitettu: {word}",
 		"Lisätty sanakirjaan: {word}",
+		"Elementti ei ole näkyvissä, valikkoa ei avattu",
 	],
 	"sv": [
 		"Meny, tryck på pilen igen",
@@ -512,6 +527,7 @@ TRADUCTIONS = {
 		"&Discord-meny",
 		"Ignorerat: {word}",
 		"Tillagt i ordlistan: {word}",
+		"Elementet syns inte, menyn öppnades inte",
 	],
 	"da": [
 		"Menu, tryk på pilen igen",
@@ -543,6 +559,7 @@ TRADUCTIONS = {
 		"&Discord-menu",
 		"Ignoreret: {word}",
 		"Tilføjet til ordbogen: {word}",
+		"Elementet er ikke synligt, menuen blev ikke åbnet",
 	],
 	"nb_NO": [
 		"Meny, trykk på pilen igjen",
@@ -574,6 +591,7 @@ TRADUCTIONS = {
 		"&Discord-meny",
 		"Ignorert: {word}",
 		"Lagt til i ordboken: {word}",
+		"Elementet er ikke synlig, menyen ble ikke åpnet",
 	],
 	"hr": [
 		"Izbornik, ponovno pritisnite strelicu",
@@ -605,6 +623,7 @@ TRADUCTIONS = {
 		"&Izbornik Discorda",
 		"Zanemareno: {word}",
 		"Dodano u rječnik: {word}",
+		"Element nije vidljiv, izbornik nije otvoren",
 	],
 	"lt": [
 		"Meniu, dar kartą paspauskite rodyklę",
@@ -636,6 +655,7 @@ TRADUCTIONS = {
 		"&Discord meniu",
 		"Ignoruota: {word}",
 		"Pridėta į žodyną: {word}",
+		"Elementas nematomas, meniu neatidarytas",
 	],
 	"el": [
 		"Μενού, πατήστε ξανά το βέλος",
@@ -667,6 +687,7 @@ TRADUCTIONS = {
 		"Μενού &Discord",
 		"Παραβλέφθηκε: {word}",
 		"Προστέθηκε στο λεξικό: {word}",
+		"Το στοιχείο δεν είναι ορατό, το μενού δεν άνοιξε",
 	],
 	"bg": [
 		"Меню, натиснете стрелката отново",
@@ -698,6 +719,7 @@ TRADUCTIONS = {
 		"&Меню на Discord",
 		"Пропуснато: {word}",
 		"Добавено в речника: {word}",
+		"Елементът не е видим, менюто не е отворено",
 	],
 	"ja": [
 		"メニュー、矢印キーをもう一度押してください",
@@ -729,6 +751,7 @@ TRADUCTIONS = {
 		"Discord メニュー(&D)",
 		"無視しました: {word}",
 		"辞書に追加しました: {word}",
+		"要素が表示されていないため、メニューを開けませんでした",
 	],
 	"ko": [
 		"메뉴, 화살표를 다시 누르세요",
@@ -760,6 +783,7 @@ TRADUCTIONS = {
 		"Discord 메뉴(&D)",
 		"무시함: {word}",
 		"사전에 추가함: {word}",
+		"요소가 보이지 않아 메뉴를 열지 않았습니다",
 	],
 	"zh_CN": [
 		"菜单，请再按一次方向键",
@@ -791,6 +815,7 @@ TRADUCTIONS = {
 		"Discord 菜单(&D)",
 		"已忽略：{word}",
 		"已添加到词典：{word}",
+		"元素不可见，未打开菜单",
 	],
 	"zh_TW": [
 		"選單，請再按一次方向鍵",
@@ -822,6 +847,7 @@ TRADUCTIONS = {
 		"Discord 功能表(&D)",
 		"已略過：{word}",
 		"已加入字典：{word}",
+		"元素不可見，未開啟選單",
 	],
 	"vi": [
 		"Menu, hãy nhấn lại phím mũi tên",
@@ -853,6 +879,7 @@ TRADUCTIONS = {
 		"Menu &Discord",
 		"Đã bỏ qua: {word}",
 		"Đã thêm vào từ điển: {word}",
+		"Phần tử không hiển thị, chưa mở menu",
 	],
 	"th": [
 		"เมนู กดลูกศรอีกครั้ง",
@@ -884,6 +911,7 @@ TRADUCTIONS = {
 		"เมนู Discord (&D)",
 		"ข้ามแล้ว: {word}",
 		"เพิ่มในพจนานุกรมแล้ว: {word}",
+		"มองไม่เห็นองค์ประกอบ ไม่ได้เปิดเมนู",
 	],
 	"hi": [
 		"मेनू, तीर कुंजी फिर से दबाएँ",
@@ -915,6 +943,7 @@ TRADUCTIONS = {
 		"Discord मेनू (&D)",
 		"अनदेखा किया: {word}",
 		"शब्दकोश में जोड़ा गया: {word}",
+		"तत्व दिखाई नहीं दे रहा, मेनू नहीं खुला",
 	],
 	"id": [
 		"Menu, tekan panah lagi",
@@ -946,6 +975,7 @@ TRADUCTIONS = {
 		"Menu &Discord",
 		"Diabaikan: {word}",
 		"Ditambahkan ke kamus: {word}",
+		"Elemen tidak terlihat, menu tidak dibuka",
 	],
 }
 

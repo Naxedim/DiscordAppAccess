@@ -94,6 +94,9 @@ msgstr "Ohitettu: {word}"
 msgid "Added to dictionary: {word}"
 msgstr "Lisätty sanakirjaan: {word}"
 
+msgid "Element not visible, menu not opened"
+msgstr "Elementti ei ole näkyvissä, valikkoa ei avattu"
+
 msgid "&Install now"
 msgstr "&Asenna nyt"
 

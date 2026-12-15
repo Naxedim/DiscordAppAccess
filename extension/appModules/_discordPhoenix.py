@@ -158,6 +158,27 @@ def optionQuiOuvre(sousMenu):
 	return None
 
 
+# Clic droit sur un élément d'une liste hors de sa partie visible : défilement vers lui, essais et pause.
+ESSAIS_VISIBLE = 8
+CRANS_VERS_ELEMENT = 2
+DELAI_APRES_DEFILEMENT = 250
+TYPE_LISTE_UIA = 50008
+
+
+def listeQuiContient(element, profondeur=12):
+	"""La liste UIA (amis, membres, MP) qui contient l'élément, ou None."""
+	import UIAHandler
+	marcheur = UIAHandler.handler.clientObject.RawViewWalker
+	parent = marcheur.GetParentElement(element)
+	for _ in range(profondeur):
+		if parent is None:
+			return None
+		if parent.CurrentControlType == TYPE_LISTE_UIA:
+			return parent
+		parent = marcheur.GetParentElement(parent)
+	return None
+
+
 def centreDe(obj):
 	"""Le milieu de l'élément à l'écran, ou None s'il n'est pas visible dans sa fenêtre."""
 	lieu = _lire(obj, "location")
@@ -655,10 +676,50 @@ class PartiePhoenix(appModuleHandler.AppModule):
 				cible.setFocus()
 			except Exception:
 				log.debugWarning("discordAppAccess : focus impossible", exc_info=True)
+			# Élément lu en mode navigation dans une liste que Phoenix fait défiler (amis, membres) : il peut être
+			# hors de la partie visible de la liste, et le clic tombait sur un autre (15/12 : menu et profil d'un
+			# autre ami). Le rendre visible d'abord, puis cliquer à sa place du moment.
+			if self._clicDroitVisible(cible, ESSAIS_VISIBLE):
+				return
 		import mouseHandler
 		import winUser
 		winUser.setCursorPos(*position)
 		mouseHandler.doSecondaryClick()
+
+	def _clicDroitVisible(self, cible, essais):
+		"""Vrai si l'élément est dans une liste : le clic droit est alors fait ici (tout de suite s'il est visible
+		dans la liste, sinon après un défilement vers lui). Faux s'il n'est dans aucune liste."""
+		try:
+			element = cible.UIAElement
+			liste = listeQuiContient(element)
+			if liste is None:
+				return False
+			lieu = element.CurrentBoundingRectangle
+			vue = liste.CurrentBoundingRectangle
+		except Exception:
+			log.debugWarning("discordAppAccess : place de l'élément illisible", exc_info=True)
+			return False
+		x, y = (lieu.left + lieu.right) // 2, (lieu.top + lieu.bottom) // 2
+		if vue.left <= x < vue.right and vue.top <= y < vue.bottom and lieu.bottom > lieu.top:
+			import mouseHandler
+			import winUser
+			winUser.setCursorPos(x, y)
+			mouseHandler.doSecondaryClick()
+			return True
+		if essais <= 0:
+			log.info("discordAppAccess : élément pas rendu visible, clic droit abandonné")
+			# Translators: the element under the browse cursor could not be scrolled into view for its menu.
+			ui.message(_("Element not visible, menu not opened"))
+			return True
+		import mouseHandler
+		import winUser
+		avant = winUser.getCursorPos()
+		winUser.setCursorPos((vue.left + vue.right) // 2, (vue.top + vue.bottom) // 2)
+		sens = 1 if y < vue.top else -1
+		mouseHandler.executeMouseEvent(winUser.MOUSEEVENTF_WHEEL, 0, 0, sens * 120 * CRANS_VERS_ELEMENT)
+		winUser.setCursorPos(*avant)
+		core.callLater(DELAI_APRES_DEFILEMENT, self._clicDroitVisible, cible, essais - 1)
+		return True
 
 	def _menuCorrecteur(self, obj, verificateur, faute, position):
 		"""Menu des corrections du mot faux : un menu de NVDA, ouvert comme celui de NVDA+N."""

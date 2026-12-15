@@ -94,6 +94,9 @@ msgstr "Ignoruota: {word}"
 msgid "Added to dictionary: {word}"
 msgstr "Pridėta į žodyną: {word}"
 
+msgid "Element not visible, menu not opened"
+msgstr "Elementas nematomas, meniu neatidarytas"
+
 msgid "&Install now"
 msgstr "Į&diegti dabar"
 

@@ -94,6 +94,9 @@ msgstr "Diabaikan: {word}"
 msgid "Added to dictionary: {word}"
 msgstr "Ditambahkan ke kamus: {word}"
 
+msgid "Element not visible, menu not opened"
+msgstr "Elemen tidak terlihat, menu tidak dibuka"
+
 msgid "&Install now"
 msgstr "&Pasang sekarang"
 

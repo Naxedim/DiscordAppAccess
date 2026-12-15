@@ -94,6 +94,9 @@ msgstr "Пропущено: {word}"
 msgid "Added to dictionary: {word}"
 msgstr "Додано до словника: {word}"
 
+msgid "Element not visible, menu not opened"
+msgstr "Елемент не видно, меню не відкрито"
+
 msgid "&Install now"
 msgstr "&Встановити зараз"
 

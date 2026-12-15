@@ -94,6 +94,9 @@ msgstr "Kihagyva: {word}"
 msgid "Added to dictionary: {word}"
 msgstr "Hozzáadva a szótárhoz: {word}"
 
+msgid "Element not visible, menu not opened"
+msgstr "Az elem nem látható, a menü nem nyílt meg"
+
 msgid "&Install now"
 msgstr "&Telepítés most"
 

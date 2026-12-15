@@ -94,6 +94,9 @@ msgstr "Ignorováno: {word}"
 msgid "Added to dictionary: {word}"
 msgstr "Přidáno do slovníku: {word}"
 
+msgid "Element not visible, menu not opened"
+msgstr "Prvek není viditelný, nabídka nebyla otevřena"
+
 msgid "&Install now"
 msgstr "&Instalovat nyní"
 
