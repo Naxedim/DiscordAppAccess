@@ -214,6 +214,10 @@ toutes les informations, peut-être ailleurs aussi. Discord mis à jour le 10 d�
   ExpandCollapse (`replierOuDeplier`, bouton réduit/développé dans un élément de liste, hors fenêtre).
 - Ping (joueur, 15/12) : Phoenix ne le montre que dans la fenêtre « Détails de la voix ». NVDA+alt+p
   (`lirePing`) l'ouvre par Invoke, lit les lignes chiffrées, la referme par Invoke ; pas en vocal = message.
+  Lignes lues par FindAll (le parcours enfant par enfant ne rendait rien dans NVDA). Entrée qui ouvre une
+  fenêtre : focus UIA sur son premier élément, puis gainFocus donné à NVDA (Phoenix ne le signale pas). Bouton
+  double « Détails de la voix » fusionné. Essai du joueur (15/12) : ping, Entrée sur Détails de la voix et
+  bouton unique, « cela fonctionne ».
   Essais de l'assistant : ne pas ramener Phoenix au premier plan pendant que le joueur tape (une lettre est
   partie dans la zone de message le 15/12) ; préférer les motifs UIA, qui n'envoient aucune touche.
 - Installer chaque version construite : `boite a outils\nvda\installer_extension.py FICHIER` ; le joueur
