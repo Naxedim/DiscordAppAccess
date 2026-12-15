@@ -54,6 +54,32 @@ The add-on builds one, modelled on Discord in a web browser (same headings, regi
 - Works alongside the Discord Message Hotkeys add-on: NVDA loads only one Discord module, so this add-on
   puts its own first and builds on the other one, and both keep working.
 
+## What the add-on does on your behalf
+
+The new app gives NVDA no way to do some things (no scroll pattern, no usable value pattern, no event for a
+window it opens). In these cases only, the add-on acts as a user would, inside Discord's window:
+
+- **Mouse wheel**: to load older messages when you reach the top of a channel, to bring the recent ones back,
+  to load the rest of a friends, direct messages or members list, and to scroll an item of a list into view
+  before its menu opens. The mouse pointer is moved over the list, the wheel turns, and the pointer goes back
+  to where it was.
+- **Right click**: the Applications key and Shift+F10 open the menu of the element you are on by a right click
+  at its place (the new app opens the menu of the element under the mouse).
+- **Keys**: replacing a misspelled word types the correction (the value pattern of the message field changes
+  nothing); Enter is sent to open a server or a direct message, a button with a menu, or a window; Escape is
+  sent after the focus is put back in a dialog so that Discord closes it.
+
+Wherever the new app offers a UI Automation pattern (Invoke, Select, ExpandCollapse), the add-on uses it
+instead and sends nothing. In the older app, the add-on only passes your own keys on to Discord.
+
+Network: the only connection is the daily update check to the GitHub releases of this add-on (none when it was
+installed from the Add-on Store). Nothing is collected or sent anywhere; reports stay on your computer.
+
+Discord Message Hotkeys: NVDA loads only one module per application, from the first folder of its list of app
+module folders, and that order depends on add-on names. This add-on always puts its own folder first; when
+Discord Message Hotkeys is installed, this add-on's Discord module is built on that one, whose keys keep working
+unchanged. No other application and no other add-on is affected.
+
 ## Keys (in Discord)
 
 | Key | Action |
@@ -133,3 +159,28 @@ Les deux applications :
   Installer maintenant, Demain (aussi Échap) ou Me le rappeler dans 7 jours
   (pas quand l'extension vient de l'Add-on Store, qui gère lui-même les mises à jour).
 - Fonctionne avec l'extension Discord Message Hotkeys.
+
+Ce que l'extension fait à votre place (nouvelle application seulement) : celle-ci ne donne à NVDA aucun autre
+moyen pour certaines actions. Dans ces cas-là seulement, l'extension agit comme un utilisateur, dans la fenêtre
+de Discord :
+- **Molette de la souris** : charger les anciens messages en haut d'un salon, revenir aux récents, charger la
+  suite des listes d'amis, de messages privés et de membres, rendre visible un élément d'une liste avant
+  d'ouvrir son menu. Le pointeur passe sur la liste, la molette tourne, puis le pointeur revient à sa place.
+- **Clic droit** : la touche Applications et Maj+F10 ouvrent le menu de l'élément où l'on se trouve par un
+  clic droit à sa place (la nouvelle application ouvre le menu de l'élément sous la souris).
+- **Touches** : remplacer un mot faux tape la correction ; Entrée est envoyée pour ouvrir un serveur ou un
+  message privé, un bouton à menu ou une fenêtre ; Échap est envoyée après avoir remis le focus dans une boîte
+  de dialogue, pour que Discord la ferme.
+
+Partout où la nouvelle application offre un moyen d'UI Automation (Invoke, Select, ExpandCollapse),
+l'extension s'en sert et n'envoie rien. Dans l'ancienne application, l'extension ne fait que transmettre vos
+propres touches à Discord.
+
+Réseau : la seule connexion est la recherche de mise à jour quotidienne sur les publications GitHub de cette
+extension (aucune quand elle vient de l'Add-on Store). Rien n'est collecté ni envoyé ; les rapports restent sur
+votre ordinateur.
+
+Discord Message Hotkeys : NVDA ne charge qu'un module par application, celui du premier dossier de sa liste.
+Cet ordre dépend du nom des extensions : celle-ci met toujours son dossier en tête ; quand Discord Message
+Hotkeys est installée, le module Discord de Discord App Access est construit sur le sien, et ses touches
+marchent sans changement. Aucune autre application ni aucune autre extension n'est touchée.
