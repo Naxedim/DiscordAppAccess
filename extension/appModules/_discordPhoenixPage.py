@@ -245,6 +245,9 @@ def classerRegions(enfants, dansDialogue=False):
 		candidates = [
 			(rang, _taille(e)) for rang, e in enumerate(parties)
 			if not _contient(e, Role.TREEVIEW) and not _contient(e, Role.LINK, Role.LIST)
+			# Le panneau du bas (micro, son) n'est jamais la partie principale : dans un salon vocal, c'était
+			# la seule candidate (« principale région », titre 1 « Ne plus rendre muet », 15/12).
+			and not _contient(e, Role.SWITCH)
 		]
 		if candidates:
 			principal = max(candidates, key=lambda c: c[1])[0]
