@@ -238,3 +238,5 @@ toutes les informations, peut-être ailleurs aussi. Discord mis à jour le 10 d�
   « 0/2 boosts » (Autocollants) ni les dates exactes et « Invité(e) par » des membres (pas de vrai tableau).
   Phoenix a planté trois fois (heap corruption, journal `phoenix/logs/discord-desktop.log`) pendant un relevé
   UIA complet juste après un changement d'onglet ; jamais avec NVDA seul : attendre 4 s ou plus avant un relevé.
+- 1.3.2 en préversion GitHub le 15/12 (branche `essais`, demande du joueur), pas envoyée au Store (pause). Le
+  joueur l'annoncera lui-même sur la liste nvda-addons@groups.io (message d'annonce à rédiger s'il le demande).
