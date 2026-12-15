@@ -460,6 +460,22 @@ class Page(unittest.TestCase):
 		lignes = [page.texte[d:f].strip() for d, f in (page.ligneDe(o) for o in sorted(set(page.debutsDeLigne)))]
 		self.assertEqual([l for l in lignes if l], ["Profil et statut", "Personne", "En ligne", "Rendre muet", "Options"])
 
+	def test_profil_titres_et_badges(self):
+		# Profil (fenêtre de Phoenix) : « Membre depuis » titre 2 puis la date ; badges un par ligne.
+		profil = Noeud(Role.WINDOW, "Profil de Personne", focalisable=True, enfants=[
+			_texte("Profil de Personne"),
+			Noeud(Role.GROUPING, "Badges", enfants=[
+				Noeud(Role.LINK, "Badge un", focalisable=True), _texte("Badge un. 7 ans"),
+				Noeud(Role.LINK, "Badge deux", focalisable=True), _texte("Badge deux. 3 jeux")]),
+			Noeud(Role.GROUPING, "Membre depuis", enfants=[_texte("Membre depuis"), _texte("15 oct. 2019")]),
+		])
+		page = pagePhoenix.construirePage(Noeud(Role.WINDOW, "Discord", enfants=[Noeud(Role.PANE, "Discord"), profil]))
+		lignes = [page.texte[d:f].strip() for d, f in (page.ligneDe(o) for o in sorted(set(page.debutsDeLigne)))]
+		self.assertEqual([l for l in lignes if l][-6:],
+			["Badge un", "Badge un. 7 ans", "Badge deux", "Badge deux. 3 jeux", "Membre depuis", "15 oct. 2019"])
+		titre = [f for f in page.fiches if f.champ and f.champ.get("role") == Role.HEADING and f.noeud.nom == "Membre depuis"]
+		self.assertEqual(titre[0].champ.get("level"), 2)
+
 	def test_mp_non_lus_un_par_ligne(self):
 		# Groupe des MP non lus en haut de la liste des serveurs : un élément par ligne (Entrée ouvre le bon).
 		def mp(nom):

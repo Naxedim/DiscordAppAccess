@@ -185,6 +185,9 @@ def champDeConteneur(noeud, profondeur):
 		# les régions d'une page (touche D). Les autres groupes répètent leur contenu (un message entier).
 		if not noeud.nom or noeud.focalisable or profondeur > PROFONDEUR_REGION:
 			return None
+		if noeud.enfants and len(noeud.enfants) > 1 and _estTexteSimple(noeud.enfants[0]) and noeud.enfants[0].nom == noeud.nom:
+			# Partie qui commence par son titre (« Membre depuis » d'un profil) : le titre la nomme déjà.
+			return None
 		# Comme dans Chrome : « region » est une région (rôle REGION), les autres sont des points de repère
 		# (« principale région », « navigation région »...), sinon NVDA dit « groupe ».
 		type_ = getattr(noeud, "typeRegion", None) or "region"
@@ -276,6 +279,16 @@ def _enLigne(noeud):
 	# texte (« Ne plus rendre muet ») et tout le panneau tenait sur une ligne (15/12).
 	if any(e.role == Role.SWITCH for e in noeud.enfants):
 		return False
+	enfants = noeud.enfants
+	# Partie titrée d'un profil (« Membre depuis » + la date, « Note » + la zone) : titre 2 puis le reste sur ses
+	# lignes, comme l'ancien Discord.
+	if len(enfants) > 1 and _estTexteSimple(enfants[0]) and noeud.nom and enfants[0].nom == noeud.nom:
+		return False
+	# Badges d'un profil : un lien suivi de sa phrase (« Ancienneté du compte » puis « Ancienneté du compte
+	# Séquoia… ») ; l'ancien Discord les lit un par un.
+	for avant, apres in zip(enfants, enfants[1:]):
+		if avant.role == Role.LINK and avant.nom and _estTexteSimple(apres) and apres.nom.startswith(avant.nom):
+			return False
 	# Un bouton émoji contient son image : il compte quand même pour un petit élément.
 	return any(_estTexteSimple(e) for e in noeud.enfants) and all(
 		_estTexteSimple(e) or (e.role in ROLES_FEUILLE and all(not p.enfants and not p.focalisable for p in e.enfants))
@@ -761,7 +774,9 @@ def niveauDeTitre(region, parent, enfants, rang, dialogue=None):
 	if type_ in ("main", "complementary") and _estTexteSimple(enfant) and enfant.nom and "texte" not in region["faits"]:
 		region["faits"].add("texte")
 		return 1 if region.get("titreUn") else 2
-	if rang == 0 and _estTexteSimple(enfant) and parent.role == Role.GROUPING and enfant.nom == parent.nom and region is not None:
+	if (rang == 0 and _estTexteSimple(enfant) and parent.role == Role.GROUPING and enfant.nom == parent.nom
+			and (region is not None or (dialogue is not None and len(enfants) > 1))):
+		# Dans une fenêtre : « Membre depuis », « Ami(e)s depuis le », « Note » d'un profil (titres 2 dans l'ancien).
 		return 2
 	if parent.role == Role.LIST and enfant.role == Role.STATICTEXT and enfant.nom and (
 		not enfant.enfants or any(_estTexteSimple(e) for e in enfant.enfants)
