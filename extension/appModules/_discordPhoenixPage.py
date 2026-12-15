@@ -195,8 +195,12 @@ def champDeConteneur(noeud, profondeur):
 		# les régions d'une page (touche D). Les autres groupes répètent leur contenu (un message entier).
 		if not noeud.nom or noeud.focalisable or profondeur > PROFONDEUR_REGION:
 			return None
-		if noeud.enfants and len(noeud.enfants) > 1 and _estTexteSimple(noeud.enfants[0]) and noeud.enfants[0].nom == noeud.nom:
-			# Partie qui commence par son titre (« Membre depuis » d'un profil) : le titre la nomme déjà.
+		if (
+			getattr(noeud, "typeRegion", None) == "groupe" and len(noeud.enfants) > 1
+			and _estTexteSimple(noeud.enfants[0]) and noeud.enfants[0].nom == noeud.nom
+		):
+			# Partie d'une fenêtre qui commence par son titre (« Membre depuis » d'un profil) : le titre la nomme
+			# déjà. Pas les régions de la page : « Liste des membres » perdait sa région complémentaire (15/12).
 			return None
 		# Comme dans Chrome : « region » est une région (rôle REGION), les autres sont des points de repère
 		# (« principale région », « navigation région »...), sinon NVDA dit « groupe ».
@@ -789,7 +793,9 @@ def niveauDeTitre(region, parent, enfants, rang, dialogue=None):
 	"""
 	enfant = enfants[rang][0]
 	suivant = enfants[rang + 1][0] if rang + 1 < len(enfants) else None
-	if estTitreImbrique(enfant):
+	# Dans un élément de liste, un texte dans un texte du même nom est un nom de membre (en couleur), pas un titre
+	# des paramètres (« Ryu » titre 2 dans la liste des membres, journal du 15/12).
+	if estTitreImbrique(enfant) and parent.role != Role.LISTITEM:
 		return 1 if parent.role == Role.WINDOW else 2
 	if enfant.role in ROLES_BOUTON and len(enfant.enfants) == 1 and estTitreImbrique(enfant.enfants[0]):
 		return 3

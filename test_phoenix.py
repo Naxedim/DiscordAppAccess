@@ -497,6 +497,19 @@ class Page(unittest.TestCase):
 		page = pagePhoenix.construirePage(Noeud(Role.WINDOW, "Discord", enfants=[carte]))
 		self.assertEqual(page.texte.count("Voir le jeu"), 1)
 
+	def test_liste_des_membres_region_et_noms(self):
+		# Région qui commence par un texte à son nom : reste une région (complémentaire pour les membres).
+		groupe = Noeud(Role.GROUPING, "Membres du salon", enfants=[_texte("Membres du salon"), Noeud(Role.LIST, "Membres")])
+		groupe.typeRegion = "complementary"
+		self.assertEqual(pagePhoenix.champDeConteneur(groupe, pagePhoenix.PROFONDEUR_REGION)["role"], Role.LANDMARK)
+		groupe.typeRegion = "groupe"
+		self.assertIsNone(pagePhoenix.champDeConteneur(groupe, pagePhoenix.PROFONDEUR_REGION))
+		# Nom en couleur (texte dans un texte du même nom) dans un membre : pas un titre.
+		membre = Noeud(Role.LISTITEM, "pseudo Personne", focalisable=True, enfants=[
+			Noeud(Role.GRAPHIC, "pseudo"), Noeud(Role.STATICTEXT, "Personne", enfants=[_texte("Personne")])])
+		page = pagePhoenix.construirePage(Noeud(Role.WINDOW, "Discord", enfants=[Noeud(Role.LIST, "Membres", enfants=[membre])]))
+		self.assertFalse([f for f in page.fiches if f.champ and f.champ.get("role") == Role.HEADING])
+
 	def test_bouton_double_fusionne(self):
 		# « Détails » puis « Détails État » (textes « État », « Détails ») : un bouton, puis le texte « État ».
 		panneau = Noeud(Role.GROUPING, "Panneau", enfants=[
