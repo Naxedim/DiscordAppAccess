@@ -937,6 +937,7 @@ def _ligneDeTitre(ecrivain, noeuds, profondeur, niveauTitre=3, etiquette=None, e
 def construirePage(racine):
 	"""La page de tout l'arbre sous racine (un Noeud)."""
 	_fusionnerBoutonsDoubles(racine)
+	_textesAutourDesLiens(racine)
 	ecrivain = _Ecrivain()
 	_parcourir(ecrivain, racine)
 	return ecrivain.terminer()
@@ -965,6 +966,53 @@ def _fusionnerBoutonsDoubles(racine):
 				continue
 			rang += 1
 		pile.extend(enfants)
+
+
+def _morceauxAutourDesEnfants(noeud):
+	"""Le texte du nom avant chaque enfant, puis après le dernier, si les enfants s'y trouvent dans l'ordre ;
+	sinon None."""
+	morceaux = []
+	position = 0
+	for enfant in noeud.enfants:
+		trouve = noeud.nom.find(enfant.nom, position) if enfant.nom else -1
+		if trouve < 0:
+			return None
+		morceaux.append(noeud.nom[position:trouve])
+		position = trouve + len(enfant.nom)
+	morceaux.append(noeud.nom[position:])
+	return morceaux
+
+
+def _textesAutourDesLiens(racine):
+	"""Paragraphes avec des liens (paramètres du serveur, comparaison du 15/12) :
+	- Phoenix donne un texte dont le nom est tout le paragraphe et dont les enfants sont les liens ; la page n'en
+	  écrivait que les liens. Le texte entre les liens devient des textes, sur la même ligne, comme dans Chrome.
+	- Un texte suivi d'un lien qui répète sa fin (« … Modifier ce paramètre » puis le lien) : la fin est retirée
+	  du texte, le lien n'est plus lu deux fois."""
+	pile = [racine]
+	while pile:
+		noeud = pile.pop()
+		if noeud.role == Role.STATICTEXT and noeud.nom and noeud.enfants and all(
+			e.role == Role.LINK for e in noeud.enfants
+		):
+			morceaux = _morceauxAutourDesEnfants(noeud)
+			if morceaux is not None and any(re.search(r"\w", m) for m in morceaux):
+				enfants = []
+				for morceau, lien in zip(morceaux, noeud.enfants + [None]):
+					if morceau.strip():
+						enfants.append(Noeud(Role.STATICTEXT, morceau.strip()))
+					if lien is not None:
+						enfants.append(lien)
+				noeud.enfants = enfants
+			continue
+		for avant, apres in zip(noeud.enfants, noeud.enfants[1:]):
+			if (
+				avant.role == Role.STATICTEXT and not avant.enfants and apres.role == Role.LINK and apres.nom
+				and avant.nom != apres.nom and avant.nom.endswith(apres.nom)
+			):
+				avant.nom = avant.nom[:-len(apres.nom)].rstrip()
+				avant.brut = avant.nom
+		pile.extend(noeud.enfants)
 
 
 # Éléments rapides du mode navigation (touches H, B, K, E, L, I, G, D, F...) : type NVDA -> test sur une fiche.

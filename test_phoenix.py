@@ -520,6 +520,19 @@ class Page(unittest.TestCase):
 		lignes = [page.texte[d:f].strip() for d, f in (page.ligneDe(o) for o in sorted(set(page.debutsDeLigne)))]
 		self.assertEqual([l for l in lignes if l], ["Détails", "État", "Micro"])
 
+	def test_texte_autour_des_liens(self):
+		# Paragraphe dont les enfants sont ses liens : le texte entre les liens reste ; texte qui finit par le
+		# nom du lien suivant : le lien n'est pas lu deux fois.
+		paragraphe = Noeud(Role.STATICTEXT, "Voir ton profil grâce au tag, ou postuler.", enfants=[
+			Noeud(Role.LINK, "profil", focalisable=True), Noeud(Role.LINK, "postuler", focalisable=True)])
+		groupe = Noeud(Role.GROUPING, "Réglages", enfants=[
+			paragraphe, Noeud(Role.STATICTEXT, "Ton profil est privé. Modifier"),
+			Noeud(Role.LINK, "Modifier", focalisable=True)])
+		page = pagePhoenix.construirePage(Noeud(Role.WINDOW, "Discord", enfants=[groupe]))
+		lignes = [page.texte[d:f].strip() for d, f in (page.ligneDe(o) for o in sorted(set(page.debutsDeLigne)))]
+		self.assertEqual([l for l in lignes if l], [
+			"Voir ton profil grâce au tag, ou postuler .", "Ton profil est privé.", "Modifier"])
+
 	def test_pas_de_parenthese_seule(self):
 		# Groupe « Dans un salon vocal (salon-1) » qui ne contient que « salon-1 » : pas de ligne « ) ».
 		groupe = Noeud(Role.GROUPING, "Dans un salon vocal (salon-1)", enfants=[_texte("salon-1")])
