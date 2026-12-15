@@ -584,6 +584,15 @@ class Page(unittest.TestCase):
 		page = pagePhoenix.construirePage(Noeud(Role.WINDOW, "Discord", enfants=[edition]))
 		self.assertEqual(page.texte.count("texte du message"), 1)
 
+	def test_valeurs_et_radio_des_parametres(self):
+		# Curseur et liste déroulante : la valeur une fois (texte de la ligne, pas aussi dans le champ).
+		for role in (Role.SLIDER, Role.COMBOBOX):
+			champ = pagePhoenix.champDeFeuille(Noeud(role, "Volume", focalisable=True, valeur="100%"), "Volume")
+			self.assertNotIn("value", champ)
+		# Bouton radio choisi : coché, pas « sélectionné ».
+		self.assertEqual(pagePhoenix.etatChoisi(Role.RADIOBUTTON), State.CHECKED)
+		self.assertEqual(pagePhoenix.etatChoisi(Role.TAB), State.SELECTED)
+
 	def test_touche_i_arrive_sur_le_message(self):
 		elements = pagePhoenix.fichesDuType(self.page, "listItem", "next", None)
 		self.assertTrue(self.page.texte[elements[0].debut:].startswith("Auteur 12:00"))

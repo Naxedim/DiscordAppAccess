@@ -47,7 +47,7 @@ def noeud(d):
 	if d.get("actif") is False:
 		etats.add(State.UNAVAILABLE)
 	if d.get("choisi"):
-		etats.add(State.SELECTED)
+		etats.add(pagePhoenix.etatChoisi(role))
 	rid = tuple(d.get("rid") or ()) or None
 	return pagePhoenix.Noeud(role, d.get("nom"), d.get("classe"), bool(d.get("focalisable")), etats,
 		d.get("valeur") or None, [noeud(e) for e in d.get("enfants") or []], rid=rid)

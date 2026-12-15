@@ -148,7 +148,7 @@ def noeudDe(element, profondeur=0):
 	if _valeur(element, UIA_IS_PASSWORD, bool):
 		etats.add(State.PROTECTED)
 	if _valeur(element, UIA_IS_SELECTED, bool):
-		etats.add(State.SELECTED)
+		etats.add(pagePhoenix.etatChoisi(role))
 	niveau = _valeur(element, UIA_HEADING_LEVEL, int)
 	if niveau and NIVEAU_TITRE_1 <= niveau <= NIVEAU_TITRE_1 + 8:
 		# Le rôle reste celui de Phoenix (texte) : les règles de la page (faites sur l'arbre vu de l'extérieur,
