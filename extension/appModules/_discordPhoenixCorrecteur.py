@@ -183,6 +183,10 @@ def motAutour(texte, position):
 	"""Le mot qui contient position (ou qui finit juste avant) : (début, fin), ou None."""
 	def estLettre(c):
 		return c.isalnum() or c in "'’-"
+	if position < 0:
+		# Caractère tapé au tout début de la zone (ou zone vidée entre-temps) : aucun mot avant (journal du 15/12,
+		# erreur sur une zone vide).
+		return None
 	if position > len(texte):
 		position = len(texte)
 	debut = position

@@ -211,6 +211,9 @@ class Correcteur(unittest.TestCase):
 		self.assertEqual(correcteurModule.motAutour(texte, 9), (8, 11))
 		self.assertEqual(correcteurModule.motAutour(texte, 11), (8, 11))  # juste après le mot
 		self.assertIsNone(correcteurModule.motAutour("a  b", 2))
+		# Caractère tapé au début d'une zone vide : position -1, aucun mot (erreur du 15/12).
+		self.assertIsNone(correcteurModule.motAutour("", -1))
+		self.assertIsNone(correcteurModule.motAutour("mot", -1))
 		self.assertEqual(correcteurModule.motAutour("l'avion", 3), (0, 7))
 
 	def test_langue_de_l_utilisateur_d_abord(self):
