@@ -202,10 +202,14 @@ toutes les informations, peut-être ailleurs aussi. Discord mis à jour le 10 d�
   Phoenix a la taille de sa partie visible) ; Échap dans la zone d'écriture = mode navigation ; nom, pseudo,
   statut sous « Gérer le profil » ; fenêtres internes = DIALOG (`FenetreDePhoenix`) ; profil : titres 2,
   badges un par ligne ; panneau du bas jamais « main » ; caméra/partage = boutons bascule.
-  Restent (relevés à faire dans Phoenix, pas pendant que le joueur s'en sert) : sous-menu du statut qui se
-  referme, 1re option des menus, « Ton statut » et « 200 Orbs » en titres, « ) » et « Voir le profil du jeu »
-  ×4 sur la page Amis, Ctrl+K sans position, paramètres (valeurs doublées, radio « sélectionné non coché »),
-  durée d'appel qui coupe la lecture.
+  Suite, après relevés pilotés par l'assistant (15/12, joueur d'accord) : Entrée en mode navigation sur un
+  bouton à menu = focus + Entrée (doAction échoue, le clic de NVDA ne gardait pas « Ton statut » ouvert) ;
+  « Ton statut »/« Orbs » plus en titres (règle des catégories hors fenêtres) ; plus de « ) » ni de boutons
+  du même nom répétés ; Ctrl+K : positions déjà dites, lettres dites par l'extension (liste déroulante, pas
+  une zone d'édition pour NVDA) ; radio choisi = CHECKED ; valeurs plus dans le champ ; menu ouvert = focus
+  sur sa 1re option (Phoenix suit le focus UIA) ; durée d'appel : nameChange du focus où seuls les nombres
+  changent ignoré (toutes les 15 s). Phoenix ne marque aucun thème choisi dans Apparence sauf
+  « Synchroniser » : rien à lire de plus. Restent (à vérifier d'abord) : tag de serveur, ping vocal.
 - Installer chaque version construite : `boite a outils\nvda\installer_extension.py FICHIER` ; le joueur
   relance NVDA. Ne pas piloter Phoenix pendant que le joueur l'utilise (dernière touche dans nvda.log).
 - Échap après NVDA+espace (mode formulaire manuel) : NVDA ne repasse pas en navigation, il envoie Échap à
