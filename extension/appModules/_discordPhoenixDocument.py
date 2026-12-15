@@ -69,6 +69,9 @@ PROFONDEUR_MAX = 60
 # mettent pas non plus.
 ROLES_VALIDES_PAR_ENTREE = {Role.TREEVIEWITEM}
 DELAI_ENTREE = 100
+# Entrée qui ouvre une fenêtre : Phoenix la montre en 200 ms environ (essai du 15/12) ; vérifiée 6 fois.
+DELAI_FENETRE = 150
+ESSAIS_FENETRE = 6
 # Focus donné par Phoenix à un serveur jusqu'à ce délai (s) après une touche lue par NVDA : ignoré.
 DUREE_FOCUS_PARASITE = 1.5
 DUREE_SANS_FORMULAIRE = 1.5
@@ -110,6 +113,50 @@ def boutonQuiSOuvre(obj):
 		)
 	except Exception:
 		return False
+
+
+def _fenetresUIA(obj):
+	"""Les fenêtres de Phoenix ouvertes au-dessus de la page (éléments Window enfants de la racine)."""
+	import UIAHandler
+	client = UIAHandler.handler.clientObject
+	racine = client.ElementFromHandle(obj.windowHandle)
+	trouves = racine.FindAll(
+		UIAHandler.TreeScope_Children,
+		client.CreatePropertyCondition(UIAHandler.UIA_ControlTypePropertyId, UIAHandler.UIA_WindowControlTypeId),
+	)
+	return [trouves.GetElement(i) for i in range(trouves.Length if trouves else 0)]
+
+
+def fenetresOuvertes(obj):
+	"""Le nombre de fenêtres de Phoenix ouvertes, ou None si illisible."""
+	try:
+		return len(_fenetresUIA(obj))
+	except Exception:
+		log.debugWarning("discordAppAccess : fenêtres illisibles", exc_info=True)
+		return None
+
+
+def focusDansLaNouvelleFenetre(obj, avant, essai=0):
+	"""Après Entrée en mode navigation : si une fenêtre de Phoenix vient de s'ouvrir (« Détails de la voix »),
+	le focus sur son premier élément focalisable. Phoenix le laisse sur le bouton et NVDA ne disait rien (joueur,
+	15/12) ; dans l'ancien Discord, le focus entrait dans la fenêtre, annoncée « dialogue »."""
+	try:
+		fenetres = _fenetresUIA(obj)
+		if len(fenetres) <= avant:
+			if essai < ESSAIS_FENETRE:
+				core.callLater(DELAI_FENETRE, focusDansLaNouvelleFenetre, obj, avant, essai + 1)
+			return
+		import UIAHandler
+		client = UIAHandler.handler.clientObject
+		premier = fenetres[-1].FindFirst(
+			UIAHandler.TreeScope_Descendants,
+			client.CreatePropertyCondition(UIAHandler.UIA_IsKeyboardFocusablePropertyId, True),
+		)
+		if premier:
+			log.info("discordAppAccess : fenêtre ouverte, focus sur %r" % premier.CurrentName)
+			premier.SetFocus()
+	except Exception:
+		log.debugWarning("discordAppAccess : focus non mis dans la fenêtre ouverte", exc_info=True)
 
 
 def dansUneFenetre(obj, niveaux=12):
@@ -517,7 +564,11 @@ class DocumentPhoenix(browseMode.BrowseModeDocumentTreeInterceptor):
 			core.callLater(DELAI_ENTREE, self._envoyerEntree)
 			return
 		if element is None:
-			return super()._activateNVDAObject(obj)
+			avant = fenetresOuvertes(obj)
+			super()._activateNVDAObject(obj)
+			if avant is not None:
+				core.callLater(DELAI_FENETRE, focusDansLaNouvelleFenetre, obj, avant)
+			return
 		self._sansFormulaireJusqua = time.monotonic() + DUREE_SANS_FORMULAIRE
 		element.setFocus()
 		core.callLater(DELAI_ENTREE, self._envoyerEntree)
