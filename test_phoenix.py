@@ -476,6 +476,12 @@ class Page(unittest.TestCase):
 		titre = [f for f in page.fiches if f.champ and f.champ.get("role") == Role.HEADING and f.noeud.nom == "Membre depuis"]
 		self.assertEqual(titre[0].champ.get("level"), 2)
 
+	def test_camera_bouton_bascule(self):
+		# Bascule sans nom (caméra, partage d'écran) : bouton bascule, enfoncé quand elle est active.
+		self.assertEqual(pagePhoenix.roleEtEtatsDeBascule(Role.BUTTON, 0, None, nomme=False), (Role.TOGGLEBUTTON, set()))
+		self.assertEqual(pagePhoenix.roleEtEtatsDeBascule(Role.BUTTON, 1, None, nomme=False), (Role.TOGGLEBUTTON, {State.PRESSED}))
+		self.assertEqual(pagePhoenix.roleEtEtatsDeBascule(Role.BUTTON, None, None, nomme=False), (Role.BUTTON, set()))
+
 	def test_mp_non_lus_un_par_ligne(self):
 		# Groupe des MP non lus en haut de la liste des serveurs : un élément par ligne (Entrée ouvre le bon).
 		def mp(nom):

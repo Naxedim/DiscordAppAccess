@@ -122,13 +122,16 @@ def roleEtEtatsDeBascule(role, bascule, deplie, nomme=True):
 
 	Comme dans l'ancien Discord (role="switch" dans la page web) : un bouton à bascule nommé qui n'ouvre rien
 	(micro, son) est un interrupteur, activé ou non, la touche X y va. Sans nom (caméra, partage d'écran :
-	leur phrase est à côté), c'est un bouton.
+	leur phrase est à côté), c'est un bouton bascule, comme dans l'ancien Discord.
 	Un bouton à bascule qui ouvre une fenêtre (réaction) reste un bouton bascule.
 	None : l'élément ne fournit pas la valeur (jamais lu comme « semi-coché »).
 	"""
 	etats = set()
 	if bascule is not None and role == Role.BUTTON and nomme:
 		role = Role.TOGGLEBUTTON if deplie in (0, 1) else Role.SWITCH
+	elif bascule is not None and role == Role.BUTTON:
+		# Caméra, partage d'écran : l'ancien Discord les lit « bouton bascule, non enfoncé » (comparaison du 15/12).
+		role = Role.TOGGLEBUTTON
 	if bascule == 1:
 		if role == Role.SWITCH:
 			etats.add(State.ON)
