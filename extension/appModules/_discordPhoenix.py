@@ -369,10 +369,66 @@ class ZoneDEcriturePhoenix(NVDAObject):
 		gesture.send()
 		viderMotTape()
 
+	def script_selection(self, gesture):
+		"""Maj (et Ctrl+Maj) avec les flèches, Début, Fin : NVDA relit la sélection aussitôt la touche partie ; juste
+		après avoir tapé ou effacé, Phoenix ne l'a pas encore appliquée, la sélection paraît inchangée et NVDA se
+		taisait (journal du 15/12 : muet après la frappe, lu quand la zone était calme). On attend qu'elle change."""
+		global _numeroDeSelection
+		import textInfos
+		try:
+			avant = self.makeTextInfo(textInfos.POSITION_SELECTION)
+		except Exception:
+			avant = None
+		gesture.send()
+		viderMotTape()
+		if avant is None:
+			return
+		_numeroDeSelection += 1
+		core.callLater(DELAI_SELECTION, self._annoncerSelection, avant, ESSAIS_SELECTION, _numeroDeSelection)
+
+	def _annoncerSelection(self, avant, essais, numero):
+		if numero != _numeroDeSelection:
+			# Une autre touche de sélection est partie : c'est elle qui annoncera.
+			return
+		import textInfos
+		try:
+			apres = self.makeTextInfo(textInfos.POSITION_SELECTION)
+			inchangee = memePlace(avant, apres)
+		except Exception:
+			log.debugWarning("discordAppAccess : sélection illisible", exc_info=True)
+			return
+		if inchangee:
+			if essais > 0:
+				core.callLater(DELAI_SELECTION, self._annoncerSelection, avant, essais - 1, numero)
+			return
+		import speech
+		speech.speakSelectionChange(avant, apres)
+
 	__gestures = {
 		"kb:enter": "envoyer",
 		"kb:numpadEnter": "envoyer",
+		"kb:shift+leftArrow": "selection",
+		"kb:shift+rightArrow": "selection",
+		"kb:shift+upArrow": "selection",
+		"kb:shift+downArrow": "selection",
+		"kb:shift+home": "selection",
+		"kb:shift+end": "selection",
+		"kb:control+shift+leftArrow": "selection",
+		"kb:control+shift+rightArrow": "selection",
+		"kb:control+shift+home": "selection",
+		"kb:control+shift+end": "selection",
 	}
+
+
+# Sélection dans la zone d'écriture : relue toutes les DELAI_SELECTION ms jusqu'à ce qu'elle change, au plus
+# ESSAIS_SELECTION fois (Phoenix applique la touche avec retard quand on vient de taper).
+DELAI_SELECTION = 30
+ESSAIS_SELECTION = 20
+_numeroDeSelection = 0
+
+
+def memePlace(un, autre):
+	return un.compareEndPoints(autre, "startToStart") == 0 and un.compareEndPoints(autre, "endToEnd") == 0
 
 
 def viderMotTape():

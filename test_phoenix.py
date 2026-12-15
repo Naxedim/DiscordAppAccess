@@ -351,6 +351,37 @@ class Correcteur(unittest.TestCase):
 		self.assertEqual(appels, ["Entrée", "vidé"])
 		self.assertEqual(phoenix.ZoneDEcriturePhoenix._ZoneDEcriturePhoenix__gestures["kb:enter"], "envoyer")
 
+	def test_selection_lue_quand_phoenix_l_a_appliquee(self):
+		# Juste après la frappe, Phoenix applique Ctrl+Maj+gauche en retard : la sélection est relue jusqu'à ce
+		# qu'elle change, puis dite une fois.
+		class Place:
+			def __init__(self, debut, fin):
+				self.debut, self.fin = debut, fin
+
+			def compareEndPoints(self, autre, quoi):
+				return (self.debut - autre.debut) if quoi == "startToStart" else (self.fin - autre.fin)
+
+		lectures = [Place(14, 14), Place(14, 14), Place(14, 14), Place(10, 14)]
+		dits, attentes = [], []
+		anciens = {nom: sys.modules.get(nom) for nom in ("speech", "textInfos")}
+		sys.modules["speech"] = types.SimpleNamespace(clearTypedWordBuffer=lambda: None,
+			speakSelectionChange=lambda avant, apres: dits.append((avant.debut, apres.debut, apres.fin)))
+		sys.modules["textInfos"] = types.SimpleNamespace(POSITION_SELECTION="selection")
+		sys.modules["core"].callLater = lambda delai, fonction, *args: attentes.append(delai) or fonction(*args)
+		try:
+			zone = object.__new__(phoenix.ZoneDEcriturePhoenix)
+			zone.makeTextInfo = lambda position: lectures.pop(0)
+			zone.script_selection(types.SimpleNamespace(send=lambda: None))
+		finally:
+			sys.modules["core"].callLater = lambda delai, fonction, *args: None
+			for nom, module in anciens.items():
+				if module is None:
+					sys.modules.pop(nom, None)
+				else:
+					sys.modules[nom] = module
+		self.assertEqual(dits, [(14, 10, 14)])
+		self.assertEqual(len(attentes), 3)
+
 	@unittest.skipUnless(sys.platform == "win32", "correcteur de Windows")
 	def test_vrai_correcteur_de_windows(self):
 		import ctypes
