@@ -63,6 +63,12 @@ toutes les informations, peut-être ailleurs aussi. Discord mis à jour le 10 d�
   question dans event_gainFocus quand le focus entre dans la boîte (avant le bouton), une fois ; annonce de secours
   après 1,5 s si le focus n'y entre pas. Recherche 5 s après le démarrage (20 s trop long pour le joueur).
 
+- **Store, 15/12 : relecteur josephsl (addon-datastore#13834 et discussion #13836).** Quatre versions envoyées en
+  deux jours gênent la relecture : plus AUCUN envoi au Store avant le 22/12 au moins, sinon toutes les demandes
+  risquent d'être rejetées. Ensuite, regrouper les corrections et n'envoyer qu'une version de temps en temps. Les
+  essais se demandent sur la liste de diffusion des extensions NVDA, pas par le Store. GitHub peut continuer
+  (préversions), sans formulaire du Store.
+
 ## 1.3.0 : les deux extensions réunies (demande du joueur, 14/12)
 - Discord Phoenix Access (`D:\MOD access\discord phoenix NVDA`, jamais publiée) est réunie ici : une seule
   extension, une seule mise à jour automatique. Son historique (versions 0.1.0 à 1.0.3, ce qui a été vérifié dans
