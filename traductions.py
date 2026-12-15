@@ -48,6 +48,8 @@ PHRASES = [
 	"Discord: report the voice connection ping",
 	"Ping unavailable",
 	"Not connected to a voice channel",
+	"Go to recent messages",
+	"Recent messages",
 ]
 
 # Dans l'ordre de PHRASES.
@@ -86,6 +88,8 @@ TRADUCTIONS = {
 		"Discord : dire le ping de la connexion vocale",
 		"Ping indisponible",
 		"Pas connecté à un salon vocal",
+		"Aller aux messages récents",
+		"Messages récents",
 	],
 	"de": [
 		"Menü, Pfeiltaste erneut drücken",
@@ -121,6 +125,8 @@ TRADUCTIONS = {
 		"Discord: Ping der Sprachverbindung ansagen",
 		"Ping nicht verfügbar",
 		"Nicht mit einem Sprachkanal verbunden",
+		"Zu den neuesten Nachrichten",
+		"Neueste Nachrichten",
 	],
 	"es": [
 		"Menú, pulsa la flecha otra vez",
@@ -156,6 +162,8 @@ TRADUCTIONS = {
 		"Discord: anunciar el ping de la conexión de voz",
 		"Ping no disponible",
 		"No conectado a un canal de voz",
+		"Ir a los mensajes recientes",
+		"Mensajes recientes",
 	],
 	"pt_BR": [
 		"Menu, pressione a seta novamente",
@@ -191,6 +199,8 @@ TRADUCTIONS = {
 		"Discord: informar o ping da conexão de voz",
 		"Ping indisponível",
 		"Não conectado a um canal de voz",
+		"Ir para as mensagens recentes",
+		"Mensagens recentes",
 	],
 	"it": [
 		"Menu, premi di nuovo la freccia",
@@ -226,6 +236,8 @@ TRADUCTIONS = {
 		"Discord: annuncia il ping della connessione vocale",
 		"Ping non disponibile",
 		"Non connesso a un canale vocale",
+		"Vai ai messaggi recenti",
+		"Messaggi recenti",
 	],
 	"nl": [
 		"Menu, druk opnieuw op de pijl",
@@ -261,6 +273,8 @@ TRADUCTIONS = {
 		"Discord: ping van de spraakverbinding melden",
 		"Ping niet beschikbaar",
 		"Niet verbonden met een spraakkanaal",
+		"Naar recente berichten",
+		"Recente berichten",
 	],
 	"pl": [
 		"Menu, naciśnij strzałkę ponownie",
@@ -296,6 +310,8 @@ TRADUCTIONS = {
 		"Discord: odczytaj ping połączenia głosowego",
 		"Ping niedostępny",
 		"Brak połączenia z kanałem głosowym",
+		"Przejdź do najnowszych wiadomości",
+		"Najnowsze wiadomości",
 	],
 	"ru": [
 		"Меню, нажмите стрелку ещё раз",
@@ -331,6 +347,8 @@ TRADUCTIONS = {
 		"Discord: сообщить пинг голосового соединения",
 		"Пинг недоступен",
 		"Нет подключения к голосовому каналу",
+		"К последним сообщениям",
+		"Последние сообщения",
 	],
 	"uk": [
 		"Меню, натисніть стрілку ще раз",
@@ -366,6 +384,8 @@ TRADUCTIONS = {
 		"Discord: повідомити пінг голосового з'єднання",
 		"Пінг недоступний",
 		"Немає з'єднання з голосовим каналом",
+		"До останніх повідомлень",
+		"Останні повідомлення",
 	],
 	"tr": [
 		"Menü, ok tuşuna yeniden basın",
@@ -401,6 +421,8 @@ TRADUCTIONS = {
 		"Discord: ses bağlantısının ping değerini bildir",
 		"Ping kullanılamıyor",
 		"Bir ses kanalına bağlı değil",
+		"Son mesajlara git",
+		"Son mesajlar",
 	],
 	"cs": [
 		"Nabídka, stiskněte šipku znovu",
@@ -436,6 +458,8 @@ TRADUCTIONS = {
 		"Discord: oznámit ping hlasového připojení",
 		"Ping není k dispozici",
 		"Nejste připojeni k hlasovému kanálu",
+		"Přejít na nejnovější zprávy",
+		"Nejnovější zprávy",
 	],
 	"hu": [
 		"Menü, nyomja meg újra a nyilat",
@@ -471,6 +495,8 @@ TRADUCTIONS = {
 		"Discord: a hangkapcsolat pingjének bemondása",
 		"A ping nem érhető el",
 		"Nincs csatlakozva hangcsatornához",
+		"Ugrás a legutóbbi üzenetekre",
+		"Legutóbbi üzenetek",
 	],
 	"ro": [
 		"Meniu, apăsați din nou săgeata",
@@ -506,6 +532,8 @@ TRADUCTIONS = {
 		"Discord: anunță ping-ul conexiunii vocale",
 		"Ping indisponibil",
 		"Nu ești conectat la un canal vocal",
+		"Mergi la mesajele recente",
+		"Mesaje recente",
 	],
 	"fi": [
 		"Valikko, paina nuolta uudelleen",
@@ -541,6 +569,8 @@ TRADUCTIONS = {
 		"Discord: ilmoita puheyhteyden ping",
 		"Ping ei ole saatavilla",
 		"Ei yhteyttä puhekanavaan",
+		"Siirry uusimpiin viesteihin",
+		"Uusimmat viestit",
 	],
 	"sv": [
 		"Meny, tryck på pilen igen",
@@ -576,6 +606,8 @@ TRADUCTIONS = {
 		"Discord: läs upp ping för röstanslutningen",
 		"Ping är inte tillgängligt",
 		"Inte ansluten till en röstkanal",
+		"Gå till de senaste meddelandena",
+		"Senaste meddelandena",
 	],
 	"da": [
 		"Menu, tryk på pilen igen",
@@ -611,6 +643,8 @@ TRADUCTIONS = {
 		"Discord: oplys ping for stemmeforbindelsen",
 		"Ping ikke tilgængelig",
 		"Ikke forbundet til en talekanal",
+		"Gå til de seneste beskeder",
+		"Seneste beskeder",
 	],
 	"nb_NO": [
 		"Meny, trykk på pilen igjen",
@@ -646,6 +680,8 @@ TRADUCTIONS = {
 		"Discord: les opp ping for taleforbindelsen",
 		"Ping ikke tilgjengelig",
 		"Ikke koblet til en talekanal",
+		"Gå til de nyeste meldingene",
+		"Nyeste meldinger",
 	],
 	"hr": [
 		"Izbornik, ponovno pritisnite strelicu",
@@ -681,6 +717,8 @@ TRADUCTIONS = {
 		"Discord: izgovori ping glasovne veze",
 		"Ping nije dostupan",
 		"Niste spojeni na glasovni kanal",
+		"Idi na najnovije poruke",
+		"Najnovije poruke",
 	],
 	"lt": [
 		"Meniu, dar kartą paspauskite rodyklę",
@@ -716,6 +754,8 @@ TRADUCTIONS = {
 		"Discord: pranešti balso ryšio ping",
 		"Ping nepasiekiamas",
 		"Neprisijungta prie balso kanalo",
+		"Eiti į naujausias žinutes",
+		"Naujausios žinutės",
 	],
 	"el": [
 		"Μενού, πατήστε ξανά το βέλος",
@@ -751,6 +791,8 @@ TRADUCTIONS = {
 		"Discord: ανακοίνωση του ping της φωνητικής σύνδεσης",
 		"Το ping δεν είναι διαθέσιμο",
 		"Δεν είστε συνδεδεμένοι σε φωνητικό κανάλι",
+		"Μετάβαση στα πρόσφατα μηνύματα",
+		"Πρόσφατα μηνύματα",
 	],
 	"bg": [
 		"Меню, натиснете стрелката отново",
@@ -786,6 +828,8 @@ TRADUCTIONS = {
 		"Discord: съобщава пинга на гласовата връзка",
 		"Пингът не е наличен",
 		"Не сте свързани с гласов канал",
+		"Към последните съобщения",
+		"Последни съобщения",
 	],
 	"ja": [
 		"メニュー、矢印キーをもう一度押してください",
@@ -821,6 +865,8 @@ TRADUCTIONS = {
 		"Discord: ボイス接続のPingを読み上げる",
 		"Pingを取得できません",
 		"ボイスチャンネルに接続していません",
+		"最新のメッセージへ移動",
+		"最新のメッセージ",
 	],
 	"ko": [
 		"메뉴, 화살표를 다시 누르세요",
@@ -856,6 +902,8 @@ TRADUCTIONS = {
 		"Discord: 음성 연결 핑 알리기",
 		"핑을 사용할 수 없음",
 		"음성 채널에 연결되어 있지 않음",
+		"최근 메시지로 이동",
+		"최근 메시지",
 	],
 	"zh_CN": [
 		"菜单，请再按一次方向键",
@@ -891,6 +939,8 @@ TRADUCTIONS = {
 		"Discord：报告语音连接的延迟",
 		"延迟不可用",
 		"未连接到语音频道",
+		"跳转到最新消息",
+		"最新消息",
 	],
 	"zh_TW": [
 		"選單，請再按一次方向鍵",
@@ -926,6 +976,8 @@ TRADUCTIONS = {
 		"Discord：報告語音連線的延遲",
 		"延遲無法取得",
 		"未連線到語音頻道",
+		"跳至最新訊息",
+		"最新訊息",
 	],
 	"vi": [
 		"Menu, hãy nhấn lại phím mũi tên",
@@ -961,6 +1013,8 @@ TRADUCTIONS = {
 		"Discord: thông báo ping của kết nối thoại",
 		"Không có ping",
 		"Chưa kết nối với kênh thoại",
+		"Đi đến tin nhắn mới nhất",
+		"Tin nhắn mới nhất",
 	],
 	"th": [
 		"เมนู กดลูกศรอีกครั้ง",
@@ -996,6 +1050,8 @@ TRADUCTIONS = {
 		"Discord: แจ้งค่าปิงของการเชื่อมต่อเสียง",
 		"ไม่มีค่าปิง",
 		"ไม่ได้เชื่อมต่อกับช่องเสียง",
+		"ไปที่ข้อความล่าสุด",
+		"ข้อความล่าสุด",
 	],
 	"hi": [
 		"मेनू, तीर कुंजी फिर से दबाएँ",
@@ -1031,6 +1087,8 @@ TRADUCTIONS = {
 		"Discord: वॉइस कनेक्शन का पिंग बताएँ",
 		"पिंग उपलब्ध नहीं",
 		"किसी वॉइस चैनल से कनेक्ट नहीं",
+		"हाल के संदेशों पर जाएँ",
+		"हाल के संदेश",
 	],
 	"id": [
 		"Menu, tekan panah lagi",
@@ -1066,6 +1124,8 @@ TRADUCTIONS = {
 		"Discord: umumkan ping koneksi suara",
 		"Ping tidak tersedia",
 		"Tidak terhubung ke kanal suara",
+		"Ke pesan terbaru",
+		"Pesan terbaru",
 	],
 }
 

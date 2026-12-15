@@ -85,6 +85,13 @@ INTERVALLE_DEFILEMENT = 1.0
 # Liste d'amis, de MP, de membres : 10 crans font arriver une nouvelle fenêtre qui chevauche encore l'ancienne
 # (vu de l'extérieur le 15/12) ; 5 pour garder une marge.
 CRANS_LISTE = 5
+# Retour aux messages récents (bouton de la page, Ctrl+Fin dans la liste des messages) : la molette descend,
+# la page est relue après DELAI_RECENTS ms ; arrivé quand le dernier message est visible et n'a pas changé
+# depuis le pas précédent. Au plus ESSAIS_RECENTS pas.
+DELAI_RECENTS = 600
+ESSAIS_RECENTS = 25
+# Après un défilement vers le bas fait en lisant (flèches) : vérifier ensuite si l'on est arrivé en bas.
+DELAI_VERIF_BAS = 1500
 
 
 def elementAValider(obj, profondeur=4):
@@ -510,6 +517,10 @@ class DocumentPhoenix(browseMode.BrowseModeDocumentTreeInterceptor):
 			self._requete = _requeteDeCache()
 		element = self.rootNVDAObject.UIAElement.BuildUpdatedCache(self._requete)
 		self._racine = noeudDe(element)
+		if getattr(self, "_remonte", False):
+			# Translators: button added after the messages, when the user has scrolled up; it goes back to the
+			# most recent messages (the new Discord app has no such button).
+			pagePhoenix.ajouterBoutonRecents(self._racine, _("Go to recent messages"))
 		page = pagePhoenix.construirePage(self._racine)
 		change = page.texte != self._page.texte
 		if change:
@@ -609,9 +620,115 @@ class DocumentPhoenix(browseMode.BrowseModeDocumentTreeInterceptor):
 			self._messagesAuDefilement = pagePhoenix.nombreDeMessages(self._page)
 			if sens > 0:
 				self._remonte = True
+			avant = self._ridDuDernier()
 			self._defiler(self._objetDeFiche(fiche), sens)
+			if sens < 0:
+				wx.CallLater(DELAI_VERIF_BAS, self._verifierEnBas, avant)
 		except Exception:
 			log.debugWarning("discordAppAccess : défilement impossible", exc_info=True)
+
+	# Retour aux messages récents.
+
+	def _ridDuDernier(self):
+		fiche = pagePhoenix.dernierMessage(self._page)
+		return fiche.noeud.rid if fiche is not None else None
+
+	def _dernierVisible(self):
+		"""Vrai si le dernier message chargé est dans la partie visible de la liste (Phoenix donne aux messages
+		hors de la vue une place en dehors de la liste)."""
+		liste, dernier = pagePhoenix.listeDesMessages(self._page), pagePhoenix.dernierMessage(self._page)
+		if liste is None or dernier is None or dernier.noeud.element is None or liste.noeud.element is None:
+			return False
+		try:
+			lieu = dernier.noeud.element.CurrentBoundingRectangle
+			vue = liste.noeud.element.CurrentBoundingRectangle
+		except Exception:
+			return False
+		return lieu.bottom > lieu.top and vue.top <= lieu.top < vue.bottom
+
+	def _enBas(self, ridAvant):
+		"""Arrivé aux messages récents : un défilement vers le bas n'a rien ajouté et le dernier se voit."""
+		return ridAvant is not None and self._ridDuDernier() == ridAvant and self._dernierVisible()
+
+	def _verifierEnBas(self, ridAvant):
+		"""Après un défilement vers le bas fait en lisant : si l'on est arrivé en bas, le bouton s'en va."""
+		try:
+			if not self.isAlive or not getattr(self, "_remonte", False):
+				return
+			self._relire()
+			if self._enBas(ridAvant):
+				log.info("discordAppAccess : messages récents atteints en lisant")
+				self._remonte = False
+				if self._relire():
+					braille.handler.handleUpdate(self)
+		except Exception:
+			log.debugWarning("discordAppAccess : bas de la liste non vérifié", exc_info=True)
+
+	def allerAuxRecents(self):
+		"""Fait descendre la liste jusqu'aux messages récents, puis met le curseur sur le dernier et le lit.
+		Faux s'il n'y a pas de liste de messages."""
+		liste = pagePhoenix.listeDesMessages(self._page)
+		if liste is None:
+			return False
+		import ui
+		# Translators: said when going back to the most recent messages, while Discord loads them.
+		ui.message(_("Recent messages"))
+		log.info("discordAppAccess : retour aux messages récents")
+		self._versLesRecents = ESSAIS_RECENTS
+		self._pasVersLesRecents(None)
+		return True
+
+	def _pasVersLesRecents(self, ridAvant):
+		try:
+			if not self.isAlive:
+				return
+			if ridAvant is not None:
+				self._relire()
+			if self._enBas(ridAvant) or self._versLesRecents <= 0:
+				self._arriveAuxRecents()
+				return
+			self._versLesRecents -= 1
+			liste = pagePhoenix.listeDesMessages(self._page)
+			if liste is None:
+				return
+			avant = self._ridDuDernier()
+			self._dernierDefilement = time.monotonic()
+			self._defiler(self._objetDeFiche(liste), -1, CRANS_DEFILEMENT, "retour aux messages récents")
+			wx.CallLater(DELAI_RECENTS, self._pasVersLesRecents, avant)
+		except Exception:
+			log.debugWarning("discordAppAccess : retour aux messages récents impossible", exc_info=True)
+
+	def _arriveAuxRecents(self):
+		self._remonte = False
+		self._relire()
+		dernier = pagePhoenix.dernierMessage(self._page)
+		log.info("discordAppAccess : messages récents%s" % ("" if self._versLesRecents > 0 else ", essais épuisés"))
+		if dernier is None:
+			return
+		import speech
+		info = self.makeTextInfo(textInfos.offsets.Offsets(dernier.debut, dernier.debut))
+		self._selection = (dernier.debut, dernier.debut)
+		info.expand(textInfos.UNIT_LINE)
+		speech.speakTextInfo(info, unit=textInfos.UNIT_LINE, reason=controlTypes.OutputReason.CARET)
+		braille.handler.handleUpdate(self)
+
+	def _activatePosition(self, *args, **kwargs):
+		"""Entrée sur le bouton « Aller aux messages récents » de la page : il n'est pas dans Discord."""
+		bouton = pagePhoenix.boutonRecents(self._page)
+		# Depuis la liste des éléments (NVDA+F7), la place vient dans info, pas dans le curseur.
+		position = getattr(kwargs.get("info"), "_startOffset", self._selection[0])
+		if bouton is not None and bouton.debut <= position < max(bouton.fin, bouton.debut + 1):
+			self.allerAuxRecents()
+			return
+		return super()._activatePosition(*args, **kwargs)
+
+	def script_finDePage(self, gesture):
+		"""Ctrl+Fin : dans la liste des messages, après être remonté, revenir aux messages récents (demande du
+		joueur, 15/12). Partout ailleurs, et déjà en bas, le bas de la page, comme NVDA."""
+		if getattr(self, "_remonte", False) and pagePhoenix.dansLaListeDesMessages(self._page, self._selection[0]):
+			if self.allerAuxRecents():
+				return
+		return self.script_bottomOfDocument(gesture)
 
 	def _bordDeListe(self, decalage):
 		"""Liste d'amis, de MP ou de membres : au bord, la faire défiler pour que Phoenix charge la suite. Vers le
@@ -821,4 +938,5 @@ class DocumentPhoenix(browseMode.BrowseModeDocumentTreeInterceptor):
 	__gestures = {
 		"kb:NVDA+f5": "refreshBuffer",
 		"kb:escape": "echap",
+		"kb:control+end": "finDePage",
 	}

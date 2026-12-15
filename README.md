@@ -33,6 +33,10 @@ The add-on builds one, modelled on Discord in a web browser (same headings, regi
   lists the errors, and the Applications key on a misspelled word opens a menu with the corrections, Ignore,
   Add to dictionary and Discord's own menu.
 - The camera, screen share and activity buttons say what they do.
+- Older messages: reaching the first messages of a channel loads older ones, and going back down brings the
+  recent messages back. Once you have scrolled up, a "Go to recent messages" button follows the last loaded
+  message (the new app has none), and Ctrl+End in the message list does the same: Discord scrolls down to the
+  most recent messages and the cursor goes to the last one. Elsewhere, Ctrl+End stays NVDA's key.
 - Ping: the new app no longer shows it in the bottom panel; in a voice channel, NVDA+alt+p says the average and
   last latency and the packet loss (the add-on opens the voice details window, reads it and closes it).
 
@@ -91,6 +95,7 @@ unchanged. No other application and no other add-on is affected.
 | Applications, Shift+F10 | New app: menu of the element you are on; on a misspelled word, the corrections |
 | NVDA+alt+f | List the spelling errors of the message field |
 | NVDA+alt+p | New app, in a voice channel: say the ping of the connection |
+| Ctrl+End | New app, in the message list after scrolling up: back to the most recent messages |
 | Ctrl+6 | New app, keyboards where this key gives « - » (French AZERTY): opens the 6th item of the server list, which the new app does not do itself |
 
 A manual update check can be assigned a key in NVDA's Input gestures, category Discord.
@@ -143,6 +148,10 @@ Nouvelle application (Phoenix) :
   NVDA+alt+f énumère les fautes, et la touche Applications sur un mot faux ouvre un menu avec les corrections,
   Ignorer, Ajouter au dictionnaire et le menu de Discord.
 - Boutons caméra, partage d'écran et activité nommés.
+- Anciens messages : arriver aux premiers messages d'un salon charge les plus anciens, redescendre ramène les
+  récents. Une fois remonté, un bouton « Aller aux messages récents » suit le dernier message chargé (la
+  nouvelle application n'en a pas), et Ctrl+Fin dans la liste des messages fait de même : Discord descend
+  jusqu'aux messages récents et le curseur va sur le dernier. Ailleurs, Ctrl+Fin reste la touche de NVDA.
 - Ping : la nouvelle application ne le montre plus dans le panneau du bas ; en vocal, NVDA+alt+p dit la latence
   moyenne, la dernière latence et la perte de paquets (l'extension ouvre la fenêtre des détails de la voix, la
   lit et la referme).

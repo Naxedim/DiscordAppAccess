@@ -1225,6 +1225,64 @@ def listeEnBas(page, decalage):
 	return None
 
 
+# Retour aux messages récents (joueur, 15/12 : l'ancien Discord avait un bouton, Phoenix n'en a aucun, revérifié
+# après être remonté). La page en ajoute un, juste après la liste des messages, tant qu'on est remonté.
+RID_BOUTON_RECENTS = ("discordAppAccess", "recents")
+
+
+def _estListeDeMessages(noeud):
+	"""Liste de messages dans l'arbre : ses éléments contiennent un groupe focalisable et nommé (le message).
+	Les listes de serveurs (liens), de membres et d'amis (éléments focalisables) n'en ont pas."""
+	return noeud.role == Role.LIST and any(
+		enfant.role == Role.LISTITEM and any(g.role == Role.GROUPING and g.focalisable and g.nom for g in enfant.enfants)
+		for enfant in noeud.enfants
+	)
+
+
+def ajouterBoutonRecents(racine, nom):
+	"""Met le bouton juste après la première liste de messages de l'arbre. Vrai s'il a été mis."""
+	pile = [racine]
+	while pile:
+		noeud = pile.pop(0)
+		for rang, enfant in enumerate(noeud.enfants):
+			if _estListeDeMessages(enfant):
+				noeud.enfants.insert(rang + 1, Noeud(Role.BUTTON, nom, focalisable=True, rid=RID_BOUTON_RECENTS))
+				return True
+		pile.extend(noeud.enfants)
+	return False
+
+
+def _articlesDe(page, fiche):
+	return [f for f in page.fiches if fiche.debut <= f.debut < fiche.fin
+		and f.champ is not None and f.champ.get("role") == Role.ARTICLE]
+
+
+def listeDesMessages(page):
+	"""La fiche de la liste des messages (la première liste qui contient des articles), sinon None."""
+	for fiche in page.fiches:
+		if fiche.noeud.role == Role.LIST and fiche.champ is not None and _articlesDe(page, fiche):
+			return fiche
+	return None
+
+
+def dernierMessage(page):
+	liste = listeDesMessages(page)
+	articles = _articlesDe(page, liste) if liste is not None else []
+	return articles[-1] if articles else None
+
+
+def boutonRecents(page):
+	return page.parRid.get(RID_BOUTON_RECENTS)
+
+
+def dansLaListeDesMessages(page, decalage):
+	"""Vrai si le curseur est dans la liste des messages ou sur le bouton des messages récents."""
+	for fiche in (listeDesMessages(page), boutonRecents(page)):
+		if fiche is not None and fiche.debut <= decalage < max(fiche.fin, fiche.debut + 1):
+			return True
+	return False
+
+
 # Liste d'amis, de MP, de membres : Phoenix n'y garde qu'une fenêtre d'une trentaine d'éléments et charge la suite
 # en défilant (vu de l'extérieur le 15/12 : 64 amis annoncés, 35 dans l'arbre ; après défilement vers le bas, la
 # fin de la liste arrive et le haut s'en va). En dessous de ce nombre d'éléments, la liste n'est pas coupée.

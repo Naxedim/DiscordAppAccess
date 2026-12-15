@@ -436,6 +436,41 @@ class Page(unittest.TestCase):
 		self.assertEqual([pagePhoenix.listeEnBas(page, a.debut) is not None for a in articles],
 			[False, False, True, True, True])
 
+	def _salonEtMembres(self, bouton=False):
+		messages = [Noeud(Role.LISTITEM, "", enfants=[Noeud(Role.GROUPING, "Auteur , message %d , 12:0%d" % (n, n),
+			focalisable=True, enfants=[_texte("message %d" % n)])]) for n in range(1, 4)]
+		membres = Noeud(Role.LIST, "Membres", enfants=[Noeud(Role.LISTITEM, "Personne %d" % n, focalisable=True,
+			enfants=[_texte("Personne %d" % n)]) for n in range(1, 4)])
+		racine = Noeud(Role.WINDOW, "Discord", enfants=[Noeud(Role.PANE, "Discord", enfants=[
+			Noeud(Role.GROUPING, "Salon", enfants=[Noeud(Role.LIST, "Messages", enfants=messages),
+				Noeud(Role.EDITABLETEXT, "Écrire", focalisable=True)]), membres])])
+		if bouton:
+			self.assertTrue(pagePhoenix.ajouterBoutonRecents(racine, "Aller aux messages récents"))
+		return pagePhoenix.construirePage(racine)
+
+	def test_bouton_des_messages_recents(self):
+		# Phoenix n'a pas de bouton pour revenir aux récents : la page en met un juste après les messages.
+		page = self._salonEtMembres(bouton=True)
+		bouton = pagePhoenix.boutonRecents(page)
+		self.assertEqual(page.texte[bouton.debut:bouton.fin].strip(), "Aller aux messages récents")
+		self.assertEqual(bouton.champ["role"], Role.BUTTON)
+		dernier = pagePhoenix.dernierMessage(page)
+		self.assertIn("message 3", page.texte[dernier.debut:dernier.fin])
+		self.assertLessEqual(dernier.fin, bouton.debut)
+		edition = [f for f in page.fiches if f.noeud.role == Role.EDITABLETEXT][0]
+		self.assertLessEqual(bouton.fin, edition.debut)
+		self.assertIsNone(pagePhoenix.boutonRecents(self._salonEtMembres()))
+
+	def test_dans_la_liste_des_messages(self):
+		# Ctrl+Fin ne ramène aux récents que depuis les messages (ou le bouton), jamais depuis les membres.
+		page = self._salonEtMembres(bouton=True)
+		self.assertEqual(pagePhoenix.listeDesMessages(page).noeud.nom, "Messages")
+		self.assertTrue(pagePhoenix.dansLaListeDesMessages(page, page.texte.index("message 2")))
+		self.assertTrue(pagePhoenix.dansLaListeDesMessages(page, pagePhoenix.boutonRecents(page).debut))
+		self.assertFalse(pagePhoenix.dansLaListeDesMessages(page, page.texte.index("Personne 2")))
+		edition = [f for f in page.fiches if f.noeud.role == Role.EDITABLETEXT][0]
+		self.assertFalse(pagePhoenix.dansLaListeDesMessages(page, edition.debut))
+
 	def test_haut_d_une_liste_sans_message(self):
 		page = pagePhoenix.construirePage(Noeud(Role.WINDOW, "Discord", enfants=[Noeud(Role.LIST, "Salons", enfants=[
 			Noeud(Role.LISTITEM, "salon-1", focalisable=True), Noeud(Role.LISTITEM, "salon-2", focalisable=True)])]))
@@ -1142,6 +1177,40 @@ class EntreeSurUnServeur(unittest.TestCase):
 		self.document._remonte = True
 		self.document._curseurPose(apres)
 		self.assertEqual(defiles, [-1])
+
+	def test_ctrl_fin_seulement_dans_les_messages_apres_etre_remonte(self):
+		appels = []
+		messages = [Noeud(Role.LISTITEM, "", enfants=[Noeud(Role.GROUPING, "Auteur , message %d , 12:0%d" % (n, n),
+			focalisable=True, enfants=[_texte("message %d" % n)])]) for n in range(1, 4)]
+		racine = Noeud(Role.WINDOW, "Discord", enfants=[Noeud(Role.PANE, "Discord", enfants=[
+			Noeud(Role.LIST, "Messages", enfants=messages), Noeud(Role.LIST, "Membres", enfants=[
+				Noeud(Role.LISTITEM, "Personne", focalisable=True)])])])
+		self.document._page = pagePhoenix.construirePage(racine)
+		self.document.allerAuxRecents = lambda: appels.append("récents") or True
+		self.document.script_bottomOfDocument = lambda gesture: appels.append("bas de page")
+		dansLesMessages = self.document._page.texte.index("message 2")
+		self.document._remonte = False
+		self.document._selection = (dansLesMessages, dansLesMessages)
+		self.document.script_finDePage(None)
+		self.document._remonte = True
+		self.document.script_finDePage(None)
+		ailleurs = self.document._page.texte.index("Personne")
+		self.document._selection = (ailleurs, ailleurs)
+		self.document.script_finDePage(None)
+		self.assertEqual(appels, ["bas de page", "récents", "bas de page"])
+
+	def test_entree_sur_le_bouton_des_messages_recents(self):
+		appels = []
+		racine = Noeud(Role.WINDOW, "Discord", enfants=[Noeud(Role.LIST, "Messages", enfants=[
+			Noeud(Role.LISTITEM, "", enfants=[Noeud(Role.GROUPING, "Auteur , message , 12:00", focalisable=True,
+				enfants=[_texte("message")])])])])
+		pagePhoenix.ajouterBoutonRecents(racine, "Aller aux messages récents")
+		self.document._page = pagePhoenix.construirePage(racine)
+		self.document.allerAuxRecents = lambda: appels.append("récents") or True
+		bouton = pagePhoenix.boutonRecents(self.document._page)
+		self.document._selection = (bouton.debut, bouton.debut)
+		self.document._activatePosition()
+		self.assertEqual(appels, ["récents"])
 
 	def test_ailleurs_rien_ne_change(self):
 		bouton = types.SimpleNamespace(role=Role.BUTTON, parent=None)
