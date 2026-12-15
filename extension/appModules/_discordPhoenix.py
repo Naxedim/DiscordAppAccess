@@ -404,17 +404,21 @@ def lignesDuPing(marcheur, fenetre):
 	(nom du serveur de voix) et ceux qui contiennent un lien (conseil de dépannage) ; les lignes sans chiffre
 	(« Chiffré de bout en bout ») non plus."""
 	import UIAHandler
-	pile = [fenetre]
-	while pile:
-		element = pile.pop()
-		if element.CurrentControlType == UIAHandler.UIA_DocumentControlTypeId:
-			textes = [
-				e.CurrentName for e in _enfantsUIA(marcheur, element)
-				if e.CurrentControlType == UIAHandler.UIA_TextControlTypeId and not marcheur.GetFirstChildElement(e)
-			]
-			return [t.replace("\xa0", " ") for t in textes[1:] if any(c.isdigit() for c in t)]
-		pile.extend(reversed(list(_enfantsUIA(marcheur, element))))
-	return []
+	client = UIAHandler.handler.clientObject
+	# FindAll plutôt que le parcours enfant par enfant : dans NVDA, ce parcours ne rendait aucun texte du document
+	# (journal du 15/12) alors que de l'extérieur il en trouve huit.
+	trouves = fenetre.FindAll(
+		UIAHandler.TreeScope_Descendants,
+		client.CreatePropertyCondition(UIAHandler.UIA_ControlTypePropertyId, UIAHandler.UIA_TextControlTypeId),
+	)
+	textes = []
+	for numero in range(trouves.Length if trouves else 0):
+		element = trouves.GetElement(numero)
+		avecEnfant = bool(element.FindFirst(UIAHandler.TreeScope_Children, client.CreateTrueCondition()))
+		textes.append((element.CurrentName or "", avecEnfant))
+	log.info("discordAppAccess : ping, textes de la fenêtre %r" % textes)
+	textes = [nom for nom, avecEnfant in textes if not avecEnfant]
+	return [t.replace("\xa0", " ") for t in textes[1:] if any(c.isdigit() for c in t)]
 
 
 def lirePing(fenetre):
