@@ -64,6 +64,15 @@ class BoutonSansNom(NVDAObject):
 			return nom
 
 
+class FenetreDePhoenix(NVDAObject):
+	"""Fenêtre dans la fenêtre de Phoenix (profil d'une personne, boîte de réception, paramètres) : une boîte de
+	dialogue dans l'ancien Discord, annoncée « Profil de …, dialogue » en y entrant. Phoenix en fait un élément
+	Window, que NVDA ne dit pas (15/12 : seulement « Envoyer un MP, bouton »)."""
+
+	def _get_role(self):
+		return Role.DIALOG
+
+
 class InterrupteurPhoenix(NVDAObject):
 	"""Micro et son : role="switch" dans la page web de l'ancien Discord, « interrupteur activé » avec NVDA."""
 
@@ -517,6 +526,8 @@ class PartiePhoenix(appModuleHandler.AppModule):
 			return
 		if estRacinePhoenix(obj):
 			clsList.insert(0, RacinePhoenix)
+		elif _lire(obj, "role") == Role.WINDOW and _lire(obj, "UIAElement") is not None and (_lire(obj, "name") or "").strip():
+			clsList.insert(0, FenetreDePhoenix)
 		role = _lire(obj, "role")
 		if role in ROLES_BOUTON:
 			clsList.insert(0, BoutonSansNom)
