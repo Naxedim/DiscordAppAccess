@@ -155,8 +155,27 @@ def focusDansLaNouvelleFenetre(obj, avant, essai=0):
 		if premier:
 			log.info("discordAppAccess : fenêtre ouverte, focus sur %r" % premier.CurrentName)
 			premier.SetFocus()
+			core.callLater(DELAI_FENETRE, annoncerLeFocus, premier)
 	except Exception:
 		log.debugWarning("discordAppAccess : focus non mis dans la fenêtre ouverte", exc_info=True)
+
+
+def annoncerLeFocus(element):
+	"""Phoenix ne signale pas à NVDA le focus posé par l'extension (journal du 15/12 : focus mis sur l'onglet,
+	rien dit). Si NVDA n'y est pas, l'événement de focus lui est donné, comme si Phoenix l'avait envoyé."""
+	try:
+		import UIAHandler
+		import eventHandler
+		from NVDAObjects.UIA import UIA
+		client = UIAHandler.handler.clientObject
+		focus = getattr(api.getFocusObject(), "UIAElement", None)
+		if focus is not None and client.CompareElements(focus, element):
+			return
+		objet = UIA(UIAElement=element.BuildUpdatedCache(UIAHandler.handler.baseCacheRequest))
+		log.info("discordAppAccess : focus donné à NVDA (%r)" % objet.name)
+		eventHandler.queueEvent("gainFocus", objet)
+	except Exception:
+		log.debugWarning("discordAppAccess : focus non annoncé", exc_info=True)
 
 
 def dansUneFenetre(obj, niveaux=12):
