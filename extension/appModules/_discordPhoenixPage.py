@@ -268,6 +268,10 @@ def _enLigne(noeud):
 		return True
 	if noeud.role != Role.GROUPING or noeud.focalisable or len(noeud.enfants) > ENFANTS_EN_LIGNE_MAX:
 		return False
+	# Éléments d'une arborescence (MP non lus en haut de la liste des serveurs) : un par ligne, comme l'ancien
+	# Discord, sinon Entrée sur la ligne n'ouvre que le premier.
+	if any(e.role == Role.TREEVIEWITEM for e in noeud.enfants):
+		return False
 	# Un bouton émoji contient son image : il compte quand même pour un petit élément.
 	return any(_estTexteSimple(e) for e in noeud.enfants) and all(
 		_estTexteSimple(e) or (e.role in ROLES_FEUILLE and all(not p.enfants and not p.focalisable for p in e.enfants))

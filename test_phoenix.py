@@ -436,6 +436,20 @@ class Page(unittest.TestCase):
 			Noeud(Role.LISTITEM, "salon-1", focalisable=True), Noeud(Role.LISTITEM, "salon-2", focalisable=True)])]))
 		self.assertIsNone(pagePhoenix.listeEnHaut(page, page.texte.index("salon-1")))
 
+	def test_mp_non_lus_un_par_ligne(self):
+		# Groupe des MP non lus en haut de la liste des serveurs : un élément par ligne (Entrée ouvre le bon).
+		def mp(nom):
+			return Noeud(Role.TREEVIEWITEM, nom, focalisable=True, enfants=[Noeud(Role.STATICTEXT, "1"), Noeud(Role.STATICTEXT, nom)])
+		groupe = Noeud(Role.GROUPING, "Messages", enfants=[
+			mp("Personne, 1 message"), Noeud(Role.STATICTEXT, "Personne"),
+			mp("Auteur, 1 message"), Noeud(Role.STATICTEXT, "Auteur"),
+		])
+		arbre = Noeud(Role.TREEVIEW, enfants=[groupe])
+		page = pagePhoenix.construirePage(Noeud(Role.WINDOW, "Discord", enfants=[arbre]))
+		lignes = [page.texte[d:f].strip() for d, f in (page.ligneDe(o) for o in sorted(set(page.debutsDeLigne)))]
+		self.assertIn("Personne, 1 message", lignes)
+		self.assertIn("Auteur, 1 message", lignes)
+
 	def test_message_de_plusieurs_lignes(self):
 		texte = Noeud(Role.STATICTEXT, " \nligne un\nligne deux\n")
 		ligne = Noeud(Role.GROUPING, enfants=[
