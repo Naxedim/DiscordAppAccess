@@ -536,6 +536,12 @@ class DocumentPhoenix(browseMode.BrowseModeDocumentTreeInterceptor):
 		(joueur, 15/12). Le focus va d'abord dans la boîte, puis Échap part. En mode formulaire : comme NVDA."""
 		if self.passThrough and not getattr(self, "disableAutoPassThrough", False):
 			return self.script_disablePassThrough(gesture)
+		if self.passThrough and self._dansLaZoneDEcriture():
+			# Zone d'écriture d'un salon (hors boîte) : Échap revient au mode navigation, comme dans l'ancien
+			# Discord, même si le mode formulaire n'y est pas venu tout seul (essai du 15/12 : Échap partait à
+			# Discord et les lettres suivantes s'écrivaient dans la zone). Un 2e Échap part à Discord.
+			self.disableAutoPassThrough = False
+			return self.script_disablePassThrough(gesture)
 		try:
 			position = self._selection[0]
 			if self.passThrough:
@@ -559,6 +565,17 @@ class DocumentPhoenix(browseMode.BrowseModeDocumentTreeInterceptor):
 		except Exception:
 			log.debugWarning("discordAppAccess : focus impossible avant Échap", exc_info=True)
 		core.callLater(DELAI_ENTREE, gesture.send)
+
+	def _dansLaZoneDEcriture(self):
+		try:
+			focus = api.getFocusObject()
+			if getattr(focus, "role", None) != controlTypes.Role.EDITABLETEXT:
+				return False
+			decalages = self._decalagesDe(focus)
+			return decalages is not None and not pagePhoenix.dansUneBoite(self._page, decalages[0])
+		except Exception:
+			log.debugWarning("discordAppAccess : zone d'écriture non vérifiée", exc_info=True)
+			return False
 
 	def _envoyerEntree(self):
 		import keyboardHandler
