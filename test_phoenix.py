@@ -476,6 +476,20 @@ class Page(unittest.TestCase):
 		titre = [f for f in page.fiches if f.champ and f.champ.get("role") == Role.HEADING and f.noeud.nom == "Membre depuis"]
 		self.assertEqual(titre[0].champ.get("level"), 2)
 
+	def test_bouton_a_menu_dans_une_fenetre_pas_un_titre(self):
+		# « Ton statut » dans la fenêtre du profil : un bouton, pas un titre 3 comme une catégorie de salons.
+		statut = Noeud(Role.BUTTON, "Statut: En ligne", focalisable=True, etats={State.COLLAPSED},
+			enfants=[_texte("NOUVEAU")])
+		fenetre = Noeud(Role.WINDOW, "Profil", focalisable=True, enfants=[
+			Noeud(Role.LIST, "", enfants=[Noeud(Role.LISTITEM, "", enfants=[statut]), Noeud(Role.LISTITEM, "", enfants=[
+				Noeud(Role.BUTTON, "Autre", focalisable=True)])])])
+		page = pagePhoenix.construirePage(Noeud(Role.WINDOW, "Discord", enfants=[Noeud(Role.PANE, "Discord"), fenetre]))
+		self.assertFalse([f for f in page.fiches if f.champ and f.champ.get("role") == Role.HEADING])
+		statut.nom = "Orbs NOUVEAU"
+		statut.enfants = [_texte("nouveau")]
+		page = pagePhoenix.construirePage(Noeud(Role.WINDOW, "Discord", enfants=[Noeud(Role.PANE, "Discord"), fenetre]))
+		self.assertNotIn("\nnouveau", page.texte)
+
 	def test_camera_bouton_bascule(self):
 		# Bascule sans nom (caméra, partage d'écran) : bouton bascule, enfoncé quand elle est active.
 		self.assertEqual(pagePhoenix.roleEtEtatsDeBascule(Role.BUTTON, 0, None, nomme=False), (Role.TOGGLEBUTTON, set()))

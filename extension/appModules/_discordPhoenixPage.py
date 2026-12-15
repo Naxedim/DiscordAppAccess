@@ -543,7 +543,8 @@ def _feuille(ecrivain, noeud, etiquette, profondeur, enLigne):
 		# contient le nom, le pseudo et le statut. L'ancien Discord les lit sur leurs lignes après le bouton
 		# (joueur, 15/12). Pas les autres boutons : salons vocaux (« Ouvrir la discussion »), messages transférés.
 		for texte in _textesInterieurs(noeud):
-			if not dejaDit(texte, libelle):
+			# « nouveau » sous « 200 Orbs NOUVEAU » : déjà dit, en majuscules.
+			if not dejaDit(texte.lower(), (libelle or "").lower()):
 				ecrivain.finLigne()
 				ecrivain.segment(texte)
 	for enfant in noeud.enfants:
@@ -762,7 +763,8 @@ def niveauDeTitre(region, parent, enfants, rang, dialogue=None):
 	- le nom du serveur (premier bouton de sa navigation) n'est PAS un titre : NVDA dans Chrome le lit
 	  « bouton réduit », le premier titre 2 de la partie est « Salons » (vu au journal, 14/12) ;
 	- dans l'en-tête du salon, le texte composé (nom du serveur et du salon) : niveau 1 ;
-	- le premier bouton d'un élément de liste s'il se déplie (catégorie de salons) : niveau 3.
+	- le premier bouton d'un élément de liste s'il se déplie (catégorie de salons) : niveau 3, hors d'une fenêtre
+	  (« Ton statut », « Orbs » dans la fenêtre du profil : de simples boutons dans l'ancien Discord).
 	region : la région en cours (type, en-tête du salon, titres déjà posés) ou None ; dialogue : la fenêtre
 	en cours ou None.
 	"""
@@ -798,7 +800,7 @@ def niveauDeTitre(region, parent, enfants, rang, dialogue=None):
 		# Pas un élément focalisable : les rôles d'un profil (texte + « Supprimer le rôle ») restent, comme dans
 		# Chrome, de simples éléments de liste.
 		return 3 if parent.nom else 2
-	if parent.role == Role.LISTITEM and rang == 0 and enfant.role in ROLES_BOUTON and (
+	if parent.role == Role.LISTITEM and rang == 0 and enfant.role in ROLES_BOUTON and dialogue is None and (
 		State.EXPANDED in enfant.etats or State.COLLAPSED in enfant.etats
 	):
 		return 3
