@@ -320,7 +320,12 @@ def resteDuNom(noeud):
 		position = trouve + len(morceau)
 	if position == 0:
 		return None
-	return noeud.nom[position:].strip() or None
+	reste = noeud.nom[position:].strip()
+	# « Dans un salon vocal (salon) » avec seulement « salon » dans l'arbre : il ne reste que la parenthèse
+	# fermante, qui faisait une ligne « ) » sur la page Amis (comparaison du 15/12).
+	if not re.search(r"\w", reste):
+		return None
+	return reste
 
 
 # Date et heure à la fin du nom d'un message (« …, 23:39 », « …, 03/10/2026 16:40 », « …, 11:39 PM »).

@@ -490,6 +490,11 @@ class Page(unittest.TestCase):
 		page = pagePhoenix.construirePage(Noeud(Role.WINDOW, "Discord", enfants=[Noeud(Role.PANE, "Discord"), fenetre]))
 		self.assertNotIn("\nnouveau", page.texte)
 
+	def test_pas_de_parenthese_seule(self):
+		# Groupe « Dans un salon vocal (salon-1) » qui ne contient que « salon-1 » : pas de ligne « ) ».
+		groupe = Noeud(Role.GROUPING, "Dans un salon vocal (salon-1)", enfants=[_texte("salon-1")])
+		self.assertIsNone(pagePhoenix.resteDuNom(groupe))
+
 	def test_camera_bouton_bascule(self):
 		# Bascule sans nom (caméra, partage d'écran) : bouton bascule, enfoncé quand elle est active.
 		self.assertEqual(pagePhoenix.roleEtEtatsDeBascule(Role.BUTTON, 0, None, nomme=False), (Role.TOGGLEBUTTON, set()))
