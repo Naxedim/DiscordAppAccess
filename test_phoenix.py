@@ -449,6 +449,17 @@ class Page(unittest.TestCase):
 		article = [f for f in messages.fiches if f.champ and f.champ.get("role") == Role.ARTICLE][0]
 		self.assertEqual(pagePhoenix.bordDeListe(messages, article.debut)[1], 0)
 
+	def test_panneau_du_bas_avec_nom_et_statut(self):
+		# Nom, pseudo et statut dans le bouton du profil ; micro coupé : infobulle « Ne plus … » non lue.
+		profil = Noeud(Role.BUTTON, "Profil et statut", focalisable=True, etats={State.COLLAPSED},
+			enfants=[Noeud(Role.STATICTEXT, "Personne"), Noeud(Role.STATICTEXT, "En ligne")])
+		panneau = Noeud(Role.GROUPING, "Panneau", enfants=[
+			profil, Noeud(Role.SWITCH, "Rendre muet", focalisable=True), Noeud(Role.STATICTEXT, "Ne plus rendre muet"),
+			Noeud(Role.BUTTON, "Options", focalisable=True)])
+		page = pagePhoenix.construirePage(Noeud(Role.WINDOW, "Discord", enfants=[panneau]))
+		lignes = [page.texte[d:f].strip() for d, f in (page.ligneDe(o) for o in sorted(set(page.debutsDeLigne)))]
+		self.assertEqual([l for l in lignes if l], ["Profil et statut", "Personne", "En ligne", "Rendre muet", "Options"])
+
 	def test_mp_non_lus_un_par_ligne(self):
 		# Groupe des MP non lus en haut de la liste des serveurs : un élément par ligne (Entrée ouvre le bon).
 		def mp(nom):

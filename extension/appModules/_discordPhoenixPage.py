@@ -272,6 +272,10 @@ def _enLigne(noeud):
 	# Discord, sinon Entrée sur la ligne n'ouvre que le premier.
 	if any(e.role == Role.TREEVIEWITEM for e in noeud.enfants):
 		return False
+	# Interrupteurs (micro, son) : panneau du bas, jamais un texte de message. En sourdine, Phoenix y ajoute un
+	# texte (« Ne plus rendre muet ») et tout le panneau tenait sur une ligne (15/12).
+	if any(e.role == Role.SWITCH for e in noeud.enfants):
+		return False
 	# Un bouton émoji contient son image : il compte quand même pour un petit élément.
 	return any(_estTexteSimple(e) for e in noeud.enfants) and all(
 		_estTexteSimple(e) or (e.role in ROLES_FEUILLE and all(not p.enfants and not p.focalisable for p in e.enfants))
@@ -515,11 +519,23 @@ def _feuille(ecrivain, noeud, etiquette, profondeur, enLigne):
 			if not dejaDit(description, libelle) and not dejaDit(description, ecrivain.dernierTexte):
 				ecrivain.segment(description)
 	ecrivain.fermer(numero)
-	# Boutons et liens placés dans un autre élément (jeu d'un membre dans la liste des membres).
+	if noeud.role in ROLES_BOUTON and not enLigne and not ecrivain.enTeteMessage and _ouvreQuelqueChose(noeud):
+		# Textes dans un bouton qui ouvre une fenêtre, seul sur sa ligne : « Gérer le profil et le statut »
+		# contient le nom, le pseudo et le statut. L'ancien Discord les lit sur leurs lignes après le bouton
+		# (joueur, 15/12). Pas les autres boutons : salons vocaux (« Ouvrir la discussion »), messages transférés.
+		for texte in _textesInterieurs(noeud):
+			if not dejaDit(texte, libelle):
+				ecrivain.finLigne()
+				ecrivain.segment(texte)
 	for enfant in noeud.enfants:
 		_interieursActifs(ecrivain, enfant, libelle, profondeur + 1)
 	if not enLigne:
 		ecrivain.finLigne()
+
+
+def _ouvreQuelqueChose(noeud):
+	"""Vrai pour un bouton réduit ou développé (il ouvre un menu ou une fenêtre)."""
+	return bool(noeud.etats & {State.EXPANDED, State.COLLAPSED})
 
 
 def _textesInterieurs(noeud):
@@ -552,6 +568,11 @@ def dejaDit(nom, precedent):
 
 def _texte(ecrivain, noeud, profondeur, enLigne):
 	if not noeud.nom or dejaDit(noeud.nom, ecrivain.dernierTexte):
+		return
+	precedente = ecrivain.page.fiches[-1].noeud if ecrivain.page.fiches else None
+	if (precedente is not None and precedente.role == Role.SWITCH and precedente.nom
+			and precedente.nom.lower() in noeud.nom.lower()):
+		# Infobulle d'un interrupteur : « Ne plus rendre muet » après « Rendre muet » (micro coupé, 15/12).
 		return
 	if not enLigne:
 		ecrivain.finLigne()
