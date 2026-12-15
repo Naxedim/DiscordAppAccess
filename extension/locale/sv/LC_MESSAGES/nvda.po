@@ -97,6 +97,15 @@ msgstr "Tillagt i ordlistan: {word}"
 msgid "Element not visible, menu not opened"
 msgstr "Elementet syns inte, menyn öppnades inte"
 
+msgid "Discord: report the voice connection ping"
+msgstr "Discord: läs upp ping för röstanslutningen"
+
+msgid "Ping unavailable"
+msgstr "Ping är inte tillgängligt"
+
+msgid "Not connected to a voice channel"
+msgstr "Inte ansluten till en röstkanal"
+
 msgid "&Install now"
 msgstr "&Installera nu"
 

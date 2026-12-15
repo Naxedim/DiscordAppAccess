@@ -33,6 +33,8 @@ The add-on builds one, modelled on Discord in a web browser (same headings, regi
   lists the errors, and the Applications key on a misspelled word opens a menu with the corrections, Ignore,
   Add to dictionary and Discord's own menu.
 - The camera, screen share and activity buttons say what they do.
+- Ping: the new app no longer shows it in the bottom panel; in a voice channel, NVDA+alt+p says the average and
+  last latency and the packet loss (the add-on opens the voice details window, reads it and closes it).
 
 ## Older app
 
@@ -61,6 +63,7 @@ The add-on builds one, modelled on Discord in a web browser (same headings, regi
 | Ctrl+Shift+M, Ctrl+Shift+D | New app: Discord's own keys (microphone, sound); NVDA says what changed |
 | Applications, Shift+F10 | New app: menu of the element you are on; on a misspelled word, the corrections |
 | NVDA+alt+f | List the spelling errors of the message field |
+| NVDA+alt+p | New app, in a voice channel: say the ping of the connection |
 | Ctrl+6 | New app, keyboards where this key gives « - » (French AZERTY): opens the 6th item of the server list, which the new app does not do itself |
 
 A manual update check can be assigned a key in NVDA's Input gestures, category Discord.
@@ -113,6 +116,9 @@ Nouvelle application (Phoenix) :
   NVDA+alt+f énumère les fautes, et la touche Applications sur un mot faux ouvre un menu avec les corrections,
   Ignorer, Ajouter au dictionnaire et le menu de Discord.
 - Boutons caméra, partage d'écran et activité nommés.
+- Ping : la nouvelle application ne le montre plus dans le panneau du bas ; en vocal, NVDA+alt+p dit la latence
+  moyenne, la dernière latence et la perte de paquets (l'extension ouvre la fenêtre des détails de la voix, la
+  lit et la referme).
 
 Ancienne application :
 - Menus contextuels (touche Applications sur une personne, un salon, un message) lus en entier.

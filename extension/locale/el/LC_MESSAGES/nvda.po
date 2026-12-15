@@ -97,6 +97,15 @@ msgstr "Προστέθηκε στο λεξικό: {word}"
 msgid "Element not visible, menu not opened"
 msgstr "Το στοιχείο δεν είναι ορατό, το μενού δεν άνοιξε"
 
+msgid "Discord: report the voice connection ping"
+msgstr "Discord: ανακοίνωση του ping της φωνητικής σύνδεσης"
+
+msgid "Ping unavailable"
+msgstr "Το ping δεν είναι διαθέσιμο"
+
+msgid "Not connected to a voice channel"
+msgstr "Δεν είστε συνδεδεμένοι σε φωνητικό κανάλι"
+
 msgid "&Install now"
 msgstr "&Εγκατάσταση τώρα"
 

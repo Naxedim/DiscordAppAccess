@@ -97,6 +97,15 @@ msgstr "Adăugat în dicționar: {word}"
 msgid "Element not visible, menu not opened"
 msgstr "Elementul nu este vizibil, meniul nu a fost deschis"
 
+msgid "Discord: report the voice connection ping"
+msgstr "Discord: anunță ping-ul conexiunii vocale"
+
+msgid "Ping unavailable"
+msgstr "Ping indisponibil"
+
+msgid "Not connected to a voice channel"
+msgstr "Nu ești conectat la un canal vocal"
+
 msgid "&Install now"
 msgstr "&Instalează acum"
 

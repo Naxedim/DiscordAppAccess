@@ -97,6 +97,15 @@ msgstr "사전에 추가함: {word}"
 msgid "Element not visible, menu not opened"
 msgstr "요소가 보이지 않아 메뉴를 열지 않았습니다"
 
+msgid "Discord: report the voice connection ping"
+msgstr "Discord: 음성 연결 핑 알리기"
+
+msgid "Ping unavailable"
+msgstr "핑을 사용할 수 없음"
+
+msgid "Not connected to a voice channel"
+msgstr "음성 채널에 연결되어 있지 않음"
+
 msgid "&Install now"
 msgstr "지금 설치(&I)"
 

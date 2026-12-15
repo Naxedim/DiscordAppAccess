@@ -97,6 +97,15 @@ msgstr "辞書に追加しました: {word}"
 msgid "Element not visible, menu not opened"
 msgstr "要素が表示されていないため、メニューを開けませんでした"
 
+msgid "Discord: report the voice connection ping"
+msgstr "Discord: ボイス接続のPingを読み上げる"
+
+msgid "Ping unavailable"
+msgstr "Pingを取得できません"
+
+msgid "Not connected to a voice channel"
+msgstr "ボイスチャンネルに接続していません"
+
 msgid "&Install now"
 msgstr "今すぐインストール(&I)"
 

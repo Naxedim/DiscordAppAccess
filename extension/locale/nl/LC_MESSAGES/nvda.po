@@ -97,6 +97,15 @@ msgstr "Toegevoegd aan woordenboek: {word}"
 msgid "Element not visible, menu not opened"
 msgstr "Element niet zichtbaar, menu niet geopend"
 
+msgid "Discord: report the voice connection ping"
+msgstr "Discord: ping van de spraakverbinding melden"
+
+msgid "Ping unavailable"
+msgstr "Ping niet beschikbaar"
+
+msgid "Not connected to a voice channel"
+msgstr "Niet verbonden met een spraakkanaal"
+
 msgid "&Install now"
 msgstr "Nu &installeren"
 

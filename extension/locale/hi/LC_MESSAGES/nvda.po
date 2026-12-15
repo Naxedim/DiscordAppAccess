@@ -97,6 +97,15 @@ msgstr "शब्दकोश में जोड़ा गया: {word}"
 msgid "Element not visible, menu not opened"
 msgstr "तत्व दिखाई नहीं दे रहा, मेनू नहीं खुला"
 
+msgid "Discord: report the voice connection ping"
+msgstr "Discord: वॉइस कनेक्शन का पिंग बताएँ"
+
+msgid "Ping unavailable"
+msgstr "पिंग उपलब्ध नहीं"
+
+msgid "Not connected to a voice channel"
+msgstr "किसी वॉइस चैनल से कनेक्ट नहीं"
+
 msgid "&Install now"
 msgstr "अभी स्थापित करें(&I)"
 

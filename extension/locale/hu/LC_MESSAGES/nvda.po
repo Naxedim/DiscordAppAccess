@@ -97,6 +97,15 @@ msgstr "Hozzáadva a szótárhoz: {word}"
 msgid "Element not visible, menu not opened"
 msgstr "Az elem nem látható, a menü nem nyílt meg"
 
+msgid "Discord: report the voice connection ping"
+msgstr "Discord: a hangkapcsolat pingjének bemondása"
+
+msgid "Ping unavailable"
+msgstr "A ping nem érhető el"
+
+msgid "Not connected to a voice channel"
+msgstr "Nincs csatlakozva hangcsatornához"
+
 msgid "&Install now"
 msgstr "&Telepítés most"
 

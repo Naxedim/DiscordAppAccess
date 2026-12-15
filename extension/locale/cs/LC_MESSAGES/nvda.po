@@ -97,6 +97,15 @@ msgstr "Přidáno do slovníku: {word}"
 msgid "Element not visible, menu not opened"
 msgstr "Prvek není viditelný, nabídka nebyla otevřena"
 
+msgid "Discord: report the voice connection ping"
+msgstr "Discord: oznámit ping hlasového připojení"
+
+msgid "Ping unavailable"
+msgstr "Ping není k dispozici"
+
+msgid "Not connected to a voice channel"
+msgstr "Nejste připojeni k hlasovému kanálu"
+
 msgid "&Install now"
 msgstr "&Instalovat nyní"
 

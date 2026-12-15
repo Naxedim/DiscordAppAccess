@@ -97,6 +97,15 @@ msgstr "Pridėta į žodyną: {word}"
 msgid "Element not visible, menu not opened"
 msgstr "Elementas nematomas, meniu neatidarytas"
 
+msgid "Discord: report the voice connection ping"
+msgstr "Discord: pranešti balso ryšio ping"
+
+msgid "Ping unavailable"
+msgstr "Ping nepasiekiamas"
+
+msgid "Not connected to a voice channel"
+msgstr "Neprisijungta prie balso kanalo"
+
 msgid "&Install now"
 msgstr "Į&diegti dabar"
 

@@ -97,6 +97,15 @@ msgstr "Sözlüğe eklendi: {word}"
 msgid "Element not visible, menu not opened"
 msgstr "Öğe görünmüyor, menü açılmadı"
 
+msgid "Discord: report the voice connection ping"
+msgstr "Discord: ses bağlantısının ping değerini bildir"
+
+msgid "Ping unavailable"
+msgstr "Ping kullanılamıyor"
+
+msgid "Not connected to a voice channel"
+msgstr "Bir ses kanalına bağlı değil"
+
 msgid "&Install now"
 msgstr "Şimdi y&ükle"
 

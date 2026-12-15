@@ -97,6 +97,15 @@ msgstr "เพิ่มในพจนานุกรมแล้ว: {word}"
 msgid "Element not visible, menu not opened"
 msgstr "มองไม่เห็นองค์ประกอบ ไม่ได้เปิดเมนู"
 
+msgid "Discord: report the voice connection ping"
+msgstr "Discord: แจ้งค่าปิงของการเชื่อมต่อเสียง"
+
+msgid "Ping unavailable"
+msgstr "ไม่มีค่าปิง"
+
+msgid "Not connected to a voice channel"
+msgstr "ไม่ได้เชื่อมต่อกับช่องเสียง"
+
 msgid "&Install now"
 msgstr "ติดตั้งทันที(&I)"
 

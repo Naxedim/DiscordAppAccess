@@ -97,6 +97,15 @@ msgstr "Добавено в речника: {word}"
 msgid "Element not visible, menu not opened"
 msgstr "Елементът не е видим, менюто не е отворено"
 
+msgid "Discord: report the voice connection ping"
+msgstr "Discord: съобщава пинга на гласовата връзка"
+
+msgid "Ping unavailable"
+msgstr "Пингът не е наличен"
+
+msgid "Not connected to a voice channel"
+msgstr "Не сте свързани с гласов канал"
+
 msgid "&Install now"
 msgstr "&Инсталиране сега"
 

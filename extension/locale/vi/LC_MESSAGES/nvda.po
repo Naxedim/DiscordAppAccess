@@ -97,6 +97,15 @@ msgstr "Đã thêm vào từ điển: {word}"
 msgid "Element not visible, menu not opened"
 msgstr "Phần tử không hiển thị, chưa mở menu"
 
+msgid "Discord: report the voice connection ping"
+msgstr "Discord: thông báo ping của kết nối thoại"
+
+msgid "Ping unavailable"
+msgstr "Không có ping"
+
+msgid "Not connected to a voice channel"
+msgstr "Chưa kết nối với kênh thoại"
+
 msgid "&Install now"
 msgstr "&Cài đặt ngay"
 

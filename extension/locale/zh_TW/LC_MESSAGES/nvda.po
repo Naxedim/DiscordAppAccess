@@ -97,6 +97,15 @@ msgstr "已加入字典：{word}"
 msgid "Element not visible, menu not opened"
 msgstr "元素不可見，未開啟選單"
 
+msgid "Discord: report the voice connection ping"
+msgstr "Discord：報告語音連線的延遲"
+
+msgid "Ping unavailable"
+msgstr "延遲無法取得"
+
+msgid "Not connected to a voice channel"
+msgstr "未連線到語音頻道"
+
 msgid "&Install now"
 msgstr "立即安裝(&I)"
 

@@ -97,6 +97,15 @@ msgstr "Dodano u rječnik: {word}"
 msgid "Element not visible, menu not opened"
 msgstr "Element nije vidljiv, izbornik nije otvoren"
 
+msgid "Discord: report the voice connection ping"
+msgstr "Discord: izgovori ping glasovne veze"
+
+msgid "Ping unavailable"
+msgstr "Ping nije dostupan"
+
+msgid "Not connected to a voice channel"
+msgstr "Niste spojeni na glasovni kanal"
+
 msgid "&Install now"
 msgstr "&Instaliraj sada"
 

@@ -97,6 +97,15 @@ msgstr "Lisätty sanakirjaan: {word}"
 msgid "Element not visible, menu not opened"
 msgstr "Elementti ei ole näkyvissä, valikkoa ei avattu"
 
+msgid "Discord: report the voice connection ping"
+msgstr "Discord: ilmoita puheyhteyden ping"
+
+msgid "Ping unavailable"
+msgstr "Ping ei ole saatavilla"
+
+msgid "Not connected to a voice channel"
+msgstr "Ei yhteyttä puhekanavaan"
+
 msgid "&Install now"
 msgstr "&Asenna nyt"
 

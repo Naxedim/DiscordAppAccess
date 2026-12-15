@@ -97,6 +97,15 @@ msgstr "Ditambahkan ke kamus: {word}"
 msgid "Element not visible, menu not opened"
 msgstr "Elemen tidak terlihat, menu tidak dibuka"
 
+msgid "Discord: report the voice connection ping"
+msgstr "Discord: umumkan ping koneksi suara"
+
+msgid "Ping unavailable"
+msgstr "Ping tidak tersedia"
+
+msgid "Not connected to a voice channel"
+msgstr "Tidak terhubung ke kanal suara"
+
 msgid "&Install now"
 msgstr "&Pasang sekarang"
 

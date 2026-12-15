@@ -97,6 +97,15 @@ msgstr "Lagt til i ordboken: {word}"
 msgid "Element not visible, menu not opened"
 msgstr "Elementet er ikke synlig, menyen ble ikke åpnet"
 
+msgid "Discord: report the voice connection ping"
+msgstr "Discord: les opp ping for taleforbindelsen"
+
+msgid "Ping unavailable"
+msgstr "Ping ikke tilgjengelig"
+
+msgid "Not connected to a voice channel"
+msgstr "Ikke koblet til en talekanal"
+
 msgid "&Install now"
 msgstr "&Installer nå"
 

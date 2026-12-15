@@ -97,6 +97,15 @@ msgstr "Ajouté au dictionnaire : {word}"
 msgid "Element not visible, menu not opened"
 msgstr "Élément pas visible, menu non ouvert"
 
+msgid "Discord: report the voice connection ping"
+msgstr "Discord : dire le ping de la connexion vocale"
+
+msgid "Ping unavailable"
+msgstr "Ping indisponible"
+
+msgid "Not connected to a voice channel"
+msgstr "Pas connecté à un salon vocal"
+
 msgid "&Install now"
 msgstr "&Installer maintenant"
 
