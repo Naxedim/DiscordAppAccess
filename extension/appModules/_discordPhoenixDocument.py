@@ -98,6 +98,20 @@ def elementAValider(obj, profondeur=4):
 	return None
 
 
+def boutonQuiSOuvre(obj):
+	"""Vrai pour un bouton focalisable réduit (il ouvre un menu) : « Ton statut » dans la fenêtre du profil.
+	Phoenix n'y accepte pas l'action de NVDA (doAction échoue, journal du 15/12) et le clic de souris que NVDA fait
+	à la place ouvre puis referme le menu ; Entrée, en mode formulaire, l'ouvre bien."""
+	try:
+		etats = obj.states
+		return (
+			obj.role in (controlTypes.Role.BUTTON, controlTypes.Role.SPLITBUTTON)
+			and controlTypes.State.COLLAPSED in etats and controlTypes.State.FOCUSABLE in etats
+		)
+	except Exception:
+		return False
+
+
 def _valeur(element, propriete, type_):
 	"""La valeur en cache, ou None si l'élément ne la fournit pas.
 
@@ -443,6 +457,12 @@ class DocumentPhoenix(browseMode.BrowseModeDocumentTreeInterceptor):
 
 	def _activateNVDAObject(self, obj):
 		element = elementAValider(obj)
+		if element is None and boutonQuiSOuvre(obj):
+			# Comme en mode formulaire : le focus sur le bouton, puis Entrée pour Discord.
+			log.info("discordAppAccess : bouton qui s'ouvre, focus puis Entrée")
+			obj.setFocus()
+			core.callLater(DELAI_ENTREE, self._envoyerEntree)
+			return
 		if element is None:
 			return super()._activateNVDAObject(obj)
 		self._sansFormulaireJusqua = time.monotonic() + DUREE_SANS_FORMULAIRE
