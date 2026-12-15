@@ -191,6 +191,11 @@ toutes les informations, peut-être ailleurs aussi. Discord mis à jour le 10 d�
   par l'extension, aucun défilement). `event_gainFocus` du document ignore un focus sur un serveur arrivé moins
   de 1,5 s après une touche lue par NVDA, curseur hors de la liste des serveurs (journal : « focus déplacé par
   Discord dans la liste des serveurs, ignoré »).
+- MP non lus en haut de la liste des serveurs (joueur, 15/12) : Phoenix donne un TreeItem par personne dans un
+  Group « Messages privés », la page les mettait sur une ligne (`_enLigne`) et Entrée n'ouvrait que le premier.
+  Un groupe qui contient des TreeItem n'est plus mis sur une ligne (essai `test_mp_non_lus_un_par_ligne`).
+- Comparaison complète ancien / Phoenix par NVDA (15/12) : `rapports/comparaison-ancien-phoenix-2026-12-15.md`
+  (noms dedans, jamais committé). Liste des corrections proposées au joueur dans ce rapport.
 - Échap après NVDA+espace (mode formulaire manuel) : NVDA ne repasse pas en navigation, il envoie Échap à
   Discord (règle de NVDA, `disableAutoPassThrough`) ; si le focus est hors de la boîte ouverte, l'extension l'y
   met d'abord.
