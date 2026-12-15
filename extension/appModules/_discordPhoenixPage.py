@@ -947,6 +947,7 @@ def construirePage(racine):
 	"""La page de tout l'arbre sous racine (un Noeud)."""
 	_fusionnerBoutonsDoubles(racine)
 	_textesAutourDesLiens(racine)
+	_regrouperMotsSepares(racine)
 	ecrivain = _Ecrivain()
 	_parcourir(ecrivain, racine)
 	return ecrivain.terminer()
@@ -1022,6 +1023,68 @@ def _textesAutourDesLiens(racine):
 				avant.nom = avant.nom[:-len(apres.nom)].rstrip()
 				avant.brut = avant.nom
 		pile.extend(noeud.enfants)
+
+
+# Une phrase que Phoenix découpe en un texte par mot en compte au moins autant.
+MOTS_SEPARES_MIN = 4
+
+
+def _estUnMot(noeud):
+	return (
+		noeud.role == Role.STATICTEXT and not noeud.enfants and noeud.classe != CLASSE_TITRE
+		and len(noeud.brut.split()) <= 1
+	)
+
+
+def _regrouperMotsSepares(racine):
+	"""Phrase découpée par Phoenix en un texte par mot (« Accède », « à », « des »..., avec une image au milieu,
+	page « Activer la communauté » des paramètres du serveur, comparaison du 15/12) : un mot par ligne dans la
+	page. Les mots qui se suivent deviennent un texte, et la phrase (avec l'image) tient sur une ligne."""
+	pile = [racine]
+	while pile:
+		noeud = pile.pop()
+		enfants = noeud.enfants
+		rang = 0
+		while rang < len(enfants):
+			fin = rang
+			mots = 0
+			while fin < len(enfants):
+				courant = enfants[fin]
+				if _estUnMot(courant):
+					# Un morceau de phrase finit par son espace (« Accède  »), pas un nom seul.
+					mots += 1 if courant.brut[-1:].isspace() else 0
+					suivant = enfants[fin + 1] if fin + 1 < len(enfants) else None
+					if not courant.brut[-1:].isspace() and not (
+						suivant is not None and re.match(r"[\s,.;:!?)\]…]", suivant.brut)
+					):
+						# Mot collé au suivant seulement par une ponctuation (« serveur » puis « , ») : sinon
+						# la phrase finit ici.
+						fin += 1
+						break
+				elif not (
+					courant.role in ROLES_FEUILLE and not courant.enfants and fin > rang
+					and fin + 1 < len(enfants) and _estUnMot(enfants[fin + 1])
+				):
+					break
+				fin += 1
+			if mots < MOTS_SEPARES_MIN:
+				rang += 1
+				continue
+			morceaux = []
+			texte = ""
+			for courant in enfants[rang:fin]:
+				if courant.role == Role.STATICTEXT:
+					texte += courant.brut
+					continue
+				if texte.strip():
+					morceaux.append(Noeud(Role.STATICTEXT, " ".join(texte.split())))
+				texte = ""
+				morceaux.append(courant)
+			if texte.strip():
+				morceaux.append(Noeud(Role.STATICTEXT, " ".join(texte.split())))
+			enfants[rang:fin] = [morceaux[0] if len(morceaux) == 1 else Noeud(Role.GROUPING, enfants=morceaux)]
+			rang += 1
+		pile.extend(enfants)
 
 
 # Éléments rapides du mode navigation (touches H, B, K, E, L, I, G, D, F...) : type NVDA -> test sur une fiche.

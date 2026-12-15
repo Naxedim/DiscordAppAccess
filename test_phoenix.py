@@ -542,6 +542,19 @@ class Page(unittest.TestCase):
 		titres = [(f.noeud.nom, f.champ.get("level")) for f in page.fiches if f.champ and f.champ.get("role") == Role.HEADING]
 		self.assertEqual(titres, [("Section", 2)])
 
+	def test_mots_separes_sur_une_ligne(self):
+		# Phrase découpée en un texte par mot, avec une image au milieu : une ligne. Des noms seuls (sans
+		# espace après) restent un par ligne.
+		mots = [Noeud(Role.STATICTEXT, m) for m in ("Voir ", "les ", "outils ", "comme ")]
+		phrase = mots + [Noeud(Role.GRAPHIC, "Image", focalisable=True), Noeud(Role.STATICTEXT, " "),
+			Noeud(Role.STATICTEXT, "ceux-ci"), Noeud(Role.STATICTEXT, ", "), Noeud(Role.STATICTEXT, "voilà.")]
+		noms = [Noeud(Role.STATICTEXT, n) for n in ("Alpha", "Beta", "Gamma", "Delta")]
+		partie = Noeud(Role.GROUPING, "", enfants=phrase + noms + [Noeud(Role.BUTTON, "Bouton", focalisable=True)] * 13)
+		page = pagePhoenix.construirePage(Noeud(Role.WINDOW, "Discord", enfants=[partie]))
+		lignes = [page.texte[d:f].strip() for d, f in (page.ligneDe(o) for o in sorted(set(page.debutsDeLigne)))]
+		self.assertEqual([l for l in lignes if l][:5], [
+			"Voir les outils comme Image ceux-ci, voilà.", "Alpha", "Beta", "Gamma", "Delta"])
+
 	def test_pas_de_parenthese_seule(self):
 		# Groupe « Dans un salon vocal (salon-1) » qui ne contient que « salon-1 » : pas de ligne « ) ».
 		groupe = Noeud(Role.GROUPING, "Dans un salon vocal (salon-1)", enfants=[_texte("salon-1")])
