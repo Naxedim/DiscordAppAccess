@@ -4,7 +4,9 @@ param([Parameter(Mandatory = $true)][string]$Sortie)
 
 Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes
 $A = [System.Windows.Automation.AutomationElement]
-$fenetre = Get-Process Discord -ErrorAction SilentlyContinue | Where-Object MainWindowHandle -ne 0 | Select-Object -First 1
+# Phoenix d'abord : l'ancien Discord (même nom de processus) peut être ouvert en même temps.
+$fenetre = Get-Process Discord -ErrorAction SilentlyContinue | Where-Object MainWindowHandle -ne 0 |
+	Sort-Object { $_.Path -notlike "*phoenix*" } | Select-Object -First 1
 if (-not $fenetre) { Write-Error "Discord n'est pas ouvert"; exit 1 }
 $racine = $A::FromHandle($fenetre.MainWindowHandle)
 

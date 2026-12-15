@@ -17,7 +17,9 @@ public static class Pilote {
   [DllImport("user32.dll")] public static extern void keybd_event(byte v, byte s, uint f, IntPtr e);
 }
 "@
-$p = Get-Process Discord -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowHandle -ne 0 } | Select-Object -First 1
+# Phoenix d'abord : l'ancien Discord (même nom de processus) peut être ouvert en même temps.
+$p = Get-Process Discord -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowHandle -ne 0 } |
+	Sort-Object { $_.Path -notlike "*phoenix*" } | Select-Object -First 1
 if (-not $p) { Write-Output "Phoenix n'est pas ouvert"; exit 1 }
 $h = $p.MainWindowHandle
 if ([Pilote]::GetForegroundWindow() -ne $h) {
