@@ -552,8 +552,9 @@ def _feuille(ecrivain, noeud, etiquette, profondeur, enLigne):
 			if not dejaDit(texte.lower(), (libelle or "").lower()):
 				ecrivain.finLigne()
 				ecrivain.segment(texte)
+	dejaEcrits = set()
 	for enfant in noeud.enfants:
-		_interieursActifs(ecrivain, enfant, libelle, profondeur + 1)
+		_interieursActifs(ecrivain, enfant, libelle, profondeur + 1, dejaEcrits)
 	if not enLigne:
 		ecrivain.finLigne()
 
@@ -575,12 +576,18 @@ def _textesInterieurs(noeud):
 		pile.extend(reversed(courant.enfants))
 
 
-def _interieursActifs(ecrivain, noeud, libelleParent, profondeur):
+def _interieursActifs(ecrivain, noeud, libelleParent, profondeur, dejaEcrits=None):
 	if noeud.role in ROLES_FEUILLE and noeud.role != Role.GRAPHIC and noeud.focalisable and noeud.nom and noeud.nom != libelleParent:
+		if dejaEcrits is not None:
+			# Carte d'un jeu (colonne « En cours ») : Phoenix y met quatre boutons « Voir le profil du jeu » (image,
+			# titre...) qui font la même chose ; le premier suffit (comparaison du 15/12).
+			if (noeud.role, noeud.nom) in dejaEcrits:
+				return
+			dejaEcrits.add((noeud.role, noeud.nom))
 		_feuille(ecrivain, noeud, None, profondeur, True)
 		return
 	for enfant in noeud.enfants:
-		_interieursActifs(ecrivain, enfant, libelleParent, profondeur + 1)
+		_interieursActifs(ecrivain, enfant, libelleParent, profondeur + 1, dejaEcrits)
 
 
 def dejaDit(nom, precedent):

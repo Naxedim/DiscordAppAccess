@@ -490,6 +490,13 @@ class Page(unittest.TestCase):
 		page = pagePhoenix.construirePage(Noeud(Role.WINDOW, "Discord", enfants=[Noeud(Role.PANE, "Discord"), fenetre]))
 		self.assertNotIn("\nnouveau", page.texte)
 
+	def test_boutons_du_meme_nom_une_fois(self):
+		# Carte d'un jeu : quatre boutons « Voir le profil du jeu » dans la carte, un seul écrit.
+		carte = Noeud(Role.BUTTON, "Personne Jeu", focalisable=True, etats={State.COLLAPSED}, enfants=[
+			_texte("Personne")] + [Noeud(Role.BUTTON, "Voir le jeu", focalisable=True) for _ in range(4)])
+		page = pagePhoenix.construirePage(Noeud(Role.WINDOW, "Discord", enfants=[carte]))
+		self.assertEqual(page.texte.count("Voir le jeu"), 1)
+
 	def test_pas_de_parenthese_seule(self):
 		# Groupe « Dans un salon vocal (salon-1) » qui ne contient que « salon-1 » : pas de ligne « ) ».
 		groupe = Noeud(Role.GROUPING, "Dans un salon vocal (salon-1)", enfants=[_texte("salon-1")])
