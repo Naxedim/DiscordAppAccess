@@ -112,6 +112,52 @@ def boutonQuiSOuvre(obj):
 		return False
 
 
+def dansUneFenetre(obj, niveaux=12):
+	"""Vrai si obj est dans une fenêtre de Phoenix au-dessus de la page (profil, paramètres) : DIALOG pour NVDA."""
+	courant = obj
+	for _ in range(niveaux):
+		try:
+			courant = courant.parent
+		except Exception:
+			return False
+		if courant is None:
+			return False
+		if courant.role == controlTypes.Role.DIALOG:
+			return True
+	return False
+
+
+def replierOuDeplier(obj):
+	"""Catégorie de salons : Entrée en mode navigation la replie ou la déplie, comme dans l'ancien Discord.
+	doAction échoue et le clic de souris de NVDA ne fait rien (joueur, 15/12) ; le motif UIA ExpandCollapse de
+	Phoenix marche (essai de l'assistant). Rend le nouvel état, ou None si ce n'est pas une telle catégorie."""
+	try:
+		etats = obj.states
+		# Une catégorie est le premier bouton d'un élément de la liste des salons ; les autres boutons réduits
+		# (actions du serveur, profil) ouvrent un menu : Entrée, plus bas.
+		if obj.role != controlTypes.Role.BUTTON or dansUneFenetre(obj):
+			return None
+		if obj.parent is None or obj.parent.role != controlTypes.Role.LISTITEM:
+			return None
+		if controlTypes.State.EXPANDED in etats:
+			replier = True
+		elif controlTypes.State.COLLAPSED in etats:
+			replier = False
+		else:
+			return None
+		import UIAHandler
+		motif = obj.UIAElement.GetCurrentPattern(UIAHandler.UIA_ExpandCollapsePatternId).QueryInterface(
+			UIAHandler.IUIAutomationExpandCollapsePattern)
+		if replier:
+			motif.Collapse()
+			return controlTypes.State.COLLAPSED
+		motif.Expand()
+		return controlTypes.State.EXPANDED
+	except Exception:
+		log.debugWarning("discordAppAccess : catégorie ni repliée ni dépliée", exc_info=True)
+		return None
+
+
 def _valeur(element, propriete, type_):
 	"""La valeur en cache, ou None si l'élément ne la fournit pas.
 
@@ -457,6 +503,13 @@ class DocumentPhoenix(browseMode.BrowseModeDocumentTreeInterceptor):
 
 	def _activateNVDAObject(self, obj):
 		element = elementAValider(obj)
+		if element is None:
+			etat = replierOuDeplier(obj)
+			if etat is not None:
+				log.info("discordAppAccess : catégorie %s" % etat.name)
+				import ui
+				ui.message(etat.displayString)
+				return
 		if element is None and boutonQuiSOuvre(obj):
 			# Comme en mode formulaire : le focus sur le bouton, puis Entrée pour Discord.
 			log.info("discordAppAccess : bouton qui s'ouvre, focus puis Entrée")
