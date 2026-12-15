@@ -930,9 +930,35 @@ def _ligneDeTitre(ecrivain, noeuds, profondeur, niveauTitre=3, etiquette=None, e
 
 def construirePage(racine):
 	"""La page de tout l'arbre sous racine (un Noeud)."""
+	_fusionnerBoutonsDoubles(racine)
 	ecrivain = _Ecrivain()
 	_parcourir(ecrivain, racine)
 	return ecrivain.terminer()
+
+
+def _fusionnerBoutonsDoubles(racine):
+	"""Bouton suivi d'un autre bouton qui répète son nom et ne contient que des textes : « Détails de la voix » puis
+	« Détails de la voix Voix connectée » (textes « Voix connectée », « Détails de la voix ») dans le panneau du bas
+	en vocal (joueur, 15/12 : deux boutons). Le second devient ses textes qui ne répètent pas le premier : un
+	bouton, puis « Voix connectée », comme l'état de la connexion dans l'ancien Discord."""
+	pile = [racine]
+	while pile:
+		noeud = pile.pop()
+		enfants = noeud.enfants
+		rang = 1
+		while rang < len(enfants):
+			avant, courant = enfants[rang - 1], enfants[rang]
+			if (
+				avant.role in ROLES_BOUTON and courant.role in ROLES_BOUTON and avant.nom and courant.nom
+				and courant.nom != avant.nom and courant.nom.startswith(avant.nom)
+				and courant.enfants and all(_estTexteSimple(e) for e in courant.enfants)
+			):
+				textes = [e for e in courant.enfants if e.nom and e.nom != avant.nom]
+				enfants[rang:rang + 1] = textes
+				rang += len(textes)
+				continue
+			rang += 1
+		pile.extend(enfants)
 
 
 # Éléments rapides du mode navigation (touches H, B, K, E, L, I, G, D, F...) : type NVDA -> test sur une fiche.

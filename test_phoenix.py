@@ -497,6 +497,16 @@ class Page(unittest.TestCase):
 		page = pagePhoenix.construirePage(Noeud(Role.WINDOW, "Discord", enfants=[carte]))
 		self.assertEqual(page.texte.count("Voir le jeu"), 1)
 
+	def test_bouton_double_fusionne(self):
+		# « Détails » puis « Détails État » (textes « État », « Détails ») : un bouton, puis le texte « État ».
+		panneau = Noeud(Role.GROUPING, "Panneau", enfants=[
+			Noeud(Role.BUTTON, "Détails", focalisable=True),
+			Noeud(Role.BUTTON, "Détails État", focalisable=True, enfants=[_texte("État"), _texte("Détails")]),
+			Noeud(Role.SWITCH, "Micro", focalisable=True)])
+		page = pagePhoenix.construirePage(Noeud(Role.WINDOW, "Discord", enfants=[panneau]))
+		lignes = [page.texte[d:f].strip() for d, f in (page.ligneDe(o) for o in sorted(set(page.debutsDeLigne)))]
+		self.assertEqual([l for l in lignes if l], ["Détails", "État", "Micro"])
+
 	def test_pas_de_parenthese_seule(self):
 		# Groupe « Dans un salon vocal (salon-1) » qui ne contient que « salon-1 » : pas de ligne « ) ».
 		groupe = Noeud(Role.GROUPING, "Dans un salon vocal (salon-1)", enfants=[_texte("salon-1")])
