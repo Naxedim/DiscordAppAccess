@@ -227,6 +227,14 @@ def _estTexteSimple(noeud):
 	return noeud.role == Role.STATICTEXT and not noeud.enfants
 
 
+def _estTexteEmboite(noeud):
+	"""Texte sans nom qui ne contient que des textes (mise en forme) : le nombre tiré au dé par un bot (« … et
+	obtient » puis un texte sans nom qui contient « 17 », puis le bouton 🎲, joueur 15/12) reste dans la phrase.
+	Un texte nommé qui en contient d'autres (titre du salon dans l'en-tête) n'en est pas un."""
+	return noeud.role == Role.STATICTEXT and not noeud.nom and bool(noeud.enfants) and all(
+		_estTexteSimple(e) or _estTexteEmboite(e) for e in noeud.enfants)
+
+
 def _contient(noeud, role, limite=None):
 	"""Vrai si un descendant a ce rôle (et, si limite est donné, se trouve sous un élément de rôle limite)."""
 	pile = [(e, limite is None) for e in noeud.enfants]
@@ -311,9 +319,13 @@ def _enLigne(noeud):
 	for avant, apres in zip(enfants, enfants[1:]):
 		if avant.role == Role.LINK and avant.nom and _estTexteSimple(apres) and apres.nom.startswith(avant.nom):
 			return False
+	# Un texte mis en forme suivi d'un retour à la ligne (« Liste des commandes : » en gras, puis la liste) : le
+	# nom du message garde ce retour, les lignes restent séparées.
+	if any(_estTexteEmboite(e) for e in enfants) and "\n" in noeud.brut.strip():
+		return False
 	# Un bouton émoji contient son image : il compte quand même pour un petit élément.
 	return any(_estTexteSimple(e) for e in noeud.enfants) and all(
-		_estTexteSimple(e) or (e.role in ROLES_FEUILLE and all(not p.enfants and not p.focalisable for p in e.enfants))
+		_estTexteSimple(e) or _estTexteEmboite(e) or (e.role in ROLES_FEUILLE and all(not p.enfants and not p.focalisable for p in e.enfants))
 		for e in noeud.enfants
 	)
 

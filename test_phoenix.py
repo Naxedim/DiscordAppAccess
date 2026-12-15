@@ -620,6 +620,35 @@ class Page(unittest.TestCase):
 		self.assertIn("Personne, 1 message", lignes)
 		self.assertIn("Auteur, 1 message", lignes)
 
+	def test_nombre_dans_un_texte_emboite_sur_la_ligne(self):
+		# Message d'un bot : « … et obtient », un texte sans nom qui contient le nombre, puis le bouton émoji.
+		contenu = Noeud(Role.GROUPING, "Personne tire un dé et obtient 17 🎲", enfants=[
+			Noeud(Role.STATICTEXT, "Personne tire un dé et obtient "),
+			Noeud(Role.STATICTEXT, "", enfants=[Noeud(Role.STATICTEXT, "17")]),
+			Noeud(Role.BUTTON, "🎲", focalisable=True, enfants=[Noeud(Role.GRAPHIC, "🎲")]),
+		])
+		page = pagePhoenix.construirePage(Noeud(Role.WINDOW, "Discord", enfants=[contenu]))
+		lignes = [page.texte[d:f].strip() for d, f in (page.ligneDe(o) for o in sorted(set(page.debutsDeLigne)))]
+		self.assertIn("Personne tire un dé et obtient 17 🎲", lignes)
+
+	def test_texte_emboite_suivi_d_un_retour_a_la_ligne(self):
+		# Un titre en gras puis la liste sur les lignes suivantes : le nom du message garde les retours.
+		contenu = Noeud(Role.GROUPING, "Commandes :\n\nc x : la case x", enfants=[
+			Noeud(Role.STATICTEXT, "", enfants=[Noeud(Role.STATICTEXT, "Commandes :")]),
+			Noeud(Role.STATICTEXT, "c x : la case x"),
+		])
+		# Dans l'en-tête du salon, le titre est un texte nommé qui contient ses morceaux : sur sa ligne aussi.
+		entete = Noeud(Role.GROUPING, "En-tête", enfants=[
+			Noeud(Role.STATICTEXT, "Salon textuel"),
+			Noeud(Role.STATICTEXT, "Serveur: salon-1", enfants=[Noeud(Role.STATICTEXT, "Serveur:"), Noeud(Role.STATICTEXT, "salon-1")]),
+			Noeud(Role.BUTTON, "Fils", focalisable=True),
+		])
+		page = pagePhoenix.construirePage(Noeud(Role.WINDOW, "Discord", enfants=[contenu, entete]))
+		lignes = [page.texte[d:f].strip() for d, f in (page.ligneDe(o) for o in sorted(set(page.debutsDeLigne)))]
+		self.assertIn("Commandes :", lignes)
+		self.assertIn("c x : la case x", lignes)
+		self.assertIn("Salon textuel", lignes)
+
 	def test_message_de_plusieurs_lignes(self):
 		texte = Noeud(Role.STATICTEXT, " \nligne un\nligne deux\n")
 		ligne = Noeud(Role.GROUPING, enfants=[
