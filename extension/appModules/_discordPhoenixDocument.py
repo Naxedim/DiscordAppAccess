@@ -569,6 +569,17 @@ class DocumentPhoenix(browseMode.BrowseModeDocumentTreeInterceptor):
 		except Exception:
 			return False
 
+	def _set_passThrough(self, state):
+		"""Passage en mode formulaire : on recommence à écrire, le mot en mémoire de NVDA (fin du message envoyé
+		avant, journal du 15/12) ne doit pas se coller au premier mot tapé."""
+		if state and not self.passThrough:
+			try:
+				import speech
+				speech.clearTypedWordBuffer()
+			except Exception:
+				log.debugWarning("discordAppAccess : mot tapé non effacé", exc_info=True)
+		super()._set_passThrough(state)
+
 	# Entrée sur un serveur : valider directement, sans mode formulaire.
 
 	def shouldPassThrough(self, obj, reason=None):

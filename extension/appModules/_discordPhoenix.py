@@ -362,6 +362,26 @@ class ZoneDEcriturePhoenix(NVDAObject):
 	def _get_TextInfo(self):
 		return texteAvecFautes(super()._get_TextInfo())
 
+	def script_envoyer(self, gesture):
+		"""Entrée envoie le message : NVDA garde en mémoire le mot en cours de frappe (« émoussé », fin du message
+		envoyé) car Phoenix ne lui signale ni la touche Entrée comme caractère ni le texte vidé ; le mot suivant était
+		dit « émousséMais » (journal du 15/12). La mémoire est vidée."""
+		gesture.send()
+		viderMotTape()
+
+	__gestures = {
+		"kb:enter": "envoyer",
+		"kb:numpadEnter": "envoyer",
+	}
+
+
+def viderMotTape():
+	try:
+		import speech
+		speech.clearTypedWordBuffer()
+	except Exception:
+		log.debugWarning("discordAppAccess : mot tapé non effacé", exc_info=True)
+
 
 def _enfantsUIA(marcheur, element):
 	enfant = marcheur.GetFirstChildElement(element)

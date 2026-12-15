@@ -335,6 +335,22 @@ class Correcteur(unittest.TestCase):
 			phoenix.PartiePhoenix().chooseNVDAObjectOverlayClasses(Uia(fenetre), classes)
 			self.assertEqual(phoenix.ZoneDEcriturePhoenix in classes, attendu)
 
+	def test_entree_vide_le_mot_tape(self):
+		# Après l'envoi, NVDA collait le dernier mot du message envoyé au premier mot du suivant.
+		appels = []
+		ancien = sys.modules.get("speech")
+		sys.modules["speech"] = types.SimpleNamespace(clearTypedWordBuffer=lambda: appels.append("vidé"))
+		try:
+			zone = object.__new__(phoenix.ZoneDEcriturePhoenix)
+			zone.script_envoyer(types.SimpleNamespace(send=lambda: appels.append("Entrée")))
+		finally:
+			if ancien is None:
+				del sys.modules["speech"]
+			else:
+				sys.modules["speech"] = ancien
+		self.assertEqual(appels, ["Entrée", "vidé"])
+		self.assertEqual(phoenix.ZoneDEcriturePhoenix._ZoneDEcriturePhoenix__gestures["kb:enter"], "envoyer")
+
 	@unittest.skipUnless(sys.platform == "win32", "correcteur de Windows")
 	def test_vrai_correcteur_de_windows(self):
 		import ctypes
