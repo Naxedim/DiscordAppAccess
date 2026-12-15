@@ -427,6 +427,38 @@ def jouerSonDeFaute():
 		log.debugWarning("discordAppAccess : son de faute impossible", exc_info=True)
 
 
+def echoSeulementEnEdition():
+	"""Vrai si NVDA dit les caractères tapés dans les zones d'édition seulement (réglage du clavier)."""
+	try:
+		import config
+		valeur = config.conf["keyboard"]["speakTypedCharacters"]
+		# Avant NVDA 2024 : vrai ou faux (vrai = partout, NVDA les dit déjà).
+		return not isinstance(valeur, bool) and int(valeur) == 1
+	except Exception:
+		return False
+
+
+def dansUneRecherche(obj, niveaux=5):
+	"""Vrai pour la liste déroulante d'une fenêtre de Phoenix (Ctrl+K) ou pour un résultat d'une fenêtre qui en
+	contient une. Seulement la structure : aucun texte de Discord."""
+	role = _lire(obj, "role")
+	if role == Role.COMBOBOX:
+		return True
+	if role != Role.LISTITEM:
+		return False
+	courant = obj
+	for _ in range(niveaux):
+		courant = _lire(courant, "parent")
+		if courant is None:
+			return False
+		# Fenêtre de Phoenix : DIALOG pour NVDA (FenetreDePhoenix).
+		if _lire(courant, "role") in (Role.WINDOW, Role.DIALOG):
+			if estRacinePhoenix(courant):
+				return False
+			return any(_lire(enfant, "role") == Role.COMBOBOX for enfant in (_lire(courant, "children") or ()))
+	return False
+
+
 def estRacinePhoenix(obj):
 	"""L'élément UIA de la fenêtre Phoenix elle-même : c'est lui qui porte la page du mode navigation."""
 	return estPhoenix(obj) and bool(_lire(obj, "UIAIsWindowElement")) and _lire(obj, "UIAElement") is not None
@@ -563,6 +595,14 @@ class PartiePhoenix(appModuleHandler.AppModule):
 		if ch and not ch.isalnum() and ch not in LETTRES_DE_MOT and estPhoenix(obj):
 			if _lire(obj, "role") == Role.EDITABLETEXT:
 				core.callLater(DELAI_VERIFICATION, self._verifierMotTape, obj)
+		if ch and ch.isprintable() and estPhoenix(obj) and echoSeulementEnEdition() and dansUneRecherche(obj):
+			# Ctrl+K : Phoenix en fait une liste déroulante puis met le focus sur le premier résultat ; NVDA, réglé
+			# pour dire les caractères dans les zones d'édition, se taisait. Chrome les disait (comparaison 15/12).
+			try:
+				import speech
+				speech.speakSpelling(ch)
+			except Exception:
+				log.debugWarning("discordAppAccess : caractère non dit", exc_info=True)
 
 	def _verifierMotTape(self, obj):
 		verificateur = correcteur()
