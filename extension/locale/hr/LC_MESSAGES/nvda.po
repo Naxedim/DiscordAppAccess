@@ -106,6 +106,12 @@ msgstr "Ping nije dostupan"
 msgid "Not connected to a voice channel"
 msgstr "Niste spojeni na glasovni kanal"
 
+msgid "Go to recent messages"
+msgstr "Idi na najnovije poruke"
+
+msgid "Recent messages"
+msgstr "Najnovije poruke"
+
 msgid "&Install now"
 msgstr "&Instaliraj sada"
 

@@ -106,6 +106,12 @@ msgstr "A ping nem érhető el"
 msgid "Not connected to a voice channel"
 msgstr "Nincs csatlakozva hangcsatornához"
 
+msgid "Go to recent messages"
+msgstr "Ugrás a legutóbbi üzenetekre"
+
+msgid "Recent messages"
+msgstr "Legutóbbi üzenetek"
+
 msgid "&Install now"
 msgstr "&Telepítés most"
 

@@ -106,6 +106,12 @@ msgstr "Ping není k dispozici"
 msgid "Not connected to a voice channel"
 msgstr "Nejste připojeni k hlasovému kanálu"
 
+msgid "Go to recent messages"
+msgstr "Přejít na nejnovější zprávy"
+
+msgid "Recent messages"
+msgstr "Nejnovější zprávy"
+
 msgid "&Install now"
 msgstr "&Instalovat nyní"
 

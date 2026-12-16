@@ -106,6 +106,12 @@ msgstr "Το ping δεν είναι διαθέσιμο"
 msgid "Not connected to a voice channel"
 msgstr "Δεν είστε συνδεδεμένοι σε φωνητικό κανάλι"
 
+msgid "Go to recent messages"
+msgstr "Μετάβαση στα πρόσφατα μηνύματα"
+
+msgid "Recent messages"
+msgstr "Πρόσφατα μηνύματα"
+
 msgid "&Install now"
 msgstr "&Εγκατάσταση τώρα"
 

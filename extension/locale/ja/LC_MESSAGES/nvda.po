@@ -106,6 +106,12 @@ msgstr "Pingを取得できません"
 msgid "Not connected to a voice channel"
 msgstr "ボイスチャンネルに接続していません"
 
+msgid "Go to recent messages"
+msgstr "最新のメッセージへ移動"
+
+msgid "Recent messages"
+msgstr "最新のメッセージ"
+
 msgid "&Install now"
 msgstr "今すぐインストール(&I)"
 

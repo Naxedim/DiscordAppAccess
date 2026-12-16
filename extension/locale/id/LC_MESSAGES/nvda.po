@@ -106,6 +106,12 @@ msgstr "Ping tidak tersedia"
 msgid "Not connected to a voice channel"
 msgstr "Tidak terhubung ke kanal suara"
 
+msgid "Go to recent messages"
+msgstr "Ke pesan terbaru"
+
+msgid "Recent messages"
+msgstr "Pesan terbaru"
+
 msgid "&Install now"
 msgstr "&Pasang sekarang"
 

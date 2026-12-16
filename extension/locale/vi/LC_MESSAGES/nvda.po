@@ -106,6 +106,12 @@ msgstr "Không có ping"
 msgid "Not connected to a voice channel"
 msgstr "Chưa kết nối với kênh thoại"
 
+msgid "Go to recent messages"
+msgstr "Đi đến tin nhắn mới nhất"
+
+msgid "Recent messages"
+msgstr "Tin nhắn mới nhất"
+
 msgid "&Install now"
 msgstr "&Cài đặt ngay"
 

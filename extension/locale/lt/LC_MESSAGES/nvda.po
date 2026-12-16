@@ -106,6 +106,12 @@ msgstr "Ping nepasiekiamas"
 msgid "Not connected to a voice channel"
 msgstr "Neprisijungta prie balso kanalo"
 
+msgid "Go to recent messages"
+msgstr "Eiti į naujausias žinutes"
+
+msgid "Recent messages"
+msgstr "Naujausios žinutės"
+
 msgid "&Install now"
 msgstr "Į&diegti dabar"
 

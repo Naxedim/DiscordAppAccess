@@ -106,6 +106,12 @@ msgstr "Ping no disponible"
 msgid "Not connected to a voice channel"
 msgstr "No conectado a un canal de voz"
 
+msgid "Go to recent messages"
+msgstr "Ir a los mensajes recientes"
+
+msgid "Recent messages"
+msgstr "Mensajes recientes"
+
 msgid "&Install now"
 msgstr "&Instalar ahora"
 

@@ -106,6 +106,12 @@ msgstr "Пингът не е наличен"
 msgid "Not connected to a voice channel"
 msgstr "Не сте свързани с гласов канал"
 
+msgid "Go to recent messages"
+msgstr "Към последните съобщения"
+
+msgid "Recent messages"
+msgstr "Последни съобщения"
+
 msgid "&Install now"
 msgstr "&Инсталиране сега"
 

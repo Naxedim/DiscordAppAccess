@@ -106,6 +106,12 @@ msgstr "延遲無法取得"
 msgid "Not connected to a voice channel"
 msgstr "未連線到語音頻道"
 
+msgid "Go to recent messages"
+msgstr "跳至最新訊息"
+
+msgid "Recent messages"
+msgstr "最新訊息"
+
 msgid "&Install now"
 msgstr "立即安裝(&I)"
 

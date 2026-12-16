@@ -106,6 +106,12 @@ msgstr "Ping ei ole saatavilla"
 msgid "Not connected to a voice channel"
 msgstr "Ei yhteyttä puhekanavaan"
 
+msgid "Go to recent messages"
+msgstr "Siirry uusimpiin viesteihin"
+
+msgid "Recent messages"
+msgstr "Uusimmat viestit"
+
 msgid "&Install now"
 msgstr "&Asenna nyt"
 

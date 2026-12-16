@@ -106,6 +106,12 @@ msgstr "पिंग उपलब्ध नहीं"
 msgid "Not connected to a voice channel"
 msgstr "किसी वॉइस चैनल से कनेक्ट नहीं"
 
+msgid "Go to recent messages"
+msgstr "हाल के संदेशों पर जाएँ"
+
+msgid "Recent messages"
+msgstr "हाल के संदेश"
+
 msgid "&Install now"
 msgstr "अभी स्थापित करें(&I)"
 

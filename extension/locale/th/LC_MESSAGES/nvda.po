@@ -106,6 +106,12 @@ msgstr "ไม่มีค่าปิง"
 msgid "Not connected to a voice channel"
 msgstr "ไม่ได้เชื่อมต่อกับช่องเสียง"
 
+msgid "Go to recent messages"
+msgstr "ไปที่ข้อความล่าสุด"
+
+msgid "Recent messages"
+msgstr "ข้อความล่าสุด"
+
 msgid "&Install now"
 msgstr "ติดตั้งทันที(&I)"
 

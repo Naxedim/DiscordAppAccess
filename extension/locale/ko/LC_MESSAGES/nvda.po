@@ -106,6 +106,12 @@ msgstr "핑을 사용할 수 없음"
 msgid "Not connected to a voice channel"
 msgstr "음성 채널에 연결되어 있지 않음"
 
+msgid "Go to recent messages"
+msgstr "최근 메시지로 이동"
+
+msgid "Recent messages"
+msgstr "최근 메시지"
+
 msgid "&Install now"
 msgstr "지금 설치(&I)"
 

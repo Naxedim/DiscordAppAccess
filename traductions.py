@@ -1609,27 +1609,35 @@ def echapper(texte):
 	return texte.replace("\\", "\\\\").replace('"', '\\"').replace("\n", "\\n")
 
 
+def contenuPo(langue):
+	"""Le fichier nvda.po de la langue, tel que ecrire() l'écrit."""
+	lignes = [
+		"# Discord App Access, %s." % langue,
+		'msgid ""',
+		'msgstr ""',
+		'"Project-Id-Version: discordAppAccess\\n"',
+		'"Language: %s\\n"' % langue,
+		'"MIME-Version: 1.0\\n"',
+		'"Content-Type: text/plain; charset=UTF-8\\n"',
+		'"Content-Transfer-Encoding: 8bit\\n"',
+		"",
+	]
+	for source, traduction in phrasesEtTextes(langue):
+		lignes += ['msgid "%s"' % echapper(source), 'msgstr "%s"' % echapper(traduction), ""]
+	return "\n".join(lignes)
+
+
+def cheminPo(langue):
+	return os.path.join(LOCALE, langue, "LC_MESSAGES", "nvda.po")
+
+
 def ecrire():
 	ecrireManifesteDeBase()
 	for langue, textes in sorted(TRADUCTIONS.items()):
 		assert len(textes) == len(PHRASES), langue
-		dossier = os.path.join(LOCALE, langue, "LC_MESSAGES")
-		os.makedirs(dossier, exist_ok=True)
-		lignes = [
-			"# Discord App Access, %s." % langue,
-			'msgid ""',
-			'msgstr ""',
-			'"Project-Id-Version: discordAppAccess\\n"',
-			'"Language: %s\\n"' % langue,
-			'"MIME-Version: 1.0\\n"',
-			'"Content-Type: text/plain; charset=UTF-8\\n"',
-			'"Content-Transfer-Encoding: 8bit\\n"',
-			"",
-		]
-		for source, traduction in phrasesEtTextes(langue):
-			lignes +=['msgid "%s"' % echapper(source), 'msgstr "%s"' % echapper(traduction), ""]
-		with open(os.path.join(dossier, "nvda.po"), "w", encoding="utf-8", newline="\n") as f:
-			f.write("\n".join(lignes))
+		os.makedirs(os.path.dirname(cheminPo(langue)), exist_ok=True)
+		with open(cheminPo(langue), "w", encoding="utf-8", newline="\n") as f:
+			f.write(contenuPo(langue))
 		with open(os.path.join(LOCALE, langue, "manifest.ini"), "w", encoding="utf-8", newline="\n") as f:
 			f.write('summary = "Discord App Access"\ndescription = """%s"""\n' % DESCRIPTIONS[langue])
 
@@ -1684,6 +1692,15 @@ def verifier():
 		lettres = [t[t.index("&") + 1].lower() for t in BOUTONS[langue]]
 		if len(set(lettres)) != len(lettres):
 			erreurs.append("%s : deux boutons ont la même lettre de raccourci" % langue)
+		# Le fichier de langue lu par NVDA doit être celui de cette liste (16/12 : deux phrases ajoutées le
+		# 15/12 restaient en anglais, nvda.po n'avait pas été réécrit).
+		try:
+			with open(cheminPo(langue), encoding="utf-8") as f:
+				ecrit = f.read()
+		except OSError:
+			ecrit = None
+		if ecrit is None or ecrit.replace("\r\n", "\n") != contenuPo(langue):
+			erreurs.append("%s : nvda.po pas à jour (lancer python traductions.py)" % langue)
 	return erreurs
 
 

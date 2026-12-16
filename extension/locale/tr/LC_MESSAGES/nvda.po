@@ -106,6 +106,12 @@ msgstr "Ping kullanılamıyor"
 msgid "Not connected to a voice channel"
 msgstr "Bir ses kanalına bağlı değil"
 
+msgid "Go to recent messages"
+msgstr "Son mesajlara git"
+
+msgid "Recent messages"
+msgstr "Son mesajlar"
+
 msgid "&Install now"
 msgstr "Şimdi y&ükle"
 

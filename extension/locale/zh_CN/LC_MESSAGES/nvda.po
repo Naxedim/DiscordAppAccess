@@ -106,6 +106,12 @@ msgstr "延迟不可用"
 msgid "Not connected to a voice channel"
 msgstr "未连接到语音频道"
 
+msgid "Go to recent messages"
+msgstr "跳转到最新消息"
+
+msgid "Recent messages"
+msgstr "最新消息"
+
 msgid "&Install now"
 msgstr "立即安装(&I)"
 
