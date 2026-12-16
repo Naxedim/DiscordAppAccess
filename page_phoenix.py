@@ -26,6 +26,8 @@ State = enum.Enum("State", "FOCUSABLE READONLY UNAVAILABLE PROTECTED CHECKED PRE
 sys.modules.setdefault("controlTypes", types.SimpleNamespace(Role=Role, State=State))
 sys.path.insert(0, os.path.join(ICI, "extension", "appModules"))
 import _discordPhoenixPage as pagePhoenix  # noqa: E402
+import _discordPhoenixReperes as reperes  # noqa: E402
+import _discordPhoenixStructure as structure  # noqa: E402
 
 # Numéros des types de contrôle UIA (50000...) -> rôle, comme UIAHandler.UIAControlTypesToNVDARoles.
 TYPES = {
@@ -41,13 +43,13 @@ TYPES = {
 
 
 def noeud(d):
-	role, etats = pagePhoenix.roleEtEtatsDeBascule(
+	role, etats = structure.roleEtEtatsDeBascule(
 		TYPES.get(d.get("type"), Role.UNKNOWN), d.get("bascule"), d.get("deplie"), bool((d.get("nom") or "").strip())
 	)
 	if d.get("actif") is False:
 		etats.add(State.UNAVAILABLE)
 	if d.get("choisi"):
-		etats.add(pagePhoenix.etatChoisi(role))
+		etats.add(structure.etatChoisi(role))
 	rid = tuple(d.get("rid") or ()) or None
 	return pagePhoenix.Noeud(role, d.get("nom"), d.get("classe"), bool(d.get("focalisable")), etats,
 		d.get("valeur") or None, [noeud(e) for e in d.get("enfants") or []], rid=rid)
@@ -63,7 +65,7 @@ def lireArbre(chemin=None):
 
 
 def montrer(page, champs=False):
-	return pagePhoenix.decrirePage(page, champs)
+	return reperes.decrirePage(page, champs)
 
 
 if __name__ == "__main__":

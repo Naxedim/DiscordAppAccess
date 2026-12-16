@@ -35,7 +35,7 @@ from appModules._discordPhoenixEcriture import (
 )
 from appModules._discordPhoenixObjets import (
 	BoutonSansNom, CaseDeMenuPhoenix, FenetreDePhoenix, InterrupteurPhoenix, RacinePhoenix, documentPhoenixDuFocus,
-	estRacinePhoenix, pagePhoenix, premiereOptionDuMenu, sansNombres,
+	estRacinePhoenix, premiereOptionDuMenu, sansNombres,
 )
 from appModules._discordPhoenixRapport import texteDuRapport  # noqa: F401 (appelé par discord.py : phoenix.texteDuRapport)
 from appModules._discordPhoenixVoixEtServeurs import caractereDeLaTouche, lirePing, ouvrirServeur
@@ -56,6 +56,12 @@ DELAI_APRES_MENU = 250
 DELAI_PREMIERE_OPTION = 50
 # Caractères qui font partie d'un mot : taper autre chose vérifie le mot qui précède.
 LETTRES_DE_MOT = "'’-"
+
+
+def _reperes():
+	"""Les repères de la page, chargés seulement quand on s'en sert : la page et le mode navigation ne sont pas
+	chargés avec le module d'application (Discord ancien, essais de l'ancienne partie)."""
+	return importlib.import_module("appModules._discordPhoenixReperes")
 
 
 def fermerLesAnciennesPages():
@@ -244,7 +250,7 @@ class PartiePhoenix(appModuleHandler.AppModule):
 
 	def _annoncerBascule(self, document, avant, essai):
 		try:
-			changees = pagePhoenix().casesChangees(avant, document.casesACocher())
+			changees = _reperes().casesChangees(avant, document.casesACocher())
 		except Exception:
 			log.debugWarning("discordAppAccess : cases illisibles", exc_info=True)
 			return

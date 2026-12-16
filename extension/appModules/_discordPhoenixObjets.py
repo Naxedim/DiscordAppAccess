@@ -181,11 +181,6 @@ def estRacinePhoenix(obj):
 	return estPhoenix(obj) and bool(_lire(obj, "UIAIsWindowElement")) and _lire(obj, "UIAElement") is not None
 
 
-def pagePhoenix():
-	import importlib
-	return importlib.import_module("appModules._discordPhoenixPage")
-
-
 def documentPhoenixDuFocus():
 	"""Le document du mode navigation de Phoenix qui contient le focus, ou None."""
 	document = _lire(api.getFocusObject(), "treeInterceptor")

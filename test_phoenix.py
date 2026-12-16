@@ -19,6 +19,8 @@ import page_phoenix  # noqa: E402
 Role = page_phoenix.Role
 State = page_phoenix.State
 pagePhoenix = page_phoenix.pagePhoenix
+reperes = page_phoenix.reperes
+structure = page_phoenix.structure
 Noeud = pagePhoenix.Noeud
 
 
@@ -446,18 +448,18 @@ class Page(unittest.TestCase):
 		self.assertIn("bonjour", self.page.texte[message.debut:message.fin])
 
 	def test_touches_rapides(self):
-		titres = pagePhoenix.fichesDuType(self.page, "heading", "next", None)
+		titres = reperes.fichesDuType(self.page, "heading", "next", None)
 		self.assertEqual(len(titres), 1)
-		regions = pagePhoenix.fichesDuType(self.page, "landmark", "next", None)
+		regions = reperes.fichesDuType(self.page, "landmark", "next", None)
 		self.assertEqual([f.champ["name"] for f in regions], ["Serveurs", "Salon"])
-		boutons = pagePhoenix.fichesDuType(self.page, "button", "previous", len(self.page.texte))
+		boutons = reperes.fichesDuType(self.page, "button", "previous", len(self.page.texte))
 		self.assertEqual(self.page.texte[boutons[0].debut:boutons[0].fin], "Caméra non disponible")
 		with self.assertRaises(NotImplementedError):
-			pagePhoenix.fichesDuType(self.page, "table", "next", None)
+			reperes.fichesDuType(self.page, "table", "next", None)
 
 	def test_element_focalisable_autour_du_curseur(self):
 		decalage = self.page.texte.index("bonjour")
-		autour = pagePhoenix.fichesDuType(self.page, "focusable", "up", decalage)
+		autour = reperes.fichesDuType(self.page, "focusable", "up", decalage)
 		self.assertEqual(autour[0].noeud.rid, (9, 1))
 
 	def test_page_vide(self):
@@ -470,11 +472,11 @@ class Page(unittest.TestCase):
 		# Phoenix charge les anciens messages quand on fait défiler : repérer le curseur sur le premier message.
 		page = pagePhoenix.construirePage(_fenetre())
 		article = [f for f in page.fiches if f.champ and f.champ.get("role") == Role.ARTICLE][0]
-		self.assertEqual(pagePhoenix.listeEnHaut(page, article.debut).noeud.nom, "Messages")
-		self.assertIsNotNone(pagePhoenix.listeEnHaut(page, article.debut - 1))
+		self.assertEqual(reperes.listeEnHaut(page, article.debut).noeud.nom, "Messages")
+		self.assertIsNotNone(reperes.listeEnHaut(page, article.debut - 1))
 		edition = [f for f in page.fiches if f.noeud.role == Role.EDITABLETEXT][0].debut
-		self.assertIsNone(pagePhoenix.listeEnHaut(page, edition))
-		self.assertIsNone(pagePhoenix.listeEnHaut(page, 0))
+		self.assertIsNone(reperes.listeEnHaut(page, edition))
+		self.assertIsNone(reperes.listeEnHaut(page, 0))
 
 	def test_chargement_des_les_premiers_messages(self):
 		messages = [Noeud(Role.LISTITEM, "", enfants=[Noeud(Role.GROUPING, "Auteur , message %d , 12:0%d" % (n, n),
@@ -483,10 +485,10 @@ class Page(unittest.TestCase):
 			Noeud(Role.GROUPING, "Salon", enfants=[Noeud(Role.LIST, "Messages", enfants=messages)])])]))
 		articles = [f for f in page.fiches if f.champ and f.champ.get("role") == Role.ARTICLE]
 		self.assertEqual(len(articles), 5)
-		self.assertEqual([pagePhoenix.listeEnHaut(page, a.debut) is not None for a in articles],
+		self.assertEqual([reperes.listeEnHaut(page, a.debut) is not None for a in articles],
 			[True, True, True, False, False])
 		# Revenir aux messages récents : les 3 derniers.
-		self.assertEqual([pagePhoenix.listeEnBas(page, a.debut) is not None for a in articles],
+		self.assertEqual([reperes.listeEnBas(page, a.debut) is not None for a in articles],
 			[False, False, True, True, True])
 
 	def _salonEtMembres(self, bouton=False):
@@ -498,49 +500,49 @@ class Page(unittest.TestCase):
 			Noeud(Role.GROUPING, "Salon", enfants=[Noeud(Role.LIST, "Messages", enfants=messages),
 				Noeud(Role.EDITABLETEXT, "Écrire", focalisable=True)]), membres])])
 		if bouton:
-			self.assertTrue(pagePhoenix.ajouterBoutonRecents(racine, "Aller aux messages récents"))
+			self.assertTrue(reperes.ajouterBoutonRecents(racine, "Aller aux messages récents"))
 		return pagePhoenix.construirePage(racine)
 
 	def test_bouton_des_messages_recents(self):
 		# Phoenix n'a pas de bouton pour revenir aux récents : la page en met un juste après les messages.
 		page = self._salonEtMembres(bouton=True)
-		bouton = pagePhoenix.boutonRecents(page)
+		bouton = reperes.boutonRecents(page)
 		self.assertEqual(page.texte[bouton.debut:bouton.fin].strip(), "Aller aux messages récents")
 		self.assertEqual(bouton.champ["role"], Role.BUTTON)
-		dernier = pagePhoenix.dernierMessage(page)
+		dernier = reperes.dernierMessage(page)
 		self.assertIn("message 3", page.texte[dernier.debut:dernier.fin])
 		self.assertLessEqual(dernier.fin, bouton.debut)
 		edition = [f for f in page.fiches if f.noeud.role == Role.EDITABLETEXT][0]
 		self.assertLessEqual(bouton.fin, edition.debut)
-		self.assertIsNone(pagePhoenix.boutonRecents(self._salonEtMembres()))
+		self.assertIsNone(reperes.boutonRecents(self._salonEtMembres()))
 
 	def test_dans_la_liste_des_messages(self):
 		# Ctrl+Fin ne ramène aux récents que depuis les messages (ou le bouton), jamais depuis les membres.
 		page = self._salonEtMembres(bouton=True)
-		self.assertEqual(pagePhoenix.listeDesMessages(page).noeud.nom, "Messages")
-		self.assertTrue(pagePhoenix.dansLaListeDesMessages(page, page.texte.index("message 2")))
-		self.assertTrue(pagePhoenix.dansLaListeDesMessages(page, pagePhoenix.boutonRecents(page).debut))
-		self.assertFalse(pagePhoenix.dansLaListeDesMessages(page, page.texte.index("Personne 2")))
+		self.assertEqual(reperes.listeDesMessages(page).noeud.nom, "Messages")
+		self.assertTrue(reperes.dansLaListeDesMessages(page, page.texte.index("message 2")))
+		self.assertTrue(reperes.dansLaListeDesMessages(page, reperes.boutonRecents(page).debut))
+		self.assertFalse(reperes.dansLaListeDesMessages(page, page.texte.index("Personne 2")))
 		edition = [f for f in page.fiches if f.noeud.role == Role.EDITABLETEXT][0]
-		self.assertFalse(pagePhoenix.dansLaListeDesMessages(page, edition.debut))
+		self.assertFalse(reperes.dansLaListeDesMessages(page, edition.debut))
 
 	def test_haut_d_une_liste_sans_message(self):
 		page = pagePhoenix.construirePage(Noeud(Role.WINDOW, "Discord", enfants=[Noeud(Role.LIST, "Salons", enfants=[
 			Noeud(Role.LISTITEM, "salon-1", focalisable=True), Noeud(Role.LISTITEM, "salon-2", focalisable=True)])]))
-		self.assertIsNone(pagePhoenix.listeEnHaut(page, page.texte.index("salon-1")))
+		self.assertIsNone(reperes.listeEnHaut(page, page.texte.index("salon-1")))
 
 	def test_bords_d_une_liste_d_amis(self):
 		# Liste coupée par Phoenix : défiler vers le bas sur les 3 derniers, vers le haut sur les 3 premiers.
 		amis = [Noeud(Role.LISTITEM, enfants=[Noeud(Role.BUTTON, "Personne %d" % n, focalisable=True)]) for n in range(1, 11)]
 		page = pagePhoenix.construirePage(Noeud(Role.WINDOW, "Discord", enfants=[Noeud(Role.LIST, "Amis", enfants=amis)]))
-		sens = [pagePhoenix.bordDeListe(page, page.texte.index("Personne %d\n" % n))[1] for n in range(1, 11)]
+		sens = [reperes.bordDeListe(page, page.texte.index("Personne %d\n" % n))[1] for n in range(1, 11)]
 		self.assertEqual(sens, [1, 1, 1, 0, 0, 0, 0, -1, -1, -1])
 		# Liste courte (salons) ou liste de messages : rien.
 		courte = pagePhoenix.construirePage(Noeud(Role.WINDOW, "Discord", enfants=[Noeud(Role.LIST, "Salons", enfants=amis[:4])]))
-		self.assertEqual(pagePhoenix.bordDeListe(courte, courte.texte.index("Personne 4"))[1], 0)
+		self.assertEqual(reperes.bordDeListe(courte, courte.texte.index("Personne 4"))[1], 0)
 		messages = pagePhoenix.construirePage(_fenetre())
 		article = [f for f in messages.fiches if f.champ and f.champ.get("role") == Role.ARTICLE][0]
-		self.assertEqual(pagePhoenix.bordDeListe(messages, article.debut)[1], 0)
+		self.assertEqual(reperes.bordDeListe(messages, article.debut)[1], 0)
 
 	def test_panneau_du_bas_avec_nom_et_statut(self):
 		# Nom, pseudo et statut dans le bouton du profil ; micro coupé : infobulle « Ne plus … » non lue.
@@ -655,9 +657,9 @@ class Page(unittest.TestCase):
 
 	def test_camera_bouton_bascule(self):
 		# Bascule sans nom (caméra, partage d'écran) : bouton bascule, enfoncé quand elle est active.
-		self.assertEqual(pagePhoenix.roleEtEtatsDeBascule(Role.BUTTON, 0, None, nomme=False), (Role.TOGGLEBUTTON, set()))
-		self.assertEqual(pagePhoenix.roleEtEtatsDeBascule(Role.BUTTON, 1, None, nomme=False), (Role.TOGGLEBUTTON, {State.PRESSED}))
-		self.assertEqual(pagePhoenix.roleEtEtatsDeBascule(Role.BUTTON, None, None, nomme=False), (Role.BUTTON, set()))
+		self.assertEqual(structure.roleEtEtatsDeBascule(Role.BUTTON, 0, None, nomme=False), (Role.TOGGLEBUTTON, set()))
+		self.assertEqual(structure.roleEtEtatsDeBascule(Role.BUTTON, 1, None, nomme=False), (Role.TOGGLEBUTTON, {State.PRESSED}))
+		self.assertEqual(structure.roleEtEtatsDeBascule(Role.BUTTON, None, None, nomme=False), (Role.BUTTON, set()))
 
 	def test_mp_non_lus_un_par_ligne(self):
 		# Groupe des MP non lus en haut de la liste des serveurs : un élément par ligne (Entrée ouvre le bon).
@@ -749,13 +751,13 @@ class Page(unittest.TestCase):
 		page = pagePhoenix.construirePage(Noeud(Role.WINDOW, "Discord", enfants=[arbre, fenetre]))
 		self.assertTrue(any(f.champ and f.champ.get("role") == Role.DIALOG for f in page.fiches))
 		# Curseur hors de la boîte (liste des serveurs) : premier élément de la boîte.
-		self.assertEqual(pagePhoenix.ficheAFocaliserPourEchap(page, 0).noeud.nom, "Mentions")
+		self.assertEqual(reperes.ficheAFocaliserPourEchap(page, 0).noeud.nom, "Mentions")
 		# Curseur sur un bouton de la boîte : ce bouton.
 		position = page.texte.index("Tout marquer")
-		self.assertEqual(pagePhoenix.ficheAFocaliserPourEchap(page, position).noeud.nom, "Tout marquer comme lu")
+		self.assertEqual(reperes.ficheAFocaliserPourEchap(page, position).noeud.nom, "Tout marquer comme lu")
 		# Pas de boîte de dialogue : rien.
 		seule = pagePhoenix.construirePage(Noeud(Role.WINDOW, "Discord", enfants=[arbre]))
-		self.assertIsNone(pagePhoenix.ficheAFocaliserPourEchap(seule, 0))
+		self.assertIsNone(reperes.ficheAFocaliserPourEchap(seule, 0))
 
 	def test_zone_d_edition_lue_une_fois(self):
 		edition = Noeud(Role.EDITABLETEXT, "Modifier le message", focalisable=True, valeur="texte du message")
@@ -770,11 +772,11 @@ class Page(unittest.TestCase):
 			champ = pagePhoenix.champDeFeuille(Noeud(role, "Volume", focalisable=True, valeur="100%"), "Volume")
 			self.assertNotIn("value", champ)
 		# Bouton radio choisi : coché, pas « sélectionné ».
-		self.assertEqual(pagePhoenix.etatChoisi(Role.RADIOBUTTON), State.CHECKED)
-		self.assertEqual(pagePhoenix.etatChoisi(Role.TAB), State.SELECTED)
+		self.assertEqual(structure.etatChoisi(Role.RADIOBUTTON), State.CHECKED)
+		self.assertEqual(structure.etatChoisi(Role.TAB), State.SELECTED)
 
 	def test_touche_i_arrive_sur_le_message(self):
-		elements = pagePhoenix.fichesDuType(self.page, "listItem", "next", None)
+		elements = reperes.fichesDuType(self.page, "listItem", "next", None)
 		self.assertTrue(self.page.texte[elements[0].debut:].startswith("Auteur 12:00"))
 
 	def test_entete_a_plat_devient_un_titre(self):
@@ -810,7 +812,7 @@ class Page(unittest.TestCase):
 		self.assertNotIn("name", self.page.parRid[(9, 1)].champ)
 
 	def test_nom_pas_repete_sur_un_bouton(self):
-		boutons = pagePhoenix.fichesDuType(self.page, "button", "next", None)
+		boutons = reperes.fichesDuType(self.page, "button", "next", None)
 		self.assertTrue(all("name" not in f.champ for f in boutons))
 
 	def test_deja_dit(self):
@@ -1053,16 +1055,16 @@ class SixiemeServeur(unittest.TestCase):
 
 class Bascules(unittest.TestCase):
 	def test_valeur_absente_jamais_semi_cochee(self):
-		self.assertEqual(pagePhoenix.roleEtEtatsDeBascule(Role.BUTTON, None, None), (Role.BUTTON, set()))
-		role, etats = pagePhoenix.roleEtEtatsDeBascule(Role.LIST, 2, None)
+		self.assertEqual(structure.roleEtEtatsDeBascule(Role.BUTTON, None, None), (Role.BUTTON, set()))
+		role, etats = structure.roleEtEtatsDeBascule(Role.LIST, 2, None)
 		self.assertEqual(etats, set())
 
 	def test_micro_et_son_sont_des_interrupteurs(self):
-		self.assertEqual(pagePhoenix.roleEtEtatsDeBascule(Role.BUTTON, 0, None), (Role.SWITCH, set()))
-		self.assertEqual(pagePhoenix.roleEtEtatsDeBascule(Role.BUTTON, 1, None), (Role.SWITCH, {State.ON}))
+		self.assertEqual(structure.roleEtEtatsDeBascule(Role.BUTTON, 0, None), (Role.SWITCH, set()))
+		self.assertEqual(structure.roleEtEtatsDeBascule(Role.BUTTON, 1, None), (Role.SWITCH, {State.ON}))
 
 	def test_reaction_reste_un_bouton(self):
-		self.assertEqual(pagePhoenix.roleEtEtatsDeBascule(Role.BUTTON, 1, 0), (Role.TOGGLEBUTTON, {State.PRESSED, State.COLLAPSED}))
+		self.assertEqual(structure.roleEtEtatsDeBascule(Role.BUTTON, 1, 0), (Role.TOGGLEBUTTON, {State.PRESSED, State.COLLAPSED}))
 
 	def _page(self, muet, sourdine):
 		cases = [
@@ -1073,13 +1075,13 @@ class Bascules(unittest.TestCase):
 		return pagePhoenix.construirePage(Noeud(Role.GROUPING, "", enfants=cases))
 
 	def test_case_sans_nom_prend_le_texte_suivant(self):
-		self.assertEqual(pagePhoenix.casesACocher(self._page(False, False))[(3,)], ("Partage ton écran", False))
+		self.assertEqual(reperes.casesACocher(self._page(False, False))[(3,)], ("Partage ton écran", False))
 
 	def test_annonce_de_ce_qui_a_change(self):
-		avant = pagePhoenix.casesACocher(self._page(False, False))
-		apres = pagePhoenix.casesACocher(self._page(True, False))
-		self.assertEqual(pagePhoenix.casesChangees(avant, apres), [("Rendre muet", True)])
-		self.assertEqual(pagePhoenix.casesChangees(apres, apres), [])
+		avant = reperes.casesACocher(self._page(False, False))
+		apres = reperes.casesACocher(self._page(True, False))
+		self.assertEqual(reperes.casesChangees(avant, apres), [("Rendre muet", True)])
+		self.assertEqual(reperes.casesChangees(apres, apres), [])
 
 
 def _documentPhoenix():
@@ -1146,7 +1148,7 @@ class EntreeSurUnServeur(unittest.TestCase):
 		self.document._decalagesDe = lambda obj: (5, 6)
 		self.document.passThrough = True
 		self.document.disableAutoPassThrough = True
-		page = self.module.pagePhoenix
+		page = self.module.reperes
 		anciens = page.ficheAFocaliserPourEchap, page.dansUneBoite
 		page.ficheAFocaliserPourEchap = lambda p, position: "fiche"
 		try:
@@ -1168,9 +1170,9 @@ class EntreeSurUnServeur(unittest.TestCase):
 		membres = Noeud(Role.LIST, "Membres", enfants=[Noeud(Role.LISTITEM, "Personne", focalisable=True)])
 		page = pagePhoenix.construirePage(Noeud(Role.WINDOW, "Discord", enfants=[
 			Noeud(Role.TREEVIEW, "Serveurs", focalisable=True, enfants=[serveur]), membres]))
-		self.assertTrue(pagePhoenix.dansLaListeDesServeurs(page, page.texte.rindex("Serveur")))
+		self.assertTrue(reperes.dansLaListeDesServeurs(page, page.texte.rindex("Serveur")))
 		dansLesMembres = page.texte.index("Personne")
-		self.assertFalse(pagePhoenix.dansLaListeDesServeurs(page, dansLesMembres))
+		self.assertFalse(reperes.dansLaListeDesServeurs(page, dansLesMembres))
 		self.document._page = page
 		self.document.passThrough = False
 		objet = types.SimpleNamespace(role=Role.TREEVIEWITEM)
@@ -1199,8 +1201,8 @@ class EntreeSurUnServeur(unittest.TestCase):
 		self.document._page = object()
 		self.document._selection = (0, 0)
 		self.document._objetDeFiche = lambda fiche: cible
-		ancien = self.module.pagePhoenix.ficheAFocaliserPourEchap
-		self.module.pagePhoenix.ficheAFocaliserPourEchap = lambda page, position: "fiche"
+		ancien = self.module.reperes.ficheAFocaliserPourEchap
+		self.module.reperes.ficheAFocaliserPourEchap = lambda page, position: "fiche"
 		try:
 			self.document.passThrough = False
 			self.document.script_echap(geste)
@@ -1214,11 +1216,11 @@ class EntreeSurUnServeur(unittest.TestCase):
 			# Aucune boîte : Échap part tel quel.
 			ordre.clear()
 			self.document.passThrough = False
-			self.module.pagePhoenix.ficheAFocaliserPourEchap = lambda page, position: None
+			self.module.reperes.ficheAFocaliserPourEchap = lambda page, position: None
 			self.document.script_echap(geste)
 			self.assertEqual(ordre, ["échap"])
 		finally:
-			self.module.pagePhoenix.ficheAFocaliserPourEchap = ancien
+			self.module.reperes.ficheAFocaliserPourEchap = ancien
 
 	def test_entree_valide_sans_mode_formulaire(self):
 		texte = types.SimpleNamespace(role=Role.STATICTEXT, parent=self.serveur)
@@ -1286,10 +1288,10 @@ class EntreeSurUnServeur(unittest.TestCase):
 		racine = Noeud(Role.WINDOW, "Discord", enfants=[Noeud(Role.LIST, "Messages", enfants=[
 			Noeud(Role.LISTITEM, "", enfants=[Noeud(Role.GROUPING, "Auteur , message , 12:00", focalisable=True,
 				enfants=[_texte("message")])])])])
-		pagePhoenix.ajouterBoutonRecents(racine, "Aller aux messages récents")
+		reperes.ajouterBoutonRecents(racine, "Aller aux messages récents")
 		self.document._page = pagePhoenix.construirePage(racine)
 		self.document.allerAuxRecents = lambda: appels.append("récents") or True
-		bouton = pagePhoenix.boutonRecents(self.document._page)
+		bouton = reperes.boutonRecents(self.document._page)
 		self.document._selection = (bouton.debut, bouton.debut)
 		self.document._activatePosition()
 		self.assertEqual(appels, ["récents"])
@@ -1322,24 +1324,24 @@ class RelectureLegere(unittest.TestCase):
 		liste = Noeud(Role.LIST, "Messages", enfants=[_message((1,), "Auteur, bonjour")])
 		racine = Noeud(Role.WINDOW, enfants=[Noeud(Role.LIST, "Serveurs", enfants=[Noeud(Role.LISTITEM, "Serveur")]),
 			Noeud(Role.GROUPING, enfants=[liste])])
-		self.assertIs(pagePhoenix.noeudListeDesMessages(racine), liste)
-		self.assertIsNone(pagePhoenix.noeudListeDesMessages(Noeud(Role.WINDOW)))
+		self.assertIs(reperes.noeudListeDesMessages(racine), liste)
+		self.assertIsNone(reperes.noeudListeDesMessages(Noeud(Role.WINDOW)))
 
 	def test_signature_change_pour_un_message_recu_modifie_ou_charge(self):
 		liste = Noeud(Role.LIST, enfants=[_message((1,), "a"), _message((2,), "b")])
-		avant = pagePhoenix.signature(liste)
-		self.assertEqual(avant, pagePhoenix.signatureDesEnfants([((1,), "a"), ((2,), "b")]))
+		avant = reperes.signature(liste)
+		self.assertEqual(avant, reperes.signatureDesEnfants([((1,), "a"), ((2,), "b")]))
 		liste.enfants.append(_message((3,), "c"))
-		self.assertNotEqual(pagePhoenix.signature(liste), avant)
+		self.assertNotEqual(reperes.signature(liste), avant)
 		liste.enfants.pop()
 		liste.enfants[-1] = _message((2,), "b modifié")
-		self.assertNotEqual(pagePhoenix.signature(liste), avant)
+		self.assertNotEqual(reperes.signature(liste), avant)
 		# Un ancien chargé en haut et un récent retiré : même nombre, autre premier.
 		self.assertNotEqual(
-			pagePhoenix.signatureDesEnfants([((0,), "z"), ((1,), "a")]),
-			pagePhoenix.signatureDesEnfants([((1,), "a"), ((2,), "b")]),
+			reperes.signatureDesEnfants([((0,), "z"), ((1,), "a")]),
+			reperes.signatureDesEnfants([((1,), "a"), ((2,), "b")]),
 		)
-		self.assertEqual(pagePhoenix.signatureDesEnfants([]), (0, None, None))
+		self.assertEqual(reperes.signatureDesEnfants([]), (0, None, None))
 
 	def test_rien_de_relu_si_la_sonde_ne_voit_rien(self):
 		self.document._derniereLectureComplete = self.module.time.monotonic()

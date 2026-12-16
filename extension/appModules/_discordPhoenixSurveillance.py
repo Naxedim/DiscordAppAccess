@@ -21,6 +21,7 @@ except ImportError:  # pragma: no cover
 		return False
 
 from . import _discordPhoenixPage as pagePhoenix
+from . import _discordPhoenixReperes as reperes
 from ._discordPhoenixLecture import Bilan, noeudDe, requeteDeCache, requeteDeSonde, signatureUIA
 
 addonHandler.initTranslation()
@@ -186,14 +187,14 @@ class Surveillance:
 		element = self.rootNVDAObject.UIAElement.BuildUpdatedCache(self._requete)
 		self._racine = noeudDe(element)
 		# Ce que la sonde comparera, pris avant que la page ne touche à l'arbre (boutons fusionnés, bouton ajouté).
-		self._signatureRacine = pagePhoenix.signature(self._racine)
-		liste = pagePhoenix.noeudListeDesMessages(self._racine)
+		self._signatureRacine = reperes.signature(self._racine)
+		liste = reperes.noeudListeDesMessages(self._racine)
 		self._liste = liste.element if liste is not None else None
-		self._signatureListe = pagePhoenix.signature(liste) if liste is not None else None
+		self._signatureListe = reperes.signature(liste) if liste is not None else None
 		if getattr(self, "_remonte", False):
 			# Translators: button added after the messages, when the user has scrolled up; it goes back to the
 			# most recent messages (the new Discord app has no such button).
-			pagePhoenix.ajouterBoutonRecents(self._racine, _("Go to recent messages"))
+			reperes.ajouterBoutonRecents(self._racine, _("Go to recent messages"))
 		page = pagePhoenix.construirePage(self._racine)
 		change = page.texte != self._page.texte
 		if change:

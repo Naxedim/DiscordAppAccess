@@ -12,7 +12,7 @@ import controlTypes
 import core
 from logHandler import log
 
-from . import _discordPhoenixPage as pagePhoenix
+from . import _discordPhoenixReperes as reperes
 
 Role = controlTypes.Role
 
@@ -220,7 +220,7 @@ class Actions:
 				return False
 			if time.monotonic() - getattr(self, "_derniereToucheDeNavigation", 0) > DUREE_FOCUS_PARASITE:
 				return False
-			return not pagePhoenix.dansLaListeDesServeurs(self._page, self._selection[0])
+			return not reperes.dansLaListeDesServeurs(self._page, self._selection[0])
 		except Exception:
 			log.debugWarning("discordAppAccess : focus non vérifié", exc_info=True)
 			return False
@@ -243,11 +243,11 @@ class Actions:
 				# Mode formulaire mis par NVDA+espace : NVDA envoie Échap à Discord. Si le focus est hors de la
 				# boîte ouverte (resté sur un serveur, journal du 15/12), il faut d'abord l'y mettre.
 				decalages = self._decalagesDe(api.getFocusObject())
-				if decalages is None or pagePhoenix.dansUneBoite(self._page, decalages[0]):
+				if decalages is None or reperes.dansUneBoite(self._page, decalages[0]):
 					gesture.send()
 					return
 				position = decalages[0]
-			fiche = pagePhoenix.ficheAFocaliserPourEchap(self._page, position)
+			fiche = reperes.ficheAFocaliserPourEchap(self._page, position)
 			cible = self._objetDeFiche(fiche) if fiche is not None else None
 		except Exception:
 			log.debugWarning("discordAppAccess : boîte de dialogue introuvable pour Échap", exc_info=True)
@@ -267,7 +267,7 @@ class Actions:
 			if getattr(focus, "role", None) != controlTypes.Role.EDITABLETEXT:
 				return False
 			decalages = self._decalagesDe(focus)
-			return decalages is not None and not pagePhoenix.dansUneBoite(self._page, decalages[0])
+			return decalages is not None and not reperes.dansUneBoite(self._page, decalages[0])
 		except Exception:
 			log.debugWarning("discordAppAccess : zone d'écriture non vérifiée", exc_info=True)
 			return False

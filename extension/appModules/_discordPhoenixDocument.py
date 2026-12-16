@@ -3,7 +3,9 @@
 
 Phoenix n'a pas de document : l'extension en fabrique un. DocumentPhoenix assemble les pièces :
 - _discordPhoenixLecture : lecture de la fenêtre par UIAutomation (arbre complet, sonde légère) ;
-- _discordPhoenixPage : la page écrite à partir de l'arbre (pur Python, essayée sans NVDA) ;
+- _discordPhoenixPage : la page écrite à partir de l'arbre (pur Python, essayée sans NVDA), faite des
+  Noeud, Fiche et Page de _discordPhoenixStructure ;
+- _discordPhoenixReperes : ce qu'on cherche dans la page (liste des messages, serveurs, touches rapides) ;
 - _discordPhoenixSurveillance : quand relire (minuteur, touches, changement de salon ou de nom) ;
 - _discordPhoenixDefilement : listes qui se chargent en défilant (anciens messages, membres) ;
 - _discordPhoenixActions : Entrée, Échap et focus quand Phoenix ne réagit pas comme une page web ;
@@ -21,6 +23,7 @@ import winUser
 from logHandler import log
 
 from . import _discordPhoenixPage as pagePhoenix
+from . import _discordPhoenixReperes as reperes
 from ._discordPhoenixActions import Actions
 from ._discordPhoenixDefilement import Defilement
 from ._discordPhoenixLecture import ridDe
@@ -109,16 +112,16 @@ class DocumentPhoenix(Surveillance, Defilement, Actions, browseMode.BrowseModeDo
 		self._relire()
 		return "\n".join([
 			"Page du mode navigation (curseur au caractère %d) :" % self._selection[0],
-			pagePhoenix.decrirePage(self._page, True),
+			reperes.decrirePage(self._page, True),
 			"",
 			"Arbre de Phoenix vu par NVDA :",
-		] + pagePhoenix.decrireArbre(self._racine)) + "\n"
+		] + reperes.decrireArbre(self._racine)) + "\n"
 
 	def casesACocher(self):
 		"""Les cases à cocher (micro, son) lues à l'instant."""
 		if self._relire():
 			braille.handler.handleUpdate(self)
-		return pagePhoenix.casesACocher(self._page)
+		return reperes.casesACocher(self._page)
 
 	# Correspondance page <-> objets NVDA.
 
@@ -164,7 +167,7 @@ class DocumentPhoenix(Surveillance, Defilement, Actions, browseMode.BrowseModeDo
 
 	def _iterNodesByType(self, nodeType, direction="next", pos=None):
 		decalage = pos._startOffset if pos is not None else None
-		for fiche in pagePhoenix.fichesDuType(self._page, nodeType, direction, decalage):
+		for fiche in reperes.fichesDuType(self._page, nodeType, direction, decalage):
 			yield ElementRapide(nodeType, self, fiche)
 
 	def script_refreshBuffer(self, gesture):

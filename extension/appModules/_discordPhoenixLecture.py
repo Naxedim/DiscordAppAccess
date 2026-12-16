@@ -11,7 +11,8 @@ import time
 import controlTypes
 from logHandler import log
 
-from . import _discordPhoenixPage as pagePhoenix
+from . import _discordPhoenixReperes as reperes
+from . import _discordPhoenixStructure as structure
 
 Role = controlTypes.Role
 State = controlTypes.State
@@ -70,7 +71,7 @@ def noeudDe(element, profondeur=0):
 	"""Un Noeud (avec ses enfants) d'après un élément UIA lu avec la requête de cache."""
 	role = roleUIA(_valeur(element, UIA_CONTROL_TYPE, int))
 	nom = _valeur(element, UIA_NAME, str) or ""
-	role, etats = pagePhoenix.roleEtEtatsDeBascule(
+	role, etats = structure.roleEtEtatsDeBascule(
 		role, _valeur(element, UIA_TOGGLE, int), _valeur(element, UIA_EXPAND_COLLAPSE, int), bool(nom.strip())
 	)
 	if _valeur(element, UIA_IS_ENABLED, bool) is False:
@@ -78,7 +79,7 @@ def noeudDe(element, profondeur=0):
 	if _valeur(element, UIA_IS_PASSWORD, bool):
 		etats.add(State.PROTECTED)
 	if _valeur(element, UIA_IS_SELECTED, bool):
-		etats.add(pagePhoenix.etatChoisi(role))
+		etats.add(structure.etatChoisi(role))
 	niveau = _valeur(element, UIA_HEADING_LEVEL, int)
 	if niveau and NIVEAU_TITRE_1 <= niveau <= NIVEAU_TITRE_1 + 8:
 		# Le rôle reste celui de Phoenix (texte) : les règles de la page (faites sur l'arbre vu de l'extérieur,
@@ -96,7 +97,7 @@ def noeudDe(element, profondeur=0):
 		if tableau:
 			for rang in range(tableau.Length):
 				enfants.append(noeudDe(tableau.GetElement(rang), profondeur + 1))
-	return pagePhoenix.Noeud(
+	return structure.Noeud(
 		role,
 		nom=nom,
 		classe=_valeur(element, UIA_CLASS_NAME, str) or "",
@@ -136,7 +137,7 @@ def requeteDeSonde():
 
 
 def signatureUIA(element):
-	"""La signature (pagePhoenix.signatureDesEnfants) des enfants d'un élément lu avec la requête de sonde."""
+	"""La signature (reperes.signatureDesEnfants) des enfants d'un élément lu avec la requête de sonde."""
 	try:
 		tableau = element.GetCachedChildren()
 	except Exception:
@@ -147,7 +148,7 @@ def signatureUIA(element):
 			enfant = tableau.GetElement(rang)
 			rid = _valeur(enfant, UIA_RUNTIME_ID, tuple)
 			enfants.append((tuple(rid) if rid else None, _valeur(enfant, UIA_NAME, str) or ""))
-	return pagePhoenix.signatureDesEnfants(enfants)
+	return reperes.signatureDesEnfants(enfants)
 
 
 def ridDe(obj):
