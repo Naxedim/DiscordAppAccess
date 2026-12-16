@@ -130,6 +130,9 @@ msgstr "Discord: microfoon of geluid dempen en de nieuwe status melden"
 msgid "Discord: open the context menu of the current element"
 msgstr "Discord: het contextmenu van het huidige element openen"
 
+msgid "Discord is not in the foreground, menu not opened"
+msgstr "Discord staat niet op de voorgrond, menu niet geopend"
+
 msgid "&Install now"
 msgstr "Nu &installeren"
 

@@ -130,6 +130,9 @@ msgstr "Discord: nutildyti mikrofoną ar garsą, tada pranešti naują būseną"
 msgid "Discord: open the context menu of the current element"
 msgstr "Discord: atidaryti dabartinio elemento kontekstinį meniu"
 
+msgid "Discord is not in the foreground, menu not opened"
+msgstr "Discord nėra pirmame plane, meniu neatidarytas"
+
 msgid "&Install now"
 msgstr "Į&diegti dabar"
 

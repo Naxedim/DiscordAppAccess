@@ -130,6 +130,9 @@ msgstr "Discord: mikrofon vagy hang némítása, majd az új állapot bemondása
 msgid "Discord: open the context menu of the current element"
 msgstr "Discord: az aktuális elem helyi menüjének megnyitása"
 
+msgid "Discord is not in the foreground, menu not opened"
+msgstr "A Discord nincs az előtérben, a menü nem nyílt meg"
+
 msgid "&Install now"
 msgstr "&Telepítés most"
 

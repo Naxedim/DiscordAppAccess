@@ -130,6 +130,9 @@ msgstr "Discord: 마이크 또는 소리를 끈 다음 새 상태 알리기"
 msgid "Discord: open the context menu of the current element"
 msgstr "Discord: 현재 항목의 상황에 맞는 메뉴 열기"
 
+msgid "Discord is not in the foreground, menu not opened"
+msgstr "Discord가 맨 앞에 있지 않아 메뉴를 열지 않았습니다"
+
 msgid "&Install now"
 msgstr "지금 설치(&I)"
 

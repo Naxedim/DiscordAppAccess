@@ -130,6 +130,9 @@ msgstr "Discord: bisukan mikrofon atau suara, lalu umumkan status baru"
 msgid "Discord: open the context menu of the current element"
 msgstr "Discord: buka menu konteks elemen saat ini"
 
+msgid "Discord is not in the foreground, menu not opened"
+msgstr "Discord tidak di latar depan, menu tidak dibuka"
+
 msgid "&Install now"
 msgstr "&Pasang sekarang"
 

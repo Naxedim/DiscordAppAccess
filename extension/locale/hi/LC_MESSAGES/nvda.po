@@ -130,6 +130,9 @@ msgstr "Discord: माइक्रोफ़ोन या ध्वनि म्
 msgid "Discord: open the context menu of the current element"
 msgstr "Discord: वर्तमान तत्व का संदर्भ मेनू खोलें"
 
+msgid "Discord is not in the foreground, menu not opened"
+msgstr "Discord अग्रभूमि में नहीं है, मेनू नहीं खुला"
+
 msgid "&Install now"
 msgstr "अभी स्थापित करें(&I)"
 

@@ -130,6 +130,9 @@ msgstr "Discord: ztlumit mikrofon nebo zvuk a oznámit nový stav"
 msgid "Discord: open the context menu of the current element"
 msgstr "Discord: otevřít kontextovou nabídku aktuální položky"
 
+msgid "Discord is not in the foreground, menu not opened"
+msgstr "Discord není v popředí, nabídka nebyla otevřena"
+
 msgid "&Install now"
 msgstr "&Instalovat nyní"
 

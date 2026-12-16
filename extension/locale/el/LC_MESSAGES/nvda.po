@@ -130,6 +130,9 @@ msgstr "Discord: σίγαση μικροφώνου ή ήχου και ανακο
 msgid "Discord: open the context menu of the current element"
 msgstr "Discord: άνοιγμα του μενού περιβάλλοντος του τρέχοντος στοιχείου"
 
+msgid "Discord is not in the foreground, menu not opened"
+msgstr "Το Discord δεν βρίσκεται σε πρώτο πλάνο, το μενού δεν άνοιξε"
+
 msgid "&Install now"
 msgstr "&Εγκατάσταση τώρα"
 

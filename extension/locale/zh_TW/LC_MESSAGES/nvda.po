@@ -130,6 +130,9 @@ msgstr "Discord：將麥克風或聲音靜音，然後報告新狀態"
 msgid "Discord: open the context menu of the current element"
 msgstr "Discord：開啟目前項目的內容功能表"
 
+msgid "Discord is not in the foreground, menu not opened"
+msgstr "Discord 不在前景，未開啟選單"
+
 msgid "&Install now"
 msgstr "立即安裝(&I)"
 

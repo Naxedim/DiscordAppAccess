@@ -130,6 +130,9 @@ msgstr "Discord: ปิดเสียงไมโครโฟนหรือเ
 msgid "Discord: open the context menu of the current element"
 msgstr "Discord: เปิดเมนูบริบทของรายการปัจจุบัน"
 
+msgid "Discord is not in the foreground, menu not opened"
+msgstr "Discord ไม่ได้อยู่ด้านหน้า ไม่ได้เปิดเมนู"
+
 msgid "&Install now"
 msgstr "ติดตั้งทันที(&I)"
 

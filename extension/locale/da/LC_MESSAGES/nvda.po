@@ -130,6 +130,9 @@ msgstr "Discord: slå mikrofonen eller lyden fra, og oplys den nye tilstand"
 msgid "Discord: open the context menu of the current element"
 msgstr "Discord: åbn genvejsmenuen for det aktuelle element"
 
+msgid "Discord is not in the foreground, menu not opened"
+msgstr "Discord er ikke i forgrunden, menuen blev ikke åbnet"
+
 msgid "&Install now"
 msgstr "&Installer nu"
 

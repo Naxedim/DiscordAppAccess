@@ -130,6 +130,9 @@ msgstr "Discord: mikrofonu veya sesi kapat, ardından yeni durumu bildir"
 msgid "Discord: open the context menu of the current element"
 msgstr "Discord: geçerli öğenin bağlam menüsünü aç"
 
+msgid "Discord is not in the foreground, menu not opened"
+msgstr "Discord ön planda değil, menü açılmadı"
+
 msgid "&Install now"
 msgstr "Şimdi y&ükle"
 

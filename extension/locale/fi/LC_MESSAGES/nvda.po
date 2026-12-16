@@ -130,6 +130,9 @@ msgstr "Discord: mykistä mikrofoni tai ääni ja ilmoita uusi tila"
 msgid "Discord: open the context menu of the current element"
 msgstr "Discord: avaa nykyisen kohteen pikavalikko"
 
+msgid "Discord is not in the foreground, menu not opened"
+msgstr "Discord ei ole etualalla, valikkoa ei avattu"
+
 msgid "&Install now"
 msgstr "&Asenna nyt"
 

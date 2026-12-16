@@ -56,6 +56,7 @@ PHRASES = [
 	"Discord: open the sixth server",
 	"Discord: mute or deafen, then report the new state",
 	"Discord: open the context menu of the current element",
+	"Discord is not in the foreground, menu not opened",
 ]
 
 # Dans l'ordre de PHRASES.
@@ -102,6 +103,7 @@ TRADUCTIONS = {
 		"Discord : ouvrir le 6e serveur",
 		"Discord : couper le micro ou le son, puis dire le nouvel état",
 		"Discord : ouvrir le menu contextuel de l'élément en cours",
+		"Discord n'est pas au premier plan, menu non ouvert",
 	],
 	"de": [
 		"Menü, Pfeiltaste erneut drücken",
@@ -145,6 +147,7 @@ TRADUCTIONS = {
 		"Discord: sechsten Server öffnen",
 		"Discord: Mikrofon oder Ton stummschalten, dann den neuen Zustand ansagen",
 		"Discord: Kontextmenü des aktuellen Elements öffnen",
+		"Discord ist nicht im Vordergrund, Menü nicht geöffnet",
 	],
 	"es": [
 		"Menú, pulsa la flecha otra vez",
@@ -188,6 +191,7 @@ TRADUCTIONS = {
 		"Discord: abrir el sexto servidor",
 		"Discord: silenciar el micrófono o el sonido y anunciar el nuevo estado",
 		"Discord: abrir el menú contextual del elemento actual",
+		"Discord no está en primer plano, menú no abierto",
 	],
 	"pt_BR": [
 		"Menu, pressione a seta novamente",
@@ -231,6 +235,7 @@ TRADUCTIONS = {
 		"Discord: abrir o sexto servidor",
 		"Discord: silenciar o microfone ou o áudio e informar o novo estado",
 		"Discord: abrir o menu de contexto do elemento atual",
+		"O Discord não está em primeiro plano, menu não aberto",
 	],
 	"it": [
 		"Menu, premi di nuovo la freccia",
@@ -274,6 +279,7 @@ TRADUCTIONS = {
 		"Discord: apri il sesto server",
 		"Discord: disattiva il microfono o l'audio e annuncia il nuovo stato",
 		"Discord: apri il menu contestuale dell'elemento corrente",
+		"Discord non è in primo piano, menu non aperto",
 	],
 	"nl": [
 		"Menu, druk opnieuw op de pijl",
@@ -317,6 +323,7 @@ TRADUCTIONS = {
 		"Discord: de zesde server openen",
 		"Discord: microfoon of geluid dempen en de nieuwe status melden",
 		"Discord: het contextmenu van het huidige element openen",
+		"Discord staat niet op de voorgrond, menu niet geopend",
 	],
 	"pl": [
 		"Menu, naciśnij strzałkę ponownie",
@@ -360,6 +367,7 @@ TRADUCTIONS = {
 		"Discord: otwórz szósty serwer",
 		"Discord: wycisz mikrofon lub dźwięk, a następnie odczytaj nowy stan",
 		"Discord: otwórz menu kontekstowe bieżącego elementu",
+		"Discord nie jest na pierwszym planie, menu nie zostało otwarte",
 	],
 	"ru": [
 		"Меню, нажмите стрелку ещё раз",
@@ -403,6 +411,7 @@ TRADUCTIONS = {
 		"Discord: открыть шестой сервер",
 		"Discord: отключить микрофон или звук, затем сообщить новое состояние",
 		"Discord: открыть контекстное меню текущего элемента",
+		"Discord не на переднем плане, меню не открыто",
 	],
 	"uk": [
 		"Меню, натисніть стрілку ще раз",
@@ -446,6 +455,7 @@ TRADUCTIONS = {
 		"Discord: відкрити шостий сервер",
 		"Discord: вимкнути мікрофон або звук, потім повідомити новий стан",
 		"Discord: відкрити контекстне меню поточного елемента",
+		"Discord не на передньому плані, меню не відкрито",
 	],
 	"tr": [
 		"Menü, ok tuşuna yeniden basın",
@@ -489,6 +499,7 @@ TRADUCTIONS = {
 		"Discord: altıncı sunucuyu aç",
 		"Discord: mikrofonu veya sesi kapat, ardından yeni durumu bildir",
 		"Discord: geçerli öğenin bağlam menüsünü aç",
+		"Discord ön planda değil, menü açılmadı",
 	],
 	"cs": [
 		"Nabídka, stiskněte šipku znovu",
@@ -532,6 +543,7 @@ TRADUCTIONS = {
 		"Discord: otevřít šestý server",
 		"Discord: ztlumit mikrofon nebo zvuk a oznámit nový stav",
 		"Discord: otevřít kontextovou nabídku aktuální položky",
+		"Discord není v popředí, nabídka nebyla otevřena",
 	],
 	"hu": [
 		"Menü, nyomja meg újra a nyilat",
@@ -575,6 +587,7 @@ TRADUCTIONS = {
 		"Discord: a hatodik szerver megnyitása",
 		"Discord: mikrofon vagy hang némítása, majd az új állapot bemondása",
 		"Discord: az aktuális elem helyi menüjének megnyitása",
+		"A Discord nincs az előtérben, a menü nem nyílt meg",
 	],
 	"ro": [
 		"Meniu, apăsați din nou săgeata",
@@ -618,6 +631,7 @@ TRADUCTIONS = {
 		"Discord: deschide al șaselea server",
 		"Discord: dezactivează microfonul sau sunetul, apoi anunță noua stare",
 		"Discord: deschide meniul contextual al elementului curent",
+		"Discord nu este în prim-plan, meniul nu a fost deschis",
 	],
 	"fi": [
 		"Valikko, paina nuolta uudelleen",
@@ -661,6 +675,7 @@ TRADUCTIONS = {
 		"Discord: avaa kuudes palvelin",
 		"Discord: mykistä mikrofoni tai ääni ja ilmoita uusi tila",
 		"Discord: avaa nykyisen kohteen pikavalikko",
+		"Discord ei ole etualalla, valikkoa ei avattu",
 	],
 	"sv": [
 		"Meny, tryck på pilen igen",
@@ -704,6 +719,7 @@ TRADUCTIONS = {
 		"Discord: öppna den sjätte servern",
 		"Discord: stäng av mikrofonen eller ljudet och läs upp det nya läget",
 		"Discord: öppna snabbmenyn för det aktuella elementet",
+		"Discord är inte i förgrunden, menyn öppnades inte",
 	],
 	"da": [
 		"Menu, tryk på pilen igen",
@@ -747,6 +763,7 @@ TRADUCTIONS = {
 		"Discord: åbn den sjette server",
 		"Discord: slå mikrofonen eller lyden fra, og oplys den nye tilstand",
 		"Discord: åbn genvejsmenuen for det aktuelle element",
+		"Discord er ikke i forgrunden, menuen blev ikke åbnet",
 	],
 	"nb_NO": [
 		"Meny, trykk på pilen igjen",
@@ -790,6 +807,7 @@ TRADUCTIONS = {
 		"Discord: åpne den sjette serveren",
 		"Discord: slå av mikrofonen eller lyden, og les opp den nye tilstanden",
 		"Discord: åpne hurtigmenyen for det gjeldende elementet",
+		"Discord er ikke i forgrunnen, menyen ble ikke åpnet",
 	],
 	"hr": [
 		"Izbornik, ponovno pritisnite strelicu",
@@ -833,6 +851,7 @@ TRADUCTIONS = {
 		"Discord: otvori šesti poslužitelj",
 		"Discord: utišaj mikrofon ili zvuk, zatim izgovori novo stanje",
 		"Discord: otvori kontekstni izbornik trenutnog elementa",
+		"Discord nije u prvom planu, izbornik nije otvoren",
 	],
 	"lt": [
 		"Meniu, dar kartą paspauskite rodyklę",
@@ -876,6 +895,7 @@ TRADUCTIONS = {
 		"Discord: atidaryti šeštąjį serverį",
 		"Discord: nutildyti mikrofoną ar garsą, tada pranešti naują būseną",
 		"Discord: atidaryti dabartinio elemento kontekstinį meniu",
+		"Discord nėra pirmame plane, meniu neatidarytas",
 	],
 	"el": [
 		"Μενού, πατήστε ξανά το βέλος",
@@ -919,6 +939,7 @@ TRADUCTIONS = {
 		"Discord: άνοιγμα του έκτου διακομιστή",
 		"Discord: σίγαση μικροφώνου ή ήχου και ανακοίνωση της νέας κατάστασης",
 		"Discord: άνοιγμα του μενού περιβάλλοντος του τρέχοντος στοιχείου",
+		"Το Discord δεν βρίσκεται σε πρώτο πλάνο, το μενού δεν άνοιξε",
 	],
 	"bg": [
 		"Меню, натиснете стрелката отново",
@@ -962,6 +983,7 @@ TRADUCTIONS = {
 		"Discord: отваря шестия сървър",
 		"Discord: изключва микрофона или звука и съобщава новото състояние",
 		"Discord: отваря контекстното меню на текущия елемент",
+		"Discord не е на преден план, менюто не е отворено",
 	],
 	"ja": [
 		"メニュー、矢印キーをもう一度押してください",
@@ -1005,6 +1027,7 @@ TRADUCTIONS = {
 		"Discord: 6番目のサーバーを開く",
 		"Discord: マイクまたはサウンドをミュートし、新しい状態を読み上げる",
 		"Discord: 現在の項目のコンテキストメニューを開く",
+		"Discord が前面にないため、メニューを開けませんでした",
 	],
 	"ko": [
 		"메뉴, 화살표를 다시 누르세요",
@@ -1048,6 +1071,7 @@ TRADUCTIONS = {
 		"Discord: 여섯 번째 서버 열기",
 		"Discord: 마이크 또는 소리를 끈 다음 새 상태 알리기",
 		"Discord: 현재 항목의 상황에 맞는 메뉴 열기",
+		"Discord가 맨 앞에 있지 않아 메뉴를 열지 않았습니다",
 	],
 	"zh_CN": [
 		"菜单，请再按一次方向键",
@@ -1091,6 +1115,7 @@ TRADUCTIONS = {
 		"Discord：打开第六个服务器",
 		"Discord：将麦克风或声音静音，然后报告新状态",
 		"Discord：打开当前元素的上下文菜单",
+		"Discord 不在前台，未打开菜单",
 	],
 	"zh_TW": [
 		"選單，請再按一次方向鍵",
@@ -1134,6 +1159,7 @@ TRADUCTIONS = {
 		"Discord：開啟第六個伺服器",
 		"Discord：將麥克風或聲音靜音，然後報告新狀態",
 		"Discord：開啟目前項目的內容功能表",
+		"Discord 不在前景，未開啟選單",
 	],
 	"vi": [
 		"Menu, hãy nhấn lại phím mũi tên",
@@ -1177,6 +1203,7 @@ TRADUCTIONS = {
 		"Discord: mở máy chủ thứ sáu",
 		"Discord: tắt tiếng micrô hoặc âm thanh, rồi thông báo trạng thái mới",
 		"Discord: mở menu ngữ cảnh của phần tử hiện tại",
+		"Discord không ở phía trước, chưa mở menu",
 	],
 	"th": [
 		"เมนู กดลูกศรอีกครั้ง",
@@ -1220,6 +1247,7 @@ TRADUCTIONS = {
 		"Discord: เปิดเซิร์ฟเวอร์ที่หก",
 		"Discord: ปิดเสียงไมโครโฟนหรือเสียงทั้งหมด แล้วแจ้งสถานะใหม่",
 		"Discord: เปิดเมนูบริบทของรายการปัจจุบัน",
+		"Discord ไม่ได้อยู่ด้านหน้า ไม่ได้เปิดเมนู",
 	],
 	"hi": [
 		"मेनू, तीर कुंजी फिर से दबाएँ",
@@ -1263,6 +1291,7 @@ TRADUCTIONS = {
 		"Discord: छठा सर्वर खोलें",
 		"Discord: माइक्रोफ़ोन या ध्वनि म्यूट करें, फिर नई स्थिति बताएँ",
 		"Discord: वर्तमान तत्व का संदर्भ मेनू खोलें",
+		"Discord अग्रभूमि में नहीं है, मेनू नहीं खुला",
 	],
 	"id": [
 		"Menu, tekan panah lagi",
@@ -1306,6 +1335,7 @@ TRADUCTIONS = {
 		"Discord: buka server keenam",
 		"Discord: bisukan mikrofon atau suara, lalu umumkan status baru",
 		"Discord: buka menu konteks elemen saat ini",
+		"Discord tidak di latar depan, menu tidak dibuka",
 	],
 }
 

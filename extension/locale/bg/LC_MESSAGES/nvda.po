@@ -130,6 +130,9 @@ msgstr "Discord: изключва микрофона или звука и съо
 msgid "Discord: open the context menu of the current element"
 msgstr "Discord: отваря контекстното меню на текущия елемент"
 
+msgid "Discord is not in the foreground, menu not opened"
+msgstr "Discord не е на преден план, менюто не е отворено"
+
 msgid "&Install now"
 msgstr "&Инсталиране сега"
 

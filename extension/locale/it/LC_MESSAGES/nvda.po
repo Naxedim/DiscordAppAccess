@@ -130,6 +130,9 @@ msgstr "Discord: disattiva il microfono o l'audio e annuncia il nuovo stato"
 msgid "Discord: open the context menu of the current element"
 msgstr "Discord: apri il menu contestuale dell'elemento corrente"
 
+msgid "Discord is not in the foreground, menu not opened"
+msgstr "Discord non è in primo piano, menu non aperto"
+
 msgid "&Install now"
 msgstr "&Installa ora"
 

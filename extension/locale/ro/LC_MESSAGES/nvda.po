@@ -130,6 +130,9 @@ msgstr "Discord: dezactivează microfonul sau sunetul, apoi anunță noua stare"
 msgid "Discord: open the context menu of the current element"
 msgstr "Discord: deschide meniul contextual al elementului curent"
 
+msgid "Discord is not in the foreground, menu not opened"
+msgstr "Discord nu este în prim-plan, meniul nu a fost deschis"
+
 msgid "&Install now"
 msgstr "&Instalează acum"
 

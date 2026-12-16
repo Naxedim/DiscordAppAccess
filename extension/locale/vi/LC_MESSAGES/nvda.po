@@ -130,6 +130,9 @@ msgstr "Discord: tắt tiếng micrô hoặc âm thanh, rồi thông báo trạn
 msgid "Discord: open the context menu of the current element"
 msgstr "Discord: mở menu ngữ cảnh của phần tử hiện tại"
 
+msgid "Discord is not in the foreground, menu not opened"
+msgstr "Discord không ở phía trước, chưa mở menu"
+
 msgid "&Install now"
 msgstr "&Cài đặt ngay"
 

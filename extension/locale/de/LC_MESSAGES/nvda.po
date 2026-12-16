@@ -130,6 +130,9 @@ msgstr "Discord: Mikrofon oder Ton stummschalten, dann den neuen Zustand ansagen
 msgid "Discord: open the context menu of the current element"
 msgstr "Discord: Kontextmenü des aktuellen Elements öffnen"
 
+msgid "Discord is not in the foreground, menu not opened"
+msgstr "Discord ist nicht im Vordergrund, Menü nicht geöffnet"
+
 msgid "&Install now"
 msgstr "Jetzt &installieren"
 

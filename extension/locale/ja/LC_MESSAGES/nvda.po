@@ -130,6 +130,9 @@ msgstr "Discord: マイクまたはサウンドをミュートし、新しい状
 msgid "Discord: open the context menu of the current element"
 msgstr "Discord: 現在の項目のコンテキストメニューを開く"
 
+msgid "Discord is not in the foreground, menu not opened"
+msgstr "Discord が前面にないため、メニューを開けませんでした"
+
 msgid "&Install now"
 msgstr "今すぐインストール(&I)"
 
