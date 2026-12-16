@@ -367,7 +367,8 @@ class Surveillance:
 
 	def _lectureContinue(self):
 		try:
-			import sayAll
-			return sayAll.SayAllHandler.isRunning()
+			# speech.sayAll (« import sayAll » échouait toujours : la lecture continue n'était jamais vue, audit 1.3.4).
+			from speech.sayAll import SayAllHandler
+			return SayAllHandler.isRunning()
 		except Exception:
 			return False

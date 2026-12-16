@@ -1194,6 +1194,24 @@ class EntreeSurUnServeur(unittest.TestCase):
 		self.document.getAlternativeScript(None, "script")
 		self.assertEqual(relectures, [2, 1])
 
+	def test_lecture_continue_vue(self):
+		# Audit 1.3.4 : « import sayAll » échouait toujours, la lecture continue n'était jamais vue.
+		enCours = [True]
+		anciens = {nom: sys.modules.get(nom) for nom in ("speech", "speech.sayAll")}
+		sys.modules["speech"] = types.ModuleType("speech")
+		sys.modules["speech.sayAll"] = types.SimpleNamespace(
+			SayAllHandler=types.SimpleNamespace(isRunning=lambda: enCours[0]))
+		try:
+			self.assertTrue(self.document._lectureContinue())
+			enCours[0] = False
+			self.assertFalse(self.document._lectureContinue())
+		finally:
+			for nom, module in anciens.items():
+				if module is None:
+					sys.modules.pop(nom, None)
+				else:
+					sys.modules[nom] = module
+
 	def test_sonde_en_echec_ne_relit_pas_sans_fin(self):
 		# Audit 1.3.4 : une sonde en échec à chaque tic faisait une relecture complète toutes les 500 ms.
 		surveillance = sys.modules["appModules._discordPhoenixSurveillance"]
