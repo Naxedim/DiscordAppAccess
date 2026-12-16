@@ -224,16 +224,35 @@ def serveursDuPremierNiveau(racine):
 		pile.extend(noeud.enfants)
 	if arbre is None:
 		return []
-	serveurs = []
 
-	def parcourir(noeud):
+	def elementsDuGroupe(noeud):
+		trouves = []
 		for enfant in noeud.enfants:
 			if enfant.role == Role.TREEVIEWITEM:
-				serveurs.append(enfant)
+				trouves.append(enfant)
 			else:
-				parcourir(enfant)
-	parcourir(arbre)
-	return serveurs
+				trouves.extend(elementsDuGroupe(enfant))
+		return trouves
+	return premierNiveauDesServeurs(
+		[enfant if enfant.role == Role.TREEVIEWITEM else elementsDuGroupe(enfant) for enfant in arbre.enfants])
+
+
+def premierNiveauDesServeurs(blocs):
+	"""Les éléments que compte Ctrl+chiffre, dans l'ordre : ceux posés directement dans la liste (« Messages
+	privés » en premier) et ceux du DERNIER groupe (les serveurs, un dossier compte pour un). blocs : les enfants
+	de la liste, un élément tel quel, un groupe sous forme de la liste de ses éléments (sans ceux d'un dossier).
+	Le groupe des MP non lus, avant celui des serveurs, n'est pas compté (joueur, 16/12 : avec un MP non lu,
+	Ctrl+6 ouvrait le serveur d'avant ; relevé UIA : élément, groupe de 1, groupe de 32, élément, élément).
+	Sert à la page et à la lecture directe dans la fenêtre (ouvrirServeur)."""
+	groupes = [bloc for bloc in blocs if isinstance(bloc, list) and bloc]
+	serveurs = groupes[-1] if groupes else None
+	elements = []
+	for bloc in blocs:
+		if not isinstance(bloc, list):
+			elements.append(bloc)
+		elif bloc is serveurs:
+			elements.extend(bloc)
+	return elements
 
 
 def noeudListeDesMessages(racine):

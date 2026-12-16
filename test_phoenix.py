@@ -1186,30 +1186,41 @@ class SixiemeServeur(unittest.TestCase):
 			["Messages privés", "Serveur 1", "Dossier", "Serveur 2"])
 		self.assertEqual(reperes.serveursDuPremierNiveau(Noeud(Role.WINDOW)), [])
 
+	def test_mp_non_lus_pas_comptes(self):
+		# Joueur, 16/12 : avec un MP non lu (groupe avant celui des serveurs), Ctrl+6 ouvrait le serveur d'avant.
+		reperes = importlib.import_module("appModules._discordPhoenixReperes")
+		arbre = Noeud(Role.TREEVIEW, "Serveurs", enfants=[Noeud(Role.TREEVIEWITEM, "Messages privés"),
+			Noeud(Role.GROUPING, enfants=[Noeud(Role.TREEVIEWITEM, "Personne")]),
+			Noeud(Role.GROUPING, enfants=[Noeud(Role.TREEVIEWITEM, "Serveur %d" % n) for n in range(1, 8)]),
+			Noeud(Role.TREEVIEWITEM, "Ajouter")])
+		noms = [n.nom for n in reperes.serveursDuPremierNiveau(Noeud(Role.WINDOW, enfants=[arbre]))]
+		self.assertEqual(noms[5], "Serveur 5")
+		self.assertNotIn("Personne", noms)
+
 	def _essai(self, fenetre, caractere, nombre=8, repondu=True):
 		envoyes, choisis = [], []
 		self.dits = []
 
 		class Element:
-			def __init__(self, nom):
-				self.nom = nom
+			def __init__(self, nom, type=3, enfants=()):
+				self.nom, self.CurrentControlType, self.enfants, self.suivant = nom, type, list(enfants), None
+				for avant, apres in zip(self.enfants, self.enfants[1:]):
+					avant.suivant = apres
 
 			def GetCurrentPattern(self, motif):
 				element = self
 				return types.SimpleNamespace(QueryInterface=lambda i: types.SimpleNamespace(
 					Select=lambda: choisis.append(element.nom)))
 
-		class Liste:
-			Length = nombre
-
-			def GetElement(self, rang):
-				return Element("S%d" % (rang + 1))
-
-		arbre = types.SimpleNamespace(FindAll=lambda portee, condition: Liste())
+		# Comme Phoenix (relevé du 16/12) : « Messages privés », groupe des MP non lus, groupe des serveurs.
+		serveurs = Element("groupe", 5, [Element("S%d" % n) for n in range(2, nombre + 1)])
+		arbre = Element("liste", 2, [Element("S1"), Element("mp", 5, [Element("MP non lu")]), serveurs,
+			Element("Ajouter")] if nombre > 4 else [Element("S1"), serveurs])
 		racine = types.SimpleNamespace(FindFirst=lambda portee, condition: arbre)
+		marcheur = types.SimpleNamespace(GetFirstChildElement=lambda e: e.enfants[0] if e.enfants else None,
+			GetNextSiblingElement=lambda e: e.suivant)
 		client = types.SimpleNamespace(ElementFromHandle=lambda h: racine, CreatePropertyCondition=lambda *a: None,
-			RawViewWalker=types.SimpleNamespace(GetParentElement=lambda e: arbre),
-			CompareElements=lambda a, b: a is b)
+			RawViewWalker=marcheur)
 		_module("UIAHandler", handler=types.SimpleNamespace(clientObject=client), TreeScope_Descendants=4,
 			TreeScope_Children=2, UIA_ControlTypePropertyId=1, UIA_TreeControlTypeId=2, UIA_TreeItemControlTypeId=3,
 			UIA_SelectionItemPatternId=4, IUIAutomationSelectionItemPattern=object)
