@@ -534,6 +534,13 @@ class EssaisModeNavigation(unittest.TestCase):
 		self.config.conf["discordAppAccess"]["browseMode"] = False
 		self.assertFalse(Document().shouldCreateTreeInterceptor)
 
+	def test_pas_de_page_meme_avec_nvda_espace(self):
+		# Joueur, 16/12 : NVDA+espace crée la page de force dès qu'un objet en a une classe, sans regarder
+		# shouldCreateTreeInterceptor. Désactivé, l'objet n'a plus de classe de page.
+		self.config.conf["discordAppAccess"]["browseMode"] = False
+		with self.assertRaises(NotImplementedError):
+			ancien.DocumentDiscord._get_treeInterceptorClass(object())
+
 	def test_reglage_declare_sans_effacer_la_mise_a_jour(self):
 		self.assertEqual(set(self.avant.spec["discordAppAccess"]), {"autoCheck", "browseMode"})
 

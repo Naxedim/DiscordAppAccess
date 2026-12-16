@@ -1188,6 +1188,22 @@ class ClicDroit(unittest.TestCase):
 					sys.modules[nom] = module
 
 
+class ModeNavigationDesactive(unittest.TestCase):
+	def test_aucune_page_meme_avec_nvda_espace(self):
+		# Joueur, 16/12 : NVDA+espace recréait la page (update force=True) malgré le réglage.
+		objets = importlib.import_module("appModules._discordPhoenixObjets")
+		config = sys.modules["config"]
+		avant, config.conf = config.conf, {"discordAppAccess": {"browseMode": False}}
+		try:
+			with self.assertRaises(NotImplementedError):
+				objets.RacinePhoenix._get_treeInterceptorClass(object())
+			self.assertFalse(objets.RacinePhoenix._get_shouldCreateTreeInterceptor(object()))
+			config.conf["discordAppAccess"]["browseMode"] = True
+			self.assertEqual(objets.RacinePhoenix._get_treeInterceptorClass(object()).__name__, "DocumentPhoenix")
+		finally:
+			config.conf = avant
+
+
 class SixiemeServeur(unittest.TestCase):
 	"""Ctrl+6 en AZERTY (« - ») : Phoenix ne fait rien, l'extension ouvre le 6e élément de la liste des serveurs."""
 

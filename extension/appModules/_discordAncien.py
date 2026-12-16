@@ -275,6 +275,9 @@ class DocumentDiscord(NVDAObject):
 		return modeNavigation() and super().shouldCreateTreeInterceptor
 
 	def _get_treeInterceptorClass(self):
+		if not modeNavigation():
+			# NVDA+espace forcerait la page malgré shouldCreateTreeInterceptor (voir RacinePhoenix).
+			raise NotImplementedError
 		base = super().treeInterceptorClass
 		if not getattr(base, "TextInfo", None):
 			return base

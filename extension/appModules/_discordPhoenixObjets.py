@@ -197,6 +197,10 @@ class RacinePhoenix(NVDAObject):
 		return modeNavigation()
 
 	def _get_treeInterceptorClass(self):
+		if not modeNavigation():
+			# NVDA+espace crée la page de force dès qu'un objet en a une (update(obj, force=True)), sans regarder
+			# shouldCreateTreeInterceptor (joueur, 16/12 : la page revenait). Pas de classe, pas de page.
+			raise NotImplementedError
 		import importlib
 		return importlib.import_module("appModules._discordPhoenixDocument").DocumentPhoenix
 
