@@ -121,8 +121,10 @@ def lirePing(fenetre):
 			ui.message(_("Ping unavailable"))
 			if avant == 0:
 				# Fenêtre ouverte par l'extension : refermée aussi en cas d'erreur (audit 1.3.4).
+				# Seulement si elle est encore là : Invoke l'ouvrirait sinon.
 				try:
-					invoquer()
+					if len(_fenetresUIA(marcheur, racine)) > avant:
+						invoquer()
 				except Exception:
 					log.debugWarning("discordAppAccess : fenêtre du ping non refermée", exc_info=True)
 
