@@ -82,15 +82,17 @@ for _niveau in range(1, 7):
 	)(_niveau)
 
 
-def decrirePage(page, champs=False):
-	"""La page en texte, une ligne par ligne lue, chaque rôle entre crochets : pour les rapports et les essais."""
+def decrirePage(page, champs=False, masque=None):
+	"""La page en texte, une ligne par ligne lue, chaque rôle entre crochets : pour les rapports et les essais.
+	masque : fonction appliquée à chaque texte venu de Discord (rapports : rien de personnel)."""
+	masque = masque or (lambda texte: texte)
 	lignes = []
 	for numero, debut in enumerate(page.debutsDeLigne):
 		fin = page.debutsDeLigne[numero + 1] if numero + 1 < len(page.debutsDeLigne) else len(page.texte)
 		morceaux = []
 		for element in page.champsEntre(debut, fin):
 			if isinstance(element, str):
-				morceaux.append(element.rstrip("\n"))
+				morceaux.append(masque(element.rstrip("\n")))
 			elif element[0] == "start" and (champs or element[1].get("_startOfNode")):
 				champ = element[1]
 				texte = getattr(champ["role"], "name", str(champ["role"])).lower()
@@ -101,7 +103,7 @@ def decrirePage(page, champs=False):
 				if champ.get("_childcontrolcount"):
 					texte += " de %d" % champ["_childcontrolcount"]
 				if champ.get("alwaysReportName") and champ.get("name"):
-					texte += " « %s »" % champ["name"]
+					texte += " « %s »" % masque(champ["name"])
 				etats = [getattr(e, "name", str(e)).lower() for e in champ.get("states", ())]
 				etats = [e for e in etats if e != "focusable" or champs]
 				if etats:
@@ -111,18 +113,20 @@ def decrirePage(page, champs=False):
 	return "\n".join(lignes)
 
 
-def decrireArbre(noeud, profondeur=0, lignes=None):
-	"""L'arbre brut lu dans Phoenix (rôle, nom, classe, états), pour comprendre une page mal faite."""
+def decrireArbre(noeud, profondeur=0, lignes=None, masque=None):
+	"""L'arbre brut lu dans Phoenix (rôle, nom, classe, états), pour comprendre une page mal faite. masque : comme
+	pour decrirePage (la classe vient du programme, elle reste)."""
+	masque = masque or (lambda texte: texte)
 	lignes = [] if lignes is None else lignes
 	if len(lignes) >= NOEUDS_MAX:
 		return lignes
 	etats = ",".join(sorted(getattr(e, "name", str(e)).lower() for e in noeud.etats))
 	lignes.append("%s%s %r%s%s" % (
-		"  " * profondeur, getattr(noeud.role, "name", noeud.role), noeud.nom,
+		"  " * profondeur, getattr(noeud.role, "name", noeud.role), masque(noeud.nom),
 		" classe=%s" % noeud.classe if noeud.classe else "", " [%s]" % etats if etats else "",
 	))
 	for enfant in noeud.enfants:
-		decrireArbre(enfant, profondeur + 1, lignes)
+		decrireArbre(enfant, profondeur + 1, lignes, masque)
 	return lignes
 
 

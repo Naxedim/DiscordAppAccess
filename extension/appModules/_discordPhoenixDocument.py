@@ -137,13 +137,15 @@ class DocumentPhoenix(Surveillance, Defilement, Actions, browseMode.BrowseModeDo
 
 	def texteDuRapport(self):
 		"""La page lue par NVDA et l'arbre de Phoenix d'où elle vient, relus à l'instant."""
+		from ._discordCommun import masquer
 		self._relire()
+		# Textes de Discord masqués : rien de personnel dans un rapport (demande du joueur, 16/12).
 		return "\n".join([
 			"Page du mode navigation (curseur au caractère %d) :" % self._selection[0],
-			reperes.decrirePage(self._page, True),
+			reperes.decrirePage(self._page, True, masquer),
 			"",
 			"Arbre de Phoenix vu par NVDA :",
-		] + reperes.decrireArbre(self._racine)) + "\n"
+		] + reperes.decrireArbre(self._racine, masque=masquer)) + "\n"
 
 	def casesACocher(self):
 		"""Les cases à cocher (micro, son) lues à l'instant."""

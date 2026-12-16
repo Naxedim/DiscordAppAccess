@@ -27,7 +27,7 @@ import ui
 from logHandler import log
 from scriptHandler import script
 
-from appModules._discordCommun import _lire, estPhoenix, messageDeMolette, posterMessages, repond, tracer
+from appModules._discordCommun import _lire, estPhoenix, masquer, messageDeMolette, posterMessages, repond, tracer
 from appModules._discordPhoenixEcriture import (
 	CRANS_VERS_ELEMENT, DELAI_APRES_DEFILEMENT, ESSAIS_VISIBLE, ZoneDEcriturePhoenix, centreDe, correcteur,
 	dansUneRecherche, echoSeulementEnEdition, jouerSonDeFaute, listeQuiContient, moduleCorrecteur, motFautif,
@@ -141,7 +141,7 @@ class PartiePhoenix(appModuleHandler.AppModule):
 	def event_gainFocus(self, obj, nextHandler):
 		if estPhoenix(obj):
 			role = _lire(obj, "role")
-			tracer("focus %s %r" % (getattr(role, "name", role), _lire(obj, "name")))
+			tracer("focus %s %r" % (getattr(role, "name", role), masquer(_lire(obj, "name"))))
 		suite = getattr(super(), "event_gainFocus", None)
 		if suite is not None:
 			suite(obj, nextHandler)

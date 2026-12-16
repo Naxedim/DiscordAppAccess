@@ -104,7 +104,19 @@ class Essais(unittest.TestCase):
 		premier = Faux(Role.MENUITEM, "Profil")
 		menu = Faux(Role.MENU, "Actions", [premier, Faux(Role.MENUITEM, "Mentionner")])
 		texte = ancien.texteDuRapport(premier, [menu])
-		self.assertIn("nom='Mentionner'", texte)
+		# Tout le menu est là, textes masqués : rien de personnel dans un rapport (demande du joueur, 16/12).
+		self.assertIn("rôle=MENUITEM ; nom='xxxxxxxxxx'", texte)
+		self.assertNotIn("Mentionner", texte)
+
+	def test_rapport_sans_rien_de_personnel(self):
+		masquer = sys.modules["appModules._discordCommun"].masquer
+		self.assertEqual(masquer("Léa a écrit : « bonjour 🙂 » à 12:05"), "xxx x xxxxx : « xxxxxxx * » x 00:00")
+		self.assertIsNone(masquer(None))
+		ia2 = sys.modules["appModules._discordCommun"].masquerIA2({"tag": "div", "id": "message-content-1234",
+			"src": "https://cdn.discordapp.com/avatars/42/a.png"})
+		self.assertEqual(ia2["tag"], "div")
+		self.assertNotIn("1234", ia2["id"])
+		self.assertNotIn("discordapp", ia2["src"])
 
 	def test_menu_force_le_mode_formulaire(self):
 		document = types.SimpleNamespace(passThrough=False)

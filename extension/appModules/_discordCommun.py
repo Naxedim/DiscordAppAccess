@@ -15,6 +15,40 @@ TRACE_MAX = 200000
 CLASSE_FENETRE_PHOENIX = "Zed::Window"
 
 
+# Signes gardés tels quels dans un texte masqué : ils disent la forme du texte, rien de personnel.
+PONCTUATION = "!\"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~«»’‘“”…–—·•"
+# Attributs IA2 de l'ancien Discord sans rien de personnel (les autres sont masqués : id, src, href...).
+IA2_SURS = {"tag", "display", "xml-roles", "class", "haspopup", "text-model", "explicit-name", "formatting",
+	"text-input-type", "level", "setsize", "posinset", "live", "relevant", "atomic", "busy"}
+
+
+def masquer(texte):
+	"""Un texte venu de Discord sans rien de personnel, pour les rapports et la trace (demande du joueur, 16/12) :
+	lettres -> x, chiffres -> 0, émojis et autres signes -> *. Espaces et ponctuation restent : la forme du texte
+	(longueurs, virgules, heures) suffit pour comprendre une page mal lue. None reste None."""
+	if texte is None:
+		return None
+	sortie = []
+	for c in str(texte):
+		if c.isalpha():
+			sortie.append("x")
+		elif c.isdigit():
+			sortie.append("0")
+		elif c.isspace() or c in PONCTUATION:
+			sortie.append(c)
+		else:
+			sortie.append("*")
+	return "".join(sortie)
+
+
+def masquerIA2(attributs):
+	"""Attributs IA2 (dictionnaire) : valeurs gardées pour les clés sûres, masquées pour les autres."""
+	try:
+		return {cle: (valeur if cle in IA2_SURS else masquer(valeur)) for cle, valeur in attributs.items()}
+	except Exception:
+		return masquer(attributs)
+
+
 WM_MOUSEWHEEL = 0x020A
 
 

@@ -20,7 +20,7 @@ from logHandler import log
 from NVDAObjects import NVDAObject
 from scriptHandler import script
 
-from appModules._discordCommun import _lire, tracer
+from appModules._discordCommun import _lire, masquer, masquerIA2, tracer
 
 addonHandler.initTranslation()
 
@@ -227,7 +227,7 @@ def suivreLeCurseur(tampon, info):
 		if element is None:
 			tracer("serveurs : aucune entrée où poser le focus")
 			return
-		tracer("serveurs : mode formulaire sur %r" % _lire(element, "name"))
+		tracer("serveurs : mode formulaire sur %r" % masquer(_lire(element, "name")))
 		element.setFocus()
 		if not tampon.passThrough:
 			tampon.passThrough = True
@@ -338,22 +338,23 @@ class CurseurDeMenu(NVDAObject):
 
 
 def decrire(obj):
-	"""Une ligne qui résume ce que NVDA sait d'un élément."""
+	"""Une ligne qui résume ce que NVDA sait d'un élément. Textes de Discord masqués : rien de personnel dans un
+	rapport (demande du joueur, 16/12)."""
 	role = _lire(obj, "role")
 	etats = _lire(obj, "states") or set()
 	morceaux = [
 		"rôle=%s" % getattr(role, "name", role),
-		"nom=%r" % _lire(obj, "name"),
+		"nom=%r" % masquer(_lire(obj, "name")),
 	]
 	for attribut, titre in (("description", "description"), ("value", "valeur")):
 		valeur = _lire(obj, attribut)
 		if valeur:
-			morceaux.append("%s=%r" % (titre, valeur))
+			morceaux.append("%s=%r" % (titre, masquer(valeur)))
 	if etats:
 		morceaux.append("états=%s" % ",".join(sorted(str(getattr(e, "name", e)) for e in etats)))
 	ia2 = _lire(obj, "IA2Attributes")
 	if ia2:
-		morceaux.append("ia2=%r" % ia2)
+		morceaux.append("ia2=%r" % masquerIA2(ia2))
 	return " ; ".join(morceaux)
 
 
@@ -429,7 +430,7 @@ class PartieAncienne(appModuleHandler.AppModule):
 
 	def event_gainFocus(self, obj, nextHandler):
 		role = _lire(obj, "role")
-		tracer("focus %s %r" % (getattr(role, "name", role), _lire(obj, "name")))
+		tracer("focus %s %r" % (getattr(role, "name", role), masquer(_lire(obj, "name"))))
 		if role in ROLES_MODE_FORMULAIRE or (role == Role.SLIDER and self._dansUnMenu()):
 			document = _lire(obj, "treeInterceptor")
 			if document and not document.passThrough:
@@ -483,7 +484,7 @@ class PartieAncienne(appModuleHandler.AppModule):
 			tracer("retour : aucune option encore affichée")
 			return False
 		self.dernierRetour = time.monotonic()
-		tracer("retour vers %r" % _lire(element, "name"))
+		tracer("retour vers %r" % masquer(_lire(element, "name")))
 		try:
 			element.setFocus()
 		except Exception:

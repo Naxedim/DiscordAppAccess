@@ -426,6 +426,17 @@ class Page(unittest.TestCase):
 			self.assertTrue(self.page.texte[debut:fin].endswith("\n"), numero)
 			self.assertEqual(self.page.ligneDe(fin - 1), (debut, fin))
 
+	def test_rapport_sans_rien_de_personnel(self):
+		# Demande du joueur (16/12) : la page et l'arbre du rapport NVDA+alt+r gardent la forme, pas les textes.
+		masque = lambda texte: "".join("x" if c.isalpha() else c for c in texte)
+		page = reperes.decrirePage(self.page, True, masque)
+		arbre = "\n".join(reperes.decrireArbre(pagePhoenix.Noeud(Role.WINDOW, "Discord", enfants=[
+			pagePhoenix.Noeud(Role.BUTTON, "Auteur", classe="Zed::Button")]), masque=masque))
+		for texte in ("Auteur", "bonjour", "Salon", "Serveur", "Discord"):
+			self.assertNotIn(texte, page + arbre)
+		self.assertIn("[heading 3]", page)
+		self.assertIn("classe=Zed::Button", arbre)
+
 	def test_chaque_champ_a_des_etats(self):
 		# NVDA+F7 fait states.copy() : un champ sans « states » le faisait planter (audit 1.3.4).
 		for fiche in self.page.fiches:

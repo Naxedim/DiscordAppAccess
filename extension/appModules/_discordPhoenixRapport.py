@@ -4,24 +4,25 @@
 Ce que NVDA et UIAutomation savent du focus et de ses parents, l'arbre autour, puis la page du mode navigation.
 """
 
-from appModules._discordCommun import _lire
+from appModules._discordCommun import _lire, masquer
 from appModules._discordPhoenixObjets import ELEMENTS_MAX, documentPhoenixDuFocus
 from appModules._discordPhoenixVoixEtServeurs import PROFONDEUR_MAX
 
 
 def decrire(obj):
-	"""Une ligne qui résume ce que NVDA et UIAutomation savent d'un élément."""
+	"""Une ligne qui résume ce que NVDA et UIAutomation savent d'un élément. Textes de Discord masqués (rien de
+	personnel dans un rapport) ; la classe, qui vient du programme, reste."""
 	role = _lire(obj, "role")
-	morceaux = ["rôle=%s" % getattr(role, "name", role), "nom=%r" % _lire(obj, "name")]
-	for attribut, titre in (
-		("description", "description"),
-		("value", "valeur"),
-		("UIAClassName", "classe"),
-		("UIAAutomationId", "id"),
+	morceaux = ["rôle=%s" % getattr(role, "name", role), "nom=%r" % masquer(_lire(obj, "name"))]
+	for attribut, titre, masque in (
+		("description", "description", True),
+		("value", "valeur", True),
+		("UIAClassName", "classe", False),
+		("UIAAutomationId", "id", True),
 	):
 		valeur = _lire(obj, attribut)
 		if valeur:
-			morceaux.append("%s=%r" % (titre, valeur))
+			morceaux.append("%s=%r" % (titre, masquer(valeur) if masque else valeur))
 	etats = _lire(obj, "states") or set()
 	if etats:
 		morceaux.append("états=%s" % ",".join(sorted(str(getattr(e, "name", e)) for e in etats)))
