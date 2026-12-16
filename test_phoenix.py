@@ -463,6 +463,24 @@ class Page(unittest.TestCase):
 		self.assertEqual(len(articles), 2)
 		self.assertNotEqual(articles[0]["uniqueID"], articles[1]["uniqueID"])
 
+	def test_message_modifie_pas_un_titre(self):
+		# Joueur, 16/12 (Phoenix 2.0.101652) : le texte d'un message modifié, dans un groupe du même nom avec
+		# « (modifié) », était un titre 2 ; l'ancien Discord n'en fait pas un titre.
+		texte = Noeud(Role.GROUPING, "Texte du message", enfants=[_texte("Texte du message"),
+			Noeud(Role.STATICTEXT, "Modifié : date", enfants=[_texte("(modifié)")])])
+		message = Noeud(Role.LISTITEM, "", enfants=[Noeud(Role.GROUPING, "Auteur , Texte du message , 12:00",
+			focalisable=True, enfants=[texte])])
+		# Dans la partie principale (le salon), où la règle « texte au début d'une partie du même nom » joue.
+		salon = Noeud(Role.GROUPING, "Salon", enfants=[Noeud(Role.LIST, "Messages", enfants=[message]),
+			Noeud(Role.EDITABLETEXT, "Envoyer un message", focalisable=True)])
+		page = pagePhoenix.construirePage(Noeud(Role.WINDOW, "Discord", enfants=[Noeud(Role.GROUPING, "",
+			enfants=[salon])]))
+		roles = [f.champ.get("role") for f in page.fiches if f.champ]
+		self.assertIn(Role.ARTICLE, roles)
+		self.assertIn("main", [f.champ.get("landmark") for f in page.fiches if f.champ])
+		self.assertNotIn(Role.HEADING, roles)
+		self.assertIn("Texte du message", page.texte)
+
 	def test_chaque_champ_a_des_etats(self):
 		# NVDA+F7 fait states.copy() : un champ sans « states » le faisait planter (audit 1.3.4).
 		for fiche in self.page.fiches:

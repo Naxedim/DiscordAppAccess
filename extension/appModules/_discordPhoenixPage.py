@@ -379,6 +379,8 @@ class _Ecrivain:
 		self.compte = 0
 		self.region = None
 		self.dialogue = None
+		# Dans un message (article), à toute profondeur : aucune règle de titre de la page n'y vaut.
+		self.message = False
 		# Dans le titre d'une section qui se replie (Soundboard), « réduit » reste dit.
 		self.garderEtats = False
 		self.enTeteMessage = False
@@ -597,6 +599,7 @@ def _parcourir(ecrivain, noeud, profondeur=0, enLigne=False, etiquette=None):
 		ecrivain.pile.append(numero)
 	regionAvant = ecrivain.region
 	dialogueAvant = ecrivain.dialogue
+	messageAvant = ecrivain.message
 	if champ is not None and champ.get("role") == Role.DIALOG:
 		ecrivain.dialogue = noeud
 		ecrivain.region = {"type": "dialog", "enTete": False, "titreUn": False, "faits": set()}
@@ -608,7 +611,10 @@ def _parcourir(ecrivain, noeud, profondeur=0, enLigne=False, etiquette=None):
 	if champ is not None and champ.get("role") == Role.LIST and ecrivain.region is not None:
 		# Le titre d'une partie est avant ses listes : un texte dans une liste (un message) n'en est jamais un.
 		ecrivain.region["faits"].add("texte")
-	entete = _enteteDArticle(enfants) if champ is not None and champ.get("role") == Role.ARTICLE else None
+	dansUnMessage = champ is not None and champ.get("role") == Role.ARTICLE
+	if dansUnMessage:
+		ecrivain.message = True
+	entete = _enteteDArticle(enfants) if dansUnMessage else None
 	suite = None
 	if champ is not None and champ.get("role") == Role.ARTICLE:
 		# Le texte du message sans l'en-tête (auteur, heure) ni la ligne d'une commande d'application.
@@ -642,6 +648,11 @@ def _parcourir(ecrivain, noeud, profondeur=0, enLigne=False, etiquette=None):
 			rang += 1
 			continue
 		niveau = niveauDeTitre(ecrivain.region, noeud, enfants, rang, ecrivain.dialogue)
+		if ecrivain.message:
+			# Message modifié : Phoenix met son texte dans un groupe du même nom avec « (modifié) », que la règle
+			# « texte au début d'une partie du même nom » prenait pour un titre 2. L'ancien Discord n'en fait pas
+			# de titre (joueur, 16/12, Phoenix 2.0.101652). Restent les titres marqués par Phoenix (Markdown).
+			niveau = None
 		if niveau is None and enfant.niveau and enfant.role == Role.STATICTEXT:
 			niveau = enfant.niveau  # titre marqué par Phoenix lui-même, qu'aucune règle ne prend
 		if niveau is None and enfant.role == Role.STATICTEXT and enfant.nom and enfant.classe == CLASSE_TITRE:
@@ -657,6 +668,7 @@ def _parcourir(ecrivain, noeud, profondeur=0, enLigne=False, etiquette=None):
 		_ecrireLignes(ecrivain, suite[1])
 	ecrivain.region = regionAvant
 	ecrivain.dialogue = dialogueAvant
+	ecrivain.message = messageAvant
 	ecrivain.finLigne()
 	if champ is not None:
 		ecrivain.pile.pop()
