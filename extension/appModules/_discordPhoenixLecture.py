@@ -177,18 +177,25 @@ def requeteDeSonde():
 
 
 def signatureUIA(element):
-	"""La signature (reperes.signatureDesEnfants) des enfants d'un élément lu avec la requête de sonde."""
+	"""La signature (reperes.signatureDesEnfants) des enfants d'un élément lu avec la requête de sonde.
+
+	Seuls le nombre, le premier et le dernier enfant comptent : eux seuls sont lus (la sonde tourne deux fois
+	par seconde, la liste a souvent 50 messages ou plus)."""
 	try:
 		tableau = element.GetCachedChildren()
+		nombre = tableau.Length if tableau else 0
 	except Exception:
-		tableau = None
-	enfants = []
-	if tableau:
-		for rang in range(tableau.Length):
-			enfant = tableau.GetElement(rang)
-			rid = _valeur(enfant, UIA_RUNTIME_ID, tuple)
-			enfants.append((tuple(rid) if rid else None, _valeur(enfant, UIA_NAME, str) or ""))
-	return reperes.signatureDesEnfants(enfants)
+		nombre = 0
+	if not nombre:
+		return reperes.signatureDesEnfants([])
+
+	def lire(rang):
+		enfant = tableau.GetElement(rang)
+		rid = _valeur(enfant, UIA_RUNTIME_ID, tuple)
+		return (tuple(rid) if rid else None, _valeur(enfant, UIA_NAME, str) or "")
+
+	premier = lire(0)
+	return reperes.signatureDesBouts(nombre, premier, lire(nombre - 1) if nombre > 1 else premier)
 
 
 def ridDe(obj):

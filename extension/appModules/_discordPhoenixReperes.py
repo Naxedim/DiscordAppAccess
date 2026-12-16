@@ -219,7 +219,14 @@ def signatureDesEnfants(enfants):
 	anciens chargés en haut changent le premier ; Phoenix qui retire des messages change le nombre ou le premier."""
 	if not enfants:
 		return (0, None, None)
-	return (len(enfants), enfants[0][0], tuple(enfants[-1]))
+	return signatureDesBouts(len(enfants), enfants[0], enfants[-1])
+
+
+def signatureDesBouts(nombre, premier, dernier):
+	"""La même signature quand seuls le nombre, le premier et le dernier enfant ont été lus (sonde)."""
+	if not nombre:
+		return (0, None, None)
+	return (nombre, premier[0], tuple(dernier))
 
 
 def signature(noeud):

@@ -1378,6 +1378,40 @@ class RelectureLegere(unittest.TestCase):
 		)
 		self.assertEqual(reperes.signatureDesEnfants([]), (0, None, None))
 
+	def test_sonde_ne_lit_que_le_premier_et_le_dernier(self):
+		"""Même signature que la liste complète, mais seuls les deux bouts sont lus (50 messages ou plus)."""
+		lecture = importlib.import_module("appModules._discordPhoenixLecture")
+		lus = []
+
+		class Enfant:
+			def __init__(self, rang):
+				self.rang = rang
+
+			def GetCachedPropertyValueEx(self, propriete, ignorer):
+				lus.append(self.rang)
+				return [self.rang] if propriete == lecture.UIA_RUNTIME_ID else "message %d" % self.rang
+
+		class Tableau:
+			def __init__(self, nombre):
+				self.Length = nombre
+
+			def GetElement(self, rang):
+				return Enfant(rang)
+
+		class Element:
+			def __init__(self, nombre):
+				self.nombre = nombre
+
+			def GetCachedChildren(self):
+				return Tableau(self.nombre) if self.nombre is not None else None
+
+		complete = reperes.signatureDesEnfants([((rang,), "message %d" % rang) for rang in range(60)])
+		self.assertEqual(lecture.signatureUIA(Element(60)), complete)
+		self.assertEqual(sorted(set(lus)), [0, 59])
+		self.assertEqual(lecture.signatureUIA(Element(1)), reperes.signatureDesEnfants([((0,), "message 0")]))
+		self.assertEqual(lecture.signatureUIA(Element(0)), (0, None, None))
+		self.assertEqual(lecture.signatureUIA(Element(None)), (0, None, None))
+
 	def test_rien_de_relu_si_la_sonde_ne_voit_rien(self):
 		self.document._derniereLectureComplete = self.module.time.monotonic()
 		self.assertFalse(self.document._relireSiBesoin())
