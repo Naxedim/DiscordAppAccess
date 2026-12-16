@@ -66,6 +66,9 @@ TYPES_RAPIDES = {
 	"list": _role(Role.LIST),
 	"listItem": _role(Role.LISTITEM),
 	"article": _role(Role.ARTICLE),
+	# Virgule et Maj+virgule (début et fin du conteneur) : sans ce type, NVDA ne connaissait que les régions
+	# (audit 1.3.4). Comme dans une page web : liste, message, boîte, arborescence.
+	"container": _role(Role.LIST, Role.ARTICLE, Role.DIALOG, Role.TREEVIEW),
 	"graphic": _role(Role.GRAPHIC),
 	"separator": _role(Role.SEPARATOR),
 	"landmark": lambda fiche: fiche.champ is not None and bool(fiche.champ.get("landmark")),

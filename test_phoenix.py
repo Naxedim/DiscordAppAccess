@@ -499,6 +499,12 @@ class Page(unittest.TestCase):
 		with self.assertRaises(NotImplementedError):
 			reperes.fichesDuType(self.page, "table", "next", None)
 
+	def test_conteneur_autour_du_curseur(self):
+		# Audit 1.3.4 : virgule et Maj+virgule ne connaissaient que les régions.
+		decalage = self.page.texte.index("bonjour")
+		autour = reperes.fichesDuType(self.page, "container", "up", decalage)
+		self.assertEqual([f.champ["role"] for f in autour], [Role.ARTICLE, Role.LIST])
+
 	def test_element_focalisable_autour_du_curseur(self):
 		decalage = self.page.texte.index("bonjour")
 		autour = reperes.fichesDuType(self.page, "focusable", "up", decalage)
