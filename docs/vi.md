@@ -17,6 +17,14 @@ Các phím này chỉ hoạt động trong Discord. Có thể thay đổi trong 
 - Ctrl+6: mở máy chủ thứ 6, trên các bàn phím mà phím này cho ra "-" (AZERTY của Pháp).
 - NVDA+alt+m: quay lại tùy chọn menu cuối cùng (ứng dụng cũ).
 - NVDA+alt+r: lưu báo cáo về phần tử hiện tại.
+- NVDA+alt+n: bật hoặc tắt chế độ duyệt trong Discord.
+
+## Cài đặt
+
+Trong cài đặt NVDA, danh mục Discord App Access có hai tùy chọn:
+
+- Dùng chế độ duyệt trong Discord (mặc định bật). Khi tắt, add-on không tạo trang: bạn dùng khả năng truy cập bằng bàn phím của chính Discord (Tab, phím mũi tên, F6), và mọi phím của Discord đều đến được Discord, chẳng hạn Q, R hoặc E trên một tin nhắn. NVDA+alt+n cũng làm điều tương tự.
+- Kiểm tra bản cập nhật trên GitHub mỗi ngày một lần (không hiển thị khi add-on đến từ Add-on Store).
 
 ## Ứng dụng mới
 

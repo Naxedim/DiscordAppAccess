@@ -17,6 +17,14 @@ Aceste taste funcționează doar în Discord. Pot fi schimbate în Gesturi de in
 - Ctrl+6: deschide al 6-lea server, pe tastaturile la care această tastă dă „-” (AZERTY franțuzesc).
 - NVDA+alt+m: înapoi la ultima opțiune din meniu (aplicația veche).
 - NVDA+alt+r: salvează un raport despre elementul curent.
+- NVDA+alt+n: activează sau dezactivează modul de navigare în Discord.
+
+## Setări
+
+În setările NVDA, categoria Discord App Access are două opțiuni:
+
+- Folosește modul de navigare în Discord (activată implicit). Când este dezactivată, suplimentul nu creează nicio pagină: folosiți accesul propriu de la tastatură al Discord (Tab, săgeți, F6), iar toate tastele Discord ajung la Discord, de exemplu Q, R sau E pe un mesaj. NVDA+alt+n face același lucru.
+- Caută actualizări pe GitHub o dată pe zi (nu este afișată când suplimentul provine din Add-on Store).
 
 ## Aplicația nouă
 

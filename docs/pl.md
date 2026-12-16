@@ -17,6 +17,14 @@ Te klawisze działają tylko w Discordzie. Można je zmienić w oknie Zdarzenia 
 - Ctrl+6: otwórz 6. serwer na klawiaturach, na których ten klawisz daje „-” (francuski AZERTY).
 - NVDA+alt+m: powrót do ostatniej opcji menu (starsza aplikacja).
 - NVDA+alt+r: zapisz raport o bieżącym elemencie.
+- NVDA+alt+n: włącz lub wyłącz tryb przeglądania w Discordzie.
+
+## Ustawienia
+
+W ustawieniach NVDA kategoria Discord App Access ma dwie opcje:
+
+- Używaj trybu przeglądania w Discordzie (domyślnie włączone). Gdy jest wyłączone, dodatek nie tworzy strony: korzystasz z własnego dostępu z klawiatury w Discordzie (Tab, strzałki, F6), a wszystkie klawisze Discorda trafiają do niego, na przykład Q, R lub E na wiadomości. NVDA+alt+n robi to samo.
+- Sprawdzaj aktualizacje w serwisie GitHub raz dziennie (nie jest pokazywane, gdy dodatek pochodzi ze Sklepu z dodatkami).
 
 ## Nowa aplikacja
 

@@ -17,6 +17,14 @@ Tombol-tombol ini hanya berfungsi di Discord. Tombol dapat diubah di Input gestu
 - Ctrl+6: buka server ke-6, pada keyboard yang tombol ini menghasilkan "-" (AZERTY Prancis).
 - NVDA+alt+m: kembali ke opsi menu terakhir (aplikasi lama).
 - NVDA+alt+r: simpan laporan tentang elemen saat ini.
+- NVDA+alt+n: aktifkan atau nonaktifkan mode penelusuran di Discord.
+
+## Pengaturan
+
+Di pengaturan NVDA, kategori Discord App Access memiliki dua opsi:
+
+- Gunakan mode penelusuran di Discord (aktif secara default). Saat nonaktif, add-on tidak membuat halaman: Anda memakai akses keyboard bawaan Discord (Tab, tombol panah, F6), dan semua tombol Discord diteruskan ke Discord, seperti Q, R atau E pada sebuah pesan. NVDA+alt+n melakukan hal yang sama.
+- Periksa pembaruan di GitHub sekali sehari (tidak ditampilkan jika add-on berasal dari Add-on Store).
 
 ## Aplikasi baru
 

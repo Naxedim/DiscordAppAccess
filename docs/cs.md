@@ -17,6 +17,14 @@ Tyto klávesy fungují pouze v Discordu. Lze je změnit v NVDA v dialogu Vstupn�
 - Ctrl+6: otevře 6. server na klávesnicích, kde tato klávesa dává „-“ (francouzská AZERTY).
 - NVDA+alt+m: zpět na poslední položku nabídky (starší aplikace).
 - NVDA+alt+r: uloží hlášení o aktuálním prvku.
+- NVDA+alt+n: zapne nebo vypne režim prohlížení v Discordu.
+
+## Nastavení
+
+V nastavení NVDA má kategorie Discord App Access dvě volby:
+
+- Používat režim prohlížení v Discordu (ve výchozím stavu zapnuto). Když je vypnuto, doplněk nevytváří žádnou stránku: používáte vlastní přístup Discordu z klávesnice (Tab, šipky, F6) a všechny klávesy Discordu k němu dorazí, například Q, R nebo E na zprávě. NVDA+alt+n dělá totéž.
+- Jednou denně zkontrolovat aktualizace na GitHubu (nezobrazuje se, když doplněk pochází z Obchodu s doplňky).
 
 ## Nová aplikace
 

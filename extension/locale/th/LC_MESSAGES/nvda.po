@@ -133,6 +133,21 @@ msgstr "Discord: เปิดเมนูบริบทของรายกา
 msgid "Discord is not in the foreground, menu not opened"
 msgstr "Discord ไม่ได้อยู่ด้านหน้า ไม่ได้เปิดเมนู"
 
+msgid "Discord: turn browse mode on or off in Discord"
+msgstr "Discord: เปิดหรือปิดโหมดการเรียกดูใน Discord"
+
+msgid "Browse mode on in Discord"
+msgstr "โหมดการเรียกดูเปิดอยู่ใน Discord"
+
+msgid "Browse mode off in Discord, Discord keyboard navigation"
+msgstr "โหมดการเรียกดูปิดอยู่ใน Discord ใช้การนำทางด้วยแป้นพิมพ์ของ Discord"
+
+msgid "Use &browse mode in Discord"
+msgstr "ใช้โหมดการเรียกดูใน Discord(&B)"
+
+msgid "Check for &updates on GitHub once a day"
+msgstr "ตรวจสอบการอัปเดตบน GitHub วันละครั้ง(&U)"
+
 msgid "&Install now"
 msgstr "ติดตั้งทันที(&I)"
 

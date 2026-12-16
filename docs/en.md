@@ -17,6 +17,14 @@ These keys work only in Discord. They can be changed in NVDA's Input gestures, c
 - Ctrl+6: open the 6th server, on keyboards where this key gives "-" (French AZERTY).
 - NVDA+alt+m: back to the last menu option (older app).
 - NVDA+alt+r: save a report about the current element.
+- NVDA+alt+n: turn browse mode on or off in Discord.
+
+## Settings
+
+In NVDA's settings, the Discord App Access category has two options:
+
+- Use browse mode in Discord (on by default). When it is off, the add-on makes no page: you use Discord's own keyboard access (Tab, arrows, F6), and all of Discord's keys reach it, such as Q, R or E on a message. NVDA+alt+n does the same.
+- Check for updates on GitHub once a day (not shown when the add-on comes from the Add-on Store).
 
 ## New app
 

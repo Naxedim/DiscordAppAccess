@@ -133,6 +133,21 @@ msgstr "Discord: az aktuális elem helyi menüjének megnyitása"
 msgid "Discord is not in the foreground, menu not opened"
 msgstr "A Discord nincs az előtérben, a menü nem nyílt meg"
 
+msgid "Discord: turn browse mode on or off in Discord"
+msgstr "Discord: böngészési mód be- vagy kikapcsolása a Discordban"
+
+msgid "Browse mode on in Discord"
+msgstr "Böngészési mód bekapcsolva a Discordban"
+
+msgid "Browse mode off in Discord, Discord keyboard navigation"
+msgstr "Böngészési mód kikapcsolva a Discordban, a Discord billentyűzetes navigációja"
+
+msgid "Use &browse mode in Discord"
+msgstr "&Böngészési mód használata a Discordban"
+
+msgid "Check for &updates on GitHub once a day"
+msgstr "Naponta egyszer &frissítések keresése a GitHubon"
+
 msgid "&Install now"
 msgstr "&Telepítés most"
 

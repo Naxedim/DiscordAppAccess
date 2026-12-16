@@ -17,6 +17,14 @@ Estas teclas funcionam somente no Discord. Elas podem ser alteradas em Comandos 
 - Ctrl+6: abrir o 6º servidor, em teclados em que essa tecla dá "-" (AZERTY francês).
 - NVDA+alt+m: voltar à última opção do menu (aplicativo antigo).
 - NVDA+alt+r: salvar um relatório sobre o elemento atual.
+- NVDA+alt+n: ativar ou desativar o modo de navegação no Discord.
+
+## Configurações
+
+Nas configurações do NVDA, a categoria Discord App Access tem duas opções:
+
+- Usar o modo de navegação no Discord (ativada por padrão). Quando está desativada, o complemento não cria nenhuma página: você usa o acesso por teclado do próprio Discord (Tab, setas, F6), e todas as teclas do Discord chegam a ele, como Q, R ou E em uma mensagem. NVDA+alt+n faz o mesmo.
+- Verificar atualizações no GitHub uma vez por dia (não é mostrada quando o complemento vem da Add-on Store).
 
 ## Novo aplicativo
 

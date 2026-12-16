@@ -133,6 +133,21 @@ msgstr "Discord: avaa nykyisen kohteen pikavalikko"
 msgid "Discord is not in the foreground, menu not opened"
 msgstr "Discord ei ole etualalla, valikkoa ei avattu"
 
+msgid "Discord: turn browse mode on or off in Discord"
+msgstr "Discord: ota selaustila käyttöön tai pois käytöstä Discordissa"
+
+msgid "Browse mode on in Discord"
+msgstr "Selaustila käytössä Discordissa"
+
+msgid "Browse mode off in Discord, Discord keyboard navigation"
+msgstr "Selaustila pois käytöstä Discordissa, Discordin oma näppäimistöselaus"
+
+msgid "Use &browse mode in Discord"
+msgstr "Käytä &selaustilaa Discordissa"
+
+msgid "Check for &updates on GitHub once a day"
+msgstr "Tarkista &päivitykset GitHubista kerran päivässä"
+
 msgid "&Install now"
 msgstr "&Asenna nyt"
 

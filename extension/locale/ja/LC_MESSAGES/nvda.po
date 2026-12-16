@@ -133,6 +133,21 @@ msgstr "Discord: 現在の項目のコンテキストメニューを開く"
 msgid "Discord is not in the foreground, menu not opened"
 msgstr "Discord が前面にないため、メニューを開けませんでした"
 
+msgid "Discord: turn browse mode on or off in Discord"
+msgstr "Discord: Discord のブラウズモードのオン/オフを切り替える"
+
+msgid "Browse mode on in Discord"
+msgstr "Discord のブラウズモードオン"
+
+msgid "Browse mode off in Discord, Discord keyboard navigation"
+msgstr "Discord のブラウズモードオフ、Discord のキーボード操作"
+
+msgid "Use &browse mode in Discord"
+msgstr "Discord でブラウズモードを使う(&B)"
+
+msgid "Check for &updates on GitHub once a day"
+msgstr "1 日に 1 回 GitHub でアップデートを確認する(&U)"
+
 msgid "&Install now"
 msgstr "今すぐインストール(&I)"
 

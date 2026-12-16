@@ -17,6 +17,14 @@ Disse tastene fungerer bare i Discord. De kan endres i NVDAs Inndatagester, kate
 - Ctrl+6: åpne den sjette serveren, på tastaturer der denne tasten gir «-» (fransk AZERTY).
 - NVDA+alt+m: tilbake til det siste menyvalget (eldre program).
 - NVDA+alt+r: lagre en rapport om gjeldende element.
+- NVDA+alt+n: slå bla-modus på eller av i Discord.
+
+## Innstillinger
+
+I NVDA-innstillingene har kategorien Discord App Access to alternativer:
+
+- Bruk bla-modus i Discord (på som standard). Når den er av, lager ikke tillegget noen side: du bruker Discords egen tastaturtilgang (Tab, piltaster, F6), og alle Discords taster når fram til Discord, for eksempel Q, R eller E på en melding. NVDA+alt+n gjør det samme.
+- Se etter oppdateringer på GitHub én gang om dagen (vises ikke når tillegget kommer fra Add-on Store).
 
 ## Nytt program
 

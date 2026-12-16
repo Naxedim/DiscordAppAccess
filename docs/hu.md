@@ -17,6 +17,14 @@ Ezek a billentyűk csak a Discordban működnek. Az NVDA Input gestures párbesz
 - Ctrl+6: megnyitja a 6. szervert azokon a billentyűzeteken, ahol ez a billentyű "-" jelet ad (francia AZERTY).
 - NVDA+alt+m: vissza az utolsó menüponthoz (régebbi alkalmazás).
 - NVDA+alt+r: jelentés mentése az aktuális elemről.
+- NVDA+alt+n: a böngészési mód be- vagy kikapcsolása a Discordban.
+
+## Beállítások
+
+Az NVDA beállításaiban a Discord App Access kategóriának két beállítása van:
+
+- Böngésző mód használata a Discordban (alapértelmezés szerint be van kapcsolva). Kikapcsolt állapotban a kiegészítő nem hoz létre oldalt: a Discord saját billentyűzetes elérését használja (Tab, nyílbillentyűk, F6), és a Discord összes billentyűje eljut hozzá, például a Q, R vagy E egy üzenetnél. Az NVDA+alt+n ugyanezt teszi.
+- Frissítések keresése a GitHubon naponta egyszer (nem jelenik meg, ha a kiegészítő a Kiegészítőboltból származik).
 
 ## Új alkalmazás
 

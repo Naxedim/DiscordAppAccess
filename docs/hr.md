@@ -17,6 +17,14 @@ Ove tipke rade samo u Discordu. Mogu se promijeniti u NVDA-inim Input gestures, 
 - Ctrl+6: otvori 6. poslužitelj, na tipkovnicama na kojima ta tipka daje "-" (francuski AZERTY).
 - NVDA+alt+m: povratak na zadnju opciju izbornika (starija aplikacija).
 - NVDA+alt+r: spremi izvješće o trenutnom elementu.
+- NVDA+alt+n: uključi ili isključi način pregledavanja u Discordu.
+
+## Postavke
+
+U NVDA postavkama kategorija Discord App Access ima dvije opcije:
+
+- Koristi način pregledavanja u Discordu (prema zadanim postavkama uključeno). Kada je isključeno, dodatak ne stvara stranicu: koristite Discordov vlastiti pristup tipkovnicom (Tab, strelice, F6), a sve Discordove tipke stižu do njega, na primjer Q, R ili E na poruci. NVDA+alt+n radi isto.
+- Provjeri ažuriranja na GitHubu jednom dnevno (ne prikazuje se kada dodatak dolazi iz trgovine Add-on Store).
 
 ## Nova aplikacija
 

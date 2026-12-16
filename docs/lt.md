@@ -17,6 +17,14 @@ Leidžia naudotis abiem Discord darbalaukio programomis su NVDA: nauja programa 
 - Ctrl+6: atidaryti 6-ą serverį klaviatūrose, kuriose šis klavišas rašo „-“ (prancūziška AZERTY).
 - NVDA+alt+m: grįžti prie paskutinio meniu punkto (senesnė programa).
 - NVDA+alt+r: išsaugoti ataskaitą apie esamą elementą.
+- NVDA+alt+n: įjungti arba išjungti naršymo režimą Discord programoje.
+
+## Nustatymai
+
+NVDA nustatymuose kategorija Discord App Access turi dvi parinktis:
+
+- Naudoti naršymo režimą Discord programoje (pagal numatytuosius nustatymus įjungta). Kai išjungta, priedas nekuria puslapio: naudojatės paties Discord klaviatūros prieiga (Tab, rodyklės, F6), o visi Discord klavišai pasiekia Discord, pavyzdžiui, Q, R ar E ant žinutės. NVDA+alt+n daro tą patį.
+- Kartą per dieną tikrinti naujinimus GitHub (nerodoma, kai priedas gautas iš priedų parduotuvės Add-on Store).
 
 ## Nauja programa
 

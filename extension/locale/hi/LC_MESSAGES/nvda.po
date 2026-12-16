@@ -133,6 +133,21 @@ msgstr "Discord: वर्तमान तत्व का संदर्भ �
 msgid "Discord is not in the foreground, menu not opened"
 msgstr "Discord अग्रभूमि में नहीं है, मेनू नहीं खुला"
 
+msgid "Discord: turn browse mode on or off in Discord"
+msgstr "Discord: Discord में ब्राउज़ मोड चालू या बंद करें"
+
+msgid "Browse mode on in Discord"
+msgstr "Discord में ब्राउज़ मोड चालू"
+
+msgid "Browse mode off in Discord, Discord keyboard navigation"
+msgstr "Discord में ब्राउज़ मोड बंद, Discord का कीबोर्ड नेविगेशन"
+
+msgid "Use &browse mode in Discord"
+msgstr "Discord में ब्राउज़ मोड का उपयोग करें(&B)"
+
+msgid "Check for &updates on GitHub once a day"
+msgstr "दिन में एक बार GitHub पर अपडेट जाँचें(&U)"
+
 msgid "&Install now"
 msgstr "अभी स्थापित करें(&I)"
 

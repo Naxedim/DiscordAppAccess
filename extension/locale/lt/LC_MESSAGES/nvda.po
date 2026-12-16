@@ -133,6 +133,21 @@ msgstr "Discord: atidaryti dabartinio elemento kontekstinį meniu"
 msgid "Discord is not in the foreground, menu not opened"
 msgstr "Discord nėra pirmame plane, meniu neatidarytas"
 
+msgid "Discord: turn browse mode on or off in Discord"
+msgstr "Discord: įjungti arba išjungti naršymo režimą Discord programoje"
+
+msgid "Browse mode on in Discord"
+msgstr "Naršymo režimas įjungtas Discord programoje"
+
+msgid "Browse mode off in Discord, Discord keyboard navigation"
+msgstr "Naršymo režimas išjungtas Discord programoje, Discord naršymas klaviatūra"
+
+msgid "Use &browse mode in Discord"
+msgstr "Naudoti &naršymo režimą Discord programoje"
+
+msgid "Check for &updates on GitHub once a day"
+msgstr "Kartą per dieną &tikrinti naujinimus GitHub"
+
 msgid "&Install now"
 msgstr "Į&diegti dabar"
 

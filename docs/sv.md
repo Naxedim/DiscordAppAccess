@@ -17,6 +17,14 @@ Dessa tangenter fungerar bara i Discord. De kan ändras i NVDA:s Inmatningsgeste
 - Ctrl+6: öppna den sjätte servern, på tangentbord där den här tangenten ger "-" (franskt AZERTY).
 - NVDA+alt+m: tillbaka till det sista menyalternativet (äldre appen).
 - NVDA+alt+r: spara en rapport om det aktuella elementet.
+- NVDA+alt+n: slå på eller av läsläge i Discord.
+
+## Inställningar
+
+I NVDA:s inställningar har kategorin Discord App Access två alternativ:
+
+- Använd läsläge i Discord (på som standard). När det är av skapar tillägget ingen sida: du använder Discords egen tangentbordsåtkomst (Tab, piltangenter, F6), och alla Discords tangenter når Discord, till exempel Q, R eller E på ett meddelande. NVDA+alt+n gör detsamma.
+- Sök efter uppdateringar på GitHub en gång om dagen (visas inte när tillägget kommer från tilläggsbutiken Add-on Store).
 
 ## Nya appen
 

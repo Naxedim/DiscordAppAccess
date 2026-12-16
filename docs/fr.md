@@ -17,6 +17,14 @@ Ces touches ne marchent que dans Discord. Elles se changent dans les Gestes de c
 - Ctrl+6 : ouvrir le 6e serveur, sur les claviers où cette touche donne « - » (AZERTY).
 - NVDA+alt+m : revenir à la dernière option du menu (ancienne application).
 - NVDA+alt+r : enregistrer un rapport sur l'élément où l'on est.
+- NVDA+alt+n : activer ou désactiver le mode navigation dans Discord.
+
+## Paramètres
+
+Dans les paramètres de NVDA, la catégorie Discord App Access a deux options :
+
+- Utiliser le mode navigation dans Discord (activé par défaut). Désactivé, l'extension ne fait aucune page : on se sert de l'accessibilité propre à Discord (Tab, flèches, F6), et toutes les touches de Discord lui arrivent, comme Q, R ou E sur un message. NVDA+alt+n fait la même chose.
+- Chercher une mise à jour sur GitHub une fois par jour (absente quand l'extension vient de l'Add-on Store).
 
 ## Nouvelle application
 

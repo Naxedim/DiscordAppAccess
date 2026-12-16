@@ -17,6 +17,14 @@ Deze toetsen werken alleen in Discord. Ze kunnen worden gewijzigd in de Invoerha
 - Ctrl+6: open de 6e server, op toetsenborden waarop deze toets "-" geeft (Frans AZERTY).
 - NVDA+alt+m: terug naar de laatste menuoptie (oudere app).
 - NVDA+alt+r: sla een rapport over het huidige element op.
+- NVDA+alt+n: de bladermodus in Discord in- of uitschakelen.
+
+## Instellingen
+
+In de NVDA-instellingen heeft de categorie Discord App Access twee opties:
+
+- Bladermodus gebruiken in Discord (standaard ingeschakeld). Als deze is uitgeschakeld, maakt de add-on geen pagina: u gebruikt de eigen toetsenbordtoegang van Discord (Tab, pijltoetsen, F6) en alle toetsen van Discord komen bij Discord aan, zoals Q, R of E op een bericht. NVDA+alt+n doet hetzelfde.
+- Eén keer per dag op GitHub controleren op updates (niet zichtbaar als de add-on uit de Add-on Store komt).
 
 ## Nieuwe app
 

@@ -133,6 +133,21 @@ msgstr "Discord: Kontextmenü des aktuellen Elements öffnen"
 msgid "Discord is not in the foreground, menu not opened"
 msgstr "Discord ist nicht im Vordergrund, Menü nicht geöffnet"
 
+msgid "Discord: turn browse mode on or off in Discord"
+msgstr "Discord: Browse-Modus in Discord ein- oder ausschalten"
+
+msgid "Browse mode on in Discord"
+msgstr "Browse-Modus in Discord ein"
+
+msgid "Browse mode off in Discord, Discord keyboard navigation"
+msgstr "Browse-Modus in Discord aus, Tastaturnavigation von Discord"
+
+msgid "Use &browse mode in Discord"
+msgstr "&Browse-Modus in Discord verwenden"
+
+msgid "Check for &updates on GitHub once a day"
+msgstr "Einmal täglich auf &Updates auf GitHub prüfen"
+
 msgid "&Install now"
 msgstr "Jetzt &installieren"
 

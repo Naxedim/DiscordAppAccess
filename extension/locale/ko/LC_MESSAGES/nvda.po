@@ -133,6 +133,21 @@ msgstr "Discord: 현재 항목의 상황에 맞는 메뉴 열기"
 msgid "Discord is not in the foreground, menu not opened"
 msgstr "Discord가 맨 앞에 있지 않아 메뉴를 열지 않았습니다"
 
+msgid "Discord: turn browse mode on or off in Discord"
+msgstr "Discord: Discord에서 탐색 모드 켜기 또는 끄기"
+
+msgid "Browse mode on in Discord"
+msgstr "Discord 탐색 모드 켜짐"
+
+msgid "Browse mode off in Discord, Discord keyboard navigation"
+msgstr "Discord 탐색 모드 꺼짐, Discord 키보드 탐색"
+
+msgid "Use &browse mode in Discord"
+msgstr "Discord에서 탐색 모드 사용(&B)"
+
+msgid "Check for &updates on GitHub once a day"
+msgstr "하루에 한 번 GitHub에서 업데이트 확인(&U)"
+
 msgid "&Install now"
 msgstr "지금 설치(&I)"
 

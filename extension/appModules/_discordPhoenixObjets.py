@@ -12,6 +12,7 @@ from logHandler import log
 from NVDAObjects import NVDAObject
 
 from appModules._discordCommun import _lire, estPhoenix
+from appModules._discordReglages import modeNavigation
 
 addonHandler.initTranslation()
 
@@ -190,6 +191,10 @@ def documentPhoenixDuFocus():
 
 class RacinePhoenix(NVDAObject):
 	"""La fenêtre de Phoenix se lit comme une page web (mode navigation), comme l'ancien Discord."""
+
+	def _get_shouldCreateTreeInterceptor(self):
+		# Mode navigation désactivé dans les réglages de l'extension : pas de page, la navigation de Discord.
+		return modeNavigation()
 
 	def _get_treeInterceptorClass(self):
 		import importlib

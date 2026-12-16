@@ -133,6 +133,21 @@ msgstr "Discord: buka menu konteks elemen saat ini"
 msgid "Discord is not in the foreground, menu not opened"
 msgstr "Discord tidak di latar depan, menu tidak dibuka"
 
+msgid "Discord: turn browse mode on or off in Discord"
+msgstr "Discord: aktifkan atau nonaktifkan mode jelajah di Discord"
+
+msgid "Browse mode on in Discord"
+msgstr "Mode jelajah aktif di Discord"
+
+msgid "Browse mode off in Discord, Discord keyboard navigation"
+msgstr "Mode jelajah nonaktif di Discord, navigasi keyboard Discord"
+
+msgid "Use &browse mode in Discord"
+msgstr "Gunakan mode &jelajah di Discord"
+
+msgid "Check for &updates on GitHub once a day"
+msgstr "Periksa &pembaruan di GitHub sekali sehari"
+
 msgid "&Install now"
 msgstr "&Pasang sekarang"
 

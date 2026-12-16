@@ -17,6 +17,14 @@ Disse taster virker kun i Discord. De kan ændres i NVDA's Inputbevægelser, kat
 - Ctrl+6: åbn den 6. server, på tastaturer hvor denne tast giver "-" (fransk AZERTY).
 - NVDA+alt+m: tilbage til den sidste menuindstilling (ældre program).
 - NVDA+alt+r: gem en rapport om det aktuelle element.
+- NVDA+alt+n: slå gennemsynstilstand til eller fra i Discord.
+
+## Indstillinger
+
+I NVDA's indstillinger har kategorien Discord App Access to valgmuligheder:
+
+- Brug gennemsynstilstand i Discord (slået til som standard). Når den er slået fra, laver tilføjelsen ingen side: du bruger Discords egen tastaturadgang (Tab, piletaster, F6), og alle Discords taster når frem til Discord, for eksempel Q, R eller E på en besked. NVDA+alt+n gør det samme.
+- Søg efter opdateringer på GitHub én gang om dagen (vises ikke, når tilføjelsen kommer fra Add-on Store).
 
 ## Nyt program
 

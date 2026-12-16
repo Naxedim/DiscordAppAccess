@@ -133,6 +133,21 @@ msgstr "Discord: öppna snabbmenyn för det aktuella elementet"
 msgid "Discord is not in the foreground, menu not opened"
 msgstr "Discord är inte i förgrunden, menyn öppnades inte"
 
+msgid "Discord: turn browse mode on or off in Discord"
+msgstr "Discord: slå på eller av bläddringsläget i Discord"
+
+msgid "Browse mode on in Discord"
+msgstr "Bläddringsläge på i Discord"
+
+msgid "Browse mode off in Discord, Discord keyboard navigation"
+msgstr "Bläddringsläge av i Discord, Discords tangentbordsnavigering"
+
+msgid "Use &browse mode in Discord"
+msgstr "Använd &bläddringsläge i Discord"
+
+msgid "Check for &updates on GitHub once a day"
+msgstr "Sök efter &uppdateringar på GitHub en gång om dagen"
+
 msgid "&Install now"
 msgstr "&Installera nu"
 

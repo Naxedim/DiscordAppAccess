@@ -133,6 +133,21 @@ msgstr "Discord: отваря контекстното меню на текущ�
 msgid "Discord is not in the foreground, menu not opened"
 msgstr "Discord не е на преден план, менюто не е отворено"
 
+msgid "Discord: turn browse mode on or off in Discord"
+msgstr "Discord: включва или изключва режима на преглед в Discord"
+
+msgid "Browse mode on in Discord"
+msgstr "Режим на преглед включен в Discord"
+
+msgid "Browse mode off in Discord, Discord keyboard navigation"
+msgstr "Режим на преглед изключен в Discord, навигация с клавиатурата на Discord"
+
+msgid "Use &browse mode in Discord"
+msgstr "Използване на &режима на преглед в Discord"
+
+msgid "Check for &updates on GitHub once a day"
+msgstr "Проверка за &актуализации в GitHub веднъж дневно"
+
 msgid "&Install now"
 msgstr "&Инсталиране сега"
 

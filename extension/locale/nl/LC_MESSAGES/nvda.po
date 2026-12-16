@@ -133,6 +133,21 @@ msgstr "Discord: het contextmenu van het huidige element openen"
 msgid "Discord is not in the foreground, menu not opened"
 msgstr "Discord staat niet op de voorgrond, menu niet geopend"
 
+msgid "Discord: turn browse mode on or off in Discord"
+msgstr "Discord: bladermodus in Discord in- of uitschakelen"
+
+msgid "Browse mode on in Discord"
+msgstr "Bladermodus aan in Discord"
+
+msgid "Browse mode off in Discord, Discord keyboard navigation"
+msgstr "Bladermodus uit in Discord, toetsenbordnavigatie van Discord"
+
+msgid "Use &browse mode in Discord"
+msgstr "&Bladermodus gebruiken in Discord"
+
+msgid "Check for &updates on GitHub once a day"
+msgstr "Eén keer per dag op &updates controleren op GitHub"
+
 msgid "&Install now"
 msgstr "Nu &installeren"
 

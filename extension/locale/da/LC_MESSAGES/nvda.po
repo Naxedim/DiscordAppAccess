@@ -133,6 +133,21 @@ msgstr "Discord: åbn genvejsmenuen for det aktuelle element"
 msgid "Discord is not in the foreground, menu not opened"
 msgstr "Discord er ikke i forgrunden, menuen blev ikke åbnet"
 
+msgid "Discord: turn browse mode on or off in Discord"
+msgstr "Discord: slå gennemsynstilstand til eller fra i Discord"
+
+msgid "Browse mode on in Discord"
+msgstr "Gennemsynstilstand til i Discord"
+
+msgid "Browse mode off in Discord, Discord keyboard navigation"
+msgstr "Gennemsynstilstand fra i Discord, Discords tastaturnavigation"
+
+msgid "Use &browse mode in Discord"
+msgstr "Brug &gennemsynstilstand i Discord"
+
+msgid "Check for &updates on GitHub once a day"
+msgstr "Søg efter &opdateringer på GitHub én gang om dagen"
+
 msgid "&Install now"
 msgstr "&Installer nu"
 

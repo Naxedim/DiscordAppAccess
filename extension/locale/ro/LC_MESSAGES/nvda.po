@@ -133,6 +133,21 @@ msgstr "Discord: deschide meniul contextual al elementului curent"
 msgid "Discord is not in the foreground, menu not opened"
 msgstr "Discord nu este în prim-plan, meniul nu a fost deschis"
 
+msgid "Discord: turn browse mode on or off in Discord"
+msgstr "Discord: activează sau dezactivează modul de navigare în Discord"
+
+msgid "Browse mode on in Discord"
+msgstr "Mod de navigare activat în Discord"
+
+msgid "Browse mode off in Discord, Discord keyboard navigation"
+msgstr "Mod de navigare dezactivat în Discord, navigarea de la tastatură din Discord"
+
+msgid "Use &browse mode in Discord"
+msgstr "Folosește modul de &navigare în Discord"
+
+msgid "Check for &updates on GitHub once a day"
+msgstr "Caută &actualizări pe GitHub o dată pe zi"
+
 msgid "&Install now"
 msgstr "&Instalează acum"
 

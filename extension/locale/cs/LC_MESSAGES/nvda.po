@@ -133,6 +133,21 @@ msgstr "Discord: otevřít kontextovou nabídku aktuální položky"
 msgid "Discord is not in the foreground, menu not opened"
 msgstr "Discord není v popředí, nabídka nebyla otevřena"
 
+msgid "Discord: turn browse mode on or off in Discord"
+msgstr "Discord: zapnout nebo vypnout režim procházení v aplikaci Discord"
+
+msgid "Browse mode on in Discord"
+msgstr "Režim procházení zapnut v aplikaci Discord"
+
+msgid "Browse mode off in Discord, Discord keyboard navigation"
+msgstr "Režim procházení vypnut v aplikaci Discord, klávesová navigace aplikace Discord"
+
+msgid "Use &browse mode in Discord"
+msgstr "Používat &režim procházení v aplikaci Discord"
+
+msgid "Check for &updates on GitHub once a day"
+msgstr "Jednou denně hledat &aktualizace na GitHub"
+
 msgid "&Install now"
 msgstr "&Instalovat nyní"
 

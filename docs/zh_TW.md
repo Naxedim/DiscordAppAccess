@@ -17,6 +17,14 @@
 - Ctrl+6：在此鍵輸入「-」的鍵盤（法文 AZERTY）上，開啟第 6 個伺服器。
 - NVDA+alt+m：回到上一個功能表選項（舊應用程式）。
 - NVDA+alt+r：儲存關於目前元素的報告。
+- NVDA+alt+n：在 Discord 中開啟或關閉瀏覽模式。
+
+## 設定
+
+在 NVDA 設定中，Discord App Access 類別有兩個選項：
+
+- 在 Discord 中使用瀏覽模式（預設開啟）。關閉時，附加元件不產生頁面：您使用 Discord 本身的鍵盤操作（Tab、方向鍵、F6），Discord 的所有按鍵都會直接傳給 Discord，例如訊息上的 Q、R 或 E。NVDA+alt+n 的作用相同。
+- 每天在 GitHub 上檢查一次更新（附加元件來自附加元件商店時不顯示）。
 
 ## 新應用程式
 

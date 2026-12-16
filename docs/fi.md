@@ -17,6 +17,14 @@ Nämä näppäimet toimivat vain Discordissa. Niitä voi muuttaa NVDA:n Näppäi
 - Ctrl+6: avaa 6. palvelimen näppäimistöillä, joilla tämä näppäin antaa "-" (ranskalainen AZERTY).
 - NVDA+alt+m: takaisin viimeiseen valikon vaihtoehtoon (vanhempi sovellus).
 - NVDA+alt+r: tallentaa raportin nykyisestä kohteesta.
+- NVDA+alt+n: ottaa selaustilan käyttöön tai pois käytöstä Discordissa.
+
+## Asetukset
+
+NVDA:n asetuksissa Discord App Access -luokassa on kaksi vaihtoehtoa:
+
+- Käytä selaustilaa Discordissa (oletuksena päällä). Kun se on pois päältä, lisäosa ei luo sivua: käytät Discordin omaa näppäimistökäyttöä (Tab, nuolet, F6), ja kaikki Discordin näppäimet välittyvät sille, kuten Q, R tai E viestin kohdalla. NVDA+alt+n tekee saman.
+- Tarkista päivitykset GitHubista kerran päivässä (ei näy, kun lisäosa on peräisin Lisäosakaupasta).
 
 ## Uusi sovellus
 

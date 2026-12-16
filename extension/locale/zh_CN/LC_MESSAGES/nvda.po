@@ -133,6 +133,21 @@ msgstr "Discord：打开当前元素的上下文菜单"
 msgid "Discord is not in the foreground, menu not opened"
 msgstr "Discord 不在前台，未打开菜单"
 
+msgid "Discord: turn browse mode on or off in Discord"
+msgstr "Discord：开启或关闭 Discord 中的浏览模式"
+
+msgid "Browse mode on in Discord"
+msgstr "Discord 中的浏览模式已开启"
+
+msgid "Browse mode off in Discord, Discord keyboard navigation"
+msgstr "Discord 中的浏览模式已关闭，使用 Discord 键盘导航"
+
+msgid "Use &browse mode in Discord"
+msgstr "在 Discord 中使用浏览模式(&B)"
+
+msgid "Check for &updates on GitHub once a day"
+msgstr "每天在 GitHub 上检查一次更新(&U)"
+
 msgid "&Install now"
 msgstr "立即安装(&I)"
 

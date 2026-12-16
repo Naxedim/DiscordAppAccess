@@ -17,6 +17,14 @@ Diese Tasten funktionieren nur in Discord. Sie können in NVDAs Eingabegesten ge
 - Strg+6: den 6. Server öffnen, auf Tastaturen, bei denen diese Taste "-" ergibt (französisches AZERTY).
 - NVDA+alt+m: zurück zur letzten Menüoption (ältere App).
 - NVDA+alt+r: einen Bericht über das aktuelle Element speichern.
+- NVDA+alt+n: den Navigationsmodus in Discord ein- oder ausschalten.
+
+## Einstellungen
+
+In den NVDA-Einstellungen hat die Kategorie Discord App Access zwei Optionen:
+
+- Navigationsmodus in Discord verwenden (standardmäßig eingeschaltet). Wenn er ausgeschaltet ist, erstellt das Add-on keine Seite: Sie verwenden Discords eigene Tastaturbedienung (Tab, Pfeiltasten, F6), und alle Tasten von Discord kommen bei Discord an, zum Beispiel Q, R oder E bei einer Nachricht. NVDA+alt+n bewirkt dasselbe.
+- Einmal täglich auf GitHub nach Updates suchen (wird nicht angezeigt, wenn das Add-on aus dem Add-on-Store stammt).
 
 ## Neue App
 

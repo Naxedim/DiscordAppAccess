@@ -25,6 +25,7 @@ addonHandler.initTranslation()
 
 ancien = importlib.import_module("appModules._discordAncien")
 phoenix = importlib.import_module("appModules._discordPhoenix")
+reglages = importlib.import_module("appModules._discordReglages")
 
 # Nom de l'ancienne extension à part pour la nouvelle application, réunie dans celle-ci : son module est ignoré.
 EXTENSION_REUNIE = "discordPhoenixAccess"
@@ -85,6 +86,26 @@ def _baseDuModule():
 # Ordre : la partie de l'ancienne application passe d'abord (comme quand les deux extensions étaient à part),
 # puis celle de la nouvelle, puis le module d'une autre extension (Discord Message Hotkeys).
 class AppModule(ancien.PartieAncienne, phoenix.PartiePhoenix, _baseDuModule()):
+	@script(
+		# Translators: input gesture description.
+		description=_("Discord: turn browse mode on or off in Discord"),
+		category="Discord",
+		gesture="kb:NVDA+alt+n",
+	)
+	def script_modeNavigation(self, gesture):
+		# Demande du joueur (16/12) : sans mode navigation, toutes les touches de Discord lui arrivent (q, r, e...).
+		actif = not reglages.modeNavigation()
+		if actif:
+			# Translators: announced when browse mode is turned on in Discord.
+			ui.message(_("Browse mode on in Discord"))
+		else:
+			# Translators: announced when browse mode is turned off in Discord: Discord's own keys are used.
+			ui.message(_("Browse mode off in Discord, Discord keyboard navigation"))
+		try:
+			reglages.changerModeNavigation(actif)
+		except Exception:
+			log.error("discordAppAccess : mode navigation non changé", exc_info=True)
+
 	@script(
 		# Translators: input gesture description.
 		description=_("Discord: write a report about the current element and menu"),

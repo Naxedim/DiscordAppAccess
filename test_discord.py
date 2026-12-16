@@ -494,5 +494,49 @@ class Essais(unittest.TestCase):
 		self.assertLessEqual(len(ancien.arbre(menu)), ancien.ELEMENTS_MAX)
 
 
+class EssaisModeNavigation(unittest.TestCase):
+	"""Mode navigation activé ou désactivé dans Discord (panneau des réglages et NVDA+alt+n)."""
+
+	def setUp(self):
+		self.config = sys.modules["config"]
+		self.avant = self.config.conf
+		self.config.conf = {"discordAppAccess": {"browseMode": True}}
+		self.reglages = sys.modules["appModules._discordReglages"]
+		self.appliques = []
+		self.appliquer, self.reglages.appliquer = self.reglages.appliquer, lambda: self.appliques.append(1)
+		del dits[:]
+
+	def tearDown(self):
+		self.config.conf = self.avant
+		self.reglages.appliquer = self.appliquer
+
+	def test_actif_par_defaut_si_reglage_illisible(self):
+		self.config.conf = types.SimpleNamespace(spec={})
+		self.assertTrue(self.reglages.modeNavigation())
+
+	def test_touche_bascule_et_applique(self):
+		module = discord.AppModule()
+		module.script_modeNavigation(None)
+		self.assertFalse(self.config.conf["discordAppAccess"]["browseMode"])
+		self.assertEqual(dits, ["Mode navigation désactivé dans Discord, navigation au clavier de Discord"])
+		module.script_modeNavigation(None)
+		self.assertTrue(self.config.conf["discordAppAccess"]["browseMode"])
+		self.assertEqual(dits[-1], "Mode navigation activé dans Discord")
+		self.assertEqual(self.appliques, [1, 1])
+
+	def test_pas_de_page_dans_l_ancien_discord_si_desactive(self):
+		class Base:
+			shouldCreateTreeInterceptor = True
+
+		Document = type("Document", (ancien.DocumentDiscord, Base), {})
+		Document.shouldCreateTreeInterceptor = property(Document._get_shouldCreateTreeInterceptor)
+		self.assertTrue(Document().shouldCreateTreeInterceptor)
+		self.config.conf["discordAppAccess"]["browseMode"] = False
+		self.assertFalse(Document().shouldCreateTreeInterceptor)
+
+	def test_reglage_declare_sans_effacer_la_mise_a_jour(self):
+		self.assertEqual(set(self.avant.spec["discordAppAccess"]), {"autoCheck", "browseMode"})
+
+
 if __name__ == "__main__":
 	unittest.main()

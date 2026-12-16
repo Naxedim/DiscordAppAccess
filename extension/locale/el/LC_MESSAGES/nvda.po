@@ -133,6 +133,21 @@ msgstr "Discord: άνοιγμα του μενού περιβάλλοντος τ�
 msgid "Discord is not in the foreground, menu not opened"
 msgstr "Το Discord δεν βρίσκεται σε πρώτο πλάνο, το μενού δεν άνοιξε"
 
+msgid "Discord: turn browse mode on or off in Discord"
+msgstr "Discord: ενεργοποίηση ή απενεργοποίηση της λειτουργίας περιήγησης στο Discord"
+
+msgid "Browse mode on in Discord"
+msgstr "Λειτουργία περιήγησης ενεργή στο Discord"
+
+msgid "Browse mode off in Discord, Discord keyboard navigation"
+msgstr "Λειτουργία περιήγησης ανενεργή στο Discord, πλοήγηση με πληκτρολόγιο του Discord"
+
+msgid "Use &browse mode in Discord"
+msgstr "Χρήση &λειτουργίας περιήγησης στο Discord"
+
+msgid "Check for &updates on GitHub once a day"
+msgstr "Έλεγχος για &ενημερώσεις στο GitHub μία φορά την ημέρα"
+
 msgid "&Install now"
 msgstr "&Εγκατάσταση τώρα"
 

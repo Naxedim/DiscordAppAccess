@@ -43,9 +43,10 @@ SECTION = "discordAppAccess"
 # État de la recherche, dans un fichier à nous : nvda.ini n'est écrit qu'à la sortie de NVDA (et pas après un gel).
 FICHIER_ETAT = "discordAppAccess-update.json"
 
-config.conf.spec[SECTION] = {
-	"autoCheck": "boolean(default=True)",
-}
+# setdefault : le réglage du mode navigation (appModules/_discordReglages.py) est dans la même section.
+config.conf.spec.setdefault(SECTION, {})
+config.conf.spec[SECTION].setdefault("autoCheck", "boolean(default=True)")
+config.conf.spec[SECTION].setdefault("browseMode", "boolean(default=True)")
 
 # Réponses de la boîte de mise à jour.
 INSTALLER, DEMAIN, SEPT_JOURS = "installer", "demain", "septJours"
@@ -312,13 +313,60 @@ class BoiteFaiteMain:
 		self._auChoix(reponse)
 
 
+def panneauDesReglages(parStore):
+	"""Le panneau « Discord App Access » des paramètres de NVDA (demande du joueur, 16/12). Fait à la demande :
+	gui et wx ne sont pas là dans les essais. parStore : la case de la mise à jour automatique est cachée, le
+	Store s'en charge."""
+	import wx
+	from gui import guiHelper, settingsDialogs
+
+	class PanneauDiscordAppAccess(settingsDialogs.SettingsPanel):
+		# Nom de l'extension, pas traduit.
+		title = "Discord App Access"
+
+		def makeSettings(self, settingsSizer):
+			aide = guiHelper.BoxSizerHelper(self, sizer=settingsSizer)
+			# Translators: checkbox in the Discord App Access settings panel.
+			self.caseNavigation = aide.addItem(wx.CheckBox(self, label=_("Use &browse mode in Discord")))
+			self.caseNavigation.SetValue(config.conf[SECTION]["browseMode"])
+			self.caseMiseAJour = None
+			if not parStore:
+				self.caseMiseAJour = aide.addItem(wx.CheckBox(
+					# Translators: checkbox in the Discord App Access settings panel.
+					self, label=_("Check for &updates on GitHub once a day")))
+				self.caseMiseAJour.SetValue(config.conf[SECTION]["autoCheck"])
+
+		def onSave(self):
+			avant = config.conf[SECTION]["browseMode"]
+			config.conf[SECTION]["browseMode"] = self.caseNavigation.IsChecked()
+			if self.caseMiseAJour is not None:
+				config.conf[SECTION]["autoCheck"] = self.caseMiseAJour.IsChecked()
+			if avant != config.conf[SECTION]["browseMode"]:
+				try:
+					import importlib
+					importlib.import_module("appModules._discordReglages").appliquer()
+				except Exception:
+					log.error("discordAppAccess : mode navigation non appliqué", exc_info=True)
+
+	return PanneauDiscordAppAccess
+
+
 class GlobalPlugin(globalPluginHandler.GlobalPlugin):
+	_panneau = None
+
 	def __init__(self):
 		super().__init__()
 		self._enCours = False
 		self._boite = None
 		self._chemin = os.path.join(globalVars.appArgs.configPath, FICHIER_ETAT)
 		extension = _extension()
+		if not globalVars.appArgs.secure:
+			try:
+				from gui import settingsDialogs
+				self._panneau = panneauDesReglages(extension is not None and installeeParLeStore(extension.name))
+				settingsDialogs.NVDASettingsDialog.categoryClasses.append(self._panneau)
+			except Exception:
+				log.error("discordAppAccess : panneau des réglages non ajouté", exc_info=True)
 		if globalVars.appArgs.secure or extension is None:
 			log.info("discordAppAccess : pas de recherche de mise à jour (mode sécurisé ou extension introuvable)")
 			return
@@ -340,6 +388,13 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 		"""Extensions rechargées (NVDA+ctrl+F3) ou désactivées : plus de réveil, plus de boîte ni d'annonce de
 		cette instance (audit 1.3.4 : elle continuait de chercher chaque heure à côté de la nouvelle)."""
 		self._termine = True
+		if self._panneau is not None:
+			try:
+				from gui import settingsDialogs
+				settingsDialogs.NVDASettingsDialog.categoryClasses.remove(self._panneau)
+			except Exception:
+				log.debugWarning("discordAppAccess : panneau des réglages non retiré", exc_info=True)
+			self._panneau = None
 		try:
 			if self._minuteur is not None:
 				self._minuteur.Stop()

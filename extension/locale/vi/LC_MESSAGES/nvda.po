@@ -133,6 +133,21 @@ msgstr "Discord: mở menu ngữ cảnh của phần tử hiện tại"
 msgid "Discord is not in the foreground, menu not opened"
 msgstr "Discord không ở phía trước, chưa mở menu"
 
+msgid "Discord: turn browse mode on or off in Discord"
+msgstr "Discord: bật hoặc tắt chế độ duyệt trong Discord"
+
+msgid "Browse mode on in Discord"
+msgstr "Chế độ duyệt đã bật trong Discord"
+
+msgid "Browse mode off in Discord, Discord keyboard navigation"
+msgstr "Chế độ duyệt đã tắt trong Discord, điều hướng bằng bàn phím của Discord"
+
+msgid "Use &browse mode in Discord"
+msgstr "Dùng chế độ &duyệt trong Discord"
+
+msgid "Check for &updates on GitHub once a day"
+msgstr "Kiểm tra &cập nhật trên GitHub mỗi ngày một lần"
+
 msgid "&Install now"
 msgstr "&Cài đặt ngay"
 

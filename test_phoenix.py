@@ -41,6 +41,7 @@ _module("api", getFocusObject=lambda: None, getFocusAncestors=lambda: [])
 _module("appModuleHandler", AppModule=_Base)
 _module("globalVars", appArgs=types.SimpleNamespace(configPath=tempfile.gettempdir()))
 _module("globalPluginHandler", GlobalPlugin=_Base)
+_module("config", conf=types.SimpleNamespace(spec={}))
 _module("ui", message=lambda texte: None)
 _module("core", callLater=lambda delai, fonction, *args: None)
 _journal = types.SimpleNamespace(info=lambda *a, **k: None, warning=lambda *a, **k: None, error=lambda *a, **k: None,

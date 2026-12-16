@@ -17,6 +17,14 @@ Bu tuşlar yalnızca Discord'da çalışır. NVDA'nın Girdi hareketleri bölüm
 - Ctrl+6: bu tuşun "-" verdiği klavyelerde (Fransız AZERTY) 6. sunucuyu aç.
 - NVDA+alt+m: son menü seçeneğine dön (eski uygulama).
 - NVDA+alt+r: geçerli öğe hakkında bir rapor kaydet.
+- NVDA+alt+n: Discord'da göz atma kipini aç veya kapat.
+
+## Ayarlar
+
+NVDA ayarlarında Discord App Access kategorisinin iki seçeneği vardır:
+
+- Discord'da göz atma kipini kullan (varsayılan olarak açık). Kapalıyken eklenti sayfa oluşturmaz: Discord'un kendi klavye erişimini (Tab, oklar, F6) kullanırsınız ve Discord'un tüm tuşları ona ulaşır, örneğin bir mesajda Q, R veya E. NVDA+alt+n aynı şeyi yapar.
+- Güncellemeleri günde bir kez GitHub'da denetle (eklenti Eklenti Mağazası'ndan geldiyse gösterilmez).
 
 ## Yeni uygulama
 

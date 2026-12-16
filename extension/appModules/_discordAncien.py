@@ -21,6 +21,7 @@ from NVDAObjects import NVDAObject
 from scriptHandler import script
 
 from appModules._discordCommun import _lire, masquer, masquerIA2, tracer
+from appModules._discordReglages import modeNavigation
 
 addonHandler.initTranslation()
 
@@ -269,6 +270,10 @@ def tamponDiscord(base):
 
 
 class DocumentDiscord(NVDAObject):
+	def _get_shouldCreateTreeInterceptor(self):
+		# Mode navigation désactivé dans les réglages de l'extension : la navigation au clavier de Discord seule.
+		return modeNavigation() and super().shouldCreateTreeInterceptor
+
 	def _get_treeInterceptorClass(self):
 		base = super().treeInterceptorClass
 		if not getattr(base, "TextInfo", None):

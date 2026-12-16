@@ -133,6 +133,21 @@ msgstr "Discord: geçerli öğenin bağlam menüsünü aç"
 msgid "Discord is not in the foreground, menu not opened"
 msgstr "Discord ön planda değil, menü açılmadı"
 
+msgid "Discord: turn browse mode on or off in Discord"
+msgstr "Discord: Discord'da tarama kipini aç veya kapat"
+
+msgid "Browse mode on in Discord"
+msgstr "Discord'da tarama kipi açık"
+
+msgid "Browse mode off in Discord, Discord keyboard navigation"
+msgstr "Discord'da tarama kipi kapalı, Discord klavye gezinmesi"
+
+msgid "Use &browse mode in Discord"
+msgstr "Discord'da &tarama kipini kullan"
+
+msgid "Check for &updates on GitHub once a day"
+msgstr "Günde bir kez GitHub'da &güncellemeleri denetle"
+
 msgid "&Install now"
 msgstr "Şimdi y&ükle"
 
