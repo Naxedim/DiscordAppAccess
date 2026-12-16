@@ -1372,6 +1372,39 @@ class RelectureLegere(unittest.TestCase):
 		self.document._relireSiBesoin(avant)
 		self.assertEqual(self.relectures, ["filet", "filet"])
 
+	def test_minuteur_espace_hors_de_discord_et_reveille_au_retour(self):
+		"""Hors de Discord, rien n'est lu : réveil toutes les 5 s au lieu de 0,5 s (joueur, 16/12)."""
+		wx, api = self.surveillance.wx, self.surveillance.api
+		anciens = (getattr(wx, "CallLater", None), api.getFocusObject)
+		delais = []
+
+		class Minuteur:
+			def __init__(self, delai, fonction):
+				delais.append(delai)
+				self.arrete = False
+
+			def Stop(self):
+				self.arrete = True
+
+		wx.CallLater = Minuteur
+		self.document.rootNVDAObject = types.SimpleNamespace(windowHandle=1)
+		try:
+			api.getFocusObject = lambda: types.SimpleNamespace(windowHandle=2)
+			self.document._programmer()
+			premier = self.document._minuteur
+			self.assertEqual(delais, [self.surveillance.DELAI_HORS_DISCORD])
+			self.document.reveiller()
+			self.assertTrue(premier.arrete)
+			self.assertEqual(delais[-1], self.surveillance.DELAI_RETOUR)
+			# Dans Discord, rythme normal, et le réveil ne fait rien.
+			api.getFocusObject = lambda: types.SimpleNamespace(windowHandle=1)
+			self.document._programmer()
+			self.assertEqual(delais[-1], self.surveillance.DELAI_RELECTURE)
+			self.document.reveiller()
+			self.assertEqual(len(delais), 3)
+		finally:
+			wx.CallLater, api.getFocusObject = anciens
+
 	def test_bilan_au_journal(self):
 		lecture = importlib.import_module("appModules._discordPhoenixLecture")
 		self.document._lectures = None

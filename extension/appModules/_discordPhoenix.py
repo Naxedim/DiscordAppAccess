@@ -119,6 +119,10 @@ class PartiePhoenix(appModuleHandler.AppModule):
 			nextHandler()
 		if estPhoenix(obj):
 			self._nomDuFocus = (obj, _lire(obj, "name") or "")
+			# Retour dans Discord : la page se remet à suivre la fenêtre sans attendre (voir Surveillance).
+			reveiller = getattr(_lire(obj, "treeInterceptor"), "reveiller", None)
+			if reveiller is not None:
+				reveiller()
 		if estPhoenix(obj) and _lire(obj, "role") == Role.POPUPMENU:
 			core.callLater(DELAI_PREMIERE_OPTION, premiereOptionDuMenu, obj)
 

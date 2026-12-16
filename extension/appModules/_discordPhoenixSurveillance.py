@@ -27,6 +27,10 @@ from ._discordPhoenixLecture import Bilan, noeudDe, requeteDeCache, requeteDeSon
 addonHandler.initTranslation()
 
 DELAI_RELECTURE = 500
+# Focus hors de Discord : réveil espacé (seulement pour vérifier où est le focus) ; au retour, réveil après
+# DELAI_RETOUR ms.
+DELAI_HORS_DISCORD = 5000
+DELAI_RETOUR = 50
 # Relecture légère (demande du joueur, 16/12 : « plus fiable et beaucoup plus optimisé ») : Phoenix ne signale
 # aucun ajout ni retrait d'élément (écoute UIA de 60 s pendant l'activité : aucun StructureChanged), seulement des
 # changements de nom. Toutes les DELAI_RELECTURE ms, une sonde ne lit que les enfants de la fenêtre et de la liste
@@ -223,10 +227,28 @@ class Surveillance:
 		return change
 
 	def _programmer(self):
+		"""Prochain réveil : toutes les DELAI_RELECTURE ms dans Discord, DELAI_HORS_DISCORD ms ailleurs (rien n'y
+		est lu ; demande du joueur, 16/12). Le retour dans Discord réveille tout de suite (reveiller)."""
 		try:
-			self._minuteur = wx.CallLater(DELAI_RELECTURE, self._tic)
+			dedans = api.getFocusObject() in self
+		except Exception:
+			dedans = True
+		self._horsDiscord = not dedans
+		try:
+			self._minuteur = wx.CallLater(DELAI_RELECTURE if dedans else DELAI_HORS_DISCORD, self._tic)
 		except Exception:
 			log.debugWarning("discordAppAccess : minuteur impossible", exc_info=True)
+
+	def reveiller(self):
+		"""Le focus revient dans Discord : réveil sans attendre la fin du long délai d'hors Discord."""
+		if not getattr(self, "_horsDiscord", False) or self._minuteur is None:
+			return
+		self._horsDiscord = False
+		try:
+			self._minuteur.Stop()
+			self._minuteur = wx.CallLater(DELAI_RETOUR, self._tic)
+		except Exception:
+			log.debugWarning("discordAppAccess : réveil impossible", exc_info=True)
 
 	def _tic(self):
 		self._minuteur = None
