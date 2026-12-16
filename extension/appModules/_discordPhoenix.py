@@ -256,11 +256,17 @@ class PartiePhoenix(appModuleHandler.AppModule):
 			# Translators: the voice connection ping could not be read.
 			ui.message(_("Ping unavailable"))
 
-	@script(gesture="kb:control+6")
+	@script(
+		# Translators: input help for Ctrl+6, which opens the sixth server in the new Discord app.
+		description=_("Discord: open the sixth server"),
+		category="Discord",
+		gesture="kb:control+6",
+	)
 	def script_sixiemeServeur(self, gesture):
-		"""Ctrl+6 : sur un clavier où cette touche donne « - » (AZERTY), Phoenix ne fait rien (essai du 15/12, touche
-		envoyée sans NVDA : Ctrl+5 et Ctrl+7 changent de serveur, pas Ctrl+6). L'extension ouvre alors elle-même le
-		6e élément de la liste des serveurs, comme Phoenix pour les autres chiffres."""
+		# Ctrl+6 : sur un clavier où cette touche donne « - » (AZERTY), Phoenix ne fait rien (essai du 15/12, touche
+		# envoyée sans NVDA : Ctrl+5 et Ctrl+7 changent de serveur, pas Ctrl+6). L'extension ouvre alors elle-même le
+		# 6e élément de la liste des serveurs, comme Phoenix pour les autres chiffres.
+		# Commentaire et pas docstring : NVDA montrerait une docstring dans l'aide de saisie (audit 1.3.4).
 		focus = api.getFocusObject()
 		touche = caractereDeLaTouche(0x36)
 		if not estPhoenix(focus) or touche != "-":
@@ -277,9 +283,14 @@ class PartiePhoenix(appModuleHandler.AppModule):
 		if rang is None:
 			gesture.send()
 
-	@script(gestures=["kb:control+shift+m", "kb:control+shift+d"])
+	@script(
+		# Translators: input help for the Discord shortcuts that mute the microphone or the sound.
+		description=_("Discord: mute or deafen, then report the new state"),
+		category="Discord",
+		gestures=["kb:control+shift+m", "kb:control+shift+d"],
+	)
 	def script_basculeDiscord(self, gesture):
-		"""Raccourcis de Discord pour couper le micro et le son : la touche passe, puis NVDA dit ce qui a changé."""
+		# Raccourcis de Discord pour couper le micro et le son : la touche passe, puis NVDA dit ce qui a changé.
 		document = documentPhoenixDuFocus()
 		if document is None:
 			gesture.send()
@@ -306,11 +317,16 @@ class PartiePhoenix(appModuleHandler.AppModule):
 			# Translators: a Discord switch (microphone, sound) changed; {name} is its label.
 			ui.message((_("{name}, on") if active else _("{name}, off")).format(name=texte))
 
-	@script(gestures=["kb:applications", "kb:shift+f10"])
+	@script(
+		# Translators: input help for the Applications key in the new Discord app.
+		description=_("Discord: open the context menu of the current element"),
+		category="Discord",
+		gestures=["kb:applications", "kb:shift+f10"],
+	)
 	def script_menuContextuel(self, gesture):
-		"""Phoenix ouvre le menu de l'élément sous la souris, pas celui du focus (vu le 14/12 : la touche donnait
-		le menu du profil). Comme dans la page web, le menu doit être celui de l'élément en cours : le focus
-		y va, puis un clic droit en son milieu."""
+		# Phoenix ouvre le menu de l'élément sous la souris, pas celui du focus (vu le 14/12 : la touche donnait
+		# le menu du profil). Comme dans la page web, le menu doit être celui de l'élément en cours : le focus
+		# y va, puis un clic droit en son milieu.
 		focus = api.getFocusObject()
 		if not estPhoenix(focus):
 			# Ancien Discord (Chromium) : ce que fait le mode navigation de NVDA (script_passThrough), sinon le
