@@ -7,6 +7,7 @@ focus déplacé par Phoenix. Actions (classe mêlée au document) et les fonctio
 
 import time
 
+import addonHandler
 import api
 import controlTypes
 import core
@@ -14,6 +15,8 @@ from logHandler import log
 
 from . import _discordPhoenixReperes as reperes
 from ._discordCommun import repond
+
+addonHandler.initTranslation()
 
 Role = controlTypes.Role
 
@@ -23,6 +26,8 @@ Role = controlTypes.Role
 # mettent pas non plus.
 ROLES_VALIDES_PAR_ENTREE = {Role.TREEVIEWITEM}
 DELAI_ENTREE = 100
+# Focus encore dans une zone d'écriture au moment d'envoyer Entrée ou Échap : nouvel essai, autant de fois.
+ESSAIS_FOCUS = 3
 # Entrée qui ouvre une fenêtre : Phoenix la montre en 200 ms environ (essai du 15/12) ; vérifiée 6 fois.
 DELAI_FENETRE = 150
 ESSAIS_FENETRE = 6
@@ -69,6 +74,24 @@ def _fenetresUIA(obj):
 		client.CreatePropertyCondition(UIAHandler.UIA_ControlTypePropertyId, UIAHandler.UIA_WindowControlTypeId),
 	)
 	return [trouves.GetElement(i) for i in range(trouves.Length if trouves else 0)]
+
+
+def autreZoneDEcritureFocalisee(cible):
+	"""La zone d'édition de Phoenix qui a le focus si ce n'est pas la cible (objet NVDA de Phoenix) : une touche
+	envoyée maintenant y arriverait (Entrée enverrait le brouillon). Sinon, ou illisible : None."""
+	try:
+		import UIAHandler
+		client = UIAHandler.handler.clientObject
+		focus = client.GetFocusedElement()
+		if not focus or focus.CurrentControlType != UIAHandler.UIA_EditControlTypeId:
+			return None
+		element = getattr(cible, "UIAElement", None)
+		if element is not None and client.CompareElements(focus, element):
+			return None
+		return focus
+	except Exception:
+		log.debugWarning("discordAppAccess : focus de Discord illisible", exc_info=True)
+		return None
 
 
 def fenetresOuvertes(obj):
@@ -200,7 +223,7 @@ class Actions:
 			# Comme en mode formulaire : le focus sur le bouton, puis Entrée pour Discord.
 			log.info("discordAppAccess : bouton qui s'ouvre, focus puis Entrée")
 			obj.setFocus()
-			core.callLater(DELAI_ENTREE, self._envoyerEntree)
+			core.callLater(DELAI_ENTREE, self._envoyerEntree, obj)
 			return
 		if element is None:
 			avant = fenetresOuvertes(obj)
@@ -210,7 +233,7 @@ class Actions:
 			return
 		self._sansFormulaireJusqua = time.monotonic() + DUREE_SANS_FORMULAIRE
 		element.setFocus()
-		core.callLater(DELAI_ENTREE, self._envoyerEntree)
+		core.callLater(DELAI_ENTREE, self._envoyerEntree, element)
 
 	def event_gainFocus(self, obj, nextHandler):
 		"""En mode navigation, Phoenix déplace parfois le focus d'un serveur au voisin, un peu après une flèche
@@ -267,7 +290,7 @@ class Actions:
 			cible.setFocus()
 		except Exception:
 			log.debugWarning("discordAppAccess : focus impossible avant Échap", exc_info=True)
-		core.callLater(DELAI_ENTREE, gesture.send)
+		core.callLater(DELAI_ENTREE, self._envoyerQuandLeFocusEstPret, gesture.send, cible, 0, True)
 
 	def _dansLaZoneDEcriture(self):
 		try:
@@ -280,9 +303,41 @@ class Actions:
 			log.debugWarning("discordAppAccess : zone d'écriture non vérifiée", exc_info=True)
 			return False
 
-	def _envoyerEntree(self):
+	def _envoyerEntree(self, cible=None):
 		import keyboardHandler
+
+		def envoyer():
+			try:
+				keyboardHandler.KeyboardInputGesture.fromName("enter").send()
+			except Exception:
+				log.debugWarning("discordAppAccess : Entrée non envoyée", exc_info=True)
+		self._envoyerQuandLeFocusEstPret(envoyer, cible)
+
+	def _elementDansUneBoite(self, element):
 		try:
-			keyboardHandler.KeyboardInputGesture.fromName("enter").send()
+			fiche = self._page.parRid.get(tuple(element.GetRuntimeId()))
+			return fiche is not None and reperes.dansUneBoite(self._page, fiche.debut)
 		except Exception:
-			log.debugWarning("discordAppAccess : Entrée non envoyée", exc_info=True)
+			log.debugWarning("discordAppAccess : place du focus illisible", exc_info=True)
+			return False
+
+	def _envoyerQuandLeFocusEstPret(self, envoyer, cible, essai=0, dansUneBoiteOk=False):
+		"""Envoie la touche (Entrée, Échap) une fois le focus demandé à Phoenix arrivé. Audit 1.3.4 : la touche
+		partait 100 ms après, sans vérifier ; si Phoenix n'avait pas encore bougé le focus et qu'il était resté
+		dans une zone d'écriture, Entrée envoyait le brouillon dans le salon. Discord figé : rien n'est envoyé."""
+		fenetre = getattr(getattr(self, "rootNVDAObject", None), "windowHandle", None)
+		if not repond(fenetre):
+			log.info("discordAppAccess : Discord ne répond pas, touche non envoyée")
+			return
+		zone = autreZoneDEcritureFocalisee(cible)
+		if zone is None or (dansUneBoiteOk and self._elementDansUneBoite(zone)):
+			# Échap : une zone de recherche dans la boîte à fermer ne gêne pas (Phoenix y met parfois le focus).
+			envoyer()
+			return
+		if essai < ESSAIS_FOCUS:
+			core.callLater(DELAI_ENTREE, self._envoyerQuandLeFocusEstPret, envoyer, cible, essai + 1, dansUneBoiteOk)
+			return
+		log.info("discordAppAccess : focus resté dans une zone d'écriture, touche non envoyée")
+		import ui
+		# Translators: Enter or Escape was not sent to Discord, because the focus stayed in a text field.
+		ui.message(_("Focus still in a text field, key not sent"))

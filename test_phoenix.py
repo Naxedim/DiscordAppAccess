@@ -1286,6 +1286,33 @@ class EntreeSurUnServeur(unittest.TestCase):
 		focus = sys.modules["controlTypes"].OutputReason.FOCUS
 		self.assertFalse(self.document.shouldPassThrough(self.serveur, focus))
 
+	def test_entree_jamais_dans_la_zone_d_ecriture(self):
+		# Audit 1.3.4 : focus resté dans la zone d'écriture (brouillon) : Entrée n'est pas envoyée, après
+		# quelques essais, et le joueur l'entend. Échap : une zone de recherche dans la boîte ne gêne pas.
+		actions = sys.modules["appModules._discordPhoenixActions"]
+		anciens = actions.autreZoneDEcritureFocalisee, actions.repond
+		dits = []
+		ancienMessage = sys.modules["ui"].message
+		sys.modules["ui"].message = dits.append
+		actions.repond = lambda fenetre: True
+		try:
+			actions.autreZoneDEcritureFocalisee = lambda cible: "zone"
+			texte = types.SimpleNamespace(role=Role.STATICTEXT, parent=self.serveur)
+			self.document._activateNVDAObject(texte)
+			self.assertEqual(self.envois, [])
+			self.assertEqual(dits, ["Focus still in a text field, key not sent"])
+			envoyes = []
+			self.document._elementDansUneBoite = lambda element: True
+			self.document._envoyerQuandLeFocusEstPret(lambda: envoyes.append("échap"), None, 0, True)
+			self.assertEqual(envoyes, ["échap"])
+			# Focus arrivé : Entrée part.
+			actions.autreZoneDEcritureFocalisee = lambda cible: None
+			self.document._activateNVDAObject(texte)
+			self.assertEqual(self.envois, ["enter"])
+		finally:
+			actions.autreZoneDEcritureFocalisee, actions.repond = anciens
+			sys.modules["ui"].message = ancienMessage
+
 	def test_haut_des_messages_fait_defiler_une_fois(self):
 		defiles = []
 		self.document._page = pagePhoenix.construirePage(_fenetre())
