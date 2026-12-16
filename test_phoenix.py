@@ -1617,6 +1617,16 @@ class RelectureLegere(unittest.TestCase):
 		self.sonde = False
 		self.document._sondeVoitUnChangement = lambda: self.sonde
 
+	def test_changement_d_etat_seul_vu(self):
+		# Audit 1.3.4 : micro coupé, même texte, l'afficheur braille gardait l'ancien état.
+		def page(etats):
+			return pagePhoenix.construirePage(Noeud(Role.WINDOW, "Discord", enfants=[
+				Noeud(Role.SWITCH, "Rendre muet", focalisable=True, etats=etats)]))
+		avant, apres = page(set()), page({State.ON})
+		self.assertEqual(avant.texte, apres.texte)
+		self.assertNotEqual(self.surveillance._etats(avant), self.surveillance._etats(apres))
+		self.assertEqual(self.surveillance._etats(avant), self.surveillance._etats(page(set())))
+
 	def test_liste_des_messages_trouvee_dans_l_arbre(self):
 		liste = Noeud(Role.LIST, "Messages", enfants=[_message((1,), "Auteur, bonjour")])
 		racine = Noeud(Role.WINDOW, enfants=[Noeud(Role.LIST, "Serveurs", enfants=[Noeud(Role.LISTITEM, "Serveur")]),

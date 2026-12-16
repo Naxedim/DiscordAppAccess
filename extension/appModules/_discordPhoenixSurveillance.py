@@ -59,6 +59,11 @@ DELAI_DISCORD_FIGE = 2000
 ECHECS_SONDE_MAX = 3
 
 
+def _etats(page):
+	"""Les états de chaque champ de la page, dans l'ordre : pour voir un changement d'état sans changement de texte."""
+	return [frozenset(fiche.champ.get("states", ())) for fiche in page.fiches if fiche.champ is not None]
+
+
 class Surveillance:
 	"""Garde la page (self._page) à jour avec la fenêtre de Phoenix, sans perdre la place du curseur."""
 
@@ -300,10 +305,18 @@ class Surveillance:
 		change = page.texte != self._page.texte
 		if change:
 			self._mesurerChargement(page)
+		etatsChanges = not change and _etats(page) != _etats(self._page)
 		self._page = page
 		self._objets = {}
 		if not change:
 			# Même texte : la sélection (maj+flèches, comme dans une page web) reste telle quelle.
+			if etatsChanges:
+				# Seul un état a changé (micro coupé, section repliée) : l'afficheur braille le montre tout de
+				# suite (audit 1.3.4). Rendu faux quand même : pour les appelants, la page n'a pas bougé.
+				try:
+					braille.handler.handleUpdate(self)
+				except Exception:
+					log.debugWarning("discordAppAccess : braille non mis à jour", exc_info=True)
 			return False
 		nouveauDebut = self._retrouver(page, ancre, debut)
 		if fin == debut:
