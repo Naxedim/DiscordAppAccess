@@ -349,7 +349,7 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 		boite = self._boite
 		if boite is not None:
 			try:
-				# Comme Échap : « Demain », rien n'est changé.
+				# Comme Échap ; _repondre voit _termine et ne note aucun report.
 				boite.choisir(DEMAIN) if isinstance(boite, BoiteFaiteMain) else boite.Close()
 			except Exception:
 				log.debugWarning("discordAppAccess : boîte de mise à jour non fermée", exc_info=True)
@@ -470,6 +470,11 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 		self._boite = None
 		self._hwndBoite = None
 		self._question = None
+		if self._termine:
+			# Boîte fermée par terminate, pas par le joueur : aucun report noté (relecture du 16/12 : Close()
+			# passait par « Demain » et reportait la question d'un jour).
+			log.info("discordAppAccess : boîte de mise à jour %s fermée avec l'extension" % version)
+			return
 		log.info("discordAppAccess : réponse à la mise à jour %s : %s" % (version, reponse))
 		report = apresLaReponse(reponse, time.time())
 		if report is not None:

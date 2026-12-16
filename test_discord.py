@@ -378,6 +378,11 @@ class Essais(unittest.TestCase):
 		extension._boite = None
 		extension._proposer("v9.0.0", "1.0.0", "adresse")
 		self.assertIsNone(extension._boite)
+		# La boîte fermée avec l'extension ne reporte pas la question (relecture du 16/12).
+		notes = []
+		extension._noter = lambda cle, valeur: notes.append(cle)
+		extension._repondre(maj.DEMAIN, "9.0.0", "adresse")
+		self.assertEqual(notes, [])
 
 	def test_installation_par_nvda_lui_meme(self):
 		# Audit 1.3.4 : installation par NVDA (pas l'association de fichiers de Windows), échec dit.
