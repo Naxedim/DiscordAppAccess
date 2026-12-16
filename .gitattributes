@@ -1,0 +1,7 @@
+# Fins de ligne : LF dans le dépôt, quelle que soit la machine (audit 1.3.4).
+* text=auto
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.mo binary
+*.nvda-addon binary
+*.wav binary
