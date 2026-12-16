@@ -106,8 +106,15 @@ class Surveillance:
 		"""Changement de salon : relire tout de suite (la touche lit déjà le nouveau salon), puis une fois un peu
 		après, Phoenix remplissant les messages après le titre."""
 		self._remonte = False
+		debut = time.monotonic()
 		if self._relire():
 			braille.handler.handleUpdate(self)
+		# Mesure (joueur, 16/12 : latence au changement de certains serveurs) : à comparer avec les blocages de
+		# Discord (comparer_blocages.py). Aucun nom : seulement des durées et un nombre.
+		log.info("discordAppAccess : changement de salon vu %d ms après la dernière touche, page relue en %d ms, "
+			"%d messages" % ((debut - getattr(self, "_derniereTouche", debut)) * 1000, (time.monotonic() - debut) * 1000,
+			reperes.nombreDeMessages(self._page) if getattr(self, "_page", None) is not None else 0))
+		self._debutChangement = debut
 		# Demande du joueur (16/12) : au changement de serveur ou de salon, le focus va dans la zone pour écrire,
 		# comme Discord dans un navigateur. Sinon (zone pas encore là), à la relecture différée.
 		self._focusAEcrire = not self._focusDansLaZone()
@@ -172,6 +179,11 @@ class Surveillance:
 		try:
 			if self.isAlive and not self._lectureContinue() and self._discordRepond() and self._relire():
 				braille.handler.handleUpdate(self)
+			debut = getattr(self, "_debutChangement", None)
+			if debut is not None:
+				self._debutChangement = None
+				log.info("discordAppAccess : changement de salon, %d messages %.1f s après" % (
+					reperes.nombreDeMessages(self._page), time.monotonic() - debut))
 		except Exception:
 			avertir("discordAppAccess : relecture impossible")
 
