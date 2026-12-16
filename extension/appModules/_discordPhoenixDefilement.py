@@ -281,6 +281,10 @@ class Defilement:
 		# Molette postée à la fenêtre au milieu de la liste : le pointeur ne bouge pas (voir posterMessages).
 		centre = (lieu[0] + lieu[2] // 2, lieu[1] + lieu[3] // 2)
 		postes = posterMessages(getattr(liste, "windowHandle", None), [messageDeMolette(*centre, sens * crans)])
-		log.info("discordAppAccess : %s (%d), défilement vers le %s%s"
+		# Haut du premier message par rapport au haut de la liste (négatif : au-dessus de la vue) : d'un défilement
+		# à l'autre, montre si la molette fait bouger la liste (salon aux longs messages, joueur, 16/12).
+		haut = self._hautDuPremier() if quoi == "liste des messages" else None
+		log.info("discordAppAccess : %s (%d), défilement vers le %s%s%s"
 			% (quoi, getattr(self, "_messagesAuDefilement", 0) or 0, "haut" if sens > 0 else "bas",
+				"" if haut is None else ", premier message à %d px" % (haut - lieu[1]),
 				"" if postes else ", message refusé"))
