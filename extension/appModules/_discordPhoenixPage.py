@@ -1251,6 +1251,31 @@ def _estListeDeMessages(noeud):
 	)
 
 
+def noeudListeDesMessages(racine):
+	"""Le noeud de la première liste de messages de l'arbre (en largeur, comme ajouterBoutonRecents), sinon None."""
+	pile = [racine]
+	while pile:
+		noeud = pile.pop(0)
+		if _estListeDeMessages(noeud):
+			return noeud
+		pile.extend(noeud.enfants)
+	return None
+
+
+def signatureDesEnfants(enfants):
+	"""Ce qui change quand une liste change : nombre d'enfants, identifiant du premier, identifiant et nom du
+	dernier. enfants : [(rid, nom tel que Phoenix le donne)]. Un message reçu ou envoyé change le dernier ; des
+	anciens chargés en haut changent le premier ; Phoenix qui retire des messages change le nombre ou le premier."""
+	if not enfants:
+		return (0, None, None)
+	return (len(enfants), enfants[0][0], tuple(enfants[-1]))
+
+
+def signature(noeud):
+	"""La signature des enfants d'un noeud lu en entier (même calcul que la sonde, qui ne lit que les enfants)."""
+	return signatureDesEnfants([(enfant.rid, enfant.brut) for enfant in noeud.enfants])
+
+
 def ajouterBoutonRecents(racine, nom):
 	"""Met le bouton juste après la première liste de messages de l'arbre. Vrai s'il a été mis."""
 	pile = [racine]

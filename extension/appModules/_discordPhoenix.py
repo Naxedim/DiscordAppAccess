@@ -802,6 +802,15 @@ class PartiePhoenix(appModuleHandler.AppModule):
 			core.callLater(DELAI_PREMIERE_OPTION, premiereOptionDuMenu, obj)
 
 	def event_nameChange(self, obj, nextHandler):
+		if estPhoenix(obj):
+			# Relecture légère : un nom qui change (message, réaction, non lus) fait relire la page tout de suite.
+			try:
+				document = getattr(obj, "treeInterceptor", None)
+				signaler = getattr(document, "changementSignale", None)
+				if signaler is not None:
+					signaler()
+			except Exception:
+				log.debugWarning("discordAppAccess : changement de nom non transmis à la page", exc_info=True)
 		if estPhoenix(obj) and obj == api.getFocusObject():
 			nom = _lire(obj, "name") or ""
 			avant = getattr(self, "_nomDuFocus", None)

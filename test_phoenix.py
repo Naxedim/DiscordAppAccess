@@ -1121,7 +1121,7 @@ class EntreeSurUnServeur(unittest.TestCase):
 		base = self.module.DocumentPhoenix.__mro__[1]
 		base.getAlternativeScript = lambda self, gesture, script: script
 		relectures = []
-		self.document._relire = lambda: relectures.append(1)
+		self.document._relire = lambda *raison: relectures.append(1)
 		self.document._salonChange = lambda: relectures.append(2)
 		self.document._lectureContinue = lambda: False
 		self.document._derniereLecture = 0
@@ -1297,6 +1297,84 @@ class EntreeSurUnServeur(unittest.TestCase):
 		self.document._activateNVDAObject(bouton)
 		self.assertEqual(self.envois, [])
 		self.assertIn(bouton, self.module.DocumentPhoenix.actives)
+
+
+def _message(rid, texte):
+	return Noeud(Role.LISTITEM, texte, rid=rid, enfants=[Noeud(Role.GROUPING, texte, focalisable=True)])
+
+
+class RelectureLegere(unittest.TestCase):
+	"""Sonde légère : tout l'arbre n'est relu que si la fenêtre ou la liste des messages a changé (joueur, 16/12)."""
+
+	def setUp(self):
+		self.module, _ = _documentPhoenix()
+		self.document = self.module.DocumentPhoenix.__new__(self.module.DocumentPhoenix)
+		self.relectures = []
+		self.document._relire = lambda raison="autre": self.relectures.append(raison) or True
+		self.sonde = False
+		self.document._sondeVoitUnChangement = lambda: self.sonde
+
+	def test_liste_des_messages_trouvee_dans_l_arbre(self):
+		liste = Noeud(Role.LIST, "Messages", enfants=[_message((1,), "Auteur, bonjour")])
+		racine = Noeud(Role.WINDOW, enfants=[Noeud(Role.LIST, "Serveurs", enfants=[Noeud(Role.LISTITEM, "Serveur")]),
+			Noeud(Role.GROUPING, enfants=[liste])])
+		self.assertIs(pagePhoenix.noeudListeDesMessages(racine), liste)
+		self.assertIsNone(pagePhoenix.noeudListeDesMessages(Noeud(Role.WINDOW)))
+
+	def test_signature_change_pour_un_message_recu_modifie_ou_charge(self):
+		liste = Noeud(Role.LIST, enfants=[_message((1,), "a"), _message((2,), "b")])
+		avant = pagePhoenix.signature(liste)
+		self.assertEqual(avant, pagePhoenix.signatureDesEnfants([((1,), "a"), ((2,), "b")]))
+		liste.enfants.append(_message((3,), "c"))
+		self.assertNotEqual(pagePhoenix.signature(liste), avant)
+		liste.enfants.pop()
+		liste.enfants[-1] = _message((2,), "b modifié")
+		self.assertNotEqual(pagePhoenix.signature(liste), avant)
+		# Un ancien chargé en haut et un récent retiré : même nombre, autre premier.
+		self.assertNotEqual(
+			pagePhoenix.signatureDesEnfants([((0,), "z"), ((1,), "a")]),
+			pagePhoenix.signatureDesEnfants([((1,), "a"), ((2,), "b")]),
+		)
+		self.assertEqual(pagePhoenix.signatureDesEnfants([]), (0, None, None))
+
+	def test_rien_de_relu_si_la_sonde_ne_voit_rien(self):
+		self.document._derniereLectureComplete = self.module.time.monotonic()
+		self.assertFalse(self.document._relireSiBesoin())
+		self.assertEqual(self.relectures, [])
+
+	def test_relu_si_la_sonde_voit_un_changement(self):
+		self.document._derniereLectureComplete = self.module.time.monotonic()
+		self.sonde = True
+		self.assertTrue(self.document._relireSiBesoin())
+		self.assertEqual(self.relectures, ["sonde"])
+
+	def test_relu_apres_un_changement_de_nom_sans_sonde(self):
+		self.document._derniereLectureComplete = self.module.time.monotonic()
+		self.document._nomChange = True
+		self.document._sondeVoitUnChangement = lambda: self.fail("sonde inutile")
+		self.document._relireSiBesoin()
+		self.assertEqual(self.relectures, ["nom"])
+
+	def test_filet_lecture_complete_trop_vieille(self):
+		self.document._derniereLectureComplete = self.module.time.monotonic() - self.module.AGE_MAX_COMPLET - 1
+		self.document._relireSiBesoin()
+		self.assertEqual(self.relectures, ["filet"])
+		# Avant une touche, le filet est plus court.
+		self.document._derniereLectureComplete = self.module.time.monotonic() - 2
+		self.document._relireSiBesoin(self.module.AGE_MAX_COMPLET_AVANT_TOUCHE)
+		self.assertEqual(self.relectures, ["filet", "filet"])
+
+	def test_bilan_au_journal(self):
+		lignes = []
+		self.module.log.info = lambda texte: lignes.append(texte)
+		self.document._stats = None
+		self.document._compter("complete", 0.030, "sonde")
+		self.document._compter("sonde", 0.002)
+		self.document._stats["debut"] -= self.module.BILAN_TOUTES_LES
+		self.document._bilan()
+		self.assertEqual(len(lignes), 1)
+		self.assertIn("1 complètes (30 ms en moyenne ; sonde 1), 1 sondes (2.0 ms", lignes[0])
+		self.assertIsNone(self.document._stats)
 
 
 if __name__ == "__main__":

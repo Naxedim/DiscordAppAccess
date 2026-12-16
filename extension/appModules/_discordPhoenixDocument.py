@@ -2,8 +2,9 @@
 """Discord App Access, nouvelle application Discord (Phoenix) : le mode navigation de Phoenix, comme sur une page web.
 
 L'arbre UIAutomation de la fenêtre est lu d'un seul coup (une requête de cache, environ 30 ms pour
-900 éléments), écrit en page par _discordPhoenixPage, puis relu toutes les DELAI_RELECTURE ms tant que
-le focus est dans Phoenix, et avant une touche si la lecture date de plus de AGE_MAX_AVANT_TOUCHE. NVDA s'en sert comme d'une page : flèches, touches rapides, NVDA+F7, Entrée.
+900 éléments), écrit en page par _discordPhoenixPage, puis surveillé toutes les DELAI_RELECTURE ms tant que
+le focus est dans Phoenix (sonde légère, relecture complète seulement si besoin), et avant une touche si la
+vérification date de plus de AGE_MAX_AVANT_TOUCHE. NVDA s'en sert comme d'une page : flèches, touches rapides, NVDA+F7, Entrée.
 """
 
 import time
@@ -56,6 +57,18 @@ TREE_SCOPE_SUBTREE = 7
 NIVEAU_TITRE_1 = 80051
 
 DELAI_RELECTURE = 500
+# Relecture légère (demande du joueur, 16/12 : « plus fiable et beaucoup plus optimisé ») : Phoenix ne signale
+# aucun ajout ni retrait d'élément (écoute UIA de 60 s pendant l'activité : aucun StructureChanged), seulement des
+# changements de nom. Toutes les DELAI_RELECTURE ms, une sonde ne lit que les enfants de la fenêtre et de la liste
+# des messages ; tout l'arbre n'est relu que si elle voit un changement, après un changement de nom (au bout de
+# DELAI_APRES_NOM ms), ou si la lecture complète a plus de AGE_MAX_COMPLET s (AGE_MAX_COMPLET_AVANT_TOUCHE avant
+# une touche lue par NVDA) : le reste de la fenêtre (non lus, statuts) change sans que la sonde le voie.
+AGE_MAX_COMPLET = 3.0
+AGE_MAX_COMPLET_AVANT_TOUCHE = 1.0
+DELAI_APRES_NOM = 150
+TREE_SCOPE_ELEMENT_ET_ENFANTS = 3
+# Bilan au journal (niveau info) : nombre et durée des lectures, toutes les BILAN_TOUTES_LES secondes.
+BILAN_TOUTES_LES = 60.0
 # Pas de relecture juste après une touche : NVDA reste vif.
 CALME_APRES_TOUCHE = 0.25
 # Avant une touche, une page lue il y a plus longtemps est relue d'abord (nouveaux messages même en naviguant
@@ -312,6 +325,32 @@ def _requeteDeCache():
 	return requete
 
 
+def _requeteDeSonde():
+	"""Identifiant et nom de l'élément et de ses enfants seulement."""
+	import UIAHandler
+	requete = UIAHandler.handler.clientObject.CreateCacheRequest()
+	requete.AddProperty(UIA_RUNTIME_ID)
+	requete.AddProperty(UIA_NAME)
+	requete.TreeScope = TREE_SCOPE_ELEMENT_ET_ENFANTS
+	requete.TreeFilter = UIAHandler.handler.clientObject.RawViewCondition
+	return requete
+
+
+def signatureUIA(element):
+	"""La signature (pagePhoenix.signatureDesEnfants) des enfants d'un élément lu avec la requête de sonde."""
+	try:
+		tableau = element.GetCachedChildren()
+	except Exception:
+		tableau = None
+	enfants = []
+	if tableau:
+		for rang in range(tableau.Length):
+			enfant = tableau.GetElement(rang)
+			rid = _valeur(enfant, UIA_RUNTIME_ID, tuple)
+			enfants.append((tuple(rid) if rid else None, _valeur(enfant, UIA_NAME, str) or ""))
+	return pagePhoenix.signatureDesEnfants(enfants)
+
+
 def ridDe(obj):
 	try:
 		return tuple(obj.UIAElement.GetRuntimeId())
@@ -439,9 +478,11 @@ class DocumentPhoenix(browseMode.BrowseModeDocumentTreeInterceptor):
 		return None
 
 	def terminate(self):
-		if self._minuteur is not None:
-			self._minuteur.Stop()
-			self._minuteur = None
+		for nom in ("_minuteur", "_minuteurNom"):
+			minuteur = getattr(self, nom, None)
+			if minuteur is not None:
+				minuteur.Stop()
+				setattr(self, nom, None)
 		super().terminate()
 
 	# Lecture de l'arbre.
@@ -498,15 +539,103 @@ class DocumentPhoenix(browseMode.BrowseModeDocumentTreeInterceptor):
 		except Exception:
 			log.debugWarning("discordAppAccess : relecture impossible", exc_info=True)
 
-	def _relire(self):
+	def _relire(self, raison="autre"):
 		debutLecture = time.monotonic()
+		self._nomChange = False
 		try:
 			return self._relireSansMesure()
 		finally:
-			self._derniereLecture = time.monotonic()
+			self._derniereLecture = self._derniereLectureComplete = time.monotonic()
 			duree = self._derniereLecture - debutLecture
+			self._compter("complete", duree, raison)
 			if duree > 0.15:
 				log.debug("discordAppAccess : relecture lente, %d ms" % (duree * 1000))
+
+	# Relecture légère : sonde, puis relecture complète seulement si besoin.
+
+	def _relireSiBesoin(self, ageMax=AGE_MAX_COMPLET):
+		"""Relit tout si un nom a changé, si la lecture complète est trop vieille ou si la sonde voit un
+		changement. Vrai si la page a changé."""
+		if getattr(self, "_nomChange", False):
+			return self._relire("nom")
+		if time.monotonic() - getattr(self, "_derniereLectureComplete", 0) > ageMax:
+			return self._relire("filet")
+		if self._sondeVoitUnChangement():
+			return self._relire("sonde")
+		return False
+
+	def _sondeVoitUnChangement(self):
+		"""Les enfants de la fenêtre (fenêtres internes, menus) et de la liste des messages, comparés à la
+		dernière lecture complète. En cas de doute (liste disparue, erreur UIA) : vrai."""
+		debut = time.monotonic()
+		try:
+			if getattr(self, "_requeteSonde", None) is None:
+				self._requeteSonde = _requeteDeSonde()
+			racine = self.rootNVDAObject.UIAElement.BuildUpdatedCache(self._requeteSonde)
+			if signatureUIA(racine) != getattr(self, "_signatureRacine", None):
+				return True
+			liste = getattr(self, "_liste", None)
+			if liste is None:
+				return False
+			return signatureUIA(liste.BuildUpdatedCache(self._requeteSonde)) != getattr(self, "_signatureListe", None)
+		except Exception:
+			log.debugWarning("discordAppAccess : sonde impossible, relecture complète", exc_info=True)
+			return True
+		finally:
+			self._derniereLecture = time.monotonic()
+			self._compter("sonde", self._derniereLecture - debut)
+
+	def changementSignale(self):
+		"""Phoenix signale qu'un nom a changé (message modifié, réaction, non lus) : relecture complète bientôt,
+		une seule pour une rafale de changements."""
+		self._nomChange = True
+		if getattr(self, "_minuteurNom", None) is not None:
+			return
+		try:
+			self._minuteurNom = wx.CallLater(DELAI_APRES_NOM, self._apresNom)
+		except Exception:
+			self._minuteurNom = None
+
+	def _apresNom(self):
+		self._minuteurNom = None
+		try:
+			if not (self.isAlive and getattr(self, "_nomChange", False)):
+				return
+			calme = time.monotonic() - getattr(self, "_derniereTouche", 0) > CALME_APRES_TOUCHE
+			if api.getFocusObject() in self and calme and not isScriptWaiting() and not self._lectureContinue():
+				if self._relire("nom"):
+					braille.handler.handleUpdate(self)
+			# Sinon le drapeau reste : la prochaine vérification (minuteur ou touche) relira.
+		except Exception:
+			log.debugWarning("discordAppAccess : relecture après un changement de nom impossible", exc_info=True)
+
+	def _compter(self, quoi, duree, raison=None):
+		stats = getattr(self, "_stats", None)
+		if stats is None:
+			stats = self._stats = {"debut": time.monotonic()}
+		nombre, total = stats.get(quoi, (0, 0.0))
+		stats[quoi] = (nombre + 1, total + duree)
+		if raison is not None:
+			stats["raison " + raison] = stats.get("raison " + raison, 0) + 1
+
+	def _bilan(self):
+		"""Une ligne au journal toutes les BILAN_TOUTES_LES secondes : combien de lectures, de quelle durée."""
+		stats = getattr(self, "_stats", None)
+		if stats is None or time.monotonic() - stats["debut"] < BILAN_TOUTES_LES:
+			return
+		self._stats = None
+		completes, dureeCompletes = stats.get("complete", (0, 0.0))
+		sondes, dureeSondes = stats.get("sonde", (0, 0.0))
+		raisons = ", ".join(
+			"%s %d" % (cle[len("raison "):], valeur) for cle, valeur in sorted(stats.items()) if cle.startswith("raison ")
+		)
+		log.info(
+			"discordAppAccess : relecture légère, %d s : %d complètes (%d ms en moyenne ; %s), %d sondes (%.1f ms en moyenne)"
+			% (
+				time.monotonic() - stats["debut"], completes, dureeCompletes * 1000 / completes if completes else 0,
+				raisons or "aucune", sondes, dureeSondes * 1000 / sondes if sondes else 0,
+			)
+		)
 
 	def _relireSansMesure(self):
 		self._titre = self._titreDeFenetre()
@@ -517,6 +646,11 @@ class DocumentPhoenix(browseMode.BrowseModeDocumentTreeInterceptor):
 			self._requete = _requeteDeCache()
 		element = self.rootNVDAObject.UIAElement.BuildUpdatedCache(self._requete)
 		self._racine = noeudDe(element)
+		# Ce que la sonde comparera, pris avant que la page ne touche à l'arbre (boutons fusionnés, bouton ajouté).
+		self._signatureRacine = pagePhoenix.signature(self._racine)
+		liste = pagePhoenix.noeudListeDesMessages(self._racine)
+		self._liste = liste.element if liste is not None else None
+		self._signatureListe = pagePhoenix.signature(liste) if liste is not None else None
 		if getattr(self, "_remonte", False):
 			# Translators: button added after the messages, when the user has scrolled up; it goes back to the
 			# most recent messages (the new Discord app has no such button).
@@ -556,8 +690,9 @@ class DocumentPhoenix(browseMode.BrowseModeDocumentTreeInterceptor):
 				# restait lu plusieurs secondes en naviguant).
 				self._relireApresChangement()
 			elif focus in self and calme and not isScriptWaiting() and not self._lectureContinue():
-				if self._relire():
+				if self._relireSiBesoin():
 					braille.handler.handleUpdate(self)
+			self._bilan()
 		except Exception:
 			log.debugWarning("discordAppAccess : relecture impossible", exc_info=True)
 		self._programmer()
@@ -870,7 +1005,7 @@ class DocumentPhoenix(browseMode.BrowseModeDocumentTreeInterceptor):
 				time.monotonic() - getattr(self, "_derniereLecture", 0) > AGE_MAX_AVANT_TOUCHE
 				and not self._lectureContinue()
 			):
-				if self._relire():
+				if self._relireSiBesoin(AGE_MAX_COMPLET_AVANT_TOUCHE):
 					braille.handler.handleUpdate(self)
 		except Exception:
 			log.debugWarning("discordAppAccess : relecture impossible", exc_info=True)
