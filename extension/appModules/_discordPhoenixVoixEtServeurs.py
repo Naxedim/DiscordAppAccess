@@ -10,6 +10,11 @@ import core
 import ui
 from logHandler import log
 
+try:
+	from ._discordCommun import repond
+except ImportError:
+	from _discordCommun import repond
+
 addonHandler.initTranslation()
 
 # NVDA+alt+p : la fenêtre des détails de la voix s'ouvre en moins d'une seconde (essai du 15/12).
@@ -99,6 +104,12 @@ def lirePing(fenetre):
 		invoquer()
 
 	def lire(essai=0):
+		if not repond(fenetre):
+			# Discord figé pendant l'attente de la fenêtre (relecture du 16/12) : aucune lecture, NVDA attendrait
+			# avec lui. La fenêtre reste ouverte : Discord ne répondrait pas à Invoke non plus.
+			# Translators: the new Discord app is frozen; the command could not read it.
+			ui.message(_("Discord is not responding"))
+			return
 		try:
 			fenetres = _fenetresUIA(marcheur, racine)
 			lignes = lignesDuPing(marcheur, fenetres[-1]) if fenetres else []
