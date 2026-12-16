@@ -22,7 +22,7 @@ except ImportError:  # pragma: no cover
 
 from . import _discordPhoenixPage as pagePhoenix
 from . import _discordPhoenixReperes as reperes
-from ._discordPhoenixLecture import Bilan, noeudDe, requeteDeCache, requeteDeSonde, signatureUIA
+from ._discordPhoenixLecture import Bilan, noeudDe, noterSiLente, requeteDeCache, requeteDeSonde, signatureUIA
 
 addonHandler.initTranslation()
 
@@ -153,6 +153,7 @@ class Surveillance:
 		finally:
 			self._derniereLecture = time.monotonic()
 			self._compter("sonde", self._derniereLecture - debut)
+			noterSiLente("sonde", self._derniereLecture - debut)
 
 	def changementSignale(self):
 		"""Phoenix signale qu'un nom a changé (message modifié, réaction, non lus) : relecture complète bientôt,
@@ -192,8 +193,12 @@ class Surveillance:
 			self._requete = requeteDeCache()
 		# Durée de chaque étape au bilan : Phoenix (UIA), conversion en noeuds (appels COM), page (pur Python).
 		t0 = time.monotonic()
-		element = self.rootNVDAObject.UIAElement.BuildUpdatedCache(self._requete)
-		t1 = time.monotonic()
+		try:
+			element = self.rootNVDAObject.UIAElement.BuildUpdatedCache(self._requete)
+		finally:
+			# Aussi quand Discord répond par une erreur après une longue attente.
+			t1 = time.monotonic()
+			noterSiLente("complète", t1 - t0)
 		self._racine = noeudDe(element)
 		t2 = time.monotonic()
 		self._compter("uia", t1 - t0)

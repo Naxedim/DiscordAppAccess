@@ -41,6 +41,16 @@ NIVEAU_TITRE_1 = 80051
 PROFONDEUR_MAX = 60
 # Bilan au journal (niveau info) : nombre et durée des lectures, toutes les BILAN_TOUTES_LES secondes.
 BILAN_TOUTES_LES = 60.0
+# Lecture plus longue : une ligne au journal, pour la comparer aux blocages que Discord note lui-même
+# (« foreground hang » de discord-desktop.log ; outil comparer_blocages.py). Le texte de la ligne est lu par
+# cet outil : le changer des deux côtés.
+SEUIL_LECTURE_LENTE = 0.5
+
+
+def noterSiLente(quoi, duree):
+	"""Au journal (info) si la lecture a duré au moins SEUIL_LECTURE_LENTE s ; la ligne est datée de sa fin."""
+	if duree >= SEUIL_LECTURE_LENTE:
+		log.info("discordAppAccess : lecture lente, %s, %d ms" % (quoi, duree * 1000))
 
 
 def _valeur(element, propriete, type_):

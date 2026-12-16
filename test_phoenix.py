@@ -1428,6 +1428,22 @@ class RelectureLegere(unittest.TestCase):
 		finally:
 			wx.CallLater, api.getFocusObject = anciens
 
+	def test_lecture_lente_notee_au_journal(self):
+		"""Ligne lue par comparer_blocages.py : même forme des deux côtés."""
+		lecture = importlib.import_module("appModules._discordPhoenixLecture")
+		comparer = importlib.import_module("comparer_blocages")
+		notes = []
+		ancien = lecture.log.info
+		lecture.log.info = notes.append
+		try:
+			lecture.noterSiLente("sonde", 0.2)
+			lecture.noterSiLente("complète", 10.8)
+		finally:
+			lecture.log.info = ancien
+		self.assertEqual(len(notes), 1)
+		trouve = comparer.LECTURE_LENTE.search(notes[0])
+		self.assertEqual(trouve.groups(), ("complète", "10800"))
+
 	def test_bilan_au_journal(self):
 		lecture = importlib.import_module("appModules._discordPhoenixLecture")
 		self.document._lectures = None
