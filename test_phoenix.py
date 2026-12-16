@@ -1296,6 +1296,23 @@ class EntreeSurUnServeur(unittest.TestCase):
 		# Le premier défilement sans mouvement compte déjà (la liste n'a pas changé non plus).
 		self.assertEqual(len(defiles), 30 + defilement.DEFILEMENTS_SANS_CHANGEMENT_MAX - 1)
 
+	def test_remontee_lue_dans_discord(self):
+		"""Après un redémarrage de NVDA, Discord resté remonté (joueur, 16/12 : plus de bouton ni de Ctrl+Fin) :
+		remonté si le dernier message est tout entier sous la vue."""
+		def rect(haut, bas):
+			return types.SimpleNamespace(CurrentBoundingRectangle=types.SimpleNamespace(top=haut, bottom=bas))
+
+		def liste(hautDuDernier):
+			return Noeud(Role.LIST, "Messages", enfants=[Noeud(Role.LISTITEM, "", element=rect(hautDuDernier,
+				hautDuDernier + 300))], element=rect(82, 990))
+
+		self.assertTrue(self.document._remonteDansDiscord(liste(25000)))
+		self.assertFalse(self.document._remonteDansDiscord(liste(700)))
+		# Long dernier message qui commence au-dessus de la vue : en bas.
+		self.assertFalse(self.document._remonteDansDiscord(liste(-500)))
+		self.assertIsNone(self.document._remonteDansDiscord(None))
+		self.assertIsNone(self.document._remonteDansDiscord(Noeud(Role.LIST, "Messages")))
+
 	def test_monte_jusqu_en_haut_d_un_coup(self):
 		"""Premier message à 13 600 px au-dessus de la vue (joueur, 16/12 : 7 appuis) : un seul défilement, en
 		messages de 200 crans au plus (le nombre doit tenir sur 16 bits)."""

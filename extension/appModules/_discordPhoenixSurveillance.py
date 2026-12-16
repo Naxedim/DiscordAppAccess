@@ -241,6 +241,11 @@ class Surveillance:
 		liste = reperes.noeudListeDesMessages(self._racine)
 		self._liste = liste.element if liste is not None else None
 		self._signatureListe = reperes.signature(liste) if liste is not None else None
+		# Remontée ou non : lu dans Discord à chaque relecture (Defilement._remonteDansDiscord), pas seulement
+		# retenu quand l'extension fait défiler (perdu au redémarrage de NVDA, joueur, 16/12).
+		lue = self._remonteDansDiscord(liste) if hasattr(self, "_remonteDansDiscord") else None
+		if lue is not None:
+			self._remonte = lue
 		if getattr(self, "_remonte", False):
 			# Translators: button added after the messages, when the user has scrolled up; it goes back to the
 			# most recent messages (the new Discord app has no such button).

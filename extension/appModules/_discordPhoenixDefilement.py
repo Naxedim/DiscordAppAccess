@@ -169,6 +169,24 @@ class Defilement:
 			return False
 		return lieu.bottom > lieu.top and vue.top <= lieu.top < vue.bottom
 
+	def _remonteDansDiscord(self, liste):
+		"""La liste des messages (noeud) est-elle remontée dans Discord ? Vrai si son dernier message est tout
+		entier sous la partie visible (Phoenix donne aux messages hors de la vue une place hors de la liste), faux
+		s'il commence dans la vue ou au-dessus (long dernier message), None si on ne peut pas le lire.
+
+		Lu dans Discord plutôt que retenu : après un redémarrage de NVDA, Discord était resté remonté et
+		l'extension l'avait oublié (joueur, 16/12 : plus de bouton ni de Ctrl+Fin)."""
+		if liste is None or not liste.enfants or liste.element is None or liste.enfants[-1].element is None:
+			return None
+		try:
+			lieu = liste.enfants[-1].element.CurrentBoundingRectangle
+			vue = liste.element.CurrentBoundingRectangle
+		except Exception:
+			return None
+		if vue.bottom <= vue.top:
+			return None
+		return lieu.top >= vue.bottom
+
 	def _enBas(self, ridAvant):
 		"""Arrivé aux messages récents : un défilement vers le bas n'a rien ajouté et le dernier se voit."""
 		return ridAvant is not None and self._ridDuDernier() == ridAvant and self._dernierVisible()
