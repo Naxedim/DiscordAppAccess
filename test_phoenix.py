@@ -1261,6 +1261,26 @@ class EntreeSurUnServeur(unittest.TestCase):
 		self.assertFalse(self.document._relire())
 		self.assertFalse(self.document._relireSiBesoin())
 
+	def test_aller_au_bouton_des_recents_en_mode_formulaire(self):
+		# Relecture du 16/12 : « Aller à » (NVDA+F7) sur le bouton ajouté donnait le focus à la racine.
+		texte = sys.modules["appModules._discordPhoenixTexte"]
+		browse = texte.browseMode
+		annonces, selections = [], []
+		ancien = getattr(browse, "reportPassThrough", None)
+		browse.reportPassThrough = annonces.append
+		try:
+			document = types.SimpleNamespace(passThrough=True, _objetDeFiche=lambda fiche: None,
+				_set_selection=lambda info, reason=None: selections.append(info))
+			element = texte.ElementRapide.__new__(texte.ElementRapide)
+			element.document = document
+			element.fiche = None
+			element.textInfo = types.SimpleNamespace(copy=lambda: types.SimpleNamespace(collapse=lambda: None))
+			element.moveTo()
+		finally:
+			browse.reportPassThrough = ancien
+		self.assertFalse(document.passThrough)
+		self.assertEqual((len(annonces), len(selections)), (1, 1))
+
 	def test_interrupteur_nomme_dans_la_liste_des_elements(self):
 		# Audit 1.3.4 : NVDA+F7 disait « Sans étiquette ; interrupteur ; activé ; Rendre muet ».
 		texte = sys.modules["appModules._discordPhoenixTexte"]

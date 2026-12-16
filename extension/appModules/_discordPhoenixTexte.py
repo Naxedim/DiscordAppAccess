@@ -97,6 +97,18 @@ class ElementRapide(browseMode.TextInfoQuickNavItem):
 		obj = self.document._objetDeFiche(self.fiche)
 		return obj if obj is not None else self.document.rootNVDAObject
 
+	def moveTo(self):
+		if self.document.passThrough and self.document._objetDeFiche(self.fiche) is None:
+			# Bouton ajouté par l'extension, en mode formulaire : NVDA donnerait le focus à la racine (relecture du
+			# 16/12). Retour au mode navigation, curseur sur le bouton.
+			self.document.passThrough = False
+			browseMode.reportPassThrough(self.document)
+			info = self.textInfo.copy()
+			info.collapse()
+			self.document._set_selection(info, reason=controlTypes.OutputReason.QUICKNAV)
+			return
+		super().moveTo()
+
 	@property
 	def label(self):
 		champ = self.fiche.champ or {}
