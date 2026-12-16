@@ -211,7 +211,8 @@ class DocumentPhoenix(Surveillance, Defilement, Actions, browseMode.BrowseModeDo
 
 	# Aide de saisie (audit 1.3.4 : NVDA+F5 sans description). Phrase et traduction de NVDA lui-même (le « _ »
 	# de NVDA, pas celui de l'extension), comme sur une page web.
-	script_refreshBuffer.__doc__ = builtins._("Refreshes the document content")
+	# getattr : traductions.py --verifier ne la prend pas pour une phrase de l'extension à traduire.
+	script_refreshBuffer.__doc__ = getattr(builtins, "_")("Refreshes the document content")
 
 	__gestures = {
 		"kb:NVDA+f5": "refreshBuffer",
