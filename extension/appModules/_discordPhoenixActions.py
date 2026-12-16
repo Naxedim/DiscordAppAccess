@@ -258,9 +258,10 @@ class Actions:
 			return False
 
 	def script_echap(self, gesture):
-		"""Échap : Phoenix ne ferme une boîte de dialogue (boîte de réception, paramètres...) que si le focus est
-		dedans ; en mode navigation il est souvent resté ailleurs (liste des serveurs), Échap ne fermait rien
-		(joueur, 15/12). Le focus va d'abord dans la boîte, puis Échap part. En mode formulaire : comme NVDA."""
+		# Échap : Phoenix ne ferme une boîte de dialogue (boîte de réception, paramètres...) que si le focus est
+		# dedans ; en mode navigation il est souvent resté ailleurs (liste des serveurs), Échap ne fermait rien
+		# (joueur, 15/12). Le focus va d'abord dans la boîte, puis Échap part. En mode formulaire : comme NVDA.
+		# Commentaires, pas docstring : NVDA la montrerait dans l'aide de saisie (audit 1.3.4).
 		if self.passThrough and not getattr(self, "disableAutoPassThrough", False):
 			return self.script_disablePassThrough(gesture)
 		if self.passThrough and self._dansLaZoneDEcriture():

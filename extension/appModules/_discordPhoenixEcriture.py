@@ -214,16 +214,17 @@ class ZoneDEcriturePhoenix(NVDAObject):
 		return texteAvecFautes(super()._get_TextInfo())
 
 	def script_envoyer(self, gesture):
-		"""Entrée envoie le message : NVDA garde en mémoire le mot en cours de frappe (« émoussé », fin du message
-		envoyé) car Phoenix ne lui signale ni la touche Entrée comme caractère ni le texte vidé ; le mot suivant était
-		dit « émousséMais » (journal du 15/12). La mémoire est vidée."""
+		# Entrée envoie le message : NVDA garde en mémoire le mot en cours de frappe (« émoussé », fin du message
+		# envoyé) car Phoenix ne lui signale ni la touche Entrée comme caractère ni le texte vidé ; le mot suivant était
+		# dit « émousséMais » (journal du 15/12). La mémoire est vidée.
+		# Commentaires, pas docstring : NVDA la montrerait dans l'aide de saisie (audit 1.3.4).
 		gesture.send()
 		viderMotTape()
 
 	def script_selection(self, gesture):
-		"""Maj (et Ctrl+Maj) avec les flèches, Début, Fin : NVDA relit la sélection aussitôt la touche partie ; juste
-		après avoir tapé ou effacé, Phoenix ne l'a pas encore appliquée, la sélection paraît inchangée et NVDA se
-		taisait (journal du 15/12 : muet après la frappe, lu quand la zone était calme). On attend qu'elle change."""
+		# Maj (et Ctrl+Maj) avec les flèches, Début, Fin : NVDA relit la sélection aussitôt la touche partie ; juste
+		# après avoir tapé ou effacé, Phoenix ne l'a pas encore appliquée, la sélection paraît inchangée et NVDA se
+		# taisait (journal du 15/12 : muet après la frappe, lu quand la zone était calme). On attend qu'elle change.
 		global _numeroDeSelection
 		import textInfos
 		try:

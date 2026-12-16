@@ -118,7 +118,8 @@ class CaseDeMenuPhoenix(NVDAObject):
 		self._aller(gesture, -1)
 
 	def script_retour(self, gesture):
-		"""Dans un sous-menu (« Rôles ») : retour à l'option dépliée du menu qui l'a ouvert."""
+		# Dans un sous-menu (« Rôles ») : retour à l'option dépliée du menu qui l'a ouvert. Commentaire, pas
+		# docstring : NVDA la montrerait dans l'aide de saisie (audit 1.3.4).
 		try:
 			option = optionQuiOuvre(_lire(self, "parent"))
 		except Exception:

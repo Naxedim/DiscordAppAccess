@@ -281,8 +281,9 @@ class Defilement:
 		return super()._activatePosition(*args, **kwargs)
 
 	def script_finDePage(self, gesture):
-		"""Ctrl+Fin : dans la liste des messages, après être remonté, revenir aux messages récents (demande du
-		joueur, 15/12). Partout ailleurs, et déjà en bas, le bas de la page, comme NVDA."""
+		# Ctrl+Fin : dans la liste des messages, après être remonté, revenir aux messages récents (demande du
+		# joueur, 15/12). Partout ailleurs, et déjà en bas, le bas de la page, comme NVDA.
+		# Commentaires, pas docstring : NVDA la montrerait dans l'aide de saisie (audit 1.3.4).
 		if getattr(self, "_remonte", False) and reperes.dansLaListeDesMessages(self._page, self._selection[0]):
 			if self.allerAuxRecents():
 				return
