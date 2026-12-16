@@ -88,7 +88,10 @@ class ElementRapide(browseMode.TextInfoQuickNavItem):
 
 	@property
 	def obj(self):
-		return self.document._objetDeFiche(self.fiche)
+		# Jamais None : NVDA lit obj.role (F, Entrée). Le bouton des messages récents, ajouté par l'extension, n'a
+		# pas d'élément dans Discord : la racine tient lieu d'objet (NVDA ne lui donne pas le focus).
+		obj = self.document._objetDeFiche(self.fiche)
+		return obj if obj is not None else self.document.rootNVDAObject
 
 	@property
 	def label(self):

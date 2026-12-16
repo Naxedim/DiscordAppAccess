@@ -253,12 +253,23 @@ class Defilement:
 		speech.speakTextInfo(info, unit=textInfos.UNIT_LINE, reason=controlTypes.OutputReason.CARET)
 		braille.handler.handleUpdate(self)
 
+	def _surLeBoutonRecents(self, position):
+		bouton = reperes.boutonRecents(self._page)
+		return bouton is not None and bouton.debut <= position < max(bouton.fin, bouton.debut + 1)
+
+	def _focusLastFocusableObject(self, activatePosition=False):
+		"""Entrée sur le bouton « Aller aux messages récents » : NVDA chercherait d'abord un élément de Discord à
+		focaliser (le message d'avant) ; le bouton n'est pas dans Discord, on y va directement (audit 1.3.4)."""
+		if activatePosition and self._surLeBoutonRecents(self._selection[0]):
+			self.allerAuxRecents()
+			return
+		return super()._focusLastFocusableObject(activatePosition=activatePosition)
+
 	def _activatePosition(self, *args, **kwargs):
 		"""Entrée sur le bouton « Aller aux messages récents » de la page : il n'est pas dans Discord."""
-		bouton = reperes.boutonRecents(self._page)
 		# Depuis la liste des éléments (NVDA+F7), la place vient dans info, pas dans le curseur.
 		position = getattr(kwargs.get("info"), "_startOffset", self._selection[0])
-		if bouton is not None and bouton.debut <= position < max(bouton.fin, bouton.debut + 1):
+		if self._surLeBoutonRecents(position):
 			self.allerAuxRecents()
 			return
 		return super()._activatePosition(*args, **kwargs)

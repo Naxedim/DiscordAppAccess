@@ -73,7 +73,8 @@ TYPES_RAPIDES = {
 		Role.BUTTON, Role.TOGGLEBUTTON, Role.SPLITBUTTON, Role.EDITABLETEXT, Role.COMBOBOX, Role.CHECKBOX, Role.SWITCH,
 		Role.RADIOBUTTON, Role.SLIDER, Role.SPINBUTTON, Role.TREEVIEW,
 	),
-	"focusable": lambda fiche: fiche.noeud.focalisable,
+	# Le bouton des messages récents n'est pas dans Discord : NVDA ne pourrait pas lui donner le focus (Tab).
+	"focusable": lambda fiche: fiche.noeud.focalisable and fiche.noeud.rid != RID_BOUTON_RECENTS,
 }
 for _niveau in range(1, 7):
 	TYPES_RAPIDES["heading%d" % _niveau] = (

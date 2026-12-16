@@ -1399,6 +1399,13 @@ class EntreeSurUnServeur(unittest.TestCase):
 		self.document._selection = (bouton.debut, bouton.debut)
 		self.document._activatePosition()
 		self.assertEqual(appels, ["récents"])
+		# Entrée passe d'abord par _focusLastFocusableObject : le bouton y est pris, sans chercher d'objet (audit).
+		self.document._focusLastFocusableObject(activatePosition=True)
+		self.assertEqual(appels, ["récents", "récents"])
+		# Tab ne s'arrête pas dessus : NVDA ne peut pas lui donner le focus.
+		focalisables = reperes.fichesDuType(self.document._page, "focusable", "next", None)
+		self.assertNotIn(bouton, focalisables)
+		self.assertTrue(focalisables)
 
 	def test_ailleurs_rien_ne_change(self):
 		bouton = types.SimpleNamespace(role=Role.BUTTON, parent=None)
