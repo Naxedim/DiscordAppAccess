@@ -349,6 +349,14 @@ class Essais(unittest.TestCase):
 		self.assertEqual(classes, [ancien.BoutonSansNom, "autre"])
 		module.event_gainFocus(Faux(Role.BUTTON, "Déconnecter"), lambda: suite.append(1))
 		self.assertEqual((getattr(module, "vu", False), suite), (True, [1]))
+		# Menu sans nom (dit par nous) : l'autre extension reçoit quand même le focus, NVDA ne le dit pas (audit).
+		module.vu, suite[:] = False, []
+		item = Faux(Role.MENUITEM, "Rôles")
+		item.treeInterceptor, item.states = None, []
+		module.event_gainFocus(item, lambda: None)
+		module.vu = False
+		module.event_gainFocus(Faux(Role.POPUPMENU, ""), lambda: suite.append(1))
+		self.assertEqual((module.vu, suite), (True, []))
 
 	def test_ancienne_extension_phoenix_jamais_heritee(self):
 		# Discord Phoenix Access (extension à part, réunie dans celle-ci) : son module ferait tout en double.

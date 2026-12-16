@@ -438,12 +438,14 @@ class PartieAncienne(appModuleHandler.AppModule):
 		if role in ROLES_MENU:
 			if time.monotonic() - self.menuSilencieux < DELAI_RETOUR:
 				self.menuSilencieux = 0.0
+				self._suiteSansParole(obj)
 				return
 			nom, sousMenu = self.optionPrecedente
 			if nom and not _lire(obj, "name"):
 				# Discord passe le focus à un menu sans nom : NVDA couperait le nom de l'option.
 				# Translators: a menu option that opens a submenu; {name} is the option.
 				ui.message(_("{name}, submenu").format(name=nom) if sousMenu else nom)
+				self._suiteSansParole(obj)
 				return
 		elif role in ROLES_OPTION_DE_MENU:
 			self.optionPrecedente = (_lire(obj, "name"), aUnSousMenu(obj))
@@ -460,6 +462,17 @@ class PartieAncienne(appModuleHandler.AppModule):
 			# Discord lâche parfois le focus sur la page alors que le menu est resté ouvert.
 			if time.monotonic() - self.dernierRetour >= DELAI_RETOUR:
 				self.retourDansLeMenu()
+
+	def _suiteSansParole(self, obj):
+		"""Focus que NVDA ne doit pas dire : l'événement va quand même au module de base (Discord Message Hotkeys,
+		partie Phoenix), mais pas à NVDA, qui parlerait (audit 1.3.4 : la chaîne était coupée net)."""
+		suite = getattr(super(), "event_gainFocus", None)
+		if suite is None:
+			return
+		try:
+			suite(obj, lambda: None)
+		except Exception:
+			log.debugWarning("discordAppAccess : focus non transmis", exc_info=True)
 
 	def _dansUnMenu(self):
 		return any(_lire(a, "role") in ROLES_MENU for a in api.getFocusAncestors())
