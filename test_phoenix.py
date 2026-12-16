@@ -1296,6 +1296,35 @@ class EntreeSurUnServeur(unittest.TestCase):
 		# Le premier défilement sans mouvement compte déjà (la liste n'a pas changé non plus).
 		self.assertEqual(len(defiles), 30 + defilement.DEFILEMENTS_SANS_CHANGEMENT_MAX - 1)
 
+	def test_monte_jusqu_en_haut_d_un_coup(self):
+		"""Premier message à 13 600 px au-dessus de la vue (joueur, 16/12 : 7 appuis) : un seul défilement, en
+		messages de 200 crans au plus (le nombre doit tenir sur 16 bits)."""
+		defilement = importlib.import_module("appModules._discordPhoenixDefilement")
+		self.assertEqual(defilement.cransJusquEnHaut(13600), 141)
+		self.assertEqual(defilement.cransJusquEnHaut(500), defilement.CRANS_DEFILEMENT)
+		self.assertEqual(defilement.cransJusquEnHaut(0), defilement.CRANS_DEFILEMENT)
+		self.assertEqual(defilement.cransJusquEnHaut(10 ** 7), defilement.CRANS_MAX)
+		postes = []
+		ancien = defilement.posterMessages
+		defilement.posterMessages = lambda fenetre, messages: postes.extend(messages) or len(messages)
+		liste = types.SimpleNamespace(location=(375, 82, 1272, 908), windowHandle=1)
+		try:
+			self.document._hautDuPremier = lambda: 82 - 45000
+			self.document._defiler(liste, 1)
+			crans = [(wParam >> 16) // 120 for _, wParam, _ in postes]
+			self.assertEqual(crans, [200, 200, 55])
+			# Vers le bas, et sans place connue : défilement ordinaire.
+			postes.clear()
+			self.document._hautDuPremier = lambda: None
+			self.document._defiler(liste, 1)
+			self.assertEqual([(wParam >> 16) // 120 for _, wParam, _ in postes], [defilement.CRANS_DEFILEMENT])
+			postes.clear()
+			self.document._hautDuPremier = lambda: 82 - 45000
+			self.document._defiler(liste, -1)
+			self.assertEqual(len(postes), 1)
+		finally:
+			defilement.posterMessages = ancien
+
 	def test_vers_le_bas_seulement_apres_etre_remonte(self):
 		# Curseur sur le dernier de 5 messages : rien tant qu'on n'est pas remonté dans ce salon.
 		defiles = []

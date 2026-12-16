@@ -27,6 +27,12 @@ addonHandler.initTranslation()
 # la liste (crans de 120, message posté à la fenêtre), au plus une fois par INTERVALLE_DEFILEMENT secondes.
 CRANS_DEFILEMENT = 20
 INTERVALLE_DEFILEMENT = 1.0
+# Monter d'un coup jusqu'au premier message chargé (cransJusquEnHaut) : 100 px par cran (journal du 16/12),
+# 5 crans de marge, 600 crans au plus (60 000 px) ; envoyés par messages de 200 crans au plus.
+PIXELS_PAR_CRAN = 100
+CRANS_DE_MARGE = 5
+CRANS_MAX = 600
+CRANS_PAR_MESSAGE = 200
 # Liste d'amis, de MP, de membres : 10 crans font arriver une nouvelle fenêtre qui chevauche encore l'ancienne
 # (vu de l'extérieur le 15/12) ; 5 pour garder une marge.
 CRANS_LISTE = 5
@@ -278,13 +284,31 @@ class Defilement:
 		lieu = getattr(liste, "location", None)
 		if not lieu or lieu[2] <= 0 or lieu[3] <= 0:
 			return
-		# Molette postée à la fenêtre au milieu de la liste : le pointeur ne bouge pas (voir posterMessages).
-		centre = (lieu[0] + lieu[2] // 2, lieu[1] + lieu[3] // 2)
-		postes = posterMessages(getattr(liste, "windowHandle", None), [messageDeMolette(*centre, sens * crans)])
 		# Haut du premier message par rapport au haut de la liste (négatif : au-dessus de la vue) : d'un défilement
 		# à l'autre, montre si la molette fait bouger la liste (salon aux longs messages, joueur, 16/12).
 		haut = self._hautDuPremier() if quoi == "liste des messages" else None
-		log.info("discordAppAccess : %s (%d), défilement vers le %s%s%s"
+		if haut is not None and sens > 0:
+			crans = cransJusquEnHaut(lieu[1] - haut, crans)
+		# Molette postée à la fenêtre au milieu de la liste : le pointeur ne bouge pas (voir posterMessages).
+		centre = (lieu[0] + lieu[2] // 2, lieu[1] + lieu[3] // 2)
+		messages = []
+		reste = crans
+		while reste > 0:
+			# Un message porte au plus CRANS_PAR_MESSAGE crans (le nombre doit tenir sur 16 bits signés).
+			messages.append(messageDeMolette(*centre, sens * min(reste, CRANS_PAR_MESSAGE)))
+			reste -= CRANS_PAR_MESSAGE
+		postes = posterMessages(getattr(liste, "windowHandle", None), messages)
+		log.info("discordAppAccess : %s (%d), défilement vers le %s%s, %d crans%s"
 			% (quoi, getattr(self, "_messagesAuDefilement", 0) or 0, "haut" if sens > 0 else "bas",
-				"" if haut is None else ", premier message à %d px" % (haut - lieu[1]),
-				"" if postes else ", message refusé"))
+				"" if haut is None else ", premier message à %d px" % (haut - lieu[1]), crans,
+				"" if postes == len(messages) else ", message refusé"))
+
+
+def cransJusquEnHaut(distance, crans=CRANS_DEFILEMENT):
+	"""Crans de molette pour monter la liste des messages de distance pixels d'un coup (joueur, 16/12 : 7 appuis de
+	flèche haut pour 13 600 px dans un salon aux longs messages). Journal du 16/12 : 100 px par cran, exactement.
+	Quelques crans de plus pour être sûr d'arriver tout en haut (Phoenix s'y arrête de lui-même) ; jamais moins
+	qu'un défilement ordinaire, jamais plus que CRANS_MAX."""
+	if distance <= 0:
+		return crans
+	return max(crans, min(CRANS_MAX, -(-distance // PIXELS_PAR_CRAN) + CRANS_DE_MARGE))
