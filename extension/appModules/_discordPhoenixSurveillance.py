@@ -48,8 +48,11 @@ CALME_APRES_TOUCHE = 0.25
 # Avant une touche, une page lue il y a plus longtemps est relue d'abord (nouveaux messages même en naviguant
 # sans pause) : ~30 ms de lecture UIA + ~3 ms de page.
 AGE_MAX_AVANT_TOUCHE = 0.3
-# Relectures après un changement de salon (millisecondes) : Phoenix remplit les messages après le titre.
-DELAIS_APRES_CHANGEMENT = (300, 900)
+# Relecture après un changement de salon (millisecondes) : Phoenix remplit les messages après le titre. Une seule
+# (il y en avait deux, à 300 et 900 ms), annulée si l'on change encore de salon avant : en passant vite d'un salon
+# à l'autre, les relectures complètes ne s'empilent plus (Phoenix a déjà planté sous des lectures UIA rapprochées
+# juste après un changement d'onglet, 15/12). La sonde voit ensuite ce qui arrive plus tard.
+DELAI_APRES_CHANGEMENT = 1000
 # Discord figé (il ne traite plus ses messages) : rien n'est lu, nouvel essai après ce délai (millisecondes).
 DELAI_DISCORD_FIGE = 2000
 
@@ -93,16 +96,21 @@ class Surveillance:
 		return titre is not None and titre != self._titre
 
 	def _relireApresChangement(self):
-		"""Changement de salon : relire tout de suite (la touche lit déjà le nouveau salon), puis encore un peu
+		"""Changement de salon : relire tout de suite (la touche lit déjà le nouveau salon), puis une fois un peu
 		après, Phoenix remplissant les messages après le titre."""
 		self._remonte = False
 		if self._relire():
 			braille.handler.handleUpdate(self)
-		for delai in DELAIS_APRES_CHANGEMENT:
+		precedent = getattr(self, "_minuteurChangement", None)
+		if precedent is not None:
 			try:
-				wx.CallLater(delai, self._relireSiVivant)
+				precedent.Stop()
 			except Exception:
 				pass
+		try:
+			self._minuteurChangement = wx.CallLater(DELAI_APRES_CHANGEMENT, self._relireSiVivant)
+		except Exception:
+			self._minuteurChangement = None
 
 	def _discordRepond(self):
 		"""Faux si Discord est figé : aucun appel UIA alors, NVDA attendrait avec lui (muet, clavier compris).
@@ -123,6 +131,7 @@ class Surveillance:
 		return ok
 
 	def _relireSiVivant(self):
+		self._minuteurChangement = None
 		try:
 			if self.isAlive and not self._lectureContinue() and self._discordRepond() and self._relire():
 				braille.handler.handleUpdate(self)

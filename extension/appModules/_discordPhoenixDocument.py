@@ -67,7 +67,7 @@ class DocumentPhoenix(Surveillance, Defilement, Actions, browseMode.BrowseModeDo
 		return None
 
 	def terminate(self):
-		for nom in ("_minuteur", "_minuteurNom"):
+		for nom in ("_minuteur", "_minuteurNom", "_minuteurChangement"):
 			minuteur = getattr(self, nom, None)
 			if minuteur is not None:
 				minuteur.Stop()

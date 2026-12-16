@@ -1471,6 +1471,36 @@ class RelectureLegere(unittest.TestCase):
 		finally:
 			(wx.CallLater, api.getFocusObject, self.surveillance.repond, self.surveillance.log.info) = anciens
 
+	def test_une_seule_relecture_differee_par_changement_de_salon(self):
+		"""Salons changés vite : une relecture tout de suite à chaque fois, la relecture différée de l'ancien
+		salon est annulée (elles s'empilaient, trois relectures complètes par salon)."""
+		wx = self.surveillance.wx
+		ancien = getattr(wx, "CallLater", None)
+		minuteurs = []
+
+		class Minuteur:
+			def __init__(self, delai, fonction):
+				self.delai, self.arrete = delai, False
+				minuteurs.append(self)
+
+			def Stop(self):
+				self.arrete = True
+
+		wx.CallLater = Minuteur
+		self.surveillance.braille.handler = types.SimpleNamespace(handleUpdate=lambda document: None)
+		try:
+			self.document._relireApresChangement()
+			self.document._relireApresChangement()
+			self.assertEqual(self.relectures, ["autre", "autre"])
+			self.assertEqual([m.delai for m in minuteurs], [self.surveillance.DELAI_APRES_CHANGEMENT] * 2)
+			self.assertEqual([m.arrete for m in minuteurs], [True, False])
+			# Arrêtée aussi quand Discord se ferme.
+			self.module.browseMode.BrowseModeDocumentTreeInterceptor.terminate = lambda document: None
+			self.document.terminate()
+			self.assertTrue(minuteurs[-1].arrete)
+		finally:
+			wx.CallLater = ancien
+
 	def test_rien_de_relu_si_la_sonde_ne_voit_rien(self):
 		self.document._derniereLectureComplete = self.module.time.monotonic()
 		self.assertFalse(self.document._relireSiBesoin())
