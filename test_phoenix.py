@@ -1183,6 +1183,15 @@ class EntreeSurUnServeur(unittest.TestCase):
 		self.document.getAlternativeScript(None, "script")
 		self.assertEqual(relectures, [2, 1])
 
+	def test_sonde_en_echec_ne_relit_pas_sans_fin(self):
+		# Audit 1.3.4 : une sonde en échec à chaque tic faisait une relecture complète toutes les 500 ms.
+		surveillance = sys.modules["appModules._discordPhoenixSurveillance"]
+		self.document._requeteSonde = object()
+		self.document.rootNVDAObject = types.SimpleNamespace(UIAElement=None)  # BuildUpdatedCache : erreur
+		reponses = [self.document._sondeVoitUnChangement() for _ in range(surveillance.ECHECS_SONDE_MAX + 2)]
+		self.assertEqual(reponses, [True] * surveillance.ECHECS_SONDE_MAX + [False, False])
+		del self.document.rootNVDAObject
+
 	def test_discord_fige_aucune_relecture(self):
 		# Audit 1.3.4 : _relire et _relireSiBesoin ne lisent rien si Discord est figé, quel que soit l'appelant.
 		self.document._discordRepond = lambda: False

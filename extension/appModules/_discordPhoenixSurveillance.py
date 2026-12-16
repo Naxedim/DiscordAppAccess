@@ -55,6 +55,8 @@ AGE_MAX_AVANT_TOUCHE = 0.3
 DELAI_APRES_CHANGEMENT = 1000
 # Discord figé (il ne traite plus ses messages) : rien n'est lu, nouvel essai après ce délai (millisecondes).
 DELAI_DISCORD_FIGE = 2000
+# Sonde en échec : relecture complète les ECHECS_SONDE_MAX premières fois, puis seulement le filet.
+ECHECS_SONDE_MAX = 3
 
 
 class Surveillance:
@@ -211,11 +213,17 @@ class Surveillance:
 				return True
 			liste = getattr(self, "_liste", None)
 			if liste is None:
+				self._echecsSonde = 0
 				return False
-			return signatureUIA(liste.BuildUpdatedCache(self._requeteSonde)) != getattr(self, "_signatureListe", None)
+			change = signatureUIA(liste.BuildUpdatedCache(self._requeteSonde)) != getattr(self, "_signatureListe", None)
+			self._echecsSonde = 0
+			return change
 		except Exception:
-			log.debugWarning("discordAppAccess : sonde impossible, relecture complète", exc_info=True)
-			return True
+			# Audit 1.3.4 : une sonde qui échoue à chaque tic faisait une relecture complète toutes les 500 ms.
+			# Après ECHECS_SONDE_MAX échecs de suite, on s'en remet au filet (AGE_MAX_COMPLET).
+			self._echecsSonde = getattr(self, "_echecsSonde", 0) + 1
+			log.debugWarning("discordAppAccess : sonde impossible (%d de suite)" % self._echecsSonde, exc_info=True)
+			return self._echecsSonde <= ECHECS_SONDE_MAX
 		finally:
 			self._derniereLecture = time.monotonic()
 			self._compter("sonde", self._derniereLecture - debut)
