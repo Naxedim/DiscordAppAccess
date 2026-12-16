@@ -299,6 +299,22 @@ class Essais(unittest.TestCase):
 		self.assertIsNone(maj.empreinteDuFichier({"assets": [{"browser_download_url": bon}]}, bon))
 		self.assertTrue(maj.fichierIntact(b"paquet", None))
 
+	def test_vieux_telechargements_effaces_seulement_les_notres(self):
+		temp = tempfile.mkdtemp(prefix="essai-temp-")
+		def dossier(nom, fichiers, age):
+			chemin = os.path.join(temp, nom)
+			os.mkdir(chemin)
+			for f in fichiers:
+				open(os.path.join(chemin, f), "w").close()
+			os.utime(chemin, (1000 - age, 1000 - age))
+			return chemin
+		vieux = dossier("discordAppAccess-abc", ["discordAppAccess-1.3.4.nvda-addon"], 2 * maj.JOUR)
+		recent = dossier("discordAppAccess-def", ["discordAppAccess-1.3.5.nvda-addon"], 60)
+		autreFichier = dossier("discordAppAccess-ghi", ["note.txt"], 2 * maj.JOUR)
+		autreNom = dossier("autreChose-abc", ["x.nvda-addon"], 2 * maj.JOUR)
+		self.assertEqual(maj.effacerVieuxTelechargements(temp, 1000), 1)
+		self.assertEqual([os.path.isdir(d) for d in (vieux, recent, autreFichier, autreNom)], [False, True, True, True])
+
 	def test_une_recherche_par_jour(self):
 		jour = maj.JOUR
 		self.assertTrue(maj.doitChercher(10 * jour, 0, 0))

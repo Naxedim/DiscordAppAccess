@@ -124,6 +124,34 @@ def fichierIntact(donnees, empreinte):
 	return empreinte is None or hashlib.sha256(donnees).hexdigest() == empreinte
 
 
+PREFIXE_TELECHARGEMENT = "discordAppAccess-"
+# Téléchargements laissés dans le dossier temporaire : effacés au démarrage après ce délai (secondes).
+AGE_TELECHARGEMENT = JOUR
+
+
+def effacerVieuxTelechargements(dossierTemporaire, maintenant):
+	"""Les dossiers laissés par les mises à jour d'avant (audit 1.3.4 : jamais effacés). Seulement les nôtres
+	(préfixe, rien d'autre qu'un .nvda-addon dedans) et plus vieux qu'un jour. Rend le nombre de dossiers effacés."""
+	effaces = 0
+	for nom in os.listdir(dossierTemporaire):
+		dossier = os.path.join(dossierTemporaire, nom)
+		try:
+			if not nom.startswith(PREFIXE_TELECHARGEMENT) or not os.path.isdir(dossier):
+				continue
+			if maintenant - os.path.getmtime(dossier) < AGE_TELECHARGEMENT:
+				continue
+			fichiers = os.listdir(dossier)
+			if any(not f.endswith(".nvda-addon") or not os.path.isfile(os.path.join(dossier, f)) for f in fichiers):
+				continue
+			for f in fichiers:
+				os.remove(os.path.join(dossier, f))
+			os.rmdir(dossier)
+			effaces += 1
+		except OSError:
+			log.debugWarning("discordAppAccess : téléchargement %s non effacé" % nom, exc_info=True)
+	return effaces
+
+
 def installeeParLeStore(nom):
 	"""NVDA écrit addons/NOM.json pour une extension venue de l'Add-on Store."""
 	return os.path.isfile(os.path.join(globalVars.appArgs.configPath, "addons", nom + ".json"))
@@ -293,6 +321,10 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 			log.info("discordAppAccess : installée par l'Add-on Store, mises à jour laissées au Store")
 			return
 		self._minuteur = core.callLater(DELAI_DEMARRAGE, self._reveil)
+		try:
+			effacerVieuxTelechargements(tempfile.gettempdir(), time.time())
+		except Exception:
+			log.debugWarning("discordAppAccess : anciens téléchargements non effacés", exc_info=True)
 
 	_minuteur = None
 	_termine = False
@@ -449,7 +481,7 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 			if not fichierIntact(donnees, self._empreintes.get(adresse)):
 				# Audit 1.3.4 : fichier abîmé ou remplacé en route, jamais installé.
 				raise ValueError("empreinte SHA-256 différente de celle annoncée par GitHub")
-			dossier = tempfile.mkdtemp(prefix="discordAppAccess-")
+			dossier = tempfile.mkdtemp(prefix=PREFIXE_TELECHARGEMENT)
 			chemin = os.path.join(dossier, "discordAppAccess-%s.nvda-addon" % re.sub(r"[^\w.]", "", version))
 			with open(chemin, "wb") as f:
 				f.write(donnees)
