@@ -762,6 +762,25 @@ class Page(unittest.TestCase):
 		lignes = [page.texte[d:f].strip() for d, f in (page.ligneDe(o) for o in sorted(set(page.debutsDeLigne)))]
 		self.assertEqual(lignes, ["@mention", "ligne un", "ligne deux", "https://exemple.org"])
 
+	def test_apercu_de_bot_qui_commence_par_un_emoji_lu_en_entier(self):
+		# Joueur, 16/12 (messages épinglés, salon aussi) : « 🖥️ » puis titre, description, signature était pris
+		# pour l'en-tête (auteur, heure) ; seul le titre restait. La description a « \n\n » dans l'arbre et une
+		# espace dans le nom de l'article : elle était aussi lue deux fois.
+		apercu = Noeud(Role.GROUPING, "", enfants=[
+			Noeud(Role.BUTTON, "🖥️", focalisable=True, enfants=[Noeud(Role.GRAPHIC, "🖥️")]),
+			_texte(" Titre de l'aperçu"), Noeud(Role.STATICTEXT, "Première phrase.\n\nSeconde phrase."),
+			_texte("Signature")])
+		message = Noeud(Role.GROUPING, "Auteur , 🖥️ Titre de l'aperçu Première phrase. Seconde phrase. Signature "
+			"(modifié) , 27/11/2026 10:07", focalisable=True, enfants=[apercu,
+			Noeud(Role.STATICTEXT, "Modification : 27/11/2026", enfants=[_texte("(modifié)")])])
+		page = pagePhoenix.construirePage(Noeud(Role.WINDOW, "Discord", enfants=[Noeud(Role.LIST, "Messages",
+			enfants=[Noeud(Role.LISTITEM, "", enfants=[message])])]))
+		for texte in ("Titre de l'aperçu", "Première phrase.", "Seconde phrase.", "Signature"):
+			self.assertEqual(page.texte.count(texte), 1, texte)
+		# Un vrai en-tête reste un titre : bouton de l'auteur, puis un texte sans heure (« Hier »).
+		self.assertTrue(pagePhoenix._boutonDAuteur(Noeud(Role.BUTTON, "Personne")))
+		self.assertFalse(pagePhoenix._boutonDAuteur(Noeud(Role.BUTTON, "🖥️")))
+
 	def test_lignes_apres_un_lien_prises_dans_le_nom(self):
 		# Phoenix arrête le texte au lien dans l'arbre ; la suite n'est que dans le nom du message.
 		corps = Noeud(Role.GROUPING, enfants=[

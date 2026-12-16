@@ -288,6 +288,17 @@ def _resteDejaPris(noeud):
 	return False
 
 
+def _chercher(nom, texte, depuis):
+	"""(début, fin) du texte dans le nom à partir de depuis, ou None. Les blancs comptent pour un seul, quels qu'ils
+	soient : Phoenix met « \\n\\n » dans un texte et une espace à sa place dans le nom de l'article (16/12)."""
+	mots = texte.split()
+	if not mots:
+		trouve = nom.find(texte, depuis)
+		return (trouve, trouve + len(texte)) if trouve >= 0 else None
+	resultat = re.compile(r"\s+".join(re.escape(mot) for mot in mots)).search(nom, depuis)
+	return (resultat.start(), resultat.end()) if resultat else None
+
+
 def suiteDuMessage(article, enfants):
 	"""Lignes d'un message que Phoenix ne met que dans le nom de l'article (après un lien, vu le 14/12 : le texte
 	s'arrête au lien dans l'arbre). Rend (rang du dernier enfant dont le texte est dans le nom, lignes), ou None.
@@ -296,24 +307,28 @@ def suiteDuMessage(article, enfants):
 		return None
 	position, dernier = 0, None
 	for rang, enfant in enumerate(enfants):
+		positionEnfant = position
 		trouveTout = True
 		for texte in _feuilles(enfant):
-			trouve = article.brut.find(texte, position)
-			if trouve < 0:
+			trouve = _chercher(article.brut, texte, positionEnfant)
+			if trouve is None:
 				trouveTout = False
 				break
-			position, dernier = trouve + len(texte), rang
+			positionEnfant = trouve[1]
 		if not trouveTout:
+			# Un élément trouvé en partie ne compte pas : la suite écrirait ce qu'il écrit déjà lui-même
+			# (aperçu de bot du 16/12 : description lue deux fois).
 			break
+		position, dernier = positionEnfant, rang
 	if dernier is None:
 		return None
 	# La suite s'arrête où commence le texte d'un élément suivant (aperçu d'un lien, déjà lu par lui-même).
 	fin = len(article.brut)
 	for enfant in enfants[dernier + 1:]:
 		for texte in _feuilles(enfant):
-			trouve = article.brut.find(texte, position)
-			if 0 <= trouve < fin:
-				fin = trouve
+			trouve = _chercher(article.brut, texte, position)
+			if trouve is not None and trouve[0] < fin:
+				fin = trouve[0]
 	reste = HEURE_EN_FIN.sub("", article.brut[position:fin])
 	lignes = [ligne.strip() for ligne in reste.split("\n") if ligne.strip()]
 	return (dernier, lignes) if lignes else None
@@ -735,6 +750,20 @@ def niveauDeTitre(region, parent, enfants, rang, dialogue=None):
 	return None
 
 
+def _estUneHeure(noeud):
+	"""L'heure d'un en-tête de message (« 22:49 », « 27/11/2026 10:07 », « Hier à 10:07 PM ») : un texte simple et
+	court qui contient une heure."""
+	return _estTexteSimple(noeud) and len(noeud.nom) <= 40 and HEURE.search(noeud.nom) is not None
+
+
+def _boutonDAuteur(noeud):
+	"""Vrai si le premier bouton du noeud peut être un auteur : son nom a une lettre ou un chiffre. « 🖥️ » en tête
+	d'un aperçu de bot n'en a pas."""
+	while noeud.enfants and noeud.role not in ROLES_FEUILLE:
+		noeud = noeud.enfants[0]
+	return any(c.isalnum() for c in noeud.nom)
+
+
 def _commenceParUnBouton(noeud):
 	"""Vrai si le premier élément lisible du noeud est un bouton (le nom de l'auteur d'un message)."""
 	while noeud.enfants and noeud.role not in ROLES_FEUILLE:
@@ -764,9 +793,16 @@ def _enteteDArticle(enfants):
 		if estLigneDeCommande(enfant):
 			continue
 		if enfant.role not in ROLES_FEUILLE and enfant.enfants and not enfant.focalisable and _commenceParUnBouton(enfant):
-			if any(_estTexteSimple(e) for e in enfant.enfants):
+			# Un texte court avec l'heure, comme « 27/11/2026 10:07 » : un aperçu de bot qui commence par un bouton
+			# émoji (« 🖥️ » puis titre, description, signature) n'est pas un en-tête. Pris pour un en-tête, il
+			# perdait tout sauf son titre (joueur, 16/12 : messages épinglés incomplets, salon aussi).
+			textes = [e for e in enfant.enfants if _estTexteSimple(e)]
+			if textes and (_boutonDAuteur(enfant) or any(_estUneHeure(e) for e in textes)):
 				return rang, rang + 1
-		if enfant.role in ROLES_BOUTON and rang + 1 < len(enfants) and _estTexteSimple(enfants[rang + 1][0]):
+		if (
+			enfant.role in ROLES_BOUTON and rang + 1 < len(enfants) and _estTexteSimple(enfants[rang + 1][0])
+			and (_boutonDAuteur(enfant) or _estUneHeure(enfants[rang + 1][0]))
+		):
 			# Le bouton de l'auteur, l'heure, puis la date longue si elle finit par la même heure ; le texte
 			# du message, qui suit, n'en fait pas partie.
 			fin = rang + 2
