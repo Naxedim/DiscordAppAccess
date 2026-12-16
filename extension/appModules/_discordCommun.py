@@ -49,6 +49,23 @@ def masquerIA2(attributs):
 		return masquer(attributs)
 
 
+_derniersAvertissements = {}
+# Un même avertissement au journal au plus une fois par cette durée (secondes).
+DELAI_AVERTISSEMENT = 60
+
+
+def avertir(texte):
+	"""Erreur au journal normal (niveau warning, avec la trace), au plus une fois par minute pour un même texte.
+	Audit 1.3.4 : les échecs de relecture n'étaient écrits qu'en debug, invisibles, et cachaient un bogue ;
+	toutes les 500 ms au niveau warning, ils rempliraient le journal. À appeler dans un « except »."""
+	maintenant = time.monotonic()
+	if maintenant - _derniersAvertissements.get(texte, -DELAI_AVERTISSEMENT) >= DELAI_AVERTISSEMENT:
+		_derniersAvertissements[texte] = maintenant
+		log.warning(texte, exc_info=True)
+	else:
+		log.debugWarning(texte, exc_info=True)
+
+
 WM_MOUSEWHEEL = 0x020A
 
 

@@ -25,6 +25,7 @@ from logHandler import log
 
 from . import _discordPhoenixPage as pagePhoenix
 from . import _discordPhoenixReperes as reperes
+from ._discordCommun import avertir
 from ._discordPhoenixActions import Actions
 from ._discordPhoenixDefilement import Defilement
 from ._discordPhoenixLecture import ridDe
@@ -133,7 +134,7 @@ class DocumentPhoenix(Surveillance, Defilement, Actions, browseMode.BrowseModeDo
 				if self._relireSiBesoin(AGE_MAX_COMPLET_AVANT_TOUCHE):
 					braille.handler.handleUpdate(self)
 		except Exception:
-			log.debugWarning("discordAppAccess : relecture impossible", exc_info=True)
+			avertir("discordAppAccess : relecture impossible")
 
 	def texteDuRapport(self):
 		"""La page lue par NVDA et l'arbre de Phoenix d'où elle vient, relus à l'instant."""

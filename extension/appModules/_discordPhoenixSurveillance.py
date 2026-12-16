@@ -20,7 +20,7 @@ except ImportError:  # pragma: no cover
 	def isScriptWaiting():
 		return False
 
-from ._discordCommun import repond
+from ._discordCommun import avertir, repond
 from . import _discordPhoenixPage as pagePhoenix
 from . import _discordPhoenixReperes as reperes
 from ._discordPhoenixLecture import Bilan, noeudDe, noterSiLente, requeteDeCache, requeteDeSonde, signatureUIA
@@ -173,7 +173,7 @@ class Surveillance:
 			if self.isAlive and not self._lectureContinue() and self._discordRepond() and self._relire():
 				braille.handler.handleUpdate(self)
 		except Exception:
-			log.debugWarning("discordAppAccess : relecture impossible", exc_info=True)
+			avertir("discordAppAccess : relecture impossible")
 
 	def _relire(self, raison="autre"):
 		# Discord figé : aucune lecture, NVDA attendrait avec lui (audit 1.3.4 : plusieurs appelants ne le
@@ -259,7 +259,7 @@ class Surveillance:
 					braille.handler.handleUpdate(self)
 			# Sinon le drapeau reste : la prochaine vérification (minuteur ou touche) relira.
 		except Exception:
-			log.debugWarning("discordAppAccess : relecture après un changement de nom impossible", exc_info=True)
+			avertir("discordAppAccess : relecture après un changement de nom impossible")
 
 	def _compter(self, quoi, duree, raison=None):
 		if getattr(self, "_lectures", None) is None:
@@ -375,7 +375,7 @@ class Surveillance:
 			if getattr(self, "_lectures", None) is not None:
 				self._lectures.ecrire()
 		except Exception:
-			log.debugWarning("discordAppAccess : relecture impossible", exc_info=True)
+			avertir("discordAppAccess : relecture impossible")
 		self._programmer()
 
 	def _lectureContinue(self):

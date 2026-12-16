@@ -17,7 +17,7 @@ import wx
 from logHandler import log
 
 from . import _discordPhoenixReperes as reperes
-from ._discordCommun import messageDeMolette, posterMessages
+from ._discordCommun import avertir, messageDeMolette, posterMessages
 
 addonHandler.initTranslation()
 
@@ -78,7 +78,7 @@ class Defilement:
 			if sens < 0:
 				wx.CallLater(DELAI_VERIF_BAS, self._verifierEnBas, avant)
 		except Exception:
-			log.debugWarning("discordAppAccess : défilement impossible", exc_info=True)
+			avertir("discordAppAccess : défilement impossible")
 
 	def _hautUtile(self):
 		"""Faut-il encore faire défiler vers le haut ? Journal du 16/12 : la molette est partie 13 fois en 25 s,
@@ -241,7 +241,7 @@ class Defilement:
 			self._defiler(self._objetDeFiche(liste), -1, CRANS_DEFILEMENT, "retour aux messages récents")
 			wx.CallLater(DELAI_RECENTS, self._pasVersLesRecents, avant)
 		except Exception:
-			log.debugWarning("discordAppAccess : retour aux messages récents impossible", exc_info=True)
+			avertir("discordAppAccess : retour aux messages récents impossible")
 
 	def _arriveAuxRecents(self):
 		self._remonte = False

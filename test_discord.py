@@ -108,6 +108,20 @@ class Essais(unittest.TestCase):
 		self.assertIn("rôle=MENUITEM ; nom='xxxxxxxxxx'", texte)
 		self.assertNotIn("Mentionner", texte)
 
+	def test_erreur_au_journal_une_fois_par_minute(self):
+		# Audit 1.3.4 : échecs de relecture visibles au journal normal, sans le remplir toutes les 500 ms.
+		commun = sys.modules["appModules._discordCommun"]
+		vus = []
+		ancien = commun.log
+		commun.log = types.SimpleNamespace(warning=lambda texte, **k: vus.append("warning"),
+			debugWarning=lambda texte, **k: vus.append("debug"))
+		try:
+			for _ in range(3):
+				commun.avertir("essai : relecture impossible")
+		finally:
+			commun.log = ancien
+		self.assertEqual(vus, ["warning", "debug", "debug"])
+
 	def test_rapport_sans_rien_de_personnel(self):
 		masquer = sys.modules["appModules._discordCommun"].masquer
 		self.assertEqual(masquer("Léa a écrit : « bonjour 🙂 » à 12:05"), "xxx x xxxxx : « xxxxxxx * » x 00:00")
