@@ -426,6 +426,12 @@ class Page(unittest.TestCase):
 			self.assertTrue(self.page.texte[debut:fin].endswith("\n"), numero)
 			self.assertEqual(self.page.ligneDe(fin - 1), (debut, fin))
 
+	def test_chaque_champ_a_des_etats(self):
+		# NVDA+F7 fait states.copy() : un champ sans « states » le faisait planter (audit 1.3.4).
+		for fiche in self.page.fiches:
+			if fiche.champ is not None:
+				self.assertIsInstance(fiche.champ.get("states"), set, fiche.champ)
+
 	def test_champs_bien_imbriques(self):
 		profondeur = 0
 		for element in self.page.champsEntre(0, len(self.page.texte)):

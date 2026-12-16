@@ -47,7 +47,9 @@ PROFONDEUR_REGION = 2
 
 
 def _champ(role, **valeurs):
-	champ = {"role": role}
+	# « states » toujours présent, même vide : NVDA+F7 (processAndLabelStates) fait states.copy() et plantait sur
+	# un bouton sans état (audit 1.3.4).
+	champ = {"role": role, "states": set()}
 	champ.update({cle: valeur for cle, valeur in valeurs.items() if valeur not in (None, "", set())})
 	return champ
 
