@@ -20,6 +20,8 @@ Nämä näppäimet toimivat vain Discordissa. Niitä voi muuttaa NVDA:n Näppäi
 
 ## Uusi sovellus
 
+- Discordin oma näppäimistökäyttö toimii: F6 siirtää sen alueiden välillä, Tab elementtien välillä. Lisäosa lisää selaustilan päälle, kuten vanhemmassa sovelluksessa.
+- Discordin ikkunoissa (kiinnitetyt viestit, saapuneet) hiiri viedään NVDA-kohdistimen alla olevan viestin päälle, joten painikkeet, jotka näkyvät vain hiiren alla, kuten ”Siirry”, ovat tavoitettavissa. Discordin täytyy olla etualalla.
 - Selaustila toimii kuten verkkosivulla: nuolinäppäimet, pikanavigointinäppäimet (H viesteille, D alueille, B painikkeille, K linkeille, E muokkauskentille, I luettelon kohteille), Enter aktivoi.
 - Sivu seuraa Discordia itse: uudet viestit, kanavan vaihdot.
 - Vanhemmat viestit latautuvat, kun saavut kanavan alkuun; pitkät luettelot (kaverit, jäsenet) latautuvat, kun saavut niiden loppuun.

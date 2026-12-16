@@ -20,6 +20,8 @@ Aceste taste funcționează doar în Discord. Pot fi schimbate în Gesturi de in
 
 ## Aplicația nouă
 
+- Accesul propriu de la tastatură al Discord funcționează: F6 se mută între zonele sale, Tab între elemente. Suplimentul adaugă deasupra modul de navigare, ca la aplicația veche.
+- În ferestrele Discord (mesaje fixate, mesaje primite), mesajul de sub cursorul NVDA este survolat cu mouse-ul, astfel încât butoanele care apar doar sub mouse, precum „Sari”, pot fi atinse. Discord trebuie să fie în prim-plan.
 - Modul de navigare funcționează ca pe o pagină web: săgeți, taste de navigare rapidă (H pentru mesaje, D pentru regiuni, B pentru butoane, K pentru linkuri, E pentru câmpuri de editare, I pentru elemente de listă), Enter pentru activare.
 - Pagina urmărește singură Discord: mesaje noi, schimbări de canal.
 - Mesajele mai vechi se încarcă atunci când ajungeți la începutul unui canal; listele lungi (prieteni, membri) se încarcă atunci când ajungeți la sfârșitul lor.

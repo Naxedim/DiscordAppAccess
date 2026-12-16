@@ -20,6 +20,8 @@ Dessa tangenter fungerar bara i Discord. De kan ändras i NVDA:s Inmatningsgeste
 
 ## Nya appen
 
+- Discords egen tangentbordsåtkomst fungerar: F6 flyttar mellan områdena, Tab mellan elementen. Tillägget lägger läsläge ovanpå, som i den äldre appen.
+- I Discords fönster (fästa meddelanden, inkorg) hålls musen över meddelandet under NVDA-markören, så att knappar som bara visas under musen, som ”Hoppa”, kan nås. Discord måste vara i förgrunden.
 - Läsläge fungerar som på en webbsida: piltangenter, snabbnavigeringstangenter (H för meddelanden, D för regioner, B för knappar, K för länkar, E för redigeringsfält, I för listobjekt), Enter för att aktivera.
 - Sidan följer Discord automatiskt: nya meddelanden, kanalbyten.
 - Äldre meddelanden läses in när du når toppen av en kanal; långa listor (vänner, medlemmar) läses in när du når slutet.

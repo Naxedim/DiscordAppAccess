@@ -20,6 +20,8 @@ Các phím này chỉ hoạt động trong Discord. Có thể thay đổi trong 
 
 ## Ứng dụng mới
 
+- Quyền truy cập bàn phím riêng của Discord hoạt động: F6 chuyển giữa các vùng của nó, Tab chuyển giữa các phần tử. Add-on thêm chế độ duyệt lên trên, như với ứng dụng cũ.
+- Trong các cửa sổ của Discord (tin nhắn đã ghim, hộp thư đến), tin nhắn dưới con trỏ NVDA được rê chuột lên, nên có thể tiếp cận các nút chỉ hiện khi rê chuột, như "Chuyển đến". Discord phải ở nền trước.
 - Chế độ duyệt hoạt động như trên trang web: phím mũi tên, phím điều hướng nhanh (H cho tin nhắn, D cho vùng, B cho nút, K cho liên kết, E cho ô soạn thảo, I cho mục danh sách), Enter để kích hoạt.
 - Trang tự theo dõi Discord: tin nhắn mới, thay đổi kênh.
 - Tin nhắn cũ hơn được tải khi bạn lên đầu kênh; các danh sách dài (bạn bè, thành viên) được tải khi bạn xuống cuối danh sách.

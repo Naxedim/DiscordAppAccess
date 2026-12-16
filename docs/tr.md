@@ -20,6 +20,8 @@ Bu tuşlar yalnızca Discord'da çalışır. NVDA'nın Girdi hareketleri bölüm
 
 ## Yeni uygulama
 
+- Discord'un kendi klavye erişimi çalışır: F6 alanları arasında, Tab öğeler arasında gezinir. Eklenti, eski uygulamada olduğu gibi göz atma kipini bunun üzerine ekler.
+- Discord'un pencerelerinde (sabitlenmiş mesajlar, gelen kutusu) NVDA imlecinin altındaki mesajın üzerine fare getirilir; böylece yalnızca fare üzerindeyken görünen düğmelere, örneğin “Git” düğmesine, ulaşılabilir. Discord ön planda olmalıdır.
 - Göz atma kipi bir web sayfasındaki gibi çalışır: oklar, hızlı gezinme tuşları (mesajlar için H, bölgeler için D, düğmeler için B, bağlantılar için K, düzenleme alanları için E, liste öğeleri için I), etkinleştirmek için Enter.
 - Sayfa Discord'u kendiliğinden izler: yeni mesajlar, kanal değişiklikleri.
 - Bir kanalın en üstüne ulaştığınızda eski mesajlar yüklenir; uzun listeler (arkadaşlar, üyeler) sonuna ulaştığınızda yüklenir.

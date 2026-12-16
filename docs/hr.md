@@ -20,6 +20,8 @@ Ove tipke rade samo u Discordu. Mogu se promijeniti u NVDA-inim Input gestures, 
 
 ## Nova aplikacija
 
+- Discordov vlastiti pristup tipkovnicom radi: F6 se kreće između njegovih područja, Tab između elemenata. Dodatak povrh toga dodaje način pregledavanja, kao kod starije aplikacije.
+- U Discordovim prozorima (prikvačene poruke, pristigla pošta) poruka pod NVDA kursorom označava se mišem, pa se mogu dosegnuti gumbi koji se pojavljuju samo pod mišem, poput „Idi“. Discord mora biti u prvom planu.
 - Način pregledavanja radi kao na web stranici: strelice, tipke za brzu navigaciju (H za poruke, D za regije, B za gumbe, K za poveznice, E za polja za uređivanje, I za stavke popisa), Enter za aktiviranje.
 - Stranica sama prati Discord: nove poruke, promjene kanala.
 - Starije poruke učitavaju se kad stigneš na vrh kanala; dugi popisi (prijatelji, članovi) učitavaju se kad stigneš do njihova kraja.

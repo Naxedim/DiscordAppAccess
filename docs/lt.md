@@ -20,6 +20,8 @@ Leidžia naudotis abiem Discord darbalaukio programomis su NVDA: nauja programa 
 
 ## Nauja programa
 
+- Veikia paties Discord klaviatūros prieiga: F6 perkelia tarp jo sričių, Tab tarp elementų. Priedas papildomai prideda naršymo režimą, kaip senesnėje programoje.
+- Discord languose (prisegtos žinutės, gautieji) pelė užvedama ant žinutės po NVDA žymekliu, todėl galima pasiekti mygtukus, kurie rodomi tik po pele, pavyzdžiui, „Pereiti“. Discord turi būti priekiniame plane.
 - Naršymo režimas veikia kaip tinklalapyje: rodyklės, greitosios naršymo klavišai (H žinutėms, D sritims, B mygtukams, K nuorodoms, E redagavimo laukams, I sąrašo elementams), Enter aktyvuoja.
 - Puslapis pats seka Discord: naujos žinutės, kanalų pasikeitimai.
 - Senesnės žinutės įkeliamos, kai pasiekiate kanalo viršų; ilgi sąrašai (draugai, nariai) įkeliami, kai pasiekiate jų pabaigą.

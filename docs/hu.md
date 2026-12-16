@@ -20,6 +20,8 @@ Ezek a billentyűk csak a Discordban működnek. Az NVDA Input gestures párbesz
 
 ## Új alkalmazás
 
+- A Discord saját billentyűzetes elérése működik: az F6 a területei között, a Tab az elemek között mozog. A bővítmény ezek fölé hozzáadja a böngészési módot, mint a régebbi alkalmazásnál.
+- A Discord ablakaiban (kitűzött üzenetek, beérkezett üzenetek) az NVDA-kurzor alatti üzenet fölé kerül az egér, így elérhetők azok a gombok, amelyek csak az egér alatt jelennek meg, például az „Ugrás”. A Discordnak előtérben kell lennie.
 - A böngészési mód úgy működik, mint egy weboldalon: nyílbillentyűk, gyorsnavigációs billentyűk (H az üzenetekhez, D a régiókhoz, B a gombokhoz, K a hivatkozásokhoz, E a szerkesztőmezőkhöz, I a listaelemekhez), Enter az aktiváláshoz.
 - Az oldal magától követi a Discordot: új üzenetek, csatornaváltások.
 - A régebbi üzenetek betöltődnek, amikor a csatorna tetejére érsz; a hosszú listák (barátok, tagok) a végükre érve töltődnek be.

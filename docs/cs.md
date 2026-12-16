@@ -20,6 +20,8 @@ Tyto klávesy fungují pouze v Discordu. Lze je změnit v NVDA v dialogu Vstupn�
 
 ## Nová aplikace
 
+- Vlastní klávesový přístup Discordu funguje: F6 přepíná mezi jeho oblastmi, Tab mezi prvky. Doplněk přidává navíc režim prohlížení, stejně jako u starší aplikace.
+- V oknech Discordu (připnuté zprávy, doručená pošta) se zpráva pod kurzorem NVDA označí myší, takže lze dosáhnout tlačítek, která se zobrazují jen pod myší, například „Přejít“. Discord musí být v popředí.
 - Režim prohlížení funguje jako na webové stránce: šipky, klávesy rychlé navigace (H pro zprávy, D pro oblasti, B pro tlačítka, K pro odkazy, E pro editační pole, I pro položky seznamu), Enter pro aktivaci.
 - Stránka sleduje Discord sama: nové zprávy, změny kanálů.
 - Starší zprávy se načtou, když dojdete na začátek kanálu; dlouhé seznamy (přátelé, členové) se načtou, když dojdete na jejich konec.

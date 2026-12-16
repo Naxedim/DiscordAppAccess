@@ -20,6 +20,8 @@ Disse taster virker kun i Discord. De kan ændres i NVDA's Inputbevægelser, kat
 
 ## Nyt program
 
+- Discords egen tastaturadgang virker: F6 skifter mellem områderne, Tab mellem elementerne. Tilføjelsen lægger gennemsynstilstand oveni, som i det ældre program.
+- I Discords vinduer (fastgjorte beskeder, indbakke) holdes musen over beskeden under NVDA-markøren, så knapper, der kun vises under musen, som „Gå til“, kan nås. Discord skal være i forgrunden.
 - Gennemsynstilstand virker som på en webside: piletaster, hurtignavigationstaster (H for beskeder, D for områder, B for knapper, K for links, E for redigeringsfelter, I for listeelementer), Enter for at aktivere.
 - Siden følger Discord af sig selv: nye beskeder, kanalskift.
 - Ældre beskeder indlæses, når du når toppen af en kanal; lange lister (venner, medlemmer) indlæses, når du når deres slutning.

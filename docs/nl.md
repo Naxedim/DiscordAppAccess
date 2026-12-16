@@ -20,6 +20,8 @@ Deze toetsen werken alleen in Discord. Ze kunnen worden gewijzigd in de Invoerha
 
 ## Nieuwe app
 
+- De eigen toetsenbordtoegang van Discord werkt: F6 wisselt tussen de gebieden, Tab tussen de elementen. De add-on voegt de bladermodus daaraan toe, zoals bij de oudere app.
+- In de vensters van Discord (vastgemaakte berichten, inbox) wordt de muis boven het bericht onder de NVDA-cursor gehouden, zodat knoppen die alleen onder de muis verschijnen, zoals „Springen”, bereikbaar zijn. Discord moet op de voorgrond staan.
 - De bladermodus werkt zoals op een webpagina: pijltoetsen, snelnavigatietoetsen (H voor berichten, D voor regio's, B voor knoppen, K voor koppelingen, E voor invoervelden, I voor lijstitems), Enter om te activeren.
 - De pagina volgt Discord vanzelf: nieuwe berichten, kanaalwijzigingen.
 - Oudere berichten worden geladen wanneer u de bovenkant van een kanaal bereikt; lange lijsten (vrienden, leden) worden geladen wanneer u het einde bereikt.

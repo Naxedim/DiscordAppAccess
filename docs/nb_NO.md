@@ -20,6 +20,8 @@ Disse tastene fungerer bare i Discord. De kan endres i NVDAs Inndatagester, kate
 
 ## Nytt program
 
+- Discords egen tastaturtilgang fungerer: F6 flytter mellom områdene, Tab mellom elementene. Tillegget legger bla-modus oppå, som i det eldre programmet.
+- I Discords vinduer (festede meldinger, innboks) holdes musen over meldingen under NVDA-markøren, slik at knapper som bare vises under musen, som «Hopp», kan nås. Discord må være i forgrunnen.
 - Bla-modus fungerer som på en nettside: piltaster, hurtignavigasjonstaster (H for meldinger, D for regioner, B for knapper, K for lenker, E for redigeringsfelt, I for listeelementer), Enter for å aktivere.
 - Siden følger Discord av seg selv: nye meldinger, kanalbytter.
 - Eldre meldinger lastes når du kommer til toppen av en kanal; lange lister (venner, medlemmer) lastes når du kommer til slutten av dem.

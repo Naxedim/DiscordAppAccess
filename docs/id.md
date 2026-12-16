@@ -20,6 +20,8 @@ Tombol-tombol ini hanya berfungsi di Discord. Tombol dapat diubah di Input gestu
 
 ## Aplikasi baru
 
+- Akses keyboard bawaan Discord berfungsi: F6 berpindah antar areanya, Tab antar elemen. Add-on menambahkan mode penelusuran di atasnya, seperti pada aplikasi lama.
+- Di jendela Discord (pesan yang disematkan, kotak masuk), pesan di bawah kursor NVDA diarahkan mouse-nya, sehingga tombol yang hanya muncul di bawah mouse, seperti "Lompat", dapat dijangkau. Discord harus berada di latar depan.
 - Mode penelusuran bekerja seperti di halaman web: tombol panah, tombol navigasi cepat (H untuk pesan, D untuk wilayah, B untuk tombol, K untuk tautan, E untuk kolom edit, I untuk item daftar), Enter untuk mengaktifkan.
 - Halaman mengikuti Discord dengan sendirinya: pesan baru, pergantian saluran.
 - Pesan lama dimuat saat Anda mencapai bagian atas saluran; daftar panjang (teman, anggota) dimuat saat Anda mencapai ujungnya.

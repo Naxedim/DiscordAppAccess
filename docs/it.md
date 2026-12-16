@@ -20,6 +20,8 @@ Questi tasti funzionano solo in Discord. Possono essere cambiati nei Gesti di in
 
 ## Nuova app
 
+- L'accesso da tastiera di Discord funziona: F6 passa da un'area all'altra, Tab da un elemento all'altro. Il componente aggiuntivo aggiunge la modalità navigazione sopra, come con la vecchia app.
+- Nelle finestre di Discord (messaggi fissati, posta in arrivo), il messaggio sotto il cursore di NVDA viene evidenziato con il mouse, così si possono raggiungere i pulsanti che compaiono solo sotto il mouse, come «Vai». Discord deve essere in primo piano.
 - La modalità navigazione funziona come in una pagina web: frecce, tasti di navigazione rapida (H per i messaggi, D per le regioni, B per i pulsanti, K per i collegamenti, E per i campi di testo, I per gli elementi di elenco), Invio per attivare.
 - La pagina segue Discord da sola: nuovi messaggi, cambi di canale.
 - I messaggi più vecchi si caricano quando raggiungi la cima di un canale; gli elenchi lunghi (amici, membri) si caricano quando ne raggiungi la fine.

@@ -20,6 +20,8 @@ Te klawisze działają tylko w Discordzie. Można je zmienić w oknie Zdarzenia 
 
 ## Nowa aplikacja
 
+- Własny dostęp z klawiatury w Discordzie działa: F6 przechodzi między jego obszarami, Tab między elementami. Dodatek dokłada na wierzchu tryb przeglądania, tak jak w starszej aplikacji.
+- W oknach Discorda (przypięte wiadomości, skrzynka odbiorcza) wiadomość pod kursorem NVDA jest wskazywana myszą, dzięki czemu można dotrzeć do przycisków pojawiających się tylko pod myszą, takich jak „Przejdź”. Discord musi być na pierwszym planie.
 - Tryb przeglądania działa jak na stronie internetowej: strzałki, klawisze szybkiej nawigacji (H dla wiadomości, D dla regionów, B dla przycisków, K dla odnośników, E dla pól edycji, I dla elementów listy), Enter aktywuje.
 - Strona sama podąża za Discordem: nowe wiadomości, zmiany kanału.
 - Starsze wiadomości są wczytywane, gdy dojdziesz do początku kanału; długie listy (znajomi, członkowie) są wczytywane, gdy dojdziesz do ich końca.

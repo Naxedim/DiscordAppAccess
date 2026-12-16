@@ -20,6 +20,8 @@ Ces touches ne marchent que dans Discord. Elles se changent dans les Gestes de c
 
 ## Nouvelle application
 
+- L'accessibilité propre à Discord fonctionne : F6 passe d'une zone à l'autre, Tab d'un élément à l'autre. L'extension y ajoute le mode navigation, comme avec l'ancienne application.
+- Dans les fenêtres de Discord (messages épinglés, boîte de réception), le message sous le curseur de NVDA est survolé : les boutons qui n'apparaissent que sous la souris, comme « Y aller », deviennent accessibles. Discord doit être au premier plan.
 - Le mode navigation marche comme sur une page web : flèches, touches de navigation rapide (H pour les messages, D pour les régions, B pour les boutons, K pour les liens, E pour les zones d'édition, I pour les éléments de liste), Entrée pour activer.
 - La page suit Discord toute seule : nouveaux messages, changement de salon.
 - Les anciens messages se chargent quand on arrive en haut d'un salon ; les longues listes (amis, membres) se chargent quand on arrive à leur fin.

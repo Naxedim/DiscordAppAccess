@@ -20,6 +20,8 @@ Diese Tasten funktionieren nur in Discord. Sie können in NVDAs Eingabegesten ge
 
 ## Neue App
 
+- Der eigene Tastaturzugriff von Discord funktioniert: F6 wechselt zwischen den Bereichen, Tab zwischen den Elementen. Das Add-on ergänzt den Navigationsmodus, wie bei der älteren App.
+- In den Fenstern von Discord (angeheftete Nachrichten, Posteingang) wird die Nachricht unter dem NVDA-Cursor mit der Maus überfahren, sodass Schaltflächen erreichbar sind, die nur unter der Maus erscheinen, etwa „Springen“. Discord muss im Vordergrund sein.
 - Der Navigationsmodus funktioniert wie auf einer Webseite: Pfeiltasten, Tasten zur schnellen Navigation (H für Nachrichten, D für Bereiche, B für Schaltflächen, K für Links, E für Eingabefelder, I für Listeneinträge), Eingabetaste zum Aktivieren.
 - Die Seite folgt Discord von selbst: neue Nachrichten, Kanalwechsel.
 - Ältere Nachrichten werden geladen, wenn Sie den Anfang eines Kanals erreichen; lange Listen (Freunde, Mitglieder) werden geladen, wenn Sie ihr Ende erreichen.

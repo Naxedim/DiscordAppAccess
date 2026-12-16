@@ -20,6 +20,8 @@ These keys work only in Discord. They can be changed in NVDA's Input gestures, c
 
 ## New app
 
+- Discord's own keyboard access works: F6 moves between its areas, Tab between elements. The add-on adds browse mode on top, as with the older app.
+- In Discord's windows (pinned messages, inbox), the message under the NVDA cursor is hovered, so buttons that only appear under the mouse, such as "Jump", can be reached. Discord must be in the foreground.
 - Browse mode works as on a web page: arrows, quick navigation keys (H for messages, D for regions, B for buttons, K for links, E for edit fields, I for list items), Enter to activate.
 - The page follows Discord by itself: new messages, channel changes.
 - Older messages load when you reach the top of a channel; long lists (friends, members) load as you reach their end.

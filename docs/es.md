@@ -20,6 +20,8 @@ Estas teclas solo funcionan en Discord. Se pueden cambiar en los Gestos de entra
 
 ## Aplicación nueva
 
+- El acceso por teclado propio de Discord funciona: F6 se mueve entre sus áreas y Tab entre los elementos. El complemento añade el modo de navegación encima, como con la aplicación anterior.
+- En las ventanas de Discord (mensajes fijados, bandeja de entrada), el mensaje bajo el cursor de NVDA se resalta con el ratón, de modo que se puede llegar a los botones que solo aparecen bajo el ratón, como «Ir». Discord debe estar en primer plano.
 - El modo de navegación funciona como en una página web: flechas, teclas de navegación rápida (H para mensajes, D para regiones, B para botones, K para enlaces, E para campos de edición, I para elementos de lista), Intro para activar.
 - La página sigue a Discord por sí sola: mensajes nuevos, cambios de canal.
 - Los mensajes antiguos se cargan al llegar al principio de un canal; las listas largas (amigos, miembros) se cargan al llegar a su final.
