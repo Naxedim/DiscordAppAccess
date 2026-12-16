@@ -224,7 +224,10 @@ class Actions:
 			# Comme en mode formulaire : le focus sur le bouton, puis Entrée pour Discord.
 			log.info("discordAppAccess : bouton qui s'ouvre, focus puis Entrée")
 			obj.setFocus()
-			core.callLater(DELAI_ENTREE, self._envoyerEntree, obj)
+			# Si Phoenix laisse le focus dans la zone d'écriture (journal du 16/12, 16 h 15 : Entrée refusée,
+			# rien ne s'ouvrait), le clic de NVDA plutôt que rien.
+			core.callLater(DELAI_ENTREE, self._envoyerEntree, obj,
+				lambda: super(Actions, self)._activateNVDAObject(obj))
 			return
 		if element is None:
 			avant = fenetresOuvertes(obj)
@@ -305,7 +308,7 @@ class Actions:
 			log.debugWarning("discordAppAccess : zone d'écriture non vérifiée", exc_info=True)
 			return False
 
-	def _envoyerEntree(self, cible=None):
+	def _envoyerEntree(self, cible=None, secours=None):
 		import keyboardHandler
 
 		def envoyer():
@@ -313,7 +316,7 @@ class Actions:
 				keyboardHandler.KeyboardInputGesture.fromName("enter").send()
 			except Exception:
 				log.debugWarning("discordAppAccess : Entrée non envoyée", exc_info=True)
-		self._envoyerQuandLeFocusEstPret(envoyer, cible)
+		self._envoyerQuandLeFocusEstPret(envoyer, cible, secours=secours)
 
 	def _elementDansUneBoite(self, element):
 		try:
@@ -323,7 +326,7 @@ class Actions:
 			log.debugWarning("discordAppAccess : place du focus illisible", exc_info=True)
 			return False
 
-	def _envoyerQuandLeFocusEstPret(self, envoyer, cible, essai=0, dansUneBoiteOk=False):
+	def _envoyerQuandLeFocusEstPret(self, envoyer, cible, essai=0, dansUneBoiteOk=False, secours=None):
 		"""Envoie la touche (Entrée, Échap) une fois le focus demandé à Phoenix arrivé. Audit 1.3.4 : la touche
 		partait 100 ms après, sans vérifier ; si Phoenix n'avait pas encore bougé le focus et qu'il était resté
 		dans une zone d'écriture, Entrée envoyait le brouillon dans le salon. Discord figé : rien n'est envoyé."""
@@ -339,7 +342,16 @@ class Actions:
 			envoyer()
 			return
 		if essai < ESSAIS_FOCUS:
-			core.callLater(DELAI_ENTREE, self._envoyerQuandLeFocusEstPret, envoyer, cible, essai + 1, dansUneBoiteOk)
+			core.callLater(DELAI_ENTREE, self._envoyerQuandLeFocusEstPret, envoyer, cible, essai + 1, dansUneBoiteOk,
+				secours)
+			return
+		if secours is not None:
+			# Rien n'est envoyé dans la zone d'écriture ; l'action passe autrement (clic de NVDA).
+			log.info("discordAppAccess : focus resté dans une zone d'écriture, action par NVDA à la place")
+			try:
+				secours()
+			except Exception:
+				log.debugWarning("discordAppAccess : action de secours impossible", exc_info=True)
 			return
 		log.info("discordAppAccess : focus resté dans une zone d'écriture, touche non envoyée")
 		import ui

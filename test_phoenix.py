@@ -1454,6 +1454,14 @@ class EntreeSurUnServeur(unittest.TestCase):
 			self.document._elementDansUneBoite = lambda element: True
 			self.document._envoyerQuandLeFocusEstPret(lambda: envoyes.append("échap"), None, 0, True)
 			self.assertEqual(envoyes, ["échap"])
+			# Bouton qui s'ouvre (journal du 16/12) : focus resté dans la zone, le clic de NVDA à la place, rien
+			# d'envoyé dans la zone et rien à dire.
+			del dits[:]
+			self.document._elementDansUneBoite = lambda element: False
+			secours = []
+			self.document._envoyerQuandLeFocusEstPret(lambda: envoyes.append("entrée"), None,
+				secours=lambda: secours.append("clic"))
+			self.assertEqual((envoyes, secours, dits), (["échap"], ["clic"], []))
 			# Focus arrivé : Entrée part.
 			actions.autreZoneDEcritureFocalisee = lambda cible: None
 			self.document._activateNVDAObject(texte)
