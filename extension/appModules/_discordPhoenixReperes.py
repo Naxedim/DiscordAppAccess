@@ -276,6 +276,17 @@ def boutonRecents(page):
 	return page.parRid.get(RID_BOUTON_RECENTS)
 
 
+def zoneDEcriture(page):
+	"""La zone pour écrire un message : la première zone d'édition après la liste des messages, sinon None."""
+	liste = listeDesMessages(page)
+	if liste is None:
+		return None
+	for fiche in page.fiches:
+		if fiche.debut >= liste.fin and fiche.noeud.role == Role.EDITABLETEXT and fiche.noeud.element is not None:
+			return fiche
+	return None
+
+
 def dansLaListeDesMessages(page, decalage):
 	"""Vrai si le curseur est dans la liste des messages ou sur le bouton des messages récents."""
 	for fiche in (listeDesMessages(page), boutonRecents(page)):

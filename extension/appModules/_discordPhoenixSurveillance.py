@@ -101,6 +101,9 @@ class Surveillance:
 		self._remonte = False
 		if self._relire():
 			braille.handler.handleUpdate(self)
+		# Demande du joueur (16/12) : au changement de serveur ou de salon, le focus va dans la zone pour écrire,
+		# comme Discord dans un navigateur. Sinon (zone pas encore là), à la relecture différée.
+		self._focusAEcrire = not self._focusDansLaZone()
 		precedent = getattr(self, "_minuteurChangement", None)
 		if precedent is not None:
 			try:
@@ -130,8 +133,35 @@ class Surveillance:
 			log.info("discordAppAccess : Discord répond de nouveau, après %.1f s" % (maintenant - debut))
 		return ok
 
+	def _focusDansLaZone(self):
+		"""Met le focus dans la zone pour écrire de la page ; vrai si c'est fait."""
+		page = getattr(self, "_page", None)
+		fiche = reperes.zoneDEcriture(page) if page is not None else None
+		if fiche is None:
+			return False
+		try:
+			from ._discordPhoenixActions import annoncerLeFocus
+			import core
+			fiche.noeud.element.SetFocus()
+			self._selection = (fiche.debut, fiche.debut)
+			# Phoenix ne signale pas toujours le focus posé par l'extension.
+			core.callLater(200, annoncerLeFocus, fiche.noeud.element)
+			log.info("discordAppAccess : changement de salon, focus dans la zone pour écrire")
+			return True
+		except Exception:
+			log.debugWarning("discordAppAccess : focus non mis dans la zone pour écrire", exc_info=True)
+			return False
+
 	def _relireSiVivant(self):
 		self._minuteurChangement = None
+		if getattr(self, "_focusAEcrire", False):
+			self._focusAEcrire = False
+			try:
+				if self.isAlive and self._discordRepond():
+					self._relire()
+					self._focusDansLaZone()
+			except Exception:
+				log.debugWarning("discordAppAccess : focus non mis dans la zone pour écrire", exc_info=True)
 		try:
 			if self.isAlive and not self._lectureContinue() and self._discordRepond() and self._relire():
 				braille.handler.handleUpdate(self)
