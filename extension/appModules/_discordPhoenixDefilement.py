@@ -91,14 +91,23 @@ class Defilement:
 				return False
 		signature = getattr(self, "_signatureListe", None)
 		inchangee = signature is not None and signature == getattr(self, "_signatureAuDefilement", None)
+		haut = self._hautDuPremier()
 		if inchangee:
-			self._sansChangement = getattr(self, "_sansChangement", 0) + 1
 			if self._premierVisible() is not False:
 				self._defilementsVains = getattr(self, "_defilementsVains", 0) + 1
-			# Sinon en chemin vers le haut : pas vain, mais compté dans _sansChangement.
+				self._sansChangement = getattr(self, "_sansChangement", 0) + 1
+			elif haut is not None and haut != getattr(self, "_hautAuDefilement", None):
+				# En chemin vers le haut, et la liste défile bien (le premier message se rapproche) : rien de
+				# vain. Salon aux longs messages (joueur, 16/12) : premier message à 10 600 pixels au-dessus de
+				# la vue, 12 défilements n'y arrivaient pas et la molette s'arrêtait.
+				self._sansChangement = 0
+			else:
+				# La molette ne fait plus bouger la liste, ou on ne peut pas le savoir.
+				self._sansChangement = getattr(self, "_sansChangement", 0) + 1
 		else:
 			self._defilementsVains = self._sansChangement = 0
 		self._signatureAuDefilement = signature
+		self._hautAuDefilement = haut
 		if self._sansChangement >= DEFILEMENTS_SANS_CHANGEMENT_MAX:
 			if self._sansChangement == DEFILEMENTS_SANS_CHANGEMENT_MAX:
 				log.info("discordAppAccess : liste des messages inchangée après %d défilements, arrêt"
@@ -123,6 +132,17 @@ class Defilement:
 		except Exception:
 			return None
 		return lieu.bottom > lieu.top and vue.top <= lieu.top < vue.bottom
+
+	def _hautDuPremier(self):
+		"""La place (en pixels d'écran) du haut du premier message chargé, None si on ne peut pas la lire : elle
+		change à chaque défilement qui fait bouger la liste."""
+		premier = reperes.premierMessage(self._page)
+		if premier is None or premier.noeud.element is None:
+			return None
+		try:
+			return premier.noeud.element.CurrentBoundingRectangle.top
+		except Exception:
+			return None
 
 	# Retour aux messages récents.
 

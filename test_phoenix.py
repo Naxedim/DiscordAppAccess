@@ -1278,6 +1278,23 @@ class EntreeSurUnServeur(unittest.TestCase):
 		self.document._premierVisible = lambda: False
 		poser(20)
 		self.assertEqual(len(defiles), defilement.DEFILEMENTS_SANS_CHANGEMENT_MAX)
+		# Salon aux longs messages (joueur, 16/12) : tant que le premier message se rapproche, la molette continue
+		# au-delà du garde-fou ; elle s'arrête quand il ne bouge plus.
+		defiles.clear()
+		self.document._signatureListe = ("salon aux longs messages",)
+		haut = [-10636]
+
+		def rapprocher():
+			haut[0] += 500
+			return haut[0]
+
+		self.document._hautDuPremier = rapprocher
+		poser(30)
+		self.assertEqual(len(defiles), 30)
+		self.document._hautDuPremier = lambda: haut[0]
+		poser(20)
+		# Le premier défilement sans mouvement compte déjà (la liste n'a pas changé non plus).
+		self.assertEqual(len(defiles), 30 + defilement.DEFILEMENTS_SANS_CHANGEMENT_MAX - 1)
 
 	def test_vers_le_bas_seulement_apres_etre_remonte(self):
 		# Curseur sur le dernier de 5 messages : rien tant qu'on n'est pas remonté dans ce salon.
