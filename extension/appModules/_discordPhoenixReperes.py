@@ -210,6 +210,32 @@ def _estListeDeMessages(noeud):
 	)
 
 
+def serveursDuPremierNiveau(racine):
+	"""Les éléments du premier niveau de la liste des serveurs (« Messages privés », serveurs, dossiers), dans
+	l'ordre, lus dans l'arbre déjà relu : comme ouvrirServeur dans la fenêtre, sans les éléments rangés dans un
+	dossier. Joueur, 16/12 : Ctrl+6 prenait 0,5 à 1 s à chercher la liste dans toute la fenêtre."""
+	pile = [racine]
+	arbre = None
+	while pile:
+		noeud = pile.pop(0)
+		if noeud.role == Role.TREEVIEW:
+			arbre = noeud
+			break
+		pile.extend(noeud.enfants)
+	if arbre is None:
+		return []
+	serveurs = []
+
+	def parcourir(noeud):
+		for enfant in noeud.enfants:
+			if enfant.role == Role.TREEVIEWITEM:
+				serveurs.append(enfant)
+			else:
+				parcourir(enfant)
+	parcourir(arbre)
+	return serveurs
+
+
 def noeudListeDesMessages(racine):
 	"""Le noeud de la première liste de messages de l'arbre (en largeur, comme ajouterBoutonRecents), sinon None."""
 	pile = [racine]

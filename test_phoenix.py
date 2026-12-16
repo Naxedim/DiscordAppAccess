@@ -1086,6 +1086,19 @@ class ClicDroit(unittest.TestCase):
 class SixiemeServeur(unittest.TestCase):
 	"""Ctrl+6 en AZERTY (« - ») : Phoenix ne fait rien, l'extension ouvre le 6e élément de la liste des serveurs."""
 
+	def test_serveurs_lus_dans_l_arbre_deja_relu(self):
+		# Joueur, 16/12 : Ctrl+6 prenait 0,5 à 1 s (recherche dans toute la fenêtre). L'arbre relu suffit ;
+		# un serveur rangé dans un dossier n'est pas du premier niveau.
+		reperes = importlib.import_module("appModules._discordPhoenixReperes")
+		dossier = Noeud(Role.TREEVIEWITEM, "Dossier", enfants=[Noeud(Role.TREEVIEWITEM, "Rangé")])
+		arbre = Noeud(Role.TREEVIEW, "Serveurs", enfants=[Noeud(Role.TREEVIEWITEM, "Messages privés"),
+			Noeud(Role.GROUPING, enfants=[Noeud(Role.TREEVIEWITEM, "Serveur 1"), dossier,
+				Noeud(Role.TREEVIEWITEM, "Serveur 2")])])
+		racine = Noeud(Role.WINDOW, "Discord", enfants=[Noeud(Role.GROUPING, enfants=[arbre])])
+		self.assertEqual([n.nom for n in reperes.serveursDuPremierNiveau(racine)],
+			["Messages privés", "Serveur 1", "Dossier", "Serveur 2"])
+		self.assertEqual(reperes.serveursDuPremierNiveau(Noeud(Role.WINDOW)), [])
+
 	def _essai(self, fenetre, caractere, nombre=8, repondu=True):
 		envoyes, choisis = [], []
 		self.dits = []

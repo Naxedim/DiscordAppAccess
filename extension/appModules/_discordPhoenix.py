@@ -280,6 +280,8 @@ class PartiePhoenix(appModuleHandler.AppModule):
 			return
 		if not _discordRepondOuLeDit(focus):
 			return
+		if self._ouvrirServeurDeLaPage(5):
+			return
 		try:
 			rang = ouvrirServeur(_lire(focus, "windowHandle"), 5)
 		except Exception:
@@ -287,6 +289,27 @@ class PartiePhoenix(appModuleHandler.AppModule):
 			rang = None
 		if rang is None:
 			gesture.send()
+
+	def _ouvrirServeurDeLaPage(self, rang):
+		"""Ouvre le serveur de ce rang par l'arbre déjà relu de la page : immédiat (journal du 16/12 : 0,5 à 1 s pour
+		le chercher dans la fenêtre). Faux si la page n'est pas là ou si la sélection échoue : la recherche dans
+		la fenêtre prend le relais."""
+		try:
+			document = documentPhoenixDuFocus()
+			racine = getattr(document, "_racine", None)
+			if racine is None:
+				return False
+			serveurs = _reperes().serveursDuPremierNiveau(racine)
+			if len(serveurs) <= rang or serveurs[rang].element is None:
+				return False
+			import UIAHandler
+			serveurs[rang].element.GetCurrentPattern(UIAHandler.UIA_SelectionItemPatternId).QueryInterface(
+				UIAHandler.IUIAutomationSelectionItemPattern).Select()
+			log.info("discordAppAccess : Ctrl+6, élément %d de la liste des serveurs ouvert (page)" % (rang + 1))
+			return True
+		except Exception:
+			log.debugWarning("discordAppAccess : Ctrl+6 par la page impossible", exc_info=True)
+			return False
 
 	@script(
 		# Translators: input help for the Discord shortcuts that mute the microphone or the sound.
