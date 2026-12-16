@@ -57,6 +57,9 @@ def _charger(nom, chemin):
 
 
 phoenix = _charger("phoenix_discord", os.path.join(EXTENSION, "appModules", "_discordPhoenix.py"))
+# Pièces du module principal, chargées par lui (même objet que celui qu'il utilise).
+objets = sys.modules["appModules._discordPhoenixObjets"]
+ecriture = sys.modules["appModules._discordPhoenixEcriture"]
 
 
 class Objet:
@@ -67,11 +70,11 @@ class Objet:
 class Essais(unittest.TestCase):
 	def test_bouton_sans_nom_prend_le_texte_suivant(self):
 		texte = Objet(Role.STATICTEXT, "Caméra non disponible")
-		self.assertEqual(phoenix.etiquetteSuivante(Objet(Role.BUTTON, next=texte)), "Caméra non disponible")
+		self.assertEqual(objets.etiquetteSuivante(Objet(Role.BUTTON, next=texte)), "Caméra non disponible")
 
 	def test_pas_de_nom_si_le_suivant_n_est_pas_un_texte(self):
-		self.assertIsNone(phoenix.etiquetteSuivante(Objet(Role.BUTTON, next=Objet(Role.BUTTON, "Soundboard"))))
-		self.assertIsNone(phoenix.etiquetteSuivante(Objet(Role.BUTTON)))
+		self.assertIsNone(objets.etiquetteSuivante(Objet(Role.BUTTON, next=Objet(Role.BUTTON, "Soundboard"))))
+		self.assertIsNone(objets.etiquetteSuivante(Objet(Role.BUTTON)))
 
 	def test_seulement_la_fenetre_phoenix(self):
 		self.assertTrue(phoenix.estPhoenix(Objet()))
@@ -293,18 +296,18 @@ class Correcteur(unittest.TestCase):
 		ti = self._fauxTextInfos()
 		texte = "juse un test avc dé"
 		fautes = [(0, 4), (13, 3)]
-		self.assertEqual(self._lu(phoenix.marquerFautes([texte], 0, fautes)), "[juse] un test [avc] dé")
+		self.assertEqual(self._lu(ecriture.marquerFautes([texte], 0, fautes)), "[juse] un test [avc] dé")
 		# Une ligne lue à partir du milieu, avec un format de Phoenix gardé autour de la faute.
 		gras = ti.FieldCommand("formatChange", ti.FormatField(bold=True))
-		champs = phoenix.marquerFautes([gras, "st avc", "dé"], 10, fautes)
+		champs = ecriture.marquerFautes([gras, "st avc", "dé"], 10, fautes)
 		self.assertEqual(self._lu(champs), "st [avc]dé")
 		self.assertTrue(all(c.field.get("bold") for c in champs if not isinstance(c, str)))
 
 	def test_faute_coupee_par_la_lecture(self):
 		self._fauxTextInfos()
 		# Lecture lettre par lettre : la lettre d'un mot faux est dans la faute, comme dans Chrome.
-		self.assertEqual(self._lu(phoenix.marquerFautes(["v"], 14, [(13, 3)])), "[v]")
-		self.assertEqual(self._lu(phoenix.marquerFautes(["un"], 5, [(13, 3)])), "un")
+		self.assertEqual(self._lu(ecriture.marquerFautes(["v"], 14, [(13, 3)])), "[v]")
+		self.assertEqual(self._lu(ecriture.marquerFautes(["un"], 5, [(13, 3)])), "un")
 
 	def test_remplacement_poste_tout_d_un_coup(self):
 		envois, plus_tard = [], []
@@ -839,12 +842,12 @@ class Menus(unittest.TestCase):
 		self.fenetre = self._option(Role.WINDOW, "Discord", enfants=[self.menu, self.sousMenu])
 
 	def test_options_dans_l_ordre_avec_le_curseur_de_volume(self):
-		self.assertEqual(phoenix.optionsDuMenu(self.menu), [self.profil, self.curseur, self.muet, self.roles])
+		self.assertEqual(objets.optionsDuMenu(self.menu), [self.profil, self.curseur, self.muet, self.roles])
 
 	def test_retour_a_l_option_qui_a_ouvert_le_sous_menu(self):
-		self.assertIs(phoenix.optionQuiOuvre(self.sousMenu), self.roles)
+		self.assertIs(objets.optionQuiOuvre(self.sousMenu), self.roles)
 		self.roles.states.discard(State.EXPANDED)
-		self.assertIsNone(phoenix.optionQuiOuvre(self.sousMenu))
+		self.assertIsNone(objets.optionQuiOuvre(self.sousMenu))
 
 	def test_case_de_menu_choisie_dans_un_menu(self):
 		liste = []

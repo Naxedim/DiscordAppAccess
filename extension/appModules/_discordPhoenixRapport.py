@@ -1,0 +1,57 @@
+# -*- coding: utf-8 -*-
+"""Discord App Access, nouvelle application Discord (Phoenix) : texte du rapport NVDA+alt+r.
+
+Ce que NVDA et UIAutomation savent du focus et de ses parents, l'arbre autour, puis la page du mode navigation.
+"""
+
+from appModules._discordCommun import _lire
+from appModules._discordPhoenixObjets import ELEMENTS_MAX, documentPhoenixDuFocus
+from appModules._discordPhoenixVoixEtServeurs import PROFONDEUR_MAX
+
+
+def decrire(obj):
+	"""Une ligne qui résume ce que NVDA et UIAutomation savent d'un élément."""
+	role = _lire(obj, "role")
+	morceaux = ["rôle=%s" % getattr(role, "name", role), "nom=%r" % _lire(obj, "name")]
+	for attribut, titre in (
+		("description", "description"),
+		("value", "valeur"),
+		("UIAClassName", "classe"),
+		("UIAAutomationId", "id"),
+	):
+		valeur = _lire(obj, attribut)
+		if valeur:
+			morceaux.append("%s=%r" % (titre, valeur))
+	etats = _lire(obj, "states") or set()
+	if etats:
+		morceaux.append("états=%s" % ",".join(sorted(str(getattr(e, "name", e)) for e in etats)))
+	return " ; ".join(morceaux)
+
+
+def arbre(obj, profondeur=0, compte=None):
+	compte = [0] if compte is None else compte
+	compte[0] += 1
+	if compte[0] > ELEMENTS_MAX:
+		return []
+	lignes = ["  " * profondeur + decrire(obj)]
+	if profondeur < PROFONDEUR_MAX:
+		for enfant in _lire(obj, "children") or []:
+			lignes.extend(arbre(enfant, profondeur + 1, compte))
+	return lignes
+
+
+def texteDuRapport(focus, ancetres):
+	"""Le rapport de NVDA+alt+r dans Phoenix : l'élément, ses ancêtres, ce qui l'entoure, puis la page du mode
+	navigation et l'arbre de Phoenix tels que NVDA les voit."""
+	lignes = ["Élément en cours :", decrire(focus), "", "Ancêtres (du plus loin au plus proche) :"]
+	lignes.extend(decrire(a) for a in ancetres)
+	parent = _lire(focus, "parent")
+	racine = _lire(parent, "parent") or parent or focus
+	lignes.extend(["", "Contenu autour :"])
+	lignes.extend(arbre(racine))
+	texte = "\n".join(lignes) + "\n"
+	document = documentPhoenixDuFocus()
+	if document is not None:
+		texte += "\n" + document.texteDuRapport()
+	return texte
+
