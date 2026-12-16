@@ -26,6 +26,8 @@ Diese Tasten funktionieren nur in Discord. Sie können in NVDAs Eingabegesten ge
 - Die Eingabetaste auf einem Server oder einer Direktnachricht öffnet sie; auf einer Kanalkategorie klappt sie ein oder aus.
 - Falsch geschriebene Wörter spielen beim Tippen NVDAs Fehlerton ab.
 - Mikrofon und Ton sind Schalter: Drücken Sie X, um sie zu erreichen.
+- Komma und Umschalt+Komma springen zum Ende oder zum Anfang einer Liste oder Nachricht.
+- Wenn Discord hängt, sagt NVDA es, statt selbst mit zu hängen.
 
 ## Ältere App
 
@@ -38,7 +40,7 @@ Einmal am Tag prüft das Add-on auf GitHub, ob es eine neue Version gibt, und fr
 
 ## Ein Problem melden
 
-Drücken Sie NVDA+alt+r auf dem Element, bei dem das Problem auftritt. Der Bericht wird in `%APPDATA%\nvda\discordAppAccess-reports` gespeichert; er kann Namen enthalten, lesen Sie ihn also, bevor Sie ihn weitergeben. Senden Sie ihn mit einer Beschreibung auf [GitHub](https://github.com/Naxedim/DiscordAppAccess/issues).
+Drücken Sie NVDA+alt+r auf dem Element, bei dem das Problem auftritt. Der Bericht wird in `%APPDATA%\nvda\discordAppAccess-reports` gespeichert; Namen und Texte darin sind maskiert, er enthält also nichts Persönliches. Senden Sie ihn mit einer Beschreibung auf [GitHub](https://github.com/Naxedim/DiscordAppAccess/issues).
 
 Fragen, Ideen und Rückmeldungen sind in den [Diskussionen](https://github.com/Naxedim/DiscordAppAccess/discussions) willkommen.
 

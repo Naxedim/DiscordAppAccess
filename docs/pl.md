@@ -26,6 +26,8 @@ Te klawisze działają tylko w Discordzie. Można je zmienić w oknie Zdarzenia 
 - Enter na serwerze lub wiadomości prywatnej otwiera ją; na kategorii kanałów zwija ją lub rozwija.
 - Błędnie napisane słowa odtwarzają dźwięk błędu NVDA podczas pisania.
 - Mikrofon i dźwięk to przełączniki: naciśnij X, aby do nich przejść.
+- Przecinek i Shift+przecinek przechodzą na koniec lub początek listy albo wiadomości.
+- Jeśli Discord się zawiesi, NVDA to zgłosi, zamiast zawiesić się razem z nim.
 
 ## Starsza aplikacja
 
@@ -38,7 +40,7 @@ Raz dziennie dodatek sprawdza w serwisie GitHub, czy jest nowa wersja, i pyta pr
 
 ## Zgłaszanie problemu
 
-Naciśnij NVDA+alt+r na elemencie, na którym występuje problem. Raport jest zapisywany w `%APPDATA%\nvda\discordAppAccess-reports`; może zawierać nazwy, więc przeczytaj go przed udostępnieniem. Wyślij go z opisem na [GitHub](https://github.com/Naxedim/DiscordAppAccess/issues).
+Naciśnij NVDA+alt+r na elemencie, na którym występuje problem. Raport jest zapisywany w `%APPDATA%\nvda\discordAppAccess-reports`; nazwy i teksty w nim są zamaskowane, więc nie zawiera niczego osobistego. Wyślij go z opisem na [GitHub](https://github.com/Naxedim/DiscordAppAccess/issues).
 
 Pytania, pomysły i opinie są mile widziane w [dyskusjach](https://github.com/Naxedim/DiscordAppAccess/discussions).
 

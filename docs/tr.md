@@ -26,6 +26,8 @@ Bu tuşlar yalnızca Discord'da çalışır. NVDA'nın Girdi hareketleri bölüm
 - Bir sunucu veya doğrudan mesaj üzerinde Enter onu açar; bir kanal kategorisinde daraltır veya genişletir.
 - Yanlış yazılmış kelimeler, siz yazarken NVDA'nın hata sesini çalar.
 - Mikrofon ve ses birer anahtardır: onlara ulaşmak için X tuşuna basın.
+- Virgül ve Shift+virgül, bir listenin veya iletinin sonuna ya da başına atlar.
+- Discord donarsa NVDA onunla birlikte donmak yerine bunu söyler.
 
 ## Eski uygulama
 
@@ -38,7 +40,7 @@ Eklenti günde bir kez GitHub'da yeni sürüm olup olmadığına bakar ve yükle
 
 ## Sorun bildirme
 
-Sorunun yaşandığı öğede NVDA+alt+r tuşlarına basın. Rapor `%APPDATA%\nvda\discordAppAccess-reports` klasörüne kaydedilir; isimler içerebilir, bu yüzden paylaşmadan önce okuyun. Bir açıklamayla birlikte [GitHub](https://github.com/Naxedim/DiscordAppAccess/issues) üzerinden gönderin.
+Sorunun yaşandığı öğede NVDA+alt+r tuşlarına basın. Rapor `%APPDATA%\nvda\discordAppAccess-reports` klasörüne kaydedilir; içindeki isimler ve metinler maskelenir, bu yüzden kişisel hiçbir şey içermez. Bir açıklamayla birlikte [GitHub](https://github.com/Naxedim/DiscordAppAccess/issues) üzerinden gönderin.
 
 Sorular, fikirler ve geri bildirimler [tartışmalarda](https://github.com/Naxedim/DiscordAppAccess/discussions) memnuniyetle karşılanır.
 

@@ -26,6 +26,8 @@ Deze toetsen werken alleen in Discord. Ze kunnen worden gewijzigd in de Invoerha
 - Enter op een server of een privébericht opent het; op een kanaalcategorie klapt het in of uit.
 - Verkeerd gespelde woorden laten het foutgeluid van NVDA horen terwijl u typt.
 - Microfoon en geluid zijn schakelaars: druk op X om ze te bereiken.
+- Komma en Shift+komma springen naar het einde of het begin van een lijst of bericht.
+- Als Discord vastloopt, meldt NVDA dat in plaats van mee vast te lopen.
 
 ## Oudere app
 
@@ -38,7 +40,7 @@ Eén keer per dag controleert de add-on op GitHub of er een nieuwe versie is en 
 
 ## Een probleem melden
 
-Druk op NVDA+alt+r op het element waar het probleem zich voordoet. Het rapport wordt opgeslagen in `%APPDATA%\nvda\discordAppAccess-reports`; het kan namen bevatten, dus lees het voordat u het deelt. Stuur het met een beschrijving via [GitHub](https://github.com/Naxedim/DiscordAppAccess/issues).
+Druk op NVDA+alt+r op het element waar het probleem zich voordoet. Het rapport wordt opgeslagen in `%APPDATA%\nvda\discordAppAccess-reports`; namen en teksten erin zijn afgeschermd, dus het bevat niets persoonlijks. Stuur het met een beschrijving via [GitHub](https://github.com/Naxedim/DiscordAppAccess/issues).
 
 Vragen, ideeën en feedback zijn welkom in de [discussies](https://github.com/Naxedim/DiscordAppAccess/discussions).
 

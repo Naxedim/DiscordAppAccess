@@ -26,6 +26,8 @@ Dessa tangenter fungerar bara i Discord. De kan ändras i NVDA:s Inmatningsgeste
 - Enter på en server eller ett direktmeddelande öppnar det; på en kanalkategori fälls den ihop eller ut.
 - Felstavade ord spelar upp NVDA:s felljud medan du skriver.
 - Mikrofon och ljud är omkopplare: tryck på X för att komma till dem.
+- Komma och Skift+komma hoppar till slutet eller början av en lista eller ett meddelande.
+- Om Discord hänger sig säger NVDA det i stället för att hänga sig med.
 
 ## Äldre appen
 
@@ -38,7 +40,7 @@ En gång om dagen letar tillägget efter en ny version på GitHub och frågar in
 
 ## Rapportera ett problem
 
-Tryck NVDA+alt+r på elementet där problemet uppstår. Rapporten sparas i `%APPDATA%\nvda\discordAppAccess-reports`; den kan innehålla namn, så läs den innan du delar den. Skicka den med en beskrivning på [GitHub](https://github.com/Naxedim/DiscordAppAccess/issues).
+Tryck NVDA+alt+r på elementet där problemet uppstår. Rapporten sparas i `%APPDATA%\nvda\discordAppAccess-reports`; namn och texter i den är maskerade, så den innehåller inget personligt. Skicka den med en beskrivning på [GitHub](https://github.com/Naxedim/DiscordAppAccess/issues).
 
 Frågor, idéer och synpunkter är välkomna i [diskussionerna](https://github.com/Naxedim/DiscordAppAccess/discussions).
 

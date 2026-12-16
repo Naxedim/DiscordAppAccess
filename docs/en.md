@@ -26,6 +26,8 @@ These keys work only in Discord. They can be changed in NVDA's Input gestures, c
 - Enter on a server or a direct message opens it; on a channel category, folds or unfolds it.
 - Misspelled words play NVDA's error sound as you type.
 - Microphone and sound are switches: press X to reach them.
+- Comma and Shift+comma jump to the end or start of a list or message.
+- If Discord freezes, NVDA says so instead of freezing with it.
 
 ## Older app
 
@@ -38,7 +40,7 @@ Once a day, the add-on checks GitHub for a new version and asks before installin
 
 ## Reporting a problem
 
-Press NVDA+alt+r on the element where the problem happens. The report is saved in `%APPDATA%\nvda\discordAppAccess-reports`; it may contain names, so read it before sharing. Send it with a description on [GitHub](https://github.com/Naxedim/DiscordAppAccess/issues).
+Press NVDA+alt+r on the element where the problem happens. The report is saved in `%APPDATA%\nvda\discordAppAccess-reports`; names and texts in it are masked, so it holds nothing personal. Send it with a description on [GitHub](https://github.com/Naxedim/DiscordAppAccess/issues).
 
 Questions, ideas and feedback are welcome in the [discussions](https://github.com/Naxedim/DiscordAppAccess/discussions).
 

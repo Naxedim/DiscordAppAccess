@@ -26,6 +26,8 @@ Estas teclas solo funcionan en Discord. Se pueden cambiar en los Gestos de entra
 - Intro en un servidor o en un mensaje directo lo abre; en una categoría de canales, la pliega o la despliega.
 - Las palabras mal escritas reproducen el sonido de error de NVDA mientras escribes.
 - El micrófono y el sonido son interruptores: pulsa X para llegar a ellos.
+- La coma y Mayús+coma saltan al final o al principio de una lista o de un mensaje.
+- Si Discord se congela, NVDA lo dice en lugar de congelarse con él.
 
 ## Aplicación anterior
 
@@ -38,7 +40,7 @@ Una vez al día, el complemento busca en GitHub una versión nueva y pregunta an
 
 ## Informar de un problema
 
-Pulsa NVDA+alt+r en el elemento donde ocurre el problema. El informe se guarda en `%APPDATA%\nvda\discordAppAccess-reports`; puede contener nombres, así que léelo antes de compartirlo. Envíalo con una descripción en [GitHub](https://github.com/Naxedim/DiscordAppAccess/issues).
+Pulsa NVDA+alt+r en el elemento donde ocurre el problema. El informe se guarda en `%APPDATA%\nvda\discordAppAccess-reports`; los nombres y textos que contiene están ocultos, así que no incluye nada personal. Envíalo con una descripción en [GitHub](https://github.com/Naxedim/DiscordAppAccess/issues).
 
 Las preguntas, ideas y comentarios son bienvenidos en las [discusiones](https://github.com/Naxedim/DiscordAppAccess/discussions).
 

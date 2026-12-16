@@ -26,6 +26,8 @@ Questi tasti funzionano solo in Discord. Possono essere cambiati nei Gesti di in
 - Invio su un server o un messaggio diretto lo apre; su una categoria di canali, la comprime o la espande.
 - Le parole scritte male riproducono il suono di errore di NVDA mentre scrivi.
 - Microfono e audio sono interruttori: premi X per raggiungerli.
+- La virgola e Maiusc+virgola saltano alla fine o all'inizio di un elenco o di un messaggio.
+- Se Discord si blocca, NVDA lo dice invece di bloccarsi con lui.
 
 ## Vecchia app
 
@@ -38,7 +40,7 @@ Una volta al giorno, il componente aggiuntivo controlla su GitHub se c'è una nu
 
 ## Segnalare un problema
 
-Premi NVDA+alt+r sull'elemento in cui si verifica il problema. Il rapporto viene salvato in `%APPDATA%\nvda\discordAppAccess-reports`; può contenere nomi, quindi leggilo prima di condividerlo. Invialo con una descrizione su [GitHub](https://github.com/Naxedim/DiscordAppAccess/issues).
+Premi NVDA+alt+r sull'elemento in cui si verifica il problema. Il rapporto viene salvato in `%APPDATA%\nvda\discordAppAccess-reports`; i nomi e i testi al suo interno sono oscurati, quindi non contiene nulla di personale. Invialo con una descrizione su [GitHub](https://github.com/Naxedim/DiscordAppAccess/issues).
 
 Domande, idee e commenti sono benvenuti nelle [discussioni](https://github.com/Naxedim/DiscordAppAccess/discussions).
 

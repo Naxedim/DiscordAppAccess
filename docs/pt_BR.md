@@ -26,6 +26,8 @@ Estas teclas funcionam somente no Discord. Elas podem ser alteradas em Comandos 
 - Enter em um servidor ou em uma mensagem direta abre-o; em uma categoria de canais, recolhe ou expande.
 - Palavras com erro ortográfico tocam o som de erro do NVDA enquanto você digita.
 - Microfone e som são interruptores: pressione X para chegar a eles.
+- Vírgula e Shift+vírgula saltam para o fim ou o início de uma lista ou mensagem.
+- Se o Discord travar, o NVDA avisa em vez de travar junto com ele.
 
 ## Aplicativo antigo
 
@@ -38,7 +40,7 @@ Uma vez por dia, o complemento verifica no GitHub se há uma nova versão e perg
 
 ## Relatar um problema
 
-Pressione NVDA+alt+r no elemento em que o problema acontece. O relatório é salvo em `%APPDATA%\nvda\discordAppAccess-reports`; ele pode conter nomes, portanto leia-o antes de compartilhar. Envie-o com uma descrição no [GitHub](https://github.com/Naxedim/DiscordAppAccess/issues).
+Pressione NVDA+alt+r no elemento em que o problema acontece. O relatório é salvo em `%APPDATA%\nvda\discordAppAccess-reports`; nomes e textos nele são mascarados, portanto ele não contém nada pessoal. Envie-o com uma descrição no [GitHub](https://github.com/Naxedim/DiscordAppAccess/issues).
 
 Perguntas, ideias e comentários são bem-vindos nas [discussões](https://github.com/Naxedim/DiscordAppAccess/discussions).
 

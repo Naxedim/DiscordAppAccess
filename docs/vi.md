@@ -26,6 +26,8 @@ Các phím này chỉ hoạt động trong Discord. Có thể thay đổi trong 
 - Enter trên một máy chủ hoặc tin nhắn trực tiếp sẽ mở nó; trên một danh mục kênh, sẽ thu gọn hoặc mở rộng.
 - Từ sai chính tả phát âm thanh lỗi của NVDA khi bạn gõ.
 - Micrô và âm thanh là các công tắc: nhấn X để đến chúng.
+- Dấu phẩy và Shift+dấu phẩy nhảy đến cuối hoặc đầu của danh sách hoặc tin nhắn.
+- Nếu Discord bị treo, NVDA sẽ báo cho bạn thay vì treo theo.
 
 ## Ứng dụng cũ
 
@@ -38,7 +40,7 @@ Mỗi ngày một lần, add-on kiểm tra GitHub xem có phiên bản mới kh�
 
 ## Báo cáo sự cố
 
-Nhấn NVDA+alt+r trên phần tử gặp sự cố. Báo cáo được lưu trong `%APPDATA%\nvda\discordAppAccess-reports`; báo cáo có thể chứa tên, nên hãy đọc lại trước khi chia sẻ. Gửi kèm mô tả trên [GitHub](https://github.com/Naxedim/DiscordAppAccess/issues).
+Nhấn NVDA+alt+r trên phần tử gặp sự cố. Báo cáo được lưu trong `%APPDATA%\nvda\discordAppAccess-reports`; tên và văn bản trong báo cáo đã được che, nên không chứa thông tin cá nhân. Gửi kèm mô tả trên [GitHub](https://github.com/Naxedim/DiscordAppAccess/issues).
 
 Mọi câu hỏi, ý tưởng và góp ý đều được hoan nghênh trong [thảo luận](https://github.com/Naxedim/DiscordAppAccess/discussions).
 

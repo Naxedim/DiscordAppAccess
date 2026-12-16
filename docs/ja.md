@@ -26,6 +26,8 @@ Discord の2つのデスクトップアプリ、新しいアプリ (Phoenix) と
 - サーバーやダイレクトメッセージで Enter を押すと開きます。チャンネルカテゴリでは、折りたたみまたは展開します。
 - スペルの間違った単語は、入力中に NVDA のエラー音が鳴ります。
 - マイクとサウンドはスイッチです。X を押して移動します。
+- カンマと Shift+カンマで、リストまたはメッセージの末尾や先頭に移動します。
+- Discord がフリーズすると、NVDA も一緒にフリーズせず、そのことを知らせます。
 
 ## 古いアプリ
 
@@ -38,7 +40,7 @@ Discord の2つのデスクトップアプリ、新しいアプリ (Phoenix) と
 
 ## 問題の報告
 
-問題が起きている要素で NVDA+alt+r を押します。レポートは `%APPDATA%\nvda\discordAppAccess-reports` に保存されます。名前が含まれることがあるため、共有する前に読んでください。説明を添えて [GitHub](https://github.com/Naxedim/DiscordAppAccess/issues) に送ってください。
+問題が起きている要素で NVDA+alt+r を押します。レポートは `%APPDATA%\nvda\discordAppAccess-reports` に保存されます。名前とテキストはマスクされているため、個人情報は含まれません。説明を添えて [GitHub](https://github.com/Naxedim/DiscordAppAccess/issues) に送ってください。
 
 質問、アイデア、ご意見は[ディスカッション](https://github.com/Naxedim/DiscordAppAccess/discussions)へどうぞ。
 

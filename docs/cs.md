@@ -26,6 +26,8 @@ Tyto klávesy fungují pouze v Discordu. Lze je změnit v NVDA v dialogu Vstupn�
 - Enter na serveru nebo přímé zprávě ji otevře; na kategorii kanálů ji sbalí nebo rozbalí.
 - Slova s pravopisnou chybou přehrají při psaní chybový zvuk NVDA.
 - Mikrofon a zvuk jsou přepínače: dostanete se k nim klávesou X.
+- Čárka a Shift+čárka přeskočí na konec nebo začátek seznamu či zprávy.
+- Pokud Discord přestane reagovat, NVDA to oznámí, místo aby se zasekl spolu s ním.
 
 ## Starší aplikace
 
@@ -38,7 +40,7 @@ Jednou denně doplněk zkontroluje na GitHubu novou verzi a před instalací se 
 
 ## Hlášení problému
 
-Stiskněte NVDA+alt+r na prvku, kde se problém projevuje. Hlášení se uloží do `%APPDATA%\nvda\discordAppAccess-reports`; může obsahovat jména, proto si ho před sdílením přečtěte. Pošlete ho s popisem na [GitHub](https://github.com/Naxedim/DiscordAppAccess/issues).
+Stiskněte NVDA+alt+r na prvku, kde se problém projevuje. Hlášení se uloží do `%APPDATA%\nvda\discordAppAccess-reports`; jména a texty v něm jsou zakryté, takže neobsahuje nic osobního. Pošlete ho s popisem na [GitHub](https://github.com/Naxedim/DiscordAppAccess/issues).
 
 Dotazy, nápady a ohlasy jsou vítány v [diskuzích](https://github.com/Naxedim/DiscordAppAccess/discussions).
 

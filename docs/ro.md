@@ -26,6 +26,8 @@ Aceste taste funcționează doar în Discord. Pot fi schimbate în Gesturi de in
 - Enter pe un server sau pe un mesaj direct îl deschide; pe o categorie de canale, o restrânge sau o extinde.
 - Cuvintele scrise greșit redau sunetul de eroare al NVDA pe măsură ce tastați.
 - Microfonul și sunetul sunt comutatoare: apăsați X pentru a ajunge la ele.
+- Virgula și Shift+virgulă sar la sfârșitul sau la începutul unei liste sau al unui mesaj.
+- Dacă Discord îngheață, NVDA spune acest lucru, în loc să înghețe împreună cu el.
 
 ## Aplicația veche
 
@@ -38,7 +40,7 @@ O dată pe zi, suplimentul verifică pe GitHub dacă există o versiune nouă ș
 
 ## Raportarea unei probleme
 
-Apăsați NVDA+alt+r pe elementul la care apare problema. Raportul este salvat în `%APPDATA%\nvda\discordAppAccess-reports`; poate conține nume, așa că citiți-l înainte de a-l partaja. Trimiteți-l cu o descriere pe [GitHub](https://github.com/Naxedim/DiscordAppAccess/issues).
+Apăsați NVDA+alt+r pe elementul la care apare problema. Raportul este salvat în `%APPDATA%\nvda\discordAppAccess-reports`; numele și textele din el sunt mascate, deci nu conține nimic personal. Trimiteți-l cu o descriere pe [GitHub](https://github.com/Naxedim/DiscordAppAccess/issues).
 
 Întrebările, ideile și părerile sunt binevenite în [discuții](https://github.com/Naxedim/DiscordAppAccess/discussions).
 

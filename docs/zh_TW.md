@@ -26,6 +26,8 @@
 - 在伺服器或私人訊息上按 Enter 會開啟它；在頻道類別上，則摺疊或展開。
 - 輸入時，拼字錯誤的單字會播放 NVDA 的錯誤音效。
 - 麥克風和聲音是切換開關：按 X 可以找到它們。
+- 逗號和 Shift+逗號可跳到清單或訊息的結尾或開頭。
+- 如果 Discord 當機，NVDA 會提示，而不是跟著一起當機。
 
 ## 舊應用程式
 
@@ -38,7 +40,7 @@
 
 ## 回報問題
 
-在發生問題的元素上按 NVDA+alt+r。報告儲存在 `%APPDATA%\nvda\discordAppAccess-reports`；其中可能包含名稱，分享前請先閱讀。請連同說明一起傳送到 [GitHub](https://github.com/Naxedim/DiscordAppAccess/issues)。
+在發生問題的元素上按 NVDA+alt+r。報告儲存在 `%APPDATA%\nvda\discordAppAccess-reports`；其中的名稱和文字已被遮蓋，因此不含任何個人資訊。請連同說明一起傳送到 [GitHub](https://github.com/Naxedim/DiscordAppAccess/issues)。
 
 歡迎在[討論區](https://github.com/Naxedim/DiscordAppAccess/discussions)提出問題、想法和意見。
 

@@ -26,6 +26,8 @@ Leidžia naudotis abiem Discord darbalaukio programomis su NVDA: nauja programa 
 - Enter ant serverio ar tiesioginės žinutės ją atidaro; ant kanalų kategorijos – sutraukia arba išskleidžia.
 - Rašant klaidingi žodžiai grojami NVDA klaidos garsu.
 - Mikrofonas ir garsas yra jungikliai: paspauskite X, kad juos pasiektumėte.
+- Kablelis ir Shift+kablelis peršoka į sąrašo ar pranešimo pabaigą arba pradžią.
+- Jei „Discord“ užstringa, NVDA tai pasako, užuot strigęs kartu.
 
 ## Senesnė programa
 
@@ -38,7 +40,7 @@ Kartą per dieną priedas patikrina, ar GitHub yra nauja versija, ir paklausia p
 
 ## Pranešimas apie problemą
 
-Paspauskite NVDA+alt+r ant elemento, kuriame kyla problema. Ataskaita išsaugoma aplanke `%APPDATA%\nvda\discordAppAccess-reports`; joje gali būti vardų, todėl perskaitykite ją prieš dalindamiesi. Atsiųskite ją su aprašymu per [GitHub](https://github.com/Naxedim/DiscordAppAccess/issues).
+Paspauskite NVDA+alt+r ant elemento, kuriame kyla problema. Ataskaita išsaugoma aplanke `%APPDATA%\nvda\discordAppAccess-reports`; vardai ir tekstai joje paslėpti, todėl joje nėra nieko asmeniško. Atsiųskite ją su aprašymu per [GitHub](https://github.com/Naxedim/DiscordAppAccess/issues).
 
 Klausimai, idėjos ir atsiliepimai laukiami [diskusijose](https://github.com/Naxedim/DiscordAppAccess/discussions).
 

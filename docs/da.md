@@ -26,6 +26,8 @@ Disse taster virker kun i Discord. De kan ændres i NVDA's Inputbevægelser, kat
 - Enter på en server eller en direkte besked åbner den; på en kanalkategori folder den sammen eller ud.
 - Forkert stavede ord afspiller NVDA's fejllyd, mens du skriver.
 - Mikrofon og lyd er kontakter: tryk på X for at komme til dem.
+- Komma og Shift+komma springer til slutningen eller starten af en liste eller en besked.
+- Hvis Discord fryser, siger NVDA det i stedet for at fryse med.
 
 ## Ældre program
 
@@ -38,7 +40,7 @@ Disse taster virker kun i Discord. De kan ændres i NVDA's Inputbevægelser, kat
 
 ## Rapportering af et problem
 
-Tryk på NVDA+alt+r på det element, hvor problemet opstår. Rapporten gemmes i `%APPDATA%\nvda\discordAppAccess-reports`; den kan indeholde navne, så læs den, før du deler den. Send den med en beskrivelse på [GitHub](https://github.com/Naxedim/DiscordAppAccess/issues).
+Tryk på NVDA+alt+r på det element, hvor problemet opstår. Rapporten gemmes i `%APPDATA%\nvda\discordAppAccess-reports`; navne og tekster i den er maskeret, så den indeholder intet personligt. Send den med en beskrivelse på [GitHub](https://github.com/Naxedim/DiscordAppAccess/issues).
 
 Spørgsmål, idéer og kommentarer er velkomne i [diskussionerne](https://github.com/Naxedim/DiscordAppAccess/discussions).
 

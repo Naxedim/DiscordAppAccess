@@ -26,6 +26,8 @@ Ove tipke rade samo u Discordu. Mogu se promijeniti u NVDA-inim Input gestures, 
 - Enter na poslužitelju ili izravnoj poruci otvara ga; na kategoriji kanala, sažima je ili proširuje.
 - Pogrešno napisane riječi sviraju NVDA-ov zvuk pogreške dok tipkaš.
 - Mikrofon i zvuk su prekidači: pritisni X da stigneš do njih.
+- Zarez i Shift+zarez skaču na kraj ili početak popisa ili poruke.
+- Ako se Discord zamrzne, NVDA to kaže umjesto da se zamrzne s njim.
 
 ## Starija aplikacija
 
@@ -38,7 +40,7 @@ Jednom dnevno dodatak provjerava GitHub za novu verziju i pita prije instalacije
 
 ## Prijava problema
 
-Pritisni NVDA+alt+r na elementu na kojem se problem pojavljuje. Izvješće se sprema u `%APPDATA%\nvda\discordAppAccess-reports`; može sadržavati imena, stoga ga pročitaj prije dijeljenja. Pošalji ga s opisom na [GitHub](https://github.com/Naxedim/DiscordAppAccess/issues).
+Pritisni NVDA+alt+r na elementu na kojem se problem pojavljuje. Izvješće se sprema u `%APPDATA%\nvda\discordAppAccess-reports`; imena i tekstovi u njemu su maskirani, pa ne sadrži ništa osobno. Pošalji ga s opisom na [GitHub](https://github.com/Naxedim/DiscordAppAccess/issues).
 
 Pitanja, ideje i povratne informacije dobrodošli su u [raspravama](https://github.com/Naxedim/DiscordAppAccess/discussions).
 

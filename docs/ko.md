@@ -26,6 +26,8 @@ Discord의 데스크톱 앱 두 가지, 새 앱(Phoenix)과 이전 앱을 NVDA�
 - 서버나 다이렉트 메시지에서 Enter를 누르면 열립니다. 채널 범주에서는 접거나 펼칩니다.
 - 철자가 틀린 단어는 입력하는 동안 NVDA의 오류 소리가 납니다.
 - 마이크와 소리는 스위치입니다. X를 눌러 이동합니다.
+- 쉼표와 Shift+쉼표는 목록 또는 메시지의 끝이나 처음으로 이동합니다.
+- Discord가 멈추면 NVDA는 함께 멈추지 않고 그 사실을 알려 줍니다.
 
 ## 이전 앱
 
@@ -38,7 +40,7 @@ Discord의 데스크톱 앱 두 가지, 새 앱(Phoenix)과 이전 앱을 NVDA�
 
 ## 문제 보고
 
-문제가 발생하는 요소에서 NVDA+alt+r을 누르십시오. 보고서는 `%APPDATA%\nvda\discordAppAccess-reports`에 저장됩니다. 이름이 포함될 수 있으므로 공유하기 전에 읽어 보십시오. 설명과 함께 [GitHub](https://github.com/Naxedim/DiscordAppAccess/issues)로 보내십시오.
+문제가 발생하는 요소에서 NVDA+alt+r을 누르십시오. 보고서는 `%APPDATA%\nvda\discordAppAccess-reports`에 저장됩니다. 이름과 텍스트는 가려져 있으므로 개인 정보가 들어 있지 않습니다. 설명과 함께 [GitHub](https://github.com/Naxedim/DiscordAppAccess/issues)로 보내십시오.
 
 질문, 아이디어, 의견은 [토론](https://github.com/Naxedim/DiscordAppAccess/discussions)에 남겨 주세요.
 

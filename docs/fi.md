@@ -26,6 +26,8 @@ Nämä näppäimet toimivat vain Discordissa. Niitä voi muuttaa NVDA:n Näppäi
 - Enter palvelimella tai yksityisviestillä avaa sen; kanavaluokassa sulkee tai avaa sen.
 - Väärin kirjoitetut sanat toistavat NVDA:n virheäänen kirjoittaessasi.
 - Mikrofoni ja ääni ovat kytkimiä: pääset niihin painamalla X.
+- Pilkku ja Shift+pilkku hyppäävät luettelon tai viestin loppuun tai alkuun.
+- Jos Discord jäätyy, NVDA kertoo siitä sen sijaan, että jäätyisi mukana.
 
 ## Vanhempi sovellus
 
@@ -38,7 +40,7 @@ Kerran päivässä lisäosa tarkistaa GitHubista uuden version ja kysyy ennen as
 
 ## Ongelmasta ilmoittaminen
 
-Paina NVDA+alt+r kohteella, jossa ongelma esiintyy. Raportti tallennetaan kansioon `%APPDATA%\nvda\discordAppAccess-reports`; se voi sisältää nimiä, joten lue se ennen jakamista. Lähetä se kuvauksen kanssa [GitHubiin](https://github.com/Naxedim/DiscordAppAccess/issues).
+Paina NVDA+alt+r kohteella, jossa ongelma esiintyy. Raportti tallennetaan kansioon `%APPDATA%\nvda\discordAppAccess-reports`; sen nimet ja tekstit on peitetty, joten siinä ei ole mitään henkilökohtaista. Lähetä se kuvauksen kanssa [GitHubiin](https://github.com/Naxedim/DiscordAppAccess/issues).
 
 Kysymykset, ideat ja palaute ovat tervetulleita [keskusteluihin](https://github.com/Naxedim/DiscordAppAccess/discussions).
 

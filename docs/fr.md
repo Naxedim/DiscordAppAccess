@@ -26,6 +26,8 @@ Ces touches ne marchent que dans Discord. Elles se changent dans les Gestes de c
 - Entrée sur un serveur ou un message privé l'ouvre ; sur une catégorie de salons, la replie ou la déplie.
 - Les mots mal écrits font jouer le son d'erreur de NVDA pendant la frappe.
 - Le micro et le son sont des interrupteurs : touche X pour y aller.
+- Virgule et Maj+virgule vont à la fin ou au début d'une liste ou d'un message.
+- Si Discord se fige, NVDA le dit au lieu de se figer avec lui.
 
 ## Ancienne application
 
@@ -38,7 +40,7 @@ Une fois par jour, l'extension cherche une nouvelle version sur GitHub et demand
 
 ## Signaler un problème
 
-Appuyer sur NVDA+alt+r sur l'élément où se trouve le problème. Le rapport est enregistré dans `%APPDATA%\nvda\discordAppAccess-reports` ; il peut contenir des noms, le relire avant de le partager. L'envoyer avec une description sur [GitHub](https://github.com/Naxedim/DiscordAppAccess/issues).
+Appuyer sur NVDA+alt+r sur l'élément où se trouve le problème. Le rapport est enregistré dans `%APPDATA%\nvda\discordAppAccess-reports` ; les noms et les textes y sont masqués, il ne contient rien de personnel. L'envoyer avec une description sur [GitHub](https://github.com/Naxedim/DiscordAppAccess/issues).
 
 Questions, idées et avis sont les bienvenus dans les [discussions](https://github.com/Naxedim/DiscordAppAccess/discussions).
 

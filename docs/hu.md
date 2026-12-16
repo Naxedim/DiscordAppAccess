@@ -26,6 +26,8 @@ Ezek a billentyűk csak a Discordban működnek. Az NVDA Input gestures párbesz
 - Az Enter egy szerveren vagy közvetlen üzeneten megnyitja azt; egy csatornakategórián összecsukja vagy kinyitja.
 - A hibásan írt szavaknál gépelés közben megszólal az NVDA hibahangja.
 - A mikrofon és a hang kapcsoló: az X megnyomásával érhetők el.
+- A vessző és a Shift+vessző a lista vagy az üzenet végére, illetve elejére ugrik.
+- Ha a Discord lefagy, az NVDA ezt közli, ahelyett hogy vele együtt lefagyna.
 
 ## Régebbi alkalmazás
 
@@ -38,7 +40,7 @@ Naponta egyszer a bővítmény megnézi a GitHubon, van-e új verzió, és telep
 
 ## Hiba jelentése
 
-Nyomd meg az NVDA+alt+r billentyűt azon az elemen, ahol a hiba történik. A jelentés ide kerül: `%APPDATA%\nvda\discordAppAccess-reports`; nevek lehetnek benne, ezért megosztás előtt olvasd el. Küldd el leírással a [GitHub](https://github.com/Naxedim/DiscordAppAccess/issues) oldalra.
+Nyomd meg az NVDA+alt+r billentyűt azon az elemen, ahol a hiba történik. A jelentés ide kerül: `%APPDATA%\nvda\discordAppAccess-reports`; a benne lévő nevek és szövegek el vannak takarva, így semmi személyes nincs benne. Küldd el leírással a [GitHub](https://github.com/Naxedim/DiscordAppAccess/issues) oldalra.
 
 Kérdéseket, ötleteket és visszajelzéseket szívesen fogadunk a [beszélgetésekben](https://github.com/Naxedim/DiscordAppAccess/discussions).
 

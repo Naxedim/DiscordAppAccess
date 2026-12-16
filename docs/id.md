@@ -26,6 +26,8 @@ Tombol-tombol ini hanya berfungsi di Discord. Tombol dapat diubah di Input gestu
 - Enter pada server atau pesan langsung akan membukanya; pada kategori saluran, melipat atau membukanya.
 - Kata yang salah eja memainkan suara kesalahan NVDA saat Anda mengetik.
 - Mikrofon dan suara adalah sakelar: tekan X untuk menjangkaunya.
+- Koma dan Shift+koma melompat ke akhir atau awal daftar atau pesan.
+- Jika Discord macet, NVDA memberitahukannya alih-alih ikut macet.
 
 ## Aplikasi lama
 
@@ -38,7 +40,7 @@ Sekali sehari, add-on memeriksa GitHub untuk versi baru dan bertanya sebelum mem
 
 ## Melaporkan masalah
 
-Tekan NVDA+alt+r pada elemen tempat masalah terjadi. Laporan disimpan di `%APPDATA%\nvda\discordAppAccess-reports`; laporan mungkin berisi nama, jadi bacalah sebelum membagikannya. Kirim dengan deskripsi ke [GitHub](https://github.com/Naxedim/DiscordAppAccess/issues).
+Tekan NVDA+alt+r pada elemen tempat masalah terjadi. Laporan disimpan di `%APPDATA%\nvda\discordAppAccess-reports`; nama dan teks di dalamnya disamarkan, jadi tidak berisi hal pribadi. Kirim dengan deskripsi ke [GitHub](https://github.com/Naxedim/DiscordAppAccess/issues).
 
 Pertanyaan, ide, dan masukan dipersilakan di [diskusi](https://github.com/Naxedim/DiscordAppAccess/discussions).
 
