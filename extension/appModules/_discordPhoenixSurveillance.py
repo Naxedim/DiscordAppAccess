@@ -20,6 +20,7 @@ except ImportError:  # pragma: no cover
 	def isScriptWaiting():
 		return False
 
+from ._discordCommun import repond
 from . import _discordPhoenixPage as pagePhoenix
 from . import _discordPhoenixReperes as reperes
 from ._discordPhoenixLecture import Bilan, noeudDe, noterSiLente, requeteDeCache, requeteDeSonde, signatureUIA
@@ -49,6 +50,8 @@ CALME_APRES_TOUCHE = 0.25
 AGE_MAX_AVANT_TOUCHE = 0.3
 # Relectures après un changement de salon (millisecondes) : Phoenix remplit les messages après le titre.
 DELAIS_APRES_CHANGEMENT = (300, 900)
+# Discord figé (il ne traite plus ses messages) : rien n'est lu, nouvel essai après ce délai (millisecondes).
+DELAI_DISCORD_FIGE = 2000
 
 
 class Surveillance:
@@ -101,9 +104,27 @@ class Surveillance:
 			except Exception:
 				pass
 
+	def _discordRepond(self):
+		"""Faux si Discord est figé : aucun appel UIA alors, NVDA attendrait avec lui (muet, clavier compris).
+		Le début et la fin de chaque blocage sont écrits au journal (comparer_blocages.py peut les lire)."""
+		try:
+			fenetre = self.rootNVDAObject.windowHandle
+		except Exception:
+			fenetre = None
+		ok = repond(fenetre)
+		maintenant = time.monotonic()
+		debut = getattr(self, "_figeDepuis", None)
+		if not ok and debut is None:
+			self._figeDepuis = maintenant
+			log.info("discordAppAccess : Discord ne répond pas, page non relue")
+		elif ok and debut is not None:
+			self._figeDepuis = None
+			log.info("discordAppAccess : Discord répond de nouveau, après %.1f s" % (maintenant - debut))
+		return ok
+
 	def _relireSiVivant(self):
 		try:
-			if self.isAlive and not self._lectureContinue() and self._relire():
+			if self.isAlive and not self._lectureContinue() and self._discordRepond() and self._relire():
 				braille.handler.handleUpdate(self)
 		except Exception:
 			log.debugWarning("discordAppAccess : relecture impossible", exc_info=True)
@@ -172,7 +193,10 @@ class Surveillance:
 			if not (self.isAlive and getattr(self, "_nomChange", False)):
 				return
 			calme = time.monotonic() - getattr(self, "_derniereTouche", 0) > CALME_APRES_TOUCHE
-			if api.getFocusObject() in self and calme and not isScriptWaiting() and not self._lectureContinue():
+			if (
+				api.getFocusObject() in self and calme and not isScriptWaiting() and not self._lectureContinue()
+				and self._discordRepond()
+			):
 				if self._relire("nom"):
 					braille.handler.handleUpdate(self)
 			# Sinon le drapeau reste : la prochaine vérification (minuteur ou touche) relira.
@@ -239,8 +263,14 @@ class Surveillance:
 		except Exception:
 			dedans = True
 		self._horsDiscord = not dedans
+		if not dedans:
+			delai = DELAI_HORS_DISCORD
+		elif getattr(self, "_figeDepuis", None) is not None:
+			delai = DELAI_DISCORD_FIGE
+		else:
+			delai = DELAI_RELECTURE
 		try:
-			self._minuteur = wx.CallLater(DELAI_RELECTURE if dedans else DELAI_HORS_DISCORD, self._tic)
+			self._minuteur = wx.CallLater(delai, self._tic)
 		except Exception:
 			log.debugWarning("discordAppAccess : minuteur impossible", exc_info=True)
 
@@ -262,7 +292,9 @@ class Surveillance:
 		try:
 			focus = api.getFocusObject()
 			calme = time.monotonic() - getattr(self, "_derniereTouche", 0) > CALME_APRES_TOUCHE
-			if focus in self and self._salonChange() and not isScriptWaiting():
+			if focus in self and not self._discordRepond():
+				pass  # Discord figé : rien n'est lu, nouvel essai dans DELAI_DISCORD_FIGE ms.
+			elif focus in self and self._salonChange() and not isScriptWaiting():
 				# Nouveau salon : sans attendre que les touches se calment (journal du 14/12 : l'ancien salon
 				# restait lu plusieurs secondes en naviguant).
 				self._relireApresChangement()

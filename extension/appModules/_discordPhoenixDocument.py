@@ -95,7 +95,10 @@ class DocumentPhoenix(Surveillance, Defilement, Actions, browseMode.BrowseModeDo
 			# (latence en écrivant, joueur, 15/12). La relecture régulière suffit.
 			return super().getAlternativeScript(gesture, script)
 		try:
-			if self._salonChange():
+			if not self._discordRepond():
+				# Discord figé : la touche agit sur la page déjà lue, sans attendre Discord (150 ms au plus).
+				pass
+			elif self._salonChange():
 				self._relireApresChangement()
 			elif (
 				time.monotonic() - getattr(self, "_derniereLecture", 0) > AGE_MAX_AVANT_TOUCHE

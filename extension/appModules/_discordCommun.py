@@ -23,6 +23,35 @@ def messageDeMolette(x, y, crans):
 	return (WM_MOUSEWHEEL, ((120 * crans) & 0xFFFF) << 16, ((y & 0xFFFF) << 16) | (x & 0xFFFF))
 
 
+WM_NULL = 0x0000
+SMTO_BLOCK = 0x0001
+SMTO_ABORTIFHUNG = 0x0002
+# Attente maximale de la réponse de Discord avant de le croire figé (millisecondes).
+DELAI_REPONSE = 150
+
+
+def repond(fenetre, delai=DELAI_REPONSE):
+	"""Vrai si la fenêtre traite ses messages (WM_NULL rendu en moins de delai ms).
+
+	Phoenix se fige parfois (jusqu'à 47 s, journaux du 15 et du 16/12) ; un appel UIA fait pendant ce temps
+	attend avec lui sur le fil de NVDA, qui reste muet, clavier compris. Ce test coûte moins d'une milliseconde
+	quand Discord répond, delai ms au plus sinon. Pas de fenêtre ou ctypes en erreur : vrai (rien n'est sauté par
+	erreur) ; une fenêtre fermée : faux (rien à lire)."""
+	if not fenetre:
+		return True
+	try:
+		import ctypes
+		from ctypes import wintypes
+		envoyer = ctypes.WinDLL("user32").SendMessageTimeoutW
+		envoyer.argtypes = (wintypes.HWND, wintypes.UINT, wintypes.WPARAM, wintypes.LPARAM, wintypes.UINT,
+			wintypes.UINT, ctypes.POINTER(ctypes.c_size_t))
+		envoyer.restype = ctypes.c_size_t
+		resultat = ctypes.c_size_t()
+		return bool(envoyer(fenetre, WM_NULL, 0, 0, SMTO_BLOCK | SMTO_ABORTIFHUNG, delai, ctypes.byref(resultat)))
+	except Exception:
+		return True
+
+
 def posterMessages(fenetre, messages):
 	"""Poste les messages (message, wParam, lParam) à la fenêtre, dans l'ordre, sans attendre.
 

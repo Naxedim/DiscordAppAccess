@@ -1432,6 +1432,45 @@ class RelectureLegere(unittest.TestCase):
 		finally:
 			phoenix.estPhoenix, phoenix.api.getFocusObject = anciens
 
+	def test_discord_fige_rien_n_est_lu(self):
+		"""Discord ne répond plus : ni minuteur ni touche ne l'interrogent (NVDA restait bloqué avec lui)."""
+		wx, api = self.surveillance.wx, self.surveillance.api
+		anciens = (getattr(wx, "CallLater", None), api.getFocusObject, self.surveillance.repond,
+			self.surveillance.log.info)
+		delais, notes, reponse = [], [], [False]
+		wx.CallLater = lambda delai, fonction: delais.append(delai)
+		api.getFocusObject = lambda: types.SimpleNamespace(windowHandle=1)
+		self.surveillance.repond = lambda fenetre: reponse[0]
+		self.surveillance.log.info = notes.append
+		self.document.rootNVDAObject = types.SimpleNamespace(windowHandle=1)
+		self.document.isAlive = True
+		self.document._lectureContinue = lambda: False
+		self.document._salonChange = lambda: self.fail("titre lu pendant le blocage")
+		self.document._sondeVoitUnChangement = lambda: self.fail("sonde pendant le blocage")
+		try:
+			self.document._tic()
+			self.document._tic()
+			self.assertEqual(self.relectures, [])
+			self.assertEqual(delais, [self.surveillance.DELAI_DISCORD_FIGE] * 2)
+			# Avant une touche non plus.
+			base = self.module.browseMode.BrowseModeDocumentTreeInterceptor
+			base.getAlternativeScript = lambda self, gesture, script: script
+			self.document.passThrough = False
+			self.document._derniereLecture = 0
+			self.assertEqual(self.document.getAlternativeScript(None, "script"), "script")
+			self.assertEqual(self.relectures, [])
+			# Une ligne au début, une à la fin du blocage ; puis rythme normal.
+			reponse[0] = True
+			self.document._salonChange = lambda: False
+			self.document._derniereTouche = 0
+			self.document._tic()
+			self.assertEqual(len(notes), 2)
+			self.assertIn("ne répond pas", notes[0])
+			self.assertIn("répond de nouveau", notes[1])
+			self.assertEqual(delais[-1], self.surveillance.DELAI_RELECTURE)
+		finally:
+			(wx.CallLater, api.getFocusObject, self.surveillance.repond, self.surveillance.log.info) = anciens
+
 	def test_rien_de_relu_si_la_sonde_ne_voit_rien(self):
 		self.document._derniereLectureComplete = self.module.time.monotonic()
 		self.assertFalse(self.document._relireSiBesoin())
