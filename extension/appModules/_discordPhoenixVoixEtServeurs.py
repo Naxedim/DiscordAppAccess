@@ -119,6 +119,12 @@ def lirePing(fenetre):
 		except Exception:
 			log.warning("discordAppAccess : ping illisible", exc_info=True)
 			ui.message(_("Ping unavailable"))
+			if avant == 0:
+				# Fenêtre ouverte par l'extension : refermée aussi en cas d'erreur (audit 1.3.4).
+				try:
+					invoquer()
+				except Exception:
+					log.debugWarning("discordAppAccess : fenêtre du ping non refermée", exc_info=True)
 
 	core.callLater(DELAI_PING, lire)
 
