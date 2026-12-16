@@ -60,6 +60,9 @@ class Defilement:
 		try:
 			if time.monotonic() - getattr(self, "_dernierDefilement", 0) < INTERVALLE_DEFILEMENT:
 				return
+			if not self._discordRepond():
+				# Discord figé : ni lecture de la liste ni molette (relecture du 16/12).
+				return
 			fiche, sens = reperes.listeEnHaut(self._page, decalage), 1
 			if fiche is None and getattr(self, "_remonte", False):
 				# Revenir aux messages récents : seulement après être remonté dans ce salon (en bas, rien à charger).
