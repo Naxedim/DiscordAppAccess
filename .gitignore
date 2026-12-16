@@ -3,3 +3,4 @@ __pycache__/
 *.mo
 rapports/
 CLAUDE.md
+AUDIT_*.md
