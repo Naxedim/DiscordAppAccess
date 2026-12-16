@@ -211,6 +211,7 @@ class PartiePhoenix(appModuleHandler.AppModule):
 	@script(
 		# Translators: input help for the command that lists the spelling errors of the message field.
 		description=_("Discord: list the spelling errors of the message field"),
+		category="Discord",
 		gesture="kb:NVDA+alt+f",
 	)
 	def script_fautes(self, gesture):
@@ -238,6 +239,7 @@ class PartiePhoenix(appModuleHandler.AppModule):
 	@script(
 		# Translators: input help for the command that reports the voice connection ping in the new Discord app.
 		description=_("Discord: report the voice connection ping"),
+		category="Discord",
 		gesture="kb:NVDA+alt+p",
 	)
 	def script_ping(self, gesture):
