@@ -74,6 +74,22 @@ def messageDeMolette(x, y, crans):
 	return (WM_MOUSEWHEEL, ((120 * crans) & 0xFFFF) << 16, ((y & 0xFFFF) << 16) | (x & 0xFFFF))
 
 
+WM_MOUSEMOVE = 0x0200
+
+
+def messageDeSurvol(fenetre, x, y):
+	"""(message, wParam, lParam) d'un survol de la souris au point d'écran (x, y). WM_MOUSEMOVE veut le point dans la
+	fenêtre (coordonnées client), au contraire de la molette."""
+	import ctypes
+	from ctypes import wintypes
+	point = wintypes.POINT(x, y)
+	versClient = ctypes.WinDLL("user32").ScreenToClient
+	versClient.argtypes = (wintypes.HWND, ctypes.POINTER(wintypes.POINT))
+	versClient.restype = wintypes.BOOL
+	versClient(fenetre, ctypes.byref(point))
+	return (WM_MOUSEMOVE, 0, ((point.y & 0xFFFF) << 16) | (point.x & 0xFFFF))
+
+
 WM_NULL = 0x0000
 SMTO_BLOCK = 0x0001
 SMTO_ABORTIFHUNG = 0x0002

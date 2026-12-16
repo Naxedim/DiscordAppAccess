@@ -935,6 +935,73 @@ class Menus(unittest.TestCase):
 		self.assertIn("[checkmenuitem] Rendre muet", lignes)
 
 
+class Survol(unittest.TestCase):
+	"""Joueur, 16/12 : « Y aller » n'apparaît que sur le message épinglé survolé. Le curseur de NVDA tient lieu de
+	pointeur, dans les fenêtres de Discord seulement."""
+
+	def setUp(self):
+		_documentPhoenix()
+		self.survol = importlib.import_module("appModules._discordPhoenixSurvol")
+
+	def test_point_dans_la_partie_visible(self):
+		point = self.survol.pointDeSurvol
+		self.assertEqual(point((0, 100, 200, 300), (0, 0, 400, 500)), (100, 200))
+		# Message plus haut que la vue : ramené dans sa partie visible.
+		self.assertEqual(point((0, -500, 200, 300), (0, 0, 400, 500)), (100, 152))
+		self.assertIsNone(point((0, 600, 200, 700), (0, 0, 400, 500)))
+
+	def test_message_d_une_fenetre_survole_une_fois(self):
+		class Rect:
+			def __init__(self, gauche, haut, droite, bas):
+				self.left, self.top, self.right, self.bottom = gauche, haut, droite, bas
+
+		def element(*r):
+			return types.SimpleNamespace(CurrentBoundingRectangle=Rect(*r))
+
+		def message(n):
+			return Noeud(Role.GROUPING, "Auteur , épinglé %d , 10:07" % n, focalisable=True, rid=(5, n),
+				element=element(0, 100 * n, 200, 100 * n + 90), enfants=[_texte("épinglé %d" % n)])
+		racine = Noeud(Role.WINDOW, "Discord", enfants=[
+			Noeud(Role.LIST, "Messages", enfants=[message(9)]),
+			Noeud(Role.WINDOW, "Messages épinglés", focalisable=True, enfants=[
+				Noeud(Role.LIST, "Messages épinglés", element=element(0, 0, 400, 500),
+					enfants=[message(1), message(2)])])])
+		document = types.SimpleNamespace(_page=pagePhoenix.construirePage(racine), _ridSurvole=None,
+			rootNVDAObject=types.SimpleNamespace(windowHandle=7))
+		postes = []
+		anciens = (self.survol.posterMessages, self.survol.messageDeSurvol, self.survol.repond, self.survol.wx,
+			sys.modules.get("winUser"))
+		self.survol.posterMessages = lambda fenetre, messages: postes.extend(messages) or len(messages)
+		self.survol.messageDeSurvol = lambda fenetre, x, y: (x, y)
+		self.survol.repond = lambda fenetre: True
+		self.survol.wx = types.SimpleNamespace(CallLater=lambda *a: None)
+		devant = [7]
+		sys.modules["winUser"] = types.SimpleNamespace(getForegroundWindow=lambda: devant[0])
+		survoler = lambda decalage: self.survol.Survol._survoler(document, decalage)
+		texte = document._page.texte
+		try:
+			survoler(texte.index("épinglé 2"))
+			survoler(texte.index("épinglé 2"))
+			self.assertEqual(postes, [(100, 245)])
+			# Message du salon (hors fenêtre) : rien.
+			survoler(texte.index("épinglé 9"))
+			self.assertEqual(len(postes), 1)
+			# Discord derrière une autre fenêtre : rien.
+			devant[0] = 8
+			survoler(texte.index("épinglé 1"))
+			self.assertEqual(len(postes), 1)
+			devant[0] = 7
+			survoler(texte.index("épinglé 1"))
+			self.assertEqual(postes[-1], (100, 145))
+		finally:
+			(self.survol.posterMessages, self.survol.messageDeSurvol, self.survol.repond, self.survol.wx,
+				winUser) = anciens
+			if winUser is None:
+				sys.modules.pop("winUser", None)
+			else:
+				sys.modules["winUser"] = winUser
+
+
 class Fenetres(unittest.TestCase):
 	"""Boîte de réception et paramètres : boîtes de dialogue, titres comme dans la page web."""
 

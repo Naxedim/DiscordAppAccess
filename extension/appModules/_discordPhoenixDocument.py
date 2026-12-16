@@ -31,12 +31,13 @@ from ._discordPhoenixActions import Actions
 from ._discordPhoenixDefilement import Defilement
 from ._discordPhoenixLecture import ridDe
 from ._discordPhoenixSurveillance import AGE_MAX_AVANT_TOUCHE, AGE_MAX_COMPLET_AVANT_TOUCHE, Surveillance
+from ._discordPhoenixSurvol import Survol
 from ._discordPhoenixTexte import ElementRapide, TextePhoenix
 
 addonHandler.initTranslation()
 
 
-class DocumentPhoenix(Surveillance, Defilement, Actions, browseMode.BrowseModeDocumentTreeInterceptor):
+class DocumentPhoenix(Surveillance, Defilement, Survol, Actions, browseMode.BrowseModeDocumentTreeInterceptor):
 	TextInfo = TextePhoenix
 	# NVDA gère lui-même le curseur : chaque focus le déplace.
 	_focusEventMustUpdateCaretPosition = True

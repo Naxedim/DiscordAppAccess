@@ -39,6 +39,7 @@ class TextePhoenix(browseMode.BrowseModeDocumentTextInfo, textInfos.offsets.Offs
 	def _setCaretOffset(self, offset):
 		self.obj._selection = (offset, offset)
 		self.obj._curseurPose(offset)
+		self.obj._survoler(offset)
 
 	def _getSelectionOffsets(self):
 		return self.obj._selection
@@ -46,6 +47,7 @@ class TextePhoenix(browseMode.BrowseModeDocumentTextInfo, textInfos.offsets.Offs
 	def _setSelectionOffsets(self, start, end):
 		self.obj._selection = (start, end)
 		self.obj._curseurPose(start)
+		self.obj._survoler(start)
 
 	def _getLineOffsets(self, offset):
 		return self._page().ligneDe(offset)
