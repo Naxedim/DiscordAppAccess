@@ -224,8 +224,12 @@ class Defilement:
 		return True
 
 	def _pasVersLesRecents(self, ridAvant):
+		# Toute sortie sans nouveau défilement remet _versLesRecents à zéro : sinon Ctrl+Fin croyait la chaîne
+		# encore en cours et ne relançait rien (relecture du 16/12).
 		try:
-			if not self.isAlive:
+			# Discord figé : aucune lecture (NVDA se figerait avec lui), la chaîne s'arrête ; Ctrl+Fin la relance.
+			if not self.isAlive or not self._discordRepond():
+				self._versLesRecents = 0
 				return
 			if ridAvant is not None:
 				self._relire()
@@ -235,12 +239,14 @@ class Defilement:
 			self._versLesRecents -= 1
 			liste = reperes.listeDesMessages(self._page)
 			if liste is None:
+				self._versLesRecents = 0
 				return
 			avant = self._ridDuDernier()
 			self._dernierDefilement = time.monotonic()
 			self._defiler(self._objetDeFiche(liste), -1, CRANS_DEFILEMENT, "retour aux messages récents")
 			wx.CallLater(DELAI_RECENTS, self._pasVersLesRecents, avant)
 		except Exception:
+			self._versLesRecents = 0
 			avertir("discordAppAccess : retour aux messages récents impossible")
 
 	def _arriveAuxRecents(self):

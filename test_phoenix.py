@@ -1611,6 +1611,22 @@ class EntreeSurUnServeur(unittest.TestCase):
 		self.assertTrue(self.document.allerAuxRecents())
 		self.assertEqual(chaines, [1, 1])
 
+	def test_chaine_arretee_remise_a_zero(self):
+		# Relecture du 16/12 : chaîne arrêtée sans arriver en bas (Discord figé, liste introuvable), le
+		# compteur restait et Ctrl+Fin ne relançait rien. Discord figé : rien n'est lu.
+		self.document._page = pagePhoenix.construirePage(Noeud(Role.WINDOW, "Discord"))
+		self.document._termine = False
+		self.document._relire = lambda *a: self.fail("lecture de Discord figé")
+		self.document._discordRepond = lambda: False
+		self.document._versLesRecents = 3
+		self.document._pasVersLesRecents(None)
+		self.assertEqual(self.document._versLesRecents, 0)
+		self.document._discordRepond = lambda: True
+		self.document._enBas = lambda rid: False
+		self.document._versLesRecents = 3
+		self.document._pasVersLesRecents(None)
+		self.assertEqual(self.document._versLesRecents, 0)
+
 	def test_entree_sur_le_bouton_des_messages_recents(self):
 		appels = []
 		racine = Noeud(Role.WINDOW, "Discord", enfants=[Noeud(Role.LIST, "Messages", enfants=[
