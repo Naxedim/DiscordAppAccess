@@ -106,7 +106,7 @@ servers and channels: read them before sharing.
 ## Installation
 
 Download the `.nvda-addon` file from the [latest release](https://github.com/Naxedim/DiscordAppAccess/releases/latest)
-and open it. If you used the earlier add-on named `discordAccess`, remove it first.
+and open it.
 
 ## Documentation
 

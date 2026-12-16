@@ -23,8 +23,8 @@ SORTIE = os.path.join(ICI, "extension", "doc")
 NOM_DU_FICHIER = "readme.html"
 # Ce qui doit se retrouver tel quel dans chaque langue : touches NVDA, dossier des rapports, noms propres.
 REPERES = (
-	"NVDA+F5", "NVDA+F7", "NVDA+alt+f", "NVDA+alt+p", "NVDA+alt+m", "NVDA+alt+r", "Discord Message Hotkeys",
-	"%APPDATA%\\nvda\\discordAppAccess-reports", "2025.1", "Phoenix", "Rust", "GitHub", "UI Automation",
+	"NVDA+F5", "NVDA+F7", "NVDA+alt+f", "NVDA+alt+p", "NVDA+alt+m", "NVDA+alt+r", "Phoenix",
+	"%APPDATA%\\nvda\\discordAppAccess-reports", "2025.1", "GitHub",
 )
 
 
