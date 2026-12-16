@@ -1,0 +1,198 @@
+# -*- coding: utf-8 -*-
+"""Discord App Access, nouvelle application Discord (Phoenix) : lecture de la fenêtre par UIAutomation.
+
+Tout ce qui interroge Phoenix pour la page du mode navigation est ici : lecture complète de l'arbre (une requête de
+cache), sonde légère (enfants d'un élément seulement) et bilan des lectures au journal. Le document
+(_discordPhoenixDocument) décide quand lire ; la page (_discordPhoenixPage) décide quoi écrire.
+"""
+
+import time
+
+import controlTypes
+from logHandler import log
+
+from . import _discordPhoenixPage as pagePhoenix
+
+Role = controlTypes.Role
+State = controlTypes.State
+
+# Propriétés UIAutomation lues pour chaque élément (numéros fixes de UIAutomationClient).
+UIA_RUNTIME_ID = 30000
+UIA_CONTROL_TYPE = 30003
+UIA_NAME = 30005
+UIA_IS_KEYBOARD_FOCUSABLE = 30009
+UIA_IS_ENABLED = 30010
+UIA_CLASS_NAME = 30012
+UIA_IS_PASSWORD = 30019
+UIA_VALUE = 30045
+UIA_EXPAND_COLLAPSE = 30070
+UIA_IS_SELECTED = 30079
+UIA_TOGGLE = 30086
+UIA_HEADING_LEVEL = 30173
+PROPRIETES = (
+	UIA_RUNTIME_ID, UIA_CONTROL_TYPE, UIA_NAME, UIA_IS_KEYBOARD_FOCUSABLE, UIA_IS_ENABLED, UIA_CLASS_NAME,
+	UIA_IS_PASSWORD, UIA_VALUE, UIA_EXPAND_COLLAPSE, UIA_IS_SELECTED, UIA_TOGGLE, UIA_HEADING_LEVEL,
+)
+TREE_SCOPE_SUBTREE = 7
+TREE_SCOPE_ELEMENT_ET_ENFANTS = 3
+# UIA_HeadingLevel1 vaut 80051, ... jusqu'à 80059.
+NIVEAU_TITRE_1 = 80051
+PROFONDEUR_MAX = 60
+# Bilan au journal (niveau info) : nombre et durée des lectures, toutes les BILAN_TOUTES_LES secondes.
+BILAN_TOUTES_LES = 60.0
+
+
+def _valeur(element, propriete, type_):
+	"""La valeur en cache, ou None si l'élément ne la fournit pas.
+
+	Ex avec ignoreDefaultValue : sans lui, UIA rend la valeur par défaut d'une propriété non fournie,
+	et l'état de bascule par défaut est « indéterminé » (tous les boutons étaient lus « semi-coché »).
+	"""
+	try:
+		valeur = element.GetCachedPropertyValueEx(propriete, True)
+	except Exception:
+		return None
+	if type_ is bool:
+		return valeur if isinstance(valeur, bool) else None
+	if type_ is int:
+		return valeur if isinstance(valeur, int) and not isinstance(valeur, bool) else None
+	if type_ is tuple:
+		return tuple(valeur) if isinstance(valeur, (tuple, list)) and valeur else None
+	return valeur if isinstance(valeur, type_) else None
+
+
+def roleUIA(typeDeControle):
+	import UIAHandler
+	return UIAHandler.UIAControlTypesToNVDARoles.get(typeDeControle, Role.UNKNOWN)
+
+
+def noeudDe(element, profondeur=0):
+	"""Un Noeud (avec ses enfants) d'après un élément UIA lu avec la requête de cache."""
+	role = roleUIA(_valeur(element, UIA_CONTROL_TYPE, int))
+	nom = _valeur(element, UIA_NAME, str) or ""
+	role, etats = pagePhoenix.roleEtEtatsDeBascule(
+		role, _valeur(element, UIA_TOGGLE, int), _valeur(element, UIA_EXPAND_COLLAPSE, int), bool(nom.strip())
+	)
+	if _valeur(element, UIA_IS_ENABLED, bool) is False:
+		etats.add(State.UNAVAILABLE)
+	if _valeur(element, UIA_IS_PASSWORD, bool):
+		etats.add(State.PROTECTED)
+	if _valeur(element, UIA_IS_SELECTED, bool):
+		etats.add(pagePhoenix.etatChoisi(role))
+	niveau = _valeur(element, UIA_HEADING_LEVEL, int)
+	if niveau and NIVEAU_TITRE_1 <= niveau <= NIVEAU_TITRE_1 + 8:
+		# Le rôle reste celui de Phoenix (texte) : les règles de la page (faites sur l'arbre vu de l'extérieur,
+		# où ces titres sont des textes) s'appliquent ; le niveau de Phoenix ne sert que si aucune ne donne de titre.
+		niveau = niveau - NIVEAU_TITRE_1 + 1
+	else:
+		niveau = None
+	rid = _valeur(element, UIA_RUNTIME_ID, tuple)
+	enfants = []
+	if profondeur < PROFONDEUR_MAX:
+		try:
+			tableau = element.GetCachedChildren()
+		except Exception:
+			tableau = None
+		if tableau:
+			for rang in range(tableau.Length):
+				enfants.append(noeudDe(tableau.GetElement(rang), profondeur + 1))
+	return pagePhoenix.Noeud(
+		role,
+		nom=nom,
+		classe=_valeur(element, UIA_CLASS_NAME, str) or "",
+		focalisable=bool(_valeur(element, UIA_IS_KEYBOARD_FOCUSABLE, bool)),
+		etats=etats,
+		valeur=_valeur(element, UIA_VALUE, str) or None,
+		enfants=enfants,
+		element=element,
+		rid=tuple(rid) if rid else None,
+		niveau=niveau,
+	)
+
+
+def requeteDeCache():
+	"""Toutes les propriétés de PROPRIETES, pour tout l'arbre sous l'élément."""
+	import UIAHandler
+	requete = UIAHandler.handler.baseCacheRequest.Clone()
+	for propriete in PROPRIETES:
+		try:
+			requete.AddProperty(propriete)
+		except Exception:
+			log.debugWarning("discordAppAccess : propriété UIA %d refusée" % propriete)
+	requete.TreeScope = TREE_SCOPE_SUBTREE
+	requete.TreeFilter = UIAHandler.handler.clientObject.RawViewCondition
+	return requete
+
+
+def requeteDeSonde():
+	"""Identifiant et nom de l'élément et de ses enfants seulement."""
+	import UIAHandler
+	requete = UIAHandler.handler.clientObject.CreateCacheRequest()
+	requete.AddProperty(UIA_RUNTIME_ID)
+	requete.AddProperty(UIA_NAME)
+	requete.TreeScope = TREE_SCOPE_ELEMENT_ET_ENFANTS
+	requete.TreeFilter = UIAHandler.handler.clientObject.RawViewCondition
+	return requete
+
+
+def signatureUIA(element):
+	"""La signature (pagePhoenix.signatureDesEnfants) des enfants d'un élément lu avec la requête de sonde."""
+	try:
+		tableau = element.GetCachedChildren()
+	except Exception:
+		tableau = None
+	enfants = []
+	if tableau:
+		for rang in range(tableau.Length):
+			enfant = tableau.GetElement(rang)
+			rid = _valeur(enfant, UIA_RUNTIME_ID, tuple)
+			enfants.append((tuple(rid) if rid else None, _valeur(enfant, UIA_NAME, str) or ""))
+	return pagePhoenix.signatureDesEnfants(enfants)
+
+
+def ridDe(obj):
+	try:
+		return tuple(obj.UIAElement.GetRuntimeId())
+	except Exception:
+		return None
+
+
+class Bilan:
+	"""Nombre et durée des lectures (complètes, sondes) et raisons des lectures complètes ; une ligne au journal
+	toutes les BILAN_TOUTES_LES secondes, pour vérifier dans le journal du joueur ce que coûte la page."""
+
+	def __init__(self):
+		self._remettreAZero()
+
+	def _remettreAZero(self):
+		self.debut = time.monotonic()
+		self.compteurs = {}
+		self.raisons = {}
+
+	def compter(self, quoi, duree, raison=None):
+		nombre, total = self.compteurs.get(quoi, (0, 0.0))
+		self.compteurs[quoi] = (nombre + 1, total + duree)
+		if raison is not None:
+			self.raisons[raison] = self.raisons.get(raison, 0) + 1
+
+	def ligne(self):
+		"""La ligne du bilan, ou None si BILAN_TOUTES_LES secondes ne sont pas passées. Remet à zéro."""
+		duree = time.monotonic() - self.debut
+		if duree < BILAN_TOUTES_LES:
+			return None
+		completes, dureeCompletes = self.compteurs.get("complete", (0, 0.0))
+		sondes, dureeSondes = self.compteurs.get("sonde", (0, 0.0))
+		raisons = ", ".join("%s %d" % (raison, nombre) for raison, nombre in sorted(self.raisons.items()))
+		self._remettreAZero()
+		return (
+			"discordAppAccess : relecture légère, %d s : %d complètes (%d ms en moyenne ; %s), %d sondes (%.1f ms en moyenne)"
+			% (
+				duree, completes, dureeCompletes * 1000 / completes if completes else 0, raisons or "aucune",
+				sondes, dureeSondes * 1000 / sondes if sondes else 0,
+			)
+		)
+
+	def ecrire(self):
+		ligne = self.ligne()
+		if ligne is not None:
+			log.info(ligne)

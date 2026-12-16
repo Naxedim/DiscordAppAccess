@@ -1365,16 +1365,25 @@ class RelectureLegere(unittest.TestCase):
 		self.assertEqual(self.relectures, ["filet", "filet"])
 
 	def test_bilan_au_journal(self):
-		lignes = []
-		self.module.log.info = lambda texte: lignes.append(texte)
-		self.document._stats = None
+		lecture = importlib.import_module("appModules._discordPhoenixLecture")
+		self.document._lectures = None
 		self.document._compter("complete", 0.030, "sonde")
 		self.document._compter("sonde", 0.002)
-		self.document._stats["debut"] -= self.module.BILAN_TOUTES_LES
-		self.document._bilan()
-		self.assertEqual(len(lignes), 1)
-		self.assertIn("1 complètes (30 ms en moyenne ; sonde 1), 1 sondes (2.0 ms", lignes[0])
-		self.assertIsNone(self.document._stats)
+		bilan = self.document._lectures
+		self.assertIsNone(bilan.ligne())
+		bilan.debut -= lecture.BILAN_TOUTES_LES
+		ligne = bilan.ligne()
+		self.assertIn("1 complètes (30 ms en moyenne ; sonde 1), 1 sondes (2.0 ms", ligne)
+		# Remis à zéro après chaque ligne.
+		self.assertEqual(bilan.compteurs, {})
+		self.assertIsNone(bilan.ligne())
+
+	def test_lecture_dans_son_module(self):
+		"""La lecture UIA est dans _discordPhoenixLecture ; le document s'en sert sans la recopier."""
+		lecture = importlib.import_module("appModules._discordPhoenixLecture")
+		self.assertIs(self.module.noeudDe, lecture.noeudDe)
+		self.assertIs(self.module.signatureUIA, lecture.signatureUIA)
+		self.assertFalse(hasattr(self.module, "PROPRIETES"))
 
 
 if __name__ == "__main__":

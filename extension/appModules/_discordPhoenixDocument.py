@@ -28,33 +28,13 @@ except ImportError:  # pragma: no cover
 		return False
 
 from . import _discordPhoenixPage as pagePhoenix
+from ._discordPhoenixLecture import Bilan, noeudDe, requeteDeCache, requeteDeSonde, ridDe, signatureUIA
 from ._discordCommun import messageDeMolette, posterMessages
 
 addonHandler.initTranslation()
 
 Role = controlTypes.Role
 State = controlTypes.State
-
-# Propriétés UIAutomation lues pour chaque élément (numéros fixes de UIAutomationClient).
-UIA_RUNTIME_ID = 30000
-UIA_CONTROL_TYPE = 30003
-UIA_NAME = 30005
-UIA_IS_KEYBOARD_FOCUSABLE = 30009
-UIA_IS_ENABLED = 30010
-UIA_CLASS_NAME = 30012
-UIA_IS_PASSWORD = 30019
-UIA_VALUE = 30045
-UIA_EXPAND_COLLAPSE = 30070
-UIA_IS_SELECTED = 30079
-UIA_TOGGLE = 30086
-UIA_HEADING_LEVEL = 30173
-PROPRIETES = (
-	UIA_RUNTIME_ID, UIA_CONTROL_TYPE, UIA_NAME, UIA_IS_KEYBOARD_FOCUSABLE, UIA_IS_ENABLED, UIA_CLASS_NAME,
-	UIA_IS_PASSWORD, UIA_VALUE, UIA_EXPAND_COLLAPSE, UIA_IS_SELECTED, UIA_TOGGLE, UIA_HEADING_LEVEL,
-)
-TREE_SCOPE_SUBTREE = 7
-# UIA_HeadingLevel1 vaut 80051, ... jusqu'à 80059.
-NIVEAU_TITRE_1 = 80051
 
 DELAI_RELECTURE = 500
 # Relecture légère (demande du joueur, 16/12 : « plus fiable et beaucoup plus optimisé ») : Phoenix ne signale
@@ -66,9 +46,6 @@ DELAI_RELECTURE = 500
 AGE_MAX_COMPLET = 3.0
 AGE_MAX_COMPLET_AVANT_TOUCHE = 1.0
 DELAI_APRES_NOM = 150
-TREE_SCOPE_ELEMENT_ET_ENFANTS = 3
-# Bilan au journal (niveau info) : nombre et durée des lectures, toutes les BILAN_TOUTES_LES secondes.
-BILAN_TOUTES_LES = 60.0
 # Pas de relecture juste après une touche : NVDA reste vif.
 CALME_APRES_TOUCHE = 0.25
 # Avant une touche, une page lue il y a plus longtemps est relue d'abord (nouveaux messages même en naviguant
@@ -76,7 +53,6 @@ CALME_APRES_TOUCHE = 0.25
 AGE_MAX_AVANT_TOUCHE = 0.3
 # Relectures après un changement de salon (millisecondes) : Phoenix remplit les messages après le titre.
 DELAIS_APRES_CHANGEMENT = (300, 900)
-PROFONDEUR_MAX = 60
 # Entrée sur un serveur ou un MP de la liste des serveurs : Phoenix n'y offre que la sélection (pas de clic).
 # L'extension donne le focus à l'élément puis lui envoie Entrée (millisecondes), sans mode formulaire :
 # pendant DUREE_SANS_FORMULAIRE secondes, les focus qui suivent (zone d'édition du salon ouvert) ne le
@@ -241,120 +217,6 @@ def replierOuDeplier(obj):
 		return controlTypes.State.EXPANDED
 	except Exception:
 		log.debugWarning("discordAppAccess : catégorie ni repliée ni dépliée", exc_info=True)
-		return None
-
-
-def _valeur(element, propriete, type_):
-	"""La valeur en cache, ou None si l'élément ne la fournit pas.
-
-	Ex avec ignoreDefaultValue : sans lui, UIA rend la valeur par défaut d'une propriété non fournie,
-	et l'état de bascule par défaut est « indéterminé » (tous les boutons étaient lus « semi-coché »).
-	"""
-	try:
-		valeur = element.GetCachedPropertyValueEx(propriete, True)
-	except Exception:
-		return None
-	if type_ is bool:
-		return valeur if isinstance(valeur, bool) else None
-	if type_ is int:
-		return valeur if isinstance(valeur, int) and not isinstance(valeur, bool) else None
-	if type_ is tuple:
-		return tuple(valeur) if isinstance(valeur, (tuple, list)) and valeur else None
-	return valeur if isinstance(valeur, type_) else None
-
-
-def roleUIA(typeDeControle):
-	import UIAHandler
-	return UIAHandler.UIAControlTypesToNVDARoles.get(typeDeControle, Role.UNKNOWN)
-
-
-def noeudDe(element, profondeur=0):
-	"""Un Noeud (avec ses enfants) d'après un élément UIA lu avec la requête de cache."""
-	role = roleUIA(_valeur(element, UIA_CONTROL_TYPE, int))
-	nom = _valeur(element, UIA_NAME, str) or ""
-	role, etats = pagePhoenix.roleEtEtatsDeBascule(
-		role, _valeur(element, UIA_TOGGLE, int), _valeur(element, UIA_EXPAND_COLLAPSE, int), bool(nom.strip())
-	)
-	if _valeur(element, UIA_IS_ENABLED, bool) is False:
-		etats.add(State.UNAVAILABLE)
-	if _valeur(element, UIA_IS_PASSWORD, bool):
-		etats.add(State.PROTECTED)
-	if _valeur(element, UIA_IS_SELECTED, bool):
-		etats.add(pagePhoenix.etatChoisi(role))
-	niveau = _valeur(element, UIA_HEADING_LEVEL, int)
-	if niveau and NIVEAU_TITRE_1 <= niveau <= NIVEAU_TITRE_1 + 8:
-		# Le rôle reste celui de Phoenix (texte) : les règles de la page (faites sur l'arbre vu de l'extérieur,
-		# où ces titres sont des textes) s'appliquent ; le niveau de Phoenix ne sert que si aucune ne donne de titre.
-		niveau = niveau - NIVEAU_TITRE_1 + 1
-	else:
-		niveau = None
-	rid = _valeur(element, UIA_RUNTIME_ID, tuple)
-	enfants = []
-	if profondeur < PROFONDEUR_MAX:
-		try:
-			tableau = element.GetCachedChildren()
-		except Exception:
-			tableau = None
-		if tableau:
-			for rang in range(tableau.Length):
-				enfants.append(noeudDe(tableau.GetElement(rang), profondeur + 1))
-	return pagePhoenix.Noeud(
-		role,
-		nom=nom,
-		classe=_valeur(element, UIA_CLASS_NAME, str) or "",
-		focalisable=bool(_valeur(element, UIA_IS_KEYBOARD_FOCUSABLE, bool)),
-		etats=etats,
-		valeur=_valeur(element, UIA_VALUE, str) or None,
-		enfants=enfants,
-		element=element,
-		rid=tuple(rid) if rid else None,
-		niveau=niveau,
-	)
-
-
-def _requeteDeCache():
-	import UIAHandler
-	requete = UIAHandler.handler.baseCacheRequest.Clone()
-	for propriete in PROPRIETES:
-		try:
-			requete.AddProperty(propriete)
-		except Exception:
-			log.debugWarning("discordAppAccess : propriété UIA %d refusée" % propriete)
-	requete.TreeScope = TREE_SCOPE_SUBTREE
-	requete.TreeFilter = UIAHandler.handler.clientObject.RawViewCondition
-	return requete
-
-
-def _requeteDeSonde():
-	"""Identifiant et nom de l'élément et de ses enfants seulement."""
-	import UIAHandler
-	requete = UIAHandler.handler.clientObject.CreateCacheRequest()
-	requete.AddProperty(UIA_RUNTIME_ID)
-	requete.AddProperty(UIA_NAME)
-	requete.TreeScope = TREE_SCOPE_ELEMENT_ET_ENFANTS
-	requete.TreeFilter = UIAHandler.handler.clientObject.RawViewCondition
-	return requete
-
-
-def signatureUIA(element):
-	"""La signature (pagePhoenix.signatureDesEnfants) des enfants d'un élément lu avec la requête de sonde."""
-	try:
-		tableau = element.GetCachedChildren()
-	except Exception:
-		tableau = None
-	enfants = []
-	if tableau:
-		for rang in range(tableau.Length):
-			enfant = tableau.GetElement(rang)
-			rid = _valeur(enfant, UIA_RUNTIME_ID, tuple)
-			enfants.append((tuple(rid) if rid else None, _valeur(enfant, UIA_NAME, str) or ""))
-	return pagePhoenix.signatureDesEnfants(enfants)
-
-
-def ridDe(obj):
-	try:
-		return tuple(obj.UIAElement.GetRuntimeId())
-	except Exception:
 		return None
 
 
@@ -570,7 +432,7 @@ class DocumentPhoenix(browseMode.BrowseModeDocumentTreeInterceptor):
 		debut = time.monotonic()
 		try:
 			if getattr(self, "_requeteSonde", None) is None:
-				self._requeteSonde = _requeteDeSonde()
+				self._requeteSonde = requeteDeSonde()
 			racine = self.rootNVDAObject.UIAElement.BuildUpdatedCache(self._requeteSonde)
 			if signatureUIA(racine) != getattr(self, "_signatureRacine", None):
 				return True
@@ -610,32 +472,9 @@ class DocumentPhoenix(browseMode.BrowseModeDocumentTreeInterceptor):
 			log.debugWarning("discordAppAccess : relecture après un changement de nom impossible", exc_info=True)
 
 	def _compter(self, quoi, duree, raison=None):
-		stats = getattr(self, "_stats", None)
-		if stats is None:
-			stats = self._stats = {"debut": time.monotonic()}
-		nombre, total = stats.get(quoi, (0, 0.0))
-		stats[quoi] = (nombre + 1, total + duree)
-		if raison is not None:
-			stats["raison " + raison] = stats.get("raison " + raison, 0) + 1
-
-	def _bilan(self):
-		"""Une ligne au journal toutes les BILAN_TOUTES_LES secondes : combien de lectures, de quelle durée."""
-		stats = getattr(self, "_stats", None)
-		if stats is None or time.monotonic() - stats["debut"] < BILAN_TOUTES_LES:
-			return
-		self._stats = None
-		completes, dureeCompletes = stats.get("complete", (0, 0.0))
-		sondes, dureeSondes = stats.get("sonde", (0, 0.0))
-		raisons = ", ".join(
-			"%s %d" % (cle[len("raison "):], valeur) for cle, valeur in sorted(stats.items()) if cle.startswith("raison ")
-		)
-		log.info(
-			"discordAppAccess : relecture légère, %d s : %d complètes (%d ms en moyenne ; %s), %d sondes (%.1f ms en moyenne)"
-			% (
-				time.monotonic() - stats["debut"], completes, dureeCompletes * 1000 / completes if completes else 0,
-				raisons or "aucune", sondes, dureeSondes * 1000 / sondes if sondes else 0,
-			)
-		)
+		if getattr(self, "_lectures", None) is None:
+			self._lectures = Bilan()
+		self._lectures.compter(quoi, duree, raison)
 
 	def _relireSansMesure(self):
 		self._titre = self._titreDeFenetre()
@@ -643,7 +482,7 @@ class DocumentPhoenix(browseMode.BrowseModeDocumentTreeInterceptor):
 		ancre = self._ancre(debut)
 		ancreFin = self._ancre(fin) if fin != debut else None
 		if self._requete is None:
-			self._requete = _requeteDeCache()
+			self._requete = requeteDeCache()
 		element = self.rootNVDAObject.UIAElement.BuildUpdatedCache(self._requete)
 		self._racine = noeudDe(element)
 		# Ce que la sonde comparera, pris avant que la page ne touche à l'arbre (boutons fusionnés, bouton ajouté).
@@ -692,7 +531,8 @@ class DocumentPhoenix(browseMode.BrowseModeDocumentTreeInterceptor):
 			elif focus in self and calme and not isScriptWaiting() and not self._lectureContinue():
 				if self._relireSiBesoin():
 					braille.handler.handleUpdate(self)
-			self._bilan()
+			if getattr(self, "_lectures", None) is not None:
+				self._lectures.ecrire()
 		except Exception:
 			log.debugWarning("discordAppAccess : relecture impossible", exc_info=True)
 		self._programmer()
