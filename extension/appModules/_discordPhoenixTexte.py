@@ -6,8 +6,12 @@ ElementRapide sert aux touches rapides et à la liste des éléments (NVDA+F7).
 """
 
 import browseMode
+import controlTypes
 import textInfos
 import textInfos.offsets
+
+# Cases et interrupteurs : leur texte est dans la page, pas dans leur nom.
+ROLES_A_CASE = (controlTypes.Role.CHECKBOX, controlTypes.Role.SWITCH, controlTypes.Role.RADIOBUTTON)
 
 
 class TextePhoenix(browseMode.BrowseModeDocumentTextInfo, textInfos.offsets.OffsetsTextInfo):
@@ -96,5 +100,12 @@ class ElementRapide(browseMode.TextInfoQuickNavItem):
 	@property
 	def label(self):
 		champ = self.fiche.champ or {}
-		return self._getLabelForProperties(lambda propriete: champ.get(propriete))
+		if self.itemType != "formField" or champ.get("name") or champ.get("role") not in ROLES_A_CASE:
+			return self._getLabelForProperties(lambda propriete: champ.get(propriete))
+		# Case ou interrupteur : son texte est dans la page, pas dans « name ». NVDA+F7 disait « Sans étiquette ;
+		# interrupteur ; activé ; Rendre muet » (audit 1.3.4) : le texte sert de nom, sans être répété à la fin.
+		contenu = self.textInfo.text.strip()
+		label = self._getLabelForProperties(lambda propriete: contenu if propriete == "name" else champ.get(propriete))
+		fin = "; " + contenu
+		return label[:-len(fin)] if contenu and label.endswith(fin) else label
 

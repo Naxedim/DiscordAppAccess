@@ -1261,6 +1261,18 @@ class EntreeSurUnServeur(unittest.TestCase):
 		self.assertFalse(self.document._relire())
 		self.assertFalse(self.document._relireSiBesoin())
 
+	def test_interrupteur_nomme_dans_la_liste_des_elements(self):
+		# Audit 1.3.4 : NVDA+F7 disait « Sans étiquette ; interrupteur ; activé ; Rendre muet ».
+		texte = sys.modules["appModules._discordPhoenixTexte"]
+		element = texte.ElementRapide.__new__(texte.ElementRapide)
+		element.itemType = "formField"
+		element.fiche = types.SimpleNamespace(champ={"role": Role.SWITCH, "states": {State.ON}})
+		element.textInfo = types.SimpleNamespace(text="Rendre muet ")
+		# Comme NVDA pour un champ qui n'est pas un bouton : (nom ou « Sans étiquette », rôle, états, contenu).
+		element._getLabelForProperties = lambda lire: "; ".join(
+			[lire("name") or "Sans étiquette", "interrupteur", "activé", element.textInfo.text.strip()])
+		self.assertEqual(element.label, "Rendre muet; interrupteur; activé")
+
 	def test_rien_n_est_lu_sur_le_fil_du_clavier(self):
 		# NVDA appelle getAlternativeScript sur le fil du crochet clavier : la relecture part dans la file des
 		# événements (fil principal), une seule pour une touche tenue, et le script rendu est celui de NVDA.
