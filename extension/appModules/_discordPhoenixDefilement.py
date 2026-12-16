@@ -30,8 +30,12 @@ INTERVALLE_DEFILEMENT = 1.0
 # Liste d'amis, de MP, de membres : 10 crans font arriver une nouvelle fenêtre qui chevauche encore l'ancienne
 # (vu de l'extérieur le 15/12) ; 5 pour garder une marge.
 CRANS_LISTE = 5
-# Haut de la liste des messages : après autant de défilements sans aucun changement de la liste, plus de molette.
-DEFILEMENTS_VAINS = 2
+# Haut de la liste des messages : après autant de défilements sans aucun changement de la liste, le premier
+# message étant visible, plus de molette (Phoenix met un moment à charger : pas moins de 3).
+DEFILEMENTS_VAINS = 3
+# Garde-fou si Phoenix donne une place fausse au premier message : arrêt après autant de défilements de suite
+# sans changement de la liste, visible ou non (20 crans chacun : bien plus que 50 messages).
+DEFILEMENTS_SANS_CHANGEMENT_MAX = 12
 # Retour aux messages récents (bouton de la page, Ctrl+Fin dans la liste des messages) : la molette descend,
 # la page est relue après DELAI_RECENTS ms ; arrivé quand le dernier message est visible et n'a pas changé
 # depuis le pas précédent. Au plus ESSAIS_RECENTS pas.
@@ -75,8 +79,10 @@ class Defilement:
 		toujours avec 50 messages, puis Discord s'est figé et a planté. La page n'était pas relue entre deux
 		défilements (flèches tenues : pas de relecture pendant la frappe), et rien ne se chargeait.
 		Donc : la page est d'abord relue si elle ne l'a pas été depuis le dernier défilement ; si la liste n'a
-		pas changé après DEFILEMENTS_VAINS défilements de suite, c'est le début du salon : plus de molette tant
-		que la liste ne change pas."""
+		pas changé après DEFILEMENTS_VAINS défilements de suite AVEC le premier message visible, c'est le début
+		du salon : plus de molette tant que la liste ne change pas.
+		Premier message pas encore visible : la molette n'est pas encore en haut, où seulement Phoenix charge ;
+		la liste ne change pas en chemin (joueur, 16/12 : arrêt après deux défilements, à tort)."""
 		if getattr(self, "_derniereLectureComplete", 0) < getattr(self, "_dernierDefilement", 0):
 			if self._relire("defilement"):
 				# La page a changé (messages chargés) : le curseur n'est peut-être plus en haut, on verra au
@@ -84,17 +90,39 @@ class Defilement:
 				braille.handler.handleUpdate(self)
 				return False
 		signature = getattr(self, "_signatureListe", None)
-		if signature is not None and signature == getattr(self, "_signatureAuDefilement", None):
-			self._defilementsVains = getattr(self, "_defilementsVains", 0) + 1
+		inchangee = signature is not None and signature == getattr(self, "_signatureAuDefilement", None)
+		if inchangee:
+			self._sansChangement = getattr(self, "_sansChangement", 0) + 1
+			if self._premierVisible() is not False:
+				self._defilementsVains = getattr(self, "_defilementsVains", 0) + 1
+			# Sinon en chemin vers le haut : pas vain, mais compté dans _sansChangement.
 		else:
-			self._defilementsVains = 0
+			self._defilementsVains = self._sansChangement = 0
 		self._signatureAuDefilement = signature
+		if self._sansChangement >= DEFILEMENTS_SANS_CHANGEMENT_MAX:
+			if self._sansChangement == DEFILEMENTS_SANS_CHANGEMENT_MAX:
+				log.info("discordAppAccess : liste des messages inchangée après %d défilements, arrêt"
+					% DEFILEMENTS_SANS_CHANGEMENT_MAX)
+			return False
 		if self._defilementsVains >= DEFILEMENTS_VAINS:
 			if self._defilementsVains == DEFILEMENTS_VAINS:
 				log.info("discordAppAccess : liste des messages inchangée après %d défilements, début du salon"
 					% DEFILEMENTS_VAINS)
 			return False
 		return True
+
+	def _premierVisible(self):
+		"""Vrai si le haut du premier message chargé est dans la partie visible de la liste, faux sinon, None si
+		on ne peut pas le savoir (alors compté comme visible : mieux vaut s'arrêter que défiler sans fin)."""
+		liste, premier = reperes.listeDesMessages(self._page), reperes.premierMessage(self._page)
+		if liste is None or premier is None or premier.noeud.element is None or liste.noeud.element is None:
+			return None
+		try:
+			lieu = premier.noeud.element.CurrentBoundingRectangle
+			vue = liste.noeud.element.CurrentBoundingRectangle
+		except Exception:
+			return None
+		return lieu.bottom > lieu.top and vue.top <= lieu.top < vue.bottom
 
 	# Retour aux messages récents.
 

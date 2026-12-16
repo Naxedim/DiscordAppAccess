@@ -259,6 +259,12 @@ def dernierMessage(page):
 	return articles[-1] if articles else None
 
 
+def premierMessage(page):
+	liste = listeDesMessages(page)
+	articles = _articlesDe(page, liste) if liste is not None else []
+	return articles[0] if articles else None
+
+
 def boutonRecents(page):
 	return page.parRid.get(RID_BOUTON_RECENTS)
 

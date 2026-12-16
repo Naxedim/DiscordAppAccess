@@ -1246,7 +1246,9 @@ class EntreeSurUnServeur(unittest.TestCase):
 
 	def test_haut_du_salon_sans_defilements_sans_fin(self):
 		"""Journal du 16/12 : 13 défilements en 25 s sans rien charger, puis Discord a planté. La page est relue
-		avant un nouveau défilement ; une liste inchangée deux fois de suite arrête la molette."""
+		avant un nouveau défilement. Premier message visible : arrêt après 3 défilements sans changement (début
+		du salon). Pas encore visible (en chemin vers le haut, joueur, 16/12) : on continue, jusqu'au garde-fou."""
+		defilement = importlib.import_module("appModules._discordPhoenixDefilement")
 		defiles, relectures = [], []
 		self.document._page = pagePhoenix.construirePage(_fenetre())
 		self.document._objetDeFiche = lambda fiche: fiche.noeud.nom
@@ -1256,16 +1258,26 @@ class EntreeSurUnServeur(unittest.TestCase):
 		self.document._derniereLectureComplete = 0
 		self.document._dernierDefilement = 0
 		article = [f for f in self.document._page.fiches if f.champ and f.champ.get("role") == Role.ARTICLE][0]
-		for _ in range(5):
-			self.document._dernierDefilement -= 10  # plus d'une seconde depuis le précédent
-			self.document._curseurPose(article.debut)
-		self.assertEqual(defiles, [1, 1])
+
+		def poser(fois):
+			for _ in range(fois):
+				self.document._dernierDefilement -= 10  # plus d'une seconde depuis le précédent
+				self.document._curseurPose(article.debut)
+
+		self.document._premierVisible = lambda: True
+		poser(6)
+		self.assertEqual(len(defiles), defilement.DEFILEMENTS_VAINS)
 		self.assertTrue(relectures and set(relectures) == {"defilement"})
 		# La liste change (anciens messages arrivés) : la molette repart.
 		self.document._signatureListe = ("autre liste",)
-		self.document._dernierDefilement -= 10
-		self.document._curseurPose(article.debut)
-		self.assertEqual(defiles, [1, 1, 1])
+		poser(1)
+		self.assertEqual(len(defiles), defilement.DEFILEMENTS_VAINS + 1)
+		# Premier message pas encore visible : la liste ne change pas en chemin, la molette continue.
+		defiles.clear()
+		self.document._signatureListe = ("encore une autre",)
+		self.document._premierVisible = lambda: False
+		poser(20)
+		self.assertEqual(len(defiles), defilement.DEFILEMENTS_SANS_CHANGEMENT_MAX)
 
 	def test_vers_le_bas_seulement_apres_etre_remonte(self):
 		# Curseur sur le dernier de 5 messages : rien tant qu'on n'est pas remonté dans ce salon.
