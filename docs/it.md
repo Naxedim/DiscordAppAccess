@@ -40,6 +40,8 @@ Una volta al giorno, il componente aggiuntivo controlla su GitHub se c'è una nu
 
 Premi NVDA+alt+r sull'elemento in cui si verifica il problema. Il rapporto viene salvato in `%APPDATA%\nvda\discordAppAccess-reports`; può contenere nomi, quindi leggilo prima di condividerlo. Invialo con una descrizione su [GitHub](https://github.com/Naxedim/DiscordAppAccess/issues).
 
+Domande, idee e commenti sono benvenuti nelle [discussioni](https://github.com/Naxedim/DiscordAppAccess/discussions).
+
 ## Licenza
 
 GNU General Public License version 2. Autore: Naxedim.

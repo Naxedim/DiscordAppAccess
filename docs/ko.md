@@ -40,6 +40,8 @@ Discord의 데스크톱 앱 두 가지, 새 앱(Phoenix)과 이전 앱을 NVDA�
 
 문제가 발생하는 요소에서 NVDA+alt+r을 누르십시오. 보고서는 `%APPDATA%\nvda\discordAppAccess-reports`에 저장됩니다. 이름이 포함될 수 있으므로 공유하기 전에 읽어 보십시오. 설명과 함께 [GitHub](https://github.com/Naxedim/DiscordAppAccess/issues)로 보내십시오.
 
+질문, 아이디어, 의견은 [토론](https://github.com/Naxedim/DiscordAppAccess/discussions)에 남겨 주세요.
+
 ## 라이선스
 
 GNU General Public License version 2. 작성자: Naxedim.

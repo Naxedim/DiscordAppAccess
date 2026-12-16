@@ -40,6 +40,8 @@ Disse taster virker kun i Discord. De kan ændres i NVDA's Inputbevægelser, kat
 
 Tryk på NVDA+alt+r på det element, hvor problemet opstår. Rapporten gemmes i `%APPDATA%\nvda\discordAppAccess-reports`; den kan indeholde navne, så læs den, før du deler den. Send den med en beskrivelse på [GitHub](https://github.com/Naxedim/DiscordAppAccess/issues).
 
+Spørgsmål, idéer og kommentarer er velkomne i [diskussionerne](https://github.com/Naxedim/DiscordAppAccess/discussions).
+
 ## Licens
 
 GNU General Public License version 2. Forfatter: Naxedim.

@@ -108,6 +108,8 @@ servers and channels: read them before sharing.
 Download the `.nvda-addon` file from the [latest release](https://github.com/Naxedim/DiscordAppAccess/releases/latest)
 and open it.
 
+Questions, ideas and feedback are welcome in the [discussions](https://github.com/Naxedim/DiscordAppAccess/discussions).
+
 ## Documentation
 
 The user guide, in the 30 languages of Discord, opens from the Help button of NVDA's add-on manager. Its
@@ -222,3 +224,5 @@ Discord Message Hotkeys : NVDA ne charge qu'un module par application, celui du 
 Cet ordre dépend du nom des extensions : celle-ci met toujours son dossier en tête ; quand Discord Message
 Hotkeys est installée, le module Discord de Discord App Access est construit sur le sien, et ses touches
 marchent sans changement. Aucune autre application ni aucune autre extension n'est touchée.
+
+Questions, idées et avis sont les bienvenus dans les [discussions](https://github.com/Naxedim/DiscordAppAccess/discussions).

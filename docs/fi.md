@@ -40,6 +40,8 @@ Kerran päivässä lisäosa tarkistaa GitHubista uuden version ja kysyy ennen as
 
 Paina NVDA+alt+r kohteella, jossa ongelma esiintyy. Raportti tallennetaan kansioon `%APPDATA%\nvda\discordAppAccess-reports`; se voi sisältää nimiä, joten lue se ennen jakamista. Lähetä se kuvauksen kanssa [GitHubiin](https://github.com/Naxedim/DiscordAppAccess/issues).
 
+Kysymykset, ideat ja palaute ovat tervetulleita [keskusteluihin](https://github.com/Naxedim/DiscordAppAccess/discussions).
+
 ## Lisenssi
 
 GNU General Public License version 2. Tekijä: Naxedim.

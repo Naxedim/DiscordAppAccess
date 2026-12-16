@@ -40,6 +40,8 @@ Raz dziennie dodatek sprawdza w serwisie GitHub, czy jest nowa wersja, i pyta pr
 
 Naciśnij NVDA+alt+r na elemencie, na którym występuje problem. Raport jest zapisywany w `%APPDATA%\nvda\discordAppAccess-reports`; może zawierać nazwy, więc przeczytaj go przed udostępnieniem. Wyślij go z opisem na [GitHub](https://github.com/Naxedim/DiscordAppAccess/issues).
 
+Pytania, pomysły i opinie są mile widziane w [dyskusjach](https://github.com/Naxedim/DiscordAppAccess/discussions).
+
 ## Licencja
 
 GNU General Public License version 2. Autor: Naxedim.

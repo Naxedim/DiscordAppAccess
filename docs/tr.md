@@ -40,6 +40,8 @@ Eklenti günde bir kez GitHub'da yeni sürüm olup olmadığına bakar ve yükle
 
 Sorunun yaşandığı öğede NVDA+alt+r tuşlarına basın. Rapor `%APPDATA%\nvda\discordAppAccess-reports` klasörüne kaydedilir; isimler içerebilir, bu yüzden paylaşmadan önce okuyun. Bir açıklamayla birlikte [GitHub](https://github.com/Naxedim/DiscordAppAccess/issues) üzerinden gönderin.
 
+Sorular, fikirler ve geri bildirimler [tartışmalarda](https://github.com/Naxedim/DiscordAppAccess/discussions) memnuniyetle karşılanır.
+
 ## Lisans
 
 GNU General Public License version 2. Yazar: Naxedim.

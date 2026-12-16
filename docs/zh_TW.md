@@ -40,6 +40,8 @@
 
 在發生問題的元素上按 NVDA+alt+r。報告儲存在 `%APPDATA%\nvda\discordAppAccess-reports`；其中可能包含名稱，分享前請先閱讀。請連同說明一起傳送到 [GitHub](https://github.com/Naxedim/DiscordAppAccess/issues)。
 
+歡迎在[討論區](https://github.com/Naxedim/DiscordAppAccess/discussions)提出問題、想法和意見。
+
 ## 授權
 
 GNU General Public License version 2。作者：Naxedim。

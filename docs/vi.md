@@ -40,6 +40,8 @@ Mỗi ngày một lần, add-on kiểm tra GitHub xem có phiên bản mới kh�
 
 Nhấn NVDA+alt+r trên phần tử gặp sự cố. Báo cáo được lưu trong `%APPDATA%\nvda\discordAppAccess-reports`; báo cáo có thể chứa tên, nên hãy đọc lại trước khi chia sẻ. Gửi kèm mô tả trên [GitHub](https://github.com/Naxedim/DiscordAppAccess/issues).
 
+Mọi câu hỏi, ý tưởng và góp ý đều được hoan nghênh trong [thảo luận](https://github.com/Naxedim/DiscordAppAccess/discussions).
+
 ## Giấy phép
 
 GNU General Public License version 2. Tác giả: Naxedim.

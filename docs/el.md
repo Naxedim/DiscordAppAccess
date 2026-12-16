@@ -40,6 +40,8 @@
 
 Πατήστε NVDA+alt+r στο στοιχείο όπου συμβαίνει το πρόβλημα. Η αναφορά αποθηκεύεται στο `%APPDATA%\nvda\discordAppAccess-reports`· μπορεί να περιέχει ονόματα, γι' αυτό διαβάστε την πριν τη μοιραστείτε. Στείλτε την με μια περιγραφή στο [GitHub](https://github.com/Naxedim/DiscordAppAccess/issues).
 
+Ερωτήσεις, ιδέες και σχόλια είναι ευπρόσδεκτα στις [συζητήσεις](https://github.com/Naxedim/DiscordAppAccess/discussions).
+
 ## Άδεια χρήσης
 
 GNU General Public License version 2. Δημιουργός: Naxedim.

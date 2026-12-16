@@ -40,6 +40,8 @@ Sekali sehari, add-on memeriksa GitHub untuk versi baru dan bertanya sebelum mem
 
 Tekan NVDA+alt+r pada elemen tempat masalah terjadi. Laporan disimpan di `%APPDATA%\nvda\discordAppAccess-reports`; laporan mungkin berisi nama, jadi bacalah sebelum membagikannya. Kirim dengan deskripsi ke [GitHub](https://github.com/Naxedim/DiscordAppAccess/issues).
 
+Pertanyaan, ide, dan masukan dipersilakan di [diskusi](https://github.com/Naxedim/DiscordAppAccess/discussions).
+
 ## Lisensi
 
 GNU General Public License version 2. Pembuat: Naxedim.

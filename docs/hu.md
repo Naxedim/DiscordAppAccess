@@ -40,6 +40,8 @@ Naponta egyszer a bővítmény megnézi a GitHubon, van-e új verzió, és telep
 
 Nyomd meg az NVDA+alt+r billentyűt azon az elemen, ahol a hiba történik. A jelentés ide kerül: `%APPDATA%\nvda\discordAppAccess-reports`; nevek lehetnek benne, ezért megosztás előtt olvasd el. Küldd el leírással a [GitHub](https://github.com/Naxedim/DiscordAppAccess/issues) oldalra.
 
+Kérdéseket, ötleteket és visszajelzéseket szívesen fogadunk a [beszélgetésekben](https://github.com/Naxedim/DiscordAppAccess/discussions).
+
 ## Licenc
 
 GNU General Public License version 2. Szerző: Naxedim.

@@ -40,6 +40,8 @@ Une fois par jour, l'extension cherche une nouvelle version sur GitHub et demand
 
 Appuyer sur NVDA+alt+r sur l'élément où se trouve le problème. Le rapport est enregistré dans `%APPDATA%\nvda\discordAppAccess-reports` ; il peut contenir des noms, le relire avant de le partager. L'envoyer avec une description sur [GitHub](https://github.com/Naxedim/DiscordAppAccess/issues).
 
+Questions, idées et avis sont les bienvenus dans les [discussions](https://github.com/Naxedim/DiscordAppAccess/discussions).
+
 ## Licence
 
 GNU General Public License version 2. Auteur : Naxedim.

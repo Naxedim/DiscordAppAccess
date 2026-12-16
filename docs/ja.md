@@ -40,6 +40,8 @@ Discord の2つのデスクトップアプリ、新しいアプリ (Phoenix) と
 
 問題が起きている要素で NVDA+alt+r を押します。レポートは `%APPDATA%\nvda\discordAppAccess-reports` に保存されます。名前が含まれることがあるため、共有する前に読んでください。説明を添えて [GitHub](https://github.com/Naxedim/DiscordAppAccess/issues) に送ってください。
 
+質問、アイデア、ご意見は[ディスカッション](https://github.com/Naxedim/DiscordAppAccess/discussions)へどうぞ。
+
 ## ライセンス
 
 GNU General Public License version 2。作者: Naxedim。

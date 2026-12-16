@@ -40,6 +40,8 @@ Once a day, the add-on checks GitHub for a new version and asks before installin
 
 Press NVDA+alt+r on the element where the problem happens. The report is saved in `%APPDATA%\nvda\discordAppAccess-reports`; it may contain names, so read it before sharing. Send it with a description on [GitHub](https://github.com/Naxedim/DiscordAppAccess/issues).
 
+Questions, ideas and feedback are welcome in the [discussions](https://github.com/Naxedim/DiscordAppAccess/discussions).
+
 ## License
 
 GNU General Public License version 2. Author: Naxedim.

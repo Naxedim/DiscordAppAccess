@@ -40,6 +40,8 @@ Jednou denně doplněk zkontroluje na GitHubu novou verzi a před instalací se 
 
 Stiskněte NVDA+alt+r na prvku, kde se problém projevuje. Hlášení se uloží do `%APPDATA%\nvda\discordAppAccess-reports`; může obsahovat jména, proto si ho před sdílením přečtěte. Pošlete ho s popisem na [GitHub](https://github.com/Naxedim/DiscordAppAccess/issues).
 
+Dotazy, nápady a ohlasy jsou vítány v [diskuzích](https://github.com/Naxedim/DiscordAppAccess/discussions).
+
 ## Licence
 
 GNU General Public License version 2. Autor: Naxedim.

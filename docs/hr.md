@@ -40,6 +40,8 @@ Jednom dnevno dodatak provjerava GitHub za novu verziju i pita prije instalacije
 
 Pritisni NVDA+alt+r na elementu na kojem se problem pojavljuje. Izvješće se sprema u `%APPDATA%\nvda\discordAppAccess-reports`; može sadržavati imena, stoga ga pročitaj prije dijeljenja. Pošalji ga s opisom na [GitHub](https://github.com/Naxedim/DiscordAppAccess/issues).
 
+Pitanja, ideje i povratne informacije dobrodošli su u [raspravama](https://github.com/Naxedim/DiscordAppAccess/discussions).
+
 ## Licenca
 
 GNU General Public License version 2. Autor: Naxedim.

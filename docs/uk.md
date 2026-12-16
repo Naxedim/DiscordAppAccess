@@ -40,6 +40,8 @@
 
 Натисніть NVDA+alt+r на елементі, де виникає проблема. Звіт зберігається в `%APPDATA%\nvda\discordAppAccess-reports`; він може містити імена, тому прочитайте його, перш ніж ділитися. Надішліть його з описом на [GitHub](https://github.com/Naxedim/DiscordAppAccess/issues).
 
+Запитання, ідеї та відгуки можна залишити в [обговореннях](https://github.com/Naxedim/DiscordAppAccess/discussions).
+
 ## Ліцензія
 
 GNU General Public License version 2. Автор: Naxedim.

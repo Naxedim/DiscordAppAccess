@@ -40,6 +40,8 @@ Uma vez por dia, o complemento verifica no GitHub se há uma nova versão e perg
 
 Pressione NVDA+alt+r no elemento em que o problema acontece. O relatório é salvo em `%APPDATA%\nvda\discordAppAccess-reports`; ele pode conter nomes, portanto leia-o antes de compartilhar. Envie-o com uma descrição no [GitHub](https://github.com/Naxedim/DiscordAppAccess/issues).
 
+Perguntas, ideias e comentários são bem-vindos nas [discussões](https://github.com/Naxedim/DiscordAppAccess/discussions).
+
 ## Licença
 
 GNU General Public License version 2. Autor: Naxedim.

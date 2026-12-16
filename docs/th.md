@@ -40,6 +40,8 @@
 
 กด NVDA+alt+r บนรายการที่เกิดปัญหา รายงานจะถูกบันทึกใน `%APPDATA%\nvda\discordAppAccess-reports` อาจมีชื่อบุคคลอยู่ในนั้น จึงควรอ่านก่อนแชร์ ส่งพร้อมคำอธิบายได้ที่ [GitHub](https://github.com/Naxedim/DiscordAppAccess/issues)
 
+ยินดีรับคำถาม ไอเดีย และความคิดเห็นใน[การสนทนา](https://github.com/Naxedim/DiscordAppAccess/discussions)
+
 ## สัญญาอนุญาต
 
 GNU General Public License version 2 ผู้พัฒนา: Naxedim

@@ -40,6 +40,8 @@ Kartą per dieną priedas patikrina, ar GitHub yra nauja versija, ir paklausia p
 
 Paspauskite NVDA+alt+r ant elemento, kuriame kyla problema. Ataskaita išsaugoma aplanke `%APPDATA%\nvda\discordAppAccess-reports`; joje gali būti vardų, todėl perskaitykite ją prieš dalindamiesi. Atsiųskite ją su aprašymu per [GitHub](https://github.com/Naxedim/DiscordAppAccess/issues).
 
+Klausimai, idėjos ir atsiliepimai laukiami [diskusijose](https://github.com/Naxedim/DiscordAppAccess/discussions).
+
 ## Licencija
 
 GNU General Public License version 2. Autorius: Naxedim.

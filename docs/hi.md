@@ -40,6 +40,8 @@ NVDA के साथ Discord के दोनों डेस्कटॉप �
 
 जिस तत्व पर समस्या होती है उस पर NVDA+alt+r दबाएँ। रिपोर्ट `%APPDATA%\nvda\discordAppAccess-reports` में सहेजी जाती है; उसमें नाम हो सकते हैं, इसलिए साझा करने से पहले उसे पढ़ें। उसे विवरण के साथ [GitHub](https://github.com/Naxedim/DiscordAppAccess/issues) पर भेजें।
 
+प्रश्न, सुझाव और प्रतिक्रिया [चर्चाओं](https://github.com/Naxedim/DiscordAppAccess/discussions) में स्वागत योग्य हैं।
+
 ## लाइसेंस
 
 GNU General Public License version 2। लेखक: Naxedim।
