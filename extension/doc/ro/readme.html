@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<title>Discord App Access</title>
+<style>body{font-family:sans-serif;max-width:50em;margin:auto;padding:1em;line-height:1.5}table{border-collapse:collapse}th,td{border:1px solid #888;padding:.3em .6em;text-align:left}</style>
+</head>
+<body>
+<h1>Discord App Access</h1>
+<p>Discord App Access este un supliment NVDA care face ambele aplicații Discord pentru calculator mai ușor de folosit cu un cititor de ecran:</p>
+<ul><li><strong>aplicația nouă</strong>, scrisă în Rust (Discord o numește Phoenix; poate fi aleasă din Setări &gt; Phoenix);</li><li><strong>aplicația mai veche</strong>, construită pe Chromium.</li></ul>
+<p>Funcționează în toate limbile Discord: se bazează pe structura aplicațiilor, niciodată pe textele lor. Mesajele proprii și acest ghid sunt disponibile în cele 30 de limbi ale Discord.</p>
+<h2>Instalare</h2>
+<ol><li>Descărcați fișierul <code>.nvda-addon</code> din <a href="https://github.com/Naxedim/DiscordAppAccess/releases/latest">cea mai recentă versiune</a> sau instalați suplimentul din Add-on Store din NVDA.</li><li>Deschideți fișierul și confirmați: NVDA instalează suplimentul și cere o repornire.</li><li>Dacă ați folosit suplimentul anterior numit „Discord Phoenix Access” sau „discordAccess”, eliminați-l: Discord App Access face tot ce făceau ele.</li></ol>
+<p>Suplimentul necesită NVDA 2025.1 sau o versiune mai nouă.</p>
+<h2>Aplicația nouă (Phoenix)</h2>
+<p>Aplicația nouă nu oferă NVDA nicio pagină web: fără acest supliment nu există deloc mod de navigare. Suplimentul construiește unul, după modelul Discord într-un browser web, cu aceleași titluri, regiuni, liste și roluri.</p>
+<h3>Citirea ferestrei</h3>
+<ul><li>Modul de navigare funcționează ca pe o pagină web: săgețile citesc fereastra, funcționează tastele de navigare rapidă (H pentru fiecare mesaj, D pentru regiuni, B pentru butoane, K pentru legături, E pentru câmpuri de editare, F pentru câmpuri de formular, I pentru elemente de listă), NVDA+F7 listează elementele, Enter activează, Shift cu săgețile selectează textul.</li><li>NVDA+F5 citește din nou toată fereastra.</li><li>Pagina urmărește Discord: când schimbați canalul și când sosesc mesaje noi, fără să faceți nimic.</li><li>Fiecare mesaj este un element de listă; antetul său (autorul și ora) este un titlu de nivel 3. Un mesaj care urmează după altul de la aceeași persoană începe cu ora.</li><li>Inbox-ul, setările, Soundboard și partajarea ecranului sunt casete de dialog, cu titlurile paginii web.</li><li>Enter pe un server sau pe un mesaj direct îl deschide; Enter pe o categorie de canale o restrânge sau o extinde.</li><li>Escape închide caseta de dialog în care vă aflați, chiar și când Discord a lăsat focalizarea în altă parte. În câmpul de mesaj, Escape revine la modul de navigare.</li></ul>
+<h3>Mesaje</h3>
+<ul><li>Când ajungeți la primele mesaje ale unui canal, sunt încărcate cele mai vechi.</li><li>După ce ați derulat în sus, un buton „Mergi la mesajele recente” urmează după ultimul mesaj încărcat, iar Ctrl+End în lista de mesaje face același lucru: Discord revine la cele mai recente mesaje, iar cursorul merge la ultimul. În alte locuri, Ctrl+End rămâne tasta NVDA.</li><li>Listele de prieteni, de mesaje directe și de membri încarcă restul elementelor când ajungeți la sfârșitul lor.</li></ul>
+<h3>Scriere și ortografie</h3>
+<p>Aplicația nouă nu spune NVDA ce cuvinte sunt scrise greșit. Suplimentul folosește verificatorul ortografic din Windows (cel folosit de Edge și Word), în limba NVDA sau în limba Windows, dacă cea din NVDA nu are dicționar.</p>
+<ul><li>În câmpul de mesaj, NVDA redă sunetul de eroare de ortografie când tastați un cuvânt scris greșit și citește erorile așa cum o face într-un browser.</li><li>NVDA+alt+f listează erorile de ortografie ale câmpului.</li><li>Tasta Applications pe un cuvânt scris greșit deschide un meniu: corecturile, Ignoră, Adaugă în dicționar și meniul propriu al Discord.</li></ul>
+<h3>Meniuri și comutatoare</h3>
+<ul><li>Tasta Applications și Shift+F10 deschid meniul elementului pe care vă aflați (aplicația nouă deschide meniul elementului aflat sub mouse).</li><li>În meniuri, săgețile nu se mai blochează pe casetele de selectare; săgeata stânga dintr-un submeniu revine la opțiunea care l-a deschis.</li><li>Microfonul și sunetul sunt comutatoare (tasta X). Ctrl+Shift+M și Ctrl+Shift+D, tastele proprii ale Discord, spun ce s-a schimbat.</li><li>Butoanele pentru cameră, partajarea ecranului și activitate spun ce fac.</li></ul>
+<h3>Voce</h3>
+<ul><li>Într-un canal vocal, NVDA+alt+p spune latența medie, ultima latență și pierderea de pachete. Suplimentul deschide fereastra cu detaliile vocii, o citește și o închide.</li></ul>
+<h3>Servere</h3>
+<ul><li>Ctrl+6 deschide al 6-lea element din lista de servere pe tastaturile pe care această tastă dă „-” (AZERTY francez): aplicația nouă nu o face singură.</li></ul>
+<h2>Aplicația mai veche</h2>
+<ul><li>Meniurile contextuale (tasta Applications pe o persoană, un canal sau un mesaj) sunt citite integral, inclusiv părțile pe care Discord le lasă în afara numelui opțiunii; o opțiune care deschide un submeniu spune acest lucru.</li><li>Pe glisorul de volum al utilizatorului, săgețile stânga și dreapta schimbă volumul, iar săgețile sus și jos trec la celelalte opțiuni ale meniului.</li><li>Când Discord pierde focalizarea pe pagină cât timp un meniu este încă deschis, focalizarea revine la ultima opțiune. NVDA+alt+m o face manual.</li><li>Lista de servere trece singură în modul de focalizare: un server pe linie.</li><li>Butoanele pentru cameră, partajarea ecranului și activitate spun ce fac.</li></ul>
+<h2>Taste</h2>
+<p>Toate aceste taste funcționează numai în Discord. Ele pot fi schimbate în Gesturi de intrare din NVDA, categoria Discord.</p>
+<table><thead><tr><th scope="col">Tastă</th><th scope="col">Acțiune</th></tr></thead><tbody><tr><td>NVDA+F5</td><td>Aplicația nouă: citește din nou toată fereastra</td></tr><tr><td>NVDA+F7</td><td>Aplicația nouă: lista elementelor (titluri, legături, butoane...)</td></tr><tr><td>Escape</td><td>Aplicația nouă: închide caseta de dialog în care vă aflați; în câmpul de mesaj, înapoi la modul de navigare</td></tr><tr><td>Ctrl+End</td><td>Aplicația nouă, în lista de mesaje după derularea în sus: înapoi la cele mai recente mesaje</td></tr><tr><td>Applications, Shift+F10</td><td>Aplicația nouă: meniul elementului pe care vă aflați; pe un cuvânt scris greșit, corecturile</td></tr><tr><td>NVDA+alt+f</td><td>Listează erorile de ortografie ale câmpului de mesaj</td></tr><tr><td>NVDA+alt+p</td><td>Aplicația nouă, într-un canal vocal: spune ping-ul conexiunii</td></tr><tr><td>Ctrl+Shift+M, Ctrl+Shift+D</td><td>Aplicația nouă: tastele proprii ale Discord pentru microfon și sunet; NVDA spune ce s-a schimbat</td></tr><tr><td>Ctrl+6</td><td>Aplicația nouă, tastaturi pe care această tastă dă „-”: deschide al 6-lea element din lista de servere</td></tr><tr><td>NVDA+alt+m</td><td>Aplicația mai veche: înapoi la ultima opțiune din meniu</td></tr><tr><td>NVDA+alt+r</td><td>Scrie un raport despre elementul curent, în ambele aplicații</td></tr></tbody></table>
+<h2>Actualizări</h2>
+<p>O dată pe zi, suplimentul caută o versiune mai nouă pe GitHub și întreabă înainte de a o instala: Instalează acum, Mâine (și Escape) sau Amintește-mi peste 7 zile. Această verificare este dezactivată când suplimentul a fost instalat din Add-on Store din NVDA, care se ocupă singur de actualizări. O tastă pentru verificarea manuală poate fi atribuită în Gesturi de intrare din NVDA, categoria Discord.</p>
+<h2>Ce face suplimentul în locul dumneavoastră</h2>
+<p>Aplicația nouă nu oferă NVDA nicio modalitate de a face anumite lucruri. Numai în aceste cazuri, suplimentul acționează așa cum ar face-o un utilizator, în fereastra Discord:</p>
+<ul><li><strong>Rotița mouse-ului</strong>: pentru a încărca mesajele mai vechi, pentru a aduce înapoi mesajele recente, pentru a încărca restul unei liste și pentru a aduce un element al unei liste în câmpul vizual înainte de a se deschide meniul său. Rotița este un mesaj trimis ferestrei Discord: cursorul mouse-ului nu se mișcă.</li><li><strong>Clic dreapta</strong>: tasta Applications și Shift+F10 deschid meniul elementului pe care vă aflați printr-un clic dreapta în locul său.</li><li><strong>Taste</strong>: înlocuirea unui cuvânt scris greșit tastează corectura, prin mesaje trimise ferestrei Discord, nu prin apăsări reale de taste. Enter este trimis pentru a deschide un server, un mesaj direct, un buton cu meniu sau o fereastră; Escape este trimis după ce focalizarea a fost readusă într-o casetă de dialog, pentru ca Discord să o închidă.</li></ul>
+<p>Oriunde aplicația nouă oferă o cale de a acționa prin UI Automation, suplimentul o folosește și nu trimite nimic. În aplicația mai veche, suplimentul transmite doar tastele dumneavoastră către Discord.</p>
+<h2>Confidențialitate și rețea</h2>
+<p>Singura conexiune este verificarea zilnică a actualizărilor în versiunile GitHub ale acestui supliment (niciuna când a fost instalat din Add-on Store). Nimic nu este colectat sau trimis nicăieri.</p>
+<h2>Raportarea unei probleme</h2>
+<ol><li>Mergeți la elementul la care apare problema și apăsați NVDA+alt+r: suplimentul scrie un raport și spune „Raport Discord salvat”.</li><li>Rapoartele se află în folderul <code>%APPDATA%\nvda\discordAppAccess-reports</code>. Pot conține nume de persoane, servere și canale: citiți-le înainte de a le distribui.</li><li>Deschideți o problemă pe <a href="https://github.com/Naxedim/DiscordAppAccess/issues">GitHub</a> cu raportul și cu ceea ce ați făcut.</li></ol>
+<h2>Alte suplimente</h2>
+<p>Discord App Access funcționează alături de suplimentul Discord Message Hotkeys: NVDA încarcă un singur modul pentru Discord, așa că acest supliment îl pune pe al său primul și se sprijină pe celălalt, ale cărui taste continuă să funcționeze. Nicio altă aplicație și niciun alt supliment nu sunt afectate.</p>
+<h2>Licență</h2>
+<p>GNU General Public License versiunea 2. Autor: Naxedim.</p>
+</body>
+</html>

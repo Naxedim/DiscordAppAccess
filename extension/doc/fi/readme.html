@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<title>Discord App Access</title>
+<style>body{font-family:sans-serif;max-width:50em;margin:auto;padding:1em;line-height:1.5}table{border-collapse:collapse}th,td{border:1px solid #888;padding:.3em .6em;text-align:left}</style>
+</head>
+<body>
+<h1>Discord App Access</h1>
+<p>Discord App Access on NVDA-lisäosa, joka helpottaa Discordin molempien tietokonesovellusten käyttöä ruudunlukuohjelmalla:</p>
+<ul><li><strong>uusi sovellus</strong>, joka on kirjoitettu Rustilla (Discord kutsuu sitä nimellä Phoenix; sen voi valita kohdasta Asetukset &gt; Phoenix);</li><li><strong>vanhempi sovellus</strong>, joka perustuu Chromiumiin.</li></ul>
+<p>Se toimii kaikilla Discordin kielillä: se tukeutuu sovellusten rakenteeseen, ei koskaan niiden teksteihin. Sen omat ilmoitukset ja tämä opas ovat saatavilla Discordin 30 kielellä.</p>
+<h2>Asennus</h2>
+<ol><li>Lataa <code>.nvda-addon</code>-tiedosto <a href="https://github.com/Naxedim/DiscordAppAccess/releases/latest">uusimmasta julkaisusta</a> tai asenna lisäosa NVDA:n lisäosakaupasta (Add-on Store).</li><li>Avaa tiedosto ja vahvista: NVDA asentaa lisäosan ja pyytää käynnistämään itsensä uudelleen.</li><li>Jos käytit aiempaa lisäosaa nimeltä &quot;Discord Phoenix Access&quot; tai &quot;discordAccess&quot;, poista se: Discord App Access tekee kaiken, mitä ne tekivät.</li></ol>
+<p>Lisäosa vaatii NVDA:n version 2025.1 tai uudemman.</p>
+<h2>Uusi sovellus (Phoenix)</h2>
+<p>Uusi sovellus ei anna NVDA:lle verkkosivua: ilman tätä lisäosaa selaustilaa ei ole lainkaan. Lisäosa rakentaa sellaisen verkkoselaimessa toimivan Discordin mallin mukaan samoine otsikoineen, alueineen, luetteloineen ja rooleineen.</p>
+<h3>Ikkunan lukeminen</h3>
+<ul><li>Selaustila toimii kuten verkkosivulla: nuolet lukevat ikkunaa, pikanavigointinäppäimet toimivat (H jokaiselle viestille, D alueille, B painikkeille, K linkeille, E muokkauskentille, F lomakekentille, I luettelokohteille), NVDA+F7 luettelee elementit, Enter aktivoi, Vaihto nuolten kanssa valitsee tekstiä.</li><li>NVDA+F5 lukee koko ikkunan uudelleen.</li><li>Sivu seuraa Discordia: kun vaihdat kanavaa ja kun uusia viestejä saapuu, ilman että teet mitään.</li><li>Jokainen viesti on luettelokohde; sen yläosa (lähettäjä ja aika) on tason 3 otsikko. Viesti, joka seuraa saman henkilön toista viestiä, alkaa omalla ajallaan.</li><li>Saapuneet, asetukset, Soundboard ja ruudunjako ovat valintaikkunoita, joissa on verkkosivun otsikot.</li><li>Enter palvelimella tai suoralla viestillä avaa sen; Enter kanavaluokassa tiivistää tai laajentaa sen.</li><li>Escape sulkee valintaikkunan, jossa olet, vaikka Discord olisi jättänyt kohdistuksen muualle. Viestikentässä Escape palaa selaustilaan.</li></ul>
+<h3>Viestit</h3>
+<ul><li>Kun pääset kanavan ensimmäisiin viesteihin, vanhempia ladataan.</li><li>Kun olet vierittänyt ylös, viimeisen ladatun viestin jälkeen on painike &quot;Siirry uusimpiin viesteihin&quot;, ja Ctrl+End viestiluettelossa tekee saman: Discord palaa uusimpiin viesteihin ja kohdistin siirtyy viimeiseen. Muualla Ctrl+End pysyy NVDA:n näppäimenä.</li><li>Ystävien, suorien viestien ja jäsenten luettelot lataavat loput kohteensa, kun pääset niiden loppuun.</li></ul>
+<h3>Kirjoittaminen ja oikeinkirjoitus</h3>
+<p>Uusi sovellus ei kerro NVDA:lle, mitkä sanat on kirjoitettu väärin. Lisäosa käyttää Windowsin oikoluentaa (samaa, jota Edge ja Word käyttävät) NVDA:n kielellä tai Windowsin kielellä, jos NVDA:n kielelle ei ole sanakirjaa.</p>
+<ul><li>Viestikentässä NVDA toistaa kirjoitusvirheen äänensä, kun kirjoitat väärin kirjoitetun sanan, ja lukee virheet kuten selaimessa.</li><li>NVDA+alt+f luettelee kentän kirjoitusvirheet.</li><li>Sovellusnäppäin väärin kirjoitetun sanan kohdalla avaa valikon: korjaukset, Ohita, Lisää sanakirjaan ja Discordin oman valikon.</li></ul>
+<h3>Valikot ja kytkimet</h3>
+<ul><li>Sovellusnäppäin ja Vaihto+F10 avaavat sen elementin valikon, jonka kohdalla olet (uusi sovellus avaa hiiren alla olevan elementin valikon).</li><li>Valikoissa nuolet eivät enää jää jumiin valintaruutuihin; vasen nuoli alivalikossa palaa vaihtoehtoon, joka sen avasi.</li><li>Mikrofoni ja ääni ovat kytkimiä (X-näppäin). Ctrl+Vaihto+M ja Ctrl+Vaihto+D, Discordin omat näppäimet, kertovat, mikä muuttui.</li><li>Kameran, ruudunjaon ja toiminnan painikkeet kertovat, mitä ne tekevät.</li></ul>
+<h3>Ääni</h3>
+<ul><li>Äänikanavalla NVDA+alt+p kertoo keskimääräisen viiveen, viimeisen viiveen ja pakettihäviön. Lisäosa avaa äänen tietojen ikkunan, lukee sen ja sulkee sen.</li></ul>
+<h3>Palvelimet</h3>
+<ul><li>Ctrl+6 avaa palvelinluettelon 6. kohteen näppäimistöillä, joilla tämä näppäin tuottaa merkin &quot;-&quot; (ranskalainen AZERTY): uusi sovellus ei tee sitä itse.</li></ul>
+<h2>Vanhempi sovellus</h2>
+<ul><li>Kontekstivalikot (sovellusnäppäin henkilön, kanavan tai viestin kohdalla) luetaan kokonaan, myös ne osat, jotka Discord jättää pois vaihtoehdon nimestä; alivalikon avaava vaihtoehto kertoo sen.</li><li>Käyttäjän äänenvoimakkuuden liukusäätimellä vasen ja oikea nuoli muuttavat äänenvoimakkuutta, ylä- ja alanuoli siirtyvät valikon muihin vaihtoehtoihin.</li><li>Kun Discord pudottaa kohdistuksen sivulle valikon ollessa yhä auki, kohdistus palaa viimeiseen vaihtoehtoon. NVDA+alt+m tekee sen käsin.</li><li>Palvelinluettelo siirtyy itse kohdistustilaan: yksi palvelin riviä kohti.</li><li>Kameran, ruudunjaon ja toiminnan painikkeet kertovat, mitä ne tekevät.</li></ul>
+<h2>Näppäimet</h2>
+<p>Kaikki nämä näppäimet toimivat vain Discordissa. Ne voi muuttaa NVDA:n Syöttökomennot-ikkunassa, Discord-luokassa.</p>
+<table><thead><tr><th scope="col">Näppäin</th><th scope="col">Toiminto</th></tr></thead><tbody><tr><td>NVDA+F5</td><td>Uusi sovellus: lue koko ikkuna uudelleen</td></tr><tr><td>NVDA+F7</td><td>Uusi sovellus: elementtien luettelo (otsikot, linkit, painikkeet...)</td></tr><tr><td>Escape</td><td>Uusi sovellus: sulje valintaikkuna, jossa olet; viestikentässä takaisin selaustilaan</td></tr><tr><td>Ctrl+End</td><td>Uusi sovellus, viestiluettelossa ylös vierittämisen jälkeen: takaisin uusimpiin viesteihin</td></tr><tr><td>Sovellusnäppäin, Vaihto+F10</td><td>Uusi sovellus: sen elementin valikko, jonka kohdalla olet; väärin kirjoitetun sanan kohdalla korjaukset</td></tr><tr><td>NVDA+alt+f</td><td>Luettele viestikentän kirjoitusvirheet</td></tr><tr><td>NVDA+alt+p</td><td>Uusi sovellus, äänikanavalla: kerro yhteyden ping</td></tr><tr><td>Ctrl+Vaihto+M, Ctrl+Vaihto+D</td><td>Uusi sovellus: Discordin omat näppäimet mikrofonille ja äänelle; NVDA kertoo, mikä muuttui</td></tr><tr><td>Ctrl+6</td><td>Uusi sovellus, näppäimistöt, joilla tämä näppäin tuottaa merkin &quot;-&quot;: avaa palvelinluettelon 6. kohde</td></tr><tr><td>NVDA+alt+m</td><td>Vanhempi sovellus: takaisin valikon viimeiseen vaihtoehtoon</td></tr><tr><td>NVDA+alt+r</td><td>Kirjoita raportti nykyisestä elementistä, molemmissa sovelluksissa</td></tr></tbody></table>
+<h2>Päivitykset</h2>
+<p>Kerran päivässä lisäosa etsii GitHubista uudempaa versiota ja kysyy ennen asentamista: Asenna nyt, Huomenna (myös Escape) tai Muistuta 7 päivän päästä. Tämä tarkistus on pois käytöstä, kun lisäosa on asennettu NVDA:n lisäosakaupasta, joka hoitaa päivitykset itse. Näppäimen käsin tehtävää tarkistusta varten voi määrittää NVDA:n Syöttökomennot-ikkunassa, Discord-luokassa.</p>
+<h2>Mitä lisäosa tekee puolestasi</h2>
+<p>Uusi sovellus ei anna NVDA:lle keinoa tehdä joitakin asioita. Vain näissä tapauksissa lisäosa toimii kuten käyttäjä, Discordin ikkunan sisällä:</p>
+<ul><li><strong>Hiiren rulla</strong>: vanhempien viestien lataamiseen, uusimpien tuomiseen takaisin, luettelon lopun lataamiseen ja luettelokohteen tuomiseen näkyviin ennen kuin sen valikko avautuu. Rulla on Discordin ikkunalle lähetetty viesti: hiiren osoitin ei liiku.</li><li><strong>Hiiren oikea painike</strong>: sovellusnäppäin ja Vaihto+F10 avaavat sen elementin valikon, jonka kohdalla olet, napsauttamalla oikealla painikkeella sen paikassa.</li><li><strong>Näppäimet</strong>: väärin kirjoitetun sanan korvaaminen kirjoittaa korjauksen Discordin ikkunalle lähetettyjen viestien avulla, ei oikeilla näppäinpainalluksilla. Enter lähetetään palvelimen, suoran viestin, valikollisen painikkeen tai ikkunan avaamiseksi; Escape lähetetään sen jälkeen, kun kohdistus on palautettu valintaikkunaan, jotta Discord sulkee sen.</li></ul>
+<p>Missä uusi sovellus tarjoaa UI Automation -tavan toimia, lisäosa käyttää sitä eikä lähetä mitään. Vanhemmassa sovelluksessa lisäosa vain välittää omat näppäimesi Discordille.</p>
+<h2>Tietosuoja ja verkko</h2>
+<p>Ainoa yhteys on päivittäinen päivitystarkistus tämän lisäosan GitHub-julkaisuista (ei yhtään, kun se on asennettu lisäosakaupasta). Mitään ei kerätä eikä lähetetä minnekään.</p>
+<h2>Ongelmasta ilmoittaminen</h2>
+<ol><li>Siirry elementtiin, jossa ongelma ilmenee, ja paina NVDA+alt+r: lisäosa kirjoittaa raportin ja sanoo &quot;Discord-raportti tallennettu&quot;.</li><li>Raportit ovat kansiossa <code>%APPDATA%\nvda\discordAppAccess-reports</code>. Ne voivat sisältää henkilöiden, palvelimien ja kanavien nimiä: lue ne ennen jakamista.</li><li>Avaa <a href="https://github.com/Naxedim/DiscordAppAccess/issues">GitHubissa</a> issue, johon liität raportin ja kerrot, mitä teit.</li></ol>
+<h2>Muut lisäosat</h2>
+<p>Discord App Access toimii yhdessä Discord Message Hotkeys -lisäosan kanssa: NVDA lataa Discordille vain yhden moduulin, joten tämä lisäosa asettaa omansa ensimmäiseksi ja rakentaa toisen päälle, jonka näppäimet toimivat edelleen. Tämä ei vaikuta mihinkään muuhun sovellukseen eikä lisäosaan.</p>
+<h2>Lisenssi</h2>
+<p>GNU General Public License, versio 2. Tekijä: Naxedim.</p>
+</body>
+</html>

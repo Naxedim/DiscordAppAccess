@@ -108,14 +108,40 @@ servers and channels: read them before sharing.
 Download the `.nvda-addon` file from the [latest release](https://github.com/Naxedim/DiscordAppAccess/releases/latest)
 and open it. If you used the earlier add-on named `discordAccess`, remove it first.
 
+## Documentation
+
+The user guide, in the 30 languages of Discord, opens from the Help button of NVDA's add-on manager. Its
+sources are `docs/LANGUAGE.md`; `python documentation.py` writes `extension/doc/LANGUAGE/readme.html`, and
+`python documentation.py --verifier` checks every language against the English guide (same structure, keys,
+links).
+
 ## Development
 
-- Sources: `extension/appModules/`:
-  - `discord.py`: the Discord module of NVDA; it hands each element to the part of its app;
-  - `_discordPhoenix.py`, `_discordPhoenixPage.py`, `_discordPhoenixDocument.py`: the new app (window class
-    `Zed::Window`); the page is written by pure Python code, tested without NVDA;
-  - `_discordAncien.py`: the older app;
-  - `_discordCommun.py`: trace and report folder.
+Sources: `extension/appModules/`. Each file has one role; its first lines say what it does.
+
+- `discord.py`: the Discord module of NVDA; it hands each element to the part of its app.
+- `_discordCommun.py`: what both apps share (trace, report folder, messages posted to a window).
+- `_discordAncien.py`: the older app.
+- New app (window class `Zed::Window`):
+  - `_discordPhoenix.py`: the app module part (events, keys, choice of object classes);
+  - `_discordPhoenixObjets.py`: NVDA objects fixed for the new app (unnamed buttons, dialogs, switches, menus);
+  - `_discordPhoenixEcriture.py` and `_discordPhoenixCorrecteur.py`: message field, Windows spell checker,
+    where to right click;
+  - `_discordPhoenixVoixEtServeurs.py`: ping (NVDA+alt+p) and opening a server (Ctrl+6);
+  - `_discordPhoenixRapport.py`: the NVDA+alt+r report.
+- New app, browse mode (`_discordPhoenixDocument.py` assembles the pieces):
+  - `_discordPhoenixLecture.py`: reads the window through UI Automation (whole tree, light probe);
+  - `_discordPhoenixStructure.py`: what a page is made of (Noeud, Fiche, Page);
+  - `_discordPhoenixPage.py`: writing rules, from the tree to the page (pure Python, tested without NVDA);
+  - `_discordPhoenixReperes.py`: what is looked up in the page (message list, servers, quick navigation);
+  - `_discordPhoenixSurveillance.py`: when to read again (timer, keys, channel or name changes);
+  - `_discordPhoenixDefilement.py`: lists that load while scrolling (older messages, members);
+  - `_discordPhoenixActions.py`: Enter, Escape and focus where the new app does not behave like a web page;
+  - `_discordPhoenixTexte.py`: the text NVDA reads (offsets, quick navigation items).
+
+To add a feature, put it in the file of its role, or in a new file named after its role; keys (`@script`,
+`__gestures`) stay in the class NVDA reads them from (`_discordPhoenix.py`, `_discordPhoenixDocument.py`).
+
 - Tests: `python test_discord.py` (older app, module order, report) and `python test_phoenix.py` (new app).
 - Look at the page of the open new app without NVDA: `python page_phoenix.py` (reads the window with
   `arbre_phoenix.ps1`).

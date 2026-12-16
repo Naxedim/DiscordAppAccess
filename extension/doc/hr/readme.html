@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<title>Discord App Access</title>
+<style>body{font-family:sans-serif;max-width:50em;margin:auto;padding:1em;line-height:1.5}table{border-collapse:collapse}th,td{border:1px solid #888;padding:.3em .6em;text-align:left}</style>
+</head>
+<body>
+<h1>Discord App Access</h1>
+<p>Discord App Access je dodatak za NVDA koji olakšava korištenje obiju Discordovih desktop aplikacija s čitačem zaslona:</p>
+<ul><li><strong>nova aplikacija</strong>, napisana u Rustu (Discord je naziva Phoenix; može se odabrati u Postavke &gt; Phoenix);</li><li><strong>starija aplikacija</strong>, izgrađena na Chromiumu.</li></ul>
+<p>Radi na svim jezicima Discorda: oslanja se na strukturu aplikacija, nikad na njihove tekstove. Njegove poruke i ovaj vodič dostupni su na 30 jezika Discorda.</p>
+<h2>Instalacija</h2>
+<ol><li>Preuzmite datoteku <code>.nvda-addon</code> s <a href="https://github.com/Naxedim/DiscordAppAccess/releases/latest">najnovijeg izdanja</a> ili instalirajte dodatak iz NVDA Add-on Storea.</li><li>Otvorite datoteku i potvrdite: NVDA instalira dodatak i traži ponovno pokretanje.</li><li>Ako ste koristili raniji dodatak naziva &quot;Discord Phoenix Access&quot; ili &quot;discordAccess&quot;, uklonite ga: Discord App Access radi sve što su oni radili.</li></ol>
+<p>Dodatak zahtijeva NVDA 2025.1 ili noviji.</p>
+<h2>Nova aplikacija (Phoenix)</h2>
+<p>Nova aplikacija ne daje NVDA-u web stranicu: bez ovog dodatka uopće nema načina pregledavanja. Dodatak ga gradi prema uzoru na Discord u web pregledniku, s istim naslovima, regijama, popisima i ulogama.</p>
+<h3>Čitanje prozora</h3>
+<ul><li>Način pregledavanja radi kao na web stranici: strelice čitaju prozor, tipke za brzu navigaciju rade (H za svaku poruku, D za regije, B za gumbe, K za poveznice, E za polja za uređivanje, F za polja obrasca, I za stavke popisa), NVDA+F7 prikazuje popis elemenata, Enter aktivira, Shift sa strelicama označava tekst.</li><li>NVDA+F5 ponovno čita cijeli prozor.</li><li>Stranica prati Discord: kad promijenite kanal i kad stignu nove poruke, bez ikakve radnje s vaše strane.</li><li>Svaka poruka je stavka popisa; njezino zaglavlje (autor i vrijeme) je naslov razine 3. Poruka koja slijedi poruku iste osobe počinje svojim vremenom.</li><li>Pristigla pošta, postavke, Soundboard i dijeljenje zaslona su dijalozi, s naslovima web stranice.</li><li>Enter na poslužitelju ili izravnoj poruci otvara ga; Enter na kategoriji kanala sažima je ili proširuje.</li><li>Esc zatvara dijalog u kojem se nalazite, čak i kad je Discord ostavio fokus drugdje. U polju za poruku Esc vraća u način pregledavanja.</li></ul>
+<h3>Poruke</h3>
+<ul><li>Kad dođete do prvih poruka kanala, učitavaju se starije.</li><li>Nakon pomicanja prema gore, gumb &quot;Idi na najnovije poruke&quot; slijedi posljednju učitanu poruku, a Ctrl+End na popisu poruka radi isto: Discord se vraća na najnovije poruke, a kursor odlazi na posljednju. Drugdje Ctrl+End ostaje tipka NVDA-a.</li><li>Popisi prijatelja, izravnih poruka i članova učitavaju ostatak stavki kad dođete do njihova kraja.</li></ul>
+<h3>Pisanje i pravopis</h3>
+<p>Nova aplikacija ne govori NVDA-u koje su riječi pogrešno napisane. Dodatak koristi Windowsov pravopis (onaj koji koriste Edge i Word), na jeziku NVDA-a ili na jeziku Windowsa ako NVDA-ov jezik nema rječnik.</p>
+<ul><li>U polju za poruku NVDA reproducira svoj zvuk pravopisne pogreške kad upišete pogrešno napisanu riječ i čita pogreške kao u pregledniku.</li><li>NVDA+alt+f prikazuje popis pravopisnih pogrešaka u polju.</li><li>Tipka Applications na pogrešno napisanoj riječi otvara izbornik: ispravci, Zanemari, Dodaj u rječnik i Discordov vlastiti izbornik.</li></ul>
+<h3>Izbornici i prekidači</h3>
+<ul><li>Tipka Applications i Shift+F10 otvaraju izbornik elementa na kojem se nalazite (nova aplikacija otvara izbornik elementa ispod miša).</li><li>U izbornicima se strelice više ne zaglavljuju na potvrdnim okvirima; lijeva strelica u podizborniku vraća na opciju koja ga je otvorila.</li><li>Mikrofon i zvuk su prekidači (tipka X). Ctrl+Shift+M i Ctrl+Shift+D, Discordove vlastite tipke, govore što se promijenilo.</li><li>Gumbi kamere, dijeljenja zaslona i aktivnosti govore što rade.</li></ul>
+<h3>Glas</h3>
+<ul><li>U glasovnom kanalu NVDA+alt+p govori prosječno kašnjenje, posljednje kašnjenje i gubitak paketa. Dodatak otvara prozor s pojedinostima o glasu, čita ga i zatvara.</li></ul>
+<h3>Poslužitelji</h3>
+<ul><li>Ctrl+6 otvara 6. stavku popisa poslužitelja na tipkovnicama na kojima ta tipka daje &quot;-&quot; (francuski AZERTY): nova aplikacija to ne radi sama.</li></ul>
+<h2>Starija aplikacija</h2>
+<ul><li>Kontekstni izbornici (tipka Applications na osobi, kanalu ili poruci) čitaju se u cijelosti, uključujući dijelove koje Discord izostavlja iz naziva opcije; opcija koja otvara podizbornik to kaže.</li><li>Na klizaču glasnoće korisnika lijeva i desna strelica mijenjaju glasnoću, strelice gore i dolje prelaze na ostale opcije izbornika.</li><li>Kad Discord makne fokus sa stranice dok je izbornik još otvoren, fokus se vraća na posljednju opciju. NVDA+alt+m to radi ručno.</li><li>Popis poslužitelja sam prelazi u način fokusa: jedan poslužitelj po retku.</li><li>Gumbi kamere, dijeljenja zaslona i aktivnosti govore što rade.</li></ul>
+<h2>Tipke</h2>
+<p>Sve ove tipke rade samo u Discordu. Mogu se promijeniti u NVDA-ovim Ulaznim gestama, kategorija Discord.</p>
+<table><thead><tr><th scope="col">Tipka</th><th scope="col">Radnja</th></tr></thead><tbody><tr><td>NVDA+F5</td><td>Nova aplikacija: ponovno čitanje cijelog prozora</td></tr><tr><td>NVDA+F7</td><td>Nova aplikacija: popis elemenata (naslovi, poveznice, gumbi...)</td></tr><tr><td>Esc</td><td>Nova aplikacija: zatvaranje dijaloga u kojem se nalazite; u polju za poruku, povratak u način pregledavanja</td></tr><tr><td>Ctrl+End</td><td>Nova aplikacija, na popisu poruka nakon pomicanja prema gore: povratak na najnovije poruke</td></tr><tr><td>Applications, Shift+F10</td><td>Nova aplikacija: izbornik elementa na kojem se nalazite; na pogrešno napisanoj riječi, ispravci</td></tr><tr><td>NVDA+alt+f</td><td>Popis pravopisnih pogrešaka u polju za poruku</td></tr><tr><td>NVDA+alt+p</td><td>Nova aplikacija, u glasovnom kanalu: izgovara ping veze</td></tr><tr><td>Ctrl+Shift+M, Ctrl+Shift+D</td><td>Nova aplikacija: Discordove vlastite tipke za mikrofon i zvuk; NVDA govori što se promijenilo</td></tr><tr><td>Ctrl+6</td><td>Nova aplikacija, tipkovnice na kojima ova tipka daje &quot;-&quot;: otvara 6. stavku popisa poslužitelja</td></tr><tr><td>NVDA+alt+m</td><td>Starija aplikacija: povratak na posljednju opciju izbornika</td></tr><tr><td>NVDA+alt+r</td><td>Zapisuje izvještaj o trenutnom elementu, u obje aplikacije</td></tr></tbody></table>
+<h2>Ažuriranja</h2>
+<p>Jednom dnevno dodatak traži noviju verziju na GitHubu i pita prije instalacije: Instaliraj sada, Sutra (također Esc) ili Podsjeti me za 7 dana. Ova je provjera isključena kad je dodatak instaliran iz NVDA Add-on Storea, koji sam upravlja ažuriranjima. Tipka za ručnu provjeru može se dodijeliti u NVDA-ovim Ulaznim gestama, kategorija Discord.</p>
+<h2>Što dodatak radi umjesto vas</h2>
+<p>Nova aplikacija ne daje NVDA-u način da obavi neke stvari. Samo u tim slučajevima dodatak djeluje kao korisnik, unutar Discordova prozora:</p>
+<ul><li><strong>Kotačić miša</strong>: za učitavanje starijih poruka, za vraćanje novijih, za učitavanje ostatka popisa i za prikaz stavke popisa prije otvaranja njezina izbornika. Kotačić je poruka poslana Discordovu prozoru: pokazivač miša se ne pomiče.</li><li><strong>Desni klik</strong>: tipka Applications i Shift+F10 otvaraju izbornik elementa na kojem se nalazite desnim klikom na njegovu mjestu.</li><li><strong>Tipke</strong>: zamjena pogrešno napisane riječi upisuje ispravak, putem poruka poslanih Discordovu prozoru, a ne stvarnim pritiscima tipki. Enter se šalje za otvaranje poslužitelja, izravne poruke, gumba s izbornikom ili prozora; Esc se šalje nakon vraćanja fokusa u dijalog, kako bi ga Discord zatvorio.</li></ul>
+<p>Gdje god nova aplikacija nudi način djelovanja putem UI Automation, dodatak ga koristi i ne šalje ništa. U starijoj aplikaciji dodatak samo prosljeđuje vaše tipke Discordu.</p>
+<h2>Privatnost i mreža</h2>
+<p>Jedina veza je dnevna provjera ažuriranja na GitHub izdanjima ovog dodatka (nijedna kad je instaliran iz Add-on Storea). Ništa se ne prikuplja niti šalje bilo kamo.</p>
+<h2>Prijava problema</h2>
+<ol><li>Dođite do elementa na kojem se problem događa i pritisnite NVDA+alt+r: dodatak zapisuje izvještaj i govori &quot;Izvještaj Discorda spremljen&quot;.</li><li>Izvještaji se nalaze u mapi <code>%APPDATA%\nvda\discordAppAccess-reports</code>. Mogu sadržavati imena osoba, poslužitelja i kanala: pročitajte ih prije dijeljenja.</li><li>Otvorite prijavu na <a href="https://github.com/Naxedim/DiscordAppAccess/issues">GitHubu</a> s izvještajem i opisom što ste radili.</li></ol>
+<h2>Drugi dodaci</h2>
+<p>Discord App Access radi zajedno s dodatkom Discord Message Hotkeys: NVDA učitava samo jedan modul za Discord, pa ovaj dodatak stavlja svoj na prvo mjesto i nadograđuje se na drugi, čije tipke i dalje rade. Nijedna druga aplikacija ni drugi dodatak nisu zahvaćeni.</p>
+<h2>Licenca</h2>
+<p>GNU General Public License verzija 2. Autor: Naxedim.</p>
+</body>
+</html>

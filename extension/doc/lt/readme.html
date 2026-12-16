@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<title>Discord App Access</title>
+<style>body{font-family:sans-serif;max-width:50em;margin:auto;padding:1em;line-height:1.5}table{border-collapse:collapse}th,td{border:1px solid #888;padding:.3em .6em;text-align:left}</style>
+</head>
+<body>
+<h1>Discord App Access</h1>
+<p>Discord App Access yra NVDA papildinys, padedantis naudotis abiem Discord darbalaukio programomis su ekrano skaitytuvu:</p>
+<ul><li><strong>nauja programa</strong>, parašyta Rust kalba (Discord ją vadina Phoenix; ją galima pasirinkti per Nustatymai &gt; Phoenix);</li><li><strong>senesnė programa</strong>, sukurta su Chromium.</li></ul>
+<p>Papildinys veikia su visomis Discord kalbomis: jis remiasi programų struktūra, o ne jų tekstais. Jo paties pranešimai ir šis vadovas pateikiami 30 Discord kalbų.</p>
+<h2>Įdiegimas</h2>
+<ol><li>Atsisiųskite <code>.nvda-addon</code> failą iš <a href="https://github.com/Naxedim/DiscordAppAccess/releases/latest">naujausio leidimo</a> arba įdiekite papildinį iš NVDA papildinių parduotuvės.</li><li>Atidarykite failą ir patvirtinkite: NVDA įdiegs papildinį ir paprašys paleisti iš naujo.</li><li>Jei naudojote ankstesnį papildinį pavadinimu „Discord Phoenix Access“ arba „discordAccess“, pašalinkite jį: Discord App Access atlieka viską, ką darė jie.</li></ol>
+<p>Papildiniui reikia NVDA 2025.1 arba naujesnės versijos.</p>
+<h2>Nauja programa (Phoenix)</h2>
+<p>Nauja programa NVDA nepateikia tinklalapio: be šio papildinio naršymo režimo nėra visai. Papildinys jį sukuria pagal Discord naršyklėje, su tomis pačiomis antraštėmis, sritimis, sąrašais ir vaidmenimis.</p>
+<h3>Lango skaitymas</h3>
+<ul><li>Naršymo režimas veikia kaip tinklalapyje: rodyklės skaito langą, veikia sparčiosios naršymo klavišai (H – kiekviena žinutė, D – sritys, B – mygtukai, K – nuorodos, E – redagavimo laukai, F – formos laukai, I – sąrašo elementai), NVDA+F7 parodo elementų sąrašą, Enter aktyvina, Shift su rodyklėmis pažymi tekstą.</li><li>NVDA+F5 iš naujo perskaito visą langą.</li><li>Puslapis seka Discord: kai keičiate kanalus ir kai ateina naujų žinučių, jums nieko nedarant.</li><li>Kiekviena žinutė yra sąrašo elementas; jos antraštė (autorius ir laikas) yra 3 lygio antraštė. Žinutė, einanti po to paties žmogaus žinutės, prasideda laiku.</li><li>Gautieji, nustatymai, Soundboard ir ekrano bendrinimas yra dialogo langai su tinklalapio antraštėmis.</li><li>Enter ant serverio ar privačios žinutės ją atidaro; Enter ant kanalų kategorijos ją suskleidžia arba išskleidžia.</li><li>Escape uždaro dialogo langą, kuriame esate, net jei Discord paliko fokusą kitur. Žinutės lauke Escape grąžina į naršymo režimą.</li></ul>
+<h3>Žinutės</h3>
+<ul><li>Pasiekus pirmąsias kanalo žinutes, įkeliamos senesnės.</li><li>Pakilus aukštyn, po paskutinės įkeltos žinutės atsiranda mygtukas „Eiti į naujausias žinutes“, o Ctrl+End žinučių sąraše daro tą patį: Discord grįžta prie naujausių žinučių, o žymeklis pereina prie paskutinės. Kitur Ctrl+End lieka NVDA klavišu.</li><li>Draugų, privačių žinučių ir narių sąrašai, pasiekus jų pabaigą, įkelia likusius elementus.</li></ul>
+<h3>Rašymas ir rašyba</h3>
+<p>Nauja programa nepasako NVDA, kurie žodžiai parašyti neteisingai. Papildinys naudoja „Windows“ rašybos tikrintuvą (tą patį, kurį naudoja Edge ir Word) jūsų NVDA kalba arba „Windows“ kalba, jei NVDA kalbos žodyno nėra.</p>
+<ul><li>Žinutės lauke NVDA, kai įvedate neteisingai parašytą žodį, atkuria rašybos klaidos garsą ir skaito klaidas taip, kaip naršyklėje.</li><li>NVDA+alt+f parodo lauko rašybos klaidų sąrašą.</li><li>Programų klavišas ant neteisingai parašyto žodžio atveria meniu: pataisymai, Ignoruoti, Pridėti į žodyną ir paties Discord meniu.</li></ul>
+<h3>Meniu ir jungikliai</h3>
+<ul><li>Programų klavišas ir Shift+F10 atveria elemento, kuriame esate, meniu (nauja programa atveria po pele esančio elemento meniu).</li><li>Meniu rodyklės nebesustoja ant žymimųjų langelių; rodyklė kairėn submeniu grąžina prie parinkties, kuri jį atvėrė.</li><li>Mikrofonas ir garsas yra jungikliai (klavišas X). Ctrl+Shift+M ir Ctrl+Shift+D, paties Discord klavišai, pasako, kas pasikeitė.</li><li>Kameros, ekrano bendrinimo ir veiklos mygtukai pasako, ką jie daro.</li></ul>
+<h3>Balsas</h3>
+<ul><li>Balso kanale NVDA+alt+p pasako vidutinį vėlinimą, paskutinį vėlinimą ir paketų praradimą. Papildinys atveria balso informacijos langą, perskaito jį ir uždaro.</li></ul>
+<h3>Serveriai</h3>
+<ul><li>Ctrl+6 atveria 6-ą serverių sąrašo elementą klaviatūrose, kuriose šis klavišas duoda „-“ (prancūziškas AZERTY): nauja programa pati to nedaro.</li></ul>
+<h2>Senesnė programa</h2>
+<ul><li>Kontekstiniai meniu (Programų klavišas ant žmogaus, kanalo ar žinutės) perskaitomi visiškai, įskaitant dalis, kurių Discord nepateikia parinkties pavadinime; parinktis, atverianti submeniu, tai pasako.</li><li>Naudotojo garsumo slankiklyje rodyklės kairėn ir dešinėn keičia garsumą, rodyklės aukštyn ir žemyn pereina prie kitų meniu parinkčių.</li><li>Kai Discord numeta fokusą į puslapį, nors meniu dar atidarytas, fokusas grįžta prie paskutinės parinkties. NVDA+alt+m tai padaro rankiniu būdu.</li><li>Serverių sąrašas pats persijungia į fokusavimo režimą: vienas serveris eilutėje.</li><li>Kameros, ekrano bendrinimo ir veiklos mygtukai pasako, ką jie daro.</li></ul>
+<h2>Klavišai</h2>
+<p>Visi šie klavišai veikia tik Discord. Juos galima pakeisti NVDA įvesties gestuose, kategorijoje Discord.</p>
+<table><thead><tr><th scope="col">Klavišas</th><th scope="col">Veiksmas</th></tr></thead><tbody><tr><td>NVDA+F5</td><td>Nauja programa: iš naujo perskaityti visą langą</td></tr><tr><td>NVDA+F7</td><td>Nauja programa: elementų sąrašas (antraštės, nuorodos, mygtukai...)</td></tr><tr><td>Escape</td><td>Nauja programa: uždaryti dialogo langą, kuriame esate; žinutės lauke – grįžti į naršymo režimą</td></tr><tr><td>Ctrl+End</td><td>Nauja programa, žinučių sąraše pakilus aukštyn: grįžti prie naujausių žinučių</td></tr><tr><td>Programų klavišas, Shift+F10</td><td>Nauja programa: elemento, kuriame esate, meniu; ant neteisingai parašyto žodžio – pataisymai</td></tr><tr><td>NVDA+alt+f</td><td>Parodyti žinutės lauko rašybos klaidų sąrašą</td></tr><tr><td>NVDA+alt+p</td><td>Nauja programa, balso kanale: pasakyti ryšio vėlinimą</td></tr><tr><td>Ctrl+Shift+M, Ctrl+Shift+D</td><td>Nauja programa: paties Discord klavišai mikrofonui ir garsui; NVDA pasako, kas pasikeitė</td></tr><tr><td>Ctrl+6</td><td>Nauja programa, klaviatūrose, kuriose šis klavišas duoda „-“: atverti 6-ą serverių sąrašo elementą</td></tr><tr><td>NVDA+alt+m</td><td>Senesnė programa: grįžti prie paskutinės meniu parinkties</td></tr><tr><td>NVDA+alt+r</td><td>Parašyti ataskaitą apie esamą elementą abiejose programose</td></tr></tbody></table>
+<h2>Atnaujinimai</h2>
+<p>Kartą per dieną papildinys „GitHub“ ieško naujesnės versijos ir prieš diegdamas paklausia: Įdiegti dabar, Rytoj (taip pat Escape) arba Priminti po 7 dienų. Šis tikrinimas išjungtas, kai papildinys įdiegtas iš NVDA papildinių parduotuvės, kuri atnaujinimus tvarko pati. Rankinio tikrinimo klavišą galima priskirti NVDA įvesties gestuose, kategorijoje Discord.</p>
+<h2>Ką papildinys daro jūsų vardu</h2>
+<p>Nauja programa NVDA neleidžia kai kurių dalykų atlikti. Tik šiais atvejais papildinys veikia kaip naudotojas, Discord lange:</p>
+<ul><li><strong>Pelės ratukas</strong>: įkelti senesnėms žinutėms, sugrąžinti naujausias, įkelti likusią sąrašo dalį ir parodyti sąrašo elementą prieš atveriant jo meniu. Ratukas yra Discord langui siunčiamas pranešimas: pelės žymeklis nejuda.</li><li><strong>Dešinysis pelės klavišas</strong>: Programų klavišas ir Shift+F10 atveria elemento, kuriame esate, meniu spustelėjus dešiniuoju klavišu jo vietoje.</li><li><strong>Klavišai</strong>: neteisingai parašytam žodžiui pakeisti įvedamas pataisymas per Discord langui siunčiamus pranešimus, o ne tikrais klavišų paspaudimais. Enter siunčiamas serveriui, privačiai žinutei, mygtukui su meniu ar langui atverti; Escape siunčiamas grąžinus fokusą į dialogo langą, kad Discord jį uždarytų.</li></ul>
+<p>Kur nauja programa siūlo veikti per UI Automation, papildinys tai naudoja ir nieko nesiunčia. Senesnėje programoje papildinys tik perduoda Discord jūsų pačių klavišus.</p>
+<h2>Privatumas ir tinklas</h2>
+<p>Vienintelis ryšys yra kasdienis atnaujinimų tikrinimas šio papildinio „GitHub“ leidimuose (jo nėra, kai papildinys įdiegtas iš papildinių parduotuvės). Niekas nerenkama ir niekur nesiunčiama.</p>
+<h2>Problemos pranešimas</h2>
+<ol><li>Eikite prie elemento, kuriame kyla problema, ir paspauskite NVDA+alt+r: papildinys parašo ataskaitą ir pasako „Discord ataskaita įrašyta“.</li><li>Ataskaitos yra aplanke <code>%APPDATA%\nvda\discordAppAccess-reports</code>. Jose gali būti žmonių, serverių ir kanalų pavadinimų: perskaitykite jas prieš dalindamiesi.</li><li>Atidarykite problemą <a href="https://github.com/Naxedim/DiscordAppAccess/issues">GitHub</a> su ataskaita ir aprašykite, ką darėte.</li></ol>
+<h2>Kiti papildiniai</h2>
+<p>Discord App Access veikia kartu su papildiniu Discord Message Hotkeys: NVDA įkelia tik vieną Discord modulį, todėl šis papildinys iš pradžių įkelia savo ir remiasi kitu, kurio klavišai toliau veikia. Jokia kita programa ir joks kitas papildinys neliečiami.</p>
+<h2>Licencija</h2>
+<p>GNU General Public License 2 versija. Autorius: Naxedim.</p>
+</body>
+</html>
