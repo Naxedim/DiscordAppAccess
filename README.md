@@ -19,7 +19,7 @@ The add-on builds one, modelled on Discord in a web browser (same headings, regi
   (H for each message, D for regions, B, K, E, F, I...), NVDA+F7 lists the elements, Enter activates,
   Shift with the arrows selects text, NVDA+F5 reads everything again.
 - The page follows Discord without delay: when you switch channels (Discord changes the window title, the add-on
-  reads the page again at once) and when new messages arrive.
+  reads the page again within a second) and when new messages arrive.
 - Each message is a list item with an article; its header (author and time) is a level 3 heading, read as text,
   as in the browser. Lines such as "someone used /me" above an app message are not read.
 - The inbox, settings, Soundboard and screen share are dialogs with the headings of the web page.
@@ -100,8 +100,8 @@ unchanged. No other application and no other add-on is affected.
 
 A manual update check can be assigned a key in NVDA's Input gestures, category Discord.
 
-Reports are written to `%APPDATA%\nvda\discordAppAccess-reports`. They may contain names of people,
-servers and channels: read them before sharing.
+Reports are written to `%APPDATA%\nvda\discordAppAccess-reports`. Names and texts in them are masked
+(letters become x, digits 0): they hold no names of people, servers or channels.
 
 ## Installation
 
