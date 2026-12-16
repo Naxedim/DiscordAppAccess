@@ -14,6 +14,7 @@ Ici : ce qui lie ces pièces à NVDA (vie du document, touches, objets NVDA de l
 Les touches de toutes les pièces sont dans __gestures, ici : NVDA ne lit qu'une table par classe.
 """
 
+import builtins
 import time
 
 import addonHandler
@@ -207,6 +208,10 @@ class DocumentPhoenix(Surveillance, Defilement, Actions, browseMode.BrowseModeDo
 		import ui
 		# Translators: the Discord Phoenix page was read again.
 		ui.message(_("Refreshed"))
+
+	# Aide de saisie (audit 1.3.4 : NVDA+F5 sans description). Phrase et traduction de NVDA lui-même (le « _ »
+	# de NVDA, pas celui de l'extension), comme sur une page web.
+	script_refreshBuffer.__doc__ = builtins._("Refreshes the document content")
 
 	__gestures = {
 		"kb:NVDA+f5": "refreshBuffer",
