@@ -1115,6 +1115,11 @@ def _documentPhoenix():
 	_module("keyboardHandler", KeyboardInputGesture=types.SimpleNamespace(
 		fromName=lambda nom: types.SimpleNamespace(send=lambda: envois.append(nom))))
 	sys.modules["core"].callLater = lambda delai, fonction, *args: fonction(*args)
+	# File des événements de NVDA : exécutée tout de suite, sauf si un essai la retient (EN_FILE non None).
+	if "queueHandler" not in sys.modules:
+		file = _module("queueHandler", eventQueue="événements", EN_FILE=None)
+		file.queueFunction = lambda nom, fonction, *args, **kwargs: (
+			file.EN_FILE.append(fonction) if file.EN_FILE is not None else fonction(*args))
 	module = importlib.import_module("appModules._discordPhoenixDocument")
 	return module, envois
 
@@ -1143,6 +1148,32 @@ class EntreeSurUnServeur(unittest.TestCase):
 		self.document.passThrough = False
 		self.document.getAlternativeScript(None, "script")
 		self.assertEqual(relectures, [2, 1])
+
+	def test_rien_n_est_lu_sur_le_fil_du_clavier(self):
+		# NVDA appelle getAlternativeScript sur le fil du crochet clavier : la relecture part dans la file des
+		# événements (fil principal), une seule pour une touche tenue, et le script rendu est celui de NVDA.
+		base = self.module.browseMode.BrowseModeDocumentTreeInterceptor
+		base.getAlternativeScript = lambda self, gesture, script: script
+		relectures = []
+		self.document._relire = lambda *raison: relectures.append(1)
+		self.document._salonChange = lambda: False
+		self.document._lectureContinue = lambda: False
+		self.document._discordRepond = lambda: True
+		self.document._derniereLecture = 0
+		self.document.passThrough = False
+		file = self.module.queueHandler.EN_FILE = []
+		try:
+			self.assertEqual(self.document.getAlternativeScript(None, "script"), "script")
+			self.assertEqual(self.document.getAlternativeScript(None, "script"), "script")
+			self.assertEqual(relectures, [])
+			self.assertEqual(len(file), 1)
+			# Touche sans script (laissée à Discord) : rien en file.
+			file[0]()
+			self.document.getAlternativeScript(None, None)
+			self.assertEqual(len(file), 1)
+			self.assertEqual(relectures, [1])
+		finally:
+			self.module.queueHandler.EN_FILE = None
 
 	def test_echap_en_mode_formulaire_manuel_hors_de_la_boite(self):
 		ordre = []

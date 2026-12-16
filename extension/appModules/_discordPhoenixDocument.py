@@ -19,6 +19,7 @@ import time
 import addonHandler
 import braille
 import browseMode
+import queueHandler
 import winUser
 from logHandler import log
 
@@ -90,10 +91,25 @@ class DocumentPhoenix(Surveillance, Defilement, Actions, browseMode.BrowseModeDo
 		if not self.passThrough and script is not None:
 			self._derniereToucheDeNavigation = self._derniereTouche
 		if self.passThrough:
-			# Mode formulaire (zone d'écriture) : la page ne sert pas. NVDA appelle cette fonction sur le fil du
-			# clavier avant de laisser passer la touche : une relecture ici retardait chaque lettre dans Discord
-			# (latence en écrivant, joueur, 15/12). La relecture régulière suffit.
+			# Mode formulaire (zone d'écriture) : la page ne sert pas. La relecture régulière suffit.
 			return super().getAlternativeScript(gesture, script)
+		script = super().getAlternativeScript(gesture, script)
+		# Une seule en file à la fois (touche tenue) ; au-delà d'une seconde, on n'attend plus celle d'avant.
+		if script is not None and self._derniereTouche - getattr(self, "_avantToucheEnFile", 0) > 1.0:
+			# NVDA appelle cette fonction sur le fil du crochet clavier (audit 1.3.4) : aucune lecture de Discord
+			# ici (touche retardée, deux lectures UIA en même temps, minuteurs wx refusés hors du fil principal).
+			# La relecture est mise dans la file des événements : NVDA y met le script juste après, elle passe
+			# donc avant lui, sur le fil principal, et le script garde son identité (touche pressée deux fois).
+			self._avantToucheEnFile = self._derniereTouche
+			queueHandler.queueFunction(queueHandler.eventQueue, self._avantTouche)
+		return script
+
+	def _avantTouche(self):
+		"""Sur le fil principal, juste avant le script d'une touche du mode navigation : relire si la page est
+		vieille ou si le salon a changé."""
+		self._avantToucheEnFile = 0
+		if self.passThrough:
+			return
 		try:
 			if not self._discordRepond():
 				# Discord figé : la touche agit sur la page déjà lue, sans attendre Discord (150 ms au plus).
@@ -108,7 +124,6 @@ class DocumentPhoenix(Surveillance, Defilement, Actions, browseMode.BrowseModeDo
 					braille.handler.handleUpdate(self)
 		except Exception:
 			log.debugWarning("discordAppAccess : relecture impossible", exc_info=True)
-		return super().getAlternativeScript(gesture, script)
 
 	def texteDuRapport(self):
 		"""La page lue par NVDA et l'arbre de Phoenix d'où elle vient, relus à l'instant."""
