@@ -274,9 +274,34 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 		if installeeParLeStore(extension.name):
 			log.info("discordAppAccess : installée par l'Add-on Store, mises à jour laissées au Store")
 			return
-		core.callLater(DELAI_DEMARRAGE, self._reveil)
+		self._minuteur = core.callLater(DELAI_DEMARRAGE, self._reveil)
+
+	_minuteur = None
+	_termine = False
+
+	def terminate(self):
+		"""Extensions rechargées (NVDA+ctrl+F3) ou désactivées : plus de réveil, plus de boîte ni d'annonce de
+		cette instance (audit 1.3.4 : elle continuait de chercher chaque heure à côté de la nouvelle)."""
+		self._termine = True
+		try:
+			if self._minuteur is not None:
+				self._minuteur.Stop()
+		except Exception:
+			log.debugWarning("discordAppAccess : minuteur de mise à jour non arrêté", exc_info=True)
+		self._minuteur = None
+		boite = self._boite
+		if boite is not None:
+			try:
+				# Comme Échap : « Demain », rien n'est changé.
+				boite.choisir(DEMAIN) if isinstance(boite, BoiteFaiteMain) else boite.Close()
+			except Exception:
+				log.debugWarning("discordAppAccess : boîte de mise à jour non fermée", exc_info=True)
+		super().terminate()
 
 	def _reveil(self):
+		self._minuteur = None
+		if self._termine:
+			return
 		try:
 			etat = lireEtat(self._chemin)
 			if not config.conf[SECTION]["autoCheck"]:
@@ -285,7 +310,7 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 				self.chercher(False)
 		except Exception:
 			log.error("discordAppAccess : réveil de la recherche impossible", exc_info=True)
-		core.callLater(DELAI_REVEIL, self._reveil)
+		self._minuteur = core.callLater(DELAI_REVEIL, self._reveil)
 
 	def _noter(self, cle, valeur):
 		try:
@@ -327,7 +352,7 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 			self._enCours = False
 
 	def _proposer(self, version, locale, adresse):
-		if self._boite is not None:
+		if self._boite is not None or self._termine:
 			return
 		# Translators: asks to install a new version. {new} and {old} are version numbers.
 		question = _(

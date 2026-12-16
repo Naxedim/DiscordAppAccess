@@ -311,6 +311,20 @@ class Essais(unittest.TestCase):
 		extension.event_gainFocus(bouton, lambda: suite.append("bouton"))
 		self.assertEqual((len(dits), suite), (avant, ["ailleurs", "bouton", "bouton"]))
 
+	def test_terminate_arrete_tout(self):
+		# Audit 1.3.4 : après NVDA+ctrl+F3, l'ancienne instance cherchait encore chaque heure.
+		extension = maj.GlobalPlugin()
+		arrets, fermetures = [], []
+		extension._minuteur = types.SimpleNamespace(Stop=lambda: arrets.append(1))
+		extension._boite = types.SimpleNamespace(Close=lambda: fermetures.append(1))
+		extension.chercher = lambda demande: self.fail("recherche après terminate")
+		extension.terminate()
+		self.assertEqual((arrets, fermetures), ([1], [1]))
+		extension._reveil()
+		extension._boite = None
+		extension._proposer("v9.0.0", "1.0.0", "adresse")
+		self.assertIsNone(extension._boite)
+
 	def test_boutons_traduits_en_francais(self):
 		self.assertEqual(FRANCAIS["Remind me in &7 days"], "Me le rappeler dans &7 jours")
 
