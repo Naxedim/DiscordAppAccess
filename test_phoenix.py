@@ -1006,6 +1006,31 @@ class Titres(unittest.TestCase):
 		self.assertIn("[heading 3] BOT", self._ligne("BOT"))
 
 
+class ClicDroit(unittest.TestCase):
+	def test_jamais_hors_de_discord(self):
+		# Audit 1.3.4 : Alt+Tab pendant les essais de défilement, le clic droit tombait dans une autre application.
+		clics = []
+		devant = [100]
+		anciens = {nom: sys.modules.get(nom) for nom in ("winUser", "mouseHandler")}
+		sys.modules["winUser"] = types.SimpleNamespace(GA_ROOT=2, getForegroundWindow=lambda: devant[0],
+			getAncestor=lambda fenetre, drapeau: 100, setCursorPos=lambda x, y: clics.append((x, y)))
+		sys.modules["mouseHandler"] = types.SimpleNamespace(doSecondaryClick=lambda: clics.append("clic"))
+		cible = Objet()
+		cible.windowHandle = 5
+		try:
+			self.assertTrue(phoenix._clicDroitDansDiscord(cible, 3, 4))
+			self.assertEqual(clics, [(3, 4), "clic"])
+			devant[0] = 200
+			self.assertFalse(phoenix._clicDroitDansDiscord(cible, 3, 4))
+			self.assertEqual(len(clics), 2)
+		finally:
+			for nom, module in anciens.items():
+				if module is None:
+					sys.modules.pop(nom, None)
+				else:
+					sys.modules[nom] = module
+
+
 class SixiemeServeur(unittest.TestCase):
 	"""Ctrl+6 en AZERTY (« - ») : Phoenix ne fait rien, l'extension ouvre le 6e élément de la liste des serveurs."""
 

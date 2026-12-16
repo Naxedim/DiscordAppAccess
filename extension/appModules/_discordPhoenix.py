@@ -58,6 +58,27 @@ DELAI_PREMIERE_OPTION = 50
 LETTRES_DE_MOT = "'’-"
 
 
+def _clicDroitDansDiscord(cible, x, y):
+	"""Clic droit réel, seulement si Discord est encore au premier plan (audit 1.3.4 : après Alt+Tab pendant les
+	essais de défilement, le clic tombait dans une autre application). Vrai si le clic est fait. Le pointeur
+	reste où il est : ramené ailleurs, il pourrait survoler le menu qui vient de s'ouvrir."""
+	import mouseHandler
+	import winUser
+	fenetre = _lire(cible, "windowHandle")
+	try:
+		devant = winUser.getForegroundWindow()
+		racine = winUser.getAncestor(fenetre, winUser.GA_ROOT) if fenetre else None
+	except Exception:
+		log.debugWarning("discordAppAccess : fenêtre au premier plan illisible", exc_info=True)
+		return False
+	if not fenetre or devant != racine:
+		log.info("discordAppAccess : Discord n'est plus au premier plan, clic droit abandonné")
+		return False
+	winUser.setCursorPos(x, y)
+	mouseHandler.doSecondaryClick()
+	return True
+
+
 def _discordRepondOuLeDit(obj):
 	"""Avant une commande qui lit Discord : s'il est figé, le dire au lieu d'attendre avec lui (audit 1.3.4)."""
 	if repond(_lire(obj, "windowHandle")):
@@ -333,10 +354,7 @@ class PartiePhoenix(appModuleHandler.AppModule):
 			# autre ami). Le rendre visible d'abord, puis cliquer à sa place du moment.
 			if self._clicDroitVisible(cible, ESSAIS_VISIBLE):
 				return
-		import mouseHandler
-		import winUser
-		winUser.setCursorPos(*position)
-		mouseHandler.doSecondaryClick()
+		_clicDroitDansDiscord(cible, *position)
 
 	def _clicDroitVisible(self, cible, essais):
 		"""Vrai si l'élément est dans une liste : le clic droit est alors fait ici (tout de suite s'il est visible
@@ -353,10 +371,7 @@ class PartiePhoenix(appModuleHandler.AppModule):
 			return False
 		x, y = (lieu.left + lieu.right) // 2, (lieu.top + lieu.bottom) // 2
 		if vue.left <= x < vue.right and vue.top <= y < vue.bottom and lieu.bottom > lieu.top:
-			import mouseHandler
-			import winUser
-			winUser.setCursorPos(x, y)
-			mouseHandler.doSecondaryClick()
+			_clicDroitDansDiscord(cible, x, y)
 			return True
 		if essais <= 0:
 			log.info("discordAppAccess : élément pas rendu visible, clic droit abandonné")
