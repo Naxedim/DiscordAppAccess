@@ -215,8 +215,12 @@ class Defilement:
 		# Translators: said when going back to the most recent messages, while Discord loads them.
 		ui.message(_("Recent messages"))
 		log.info("discordAppAccess : retour aux messages récents")
+		enCours = getattr(self, "_versLesRecents", 0) > 0 and time.monotonic() - getattr(
+			self, "_dernierDefilement", 0) < 2 * DELAI_RECENTS / 1000
 		self._versLesRecents = ESSAIS_RECENTS
-		self._pasVersLesRecents(None)
+		if not enCours:
+			# Ctrl+Fin pressé deux fois : une seule chaîne de défilement (deux allaient deux fois plus vite).
+			self._pasVersLesRecents(None)
 		return True
 
 	def _pasVersLesRecents(self, ridAvant):
@@ -244,6 +248,8 @@ class Defilement:
 		self._relire()
 		dernier = reperes.dernierMessage(self._page)
 		log.info("discordAppAccess : messages récents%s" % ("" if self._versLesRecents > 0 else ", essais épuisés"))
+		# Chaîne finie : un nouveau Ctrl+Fin en relance une.
+		self._versLesRecents = 0
 		if dernier is None:
 			return
 		import speech

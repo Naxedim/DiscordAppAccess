@@ -1488,6 +1488,28 @@ class EntreeSurUnServeur(unittest.TestCase):
 		self.document.script_finDePage(None)
 		self.assertEqual(appels, ["bas de page", "récents", "bas de page"])
 
+	def test_ctrl_fin_deux_fois_une_seule_chaine(self):
+		# Audit 1.3.4 : deux Ctrl+Fin rapprochés lançaient deux chaînes de molette en parallèle.
+		chaines = []
+		racine = Noeud(Role.WINDOW, "Discord", enfants=[Noeud(Role.LIST, "Messages", enfants=[
+			Noeud(Role.LISTITEM, "", enfants=[Noeud(Role.GROUPING, "Auteur , message , 12:00", focalisable=True,
+				enfants=[_texte("message")])])])])
+		self.document._page = pagePhoenix.construirePage(racine)
+		self.document._versLesRecents = 0
+
+		def pas(ridAvant):
+			chaines.append(1)
+			self.document._versLesRecents -= 1
+			self.document._dernierDefilement = self.module.time.monotonic()
+		self.document._pasVersLesRecents = pas
+		self.assertTrue(self.document.allerAuxRecents())
+		self.assertTrue(self.document.allerAuxRecents())
+		self.assertEqual(chaines, [1])
+		# Chaîne finie (arrivé en bas) : un nouveau Ctrl+Fin en relance une.
+		self.document._versLesRecents = 0
+		self.assertTrue(self.document.allerAuxRecents())
+		self.assertEqual(chaines, [1, 1])
+
 	def test_entree_sur_le_bouton_des_messages_recents(self):
 		appels = []
 		racine = Noeud(Role.WINDOW, "Discord", enfants=[Noeud(Role.LIST, "Messages", enfants=[
