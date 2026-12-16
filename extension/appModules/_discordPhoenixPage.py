@@ -383,7 +383,14 @@ class _Ecrivain:
 		if self.ligneOuverte:
 			self._ecrire(" ", self.pile)
 		pile = self.pile + [numeroChamp] if numeroChamp is not None else self.pile
-		self._ecrire(texte, pile)
+		# Texte sur plusieurs lignes (brouillon écrit avec Maj+Entrée, nom de bouton) : chaque ligne est une ligne de
+		# la page. Le « \n » écrit tel quel n'était pas compté et NVDA lisait deux lignes comme une (audit 1.3.4).
+		for rang, partie in enumerate(texte.replace("\r\n", "\n").replace("\r", "\n").split("\n")):
+			if rang:
+				self._ecrire("\n", pile)
+				self.page.debutsDeLigne.append(self.pos)
+			if partie or not rang:
+				self._ecrire(partie, pile)
 		self.ligneOuverte = True
 		self.dernierTexte = texte
 

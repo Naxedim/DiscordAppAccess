@@ -437,6 +437,21 @@ class Page(unittest.TestCase):
 		self.assertIn("[heading 3]", page)
 		self.assertIn("classe=Zed::Button", arbre)
 
+	def test_texte_sur_plusieurs_lignes(self):
+		# Audit 1.3.4 : un « \n » dans un texte n'était pas compté, NVDA lisait deux lignes comme une.
+		zone = Noeud(Role.EDITABLETEXT, "Envoyer un message", valeur="ligne un\nligne deux", focalisable=True)
+		page = pagePhoenix.construirePage(Noeud(Role.WINDOW, "Discord", enfants=[zone]))
+		debut = page.texte.index("ligne un")
+		self.assertEqual(page.texte[slice(*page.ligneDe(debut))], "ligne un\n")
+		suite = page.texte.index("ligne deux")
+		self.assertEqual(page.texte[slice(*page.ligneDe(suite))], "ligne deux\n")
+		for numero, depart in enumerate(page.debutsDeLigne):
+			self.assertTrue(page.texte[depart:page.ligneDe(depart)[1]].endswith("\n"), numero)
+		# La zone d'édition couvre ses deux lignes.
+		champ = [f for f in page.fiches if f.champ and f.champ.get("role") == Role.EDITABLETEXT][0]
+		self.assertLessEqual(champ.debut, debut)
+		self.assertGreater(champ.fin, suite)
+
 	def test_messages_voisins_distincts_pour_nvda(self):
 		# Audit 1.3.4 : deux messages aux champs identiques, NVDA ne disait pas « article » de l'un à l'autre.
 		messages = [Noeud(Role.LISTITEM, "", rid=(1, n), enfants=[Noeud(Role.GROUPING, "Auteur , message , 12:00",
