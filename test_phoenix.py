@@ -1524,8 +1524,15 @@ class EntreeSurUnServeur(unittest.TestCase):
 		self.assertEqual(len(defiles), 30)
 		self.document._hautDuPremier = lambda: haut[0]
 		poser(20)
-		# Le premier défilement sans mouvement compte déjà (la liste n'a pas changé non plus).
-		self.assertEqual(len(defiles), 30 + defilement.DEFILEMENTS_SANS_CHANGEMENT_MAX - 1)
+		# Le premier défilement sans mouvement compte déjà (la liste n'a pas changé non plus). Premier message au
+		# même pixel : la molette n'a rien fait, arrêt après DEFILEMENTS_IMMOBILES (journal du 16/12 : 12
+		# défilements à -284 px avant le garde-fou).
+		self.assertEqual(len(defiles), 30 + defilement.DEFILEMENTS_IMMOBILES - 1)
+		# La liste change (messages chargés) : la molette repart.
+		defiles.clear()
+		self.document._signatureListe = ("chargée",)
+		poser(1)
+		self.assertEqual(len(defiles), 1)
 
 	def test_remontee_lue_dans_discord(self):
 		"""Après un redémarrage de NVDA, Discord resté remonté (joueur, 16/12 : plus de bouton ni de Ctrl+Fin) :

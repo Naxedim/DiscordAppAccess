@@ -42,6 +42,9 @@ DEFILEMENTS_VAINS = 3
 # Garde-fou si Phoenix donne une place fausse au premier message : arrêt après autant de défilements de suite
 # sans changement de la liste, visible ou non (20 crans chacun : bien plus que 50 messages).
 DEFILEMENTS_SANS_CHANGEMENT_MAX = 12
+# Arrêt dès que la molette ne fait plus bouger du tout la liste (premier message au même pixel) autant de fois de
+# suite : continuer ne charge rien et fatigue Discord (plantage du 16/12 après 13 défilements en 25 s).
+DEFILEMENTS_IMMOBILES = 3
 # Retour aux messages récents (bouton de la page, Ctrl+Fin dans la liste des messages) : la molette descend,
 # la page est relue après DELAI_RECENTS ms ; arrivé quand le dernier message est visible et n'a pas changé
 # depuis le pas précédent. Au plus ESSAIS_RECENTS pas.
@@ -109,14 +112,23 @@ class Defilement:
 				# En chemin vers le haut, et la liste défile bien (le premier message se rapproche) : rien de
 				# vain. Salon aux longs messages (joueur, 16/12) : premier message à 10 600 pixels au-dessus de
 				# la vue, 12 défilements n'y arrivaient pas et la molette s'arrêtait.
-				self._sansChangement = 0
+				self._sansChangement = self._immobile = 0
 			else:
 				# La molette ne fait plus bouger la liste, ou on ne peut pas le savoir.
 				self._sansChangement = getattr(self, "_sansChangement", 0) + 1
+				if haut is not None:
+					# Premier message au même pixel : la molette n'a rien fait (journal du 16/12, 16 h 14 : 12
+					# défilements à -284 px, Discord figé 4,5 s au milieu ; 16 h 15 : 8 à -13 957 px).
+					self._immobile = getattr(self, "_immobile", 0) + 1
 		else:
-			self._defilementsVains = self._sansChangement = 0
+			self._defilementsVains = self._sansChangement = self._immobile = 0
 		self._signatureAuDefilement = signature
 		self._hautAuDefilement = haut
+		if getattr(self, "_immobile", 0) >= DEFILEMENTS_IMMOBILES:
+			if self._immobile == DEFILEMENTS_IMMOBILES:
+				log.info("discordAppAccess : la liste des messages ne bouge plus après %d défilements, arrêt"
+					% DEFILEMENTS_IMMOBILES)
+			return False
 		if self._sansChangement >= DEFILEMENTS_SANS_CHANGEMENT_MAX:
 			if self._sansChangement == DEFILEMENTS_SANS_CHANGEMENT_MAX:
 				log.info("discordAppAccess : liste des messages inchangée après %d défilements, arrêt"
