@@ -13,6 +13,7 @@ import core
 from logHandler import log
 
 from . import _discordPhoenixReperes as reperes
+from ._discordCommun import repond
 
 Role = controlTypes.Role
 
@@ -71,7 +72,9 @@ def _fenetresUIA(obj):
 
 
 def fenetresOuvertes(obj):
-	"""Le nombre de fenêtres de Phoenix ouvertes, ou None si illisible."""
+	"""Le nombre de fenêtres de Phoenix ouvertes, ou None si illisible (Discord figé compris)."""
+	if not repond(getattr(obj, "windowHandle", None)):
+		return None
 	try:
 		return len(_fenetresUIA(obj))
 	except Exception:
@@ -83,6 +86,8 @@ def focusDansLaNouvelleFenetre(obj, avant, essai=0):
 	"""Après Entrée en mode navigation : si une fenêtre de Phoenix vient de s'ouvrir (« Détails de la voix »),
 	le focus sur son premier élément focalisable. Phoenix le laisse sur le bouton et NVDA ne disait rien (joueur,
 	15/12) ; dans l'ancien Discord, le focus entrait dans la fenêtre, annoncée « dialogue »."""
+	if not repond(getattr(obj, "windowHandle", None)):
+		return
 	try:
 		fenetres = _fenetresUIA(obj)
 		if len(fenetres) <= avant:
@@ -98,14 +103,17 @@ def focusDansLaNouvelleFenetre(obj, avant, essai=0):
 		if premier:
 			log.info("discordAppAccess : fenêtre ouverte, focus sur %r" % premier.CurrentName)
 			premier.SetFocus()
-			core.callLater(DELAI_FENETRE, annoncerLeFocus, premier)
+			core.callLater(DELAI_FENETRE, annoncerLeFocus, premier, getattr(obj, "windowHandle", None))
 	except Exception:
 		log.debugWarning("discordAppAccess : focus non mis dans la fenêtre ouverte", exc_info=True)
 
 
-def annoncerLeFocus(element):
+def annoncerLeFocus(element, fenetre=None):
 	"""Phoenix ne signale pas à NVDA le focus posé par l'extension (journal du 15/12 : focus mis sur l'onglet,
-	rien dit). Si NVDA n'y est pas, l'événement de focus lui est donné, comme si Phoenix l'avait envoyé."""
+	rien dit). Si NVDA n'y est pas, l'événement de focus lui est donné, comme si Phoenix l'avait envoyé.
+	fenetre : la fenêtre de Discord, pour ne rien lire s'il est figé."""
+	if not repond(fenetre):
+		return
 	try:
 		import UIAHandler
 		import eventHandler

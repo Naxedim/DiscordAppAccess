@@ -47,7 +47,12 @@ class DocumentPhoenix(Surveillance, Defilement, Actions, browseMode.BrowseModeDo
 		self._requete = None
 		self._titre = None
 		super().__init__(rootNVDAObject)
-		self._relire()
+		try:
+			self._relire()
+		except Exception:
+			# Page vide en attendant : sans ce rattrapage, le document n'était pas créé et l'erreur revenait à
+			# chaque focus (audit 1.3.4). Le minuteur relira.
+			log.warning("discordAppAccess : première lecture impossible", exc_info=True)
 		self._programmer()
 
 	def _get_isAlive(self):

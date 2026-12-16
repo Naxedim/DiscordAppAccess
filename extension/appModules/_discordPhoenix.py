@@ -27,7 +27,7 @@ import ui
 from logHandler import log
 from scriptHandler import script
 
-from appModules._discordCommun import _lire, estPhoenix, messageDeMolette, posterMessages, tracer
+from appModules._discordCommun import _lire, estPhoenix, messageDeMolette, posterMessages, repond, tracer
 from appModules._discordPhoenixEcriture import (
 	CRANS_VERS_ELEMENT, DELAI_APRES_DEFILEMENT, ESSAIS_VISIBLE, ZoneDEcriturePhoenix, centreDe, correcteur,
 	dansUneRecherche, echoSeulementEnEdition, jouerSonDeFaute, listeQuiContient, moduleCorrecteur, motFautif,
@@ -56,6 +56,15 @@ DELAI_APRES_MENU = 250
 DELAI_PREMIERE_OPTION = 50
 # Caractères qui font partie d'un mot : taper autre chose vérifie le mot qui précède.
 LETTRES_DE_MOT = "'’-"
+
+
+def _discordRepondOuLeDit(obj):
+	"""Avant une commande qui lit Discord : s'il est figé, le dire au lieu d'attendre avec lui (audit 1.3.4)."""
+	if repond(_lire(obj, "windowHandle")):
+		return True
+	# Translators: the new Discord app is frozen; the command could not read it.
+	ui.message(_("Discord is not responding"))
+	return False
 
 
 def _reperes():
@@ -172,6 +181,8 @@ class PartiePhoenix(appModuleHandler.AppModule):
 				log.debugWarning("discordAppAccess : caractère non dit", exc_info=True)
 
 	def _verifierMotTape(self, obj):
+		if not repond(_lire(obj, "windowHandle")):
+			return
 		verificateur = correcteur()
 		if verificateur is not None and motFautif(obj, verificateur, avantLeCurseur=True) is not None:
 			jouerSonDeFaute()
@@ -182,6 +193,8 @@ class PartiePhoenix(appModuleHandler.AppModule):
 		gesture="kb:NVDA+alt+f",
 	)
 	def script_fautes(self, gesture):
+		if not _discordRepondOuLeDit(api.getFocusObject()):
+			return
 		lu = texteEtCurseur(api.getFocusObject())
 		if lu is None:
 			# Translators: the spelling command was used outside a text field.
@@ -211,6 +224,8 @@ class PartiePhoenix(appModuleHandler.AppModule):
 		if not estPhoenix(focus):
 			gesture.send()
 			return
+		if not _discordRepondOuLeDit(focus):
+			return
 		try:
 			lirePing(_lire(focus, "windowHandle"))
 		except Exception:
@@ -228,6 +243,8 @@ class PartiePhoenix(appModuleHandler.AppModule):
 		if not estPhoenix(focus) or touche != "-":
 			log.info("discordAppAccess : Ctrl+6 laissé à Discord (Phoenix %s, touche %r)" % (estPhoenix(focus), touche))
 			gesture.send()
+			return
+		if not _discordRepondOuLeDit(focus):
 			return
 		try:
 			rang = ouvrirServeur(_lire(focus, "windowHandle"), 5)

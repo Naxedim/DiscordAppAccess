@@ -1009,8 +1009,9 @@ class Titres(unittest.TestCase):
 class SixiemeServeur(unittest.TestCase):
 	"""Ctrl+6 en AZERTY (« - ») : Phoenix ne fait rien, l'extension ouvre le 6e élément de la liste des serveurs."""
 
-	def _essai(self, fenetre, caractere, nombre=8):
+	def _essai(self, fenetre, caractere, nombre=8, repondu=True):
 		envoyes, choisis = [], []
+		self.dits = []
 
 		class Element:
 			def __init__(self, nom):
@@ -1035,16 +1036,24 @@ class SixiemeServeur(unittest.TestCase):
 		_module("UIAHandler", handler=types.SimpleNamespace(clientObject=client), TreeScope_Descendants=4,
 			TreeScope_Children=2, UIA_ControlTypePropertyId=1, UIA_TreeControlTypeId=2, UIA_TreeItemControlTypeId=3,
 			UIA_SelectionItemPatternId=4, IUIAutomationSelectionItemPattern=object)
-		anciens = (phoenix.caractereDeLaTouche, sys.modules["api"].getFocusObject)
+		anciens = (phoenix.caractereDeLaTouche, sys.modules["api"].getFocusObject, phoenix.repond, phoenix.ui.message)
 		phoenix.caractereDeLaTouche = lambda vk: caractere
+		phoenix.repond = lambda fenetre: repondu
+		phoenix.ui.message = self.dits.append
 		focus = Objet(windowClassName=fenetre)
 		focus.windowHandle = 1
 		sys.modules["api"].getFocusObject = lambda: focus
 		try:
 			phoenix.PartiePhoenix().script_sixiemeServeur(types.SimpleNamespace(send=lambda: envoyes.append(1)))
 		finally:
-			phoenix.caractereDeLaTouche, sys.modules["api"].getFocusObject = anciens
+			(phoenix.caractereDeLaTouche, sys.modules["api"].getFocusObject, phoenix.repond,
+				phoenix.ui.message) = anciens
 		return choisis, envoyes
+
+	def test_discord_fige_rien_n_est_lu(self):
+		# Audit 1.3.4 : une commande qui lit Discord le dit figé au lieu d'attendre avec lui.
+		self.assertEqual(self._essai("Zed::Window", "-", repondu=False), ([], []))
+		self.assertEqual(self.dits, ["Discord is not responding"])
 
 	def test_azerty_ouvre_le_sixieme(self):
 		self.assertEqual(self._essai("Zed::Window", "-"), (["S6"], []))
@@ -1148,6 +1157,15 @@ class EntreeSurUnServeur(unittest.TestCase):
 		self.document.passThrough = False
 		self.document.getAlternativeScript(None, "script")
 		self.assertEqual(relectures, [2, 1])
+
+	def test_discord_fige_aucune_relecture(self):
+		# Audit 1.3.4 : _relire et _relireSiBesoin ne lisent rien si Discord est figé, quel que soit l'appelant.
+		self.document._discordRepond = lambda: False
+		self.document._relireSansMesure = lambda: self.fail("lecture pendant le blocage")
+		self.document._sondeVoitUnChangement = lambda: self.fail("sonde pendant le blocage")
+		self.document._nomChange = True
+		self.assertFalse(self.document._relire())
+		self.assertFalse(self.document._relireSiBesoin())
 
 	def test_rien_n_est_lu_sur_le_fil_du_clavier(self):
 		# NVDA appelle getAlternativeScript sur le fil du crochet clavier : la relecture part dans la file des

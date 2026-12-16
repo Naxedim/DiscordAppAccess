@@ -137,7 +137,7 @@ class Surveillance:
 		"""Met le focus dans la zone pour écrire de la page ; vrai si c'est fait."""
 		page = getattr(self, "_page", None)
 		fiche = reperes.zoneDEcriture(page) if page is not None else None
-		if fiche is None:
+		if fiche is None or not self._discordRepond():
 			return False
 		try:
 			from ._discordPhoenixActions import annoncerLeFocus
@@ -145,7 +145,7 @@ class Surveillance:
 			fiche.noeud.element.SetFocus()
 			self._selection = (fiche.debut, fiche.debut)
 			# Phoenix ne signale pas toujours le focus posé par l'extension.
-			core.callLater(200, annoncerLeFocus, fiche.noeud.element)
+			core.callLater(200, annoncerLeFocus, fiche.noeud.element, self.rootNVDAObject.windowHandle)
 			log.info("discordAppAccess : changement de salon, focus dans la zone pour écrire")
 			return True
 		except Exception:
@@ -169,6 +169,10 @@ class Surveillance:
 			log.debugWarning("discordAppAccess : relecture impossible", exc_info=True)
 
 	def _relire(self, raison="autre"):
+		# Discord figé : aucune lecture, NVDA attendrait avec lui (audit 1.3.4 : plusieurs appelants ne le
+		# vérifiaient pas). La page déjà lue reste.
+		if not self._discordRepond():
+			return False
 		debutLecture = time.monotonic()
 		self._nomChange = False
 		try:
@@ -185,6 +189,8 @@ class Surveillance:
 	def _relireSiBesoin(self, ageMax=AGE_MAX_COMPLET):
 		"""Relit tout si un nom a changé, si la lecture complète est trop vieille ou si la sonde voit un
 		changement. Vrai si la page a changé."""
+		if not self._discordRepond():
+			return False
 		if getattr(self, "_nomChange", False):
 			return self._relire("nom")
 		if time.monotonic() - getattr(self, "_derniereLectureComplete", 0) > ageMax:
