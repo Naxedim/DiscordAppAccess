@@ -31,7 +31,10 @@ LECTURE_LENTE = re.compile(r"discordAppAccess : lecture lente, (\S+), (\d+) ms")
 
 def _argument(nom, defaut):
 	if nom in sys.argv:
-		return sys.argv[sys.argv.index(nom) + 1]
+		rang = sys.argv.index(nom) + 1
+		if rang >= len(sys.argv):
+			sys.exit("%s attend une valeur" % nom)
+		return sys.argv[rang]
 	return defaut
 
 
@@ -75,8 +78,10 @@ def evenementsDeNVDA(jour):
 			for ligne in f:
 				entete = ENTETE_NVDA.match(ligne)
 				if entete:
-					h, m, s, fraction = (int(x) for x in entete.group(3, 4, 5, 6))
-					heure = datetime.datetime.combine(jour, datetime.time(h, m, s, int(str(fraction)[:6].ljust(6, "0"))))
+					h, m, s = (int(x) for x in entete.group(3, 4, 5))
+					# Fraction gardée en texte : « 064 » est 64 ms, pas 640 (audit 1.3.4).
+					fraction = entete.group(6)
+					heure = datetime.datetime.combine(jour, datetime.time(h, m, s, int(fraction[:6].ljust(6, "0"))))
 					if precedente is not None and heure < precedente - datetime.timedelta(hours=1):
 						heure += datetime.timedelta(days=1)
 					precedente, source = heure, entete.group(2)
