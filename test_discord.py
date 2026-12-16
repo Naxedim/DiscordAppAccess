@@ -325,6 +325,28 @@ class Essais(unittest.TestCase):
 		extension._proposer("v9.0.0", "1.0.0", "adresse")
 		self.assertIsNone(extension._boite)
 
+	def test_installation_par_nvda_lui_meme(self):
+		# Audit 1.3.4 : installation par NVDA (pas l'association de fichiers de Windows), échec dit.
+		extension = maj.GlobalPlugin()
+		installes = []
+		_module("gui")
+		_module("gui.addonGui", handleRemoteAddonInstall=installes.append)
+		gui = sys.modules["gui"]
+		gui.addonGui = sys.modules["gui.addonGui"]
+		try:
+			extension._installer("chemin.nvda-addon")
+			self.assertEqual(installes, ["chemin.nvda-addon"])
+			gui.addonGui.handleRemoteAddonInstall = lambda chemin: 1 / 0
+			ancien, maj.os.startfile = getattr(maj.os, "startfile", None), lambda chemin: 1 / 0
+			try:
+				extension._installer("chemin.nvda-addon")
+			finally:
+				maj.os.startfile = ancien
+			self.assertIn("chemin.nvda-addon", dits[-1])
+		finally:
+			sys.modules.pop("gui", None)
+			sys.modules.pop("gui.addonGui", None)
+
 	def test_boutons_traduits_en_francais(self):
 		self.assertEqual(FRANCAIS["Remind me in &7 days"], "Me le rappeler dans &7 jours")
 

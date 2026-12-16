@@ -434,9 +434,30 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 			# Translators: the download of the new version failed.
 			core.callLater(0, ui.message, _("Discord App Access: download failed"))
 			return
-		# NVDA ouvre alors sa propre fenêtre d'installation, où l'utilisateur confirme.
-		log.info("discordAppAccess : %s téléchargée, ouverture de %s" % (version, chemin))
-		core.callLater(0, os.startfile, chemin)
+		log.info("discordAppAccess : %s téléchargée, installation de %s" % (version, chemin))
+		import wx
+		# Comme un clic sur la boîte de NVDA : hors de tout script ou minuteur (boîtes de NVDA ensuite).
+		wx.CallAfter(self._installer, chemin)
+
+	def _installer(self, chemin):
+		"""Installe par NVDA lui-même (gui.addonGui.handleRemoteAddonInstall : ce que fait NVDA quand on ouvre un
+		.nvda-addon) : sa fenêtre de confirmation, puis le redémarrage. Audit 1.3.4 : os.startfile passait par
+		l'association de fichiers de Windows, qui peut viser une autre installation de NVDA (NVDA portable), et
+		un échec n'était pas dit."""
+		if self._termine:
+			return
+		try:
+			from gui import addonGui
+			addonGui.handleRemoteAddonInstall(chemin)
+			return
+		except Exception:
+			log.error("discordAppAccess : installation par NVDA impossible, ouverture du fichier", exc_info=True)
+		try:
+			os.startfile(chemin)
+		except Exception:
+			log.error("discordAppAccess : fichier de la mise à jour impossible à ouvrir", exc_info=True)
+			# Translators: the downloaded update could not be installed; {path} is where the file is.
+			ui.message(_("Discord App Access: installation failed, the file is in {path}").format(path=chemin))
 
 	@script(
 		# Translators: input gesture description.
