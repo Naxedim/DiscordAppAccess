@@ -437,6 +437,16 @@ class Page(unittest.TestCase):
 		self.assertIn("[heading 3]", page)
 		self.assertIn("classe=Zed::Button", arbre)
 
+	def test_messages_voisins_distincts_pour_nvda(self):
+		# Audit 1.3.4 : deux messages aux champs identiques, NVDA ne disait pas « article » de l'un à l'autre.
+		messages = [Noeud(Role.LISTITEM, "", rid=(1, n), enfants=[Noeud(Role.GROUPING, "Auteur , message , 12:00",
+			focalisable=True, rid=(2, n), enfants=[_texte("message")])]) for n in range(2)]
+		page = pagePhoenix.construirePage(Noeud(Role.WINDOW, "Discord", enfants=[Noeud(Role.LIST, "Messages",
+			enfants=messages)]))
+		articles = [f.champ for f in page.fiches if f.champ and f.champ.get("role") == Role.ARTICLE]
+		self.assertEqual(len(articles), 2)
+		self.assertNotEqual(articles[0]["uniqueID"], articles[1]["uniqueID"])
+
 	def test_chaque_champ_a_des_etats(self):
 		# NVDA+F7 fait states.copy() : un champ sans « states » le faisait planter (audit 1.3.4).
 		for fiche in self.page.fiches:

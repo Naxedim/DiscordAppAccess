@@ -388,6 +388,11 @@ class _Ecrivain:
 		self.dernierTexte = texte
 
 	def ouvrir(self, noeud, champ, profondeur):
+		if champ is not None and noeud.rid is not None:
+			# Deux messages voisins ont des champs identiques : sans identifiant, NVDA les croyait un seul et ne
+			# disait pas « article » en passant de l'un à l'autre (audit 1.3.4). Le rid UIA reste le même d'une
+			# relecture à l'autre, comme l'identifiant des pages web.
+			champ.setdefault("uniqueID", noeud.rid)
 		fiche = Fiche(self.pos, noeud, champ, profondeur)
 		self.page.fiches.append(fiche)
 		numero = len(self.page.fiches) - 1
