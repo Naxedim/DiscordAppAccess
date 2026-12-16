@@ -191,8 +191,10 @@ def boiteDeNVDA(titre, question, auChoix):
 	boite.addButton(ReturnCode.CUSTOM_2, _("&Tomorrow"), callback=lambda p: choisir(DEMAIN), fallbackAction=True)
 	# Translators: button of the update dialog: ask again in 7 days.
 	boite.addButton(ReturnCode.CUSTOM_3, _("Remind me in &7 days"), callback=lambda p: choisir(SEPT_JOURS))
-	gui.mainFrame.prePopup()
 	boite.Show()
+	# Après Show : si Show échoue, la fenêtre de remplacement fait son propre prePopup, il n'y en a pas deux
+	# sans postPopup (audit 1.3.4).
+	gui.mainFrame.prePopup()
 	return boite
 
 
