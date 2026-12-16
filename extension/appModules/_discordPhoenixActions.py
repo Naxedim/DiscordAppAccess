@@ -326,6 +326,8 @@ class Actions:
 		"""Envoie la touche (Entrée, Échap) une fois le focus demandé à Phoenix arrivé. Audit 1.3.4 : la touche
 		partait 100 ms après, sans vérifier ; si Phoenix n'avait pas encore bougé le focus et qu'il était resté
 		dans une zone d'écriture, Entrée envoyait le brouillon dans le salon. Discord figé : rien n'est envoyé."""
+		if getattr(self, "_termine", False):
+			return
 		fenetre = getattr(getattr(self, "rootNVDAObject", None), "windowHandle", None)
 		if not repond(fenetre):
 			log.info("discordAppAccess : Discord ne répond pas, touche non envoyée")

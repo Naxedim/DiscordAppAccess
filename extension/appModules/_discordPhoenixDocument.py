@@ -56,6 +56,10 @@ class DocumentPhoenix(Surveillance, Defilement, Actions, browseMode.BrowseModeDo
 		self._programmer()
 
 	def _get_isAlive(self):
+		# Après terminate, les minuteurs encore en route (défilement, Entrée, relectures) s'arrêtent d'eux-mêmes :
+		# tous testent isAlive (audit 1.3.4 : ils continuaient après NVDA+ctrl+F3, la fenêtre existant encore).
+		if getattr(self, "_termine", False):
+			return False
 		try:
 			return bool(winUser.isWindow(self.rootNVDAObject.windowHandle))
 		except Exception:
@@ -73,6 +77,7 @@ class DocumentPhoenix(Surveillance, Defilement, Actions, browseMode.BrowseModeDo
 		return None
 
 	def terminate(self):
+		self._termine = True
 		for nom in ("_minuteur", "_minuteurNom", "_minuteurChangement"):
 			minuteur = getattr(self, nom, None)
 			if minuteur is not None:
