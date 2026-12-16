@@ -1118,7 +1118,7 @@ class EntreeSurUnServeur(unittest.TestCase):
 		self.serveur.setFocus = lambda: self.serveur.focus.append(1)
 
 	def test_aucune_relecture_avant_une_touche_en_mode_formulaire(self):
-		base = self.module.DocumentPhoenix.__mro__[1]
+		base = self.module.browseMode.BrowseModeDocumentTreeInterceptor
 		base.getAlternativeScript = lambda self, gesture, script: script
 		relectures = []
 		self.document._relire = lambda *raison: relectures.append(1)
@@ -1223,7 +1223,7 @@ class EntreeSurUnServeur(unittest.TestCase):
 		self.document._activateNVDAObject(texte)
 		self.assertEqual((self.serveur.focus, self.envois), ([1], ["enter"]))
 		# Le focus qui suit (le serveur, puis la zone d'édition du salon ouvert) ne met pas le mode formulaire.
-		focus = self.module.controlTypes.OutputReason.FOCUS
+		focus = sys.modules["controlTypes"].OutputReason.FOCUS
 		self.assertFalse(self.document.shouldPassThrough(self.serveur, focus))
 
 	def test_haut_des_messages_fait_defiler_une_fois(self):
@@ -1308,6 +1308,7 @@ class RelectureLegere(unittest.TestCase):
 
 	def setUp(self):
 		self.module, _ = _documentPhoenix()
+		self.surveillance = importlib.import_module("appModules._discordPhoenixSurveillance")
 		self.document = self.module.DocumentPhoenix.__new__(self.module.DocumentPhoenix)
 		self.relectures = []
 		self.document._relire = lambda raison="autre": self.relectures.append(raison) or True
@@ -1356,12 +1357,12 @@ class RelectureLegere(unittest.TestCase):
 		self.assertEqual(self.relectures, ["nom"])
 
 	def test_filet_lecture_complete_trop_vieille(self):
-		self.document._derniereLectureComplete = self.module.time.monotonic() - self.module.AGE_MAX_COMPLET - 1
+		self.document._derniereLectureComplete = self.module.time.monotonic() - self.surveillance.AGE_MAX_COMPLET - 1
 		self.document._relireSiBesoin()
 		self.assertEqual(self.relectures, ["filet"])
 		# Avant une touche, le filet est plus court.
 		self.document._derniereLectureComplete = self.module.time.monotonic() - 2
-		self.document._relireSiBesoin(self.module.AGE_MAX_COMPLET_AVANT_TOUCHE)
+		self.document._relireSiBesoin(self.surveillance.AGE_MAX_COMPLET_AVANT_TOUCHE)
 		self.assertEqual(self.relectures, ["filet", "filet"])
 
 	def test_bilan_au_journal(self):
@@ -1378,12 +1379,18 @@ class RelectureLegere(unittest.TestCase):
 		self.assertEqual(bilan.compteurs, {})
 		self.assertIsNone(bilan.ligne())
 
-	def test_lecture_dans_son_module(self):
-		"""La lecture UIA est dans _discordPhoenixLecture ; le document s'en sert sans la recopier."""
+	def test_document_assemble_ses_pieces(self):
+		"""Chaque pièce du mode navigation est dans son module ; le document les assemble sans les recopier."""
 		lecture = importlib.import_module("appModules._discordPhoenixLecture")
-		self.assertIs(self.module.noeudDe, lecture.noeudDe)
-		self.assertIs(self.module.signatureUIA, lecture.signatureUIA)
+		self.assertIs(self.surveillance.noeudDe, lecture.noeudDe)
 		self.assertFalse(hasattr(self.module, "PROPRIETES"))
+		bases = [classe.__name__ for classe in self.module.DocumentPhoenix.__mro__]
+		for piece in ("Surveillance", "Defilement", "Actions"):
+			self.assertIn(piece, bases)
+		# Les touches de toutes les pièces sont dans la table du document (NVDA n'en lit qu'une par classe).
+		touches = self.module.DocumentPhoenix._DocumentPhoenix__gestures
+		for script in touches.values():
+			self.assertTrue(hasattr(self.module.DocumentPhoenix, "script_" + script), script)
 
 
 if __name__ == "__main__":

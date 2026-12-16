@@ -1,0 +1,280 @@
+# -*- coding: utf-8 -*-
+"""Discord App Access, nouvelle application Discord (Phoenix) : actions en mode navigation.
+
+Entrée (serveurs, catégories, boutons qui ouvrent un menu, fenêtres qui s'ouvrent), Échap (boîtes de dialogue),
+focus déplacé par Phoenix. Actions (classe mêlée au document) et les fonctions sur les objets NVDA qu'elle utilise.
+"""
+
+import time
+
+import api
+import controlTypes
+import core
+from logHandler import log
+
+from . import _discordPhoenixPage as pagePhoenix
+
+Role = controlTypes.Role
+
+# Entrée sur un serveur ou un MP de la liste des serveurs : Phoenix n'y offre que la sélection (pas de clic).
+# L'extension donne le focus à l'élément puis lui envoie Entrée (millisecondes), sans mode formulaire :
+# pendant DUREE_SANS_FORMULAIRE secondes, les focus qui suivent (zone d'édition du salon ouvert) ne le
+# mettent pas non plus.
+ROLES_VALIDES_PAR_ENTREE = {Role.TREEVIEWITEM}
+DELAI_ENTREE = 100
+# Entrée qui ouvre une fenêtre : Phoenix la montre en 200 ms environ (essai du 15/12) ; vérifiée 6 fois.
+DELAI_FENETRE = 150
+ESSAIS_FENETRE = 6
+# Focus donné par Phoenix à un serveur jusqu'à ce délai (s) après une touche lue par NVDA : ignoré.
+DUREE_FOCUS_PARASITE = 1.5
+DUREE_SANS_FORMULAIRE = 1.5
+
+
+def elementAValider(obj, profondeur=4):
+	"""L'élément de la liste des serveurs qui contient obj (ou obj lui-même), sinon None."""
+	for _ in range(profondeur):
+		if obj is None:
+			return None
+		try:
+			if obj.role in ROLES_VALIDES_PAR_ENTREE:
+				return obj
+			obj = obj.parent
+		except Exception:
+			return None
+	return None
+
+
+def boutonQuiSOuvre(obj):
+	"""Vrai pour un bouton focalisable réduit (il ouvre un menu) : « Ton statut » dans la fenêtre du profil.
+	Phoenix n'y accepte pas l'action de NVDA (doAction échoue, journal du 15/12) et le clic de souris que NVDA fait
+	à la place ouvre puis referme le menu ; Entrée, en mode formulaire, l'ouvre bien."""
+	try:
+		etats = obj.states
+		return (
+			obj.role in (controlTypes.Role.BUTTON, controlTypes.Role.SPLITBUTTON)
+			and controlTypes.State.COLLAPSED in etats and controlTypes.State.FOCUSABLE in etats
+		)
+	except Exception:
+		return False
+
+
+def _fenetresUIA(obj):
+	"""Les fenêtres de Phoenix ouvertes au-dessus de la page (éléments Window enfants de la racine)."""
+	import UIAHandler
+	client = UIAHandler.handler.clientObject
+	racine = client.ElementFromHandle(obj.windowHandle)
+	trouves = racine.FindAll(
+		UIAHandler.TreeScope_Children,
+		client.CreatePropertyCondition(UIAHandler.UIA_ControlTypePropertyId, UIAHandler.UIA_WindowControlTypeId),
+	)
+	return [trouves.GetElement(i) for i in range(trouves.Length if trouves else 0)]
+
+
+def fenetresOuvertes(obj):
+	"""Le nombre de fenêtres de Phoenix ouvertes, ou None si illisible."""
+	try:
+		return len(_fenetresUIA(obj))
+	except Exception:
+		log.debugWarning("discordAppAccess : fenêtres illisibles", exc_info=True)
+		return None
+
+
+def focusDansLaNouvelleFenetre(obj, avant, essai=0):
+	"""Après Entrée en mode navigation : si une fenêtre de Phoenix vient de s'ouvrir (« Détails de la voix »),
+	le focus sur son premier élément focalisable. Phoenix le laisse sur le bouton et NVDA ne disait rien (joueur,
+	15/12) ; dans l'ancien Discord, le focus entrait dans la fenêtre, annoncée « dialogue »."""
+	try:
+		fenetres = _fenetresUIA(obj)
+		if len(fenetres) <= avant:
+			if essai < ESSAIS_FENETRE:
+				core.callLater(DELAI_FENETRE, focusDansLaNouvelleFenetre, obj, avant, essai + 1)
+			return
+		import UIAHandler
+		client = UIAHandler.handler.clientObject
+		premier = fenetres[-1].FindFirst(
+			UIAHandler.TreeScope_Descendants,
+			client.CreatePropertyCondition(UIAHandler.UIA_IsKeyboardFocusablePropertyId, True),
+		)
+		if premier:
+			log.info("discordAppAccess : fenêtre ouverte, focus sur %r" % premier.CurrentName)
+			premier.SetFocus()
+			core.callLater(DELAI_FENETRE, annoncerLeFocus, premier)
+	except Exception:
+		log.debugWarning("discordAppAccess : focus non mis dans la fenêtre ouverte", exc_info=True)
+
+
+def annoncerLeFocus(element):
+	"""Phoenix ne signale pas à NVDA le focus posé par l'extension (journal du 15/12 : focus mis sur l'onglet,
+	rien dit). Si NVDA n'y est pas, l'événement de focus lui est donné, comme si Phoenix l'avait envoyé."""
+	try:
+		import UIAHandler
+		import eventHandler
+		from NVDAObjects.UIA import UIA
+		client = UIAHandler.handler.clientObject
+		focus = getattr(api.getFocusObject(), "UIAElement", None)
+		if focus is not None and client.CompareElements(focus, element):
+			return
+		objet = UIA(UIAElement=element.BuildUpdatedCache(UIAHandler.handler.baseCacheRequest))
+		log.info("discordAppAccess : focus donné à NVDA (%r)" % objet.name)
+		eventHandler.queueEvent("gainFocus", objet)
+	except Exception:
+		log.debugWarning("discordAppAccess : focus non annoncé", exc_info=True)
+
+
+def dansUneFenetre(obj, niveaux=12):
+	"""Vrai si obj est dans une fenêtre de Phoenix au-dessus de la page (profil, paramètres) : DIALOG pour NVDA."""
+	courant = obj
+	for _ in range(niveaux):
+		try:
+			courant = courant.parent
+		except Exception:
+			return False
+		if courant is None:
+			return False
+		if courant.role == controlTypes.Role.DIALOG:
+			return True
+	return False
+
+
+def replierOuDeplier(obj):
+	"""Catégorie de salons : Entrée en mode navigation la replie ou la déplie, comme dans l'ancien Discord.
+	doAction échoue et le clic de souris de NVDA ne fait rien (joueur, 15/12) ; le motif UIA ExpandCollapse de
+	Phoenix marche (essai de l'assistant). Rend le nouvel état, ou None si ce n'est pas une telle catégorie."""
+	try:
+		etats = obj.states
+		# Une catégorie est le premier bouton d'un élément de la liste des salons ; les autres boutons réduits
+		# (actions du serveur, profil) ouvrent un menu : Entrée, plus bas.
+		if obj.role != controlTypes.Role.BUTTON or dansUneFenetre(obj):
+			return None
+		if obj.parent is None or obj.parent.role != controlTypes.Role.LISTITEM:
+			return None
+		if controlTypes.State.EXPANDED in etats:
+			replier = True
+		elif controlTypes.State.COLLAPSED in etats:
+			replier = False
+		else:
+			return None
+		import UIAHandler
+		motif = obj.UIAElement.GetCurrentPattern(UIAHandler.UIA_ExpandCollapsePatternId).QueryInterface(
+			UIAHandler.IUIAutomationExpandCollapsePattern)
+		if replier:
+			motif.Collapse()
+			return controlTypes.State.COLLAPSED
+		motif.Expand()
+		return controlTypes.State.EXPANDED
+	except Exception:
+		log.debugWarning("discordAppAccess : catégorie ni repliée ni dépliée", exc_info=True)
+		return None
+
+
+class Actions:
+	"""Ce que fait une touche en mode navigation quand Phoenix ne réagit pas comme une page web."""
+
+	# Entrée sur un serveur : valider directement, sans mode formulaire.
+
+	def shouldPassThrough(self, obj, reason=None):
+		if reason is None and elementAValider(obj) is not None:
+			return False
+		if reason == controlTypes.OutputReason.FOCUS and time.monotonic() < getattr(self, "_sansFormulaireJusqua", 0):
+			return False
+		return super().shouldPassThrough(obj, reason=reason)
+
+	def _activateNVDAObject(self, obj):
+		element = elementAValider(obj)
+		if element is None:
+			etat = replierOuDeplier(obj)
+			if etat is not None:
+				log.info("discordAppAccess : catégorie %s" % etat.name)
+				import ui
+				ui.message(etat.displayString)
+				return
+		if element is None and boutonQuiSOuvre(obj):
+			# Comme en mode formulaire : le focus sur le bouton, puis Entrée pour Discord.
+			log.info("discordAppAccess : bouton qui s'ouvre, focus puis Entrée")
+			obj.setFocus()
+			core.callLater(DELAI_ENTREE, self._envoyerEntree)
+			return
+		if element is None:
+			avant = fenetresOuvertes(obj)
+			super()._activateNVDAObject(obj)
+			if avant is not None:
+				core.callLater(DELAI_FENETRE, focusDansLaNouvelleFenetre, obj, avant)
+			return
+		self._sansFormulaireJusqua = time.monotonic() + DUREE_SANS_FORMULAIRE
+		element.setFocus()
+		core.callLater(DELAI_ENTREE, self._envoyerEntree)
+
+	def event_gainFocus(self, obj, nextHandler):
+		"""En mode navigation, Phoenix déplace parfois le focus d'un serveur au voisin, un peu après une flèche
+		lue par NVDA dans une autre partie de la page (liste des membres, joueur, 15/12 : flèche haut,
+		0,8 s plus tard focus sur le serveur précédent). NVDA y emmenait le curseur : la place était perdue.
+		Ce focus-là est ignoré ; Entrée et Ctrl+6 ne sont pas touchés (curseur dans la liste ou sélection)."""
+		if self._focusParasite(obj):
+			log.info("discordAppAccess : focus déplacé par Discord dans la liste des serveurs, ignoré")
+			return
+		return super().event_gainFocus(obj, nextHandler)
+
+	def _focusParasite(self, obj):
+		try:
+			if self.passThrough or getattr(obj, "role", None) != controlTypes.Role.TREEVIEWITEM:
+				return False
+			if time.monotonic() - getattr(self, "_derniereToucheDeNavigation", 0) > DUREE_FOCUS_PARASITE:
+				return False
+			return not pagePhoenix.dansLaListeDesServeurs(self._page, self._selection[0])
+		except Exception:
+			log.debugWarning("discordAppAccess : focus non vérifié", exc_info=True)
+			return False
+
+	def script_echap(self, gesture):
+		"""Échap : Phoenix ne ferme une boîte de dialogue (boîte de réception, paramètres...) que si le focus est
+		dedans ; en mode navigation il est souvent resté ailleurs (liste des serveurs), Échap ne fermait rien
+		(joueur, 15/12). Le focus va d'abord dans la boîte, puis Échap part. En mode formulaire : comme NVDA."""
+		if self.passThrough and not getattr(self, "disableAutoPassThrough", False):
+			return self.script_disablePassThrough(gesture)
+		if self.passThrough and self._dansLaZoneDEcriture():
+			# Zone d'écriture d'un salon (hors boîte) : Échap revient au mode navigation, comme dans l'ancien
+			# Discord, même si le mode formulaire n'y est pas venu tout seul (essai du 15/12 : Échap partait à
+			# Discord et les lettres suivantes s'écrivaient dans la zone). Un 2e Échap part à Discord.
+			self.disableAutoPassThrough = False
+			return self.script_disablePassThrough(gesture)
+		try:
+			position = self._selection[0]
+			if self.passThrough:
+				# Mode formulaire mis par NVDA+espace : NVDA envoie Échap à Discord. Si le focus est hors de la
+				# boîte ouverte (resté sur un serveur, journal du 15/12), il faut d'abord l'y mettre.
+				decalages = self._decalagesDe(api.getFocusObject())
+				if decalages is None or pagePhoenix.dansUneBoite(self._page, decalages[0]):
+					gesture.send()
+					return
+				position = decalages[0]
+			fiche = pagePhoenix.ficheAFocaliserPourEchap(self._page, position)
+			cible = self._objetDeFiche(fiche) if fiche is not None else None
+		except Exception:
+			log.debugWarning("discordAppAccess : boîte de dialogue introuvable pour Échap", exc_info=True)
+			cible = None
+		if cible is None:
+			gesture.send()
+			return
+		try:
+			cible.setFocus()
+		except Exception:
+			log.debugWarning("discordAppAccess : focus impossible avant Échap", exc_info=True)
+		core.callLater(DELAI_ENTREE, gesture.send)
+
+	def _dansLaZoneDEcriture(self):
+		try:
+			focus = api.getFocusObject()
+			if getattr(focus, "role", None) != controlTypes.Role.EDITABLETEXT:
+				return False
+			decalages = self._decalagesDe(focus)
+			return decalages is not None and not pagePhoenix.dansUneBoite(self._page, decalages[0])
+		except Exception:
+			log.debugWarning("discordAppAccess : zone d'écriture non vérifiée", exc_info=True)
+			return False
+
+	def _envoyerEntree(self):
+		import keyboardHandler
+		try:
+			keyboardHandler.KeyboardInputGesture.fromName("enter").send()
+		except Exception:
+			log.debugWarning("discordAppAccess : Entrée non envoyée", exc_info=True)

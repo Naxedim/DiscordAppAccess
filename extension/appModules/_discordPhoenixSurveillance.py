@@ -1,0 +1,245 @@
+# -*- coding: utf-8 -*-
+"""Discord App Access, nouvelle application Discord (Phoenix) : la page suit la fenêtre.
+
+Surveillance (classe mêlée au document) : lecture complète de l'arbre, sonde légère, relecture après un
+changement de salon ou de nom, minuteur. La lecture UIA elle-même est dans _discordPhoenixLecture.
+"""
+
+import time
+
+import addonHandler
+import api
+import braille
+import winUser
+import wx
+from logHandler import log
+
+try:
+	from scriptHandler import isScriptWaiting
+except ImportError:  # pragma: no cover
+	def isScriptWaiting():
+		return False
+
+from . import _discordPhoenixPage as pagePhoenix
+from ._discordPhoenixLecture import Bilan, noeudDe, requeteDeCache, requeteDeSonde, signatureUIA
+
+addonHandler.initTranslation()
+
+DELAI_RELECTURE = 500
+# Relecture légère (demande du joueur, 16/12 : « plus fiable et beaucoup plus optimisé ») : Phoenix ne signale
+# aucun ajout ni retrait d'élément (écoute UIA de 60 s pendant l'activité : aucun StructureChanged), seulement des
+# changements de nom. Toutes les DELAI_RELECTURE ms, une sonde ne lit que les enfants de la fenêtre et de la liste
+# des messages ; tout l'arbre n'est relu que si elle voit un changement, après un changement de nom (au bout de
+# DELAI_APRES_NOM ms), ou si la lecture complète a plus de AGE_MAX_COMPLET s (AGE_MAX_COMPLET_AVANT_TOUCHE avant
+# une touche lue par NVDA) : le reste de la fenêtre (non lus, statuts) change sans que la sonde le voie.
+AGE_MAX_COMPLET = 3.0
+AGE_MAX_COMPLET_AVANT_TOUCHE = 1.0
+DELAI_APRES_NOM = 150
+# Pas de relecture juste après une touche : NVDA reste vif.
+CALME_APRES_TOUCHE = 0.25
+# Avant une touche, une page lue il y a plus longtemps est relue d'abord (nouveaux messages même en naviguant
+# sans pause) : ~30 ms de lecture UIA + ~3 ms de page.
+AGE_MAX_AVANT_TOUCHE = 0.3
+# Relectures après un changement de salon (millisecondes) : Phoenix remplit les messages après le titre.
+DELAIS_APRES_CHANGEMENT = (300, 900)
+
+
+class Surveillance:
+	"""Garde la page (self._page) à jour avec la fenêtre de Phoenix, sans perdre la place du curseur."""
+
+	# Lecture de l'arbre.
+
+	def _ancre(self, decalage=None):
+		"""L'élément sous ce décalage (le curseur par défaut) et la place dans cet élément, pour le retrouver
+		après relecture."""
+		if decalage is None:
+			decalage = self._selection[0]
+		for fiche in self._page.fichesContenant(max(decalage - 1, 0) if decalage == len(self._page.texte) else decalage):
+			if fiche.noeud.rid is not None:
+				return fiche.noeud.rid, decalage - fiche.debut
+		return None
+
+	def _retrouver(self, page, ancre, ancien, fin=False):
+		"""Le décalage d'une ancre dans la nouvelle page (fin : la fin d'une sélection peut être au bout de
+		l'élément)."""
+		longueur = len(page.texte)
+		if ancre is not None:
+			fiche = page.parRid.get(ancre[0])
+			if fiche is not None:
+				borne = fiche.fin if fin else max(fiche.fin - 1, fiche.debut)
+				return max(min(fiche.debut + ancre[1], borne), 0)
+		return max(min(ancien, longueur if fin else longueur - 1), 0)
+
+	def _titreDeFenetre(self):
+		try:
+			return winUser.getWindowText(self.rootNVDAObject.windowHandle)
+		except Exception:
+			return None
+
+	def _salonChange(self):
+		"""Le titre de la fenêtre suit le salon (« #salon | serveur - Discord », « @pseudo - Discord ») : le lire
+		ne coûte presque rien, on le compare à chaque touche."""
+		titre = self._titreDeFenetre()
+		return titre is not None and titre != self._titre
+
+	def _relireApresChangement(self):
+		"""Changement de salon : relire tout de suite (la touche lit déjà le nouveau salon), puis encore un peu
+		après, Phoenix remplissant les messages après le titre."""
+		self._remonte = False
+		if self._relire():
+			braille.handler.handleUpdate(self)
+		for delai in DELAIS_APRES_CHANGEMENT:
+			try:
+				wx.CallLater(delai, self._relireSiVivant)
+			except Exception:
+				pass
+
+	def _relireSiVivant(self):
+		try:
+			if self.isAlive and not self._lectureContinue() and self._relire():
+				braille.handler.handleUpdate(self)
+		except Exception:
+			log.debugWarning("discordAppAccess : relecture impossible", exc_info=True)
+
+	def _relire(self, raison="autre"):
+		debutLecture = time.monotonic()
+		self._nomChange = False
+		try:
+			return self._relireSansMesure()
+		finally:
+			self._derniereLecture = self._derniereLectureComplete = time.monotonic()
+			duree = self._derniereLecture - debutLecture
+			self._compter("complete", duree, raison)
+			if duree > 0.15:
+				log.debug("discordAppAccess : relecture lente, %d ms" % (duree * 1000))
+
+	# Relecture légère : sonde, puis relecture complète seulement si besoin.
+
+	def _relireSiBesoin(self, ageMax=AGE_MAX_COMPLET):
+		"""Relit tout si un nom a changé, si la lecture complète est trop vieille ou si la sonde voit un
+		changement. Vrai si la page a changé."""
+		if getattr(self, "_nomChange", False):
+			return self._relire("nom")
+		if time.monotonic() - getattr(self, "_derniereLectureComplete", 0) > ageMax:
+			return self._relire("filet")
+		if self._sondeVoitUnChangement():
+			return self._relire("sonde")
+		return False
+
+	def _sondeVoitUnChangement(self):
+		"""Les enfants de la fenêtre (fenêtres internes, menus) et de la liste des messages, comparés à la
+		dernière lecture complète. En cas de doute (liste disparue, erreur UIA) : vrai."""
+		debut = time.monotonic()
+		try:
+			if getattr(self, "_requeteSonde", None) is None:
+				self._requeteSonde = requeteDeSonde()
+			racine = self.rootNVDAObject.UIAElement.BuildUpdatedCache(self._requeteSonde)
+			if signatureUIA(racine) != getattr(self, "_signatureRacine", None):
+				return True
+			liste = getattr(self, "_liste", None)
+			if liste is None:
+				return False
+			return signatureUIA(liste.BuildUpdatedCache(self._requeteSonde)) != getattr(self, "_signatureListe", None)
+		except Exception:
+			log.debugWarning("discordAppAccess : sonde impossible, relecture complète", exc_info=True)
+			return True
+		finally:
+			self._derniereLecture = time.monotonic()
+			self._compter("sonde", self._derniereLecture - debut)
+
+	def changementSignale(self):
+		"""Phoenix signale qu'un nom a changé (message modifié, réaction, non lus) : relecture complète bientôt,
+		une seule pour une rafale de changements."""
+		self._nomChange = True
+		if getattr(self, "_minuteurNom", None) is not None:
+			return
+		try:
+			self._minuteurNom = wx.CallLater(DELAI_APRES_NOM, self._apresNom)
+		except Exception:
+			self._minuteurNom = None
+
+	def _apresNom(self):
+		self._minuteurNom = None
+		try:
+			if not (self.isAlive and getattr(self, "_nomChange", False)):
+				return
+			calme = time.monotonic() - getattr(self, "_derniereTouche", 0) > CALME_APRES_TOUCHE
+			if api.getFocusObject() in self and calme and not isScriptWaiting() and not self._lectureContinue():
+				if self._relire("nom"):
+					braille.handler.handleUpdate(self)
+			# Sinon le drapeau reste : la prochaine vérification (minuteur ou touche) relira.
+		except Exception:
+			log.debugWarning("discordAppAccess : relecture après un changement de nom impossible", exc_info=True)
+
+	def _compter(self, quoi, duree, raison=None):
+		if getattr(self, "_lectures", None) is None:
+			self._lectures = Bilan()
+		self._lectures.compter(quoi, duree, raison)
+
+	def _relireSansMesure(self):
+		self._titre = self._titreDeFenetre()
+		debut, fin = self._selection
+		ancre = self._ancre(debut)
+		ancreFin = self._ancre(fin) if fin != debut else None
+		if self._requete is None:
+			self._requete = requeteDeCache()
+		element = self.rootNVDAObject.UIAElement.BuildUpdatedCache(self._requete)
+		self._racine = noeudDe(element)
+		# Ce que la sonde comparera, pris avant que la page ne touche à l'arbre (boutons fusionnés, bouton ajouté).
+		self._signatureRacine = pagePhoenix.signature(self._racine)
+		liste = pagePhoenix.noeudListeDesMessages(self._racine)
+		self._liste = liste.element if liste is not None else None
+		self._signatureListe = pagePhoenix.signature(liste) if liste is not None else None
+		if getattr(self, "_remonte", False):
+			# Translators: button added after the messages, when the user has scrolled up; it goes back to the
+			# most recent messages (the new Discord app has no such button).
+			pagePhoenix.ajouterBoutonRecents(self._racine, _("Go to recent messages"))
+		page = pagePhoenix.construirePage(self._racine)
+		change = page.texte != self._page.texte
+		if change:
+			self._mesurerChargement(page)
+		self._page = page
+		self._objets = {}
+		if not change:
+			# Même texte : la sélection (maj+flèches, comme dans une page web) reste telle quelle.
+			return False
+		nouveauDebut = self._retrouver(page, ancre, debut)
+		if fin == debut:
+			self._selection = (nouveauDebut, nouveauDebut)
+		else:
+			nouvelleFin = self._retrouver(page, ancreFin, fin, fin=True)
+			self._selection = (nouveauDebut, max(nouvelleFin, nouveauDebut))
+		return change
+
+	def _programmer(self):
+		try:
+			self._minuteur = wx.CallLater(DELAI_RELECTURE, self._tic)
+		except Exception:
+			log.debugWarning("discordAppAccess : minuteur impossible", exc_info=True)
+
+	def _tic(self):
+		self._minuteur = None
+		if not self.isAlive:
+			return
+		try:
+			focus = api.getFocusObject()
+			calme = time.monotonic() - getattr(self, "_derniereTouche", 0) > CALME_APRES_TOUCHE
+			if focus in self and self._salonChange() and not isScriptWaiting():
+				# Nouveau salon : sans attendre que les touches se calment (journal du 14/12 : l'ancien salon
+				# restait lu plusieurs secondes en naviguant).
+				self._relireApresChangement()
+			elif focus in self and calme and not isScriptWaiting() and not self._lectureContinue():
+				if self._relireSiBesoin():
+					braille.handler.handleUpdate(self)
+			if getattr(self, "_lectures", None) is not None:
+				self._lectures.ecrire()
+		except Exception:
+			log.debugWarning("discordAppAccess : relecture impossible", exc_info=True)
+		self._programmer()
+
+	def _lectureContinue(self):
+		try:
+			import sayAll
+			return sayAll.SayAllHandler.isRunning()
+		except Exception:
+			return False

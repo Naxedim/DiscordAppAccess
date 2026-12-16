@@ -1,0 +1,97 @@
+# -*- coding: utf-8 -*-
+"""Discord App Access, nouvelle application Discord (Phoenix) : le texte de la page tel que NVDA le lit.
+
+TextePhoenix fait de la page (_discordPhoenixPage.Page) un texte à décalages pour le mode navigation ;
+ElementRapide sert aux touches rapides et à la liste des éléments (NVDA+F7).
+"""
+
+import browseMode
+import textInfos
+import textInfos.offsets
+
+
+class TextePhoenix(browseMode.BrowseModeDocumentTextInfo, textInfos.offsets.OffsetsTextInfo):
+	# Décalages en caractères Python (les émojis comptent pour un).
+	encoding = None
+
+	def allowMoveToUnitOffsetPastEnd(self, unit):
+		return False
+
+	def _page(self):
+		return self.obj._page
+
+	def _getStoryText(self):
+		return self._page().texte
+
+	def _getStoryLength(self):
+		return len(self._page().texte)
+
+	def _getTextRange(self, start, end):
+		return self._page().texte[start:end]
+
+	def _getCaretOffset(self):
+		return self.obj._selection[0]
+
+	def _setCaretOffset(self, offset):
+		self.obj._selection = (offset, offset)
+		self.obj._curseurPose(offset)
+
+	def _getSelectionOffsets(self):
+		return self.obj._selection
+
+	def _setSelectionOffsets(self, start, end):
+		self.obj._selection = (start, end)
+		self.obj._curseurPose(start)
+
+	def _getLineOffsets(self, offset):
+		return self._page().ligneDe(offset)
+
+	def _getParagraphOffsets(self, offset):
+		return self._page().ligneDe(offset)
+
+	def _getLineNumFromOffset(self, offset):
+		return None
+
+	def _getNVDAObjectFromOffset(self, offset):
+		return self.obj._objetA(offset)
+
+	def _getOffsetsFromNVDAObject(self, obj):
+		return self.obj._decalagesDe(obj)
+
+	def _getUnitOffsets(self, unit, offset):
+		if unit == textInfos.UNIT_CONTROLFIELD:
+			fiches = self._page().fichesContenant(offset, lambda f: f.champ is not None)
+			if fiches:
+				return fiches[0].debut, fiches[0].fin
+			return self._page().ligneDe(offset)
+		return super()._getUnitOffsets(unit, offset)
+
+	def getTextWithFields(self, formatConfig=None):
+		if self._startOffset == self._endOffset:
+			return []
+		sortie = []
+		for element in self._page().champsEntre(self._startOffset, self._endOffset):
+			if isinstance(element, str):
+				sortie.append(element)
+			elif element[0] == "start":
+				sortie.append(textInfos.FieldCommand("controlStart", textInfos.ControlField(element[1])))
+			else:
+				sortie.append(textInfos.FieldCommand("controlEnd", None))
+		return sortie
+
+
+class ElementRapide(browseMode.TextInfoQuickNavItem):
+	def __init__(self, itemType, document, fiche):
+		self.fiche = fiche
+		info = document.makeTextInfo(textInfos.offsets.Offsets(fiche.debut, fiche.fin))
+		super().__init__(itemType, document, info)
+
+	@property
+	def obj(self):
+		return self.document._objetDeFiche(self.fiche)
+
+	@property
+	def label(self):
+		champ = self.fiche.champ or {}
+		return self._getLabelForProperties(lambda propriete: champ.get(propriete))
+
