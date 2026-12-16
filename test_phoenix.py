@@ -1244,6 +1244,29 @@ class EntreeSurUnServeur(unittest.TestCase):
 		self.document._mesurerChargement(self.document._page)
 		self.assertEqual(self.document._messagesAuDefilement, 1)
 
+	def test_haut_du_salon_sans_defilements_sans_fin(self):
+		"""Journal du 16/12 : 13 défilements en 25 s sans rien charger, puis Discord a planté. La page est relue
+		avant un nouveau défilement ; une liste inchangée deux fois de suite arrête la molette."""
+		defiles, relectures = [], []
+		self.document._page = pagePhoenix.construirePage(_fenetre())
+		self.document._objetDeFiche = lambda fiche: fiche.noeud.nom
+		self.document._defiler = lambda liste, sens: defiles.append(sens)
+		self.document._relire = lambda raison="autre": relectures.append(raison) and False
+		self.document._signatureListe = ("même liste",)
+		self.document._derniereLectureComplete = 0
+		self.document._dernierDefilement = 0
+		article = [f for f in self.document._page.fiches if f.champ and f.champ.get("role") == Role.ARTICLE][0]
+		for _ in range(5):
+			self.document._dernierDefilement -= 10  # plus d'une seconde depuis le précédent
+			self.document._curseurPose(article.debut)
+		self.assertEqual(defiles, [1, 1])
+		self.assertTrue(relectures and set(relectures) == {"defilement"})
+		# La liste change (anciens messages arrivés) : la molette repart.
+		self.document._signatureListe = ("autre liste",)
+		self.document._dernierDefilement -= 10
+		self.document._curseurPose(article.debut)
+		self.assertEqual(defiles, [1, 1, 1])
+
 	def test_vers_le_bas_seulement_apres_etre_remonte(self):
 		# Curseur sur le dernier de 5 messages : rien tant qu'on n'est pas remonté dans ce salon.
 		defiles = []

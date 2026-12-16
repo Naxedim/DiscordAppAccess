@@ -30,6 +30,8 @@ INTERVALLE_DEFILEMENT = 1.0
 # Liste d'amis, de MP, de membres : 10 crans font arriver une nouvelle fenêtre qui chevauche encore l'ancienne
 # (vu de l'extérieur le 15/12) ; 5 pour garder une marge.
 CRANS_LISTE = 5
+# Haut de la liste des messages : après autant de défilements sans aucun changement de la liste, plus de molette.
+DEFILEMENTS_VAINS = 2
 # Retour aux messages récents (bouton de la page, Ctrl+Fin dans la liste des messages) : la molette descend,
 # la page est relue après DELAI_RECENTS ms ; arrivé quand le dernier message est visible et n'a pas changé
 # depuis le pas précédent. Au plus ESSAIS_RECENTS pas.
@@ -55,6 +57,8 @@ class Defilement:
 			if fiche is None:
 				self._bordDeListe(decalage)
 				return
+			if sens > 0 and not self._hautUtile():
+				return
 			self._dernierDefilement = time.monotonic()
 			self._messagesAuDefilement = reperes.nombreDeMessages(self._page)
 			if sens > 0:
@@ -65,6 +69,32 @@ class Defilement:
 				wx.CallLater(DELAI_VERIF_BAS, self._verifierEnBas, avant)
 		except Exception:
 			log.debugWarning("discordAppAccess : défilement impossible", exc_info=True)
+
+	def _hautUtile(self):
+		"""Faut-il encore faire défiler vers le haut ? Journal du 16/12 : la molette est partie 13 fois en 25 s,
+		toujours avec 50 messages, puis Discord s'est figé et a planté. La page n'était pas relue entre deux
+		défilements (flèches tenues : pas de relecture pendant la frappe), et rien ne se chargeait.
+		Donc : la page est d'abord relue si elle ne l'a pas été depuis le dernier défilement ; si la liste n'a
+		pas changé après DEFILEMENTS_VAINS défilements de suite, c'est le début du salon : plus de molette tant
+		que la liste ne change pas."""
+		if getattr(self, "_derniereLectureComplete", 0) < getattr(self, "_dernierDefilement", 0):
+			if self._relire("defilement"):
+				# La page a changé (messages chargés) : le curseur n'est peut-être plus en haut, on verra au
+				# prochain déplacement.
+				braille.handler.handleUpdate(self)
+				return False
+		signature = getattr(self, "_signatureListe", None)
+		if signature is not None and signature == getattr(self, "_signatureAuDefilement", None):
+			self._defilementsVains = getattr(self, "_defilementsVains", 0) + 1
+		else:
+			self._defilementsVains = 0
+		self._signatureAuDefilement = signature
+		if self._defilementsVains >= DEFILEMENTS_VAINS:
+			if self._defilementsVains == DEFILEMENTS_VAINS:
+				log.info("discordAppAccess : liste des messages inchangée après %d défilements, début du salon"
+					% DEFILEMENTS_VAINS)
+			return False
+		return True
 
 	# Retour aux messages récents.
 
