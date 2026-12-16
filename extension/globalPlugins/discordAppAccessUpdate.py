@@ -5,6 +5,7 @@ Rien n'est installé sans l'accord de l'utilisateur. Une extension installée de
 de NVDA est mise à jour par le Store : la recherche automatique ne se fait alors pas.
 """
 
+import hashlib
 import json
 import os
 import re
@@ -106,6 +107,21 @@ def fichierDeLaVersion(publication):
 		if adresse.endswith(".nvda-addon") and adresse.startswith(PREFIXES_SURS):
 			return adresse
 	return None
+
+
+def empreinteDuFichier(publication, adresse):
+	"""L'empreinte SHA-256 que GitHub donne pour ce fichier (champ digest, « sha256:... »), ou None."""
+	for piece in publication.get("assets") or []:
+		if piece.get("browser_download_url") == adresse:
+			digest = piece.get("digest") or ""
+			if digest.startswith("sha256:") and re.fullmatch(r"[0-9a-f]{64}", digest[7:]):
+				return digest[7:]
+	return None
+
+
+def fichierIntact(donnees, empreinte):
+	"""Vrai si le fichier téléchargé a l'empreinte annoncée par GitHub (aucune empreinte annoncée : vrai)."""
+	return empreinte is None or hashlib.sha256(donnees).hexdigest() == empreinte
 
 
 def installeeParLeStore(nom):
@@ -280,6 +296,8 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 
 	_minuteur = None
 	_termine = False
+	# Adresse du fichier -> empreinte SHA-256 annoncée par GitHub (ou None).
+	_empreintes = {}
 
 	def terminate(self):
 		"""Extensions rechargées (NVDA+ctrl+F3) ou désactivées : plus de réveil, plus de boîte ni d'annonce de
@@ -335,6 +353,7 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 			publication = json.loads(_lireAdresse(API).decode("utf-8"))
 			version = publication.get("tag_name") or ""
 			adresse = fichierDeLaVersion(publication)
+			self._empreintes[adresse] = empreinteDuFichier(publication, adresse)
 			locale = extension.version
 			self._noter("lastCheck", time.time())
 			if adresse and plusRecente(version, locale):
@@ -427,6 +446,9 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 	def _telecharger(self, version, adresse):
 		try:
 			donnees = _lireAdresse(adresse)
+			if not fichierIntact(donnees, self._empreintes.get(adresse)):
+				# Audit 1.3.4 : fichier abîmé ou remplacé en route, jamais installé.
+				raise ValueError("empreinte SHA-256 différente de celle annoncée par GitHub")
 			dossier = tempfile.mkdtemp(prefix="discordAppAccess-")
 			chemin = os.path.join(dossier, "discordAppAccess-%s.nvda-addon" % re.sub(r"[^\w.]", "", version))
 			with open(chemin, "wb") as f:

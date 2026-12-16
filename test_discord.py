@@ -261,6 +261,18 @@ class Essais(unittest.TestCase):
 		self.assertEqual(maj.fichierDeLaVersion({"assets": [{"browser_download_url": autre}, {"browser_download_url": bon}]}), bon)
 		self.assertIsNone(maj.fichierDeLaVersion({"assets": [{"browser_download_url": autre}]}))
 
+	def test_empreinte_du_fichier_verifiee(self):
+		import hashlib
+		bon = "https://github.com/Naxedim/DiscordAppAccess/releases/download/v1.1.0/discordAppAccess-1.1.0.nvda-addon"
+		empreinte = hashlib.sha256(b"paquet").hexdigest()
+		publication = {"assets": [{"browser_download_url": bon, "digest": "sha256:" + empreinte}]}
+		self.assertEqual(maj.empreinteDuFichier(publication, bon), empreinte)
+		self.assertTrue(maj.fichierIntact(b"paquet", empreinte))
+		self.assertFalse(maj.fichierIntact(b"paquet abime", empreinte))
+		# GitHub sans empreinte (anciennes publications) : on n'empêche rien.
+		self.assertIsNone(maj.empreinteDuFichier({"assets": [{"browser_download_url": bon}]}, bon))
+		self.assertTrue(maj.fichierIntact(b"paquet", None))
+
 	def test_une_recherche_par_jour(self):
 		jour = maj.JOUR
 		self.assertTrue(maj.doitChercher(10 * jour, 0, 0))
