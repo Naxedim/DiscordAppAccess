@@ -112,6 +112,24 @@ msgstr "Idi na najnovije poruke"
 msgid "Recent messages"
 msgstr "Najnovije poruke"
 
+msgid "Discord is not responding"
+msgstr "Discord ne odgovara"
+
+msgid "Focus still in a text field, key not sent"
+msgstr "Fokus je još u tekstualnom polju, tipka nije poslana"
+
+msgid "Discord App Access: installation failed, the file is in {path}"
+msgstr "Discord App Access: instalacija nije uspjela, datoteka je u {path}"
+
+msgid "Discord: open the sixth server"
+msgstr "Discord: otvori šesti poslužitelj"
+
+msgid "Discord: mute or deafen, then report the new state"
+msgstr "Discord: utišaj mikrofon ili zvuk, zatim izgovori novo stanje"
+
+msgid "Discord: open the context menu of the current element"
+msgstr "Discord: otvori kontekstni izbornik trenutnog elementa"
+
 msgid "&Install now"
 msgstr "&Instaliraj sada"
 

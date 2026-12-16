@@ -112,6 +112,24 @@ msgstr "Đi đến tin nhắn mới nhất"
 msgid "Recent messages"
 msgstr "Tin nhắn mới nhất"
 
+msgid "Discord is not responding"
+msgstr "Discord không phản hồi"
+
+msgid "Focus still in a text field, key not sent"
+msgstr "Tiêu điểm vẫn ở trong ô văn bản, phím chưa được gửi"
+
+msgid "Discord App Access: installation failed, the file is in {path}"
+msgstr "Discord App Access: cài đặt thất bại, tệp nằm trong {path}"
+
+msgid "Discord: open the sixth server"
+msgstr "Discord: mở máy chủ thứ sáu"
+
+msgid "Discord: mute or deafen, then report the new state"
+msgstr "Discord: tắt tiếng micrô hoặc âm thanh, rồi thông báo trạng thái mới"
+
+msgid "Discord: open the context menu of the current element"
+msgstr "Discord: mở menu ngữ cảnh của phần tử hiện tại"
+
 msgid "&Install now"
 msgstr "&Cài đặt ngay"
 

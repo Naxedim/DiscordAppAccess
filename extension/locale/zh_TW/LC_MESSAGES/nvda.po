@@ -112,6 +112,24 @@ msgstr "跳至最新訊息"
 msgid "Recent messages"
 msgstr "最新訊息"
 
+msgid "Discord is not responding"
+msgstr "Discord 沒有回應"
+
+msgid "Focus still in a text field, key not sent"
+msgstr "焦點仍在文字輸入框中，按鍵未傳送"
+
+msgid "Discord App Access: installation failed, the file is in {path}"
+msgstr "Discord App Access：安裝失敗，檔案位於 {path}"
+
+msgid "Discord: open the sixth server"
+msgstr "Discord：開啟第六個伺服器"
+
+msgid "Discord: mute or deafen, then report the new state"
+msgstr "Discord：將麥克風或聲音靜音，然後報告新狀態"
+
+msgid "Discord: open the context menu of the current element"
+msgstr "Discord：開啟目前項目的內容功能表"
+
 msgid "&Install now"
 msgstr "立即安裝(&I)"
 

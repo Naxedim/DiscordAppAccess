@@ -112,6 +112,24 @@ msgstr "К последним сообщениям"
 msgid "Recent messages"
 msgstr "Последние сообщения"
 
+msgid "Discord is not responding"
+msgstr "Discord не отвечает"
+
+msgid "Focus still in a text field, key not sent"
+msgstr "Фокус всё ещё в текстовом поле, клавиша не отправлена"
+
+msgid "Discord App Access: installation failed, the file is in {path}"
+msgstr "Discord App Access: не удалось установить, файл находится в {path}"
+
+msgid "Discord: open the sixth server"
+msgstr "Discord: открыть шестой сервер"
+
+msgid "Discord: mute or deafen, then report the new state"
+msgstr "Discord: отключить микрофон или звук, затем сообщить новое состояние"
+
+msgid "Discord: open the context menu of the current element"
+msgstr "Discord: открыть контекстное меню текущего элемента"
+
 msgid "&Install now"
 msgstr "&Установить сейчас"
 

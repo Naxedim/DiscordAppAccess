@@ -112,6 +112,24 @@ msgstr "Gå till de senaste meddelandena"
 msgid "Recent messages"
 msgstr "Senaste meddelandena"
 
+msgid "Discord is not responding"
+msgstr "Discord svarar inte"
+
+msgid "Focus still in a text field, key not sent"
+msgstr "Fokus ligger fortfarande i ett textfält, tangenten skickades inte"
+
+msgid "Discord App Access: installation failed, the file is in {path}"
+msgstr "Discord App Access: installationen misslyckades, filen finns i {path}"
+
+msgid "Discord: open the sixth server"
+msgstr "Discord: öppna den sjätte servern"
+
+msgid "Discord: mute or deafen, then report the new state"
+msgstr "Discord: stäng av mikrofonen eller ljudet och läs upp det nya läget"
+
+msgid "Discord: open the context menu of the current element"
+msgstr "Discord: öppna snabbmenyn för det aktuella elementet"
+
 msgid "&Install now"
 msgstr "&Installera nu"
 

@@ -112,6 +112,24 @@ msgstr "हाल के संदेशों पर जाएँ"
 msgid "Recent messages"
 msgstr "हाल के संदेश"
 
+msgid "Discord is not responding"
+msgstr "Discord जवाब नहीं दे रहा है"
+
+msgid "Focus still in a text field, key not sent"
+msgstr "फ़ोकस अभी भी टेक्स्ट फ़ील्ड में है, कुंजी नहीं भेजी गई"
+
+msgid "Discord App Access: installation failed, the file is in {path}"
+msgstr "Discord App Access: इंस्टॉलेशन विफल रहा, फ़ाइल {path} में है"
+
+msgid "Discord: open the sixth server"
+msgstr "Discord: छठा सर्वर खोलें"
+
+msgid "Discord: mute or deafen, then report the new state"
+msgstr "Discord: माइक्रोफ़ोन या ध्वनि म्यूट करें, फिर नई स्थिति बताएँ"
+
+msgid "Discord: open the context menu of the current element"
+msgstr "Discord: वर्तमान तत्व का संदर्भ मेनू खोलें"
+
 msgid "&Install now"
 msgstr "अभी स्थापित करें(&I)"
 

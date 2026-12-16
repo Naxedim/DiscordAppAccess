@@ -112,6 +112,24 @@ msgstr "Son mesajlara git"
 msgid "Recent messages"
 msgstr "Son mesajlar"
 
+msgid "Discord is not responding"
+msgstr "Discord yanıt vermiyor"
+
+msgid "Focus still in a text field, key not sent"
+msgstr "Odak hâlâ bir metin alanında, tuş gönderilmedi"
+
+msgid "Discord App Access: installation failed, the file is in {path}"
+msgstr "Discord App Access: kurulum başarısız, dosya {path} konumunda"
+
+msgid "Discord: open the sixth server"
+msgstr "Discord: altıncı sunucuyu aç"
+
+msgid "Discord: mute or deafen, then report the new state"
+msgstr "Discord: mikrofonu veya sesi kapat, ardından yeni durumu bildir"
+
+msgid "Discord: open the context menu of the current element"
+msgstr "Discord: geçerli öğenin bağlam menüsünü aç"
+
 msgid "&Install now"
 msgstr "Şimdi y&ükle"
 

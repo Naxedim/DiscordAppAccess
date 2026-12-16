@@ -112,6 +112,24 @@ msgstr "Naar recente berichten"
 msgid "Recent messages"
 msgstr "Recente berichten"
 
+msgid "Discord is not responding"
+msgstr "Discord reageert niet"
+
+msgid "Focus still in a text field, key not sent"
+msgstr "Focus staat nog in een tekstveld, toets niet verzonden"
+
+msgid "Discord App Access: installation failed, the file is in {path}"
+msgstr "Discord App Access: installatie mislukt, het bestand staat in {path}"
+
+msgid "Discord: open the sixth server"
+msgstr "Discord: de zesde server openen"
+
+msgid "Discord: mute or deafen, then report the new state"
+msgstr "Discord: microfoon of geluid dempen en de nieuwe status melden"
+
+msgid "Discord: open the context menu of the current element"
+msgstr "Discord: het contextmenu van het huidige element openen"
+
 msgid "&Install now"
 msgstr "Nu &installeren"
 

@@ -112,6 +112,24 @@ msgstr "Gå til de seneste beskeder"
 msgid "Recent messages"
 msgstr "Seneste beskeder"
 
+msgid "Discord is not responding"
+msgstr "Discord svarer ikke"
+
+msgid "Focus still in a text field, key not sent"
+msgstr "Fokus er stadig i et tekstfelt, tasten blev ikke sendt"
+
+msgid "Discord App Access: installation failed, the file is in {path}"
+msgstr "Discord App Access: installationen mislykkedes, filen findes i {path}"
+
+msgid "Discord: open the sixth server"
+msgstr "Discord: åbn den sjette server"
+
+msgid "Discord: mute or deafen, then report the new state"
+msgstr "Discord: slå mikrofonen eller lyden fra, og oplys den nye tilstand"
+
+msgid "Discord: open the context menu of the current element"
+msgstr "Discord: åbn genvejsmenuen for det aktuelle element"
+
 msgid "&Install now"
 msgstr "&Installer nu"
 

@@ -112,6 +112,24 @@ msgstr "Ugrás a legutóbbi üzenetekre"
 msgid "Recent messages"
 msgstr "Legutóbbi üzenetek"
 
+msgid "Discord is not responding"
+msgstr "A Discord nem válaszol"
+
+msgid "Focus still in a text field, key not sent"
+msgstr "A fókusz még szövegmezőben van, a billentyű nem lett elküldve"
+
+msgid "Discord App Access: installation failed, the file is in {path}"
+msgstr "Discord App Access: a telepítés sikertelen, a fájl itt található: {path}"
+
+msgid "Discord: open the sixth server"
+msgstr "Discord: a hatodik szerver megnyitása"
+
+msgid "Discord: mute or deafen, then report the new state"
+msgstr "Discord: mikrofon vagy hang némítása, majd az új állapot bemondása"
+
+msgid "Discord: open the context menu of the current element"
+msgstr "Discord: az aktuális elem helyi menüjének megnyitása"
+
 msgid "&Install now"
 msgstr "&Telepítés most"
 

@@ -112,6 +112,24 @@ msgstr "Ke pesan terbaru"
 msgid "Recent messages"
 msgstr "Pesan terbaru"
 
+msgid "Discord is not responding"
+msgstr "Discord tidak merespons"
+
+msgid "Focus still in a text field, key not sent"
+msgstr "Fokus masih di kolom teks, tombol tidak dikirim"
+
+msgid "Discord App Access: installation failed, the file is in {path}"
+msgstr "Discord App Access: instalasi gagal, berkas ada di {path}"
+
+msgid "Discord: open the sixth server"
+msgstr "Discord: buka server keenam"
+
+msgid "Discord: mute or deafen, then report the new state"
+msgstr "Discord: bisukan mikrofon atau suara, lalu umumkan status baru"
+
+msgid "Discord: open the context menu of the current element"
+msgstr "Discord: buka menu konteks elemen saat ini"
+
 msgid "&Install now"
 msgstr "&Pasang sekarang"
 

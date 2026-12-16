@@ -112,6 +112,24 @@ msgstr "Μετάβαση στα πρόσφατα μηνύματα"
 msgid "Recent messages"
 msgstr "Πρόσφατα μηνύματα"
 
+msgid "Discord is not responding"
+msgstr "Το Discord δεν αποκρίνεται"
+
+msgid "Focus still in a text field, key not sent"
+msgstr "Η εστίαση βρίσκεται ακόμη σε πεδίο κειμένου, το πλήκτρο δεν στάλθηκε"
+
+msgid "Discord App Access: installation failed, the file is in {path}"
+msgstr "Discord App Access: η εγκατάσταση απέτυχε, το αρχείο βρίσκεται στο {path}"
+
+msgid "Discord: open the sixth server"
+msgstr "Discord: άνοιγμα του έκτου διακομιστή"
+
+msgid "Discord: mute or deafen, then report the new state"
+msgstr "Discord: σίγαση μικροφώνου ή ήχου και ανακοίνωση της νέας κατάστασης"
+
+msgid "Discord: open the context menu of the current element"
+msgstr "Discord: άνοιγμα του μενού περιβάλλοντος του τρέχοντος στοιχείου"
+
 msgid "&Install now"
 msgstr "&Εγκατάσταση τώρα"
 

@@ -112,6 +112,24 @@ msgstr "ไปที่ข้อความล่าสุด"
 msgid "Recent messages"
 msgstr "ข้อความล่าสุด"
 
+msgid "Discord is not responding"
+msgstr "Discord ไม่ตอบสนอง"
+
+msgid "Focus still in a text field, key not sent"
+msgstr "โฟกัสยังอยู่ในช่องข้อความ ไม่ได้ส่งปุ่ม"
+
+msgid "Discord App Access: installation failed, the file is in {path}"
+msgstr "Discord App Access: ติดตั้งไม่สำเร็จ ไฟล์อยู่ที่ {path}"
+
+msgid "Discord: open the sixth server"
+msgstr "Discord: เปิดเซิร์ฟเวอร์ที่หก"
+
+msgid "Discord: mute or deafen, then report the new state"
+msgstr "Discord: ปิดเสียงไมโครโฟนหรือเสียงทั้งหมด แล้วแจ้งสถานะใหม่"
+
+msgid "Discord: open the context menu of the current element"
+msgstr "Discord: เปิดเมนูบริบทของรายการปัจจุบัน"
+
 msgid "&Install now"
 msgstr "ติดตั้งทันที(&I)"
 

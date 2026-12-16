@@ -112,6 +112,24 @@ msgstr "最新のメッセージへ移動"
 msgid "Recent messages"
 msgstr "最新のメッセージ"
 
+msgid "Discord is not responding"
+msgstr "Discordが応答していません"
+
+msgid "Focus still in a text field, key not sent"
+msgstr "フォーカスがまだテキスト入力欄にあるため、キーを送信しませんでした"
+
+msgid "Discord App Access: installation failed, the file is in {path}"
+msgstr "Discord App Access: インストールに失敗しました。ファイルは {path} にあります"
+
+msgid "Discord: open the sixth server"
+msgstr "Discord: 6番目のサーバーを開く"
+
+msgid "Discord: mute or deafen, then report the new state"
+msgstr "Discord: マイクまたはサウンドをミュートし、新しい状態を読み上げる"
+
+msgid "Discord: open the context menu of the current element"
+msgstr "Discord: 現在の項目のコンテキストメニューを開く"
+
 msgid "&Install now"
 msgstr "今すぐインストール(&I)"
 

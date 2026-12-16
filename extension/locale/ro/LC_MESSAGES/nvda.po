@@ -112,6 +112,24 @@ msgstr "Mergi la mesajele recente"
 msgid "Recent messages"
 msgstr "Mesaje recente"
 
+msgid "Discord is not responding"
+msgstr "Discord nu răspunde"
+
+msgid "Focus still in a text field, key not sent"
+msgstr "Focalizarea este încă într-un câmp de text, tasta nu a fost trimisă"
+
+msgid "Discord App Access: installation failed, the file is in {path}"
+msgstr "Discord App Access: instalarea a eșuat, fișierul se află în {path}"
+
+msgid "Discord: open the sixth server"
+msgstr "Discord: deschide al șaselea server"
+
+msgid "Discord: mute or deafen, then report the new state"
+msgstr "Discord: dezactivează microfonul sau sunetul, apoi anunță noua stare"
+
+msgid "Discord: open the context menu of the current element"
+msgstr "Discord: deschide meniul contextual al elementului curent"
+
 msgid "&Install now"
 msgstr "&Instalează acum"
 

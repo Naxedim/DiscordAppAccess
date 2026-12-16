@@ -112,6 +112,24 @@ msgstr "Přejít na nejnovější zprávy"
 msgid "Recent messages"
 msgstr "Nejnovější zprávy"
 
+msgid "Discord is not responding"
+msgstr "Discord neodpovídá"
+
+msgid "Focus still in a text field, key not sent"
+msgstr "Fokus je stále v textovém poli, klávesa nebyla odeslána"
+
+msgid "Discord App Access: installation failed, the file is in {path}"
+msgstr "Discord App Access: instalace se nezdařila, soubor je v {path}"
+
+msgid "Discord: open the sixth server"
+msgstr "Discord: otevřít šestý server"
+
+msgid "Discord: mute or deafen, then report the new state"
+msgstr "Discord: ztlumit mikrofon nebo zvuk a oznámit nový stav"
+
+msgid "Discord: open the context menu of the current element"
+msgstr "Discord: otevřít kontextovou nabídku aktuální položky"
+
 msgid "&Install now"
 msgstr "&Instalovat nyní"
 

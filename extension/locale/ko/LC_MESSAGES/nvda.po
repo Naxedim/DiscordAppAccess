@@ -112,6 +112,24 @@ msgstr "최근 메시지로 이동"
 msgid "Recent messages"
 msgstr "최근 메시지"
 
+msgid "Discord is not responding"
+msgstr "Discord가 응답하지 않음"
+
+msgid "Focus still in a text field, key not sent"
+msgstr "포커스가 아직 텍스트 입력란에 있어 키를 보내지 않음"
+
+msgid "Discord App Access: installation failed, the file is in {path}"
+msgstr "Discord App Access: 설치 실패, 파일 위치: {path}"
+
+msgid "Discord: open the sixth server"
+msgstr "Discord: 여섯 번째 서버 열기"
+
+msgid "Discord: mute or deafen, then report the new state"
+msgstr "Discord: 마이크 또는 소리를 끈 다음 새 상태 알리기"
+
+msgid "Discord: open the context menu of the current element"
+msgstr "Discord: 현재 항목의 상황에 맞는 메뉴 열기"
+
 msgid "&Install now"
 msgstr "지금 설치(&I)"
 

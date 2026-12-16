@@ -112,6 +112,24 @@ msgstr "Eiti į naujausias žinutes"
 msgid "Recent messages"
 msgstr "Naujausios žinutės"
 
+msgid "Discord is not responding"
+msgstr "Discord neatsako"
+
+msgid "Focus still in a text field, key not sent"
+msgstr "Fokusas vis dar teksto lauke, klavišas nesiųstas"
+
+msgid "Discord App Access: installation failed, the file is in {path}"
+msgstr "Discord App Access: diegimas nepavyko, failas yra {path}"
+
+msgid "Discord: open the sixth server"
+msgstr "Discord: atidaryti šeštąjį serverį"
+
+msgid "Discord: mute or deafen, then report the new state"
+msgstr "Discord: nutildyti mikrofoną ar garsą, tada pranešti naują būseną"
+
+msgid "Discord: open the context menu of the current element"
+msgstr "Discord: atidaryti dabartinio elemento kontekstinį meniu"
+
 msgid "&Install now"
 msgstr "Į&diegti dabar"
 

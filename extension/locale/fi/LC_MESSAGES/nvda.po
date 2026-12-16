@@ -112,6 +112,24 @@ msgstr "Siirry uusimpiin viesteihin"
 msgid "Recent messages"
 msgstr "Uusimmat viestit"
 
+msgid "Discord is not responding"
+msgstr "Discord ei vastaa"
+
+msgid "Focus still in a text field, key not sent"
+msgstr "Kohdistus on yhä tekstikentässä, näppäintä ei lähetetty"
+
+msgid "Discord App Access: installation failed, the file is in {path}"
+msgstr "Discord App Access: asennus epäonnistui, tiedosto on kansiossa {path}"
+
+msgid "Discord: open the sixth server"
+msgstr "Discord: avaa kuudes palvelin"
+
+msgid "Discord: mute or deafen, then report the new state"
+msgstr "Discord: mykistä mikrofoni tai ääni ja ilmoita uusi tila"
+
+msgid "Discord: open the context menu of the current element"
+msgstr "Discord: avaa nykyisen kohteen pikavalikko"
+
 msgid "&Install now"
 msgstr "&Asenna nyt"
 
