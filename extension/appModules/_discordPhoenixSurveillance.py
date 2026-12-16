@@ -33,8 +33,10 @@ DELAI_RELECTURE = 500
 # des messages ; tout l'arbre n'est relu que si elle voit un changement, après un changement de nom (au bout de
 # DELAI_APRES_NOM ms), ou si la lecture complète a plus de AGE_MAX_COMPLET s (AGE_MAX_COMPLET_AVANT_TOUCHE avant
 # une touche lue par NVDA) : le reste de la fenêtre (non lus, statuts) change sans que la sonde le voie.
-AGE_MAX_COMPLET = 3.0
-AGE_MAX_COMPLET_AVANT_TOUCHE = 1.0
+# Journal du 16/12 : une relecture complète coûtait 230 ms et ce filet en faisait 9 sur 10 (environ 30 par
+# minute) ; la sonde et les changements de nom voient déjà les messages : filet espacé.
+AGE_MAX_COMPLET = 10.0
+AGE_MAX_COMPLET_AVANT_TOUCHE = 5.0
 DELAI_APRES_NOM = 150
 # Pas de relecture juste après une touche : NVDA reste vif.
 CALME_APRES_TOUCHE = 0.25
@@ -184,8 +186,14 @@ class Surveillance:
 		ancreFin = self._ancre(fin) if fin != debut else None
 		if self._requete is None:
 			self._requete = requeteDeCache()
+		# Durée de chaque étape au bilan : Phoenix (UIA), conversion en noeuds (appels COM), page (pur Python).
+		t0 = time.monotonic()
 		element = self.rootNVDAObject.UIAElement.BuildUpdatedCache(self._requete)
+		t1 = time.monotonic()
 		self._racine = noeudDe(element)
+		t2 = time.monotonic()
+		self._compter("uia", t1 - t0)
+		self._compter("noeuds", t2 - t1)
 		# Ce que la sonde comparera, pris avant que la page ne touche à l'arbre (boutons fusionnés, bouton ajouté).
 		self._signatureRacine = reperes.signature(self._racine)
 		liste = reperes.noeudListeDesMessages(self._racine)
@@ -195,7 +203,9 @@ class Surveillance:
 			# Translators: button added after the messages, when the user has scrolled up; it goes back to the
 			# most recent messages (the new Discord app has no such button).
 			reperes.ajouterBoutonRecents(self._racine, _("Go to recent messages"))
+		t3 = time.monotonic()
 		page = pagePhoenix.construirePage(self._racine)
+		self._compter("page", time.monotonic() - t3)
 		change = page.texte != self._page.texte
 		if change:
 			self._mesurerChargement(page)

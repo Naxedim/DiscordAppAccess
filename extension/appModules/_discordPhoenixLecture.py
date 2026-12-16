@@ -67,20 +67,50 @@ def roleUIA(typeDeControle):
 	return UIAHandler.UIAControlTypesToNVDARoles.get(typeDeControle, Role.UNKNOWN)
 
 
+def _rolesPropres():
+	"""Pour chaque propriété lue seulement sur certains rôles (rôle UIA d'origine, avant la bascule), ces rôles.
+	Chaque propriété lue coûte un appel COM : sur ~950 éléments, surtout des textes et des groupes, lire les
+	12 propriétés partout prenait l'essentiel des 230 ms d'une relecture (journal du 16/12). La page ne se
+	sert de chacune que pour ces rôles (voir _discordPhoenixStructure.roleEtEtatsDeBascule et la page)."""
+	return {
+		UIA_TOGGLE: {Role.BUTTON, Role.CHECKBOX, Role.MENUITEM, Role.CHECKMENUITEM, Role.RADIOMENUITEM, Role.SPLITBUTTON},
+		UIA_EXPAND_COLLAPSE: {Role.BUTTON, Role.COMBOBOX, Role.TREEVIEWITEM, Role.MENUITEM, Role.SPLITBUTTON},
+		UIA_IS_SELECTED: {Role.TREEVIEWITEM, Role.LISTITEM, Role.TAB, Role.RADIOBUTTON, Role.DATAITEM},
+		UIA_IS_PASSWORD: {Role.EDITABLETEXT},
+		UIA_VALUE: {Role.EDITABLETEXT, Role.COMBOBOX, Role.SLIDER, Role.SPINBUTTON, Role.PROGRESSBAR},
+		UIA_HEADING_LEVEL: {Role.STATICTEXT},
+	}
+
+
+# Rôles sans état « indisponible » utile (on ne les active pas) : IsEnabled n'y est pas lu.
+ROLES_SANS_ETAT = {"STATICTEXT", "GRAPHIC", "GROUPING", "LIST", "PANE", "WINDOW", "SEPARATOR"}
+_ROLES_PROPRES = None
+
+
 def noeudDe(element, profondeur=0):
-	"""Un Noeud (avec ses enfants) d'après un élément UIA lu avec la requête de cache."""
-	role = roleUIA(_valeur(element, UIA_CONTROL_TYPE, int))
+	"""Un Noeud (avec ses enfants) d'après un élément UIA lu avec la requête de cache. Seules les propriétés
+	utiles au rôle de l'élément sont lues (_rolesPropres)."""
+	global _ROLES_PROPRES
+	if _ROLES_PROPRES is None:
+		_ROLES_PROPRES = _rolesPropres()
+	propres = _ROLES_PROPRES
+	roleBrut = roleUIA(_valeur(element, UIA_CONTROL_TYPE, int))
+
+	def lire(propriete, type_):
+		return _valeur(element, propriete, type_) if roleBrut in propres[propriete] else None
+
 	nom = _valeur(element, UIA_NAME, str) or ""
+	focalisable = roleBrut != Role.STATICTEXT and bool(_valeur(element, UIA_IS_KEYBOARD_FOCUSABLE, bool))
 	role, etats = structure.roleEtEtatsDeBascule(
-		role, _valeur(element, UIA_TOGGLE, int), _valeur(element, UIA_EXPAND_COLLAPSE, int), bool(nom.strip())
+		roleBrut, lire(UIA_TOGGLE, int), lire(UIA_EXPAND_COLLAPSE, int), bool(nom.strip())
 	)
-	if _valeur(element, UIA_IS_ENABLED, bool) is False:
+	if (focalisable or roleBrut.name not in ROLES_SANS_ETAT) and _valeur(element, UIA_IS_ENABLED, bool) is False:
 		etats.add(State.UNAVAILABLE)
-	if _valeur(element, UIA_IS_PASSWORD, bool):
+	if lire(UIA_IS_PASSWORD, bool):
 		etats.add(State.PROTECTED)
-	if _valeur(element, UIA_IS_SELECTED, bool):
+	if lire(UIA_IS_SELECTED, bool):
 		etats.add(structure.etatChoisi(role))
-	niveau = _valeur(element, UIA_HEADING_LEVEL, int)
+	niveau = lire(UIA_HEADING_LEVEL, int)
 	if niveau and NIVEAU_TITRE_1 <= niveau <= NIVEAU_TITRE_1 + 8:
 		# Le rôle reste celui de Phoenix (texte) : les règles de la page (faites sur l'arbre vu de l'extérieur,
 		# où ces titres sont des textes) s'appliquent ; le niveau de Phoenix ne sert que si aucune ne donne de titre.
@@ -101,9 +131,9 @@ def noeudDe(element, profondeur=0):
 		role,
 		nom=nom,
 		classe=_valeur(element, UIA_CLASS_NAME, str) or "",
-		focalisable=bool(_valeur(element, UIA_IS_KEYBOARD_FOCUSABLE, bool)),
+		focalisable=focalisable,
 		etats=etats,
-		valeur=_valeur(element, UIA_VALUE, str) or None,
+		valeur=lire(UIA_VALUE, str) or None,
 		enfants=enfants,
 		element=element,
 		rid=tuple(rid) if rid else None,
@@ -184,14 +214,24 @@ class Bilan:
 		completes, dureeCompletes = self.compteurs.get("complete", (0, 0.0))
 		sondes, dureeSondes = self.compteurs.get("sonde", (0, 0.0))
 		raisons = ", ".join("%s %d" % (raison, nombre) for raison, nombre in sorted(self.raisons.items()))
+		etapes = ", ".join(
+			"%s %d ms" % (etape, self._moyenne(etape) * 1000) for etape in ("uia", "noeuds", "page") if etape in self.compteurs
+		)
 		self._remettreAZero()
+		if not completes and not sondes:
+			# Discord pas au premier plan : rien à dire (le journal du 16/12 avait une ligne vide par minute).
+			return None
 		return (
-			"discordAppAccess : relecture légère, %d s : %d complètes (%d ms en moyenne ; %s), %d sondes (%.1f ms en moyenne)"
+			"discordAppAccess : relecture légère, %d s : %d complètes (%d ms en moyenne%s ; %s), %d sondes (%.1f ms en moyenne)"
 			% (
-				duree, completes, dureeCompletes * 1000 / completes if completes else 0, raisons or "aucune",
-				sondes, dureeSondes * 1000 / sondes if sondes else 0,
+				duree, completes, dureeCompletes * 1000 / completes if completes else 0,
+				" : " + etapes if etapes else "", raisons or "aucune", sondes, dureeSondes * 1000 / sondes if sondes else 0,
 			)
 		)
+
+	def _moyenne(self, quoi):
+		nombre, total = self.compteurs.get(quoi, (0, 0.0))
+		return total / nombre if nombre else 0.0
 
 	def ecrire(self):
 		ligne = self.ligne()

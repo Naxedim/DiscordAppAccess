@@ -1366,8 +1366,10 @@ class RelectureLegere(unittest.TestCase):
 		self.document._relireSiBesoin()
 		self.assertEqual(self.relectures, ["filet"])
 		# Avant une touche, le filet est plus court.
-		self.document._derniereLectureComplete = self.module.time.monotonic() - 2
-		self.document._relireSiBesoin(self.surveillance.AGE_MAX_COMPLET_AVANT_TOUCHE)
+		avant = self.surveillance.AGE_MAX_COMPLET_AVANT_TOUCHE
+		self.assertLess(avant, self.surveillance.AGE_MAX_COMPLET)
+		self.document._derniereLectureComplete = self.module.time.monotonic() - avant - 1
+		self.document._relireSiBesoin(avant)
 		self.assertEqual(self.relectures, ["filet", "filet"])
 
 	def test_bilan_au_journal(self):
@@ -1375,13 +1377,17 @@ class RelectureLegere(unittest.TestCase):
 		self.document._lectures = None
 		self.document._compter("complete", 0.030, "sonde")
 		self.document._compter("sonde", 0.002)
+		self.document._compter("uia", 0.010)
+		self.document._compter("noeuds", 0.015)
+		self.document._compter("page", 0.005)
 		bilan = self.document._lectures
 		self.assertIsNone(bilan.ligne())
 		bilan.debut -= lecture.BILAN_TOUTES_LES
 		ligne = bilan.ligne()
-		self.assertIn("1 complètes (30 ms en moyenne ; sonde 1), 1 sondes (2.0 ms", ligne)
-		# Remis à zéro après chaque ligne.
+		self.assertIn("1 complètes (30 ms en moyenne : uia 10 ms, noeuds 15 ms, page 5 ms ; sonde 1), 1 sondes (2.0 ms", ligne)
+		# Remis à zéro après chaque ligne ; une minute sans lecture n'écrit rien.
 		self.assertEqual(bilan.compteurs, {})
+		bilan.debut -= lecture.BILAN_TOUTES_LES
 		self.assertIsNone(bilan.ligne())
 
 	def test_document_assemble_ses_pieces(self):
