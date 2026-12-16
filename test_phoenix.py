@@ -1053,19 +1053,29 @@ class ClicDroit(unittest.TestCase):
 		# Audit 1.3.4 : Alt+Tab pendant les essais de défilement, le clic droit tombait dans une autre application.
 		clics = []
 		devant = [100]
+		# Fenêtres 5 et 100 : Discord (processus 1) ; 200 : une autre application (processus 2).
+		processus = {5: 1, 100: 1, 101: 1, 200: 2}
 		anciens = {nom: sys.modules.get(nom) for nom in ("winUser", "mouseHandler")}
-		sys.modules["winUser"] = types.SimpleNamespace(GA_ROOT=2, getForegroundWindow=lambda: devant[0],
-			getAncestor=lambda fenetre, drapeau: 100, setCursorPos=lambda x, y: clics.append((x, y)))
+		sys.modules["winUser"] = types.SimpleNamespace(getForegroundWindow=lambda: devant[0],
+			getWindowThreadProcessID=lambda fenetre: (processus[fenetre], 0),
+			setCursorPos=lambda x, y: clics.append((x, y)))
 		sys.modules["mouseHandler"] = types.SimpleNamespace(doSecondaryClick=lambda: clics.append("clic"))
 		cible = Objet()
 		cible.windowHandle = 5
+		dits = []
+		ancienMessage, phoenix.ui.message = phoenix.ui.message, dits.append
 		try:
 			self.assertTrue(phoenix._clicDroitDansDiscord(cible, 3, 4))
 			self.assertEqual(clics, [(3, 4), "clic"])
+			# Autre fenêtre de Discord devant (relecture du 16/12) : le clic part.
+			devant[0] = 101
+			self.assertTrue(phoenix._clicDroitDansDiscord(cible, 3, 4))
 			devant[0] = 200
 			self.assertFalse(phoenix._clicDroitDansDiscord(cible, 3, 4))
-			self.assertEqual(len(clics), 2)
+			self.assertEqual(len(clics), 4)
+			self.assertEqual(dits, ["Discord is not in the foreground, menu not opened"])
 		finally:
+			phoenix.ui.message = ancienMessage
 			for nom, module in anciens.items():
 				if module is None:
 					sys.modules.pop(nom, None)

@@ -67,12 +67,17 @@ def _clicDroitDansDiscord(cible, x, y):
 	fenetre = _lire(cible, "windowHandle")
 	try:
 		devant = winUser.getForegroundWindow()
-		racine = winUser.getAncestor(fenetre, winUser.GA_ROOT) if fenetre else None
+		# Même processus, pas même fenêtre : une autre fenêtre de Discord devant (relecture du 16/12) reste Discord.
+		dansDiscord = bool(fenetre) and bool(devant) and (
+			winUser.getWindowThreadProcessID(devant)[0] == winUser.getWindowThreadProcessID(fenetre)[0])
 	except Exception:
 		log.debugWarning("discordAppAccess : fenêtre au premier plan illisible", exc_info=True)
-		return False
-	if not fenetre or devant != racine:
+		dansDiscord = False
+	if not dansDiscord:
 		log.info("discordAppAccess : Discord n'est plus au premier plan, clic droit abandonné")
+		# Dit, plus seulement écrit au journal : sans cela la touche Applications ne faisait rien, sans un mot.
+		# Translators: the context menu was not opened because the Discord window is no longer in the foreground.
+		ui.message(_("Discord is not in the foreground, menu not opened"))
 		return False
 	winUser.setCursorPos(x, y)
 	mouseHandler.doSecondaryClick()
@@ -377,6 +382,9 @@ class PartiePhoenix(appModuleHandler.AppModule):
 	def _clicDroitVisible(self, cible, essais):
 		"""Vrai si l'élément est dans une liste : le clic droit est alors fait ici (tout de suite s'il est visible
 		dans la liste, sinon après un défilement vers lui). Faux s'il n'est dans aucune liste."""
+		if not _discordRepondOuLeDit(cible):
+			# Discord figé (aussi entre deux défilements) : rien lu, c'est dit ; rien d'autre à faire.
+			return True
 		try:
 			element = cible.UIAElement
 			liste = listeQuiContient(element)
