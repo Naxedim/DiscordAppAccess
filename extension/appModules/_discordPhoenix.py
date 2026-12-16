@@ -127,6 +127,15 @@ class PartiePhoenix(appModuleHandler.AppModule):
 			core.callLater(DELAI_PREMIERE_OPTION, premiereOptionDuMenu, obj)
 
 	def event_nameChange(self, obj, nextHandler):
+		if estPhoenix(obj) and obj == api.getFocusObject():
+			nom = _lire(obj, "name") or ""
+			avant = getattr(self, "_nomDuFocus", None)
+			self._nomDuFocus = (obj, nom)
+			if avant is not None and avant[0] == obj and avant[1] != nom and sansNombres(avant[1]) == sansNombres(nom):
+				# Salon vocal où l'on est : Phoenix change son nom toutes les 15 s (« durée de l'appel 0 minute,
+				# 15 secondes ») et NVDA le relisait en coupant la lecture (essai de l'assistant, 15/12). Ignoré
+				# avant le signal à la page : il faisait aussi relire tout l'arbre toutes les 15 s, pour rien.
+				return
 		if estPhoenix(obj):
 			# Relecture légère : un nom qui change (message, réaction, non lus) fait relire la page tout de suite.
 			try:
@@ -136,14 +145,6 @@ class PartiePhoenix(appModuleHandler.AppModule):
 					signaler()
 			except Exception:
 				log.debugWarning("discordAppAccess : changement de nom non transmis à la page", exc_info=True)
-		if estPhoenix(obj) and obj == api.getFocusObject():
-			nom = _lire(obj, "name") or ""
-			avant = getattr(self, "_nomDuFocus", None)
-			self._nomDuFocus = (obj, nom)
-			if avant is not None and avant[0] == obj and avant[1] != nom and sansNombres(avant[1]) == sansNombres(nom):
-				# Salon vocal où l'on est : Phoenix change son nom toutes les 15 s (« durée de l'appel 0 minute,
-				# 15 secondes ») et NVDA le relisait en coupant la lecture (essai de l'assistant, 15/12).
-				return
 		suite = getattr(super(), "event_nameChange", None)
 		if suite is not None:
 			suite(obj, nextHandler)

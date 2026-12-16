@@ -1412,6 +1412,26 @@ class RelectureLegere(unittest.TestCase):
 		self.assertEqual(lecture.signatureUIA(Element(0)), (0, None, None))
 		self.assertEqual(lecture.signatureUIA(Element(None)), (0, None, None))
 
+	def test_duree_d_appel_ne_fait_pas_relire_la_page(self):
+		"""Nom du focus où seuls les nombres changent (durée de l'appel, toutes les 15 s) : ni lu ni relu."""
+		signaux, suites = [], []
+		focus = types.SimpleNamespace(name="Durée de l'appel 0 minute, 15 secondes",
+			treeInterceptor=types.SimpleNamespace(changementSignale=lambda: signaux.append(1)))
+		anciens = (phoenix.estPhoenix, phoenix.api.getFocusObject)
+		phoenix.estPhoenix = lambda obj: True
+		phoenix.api.getFocusObject = lambda: focus
+		try:
+			partie = phoenix.PartiePhoenix()
+			partie._nomDuFocus = (focus, "Durée de l'appel 0 minute, 0 seconde")
+			partie.event_nameChange(focus, lambda: suites.append(1))
+			self.assertEqual((signaux, suites), ([], []))
+			# Un vrai changement de nom est signalé à la page et lu.
+			focus.name = "Salon vocal, 2 personnes"
+			partie.event_nameChange(focus, lambda: suites.append(1))
+			self.assertEqual((signaux, suites), ([1], [1]))
+		finally:
+			phoenix.estPhoenix, phoenix.api.getFocusObject = anciens
+
 	def test_rien_de_relu_si_la_sonde_ne_voit_rien(self):
 		self.document._derniereLectureComplete = self.module.time.monotonic()
 		self.assertFalse(self.document._relireSiBesoin())
