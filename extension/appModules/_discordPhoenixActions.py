@@ -124,7 +124,8 @@ def focusDansLaNouvelleFenetre(obj, avant, essai=0):
 			client.CreatePropertyCondition(UIAHandler.UIA_IsKeyboardFocusablePropertyId, True),
 		)
 		if premier:
-			log.info("discordAppAccess : fenêtre ouverte, focus sur %r" % premier.CurrentName)
+			# Debug : le nom peut être celui d'une personne ou d'un salon (audit 1.3.4).
+			log.debug("discordAppAccess : fenêtre ouverte, focus sur %r" % premier.CurrentName)
 			premier.SetFocus()
 			core.callLater(DELAI_FENETRE, annoncerLeFocus, premier, getattr(obj, "windowHandle", None))
 	except Exception:
@@ -146,7 +147,7 @@ def annoncerLeFocus(element, fenetre=None):
 		if focus is not None and client.CompareElements(focus, element):
 			return
 		objet = UIA(UIAElement=element.BuildUpdatedCache(UIAHandler.handler.baseCacheRequest))
-		log.info("discordAppAccess : focus donné à NVDA (%r)" % objet.name)
+		log.debug("discordAppAccess : focus donné à NVDA (%r)" % objet.name)
 		eventHandler.queueEvent("gainFocus", objet)
 	except Exception:
 		log.debugWarning("discordAppAccess : focus non annoncé", exc_info=True)

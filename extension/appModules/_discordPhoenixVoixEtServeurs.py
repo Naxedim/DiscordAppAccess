@@ -71,7 +71,8 @@ def lignesDuPing(marcheur, fenetre):
 		element = trouves.GetElement(numero)
 		avecEnfant = bool(element.FindFirst(UIAHandler.TreeScope_Children, client.CreateTrueCondition()))
 		textes.append((element.CurrentName or "", avecEnfant))
-	log.info("discordAppAccess : ping, textes de la fenêtre %r" % textes)
+	# Debug : noms de salons et de serveurs (données personnelles, audit 1.3.4), hors du journal normal.
+	log.debug("discordAppAccess : ping, textes de la fenêtre %r" % textes)
 	textes = [nom for nom, avecEnfant in textes if not avecEnfant]
 	return [t.replace("\xa0", " ") for t in textes[1:] if any(c.isdigit() for c in t)]
 
@@ -90,7 +91,7 @@ def lirePing(fenetre):
 		ui.message(_("Not connected to a voice channel"))
 		return
 	avant = len(_fenetresUIA(marcheur, racine))
-	log.info("discordAppAccess : ping, racine %r, bouton %r, fenêtres avant %d" % (
+	log.debug("discordAppAccess : ping, racine %r, bouton %r, fenêtres avant %d" % (
 		racine.CurrentName, bouton.CurrentName, avant))
 	invoquer = lambda: bouton.GetCurrentPattern(UIAHandler.UIA_InvokePatternId).QueryInterface(
 		UIAHandler.IUIAutomationInvokePattern).Invoke()
@@ -102,7 +103,7 @@ def lirePing(fenetre):
 			fenetres = _fenetresUIA(marcheur, racine)
 			lignes = lignesDuPing(marcheur, fenetres[-1]) if fenetres else []
 			# Journal (joueur, 15/12 : « Ping unavailable » alors que la fenêtre s'ouvre) : ce qui est vu.
-			log.info("discordAppAccess : ping, essai %d, %d fenêtre(s), enfants %r, lignes %r" % (
+			log.debug("discordAppAccess : ping, essai %d, %d fenêtre(s), enfants %r, lignes %r" % (
 				essai, len(fenetres),
 				[(e.CurrentControlType, e.CurrentName) for e in _enfantsUIA(marcheur, fenetres[-1])] if fenetres else None,
 				lignes))
