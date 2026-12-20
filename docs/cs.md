@@ -2,6 +2,15 @@
 
 Umožňuje používat obě desktopové aplikace Discordu s NVDA: novou aplikaci (Phoenix) i starší. Funguje ve všech jazycích Discordu. Vyžaduje NVDA 2025.1 nebo novější.
 
+## Dva způsoby používání Discordu
+
+Stisknutím NVDA+alt+n v Discordu mezi nimi můžete kdykoli přepnout; NVDA řekne, který je zapnutý. Volba se po restartu NVDA zachová.
+
+- Způsob doplňku (ve výchozím stavu zapnuto): režim prohlížení jako na webové stránce se všemi vylepšeními popsanými níže.
+- Vlastní způsob Discordu: doplněk nevytváří žádnou stránku. Pohybujete se vlastními klávesami Discordu (Tab, šipky, F6) a všechny klávesy Discordu k němu dorazí, například Q, R nebo E na zprávě.
+
+Stejná volba je v nastavení NVDA, kategorie Discord App Access: „Používat režim prohlížení v Discordu“.
+
 ## Klávesy
 
 Tyto klávesy fungují pouze v Discordu. Lze je změnit v NVDA v dialogu Vstupní gesta, kategorie Discord.
@@ -17,14 +26,15 @@ Tyto klávesy fungují pouze v Discordu. Lze je změnit v NVDA v dialogu Vstupn�
 - Ctrl+6: otevře 6. server na klávesnicích, kde tato klávesa dává „-“ (francouzská AZERTY).
 - NVDA+alt+m: zpět na poslední položku nabídky (starší aplikace).
 - NVDA+alt+r: uloží hlášení o aktuálním prvku.
-- NVDA+alt+n: zapne nebo vypne režim prohlížení v Discordu.
+- NVDA+alt+n: přepíná mezi způsobem doplňku a vlastním způsobem Discordu (režim prohlížení zapnutý nebo vypnutý).
 
 ## Nastavení
 
-V nastavení NVDA má kategorie Discord App Access dvě volby:
+V nastavení NVDA má kategorie Discord App Access tři volby:
 
 - Používat režim prohlížení v Discordu (ve výchozím stavu zapnuto). Když je vypnuto, doplněk nevytváří žádnou stránku: používáte vlastní přístup Discordu z klávesnice (Tab, šipky, F6) a všechny klávesy Discordu k němu dorazí, například Q, R nebo E na zprávě. NVDA+alt+n dělá totéž.
 - Jednou denně zkontrolovat aktualizace na GitHubu (nezobrazuje se, když doplněk pochází z Obchodu s doplňky).
+- Nabízet také předběžné verze (ve výchozím stavu vypnuto; nezobrazuje se, když doplněk pochází z Obchodu s doplňky). Předběžné verze jsou testovací verze zveřejněné na GitHubu před oficiální verzí. Jsou méně otestované a mohou mít více chyb než stabilní verze.
 
 ## Nová aplikace
 
@@ -46,7 +56,7 @@ V nastavení NVDA má kategorie Discord App Access dvě volby:
 
 ## Aktualizace
 
-Jednou denně doplněk zkontroluje na GitHubu novou verzi a před instalací se zeptá. Pokud byl nainstalován z Obchodu s doplňky, kontrola neprobíhá.
+Jednou denně doplněk zkontroluje na GitHubu novou verzi a před instalací se zeptá. Je-li zaškrtnuto „Nabízet také předběžné verze“, nabízí i testovací verze a v otázce to uvede. Předběžné verze jsou méně otestované a mohou mít více chyb než stabilní verze. Pokud byl nainstalován z Obchodu s doplňky, kontrola neprobíhá: aktualizuje ho Obchod.
 
 ## Hlášení problému
 

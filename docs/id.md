@@ -2,6 +2,15 @@
 
 Membuat kedua aplikasi desktop Discord dapat digunakan dengan NVDA: aplikasi baru (Phoenix) dan yang lama. Berfungsi di semua bahasa Discord. Membutuhkan NVDA 2025.1 atau yang lebih baru.
 
+## Dua cara menggunakan Discord
+
+Tekan NVDA+alt+n di Discord untuk berpindah di antara keduanya kapan saja; NVDA menyebutkan mana yang aktif. Pilihan ini tetap tersimpan setelah NVDA dimulai ulang.
+
+- Cara add-on (aktif secara default): mode penelusuran, seperti pada halaman web, dengan semua peningkatan di bawah ini.
+- Cara bawaan Discord: add-on tidak membuat halaman. Anda bergerak dengan tombol Discord sendiri (Tab, tombol panah, F6), dan semua tombol Discord diteruskan ke Discord, seperti Q, R atau E pada sebuah pesan.
+
+Pilihan yang sama ada di pengaturan NVDA, kategori Discord App Access: “Gunakan mode penelusuran di Discord”.
+
 ## Tombol
 
 Tombol-tombol ini hanya berfungsi di Discord. Tombol dapat diubah di Input gestures NVDA, kategori Discord.
@@ -17,14 +26,15 @@ Tombol-tombol ini hanya berfungsi di Discord. Tombol dapat diubah di Input gestu
 - Ctrl+6: buka server ke-6, pada keyboard yang tombol ini menghasilkan "-" (AZERTY Prancis).
 - NVDA+alt+m: kembali ke opsi menu terakhir (aplikasi lama).
 - NVDA+alt+r: simpan laporan tentang elemen saat ini.
-- NVDA+alt+n: aktifkan atau nonaktifkan mode penelusuran di Discord.
+- NVDA+alt+n: beralih antara cara add-on dan cara bawaan Discord (mode penelusuran aktif atau nonaktif).
 
 ## Pengaturan
 
-Di pengaturan NVDA, kategori Discord App Access memiliki dua opsi:
+Di pengaturan NVDA, kategori Discord App Access memiliki tiga opsi:
 
 - Gunakan mode penelusuran di Discord (aktif secara default). Saat nonaktif, add-on tidak membuat halaman: Anda memakai akses keyboard bawaan Discord (Tab, tombol panah, F6), dan semua tombol Discord diteruskan ke Discord, seperti Q, R atau E pada sebuah pesan. NVDA+alt+n melakukan hal yang sama.
 - Periksa pembaruan di GitHub sekali sehari (tidak ditampilkan jika add-on berasal dari Add-on Store).
+- Tawarkan juga versi pra-rilis (nonaktif secara default; tidak ditampilkan jika add-on berasal dari Add-on Store). Versi pra-rilis adalah versi uji coba yang diterbitkan di GitHub sebelum versi resmi. Versi ini kurang teruji dan mungkin memiliki lebih banyak bug daripada versi stabil.
 
 ## Aplikasi baru
 
@@ -46,7 +56,7 @@ Di pengaturan NVDA, kategori Discord App Access memiliki dua opsi:
 
 ## Pembaruan
 
-Sekali sehari, add-on memeriksa GitHub untuk versi baru dan bertanya sebelum memasangnya. Tidak ada pemeriksaan jika dipasang dari Add-on Store.
+Sekali sehari, add-on memeriksa GitHub untuk versi baru dan bertanya sebelum memasangnya. Jika “Tawarkan juga versi pra-rilis” dicentang, add-on juga menawarkan versi uji coba dan menyebutkannya dalam pertanyaannya. Versi pra-rilis kurang teruji dan mungkin memiliki lebih banyak bug daripada versi stabil. Tidak ada pemeriksaan jika dipasang dari Add-on Store: Store yang memperbaruinya.
 
 ## Melaporkan masalah
 

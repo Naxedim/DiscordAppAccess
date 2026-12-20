@@ -2,6 +2,15 @@
 
 Rende utilizzabili con NVDA entrambe le app desktop di Discord: la nuova app (Phoenix) e quella più vecchia. Funziona in tutte le lingue di Discord. Richiede NVDA 2025.1 o successivo.
 
+## Due modi di usare Discord
+
+Premi NVDA+alt+n in Discord per passare dall'uno all'altro, in qualsiasi momento; NVDA dice quale è attivo. La scelta resta dopo il riavvio di NVDA.
+
+- Il modo del componente aggiuntivo (attivo per impostazione predefinita): modalità navigazione, come in una pagina web, con tutti i miglioramenti descritti sotto.
+- Il modo proprio di Discord: il componente aggiuntivo non crea alcuna pagina. Ci si muove con i tasti di Discord (Tab, frecce, F6), e tutti i tasti di Discord arrivano a Discord, come Q, R o E su un messaggio.
+
+La stessa scelta si trova nelle impostazioni di NVDA, categoria Discord App Access: «Usa la modalità navigazione in Discord».
+
 ## Tasti
 
 Questi tasti funzionano solo in Discord. Possono essere cambiati nei Gesti di input di NVDA, categoria Discord.
@@ -17,14 +26,15 @@ Questi tasti funzionano solo in Discord. Possono essere cambiati nei Gesti di in
 - Ctrl+6: apre il 6° server, sulle tastiere in cui questo tasto dà "-" (AZERTY francese).
 - NVDA+alt+m: torna all'ultima voce del menu (vecchia app).
 - NVDA+alt+r: salva un rapporto sull'elemento corrente.
-- NVDA+alt+n: attiva o disattiva la modalità navigazione in Discord.
+- NVDA+alt+n: passa dal modo del componente aggiuntivo al modo proprio di Discord e viceversa (modalità navigazione attiva o disattivata).
 
 ## Impostazioni
 
-Nelle impostazioni di NVDA, la categoria Discord App Access ha due opzioni:
+Nelle impostazioni di NVDA, la categoria Discord App Access ha tre opzioni:
 
 - Usa la modalità navigazione in Discord (attiva per impostazione predefinita). Quando è disattivata, il componente aggiuntivo non crea alcuna pagina: si usa l'accesso da tastiera proprio di Discord (Tab, frecce, F6), e tutti i tasti di Discord arrivano a Discord, come Q, R o E su un messaggio. NVDA+alt+n fa lo stesso.
 - Controlla gli aggiornamenti su GitHub una volta al giorno (non viene mostrata quando il componente aggiuntivo proviene dall'Add-on Store).
+- Proponi anche le versioni preliminari (disattivata per impostazione predefinita; non viene mostrata quando il componente aggiuntivo proviene dall'Add-on Store). Le versioni preliminari sono versioni di prova pubblicate su GitHub prima di quella ufficiale. Sono meno collaudate e possono avere più errori delle versioni stabili.
 
 ## Nuova app
 
@@ -46,7 +56,7 @@ Nelle impostazioni di NVDA, la categoria Discord App Access ha due opzioni:
 
 ## Aggiornamenti
 
-Una volta al giorno, il componente aggiuntivo controlla su GitHub se c'è una nuova versione e chiede prima di installarla. Non c'è alcun controllo se è stato installato dall'Add-on Store.
+Una volta al giorno, il componente aggiuntivo controlla su GitHub se c'è una nuova versione e chiede prima di installarla. Con «Proponi anche le versioni preliminari» selezionata, propone anche le versioni di prova e lo dice nella sua domanda. Le versioni preliminari sono meno collaudate e possono avere più errori delle versioni stabili. Non c'è alcun controllo se è stato installato dall'Add-on Store: lo aggiorna lo Store.
 
 ## Segnalare un problema
 

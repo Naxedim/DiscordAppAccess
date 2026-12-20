@@ -2,6 +2,15 @@
 
 Discord'un iki masaüstü uygulamasını da NVDA ile kullanılabilir hale getirir: yeni uygulama (Phoenix) ve eski uygulama. Discord'un her dilinde çalışır. NVDA 2025.1 veya üstünü gerektirir.
 
+## Discord'u kullanmanın iki yolu
+
+Discord'da NVDA+alt+n tuşuna basarak istediğiniz zaman ikisi arasında geçiş yapabilirsiniz; NVDA hangisinin açık olduğunu söyler. Seçim NVDA yeniden başlatıldıktan sonra da korunur.
+
+- Eklentinin yolu (varsayılan olarak açık): bir web sayfasındaki gibi göz atma kipi ve aşağıda anlatılan tüm iyileştirmeler.
+- Discord'un kendi yolu: eklenti sayfa oluşturmaz. Discord'un kendi tuşlarıyla (Tab, oklar, F6) dolaşırsınız ve Discord'un tüm tuşları ona ulaşır, örneğin bir mesajda Q, R veya E.
+
+Aynı seçim NVDA ayarlarında, Discord App Access kategorisinde de vardır: “Discord'da göz atma kipini kullan”.
+
 ## Tuşlar
 
 Bu tuşlar yalnızca Discord'da çalışır. NVDA'nın Girdi hareketleri bölümünde, Discord kategorisinde değiştirilebilir.
@@ -17,14 +26,15 @@ Bu tuşlar yalnızca Discord'da çalışır. NVDA'nın Girdi hareketleri bölüm
 - Ctrl+6: bu tuşun "-" verdiği klavyelerde (Fransız AZERTY) 6. sunucuyu aç.
 - NVDA+alt+m: son menü seçeneğine dön (eski uygulama).
 - NVDA+alt+r: geçerli öğe hakkında bir rapor kaydet.
-- NVDA+alt+n: Discord'da göz atma kipini aç veya kapat.
+- NVDA+alt+n: eklentinin yolu ile Discord'un kendi yolu arasında geçiş yap (göz atma kipi açık veya kapalı).
 
 ## Ayarlar
 
-NVDA ayarlarında Discord App Access kategorisinin iki seçeneği vardır:
+NVDA ayarlarında Discord App Access kategorisinin üç seçeneği vardır:
 
 - Discord'da göz atma kipini kullan (varsayılan olarak açık). Kapalıyken eklenti sayfa oluşturmaz: Discord'un kendi klavye erişimini (Tab, oklar, F6) kullanırsınız ve Discord'un tüm tuşları ona ulaşır, örneğin bir mesajda Q, R veya E. NVDA+alt+n aynı şeyi yapar.
 - Güncellemeleri günde bir kez GitHub'da denetle (eklenti Eklenti Mağazası'ndan geldiyse gösterilmez).
+- Ön sürümleri de öner (varsayılan olarak kapalı; eklenti Eklenti Mağazası'ndan geldiyse gösterilmez). Ön sürümler, resmî sürümden önce GitHub'da yayımlanan test sürümleridir. Daha az test edilmiştir ve kararlı sürümlerden daha fazla hata içerebilir.
 
 ## Yeni uygulama
 
@@ -46,7 +56,7 @@ NVDA ayarlarında Discord App Access kategorisinin iki seçeneği vardır:
 
 ## Güncellemeler
 
-Eklenti günde bir kez GitHub'da yeni sürüm olup olmadığına bakar ve yüklemeden önce sorar. Eklenti Add-on Store'dan yüklendiyse denetim yapılmaz.
+Eklenti günde bir kez GitHub'da yeni sürüm olup olmadığına bakar ve yüklemeden önce sorar. “Ön sürümleri de öner” işaretliyse eklenti test sürümlerini de önerir ve bunu sorusunda belirtir. Ön sürümler daha az test edilmiştir ve kararlı sürümlerden daha fazla hata içerebilir. Eklenti Add-on Store'dan yüklendiyse denetim yapılmaz: güncellemeyi Store yapar.
 
 ## Sorun bildirme
 

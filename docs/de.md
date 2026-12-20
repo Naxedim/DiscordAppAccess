@@ -2,6 +2,15 @@
 
 Macht beide Desktop-Apps von Discord mit NVDA nutzbar: die neue App (Phoenix) und die ältere. Funktioniert in jeder Sprache von Discord. Erfordert NVDA 2025.1 oder neuer.
 
+## Zwei Arten, Discord zu benutzen
+
+Drücken Sie in Discord NVDA+alt+n, um jederzeit zwischen den beiden zu wechseln; NVDA sagt, welche gerade aktiv ist. Die Wahl bleibt nach einem Neustart von NVDA erhalten.
+
+- Die Art des Add-ons (standardmäßig eingeschaltet): Navigationsmodus wie auf einer Webseite, mit allen unten beschriebenen Verbesserungen.
+- Discords eigene Art: Das Add-on erstellt keine Seite. Sie bewegen sich mit Discords eigenen Tasten (Tab, Pfeiltasten, F6), und alle Tasten von Discord kommen bei Discord an, zum Beispiel Q, R oder E bei einer Nachricht.
+
+Dieselbe Auswahl finden Sie in den NVDA-Einstellungen, Kategorie Discord App Access: „Navigationsmodus in Discord verwenden“.
+
 ## Tasten
 
 Diese Tasten funktionieren nur in Discord. Sie können in NVDAs Eingabegesten geändert werden, Kategorie Discord.
@@ -17,14 +26,15 @@ Diese Tasten funktionieren nur in Discord. Sie können in NVDAs Eingabegesten ge
 - Strg+6: den 6. Server öffnen, auf Tastaturen, bei denen diese Taste "-" ergibt (französisches AZERTY).
 - NVDA+alt+m: zurück zur letzten Menüoption (ältere App).
 - NVDA+alt+r: einen Bericht über das aktuelle Element speichern.
-- NVDA+alt+n: den Navigationsmodus in Discord ein- oder ausschalten.
+- NVDA+alt+n: zwischen der Art des Add-ons und Discords eigener Art wechseln (Navigationsmodus ein- oder ausgeschaltet).
 
 ## Einstellungen
 
-In den NVDA-Einstellungen hat die Kategorie Discord App Access zwei Optionen:
+In den NVDA-Einstellungen hat die Kategorie Discord App Access drei Optionen:
 
 - Navigationsmodus in Discord verwenden (standardmäßig eingeschaltet). Wenn er ausgeschaltet ist, erstellt das Add-on keine Seite: Sie verwenden Discords eigene Tastaturbedienung (Tab, Pfeiltasten, F6), und alle Tasten von Discord kommen bei Discord an, zum Beispiel Q, R oder E bei einer Nachricht. NVDA+alt+n bewirkt dasselbe.
 - Einmal täglich auf GitHub nach Updates suchen (wird nicht angezeigt, wenn das Add-on aus dem Add-on-Store stammt).
+- Auch Vorabversionen anbieten (standardmäßig ausgeschaltet; wird nicht angezeigt, wenn das Add-on aus dem Add-on-Store stammt). Vorabversionen sind Testversionen, die vor der offiziellen Version auf GitHub veröffentlicht werden. Sie sind weniger getestet und können mehr Fehler enthalten als stabile Versionen.
 
 ## Neue App
 
@@ -46,7 +56,7 @@ In den NVDA-Einstellungen hat die Kategorie Discord App Access zwei Optionen:
 
 ## Updates
 
-Einmal am Tag prüft das Add-on auf GitHub, ob es eine neue Version gibt, und fragt vor der Installation nach. Es gibt keine Prüfung, wenn es über den Add-on-Store installiert wurde.
+Einmal am Tag prüft das Add-on auf GitHub, ob es eine neue Version gibt, und fragt vor der Installation nach. Ist „Auch Vorabversionen anbieten“ aktiviert, bietet es auch Testversionen an und sagt das in seiner Frage. Vorabversionen sind weniger getestet und können mehr Fehler enthalten als stabile Versionen. Es gibt keine Prüfung, wenn es über den Add-on-Store installiert wurde: Der Store aktualisiert es.
 
 ## Ein Problem melden
 

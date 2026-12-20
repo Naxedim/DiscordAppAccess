@@ -2,6 +2,15 @@
 
 Giúp cả hai ứng dụng Discord trên máy tính dùng được với NVDA: ứng dụng mới (Phoenix) và ứng dụng cũ hơn. Hoạt động với mọi ngôn ngữ của Discord. Yêu cầu NVDA 2025.1 trở lên.
 
+## Hai cách dùng Discord
+
+Nhấn NVDA+alt+n trong Discord để chuyển qua lại giữa hai cách, bất cứ lúc nào; NVDA cho biết cách nào đang bật. Lựa chọn được giữ lại sau khi khởi động lại NVDA.
+
+- Cách của add-on (mặc định bật): chế độ duyệt, như trên trang web, với mọi cải tiến mô tả bên dưới.
+- Cách riêng của Discord: add-on không tạo trang. Bạn di chuyển bằng các phím của chính Discord (Tab, phím mũi tên, F6), và mọi phím của Discord đều đến được Discord, chẳng hạn Q, R hoặc E trên một tin nhắn.
+
+Lựa chọn này cũng có trong cài đặt NVDA, danh mục Discord App Access: “Dùng chế độ duyệt trong Discord”.
+
 ## Phím
 
 Các phím này chỉ hoạt động trong Discord. Có thể thay đổi trong Cử chỉ nhập của NVDA, danh mục Discord.
@@ -17,14 +26,15 @@ Các phím này chỉ hoạt động trong Discord. Có thể thay đổi trong 
 - Ctrl+6: mở máy chủ thứ 6, trên các bàn phím mà phím này cho ra "-" (AZERTY của Pháp).
 - NVDA+alt+m: quay lại tùy chọn menu cuối cùng (ứng dụng cũ).
 - NVDA+alt+r: lưu báo cáo về phần tử hiện tại.
-- NVDA+alt+n: bật hoặc tắt chế độ duyệt trong Discord.
+- NVDA+alt+n: chuyển qua lại giữa cách của add-on và cách riêng của Discord (chế độ duyệt bật hoặc tắt).
 
 ## Cài đặt
 
-Trong cài đặt NVDA, danh mục Discord App Access có hai tùy chọn:
+Trong cài đặt NVDA, danh mục Discord App Access có ba tùy chọn:
 
 - Dùng chế độ duyệt trong Discord (mặc định bật). Khi tắt, add-on không tạo trang: bạn dùng khả năng truy cập bằng bàn phím của chính Discord (Tab, phím mũi tên, F6), và mọi phím của Discord đều đến được Discord, chẳng hạn Q, R hoặc E trên một tin nhắn. NVDA+alt+n cũng làm điều tương tự.
 - Kiểm tra bản cập nhật trên GitHub mỗi ngày một lần (không hiển thị khi add-on đến từ Add-on Store).
+- Đề xuất cả bản phát hành trước (mặc định tắt; không hiển thị khi add-on đến từ Add-on Store). Bản phát hành trước là các bản thử nghiệm được đăng trên GitHub trước bản chính thức. Chúng ít được kiểm thử hơn và có thể có nhiều lỗi hơn các bản ổn định.
 
 ## Ứng dụng mới
 
@@ -46,7 +56,7 @@ Trong cài đặt NVDA, danh mục Discord App Access có hai tùy chọn:
 
 ## Cập nhật
 
-Mỗi ngày một lần, add-on kiểm tra GitHub xem có phiên bản mới không và hỏi trước khi cài. Sẽ không kiểm tra nếu add-on được cài từ Add-on Store.
+Mỗi ngày một lần, add-on kiểm tra GitHub xem có phiên bản mới không và hỏi trước khi cài. Khi đánh dấu “Đề xuất cả bản phát hành trước”, add-on cũng đề xuất các bản thử nghiệm và nói rõ điều đó trong câu hỏi. Bản phát hành trước ít được kiểm thử hơn và có thể có nhiều lỗi hơn các bản ổn định. Sẽ không kiểm tra nếu add-on được cài từ Add-on Store: Store sẽ cập nhật.
 
 ## Báo cáo sự cố
 

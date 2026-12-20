@@ -10,6 +10,17 @@ Its own messages are translated into the 30 languages of Discord.
 
 *Français plus bas.*
 
+## Two ways to use Discord: NVDA+alt+n
+
+In Discord, **NVDA+alt+n** switches at any time between:
+
+- **the add-on's way** (default): browse mode, with everything described below;
+- **Discord's own way**: the add-on makes no page; you move with Discord's own keys (Tab, arrows, F6) and all
+  of Discord's shortcuts reach it (Q, R, E on a message...).
+
+NVDA says which one is on, and the choice is kept after a restart. The same choice is in NVDA's settings,
+category Discord App Access: "Use browse mode in Discord".
+
 ## New app (Phoenix)
 
 The new app no longer gives NVDA a web page: without this add-on, there is no browse mode at all.
@@ -55,6 +66,9 @@ The add-on builds one, modelled on Discord in a web browser (same headings, regi
 - Update check: once a day, the add-on looks for a newer release on GitHub and asks before installing it.
   The dialog offers Install now, Tomorrow (also Escape) or Remind me in 7 days, in the 30 languages of Discord.
   This check is off when the add-on was installed from the NVDA Add-on Store, which handles updates itself.
+  In NVDA's settings, "Also offer pre-release versions" (off by default) offers the test versions published on
+  GitHub too; the question then says it is a pre-release. Pre-releases are less tested and may have more bugs
+  than stable versions.
 - Works alongside the Discord Message Hotkeys add-on: NVDA loads only one Discord module, so this add-on
   puts its own first and builds on the other one, and both keep working.
 
@@ -89,6 +103,7 @@ unchanged. No other application and no other add-on is affected.
 
 | Key | Action |
 | --- | --- |
+| NVDA+alt+n | Switch between the add-on's way (browse mode) and Discord's own way, in both apps |
 | NVDA+alt+r | Write a report about the current element (to report a bug), in both apps |
 | NVDA+alt+m | Older app: return to the last menu option |
 | Ctrl+Shift+M, Ctrl+Shift+D | New app: Discord's own keys (microphone, sound); NVDA says what changed |
@@ -160,6 +175,15 @@ Extension NVDA qui rend les deux applications Discord pour ordinateur plus facil
 d'écran, dans toutes les langues de Discord : la **nouvelle**, écrite en Rust (Phoenix, à choisir dans
 Paramètres > Phoenix), et l'**ancienne**.
 
+**Deux façons d'utiliser Discord : NVDA+alt+n.** Dans Discord, ce raccourci passe à tout moment de l'une à
+l'autre :
+- **la façon de l'extension** (par défaut) : le mode navigation, avec tout ce qui est décrit plus bas ;
+- **la façon propre à Discord** : l'extension ne fait aucune page ; on se déplace avec les touches de Discord
+  (Tab, flèches, F6) et tous les raccourcis de Discord lui arrivent (Q, R, E sur un message...).
+
+NVDA dit laquelle est active, et le choix est gardé après un redémarrage. Le même choix se trouve dans les
+paramètres de NVDA, catégorie Discord App Access : « Utiliser le mode navigation dans Discord ».
+
 Nouvelle application (Phoenix) :
 - Mode navigation comme sur une page web et dans l'ancienne application : flèches, touches de navigation rapide
   (H pour chaque message, D pour les régions, B, K, E, F, I...), NVDA+F7, Entrée, Maj + flèches pour
@@ -195,7 +219,10 @@ Les deux applications :
 - NVDA+alt+r : écrire un rapport sur l'élément en cours.
 - Recherche de mise à jour sur GitHub une fois par jour, avec une question avant toute installation :
   Installer maintenant, Demain (aussi Échap) ou Me le rappeler dans 7 jours
-  (pas quand l'extension vient de l'Add-on Store, qui gère lui-même les mises à jour).
+  (pas quand l'extension vient de l'Add-on Store, qui gère lui-même les mises à jour). Dans les paramètres de
+  NVDA, « Proposer aussi les préversions » (désactivée par défaut) propose aussi les versions d'essai publiées
+  sur GitHub ; la question dit alors qu'il s'agit d'une préversion. Les préversions sont moins testées et
+  peuvent avoir plus de bugs que les versions stables.
 - Fonctionne avec l'extension Discord Message Hotkeys.
 
 Ce que l'extension fait à votre place (nouvelle application seulement) : celle-ci ne donne à NVDA aucun autre

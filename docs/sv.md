@@ -2,6 +2,15 @@
 
 Gör båda Discords skrivbordsappar användbara med NVDA: den nya appen (Phoenix) och den äldre. Fungerar på alla språk i Discord. Kräver NVDA 2025.1 eller senare.
 
+## Två sätt att använda Discord
+
+Tryck på NVDA+alt+n i Discord för att växla mellan de två, när som helst; NVDA säger vilket som är på. Valet behålls när NVDA startas om.
+
+- Tilläggets sätt (på som standard): läsläge, som på en webbsida, med alla förbättringar som beskrivs nedan.
+- Discords eget sätt: tillägget skapar ingen sida. Du rör dig med Discords egna tangenter (Tab, piltangenter, F6), och alla Discords tangenter når Discord, till exempel Q, R eller E på ett meddelande.
+
+Samma val finns i NVDA:s inställningar, kategorin Discord App Access: ”Använd läsläge i Discord”.
+
 ## Tangenter
 
 Dessa tangenter fungerar bara i Discord. De kan ändras i NVDA:s Inmatningsgester, kategorin Discord.
@@ -17,14 +26,15 @@ Dessa tangenter fungerar bara i Discord. De kan ändras i NVDA:s Inmatningsgeste
 - Ctrl+6: öppna den sjätte servern, på tangentbord där den här tangenten ger "-" (franskt AZERTY).
 - NVDA+alt+m: tillbaka till det sista menyalternativet (äldre appen).
 - NVDA+alt+r: spara en rapport om det aktuella elementet.
-- NVDA+alt+n: slå på eller av läsläge i Discord.
+- NVDA+alt+n: växla mellan tilläggets sätt och Discords eget sätt (läsläge på eller av).
 
 ## Inställningar
 
-I NVDA:s inställningar har kategorin Discord App Access två alternativ:
+I NVDA:s inställningar har kategorin Discord App Access tre alternativ:
 
 - Använd läsläge i Discord (på som standard). När det är av skapar tillägget ingen sida: du använder Discords egen tangentbordsåtkomst (Tab, piltangenter, F6), och alla Discords tangenter når Discord, till exempel Q, R eller E på ett meddelande. NVDA+alt+n gör detsamma.
 - Sök efter uppdateringar på GitHub en gång om dagen (visas inte när tillägget kommer från tilläggsbutiken Add-on Store).
+- Erbjud även förhandsversioner (av som standard; visas inte när tillägget kommer från tilläggsbutiken Add-on Store). Förhandsversioner är testversioner som publiceras på GitHub före den officiella versionen. De är mindre testade och kan ha fler fel än stabila versioner.
 
 ## Nya appen
 
@@ -46,7 +56,7 @@ I NVDA:s inställningar har kategorin Discord App Access två alternativ:
 
 ## Uppdateringar
 
-En gång om dagen letar tillägget efter en ny version på GitHub och frågar innan den installeras. Ingen kontroll sker när det installerades från Add-on Store.
+En gång om dagen letar tillägget efter en ny version på GitHub och frågar innan den installeras. Med ”Erbjud även förhandsversioner” ibockat erbjuder det även testversioner och säger det i sin fråga. Förhandsversioner är mindre testade och kan ha fler fel än stabila versioner. Ingen kontroll sker när det installerades från Add-on Store: Store uppdaterar det.
 
 ## Rapportera ett problem
 

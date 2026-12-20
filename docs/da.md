@@ -2,6 +2,15 @@
 
 Gør begge Discords skrivebordsprogrammer brugbare med NVDA: det nye program (Phoenix) og det ældre. Virker på alle Discords sprog. Kræver NVDA 2025.1 eller nyere.
 
+## To måder at bruge Discord på
+
+Tryk på NVDA+alt+n i Discord for at skifte mellem de to, når som helst; NVDA siger, hvilken der er slået til. Valget bevares, når NVDA genstarter.
+
+- Tilføjelsens måde (slået til som standard): gennemsynstilstand som på en webside, med alle forbedringerne nedenfor.
+- Discords egen måde: tilføjelsen laver ingen side. Du bruger Discords egne taster (Tab, piletaster, F6), og alle Discords taster når frem til Discord, for eksempel Q, R eller E på en besked.
+
+Samme valg findes i NVDA's indstillinger, kategorien Discord App Access: „Brug gennemsynstilstand i Discord“.
+
 ## Taster
 
 Disse taster virker kun i Discord. De kan ændres i NVDA's Inputbevægelser, kategorien Discord.
@@ -17,14 +26,15 @@ Disse taster virker kun i Discord. De kan ændres i NVDA's Inputbevægelser, kat
 - Ctrl+6: åbn den 6. server, på tastaturer hvor denne tast giver "-" (fransk AZERTY).
 - NVDA+alt+m: tilbage til den sidste menuindstilling (ældre program).
 - NVDA+alt+r: gem en rapport om det aktuelle element.
-- NVDA+alt+n: slå gennemsynstilstand til eller fra i Discord.
+- NVDA+alt+n: skift mellem tilføjelsens måde og Discords egen måde (gennemsynstilstand slået til eller fra).
 
 ## Indstillinger
 
-I NVDA's indstillinger har kategorien Discord App Access to valgmuligheder:
+I NVDA's indstillinger har kategorien Discord App Access tre valgmuligheder:
 
 - Brug gennemsynstilstand i Discord (slået til som standard). Når den er slået fra, laver tilføjelsen ingen side: du bruger Discords egen tastaturadgang (Tab, piletaster, F6), og alle Discords taster når frem til Discord, for eksempel Q, R eller E på en besked. NVDA+alt+n gør det samme.
 - Søg efter opdateringer på GitHub én gang om dagen (vises ikke, når tilføjelsen kommer fra Add-on Store).
+- Tilbyd også forhåndsversioner (slået fra som standard; vises ikke, når tilføjelsen kommer fra Add-on Store). Forhåndsversioner er testversioner, der udgives på GitHub før den officielle version. De er mindre testet og kan have flere fejl end stabile versioner.
 
 ## Nyt program
 
@@ -46,7 +56,7 @@ I NVDA's indstillinger har kategorien Discord App Access to valgmuligheder:
 
 ## Opdateringer
 
-Én gang om dagen søger tilføjelsen på GitHub efter en ny version og spørger, før den installeres. Der søges ikke, når den er installeret fra Add-on Store.
+Én gang om dagen søger tilføjelsen på GitHub efter en ny version og spørger, før den installeres. Når „Tilbyd også forhåndsversioner“ er markeret, tilbyder den også testversioner og siger det i sit spørgsmål. Forhåndsversioner er mindre testet og kan have flere fejl end stabile versioner. Der søges ikke, når den er installeret fra Add-on Store: det er Store, der opdaterer den.
 
 ## Rapportering af et problem
 

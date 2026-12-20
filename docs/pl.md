@@ -2,6 +2,15 @@
 
 Umożliwia korzystanie z obu aplikacji Discord na komputer za pomocą NVDA: nowej aplikacji (Phoenix) i starszej. Działa w każdym języku Discorda. Wymaga NVDA 2025.1 lub nowszego.
 
+## Dwa sposoby korzystania z Discorda
+
+Naciśnij NVDA+alt+n w Discordzie, aby w dowolnej chwili przełączać się między nimi; NVDA mówi, który jest włączony. Wybór jest zachowywany po ponownym uruchomieniu NVDA.
+
+- Sposób dodatku (domyślnie włączony): tryb przeglądania, jak na stronie internetowej, ze wszystkimi opisanymi niżej ulepszeniami.
+- Własny sposób Discorda: dodatek nie tworzy strony. Poruszasz się klawiszami samego Discorda (Tab, strzałki, F6), a wszystkie klawisze Discorda trafiają do niego, na przykład Q, R lub E na wiadomości.
+
+Ten sam wybór jest w ustawieniach NVDA, w kategorii Discord App Access: „Używaj trybu przeglądania w Discordzie”.
+
 ## Klawisze
 
 Te klawisze działają tylko w Discordzie. Można je zmienić w oknie Zdarzenia wejścia NVDA, w kategorii Discord.
@@ -17,14 +26,15 @@ Te klawisze działają tylko w Discordzie. Można je zmienić w oknie Zdarzenia 
 - Ctrl+6: otwórz 6. serwer na klawiaturach, na których ten klawisz daje „-” (francuski AZERTY).
 - NVDA+alt+m: powrót do ostatniej opcji menu (starsza aplikacja).
 - NVDA+alt+r: zapisz raport o bieżącym elemencie.
-- NVDA+alt+n: włącz lub wyłącz tryb przeglądania w Discordzie.
+- NVDA+alt+n: przełącz między sposobem dodatku a własnym sposobem Discorda (tryb przeglądania włączony lub wyłączony).
 
 ## Ustawienia
 
-W ustawieniach NVDA kategoria Discord App Access ma dwie opcje:
+W ustawieniach NVDA kategoria Discord App Access ma trzy opcje:
 
 - Używaj trybu przeglądania w Discordzie (domyślnie włączone). Gdy jest wyłączone, dodatek nie tworzy strony: korzystasz z własnego dostępu z klawiatury w Discordzie (Tab, strzałki, F6), a wszystkie klawisze Discorda trafiają do niego, na przykład Q, R lub E na wiadomości. NVDA+alt+n robi to samo.
 - Sprawdzaj aktualizacje w serwisie GitHub raz dziennie (nie jest pokazywane, gdy dodatek pochodzi ze Sklepu z dodatkami).
+- Oferuj także wersje wstępne (domyślnie wyłączone; nie jest pokazywane, gdy dodatek pochodzi ze Sklepu z dodatkami). Wersje wstępne to wersje testowe publikowane w serwisie GitHub przed oficjalną. Są mniej przetestowane i mogą zawierać więcej błędów niż wersje stabilne.
 
 ## Nowa aplikacja
 
@@ -46,7 +56,7 @@ W ustawieniach NVDA kategoria Discord App Access ma dwie opcje:
 
 ## Aktualizacje
 
-Raz dziennie dodatek sprawdza w serwisie GitHub, czy jest nowa wersja, i pyta przed jej zainstalowaniem. Nie ma sprawdzania, gdy został zainstalowany ze Sklepu z dodatkami.
+Raz dziennie dodatek sprawdza w serwisie GitHub, czy jest nowa wersja, i pyta przed jej zainstalowaniem. Gdy zaznaczono „Oferuj także wersje wstępne”, oferuje też wersje testowe i mówi o tym w swoim pytaniu. Wersje wstępne są mniej przetestowane i mogą zawierać więcej błędów niż wersje stabilne. Nie ma sprawdzania, gdy został zainstalowany ze Sklepu z dodatkami: aktualizuje go Sklep.
 
 ## Zgłaszanie problemu
 

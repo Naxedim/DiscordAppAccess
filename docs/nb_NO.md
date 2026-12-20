@@ -2,6 +2,15 @@
 
 Gjør begge Discords skrivebordsprogrammer brukbare med NVDA: det nye programmet (Phoenix) og det eldre. Fungerer på alle Discord-språk. Krever NVDA 2025.1 eller nyere.
 
+## To måter å bruke Discord på
+
+Trykk NVDA+alt+n i Discord for å bytte mellom de to, når som helst; NVDA sier hvilken som er på. Valget beholdes etter at NVDA er startet på nytt.
+
+- Tilleggets måte (på som standard): bla-modus, som på en nettside, med alle forbedringene beskrevet nedenfor.
+- Discords egen måte: tillegget lager ingen side. Du bruker Discords egne taster (Tab, piltaster, F6), og alle Discords taster når fram til Discord, for eksempel Q, R eller E på en melding.
+
+Samme valg finnes i NVDA-innstillingene, kategorien Discord App Access: «Bruk bla-modus i Discord».
+
 ## Taster
 
 Disse tastene fungerer bare i Discord. De kan endres i NVDAs Inndatagester, kategorien Discord.
@@ -17,14 +26,15 @@ Disse tastene fungerer bare i Discord. De kan endres i NVDAs Inndatagester, kate
 - Ctrl+6: åpne den sjette serveren, på tastaturer der denne tasten gir «-» (fransk AZERTY).
 - NVDA+alt+m: tilbake til det siste menyvalget (eldre program).
 - NVDA+alt+r: lagre en rapport om gjeldende element.
-- NVDA+alt+n: slå bla-modus på eller av i Discord.
+- NVDA+alt+n: bytt mellom tilleggets måte og Discords egen måte (bla-modus på eller av).
 
 ## Innstillinger
 
-I NVDA-innstillingene har kategorien Discord App Access to alternativer:
+I NVDA-innstillingene har kategorien Discord App Access tre alternativer:
 
 - Bruk bla-modus i Discord (på som standard). Når den er av, lager ikke tillegget noen side: du bruker Discords egen tastaturtilgang (Tab, piltaster, F6), og alle Discords taster når fram til Discord, for eksempel Q, R eller E på en melding. NVDA+alt+n gjør det samme.
 - Se etter oppdateringer på GitHub én gang om dagen (vises ikke når tillegget kommer fra Add-on Store).
+- Tilby også forhåndsversjoner (av som standard; vises ikke når tillegget kommer fra Add-on Store). Forhåndsversjoner er testversjoner som utgis på GitHub før den offisielle versjonen. De er mindre testet og kan ha flere feil enn stabile versjoner.
 
 ## Nytt program
 
@@ -46,7 +56,7 @@ I NVDA-innstillingene har kategorien Discord App Access to alternativer:
 
 ## Oppdateringer
 
-En gang om dagen sjekker tillegget GitHub etter en ny versjon og spør før den installeres. Det er ingen sjekk når det er installert fra Tilleggsbutikken.
+En gang om dagen sjekker tillegget GitHub etter en ny versjon og spør før den installeres. Når «Tilby også forhåndsversjoner» er avmerket, tilbyr den også testversjoner og sier det i spørsmålet sitt. Forhåndsversjoner er mindre testet og kan ha flere feil enn stabile versjoner. Det er ingen sjekk når det er installert fra Tilleggsbutikken: butikken oppdaterer det.
 
 ## Rapportere et problem
 

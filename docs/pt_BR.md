@@ -2,6 +2,15 @@
 
 Torna os dois aplicativos de desktop do Discord utilizáveis com o NVDA: o novo aplicativo (Phoenix) e o mais antigo. Funciona em todos os idiomas do Discord. Requer o NVDA 2025.1 ou posterior.
 
+## Duas formas de usar o Discord
+
+Pressione NVDA+alt+n no Discord para alternar entre as duas, a qualquer momento; o NVDA diz qual está ativa. A escolha é mantida depois que o NVDA é reiniciado.
+
+- A forma do complemento (ativada por padrão): modo de navegação, como em uma página da web, com todas as melhorias descritas abaixo.
+- A forma própria do Discord: o complemento não cria nenhuma página. Você se move com as teclas do próprio Discord (Tab, setas, F6), e todas as teclas do Discord chegam a ele, como Q, R ou E em uma mensagem.
+
+A mesma escolha está nas configurações do NVDA, categoria Discord App Access: “Usar o modo de navegação no Discord”.
+
 ## Teclas
 
 Estas teclas funcionam somente no Discord. Elas podem ser alteradas em Comandos de entrada do NVDA, categoria Discord.
@@ -17,14 +26,15 @@ Estas teclas funcionam somente no Discord. Elas podem ser alteradas em Comandos 
 - Ctrl+6: abrir o 6º servidor, em teclados em que essa tecla dá "-" (AZERTY francês).
 - NVDA+alt+m: voltar à última opção do menu (aplicativo antigo).
 - NVDA+alt+r: salvar um relatório sobre o elemento atual.
-- NVDA+alt+n: ativar ou desativar o modo de navegação no Discord.
+- NVDA+alt+n: alternar entre a forma do complemento e a forma própria do Discord (modo de navegação ativado ou desativado).
 
 ## Configurações
 
-Nas configurações do NVDA, a categoria Discord App Access tem duas opções:
+Nas configurações do NVDA, a categoria Discord App Access tem três opções:
 
 - Usar o modo de navegação no Discord (ativada por padrão). Quando está desativada, o complemento não cria nenhuma página: você usa o acesso por teclado do próprio Discord (Tab, setas, F6), e todas as teclas do Discord chegam a ele, como Q, R ou E em uma mensagem. NVDA+alt+n faz o mesmo.
 - Verificar atualizações no GitHub uma vez por dia (não é mostrada quando o complemento vem da Add-on Store).
+- Oferecer também versões de pré-lançamento (desativada por padrão; não é mostrada quando o complemento vem da Add-on Store). As versões de pré-lançamento são versões de teste publicadas no GitHub antes da oficial. Elas são menos testadas e podem ter mais erros do que as versões estáveis.
 
 ## Novo aplicativo
 
@@ -46,7 +56,7 @@ Nas configurações do NVDA, a categoria Discord App Access tem duas opções:
 
 ## Atualizações
 
-Uma vez por dia, o complemento verifica no GitHub se há uma nova versão e pergunta antes de instalá-la. Não há verificação quando ele foi instalado pela Add-on Store.
+Uma vez por dia, o complemento verifica no GitHub se há uma nova versão e pergunta antes de instalá-la. Com “Oferecer também versões de pré-lançamento” marcada, ele também oferece versões de teste e diz isso na pergunta. As versões de pré-lançamento são menos testadas e podem ter mais erros do que as versões estáveis. Não há verificação quando ele foi instalado pela Add-on Store: a Store o atualiza.
 
 ## Relatar um problema
 

@@ -2,6 +2,15 @@
 
 Omogućuje korištenje obje Discordove desktop aplikacije s NVDA čitačem: nove aplikacije (Phoenix) i starije. Radi na svim jezicima Discorda. Potreban je NVDA 2025.1 ili noviji.
 
+## Dva načina korištenja Discorda
+
+Pritisnite NVDA+alt+n u Discordu za prebacivanje između njih, u bilo kojem trenutku; NVDA kaže koji je uključen. Odabir se čuva nakon ponovnog pokretanja NVDA.
+
+- Način dodatka (prema zadanim postavkama uključeno): način pregledavanja, kao na web-stranici, sa svim poboljšanjima opisanima u nastavku.
+- Discordov vlastiti način: dodatak ne stvara stranicu. Krećete se Discordovim tipkama (Tab, strelice, F6), a sve Discordove tipke stižu do njega, na primjer Q, R ili E na poruci.
+
+Isti se odabir nalazi u NVDA postavkama, kategorija Discord App Access: „Koristi način pregledavanja u Discordu“.
+
 ## Tipke
 
 Ove tipke rade samo u Discordu. Mogu se promijeniti u NVDA-inim Input gestures, u kategoriji Discord.
@@ -17,14 +26,15 @@ Ove tipke rade samo u Discordu. Mogu se promijeniti u NVDA-inim Input gestures, 
 - Ctrl+6: otvori 6. poslužitelj, na tipkovnicama na kojima ta tipka daje "-" (francuski AZERTY).
 - NVDA+alt+m: povratak na zadnju opciju izbornika (starija aplikacija).
 - NVDA+alt+r: spremi izvješće o trenutnom elementu.
-- NVDA+alt+n: uključi ili isključi način pregledavanja u Discordu.
+- NVDA+alt+n: prebacivanje između načina dodatka i Discordovog vlastitog načina (način pregledavanja uključen ili isključen).
 
 ## Postavke
 
-U NVDA postavkama kategorija Discord App Access ima dvije opcije:
+U NVDA postavkama kategorija Discord App Access ima tri opcije:
 
 - Koristi način pregledavanja u Discordu (prema zadanim postavkama uključeno). Kada je isključeno, dodatak ne stvara stranicu: koristite Discordov vlastiti pristup tipkovnicom (Tab, strelice, F6), a sve Discordove tipke stižu do njega, na primjer Q, R ili E na poruci. NVDA+alt+n radi isto.
 - Provjeri ažuriranja na GitHubu jednom dnevno (ne prikazuje se kada dodatak dolazi iz trgovine Add-on Store).
+- Nudi i probne verzije (prema zadanim postavkama isključeno; ne prikazuje se kada dodatak dolazi iz trgovine Add-on Store). Probne verzije su testne verzije objavljene na GitHubu prije službene. Manje su testirane i mogu imati više pogrešaka od stabilnih verzija.
 
 ## Nova aplikacija
 
@@ -46,7 +56,7 @@ U NVDA postavkama kategorija Discord App Access ima dvije opcije:
 
 ## Ažuriranja
 
-Jednom dnevno dodatak provjerava GitHub za novu verziju i pita prije instalacije. Provjere nema ako je instaliran iz Add-on Storea.
+Jednom dnevno dodatak provjerava GitHub za novu verziju i pita prije instalacije. Kad je uključeno „Nudi i probne verzije“, nudi i testne verzije i to kaže u svom pitanju. Probne verzije su manje testirane i mogu imati više pogrešaka od stabilnih verzija. Provjere nema ako je instaliran iz Add-on Storea: Store ga ažurira.
 
 ## Prijava problema
 

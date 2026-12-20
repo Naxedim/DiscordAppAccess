@@ -2,6 +2,15 @@
 
 Leidžia naudotis abiem Discord darbalaukio programomis su NVDA: nauja programa (Phoenix) ir senesne. Veikia su visomis Discord kalbomis. Reikalingas NVDA 2025.1 arba naujesnis.
 
+## Du būdai naudoti Discord
+
+Discord programoje paspaudus NVDA+alt+n bet kada galima perjungti tarp jų; NVDA pasako, kuris įjungtas. Pasirinkimas išlieka paleidus NVDA iš naujo.
+
+- Priedo būdas (pagal numatytuosius nustatymus įjungta): naršymo režimas, kaip tinklalapyje, su visais toliau aprašytais patobulinimais.
+- Paties Discord būdas: priedas nekuria puslapio. Judate paties Discord klavišais (Tab, rodyklės, F6), o visi Discord klavišai pasiekia Discord, pavyzdžiui, Q, R ar E ant žinutės.
+
+Tas pats pasirinkimas yra NVDA nustatymuose, kategorijoje Discord App Access: „Naudoti naršymo režimą Discord programoje“.
+
 ## Klavišai
 
 Šie klavišai veikia tik Discord programoje. Juos galima pakeisti NVDA įvesties gestų lange, kategorijoje Discord.
@@ -17,14 +26,15 @@ Leidžia naudotis abiem Discord darbalaukio programomis su NVDA: nauja programa 
 - Ctrl+6: atidaryti 6-ą serverį klaviatūrose, kuriose šis klavišas rašo „-“ (prancūziška AZERTY).
 - NVDA+alt+m: grįžti prie paskutinio meniu punkto (senesnė programa).
 - NVDA+alt+r: išsaugoti ataskaitą apie esamą elementą.
-- NVDA+alt+n: įjungti arba išjungti naršymo režimą Discord programoje.
+- NVDA+alt+n: perjungti tarp priedo būdo ir paties Discord būdo (naršymo režimas įjungtas arba išjungtas).
 
 ## Nustatymai
 
-NVDA nustatymuose kategorija Discord App Access turi dvi parinktis:
+NVDA nustatymuose kategorija Discord App Access turi tris parinktis:
 
 - Naudoti naršymo režimą Discord programoje (pagal numatytuosius nustatymus įjungta). Kai išjungta, priedas nekuria puslapio: naudojatės paties Discord klaviatūros prieiga (Tab, rodyklės, F6), o visi Discord klavišai pasiekia Discord, pavyzdžiui, Q, R ar E ant žinutės. NVDA+alt+n daro tą patį.
 - Kartą per dieną tikrinti naujinimus GitHub (nerodoma, kai priedas gautas iš priedų parduotuvės Add-on Store).
+- Siūlyti ir išankstines versijas (pagal numatytuosius nustatymus išjungta; nerodoma, kai priedas gautas iš priedų parduotuvės Add-on Store). Išankstinės versijos yra bandomosios versijos, skelbiamos GitHub prieš oficialiąją. Jos mažiau išbandytos ir gali turėti daugiau klaidų nei stabilios versijos.
 
 ## Nauja programa
 
@@ -46,7 +56,7 @@ NVDA nustatymuose kategorija Discord App Access turi dvi parinktis:
 
 ## Naujinimai
 
-Kartą per dieną priedas patikrina, ar GitHub yra nauja versija, ir paklausia prieš ją įdiegdamas. Jei jis įdiegtas iš Priedų parduotuvės, tikrinimo nėra.
+Kartą per dieną priedas patikrina, ar GitHub yra nauja versija, ir paklausia prieš ją įdiegdamas. Pažymėjus „Siūlyti ir išankstines versijas“, jis siūlo ir bandomąsias versijas ir tai pasako savo klausime. Išankstinės versijos mažiau išbandytos ir gali turėti daugiau klaidų nei stabilios versijos. Jei jis įdiegtas iš Priedų parduotuvės, tikrinimo nėra: jį atnaujina parduotuvė.
 
 ## Pranešimas apie problemą
 

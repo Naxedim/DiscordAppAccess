@@ -2,6 +2,15 @@
 
 Face utilizabile cu NVDA ambele aplicații Discord pentru desktop: aplicația nouă (Phoenix) și cea mai veche. Funcționează în orice limbă a Discord. Necesită NVDA 2025.1 sau o versiune mai nouă.
 
+## Două moduri de a folosi Discord
+
+Apăsați NVDA+alt+n în Discord pentru a trece de la unul la altul, oricând; NVDA spune care este activ. Alegerea se păstrează după repornirea NVDA.
+
+- Modul suplimentului (activat implicit): modul de navigare, ca pe o pagină web, cu toate îmbunătățirile descrise mai jos.
+- Modul propriu al Discord: suplimentul nu creează nicio pagină. Vă deplasați cu tastele Discord (Tab, săgeți, F6), iar toate tastele Discord ajung la Discord, de exemplu Q, R sau E pe un mesaj.
+
+Aceeași alegere se găsește în setările NVDA, categoria Discord App Access: „Folosește modul de navigare în Discord”.
+
 ## Taste
 
 Aceste taste funcționează doar în Discord. Pot fi schimbate în Gesturi de intrare din NVDA, categoria Discord.
@@ -17,14 +26,15 @@ Aceste taste funcționează doar în Discord. Pot fi schimbate în Gesturi de in
 - Ctrl+6: deschide al 6-lea server, pe tastaturile la care această tastă dă „-” (AZERTY franțuzesc).
 - NVDA+alt+m: înapoi la ultima opțiune din meniu (aplicația veche).
 - NVDA+alt+r: salvează un raport despre elementul curent.
-- NVDA+alt+n: activează sau dezactivează modul de navigare în Discord.
+- NVDA+alt+n: trece de la modul suplimentului la modul propriu al Discord și invers (modul de navigare activat sau dezactivat).
 
 ## Setări
 
-În setările NVDA, categoria Discord App Access are două opțiuni:
+În setările NVDA, categoria Discord App Access are trei opțiuni:
 
 - Folosește modul de navigare în Discord (activată implicit). Când este dezactivată, suplimentul nu creează nicio pagină: folosiți accesul propriu de la tastatură al Discord (Tab, săgeți, F6), iar toate tastele Discord ajung la Discord, de exemplu Q, R sau E pe un mesaj. NVDA+alt+n face același lucru.
 - Caută actualizări pe GitHub o dată pe zi (nu este afișată când suplimentul provine din Add-on Store).
+- Oferă și versiunile preliminare (dezactivată implicit; nu este afișată când suplimentul provine din Add-on Store). Versiunile preliminare sunt versiuni de test publicate pe GitHub înaintea celei oficiale. Sunt mai puțin testate și pot avea mai multe erori decât versiunile stabile.
 
 ## Aplicația nouă
 
@@ -46,7 +56,7 @@ Aceste taste funcționează doar în Discord. Pot fi schimbate în Gesturi de in
 
 ## Actualizări
 
-O dată pe zi, suplimentul verifică pe GitHub dacă există o versiune nouă și întreabă înainte de a o instala. Nu se face nicio verificare dacă a fost instalat din Magazinul de suplimente (Add-on Store).
+O dată pe zi, suplimentul verifică pe GitHub dacă există o versiune nouă și întreabă înainte de a o instala. Cu „Oferă și versiunile preliminare” bifat, oferă și versiuni de test și spune acest lucru în întrebarea sa. Versiunile preliminare sunt mai puțin testate și pot avea mai multe erori decât versiunile stabile. Nu se face nicio verificare dacă a fost instalat din Magazinul de suplimente (Add-on Store): îl actualizează magazinul.
 
 ## Raportarea unei probleme
 

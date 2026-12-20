@@ -2,6 +2,15 @@
 
 Makes both Discord desktop apps usable with NVDA: the new app (Phoenix) and the older one. Works in every Discord language. Requires NVDA 2025.1 or later.
 
+## Two ways to use Discord
+
+Press NVDA+alt+n in Discord to switch between the two, at any time; NVDA says which one is on. The choice is kept after NVDA restarts.
+
+- The add-on's way (on by default): browse mode, as on a web page, with all the improvements below.
+- Discord's own way: no page from the add-on. You move with Discord's own keys (Tab, arrows, F6), and all of Discord's shortcuts reach it, such as Q, R or E on a message.
+
+The same choice is in NVDA's settings, Discord App Access category: "Use browse mode in Discord".
+
 ## Keys
 
 These keys work only in Discord. They can be changed in NVDA's Input gestures, category Discord.
@@ -17,14 +26,15 @@ These keys work only in Discord. They can be changed in NVDA's Input gestures, c
 - Ctrl+6: open the 6th server, on keyboards where this key gives "-" (French AZERTY).
 - NVDA+alt+m: back to the last menu option (older app).
 - NVDA+alt+r: save a report about the current element.
-- NVDA+alt+n: turn browse mode on or off in Discord.
+- NVDA+alt+n: switch between the add-on's way and Discord's own way (browse mode on or off).
 
 ## Settings
 
-In NVDA's settings, the Discord App Access category has two options:
+In NVDA's settings, the Discord App Access category has three options:
 
 - Use browse mode in Discord (on by default). When it is off, the add-on makes no page: you use Discord's own keyboard access (Tab, arrows, F6), and all of Discord's keys reach it, such as Q, R or E on a message. NVDA+alt+n does the same.
 - Check for updates on GitHub once a day (not shown when the add-on comes from the Add-on Store).
+- Also offer pre-release versions (off by default; not shown when the add-on comes from the Add-on Store). Pre-releases are test versions published on GitHub before the official one. They are less tested and may have more bugs than stable versions.
 
 ## New app
 
@@ -46,7 +56,7 @@ In NVDA's settings, the Discord App Access category has two options:
 
 ## Updates
 
-Once a day, the add-on checks GitHub for a new version and asks before installing it. There is no check when it was installed from the Add-on Store.
+Once a day, the add-on checks GitHub for a new version and asks before installing it. With "Also offer pre-release versions" checked, it offers test versions too, and says so in its question. Pre-releases are less tested and may have more bugs than stable versions. There is no check when it was installed from the Add-on Store: the Store updates it.
 
 ## Reporting a problem
 

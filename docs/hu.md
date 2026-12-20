@@ -2,6 +2,15 @@
 
 A Discord mindkét asztali alkalmazását használhatóvá teszi NVDA-val: az újat (Phoenix) és a régebbit. A Discord minden nyelvén működik. NVDA 2025.1 vagy újabb szükséges hozzá.
 
+## A Discord használatának két módja
+
+A Discordban az NVDA+alt+n billentyűvel bármikor válthat a kettő között; az NVDA bemondja, melyik van bekapcsolva. A választás az NVDA újraindítása után is megmarad.
+
+- A kiegészítő módja (alapértelmezés szerint be van kapcsolva): böngészési mód, mint egy weboldalon, az alább leírt összes fejlesztéssel.
+- A Discord saját módja: a kiegészítő nem hoz létre oldalt. A Discord saját billentyűivel mozog (Tab, nyílbillentyűk, F6), és a Discord összes billentyűje eljut hozzá, például a Q, R vagy E egy üzenetnél.
+
+Ugyanez a választás az NVDA beállításaiban, a Discord App Access kategóriában is megvan: „Böngésző mód használata a Discordban”.
+
 ## Billentyűk
 
 Ezek a billentyűk csak a Discordban működnek. Az NVDA Input gestures párbeszédablakában, a Discord kategóriában módosíthatók.
@@ -17,14 +26,15 @@ Ezek a billentyűk csak a Discordban működnek. Az NVDA Input gestures párbesz
 - Ctrl+6: megnyitja a 6. szervert azokon a billentyűzeteken, ahol ez a billentyű "-" jelet ad (francia AZERTY).
 - NVDA+alt+m: vissza az utolsó menüponthoz (régebbi alkalmazás).
 - NVDA+alt+r: jelentés mentése az aktuális elemről.
-- NVDA+alt+n: a böngészési mód be- vagy kikapcsolása a Discordban.
+- NVDA+alt+n: váltás a kiegészítő módja és a Discord saját módja között (böngészési mód be- vagy kikapcsolva).
 
 ## Beállítások
 
-Az NVDA beállításaiban a Discord App Access kategóriának két beállítása van:
+Az NVDA beállításaiban a Discord App Access kategóriának három beállítása van:
 
 - Böngésző mód használata a Discordban (alapértelmezés szerint be van kapcsolva). Kikapcsolt állapotban a kiegészítő nem hoz létre oldalt: a Discord saját billentyűzetes elérését használja (Tab, nyílbillentyűk, F6), és a Discord összes billentyűje eljut hozzá, például a Q, R vagy E egy üzenetnél. Az NVDA+alt+n ugyanezt teszi.
 - Frissítések keresése a GitHubon naponta egyszer (nem jelenik meg, ha a kiegészítő a Kiegészítőboltból származik).
+- Előzetes verziók felajánlása is (alapértelmezés szerint ki van kapcsolva; nem jelenik meg, ha a kiegészítő a Kiegészítőboltból származik). Az előzetes verziók tesztverziók, amelyeket a GitHubon tesznek közzé a hivatalos verzió előtt. Kevésbé teszteltek, és több hibát tartalmazhatnak, mint a stabil verziók.
 
 ## Új alkalmazás
 
@@ -46,7 +56,7 @@ Az NVDA beállításaiban a Discord App Access kategóriának két beállítása
 
 ## Frissítések
 
-Naponta egyszer a bővítmény megnézi a GitHubon, van-e új verzió, és telepítés előtt rákérdez. Ha az Add-on Store-ból telepítették, nincs ellenőrzés.
+Naponta egyszer a bővítmény megnézi a GitHubon, van-e új verzió, és telepítés előtt rákérdez. Ha az „Előzetes verziók felajánlása is” be van jelölve, tesztverziókat is felajánl, és ezt a kérdésében meg is mondja. Az előzetes verziók kevésbé teszteltek, és több hibát tartalmazhatnak, mint a stabil verziók. Ha az Add-on Store-ból telepítették, nincs ellenőrzés: a Store frissíti.
 
 ## Hiba jelentése
 

@@ -2,6 +2,15 @@
 
 Maakt beide Discord-bureaubladapps bruikbaar met NVDA: de nieuwe app (Phoenix) en de oudere. Werkt in elke Discord-taal. Vereist NVDA 2025.1 of nieuwer.
 
+## Twee manieren om Discord te gebruiken
+
+Druk in Discord op NVDA+alt+n om op elk moment tussen de twee te wisselen; NVDA zegt welke aan staat. De keuze blijft bewaard na een herstart van NVDA.
+
+- De manier van de add-on (standaard ingeschakeld): bladermodus, zoals op een webpagina, met alle verbeteringen hieronder.
+- De eigen manier van Discord: de add-on maakt geen pagina. U beweegt met de eigen toetsen van Discord (Tab, pijltoetsen, F6) en alle toetsen van Discord komen bij Discord aan, zoals Q, R of E op een bericht.
+
+Dezelfde keuze staat in de NVDA-instellingen, categorie Discord App Access: “Bladermodus gebruiken in Discord”.
+
 ## Toetsen
 
 Deze toetsen werken alleen in Discord. Ze kunnen worden gewijzigd in de Invoerhandelingen van NVDA, categorie Discord.
@@ -17,14 +26,15 @@ Deze toetsen werken alleen in Discord. Ze kunnen worden gewijzigd in de Invoerha
 - Ctrl+6: open de 6e server, op toetsenborden waarop deze toets "-" geeft (Frans AZERTY).
 - NVDA+alt+m: terug naar de laatste menuoptie (oudere app).
 - NVDA+alt+r: sla een rapport over het huidige element op.
-- NVDA+alt+n: de bladermodus in Discord in- of uitschakelen.
+- NVDA+alt+n: wisselen tussen de manier van de add-on en de eigen manier van Discord (bladermodus aan of uit).
 
 ## Instellingen
 
-In de NVDA-instellingen heeft de categorie Discord App Access twee opties:
+In de NVDA-instellingen heeft de categorie Discord App Access drie opties:
 
 - Bladermodus gebruiken in Discord (standaard ingeschakeld). Als deze is uitgeschakeld, maakt de add-on geen pagina: u gebruikt de eigen toetsenbordtoegang van Discord (Tab, pijltoetsen, F6) en alle toetsen van Discord komen bij Discord aan, zoals Q, R of E op een bericht. NVDA+alt+n doet hetzelfde.
 - Eén keer per dag op GitHub controleren op updates (niet zichtbaar als de add-on uit de Add-on Store komt).
+- Ook pre-releaseversies aanbieden (standaard uitgeschakeld; niet zichtbaar als de add-on uit de Add-on Store komt). Pre-releaseversies zijn testversies die vóór de officiële versie op GitHub worden gepubliceerd. Ze zijn minder getest en kunnen meer bugs bevatten dan stabiele versies.
 
 ## Nieuwe app
 
@@ -46,7 +56,7 @@ In de NVDA-instellingen heeft de categorie Discord App Access twee opties:
 
 ## Updates
 
-Eén keer per dag controleert de add-on op GitHub of er een nieuwe versie is en vraagt toestemming voordat die wordt geïnstalleerd. Er is geen controle als de add-on via de Add-on Store is geïnstalleerd.
+Eén keer per dag controleert de add-on op GitHub of er een nieuwe versie is en vraagt toestemming voordat die wordt geïnstalleerd. Als “Ook pre-releaseversies aanbieden” is aangevinkt, biedt de add-on ook testversies aan en zegt dat in de vraag. Pre-releaseversies zijn minder getest en kunnen meer bugs bevatten dan stabiele versies. Er is geen controle als de add-on via de Add-on Store is geïnstalleerd: de Store werkt hem bij.
 
 ## Een probleem melden
 

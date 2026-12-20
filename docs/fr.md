@@ -2,6 +2,15 @@
 
 Rend les deux applications Discord pour ordinateur utilisables avec NVDA : la nouvelle (Phoenix) et l'ancienne. Fonctionne dans toutes les langues de Discord. Demande NVDA 2025.1 ou plus récent.
 
+## Deux façons d'utiliser Discord
+
+Dans Discord, NVDA+alt+n passe de l'une à l'autre, à tout moment ; NVDA dit laquelle est active. Le choix est gardé quand NVDA redémarre.
+
+- La façon de l'extension (par défaut) : le mode navigation, comme sur une page web, avec toutes les améliorations décrites plus bas.
+- La façon propre à Discord : l'extension ne fait aucune page. On se déplace avec les touches de Discord (Tab, flèches, F6), et tous les raccourcis de Discord lui arrivent, comme Q, R ou E sur un message.
+
+Le même choix se trouve dans les paramètres de NVDA, catégorie Discord App Access : « Utiliser le mode navigation dans Discord ».
+
 ## Touches
 
 Ces touches ne marchent que dans Discord. Elles se changent dans les Gestes de commandes de NVDA, catégorie Discord.
@@ -17,14 +26,15 @@ Ces touches ne marchent que dans Discord. Elles se changent dans les Gestes de c
 - Ctrl+6 : ouvrir le 6e serveur, sur les claviers où cette touche donne « - » (AZERTY).
 - NVDA+alt+m : revenir à la dernière option du menu (ancienne application).
 - NVDA+alt+r : enregistrer un rapport sur l'élément où l'on est.
-- NVDA+alt+n : activer ou désactiver le mode navigation dans Discord.
+- NVDA+alt+n : passer de la façon de l'extension à celle de Discord, et inversement (mode navigation activé ou désactivé).
 
 ## Paramètres
 
-Dans les paramètres de NVDA, la catégorie Discord App Access a deux options :
+Dans les paramètres de NVDA, la catégorie Discord App Access a trois options :
 
 - Utiliser le mode navigation dans Discord (activé par défaut). Désactivé, l'extension ne fait aucune page : on se sert de l'accessibilité propre à Discord (Tab, flèches, F6), et toutes les touches de Discord lui arrivent, comme Q, R ou E sur un message. NVDA+alt+n fait la même chose.
 - Chercher une mise à jour sur GitHub une fois par jour (absente quand l'extension vient de l'Add-on Store).
+- Proposer aussi les préversions (désactivée par défaut ; absente quand l'extension vient de l'Add-on Store). Les préversions sont des versions d'essai publiées sur GitHub avant la version officielle. Elles sont moins testées et peuvent avoir plus de bugs que les versions stables.
 
 ## Nouvelle application
 
@@ -46,7 +56,7 @@ Dans les paramètres de NVDA, la catégorie Discord App Access a deux options :
 
 ## Mises à jour
 
-Une fois par jour, l'extension cherche une nouvelle version sur GitHub et demande avant de l'installer. Aucune recherche si elle a été installée par l'Add-on Store.
+Une fois par jour, l'extension cherche une nouvelle version sur GitHub et demande avant de l'installer. Avec « Proposer aussi les préversions » coché, elle propose aussi les versions d'essai, et le dit dans sa question. Les préversions sont moins testées et peuvent avoir plus de bugs que les versions stables. Aucune recherche si elle a été installée par l'Add-on Store : c'est le Store qui la met à jour.
 
 ## Signaler un problème
 

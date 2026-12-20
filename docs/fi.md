@@ -2,6 +2,15 @@
 
 Tekee molemmat Discordin työpöytäsovellukset käyttökelpoisiksi NVDA:lla: uuden sovelluksen (Phoenix) ja vanhemman. Toimii kaikilla Discordin kielillä. Vaatii NVDA 2025.1:n tai uudemman.
 
+## Kaksi tapaa käyttää Discordia
+
+NVDA+alt+n Discordissa vaihtaa tavasta toiseen milloin tahansa; NVDA kertoo, kumpi on käytössä. Valinta säilyy NVDA:n uudelleenkäynnistyksen jälkeen.
+
+- Lisäosan tapa (oletuksena päällä): selaustila kuten verkkosivulla, kaikkine alla kuvattuine parannuksineen.
+- Discordin oma tapa: lisäosa ei luo sivua. Liikut Discordin omilla näppäimillä (Tab, nuolet, F6), ja kaikki Discordin näppäimet välittyvät sille, kuten Q, R tai E viestin kohdalla.
+
+Sama valinta on NVDA:n asetuksissa, Discord App Access -luokassa: ”Käytä selaustilaa Discordissa”.
+
 ## Näppäimet
 
 Nämä näppäimet toimivat vain Discordissa. Niitä voi muuttaa NVDA:n Näppäinkomennot-valintaikkunassa, luokassa Discord.
@@ -17,14 +26,15 @@ Nämä näppäimet toimivat vain Discordissa. Niitä voi muuttaa NVDA:n Näppäi
 - Ctrl+6: avaa 6. palvelimen näppäimistöillä, joilla tämä näppäin antaa "-" (ranskalainen AZERTY).
 - NVDA+alt+m: takaisin viimeiseen valikon vaihtoehtoon (vanhempi sovellus).
 - NVDA+alt+r: tallentaa raportin nykyisestä kohteesta.
-- NVDA+alt+n: ottaa selaustilan käyttöön tai pois käytöstä Discordissa.
+- NVDA+alt+n: vaihtaa lisäosan tavan ja Discordin oman tavan välillä (selaustila päällä tai pois).
 
 ## Asetukset
 
-NVDA:n asetuksissa Discord App Access -luokassa on kaksi vaihtoehtoa:
+NVDA:n asetuksissa Discord App Access -luokassa on kolme vaihtoehtoa:
 
 - Käytä selaustilaa Discordissa (oletuksena päällä). Kun se on pois päältä, lisäosa ei luo sivua: käytät Discordin omaa näppäimistökäyttöä (Tab, nuolet, F6), ja kaikki Discordin näppäimet välittyvät sille, kuten Q, R tai E viestin kohdalla. NVDA+alt+n tekee saman.
 - Tarkista päivitykset GitHubista kerran päivässä (ei näy, kun lisäosa on peräisin Lisäosakaupasta).
+- Tarjoa myös esiversioita (oletuksena pois päältä; ei näy, kun lisäosa on peräisin Lisäosakaupasta). Esiversiot ovat testiversioita, jotka julkaistaan GitHubissa ennen virallista versiota. Ne on testattu vähemmän ja niissä voi olla enemmän virheitä kuin vakaissa versioissa.
 
 ## Uusi sovellus
 
@@ -46,7 +56,7 @@ NVDA:n asetuksissa Discord App Access -luokassa on kaksi vaihtoehtoa:
 
 ## Päivitykset
 
-Kerran päivässä lisäosa tarkistaa GitHubista uuden version ja kysyy ennen asennusta. Tarkistusta ei tehdä, jos se on asennettu Lisäosakaupasta.
+Kerran päivässä lisäosa tarkistaa GitHubista uuden version ja kysyy ennen asennusta. Kun ”Tarjoa myös esiversioita” on valittuna, se tarjoaa myös testiversioita ja kertoo sen kysymyksessään. Esiversiot on testattu vähemmän ja niissä voi olla enemmän virheitä kuin vakaissa versioissa. Tarkistusta ei tehdä, jos se on asennettu Lisäosakaupasta: Kauppa päivittää sen.
 
 ## Ongelmasta ilmoittaminen
 
