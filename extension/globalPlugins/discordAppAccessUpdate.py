@@ -27,6 +27,8 @@ addonHandler.initTranslation()
 
 DEPOT = "Naxedim/DiscordAppAccess"
 API = "https://api.github.com/repos/%s/releases/latest" % DEPOT
+# Toutes les publications, préversions comprises (les plus récentes d'abord) : seulement si l'option est cochée.
+API_TOUTES = "https://api.github.com/repos/%s/releases?per_page=30" % DEPOT
 # Seules les adresses de téléchargement de GitHub sont acceptées.
 PREFIXES_SURS = ("https://github.com/%s/releases/download/" % DEPOT,)
 # Après le démarrage de NVDA : 5 s (20 s semblaient trop longues au joueur).
@@ -47,6 +49,8 @@ FICHIER_ETAT = "discordAppAccess-update.json"
 config.conf.spec.setdefault(SECTION, {})
 config.conf.spec[SECTION].setdefault("autoCheck", "boolean(default=True)")
 config.conf.spec[SECTION].setdefault("browseMode", "boolean(default=True)")
+# Proposer aussi les préversions GitHub (demande du joueur, 20/12) ; décochée par défaut.
+config.conf.spec[SECTION].setdefault("preReleases", "boolean(default=False)")
 
 # Réponses de la boîte de mise à jour.
 INSTALLER, DEMAIN, SEPT_JOURS = "installer", "demain", "septJours"
@@ -108,6 +112,23 @@ def fichierDeLaVersion(publication):
 		if adresse.endswith(".nvda-addon") and adresse.startswith(PREFIXES_SURS):
 			return adresse
 	return None
+
+
+def meilleurePublication(publications, avecPreversions):
+	"""La publication au plus grand numéro parmi celles qui ont un fichier sûr ; les préversions seulement si
+	avecPreversions. Les brouillons sont toujours écartés. None s'il n'y en a aucune."""
+	meilleure, sonNumero = None, None
+	for publication in publications if isinstance(publications, list) else []:
+		if not isinstance(publication, dict) or publication.get("draft"):
+			continue
+		if publication.get("prerelease") and not avecPreversions:
+			continue
+		numero = versionEnNombres(publication.get("tag_name"))
+		if numero is None or fichierDeLaVersion(publication) is None:
+			continue
+		if sonNumero is None or numero > sonNumero:
+			meilleure, sonNumero = publication, numero
+	return meilleure
 
 
 def empreinteDuFichier(publication, adresse):
@@ -335,12 +356,20 @@ def panneauDesReglages(parStore):
 					# Translators: checkbox in the Discord App Access settings panel.
 					self, label=_("Check for &updates on GitHub once a day")))
 				self.caseMiseAJour.SetValue(config.conf[SECTION]["autoCheck"])
+				self.casePreversions = aide.addItem(wx.CheckBox(
+					# Translators: checkbox in the Discord App Access settings panel (GitHub test versions).
+					self, label=_("Also offer &pre-release versions (test versions)")))
+				self.casePreversions.SetValue(config.conf[SECTION]["preReleases"])
+
+		casePreversions = None
 
 		def onSave(self):
 			avant = config.conf[SECTION]["browseMode"]
 			config.conf[SECTION]["browseMode"] = self.caseNavigation.IsChecked()
 			if self.caseMiseAJour is not None:
 				config.conf[SECTION]["autoCheck"] = self.caseMiseAJour.IsChecked()
+			if self.casePreversions is not None:
+				config.conf[SECTION]["preReleases"] = self.casePreversions.IsChecked()
 			if avant != config.conf[SECTION]["browseMode"]:
 				try:
 					import importlib
@@ -442,15 +471,20 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 
 	def _chercher(self, extension, demande):
 		try:
-			publication = json.loads(_lireAdresse(API).decode("utf-8"))
+			if config.conf[SECTION]["preReleases"]:
+				publication = meilleurePublication(json.loads(_lireAdresse(API_TOUTES).decode("utf-8")), True) or {}
+			else:
+				publication = json.loads(_lireAdresse(API).decode("utf-8"))
 			version = publication.get("tag_name") or ""
+			preversion = bool(publication.get("prerelease"))
 			adresse = fichierDeLaVersion(publication)
 			self._empreintes[adresse] = empreinteDuFichier(publication, adresse)
 			locale = extension.version
 			self._noter("lastCheck", time.time())
 			if adresse and plusRecente(version, locale):
-				log.info("discordAppAccess : version %s disponible (installée : %s)" % (version, locale))
-				core.callLater(0, self._proposer, version, locale, adresse)
+				log.info("discordAppAccess : version %s disponible (installée : %s, préversion : %s)" % (
+					version, locale, preversion))
+				core.callLater(0, self._proposer, version, locale, adresse, preversion)
 			else:
 				log.info("discordAppAccess : à jour (%s, dernière publiée : %s)" % (locale, version))
 				if demande:
@@ -464,14 +498,22 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 		finally:
 			self._enCours = False
 
-	def _proposer(self, version, locale, adresse):
+	def _proposer(self, version, locale, adresse, preversion=False):
 		if self._boite is not None or self._termine:
 			return
-		# Translators: asks to install a new version. {new} and {old} are version numbers.
-		question = _(
-			"Discord App Access version {new} is available (installed: {old}).\n"
-			"Download and install it now?"
-		).format(new=version, old=locale)
+		if preversion:
+			# Translators: asks to install a new test version. {new} and {old} are version numbers.
+			question = _(
+				"Discord App Access pre-release {new} is available (installed: {old}).\n"
+				"Pre-releases are less tested and may have more bugs than stable versions.\n"
+				"Download and install it now?"
+			).format(new=version, old=locale)
+		else:
+			# Translators: asks to install a new version. {new} and {old} are version numbers.
+			question = _(
+				"Discord App Access version {new} is available (installed: {old}).\n"
+				"Download and install it now?"
+			).format(new=version, old=locale)
 		# Translators: title of the update dialog.
 		titre = _("Discord App Access update")
 		auChoix = lambda reponse: self._repondre(reponse, version, adresse)  # noqa: E731

@@ -287,6 +287,19 @@ class Essais(unittest.TestCase):
 		self.assertEqual(maj.fichierDeLaVersion({"assets": [{"browser_download_url": autre}, {"browser_download_url": bon}]}), bon)
 		self.assertIsNone(maj.fichierDeLaVersion({"assets": [{"browser_download_url": autre}]}))
 
+	def test_preversions_seulement_si_demandees(self):
+		def publication(tag, preversion=False, brouillon=False, fichier=True):
+			adresse = "https://github.com/Naxedim/DiscordAppAccess/releases/download/%s/discordAppAccess.nvda-addon" % tag
+			return {"tag_name": tag, "prerelease": preversion, "draft": brouillon,
+				"assets": [{"browser_download_url": adresse}] if fichier else []}
+		# Ordre de GitHub : les plus récentes d'abord, mais un numéro plus grand peut venir plus loin.
+		liste = [publication("v1.4.0", brouillon=True), publication("v1.3.8", fichier=False),
+			publication("v1.3.7", preversion=True), publication("v1.3.1"), publication("v1.3.10", preversion=True)]
+		self.assertEqual(maj.meilleurePublication(liste, True)["tag_name"], "v1.3.10")
+		self.assertEqual(maj.meilleurePublication(liste, False)["tag_name"], "v1.3.1")
+		self.assertIsNone(maj.meilleurePublication({"message": "Not Found"}, True))
+		self.assertIsNone(maj.meilleurePublication([], True))
+
 	def test_empreinte_du_fichier_verifiee(self):
 		import hashlib
 		bon = "https://github.com/Naxedim/DiscordAppAccess/releases/download/v1.1.0/discordAppAccess-1.1.0.nvda-addon"
@@ -542,7 +555,7 @@ class EssaisModeNavigation(unittest.TestCase):
 			ancien.DocumentDiscord._get_treeInterceptorClass(object())
 
 	def test_reglage_declare_sans_effacer_la_mise_a_jour(self):
-		self.assertEqual(set(self.avant.spec["discordAppAccess"]), {"autoCheck", "browseMode"})
+		self.assertEqual(set(self.avant.spec["discordAppAccess"]), {"autoCheck", "browseMode", "preReleases"})
 
 
 if __name__ == "__main__":

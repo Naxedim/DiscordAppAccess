@@ -148,6 +148,12 @@ msgstr "Discord में ब्राउज़ मोड का उपयोग
 msgid "Check for &updates on GitHub once a day"
 msgstr "दिन में एक बार GitHub पर अपडेट जाँचें(&U)"
 
+msgid "Discord App Access pre-release {new} is available (installed: {old}).\nPre-releases are less tested and may have more bugs than stable versions.\nDownload and install it now?"
+msgstr "Discord App Access का प्री-रिलीज़ संस्करण {new} उपलब्ध है (स्थापित: {old})।\nप्री-रिलीज़ संस्करणों का परीक्षण कम हुआ होता है और उनमें स्थिर संस्करणों से अधिक बग हो सकते हैं।\nक्या अभी डाउनलोड करके स्थापित करें?"
+
+msgid "Also offer &pre-release versions (test versions)"
+msgstr "प्री-रिलीज़ संस्करण (परीक्षण संस्करण) भी प्रस्तावित करें(&P)"
+
 msgid "&Install now"
 msgstr "अभी स्थापित करें(&I)"
 

@@ -148,6 +148,12 @@ msgstr "Dùng chế độ &duyệt trong Discord"
 msgid "Check for &updates on GitHub once a day"
 msgstr "Kiểm tra &cập nhật trên GitHub mỗi ngày một lần"
 
+msgid "Discord App Access pre-release {new} is available (installed: {old}).\nPre-releases are less tested and may have more bugs than stable versions.\nDownload and install it now?"
+msgstr "Đã có bản phát hành trước {new} của Discord App Access (đã cài: {old}).\nBản phát hành trước ít được kiểm thử hơn và có thể có nhiều lỗi hơn bản ổn định.\nTải xuống và cài đặt ngay?"
+
+msgid "Also offer &pre-release versions (test versions)"
+msgstr "Đề xuất cả &bản phát hành trước (bản thử nghiệm)"
+
 msgid "&Install now"
 msgstr "&Cài đặt ngay"
 

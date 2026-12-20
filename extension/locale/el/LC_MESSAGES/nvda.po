@@ -148,6 +148,12 @@ msgstr "Χρήση &λειτουργίας περιήγησης στο Discord"
 msgid "Check for &updates on GitHub once a day"
 msgstr "Έλεγχος για &ενημερώσεις στο GitHub μία φορά την ημέρα"
 
+msgid "Discord App Access pre-release {new} is available (installed: {old}).\nPre-releases are less tested and may have more bugs than stable versions.\nDownload and install it now?"
+msgstr "Η προ-έκδοση {new} του Discord App Access είναι διαθέσιμη (εγκατεστημένη: {old}).\nΟι προ-εκδόσεις έχουν δοκιμαστεί λιγότερο και μπορεί να έχουν περισσότερα σφάλματα από τις σταθερές εκδόσεις.\nΛήψη και εγκατάσταση τώρα;"
+
+msgid "Also offer &pre-release versions (test versions)"
+msgstr "Προσφορά και &προ-εκδόσεων (δοκιμαστικές εκδόσεις)"
+
 msgid "&Install now"
 msgstr "&Εγκατάσταση τώρα"
 

@@ -148,6 +148,12 @@ msgstr "Discord'da &tarama kipini kullan"
 msgid "Check for &updates on GitHub once a day"
 msgstr "Günde bir kez GitHub'da &güncellemeleri denetle"
 
+msgid "Discord App Access pre-release {new} is available (installed: {old}).\nPre-releases are less tested and may have more bugs than stable versions.\nDownload and install it now?"
+msgstr "Discord App Access {new} ön sürümü mevcut (yüklü: {old}).\nÖn sürümler daha az test edilmiştir ve kararlı sürümlerden daha fazla hata içerebilir.\nŞimdi indirilip yüklensin mi?"
+
+msgid "Also offer &pre-release versions (test versions)"
+msgstr "Ön &sürümleri de sun (deneme sürümleri)"
+
 msgid "&Install now"
 msgstr "Şimdi y&ükle"
 

@@ -148,6 +148,12 @@ msgstr "Używaj trybu &przeglądania w aplikacji Discord"
 msgid "Check for &updates on GitHub once a day"
 msgstr "Raz dziennie sprawdzaj &aktualizacje na GitHub"
 
+msgid "Discord App Access pre-release {new} is available (installed: {old}).\nPre-releases are less tested and may have more bugs than stable versions.\nDownload and install it now?"
+msgstr "Dostępna jest wersja wstępna {new} Discord App Access (zainstalowana: {old}).\nWersje wstępne są mniej przetestowane i mogą mieć więcej błędów niż wersje stabilne.\nPobrać i zainstalować teraz?"
+
+msgid "Also offer &pre-release versions (test versions)"
+msgstr "Oferuj także &wersje wstępne (wersje testowe)"
+
 msgid "&Install now"
 msgstr "&Zainstaluj teraz"
 

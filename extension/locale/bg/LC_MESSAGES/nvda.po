@@ -148,6 +148,12 @@ msgstr "Използване на &режима на преглед в Discord"
 msgid "Check for &updates on GitHub once a day"
 msgstr "Проверка за &актуализации в GitHub веднъж дневно"
 
+msgid "Discord App Access pre-release {new} is available (installed: {old}).\nPre-releases are less tested and may have more bugs than stable versions.\nDownload and install it now?"
+msgstr "Налична е предварителна версия {new} на Discord App Access (инсталирана: {old}).\nПредварителните версии са по-малко тествани и може да имат повече грешки от стабилните.\nДа се изтегли и инсталира ли сега?"
+
+msgid "Also offer &pre-release versions (test versions)"
+msgstr "Предлагане и на &предварителни версии (тестови версии)"
+
 msgid "&Install now"
 msgstr "&Инсталиране сега"
 

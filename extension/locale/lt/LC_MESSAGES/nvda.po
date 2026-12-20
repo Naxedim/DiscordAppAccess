@@ -148,6 +148,12 @@ msgstr "Naudoti &naršymo režimą Discord programoje"
 msgid "Check for &updates on GitHub once a day"
 msgstr "Kartą per dieną &tikrinti naujinimus GitHub"
 
+msgid "Discord App Access pre-release {new} is available (installed: {old}).\nPre-releases are less tested and may have more bugs than stable versions.\nDownload and install it now?"
+msgstr "Yra Discord App Access išankstinė {new} versija (įdiegta: {old}).\nIšankstinės versijos yra mažiau išbandytos ir gali turėti daugiau klaidų nei stabilios versijos.\nAtsisiųsti ir įdiegti dabar?"
+
+msgid "Also offer &pre-release versions (test versions)"
+msgstr "Siūlyti ir &išankstines versijas (bandomąsias versijas)"
+
 msgid "&Install now"
 msgstr "Į&diegti dabar"
 

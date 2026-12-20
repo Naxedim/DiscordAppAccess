@@ -148,6 +148,12 @@ msgstr "Discord でブラウズモードを使う(&B)"
 msgid "Check for &updates on GitHub once a day"
 msgstr "1 日に 1 回 GitHub でアップデートを確認する(&U)"
 
+msgid "Discord App Access pre-release {new} is available (installed: {old}).\nPre-releases are less tested and may have more bugs than stable versions.\nDownload and install it now?"
+msgstr "Discord App Access のプレリリース版 {new} が利用可能です (インストール済み: {old})。\nプレリリース版は十分にテストされておらず、安定版よりも不具合が多い可能性があります。\n今すぐダウンロードしてインストールしますか?"
+
+msgid "Also offer &pre-release versions (test versions)"
+msgstr "プレリリース版 (テスト版) も提案する(&P)"
+
 msgid "&Install now"
 msgstr "今すぐインストール(&I)"
 

@@ -148,6 +148,12 @@ msgstr "Koristi &način pregledavanja u aplikaciji Discord"
 msgid "Check for &updates on GitHub once a day"
 msgstr "Jednom dnevno provjeri &ažuriranja na GitHubu"
 
+msgid "Discord App Access pre-release {new} is available (installed: {old}).\nPre-releases are less tested and may have more bugs than stable versions.\nDownload and install it now?"
+msgstr "Dostupna je probna verzija {new} dodatka Discord App Access (instalirana: {old}).\nProbne verzije manje su testirane i mogu imati više grešaka od stabilnih verzija.\nPreuzeti i instalirati sada?"
+
+msgid "Also offer &pre-release versions (test versions)"
+msgstr "Nudi i &probne verzije (testne verzije)"
+
 msgid "&Install now"
 msgstr "&Instaliraj sada"
 

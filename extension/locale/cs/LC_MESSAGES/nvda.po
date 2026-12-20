@@ -148,6 +148,12 @@ msgstr "Používat &režim procházení v aplikaci Discord"
 msgid "Check for &updates on GitHub once a day"
 msgstr "Jednou denně hledat &aktualizace na GitHub"
 
+msgid "Discord App Access pre-release {new} is available (installed: {old}).\nPre-releases are less tested and may have more bugs than stable versions.\nDownload and install it now?"
+msgstr "Je k dispozici předběžná verze {new} Discord App Access (nainstalována: {old}).\nPředběžné verze jsou méně otestované a mohou mít více chyb než stabilní verze.\nStáhnout a nainstalovat nyní?"
+
+msgid "Also offer &pre-release versions (test versions)"
+msgstr "Nabízet také &předběžné verze (testovací verze)"
+
 msgid "&Install now"
 msgstr "&Instalovat nyní"
 

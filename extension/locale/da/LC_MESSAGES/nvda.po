@@ -148,6 +148,12 @@ msgstr "Brug &gennemsynstilstand i Discord"
 msgid "Check for &updates on GitHub once a day"
 msgstr "Søg efter &opdateringer på GitHub én gang om dagen"
 
+msgid "Discord App Access pre-release {new} is available (installed: {old}).\nPre-releases are less tested and may have more bugs than stable versions.\nDownload and install it now?"
+msgstr "Discord App Access prøveversion {new} er tilgængelig (installeret: {old}).\nPrøveversioner er mindre testede og kan have flere fejl end stabile versioner.\nHent og installer nu?"
+
+msgid "Also offer &pre-release versions (test versions)"
+msgstr "Tilbyd også &prøveversioner (testversioner)"
+
 msgid "&Install now"
 msgstr "&Installer nu"
 

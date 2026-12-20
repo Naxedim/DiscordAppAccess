@@ -148,6 +148,12 @@ msgstr "Käytä &selaustilaa Discordissa"
 msgid "Check for &updates on GitHub once a day"
 msgstr "Tarkista &päivitykset GitHubista kerran päivässä"
 
+msgid "Discord App Access pre-release {new} is available (installed: {old}).\nPre-releases are less tested and may have more bugs than stable versions.\nDownload and install it now?"
+msgstr "Discord App Access -esiversio {new} on saatavilla (asennettu: {old}).\nEsiversioita on testattu vähemmän, ja niissä voi olla enemmän virheitä kuin vakaissa versioissa.\nLadataanko ja asennetaanko se nyt?"
+
+msgid "Also offer &pre-release versions (test versions)"
+msgstr "Tarjoa myös &esiversiot (testiversiot)"
+
 msgid "&Install now"
 msgstr "&Asenna nyt"
 

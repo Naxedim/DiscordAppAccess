@@ -148,6 +148,12 @@ msgstr "在 Discord 中使用浏览模式(&B)"
 msgid "Check for &updates on GitHub once a day"
 msgstr "每天在 GitHub 上检查一次更新(&U)"
 
+msgid "Discord App Access pre-release {new} is available (installed: {old}).\nPre-releases are less tested and may have more bugs than stable versions.\nDownload and install it now?"
+msgstr "Discord App Access {new} 预发布版本可用（已安装：{old}）。\n预发布版本测试不够充分，可能比稳定版本有更多错误。\n现在下载并安装吗？"
+
+msgid "Also offer &pre-release versions (test versions)"
+msgstr "同时提供预发布版本（测试版）(&P)"
+
 msgid "&Install now"
 msgstr "立即安装(&I)"
 

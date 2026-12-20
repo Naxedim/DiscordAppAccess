@@ -148,6 +148,12 @@ msgstr "Använd &bläddringsläge i Discord"
 msgid "Check for &updates on GitHub once a day"
 msgstr "Sök efter &uppdateringar på GitHub en gång om dagen"
 
+msgid "Discord App Access pre-release {new} is available (installed: {old}).\nPre-releases are less tested and may have more bugs than stable versions.\nDownload and install it now?"
+msgstr "Discord App Access förhandsversion {new} finns (installerad: {old}).\nFörhandsversioner är mindre testade och kan ha fler fel än stabila versioner.\nLadda ner och installera nu?"
+
+msgid "Also offer &pre-release versions (test versions)"
+msgstr "Erbjud även &förhandsversioner (testversioner)"
+
 msgid "&Install now"
 msgstr "&Installera nu"
 
