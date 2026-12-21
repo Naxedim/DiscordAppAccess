@@ -12,7 +12,7 @@ import re
 import sys
 
 ICI = os.path.dirname(os.path.abspath(__file__))
-LOCALE = os.path.join(ICI, "extension", "locale")
+LOCALE = os.path.join(ICI, "addon", "locale")
 
 PHRASES = [
 	"Menu, press the arrow again",
@@ -2045,8 +2045,8 @@ def phrasesEtTextes(langue):
 
 
 def ecrireManifesteDeBase():
-	"""La description anglaise de extension/manifest.ini est celle de DESCRIPTIONS["en"]."""
-	chemin = os.path.join(ICI, "extension", "manifest.ini")
+	"""La description anglaise de addon/manifest.ini est celle de DESCRIPTIONS["en"]."""
+	chemin = os.path.join(ICI, "addon", "manifest.ini")
 	with open(chemin, encoding="utf-8") as f:
 		texte = f.read()
 	nouveau, n = re.subn(r'description = """.*?"""', lambda m: 'description = """%s"""' % DESCRIPTIONS["en"], texte, flags=re.S)
@@ -2095,7 +2095,7 @@ def ecrire():
 def phrasesDuCode():
 	"""Toutes les chaînes passées à _() dans les sources de l'extension."""
 	trouvees = set()
-	for racine, _dossiers, fichiers in os.walk(os.path.join(ICI, "extension")):
+	for racine, _dossiers, fichiers in os.walk(os.path.join(ICI, "addon")):
 		for nom in fichiers:
 			if nom.endswith(".py"):
 				with open(os.path.join(racine, nom), encoding="utf-8") as f:

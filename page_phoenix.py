@@ -24,7 +24,7 @@ Role = enum.Enum("Role", "BUTTON TOGGLEBUTTON SPLITBUTTON LINK EDITABLETEXT COMB
 State = enum.Enum("State", "FOCUSABLE READONLY UNAVAILABLE PROTECTED CHECKED PRESSED HALFCHECKED EXPANDED "
 	"COLLAPSED SELECTED ON")
 sys.modules.setdefault("controlTypes", types.SimpleNamespace(Role=Role, State=State))
-sys.path.insert(0, os.path.join(ICI, "extension", "appModules"))
+sys.path.insert(0, os.path.join(ICI, "addon", "appModules"))
 import _discordPhoenixPage as pagePhoenix  # noqa: E402
 import _discordPhoenixReperes as reperes  # noqa: E402
 import _discordPhoenixStructure as structure  # noqa: E402

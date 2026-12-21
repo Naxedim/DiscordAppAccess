@@ -11,7 +11,7 @@ import types
 import unittest
 
 ICI = os.path.dirname(os.path.abspath(__file__))
-EXTENSION = os.path.join(ICI, "extension")
+EXTENSION = os.path.join(ICI, "addon")
 sys.path.insert(0, ICI)
 # page_phoenix installe un faux controlTypes complet et charge la fabrique de page de l'extension.
 import page_phoenix  # noqa: E402

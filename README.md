@@ -128,13 +128,13 @@ Questions, ideas and feedback are welcome in the [discussions](https://github.co
 ## Documentation
 
 The user guide, in the 30 languages of Discord, opens from the Help button of NVDA's add-on manager. Its
-sources are `docs/LANGUAGE.md`; `python documentation.py` writes `extension/doc/LANGUAGE/readme.html`, and
+sources are `docs/LANGUAGE.md`; `python documentation.py` writes `addon/doc/LANGUAGE/readme.html`, and
 `python documentation.py --verifier` checks every language against the English guide (same structure, keys,
 links).
 
 ## Development
 
-Sources: `extension/appModules/`. Each file has one role; its first lines say what it does.
+Sources: `addon/appModules/`. Each file has one role; its first lines say what it does.
 
 - `discord.py`: the Discord module of NVDA; it hands each element to the part of its app.
 - `_discordCommun.py`: what both apps share (trace, report folder, messages posted to a window).
@@ -162,7 +162,7 @@ To add a feature, put it in the file of its role, or in a new file named after i
 - Tests: `python test_discord.py` (older app, module order, report) and `python test_phoenix.py` (new app).
 - Look at the page of the open new app without NVDA: `python page_phoenix.py` (reads the window with
   `arbre_phoenix.ps1`).
-- Translations: `traductions.py` writes `extension/locale` (`python traductions.py --verifier` checks them).
+- Translations: `traductions.py` writes `addon/locale` (`python traductions.py --verifier` checks them).
 - Build: the `.po` files are compiled into `.mo` files in the `.nvda-addon` package.
 
 License: GNU GPL v2 (see `LICENSE`).

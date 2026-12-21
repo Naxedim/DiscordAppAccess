@@ -29,7 +29,7 @@ sys.path.insert(0, os.path.join(ICI, "..", "boite a outils", "nvda"))
 import construire_extension  # noqa: E402
 
 # Les essais parlent français : _() lit la traduction française, comme NVDA le fera.
-FRANCAIS = construire_extension.lire_po(os.path.join(ICI, "extension", "locale", "fr", "LC_MESSAGES", "nvda.po"))
+FRANCAIS = construire_extension.lire_po(os.path.join(ICI, "addon", "locale", "fr", "LC_MESSAGES", "nvda.po"))
 
 
 def _initTranslation():
@@ -58,12 +58,12 @@ dits = []
 _module("ui", message=dits.append)
 _rien = lambda *a, **k: None
 _module("logHandler", log=types.SimpleNamespace(debug=_rien, debugWarning=_rien, info=_rien, warning=_rien, error=_rien))
-_module("appModules", __path__=[os.path.join(ICI, "extension", "appModules")])
+_module("appModules", __path__=[os.path.join(ICI, "addon", "appModules")])
 _module("NVDAObjects", NVDAObject=_Base)
 _module("scriptHandler", script=lambda **kw: (lambda f: f))
 
 def _charger(nom, *chemin):
-	spec = importlib.util.spec_from_file_location(nom, os.path.join(ICI, "extension", *chemin))
+	spec = importlib.util.spec_from_file_location(nom, os.path.join(ICI, "addon", *chemin))
 	module = importlib.util.module_from_spec(spec)
 	spec.loader.exec_module(module)
 	return module
@@ -356,7 +356,7 @@ class Essais(unittest.TestCase):
 		self.assertEqual(maj.lireEtat(chemin)["lastCheck"], 0.0)
 
 	def test_jamais_de_boite_native_de_windows(self):
-		with open(os.path.join(ICI, "extension", "globalPlugins", "discordAppAccessUpdate.py"), encoding="utf-8") as f:
+		with open(os.path.join(ICI, "addon", "globalPlugins", "discordAppAccessUpdate.py"), encoding="utf-8") as f:
 			source = f.read()
 		# La MessageDialog de NVDA (gui.message) est permise : c'est une fenêtre wx, montrée sans ShowModal.
 		for interdit in ("wx.MessageDialog(", "MessageBox(", "messageBox(", "ShowModal(", "SetYesNoCancelLabels("):
@@ -431,7 +431,7 @@ class Essais(unittest.TestCase):
 
 	def test_heritage_du_module_de_l_autre_extension(self):
 		dossier = tempfile.mkdtemp(prefix="essai-autre-")
-		nous = os.path.join(ICI, "extension", "appModules")
+		nous = os.path.join(ICI, "addon", "appModules")
 		with open(os.path.join(dossier, "discord.py"), "w", encoding="utf-8") as f:
 			f.write("import appModuleHandler\n"
 				"class AppModule(appModuleHandler.AppModule):\n"

@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
-"""Guide de l'extension dans les 30 langues de Discord : docs/LANGUE.md -> extension/doc/LANGUE/readme.html.
+"""Guide de l'extension dans les 30 langues de Discord : docs/LANGUE.md -> addon/doc/LANGUE/readme.html.
 
-NVDA ouvre extension/doc/LANGUE/readme.html (docFileName du manifeste) depuis le bouton Aide du gestionnaire
+NVDA ouvre addon/doc/LANGUE/readme.html (docFileName du manifeste) depuis le bouton Aide du gestionnaire
 d'extensions et de l'Add-on Store, dans sa langue, sinon en anglais.
 
 Usage :
@@ -19,7 +19,7 @@ import sys
 
 ICI = os.path.dirname(os.path.abspath(__file__))
 SOURCES = os.path.join(ICI, "docs")
-SORTIE = os.path.join(ICI, "extension", "doc")
+SORTIE = os.path.join(ICI, "addon", "doc")
 NOM_DU_FICHIER = "readme.html"
 # Ce qui doit se retrouver tel quel dans chaque langue : touches NVDA, dossier des rapports, noms propres.
 REPERES = (
@@ -175,4 +175,4 @@ if __name__ == "__main__":
 		erreurs = verifier()
 		print("\n".join(erreurs) or "Guides complets : %d langues." % len(langues()))
 		sys.exit(1 if erreurs else 0)
-	print("Écrit : %d langues dans extension/doc." % len(ecrire()))
+	print("Écrit : %d langues dans addon/doc." % len(ecrire()))
