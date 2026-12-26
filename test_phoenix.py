@@ -2504,7 +2504,27 @@ class EntreeSurUnServeur(unittest.TestCase):
 		self.document._curseurPose(apres)
 		self.assertEqual(defiles, [-1])
 
-	def test_ctrl_fin_seulement_dans_les_messages_apres_etre_remonte(self):
+	def test_messages_recents_charges_apres_l_arrivee(self):
+		# Phoenix charge la suite en 1,0 à 1,3 s : le curseur était sur un message qui n'était plus le dernier.
+		def page(nombre):
+			return pagePhoenix.construirePage(Noeud(Role.WINDOW, "Discord", enfants=[Noeud(Role.LIST, "Messages", enfants=[
+				Noeud(Role.LISTITEM, "", enfants=[Noeud(Role.GROUPING, "Auteur , message %d , 12:0%d" % (n, n), rid=(n,),
+					focalisable=True, enfants=[_texte("message %d" % n)])]) for n in range(1, nombre + 1)])]))
+		suites, chargee = [], page(2)
+		self.document.isAlive = True
+		self.document._discordRepond = lambda: True
+		self.document._pasVersLesRecents = suites.append
+		self.document._relire = lambda *a: setattr(self.document, "_page", chargee)
+		self.document._remonte, self.document._derniereTouche = False, 5
+		self.document._confirmerRecents((2,), 5)
+		self.assertEqual(suites, [])
+		chargee = page(3)
+		self.document._confirmerRecents((2,), 4)
+		self.assertEqual(suites, [])
+		self.document._confirmerRecents((2,), 5)
+		self.assertEqual(suites, [None])
+
+	def test_ctrl_fin_dans_les_messages_toujours_le_dernier(self):
 		appels = []
 		messages = [Noeud(Role.LISTITEM, "", enfants=[Noeud(Role.GROUPING, "Auteur , message %d , 12:0%d" % (n, n),
 			focalisable=True, enfants=[_texte("message %d" % n)])]) for n in range(1, 4)]
@@ -2514,6 +2534,7 @@ class EntreeSurUnServeur(unittest.TestCase):
 		self.document._page = pagePhoenix.construirePage(racine)
 		self.document.allerAuxRecents = lambda: appels.append("récents") or True
 		self.document.script_bottomOfDocument = lambda gesture: appels.append("bas de page")
+		self.document._allerEtLire = lambda decalage: appels.append(self.document._page.texte[decalage:].split("\n")[1])
 		dansLesMessages = self.document._page.texte.index("message 2")
 		self.document._remonte = False
 		self.document._selection = (dansLesMessages, dansLesMessages)
@@ -2523,7 +2544,8 @@ class EntreeSurUnServeur(unittest.TestCase):
 		ailleurs = self.document._page.texte.index("Personne")
 		self.document._selection = (ailleurs, ailleurs)
 		self.document.script_finDePage(None)
-		self.assertEqual(appels, ["bas de page", "récents", "bas de page"])
+		# Déjà en bas : le dernier message, plus le bouton « Fermer » de la fin de la page (joueur, 26/12).
+		self.assertEqual(appels, ["message 3", "récents", "bas de page"])
 
 	def test_ctrl_fin_deux_fois_une_seule_chaine(self):
 		# Audit 1.3.4 : deux Ctrl+Fin rapprochés lançaient deux chaînes de molette en parallèle.

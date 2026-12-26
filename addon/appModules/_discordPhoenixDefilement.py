@@ -26,6 +26,8 @@ CRANS_DEFILEMENT = 20
 # Retour aux messages récents (Ctrl+Fin) : jusqu'en bas des messages chargés à chaque pas. À 20 crans, il fallait 19 s
 # après 94 messages (journal du 26/12). Vers le haut, 221 crans d'un coup marchent déjà.
 CRANS_VERS_LES_RECENTS = 200
+# Arrivé en bas : une dernière vérification après ce temps (millisecondes), Phoenix chargeant en 1,0 à 1,3 s.
+DELAI_CONFIRMATION = 1500
 INTERVALLE_DEFILEMENT = 1.0
 # Monter d'un coup jusqu'au premier message chargé (cransJusquEnHaut) : 5 crans de marge, 600 crans au plus
 # (60 000 px), envoyés par messages de CRANS_PAR_MESSAGE.
@@ -231,6 +233,7 @@ class Defilement:
 		enCours = getattr(self, "_versLesRecents", 0) > 0 and time.monotonic() - getattr(
 			self, "_dernierDefilement", 0) < 2 * DELAI_RECENTS / 1000
 		self._versLesRecents = ESSAIS_RECENTS
+		self._recentsAConfirmer = True
 		if not enCours:
 			# Ctrl+Fin pressé deux fois : une seule chaîne de défilement (deux allaient deux fois plus vite).
 			self._pasVersLesRecents(None)
@@ -272,6 +275,24 @@ class Defilement:
 		if dernier is None:
 			return
 		self._allerEtLire(dernier.debut)
+		if getattr(self, "_recentsAConfirmer", False):
+			self._recentsAConfirmer = False
+			wx.CallLater(DELAI_CONFIRMATION, self._confirmerRecents, dernier.noeud.rid, getattr(self, "_derniereTouche", 0))
+
+	def _confirmerRecents(self, rid, touche):
+		"""Phoenix charge parfois la suite plus d'une seconde après la molette : le curseur était alors sur un message qui
+		n'est plus le dernier. Une seule fois par Ctrl+Fin, et jamais après une touche (le joueur lit déjà)."""
+		try:
+			if not self.isAlive or getattr(self, "_derniereTouche", 0) != touche or not self._discordRepond():
+				return
+			self._relire()
+			dernier = reperes.dernierMessage(self._page)
+			if dernier is not None and (dernier.noeud.rid != rid or getattr(self, "_remonte", False)):
+				log.info("discordAppAccess : messages récents chargés après l'arrivée, on continue")
+				self._versLesRecents = ESSAIS_RECENTS
+				self._pasVersLesRecents(None)
+		except Exception:
+			avertir("discordAppAccess : retour aux messages récents impossible")
 
 	def _surLeBoutonRecents(self, position):
 		bouton = reperes.boutonRecents(self._page)
@@ -296,11 +317,18 @@ class Defilement:
 
 	def script_finDePage(self, gesture):
 		# Ctrl+Fin : dans la liste des messages, après être remonté, revenir aux messages récents (demande du
-		# joueur, 15/12). Partout ailleurs, et déjà en bas, le bas de la page, comme NVDA.
+		# joueur, 15/12). Déjà en bas : le dernier message aussi (joueur, 26/12 : le curseur partait sur le bouton
+		# « Fermer », à la fin de la page). Partout ailleurs, le bas de la page, comme NVDA.
 		# Commentaires, pas docstring : NVDA la montrerait dans l'aide de saisie (audit 1.3.4).
-		if getattr(self, "_remonte", False) and reperes.dansLaListeDesMessages(self._page, self._selection[0]):
-			if self.allerAuxRecents():
-				return
+		if reperes.dansLaListeDesMessages(self._page, self._selection[0]):
+			if getattr(self, "_remonte", False):
+				if self.allerAuxRecents():
+					return
+			else:
+				dernier = reperes.dernierMessage(self._page)
+				if dernier is not None:
+					self._allerEtLire(dernier.debut)
+					return
 		return self.script_bottomOfDocument(gesture)
 
 	def _bordDeListe(self, decalage):
