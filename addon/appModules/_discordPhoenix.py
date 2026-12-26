@@ -36,8 +36,8 @@ from appModules._discordPhoenixEcriture import (
 	positionDuCurseurDEcriture, sansMenu, texteEtCurseur,
 )
 from appModules._discordPhoenixObjets import (
-	BoutonSansNom, CaseDeMenuPhoenix, FenetreDePhoenix, InterrupteurPhoenix, RacinePhoenix, documentPhoenixDuFocus,
-	estRacinePhoenix, premiereOptionDuMenu, sansNombres,
+	BoutonSansNom, CaseDeMenuPhoenix, FenetreDePhoenix, InterrupteurPhoenix, OptionDeSousMenu, RacinePhoenix,
+	documentPhoenixDuFocus, estRacinePhoenix, premiereOptionDuMenu, sansNombres,
 )
 from appModules._discordPhoenixRapport import texteDuRapport  # noqa: F401 (appelé par discord.py : phoenix.texteDuRapport)
 from appModules._discordPhoenixVoixEtServeurs import caractereDeLaTouche, lirePing, ouvrirServeur
@@ -142,6 +142,8 @@ class PartiePhoenix(appModuleHandler.AppModule):
 			and controlTypes.State.COLLAPSED not in etats and controlTypes.State.EXPANDED not in etats
 		):
 			clsList.insert(0, InterrupteurPhoenix)
+		if role == Role.MENUITEM and (controlTypes.State.COLLAPSED in etats or controlTypes.State.EXPANDED in etats):
+			clsList.insert(0, OptionDeSousMenu)
 		if role == Role.CHECKBOX and _lire(_lire(obj, "parent"), "role") == Role.POPUPMENU:
 			clsList.insert(0, CaseDeMenuPhoenix)
 

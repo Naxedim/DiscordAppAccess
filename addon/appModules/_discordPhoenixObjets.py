@@ -69,6 +69,18 @@ class InterrupteurPhoenix(NVDAObject):
 		return etats
 
 
+class OptionDeSousMenu(NVDAObject):
+	"""Option de menu qui en ouvre un autre (« Rôles », « Inviter sur un serveur ») : « sous-menu », comme dans l'ancien
+	Discord. Phoenix la donne réduite, puis développée : NVDA disait « Rôles réduit » (relevé du 26/12)."""
+
+	def _get_sousMenuOuvert(self):
+		return controlTypes.State.EXPANDED in super().states
+
+	def _get_states(self):
+		etats = set(super().states) - {controlTypes.State.EXPANDED, controlTypes.State.COLLAPSED}
+		return etats | {controlTypes.State.HASPOPUP}
+
+
 def optionsDuMenu(menu):
 	"""Les options focalisables d'un menu, dans l'ordre ; une option qui contient un curseur (volume de
 	l'utilisateur) compte par son curseur, seul à prendre le focus."""
@@ -144,9 +156,10 @@ def optionQuiOuvre(sousMenu):
 		if menu == sousMenu or _lire(menu, "role") != Role.POPUPMENU:
 			continue
 		for option in _lire(menu, "children") or ():
-			if _lire(option, "name") == nom and controlTypes.State.EXPANDED in (_lire(option, "states") or ()):
+			if _lire(option, "name") == nom and _lire(option, "sousMenuOuvert"):
 				return option
 	return None
+
 
 def sansNombres(texte):
 	"""Le texte sans ses nombres ni le mot qui suit chacun (« 0 minute, 15 secondes » -> « #, # »)."""

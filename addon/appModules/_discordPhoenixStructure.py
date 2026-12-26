@@ -122,7 +122,10 @@ def roleEtEtatsDeBascule(role, bascule, deplie, nomme=True):
 			etats.add(State.CHECKED if role in (Role.CHECKBOX, Role.CHECKMENUITEM) else State.PRESSED)
 	elif bascule == 2 and role in (Role.CHECKBOX, Role.CHECKMENUITEM):
 		etats.add(State.HALFCHECKED)
-	if deplie in (0, 1) and role in (Role.BUTTON, Role.TOGGLEBUTTON, Role.COMBOBOX, Role.TREEVIEWITEM, Role.MENUITEM, Role.SPLITBUTTON):
+	if deplie in (0, 1) and role == Role.MENUITEM:
+		# Option qui en ouvre d'autres (« Rôles ») : « sous-menu », comme dans l'ancien Discord, pas « réduit ».
+		etats.add(State.HASPOPUP)
+	elif deplie in (0, 1) and role in (Role.BUTTON, Role.TOGGLEBUTTON, Role.COMBOBOX, Role.TREEVIEWITEM, Role.SPLITBUTTON):
 		etats.add(State.EXPANDED if deplie == 1 else State.COLLAPSED)
 	return role, etats
 

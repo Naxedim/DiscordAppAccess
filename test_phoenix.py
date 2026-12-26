@@ -1131,7 +1131,8 @@ class Menus(unittest.TestCase):
 		self.profil = self._option(Role.MENUITEM, "Profil")
 		self.volume = self._option(Role.MENUITEM, "Volume de l'utilisateur", False, enfants=[self.curseur])
 		self.muet = self._option(Role.CHECKBOX, "Rendre muet")
-		self.roles = self._option(Role.MENUITEM, "Rôles", etats={State.EXPANDED})
+		self.roles = self._option(Role.MENUITEM, "Rôles", etats={State.HASPOPUP})
+		self.roles.sousMenuOuvert = True
 		self.menu = self._option(Role.POPUPMENU, "Actions", enfants=[
 			self.profil, self._option(Role.SEPARATOR, "", False), self.volume, self.muet, self.roles])
 		self.bot = self._option(Role.CHECKBOX, "BOT")
@@ -1143,8 +1144,28 @@ class Menus(unittest.TestCase):
 
 	def test_retour_a_l_option_qui_a_ouvert_le_sous_menu(self):
 		self.assertIs(objets.optionQuiOuvre(self.sousMenu), self.roles)
-		self.roles.states.discard(State.EXPANDED)
+		self.roles.sousMenuOuvert = False
 		self.assertIsNone(objets.optionQuiOuvre(self.sousMenu))
+
+	def test_option_qui_ouvre_un_menu_dite_sous_menu(self):
+		# Relevé du 26/12 : « Rôles réduit », puis « développé » ; dans l'ancien Discord, « Rôles sous-menu ».
+		class Option:
+			etats = {State.FOCUSABLE, State.COLLAPSED}
+			states = property(lambda self: self.etats)
+
+		recouverte = type("Recouverte", (objets.OptionDeSousMenu, Option), {
+			"sousMenuOuvert": property(objets.OptionDeSousMenu._get_sousMenuOuvert)})()
+		self.assertEqual(recouverte._get_states(), {State.FOCUSABLE, State.HASPOPUP})
+		self.assertFalse(recouverte.sousMenuOuvert)
+		Option.etats = {State.FOCUSABLE, State.EXPANDED}
+		self.assertEqual(recouverte._get_states(), {State.FOCUSABLE, State.HASPOPUP})
+		self.assertTrue(recouverte.sousMenuOuvert)
+		self.assertEqual(structure.roleEtEtatsDeBascule(Role.MENUITEM, None, 0), (Role.MENUITEM, {State.HASPOPUP}))
+		reduite, simple = self._option(Role.MENUITEM, "Rôles", etats={State.COLLAPSED}), self._option(Role.MENUITEM, "Profil")
+		for option, attendu in ((reduite, True), (simple, False)):
+			liste = []
+			phoenix.PartiePhoenix().chooseNVDAObjectOverlayClasses(option, liste)
+			self.assertEqual(objets.OptionDeSousMenu in liste, attendu)
 
 	def test_case_de_menu_choisie_dans_un_menu(self):
 		liste = []
