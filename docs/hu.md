@@ -18,10 +18,10 @@ Ezek a billentyűk csak a Discordban működnek. Az NVDA Input gestures párbesz
 - NVDA+F5: az egész ablak újraolvasása (új alkalmazás).
 - NVDA+F7: a címsorok, hivatkozások, gombok és más elemek listája (új alkalmazás).
 - Escape: bezárja a párbeszédablakot, amelyben vagy; az üzenetmezőben vissza a böngészési módba.
-- Ctrl+End: az üzenetlistában, felfelé görgetés után, vissza a legfrissebb üzenetekhez.
+- Ctrl+End: az üzenetlistában ugrás az utolsó üzenetre.
 - Applications vagy Shift+F10: az éppen kijelölt elem menüje; hibásan írt szónál a javítások.
 - NVDA+alt+f: az üzenetmező helyesírási hibáinak listája.
-- NVDA+alt+p: hangcsatornában a ping bemondása.
+- NVDA+alt+p: hangcsatornában a ping bemondása; kétszer megnyomva az átlag és a csomagvesztés is.
 - Ctrl+Shift+M és Ctrl+Shift+D: a Discord billentyűi a mikrofonhoz és a hanghoz; az NVDA bemondja, mi változott.
 - Ctrl+6: megnyitja a 6. szervert azokon a billentyűzeteken, ahol ez a billentyű "-" jelet ad (francia AZERTY).
 - NVDA+alt+m: vissza az utolsó menüponthoz (régebbi alkalmazás).
@@ -42,6 +42,7 @@ Az NVDA beállításaiban a Discord App Access kategóriának három beállítá
 - A Discord ablakaiban (kitűzött üzenetek, beérkezett üzenetek) az NVDA-kurzor alatti üzenet fölé kerül az egér, így elérhetők azok a gombok, amelyek csak az egér alatt jelennek meg, például az „Ugrás”. A Discordnak előtérben kell lennie.
 - A böngészési mód úgy működik, mint egy weboldalon: nyílbillentyűk, gyorsnavigációs billentyűk (H az üzenetekhez, D a régiókhoz, B a gombokhoz, K a hivatkozásokhoz, E a szerkesztőmezőkhöz, I a listaelemekhez), Enter az aktiváláshoz.
 - Az oldal magától követi a Discordot: új üzenetek, csatornaváltások.
+- Csatornaváltáskor a fókusz az üzenetmezőbe kerül; ahol nem lehet írni, ott a kurzor az utolsó üzenetre kerül.
 - A régebbi üzenetek betöltődnek, amikor a csatorna tetejére érsz; a hosszú listák (barátok, tagok) a végükre érve töltődnek be.
 - Az Enter egy szerveren vagy közvetlen üzeneten megnyitja azt; egy csatornakategórián összecsukja vagy kinyitja.
 - A hibásan írt szavaknál gépelés közben megszólal az NVDA hibahangja.
@@ -53,6 +54,7 @@ Az NVDA beállításaiban a Discord App Access kategóriának három beállítá
 
 - A helyi menük teljes egészében felolvasásra kerülnek; a felhasználói hangerő csúszkán a balra és jobbra nyíl a hangerőt módosítja, a fel és le nyíl a menüben lépked.
 - A szerverlista magától fókusz módba vált.
+- Csatornaváltáskor a fókusz az üzenetmezőbe kerül, nem a taglistára.
 
 ## Frissítések
 

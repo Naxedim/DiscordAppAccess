@@ -18,10 +18,10 @@ Disse taster virker kun i Discord. De kan ændres i NVDA's Inputbevægelser, kat
 - NVDA+F5: læs hele vinduet igen (nyt program).
 - NVDA+F7: liste over overskrifter, links, knapper og andre elementer (nyt program).
 - Escape: luk den dialog, du er i; i beskedfeltet tilbage til gennemsynstilstand.
-- Ctrl+End: i beskedlisten, efter at have rullet op, tilbage til de seneste beskeder.
+- Ctrl+End: i beskedlisten, gå til den seneste besked.
 - Applikationer eller Skift+F10: menu for det element, du er på; på et forkert stavet ord vises rettelserne.
 - NVDA+alt+f: vis stavefejlene i beskedfeltet.
-- NVDA+alt+p: i en talekanal, sig pinget.
+- NVDA+alt+p: i en talekanal, sig pinget; ved to tryk også gennemsnittet og pakketabet.
 - Ctrl+Skift+M og Ctrl+Skift+D: Discords taster til mikrofon og lyd; NVDA siger, hvad der er ændret.
 - Ctrl+6: åbn den 6. server, på tastaturer hvor denne tast giver "-" (fransk AZERTY).
 - NVDA+alt+m: tilbage til den sidste menuindstilling (ældre program).
@@ -42,6 +42,7 @@ I NVDA's indstillinger har kategorien Discord App Access tre valgmuligheder:
 - I Discords vinduer (fastgjorte beskeder, indbakke) holdes musen over beskeden under NVDA-markøren, så knapper, der kun vises under musen, som „Gå til“, kan nås. Discord skal være i forgrunden.
 - Gennemsynstilstand virker som på en webside: piletaster, hurtignavigationstaster (H for beskeder, D for områder, B for knapper, K for links, E for redigeringsfelter, I for listeelementer), Enter for at aktivere.
 - Siden følger Discord af sig selv: nye beskeder, kanalskift.
+- Når du skifter kanal, går fokus til beskedfeltet; hvor du ikke kan skrive, går markøren til den seneste besked.
 - Ældre beskeder indlæses, når du når toppen af en kanal; lange lister (venner, medlemmer) indlæses, når du når deres slutning.
 - Enter på en server eller en direkte besked åbner den; på en kanalkategori folder den sammen eller ud.
 - Forkert stavede ord afspiller NVDA's fejllyd, mens du skriver.
@@ -53,6 +54,7 @@ I NVDA's indstillinger har kategorien Discord App Access tre valgmuligheder:
 
 - Kontekstmenuer læses i deres helhed; på brugerens lydstyrkeskyder ændrer venstre og højre lydstyrken, op og ned flytter rundt i menuen.
 - Serverlisten skifter af sig selv til fokustilstand.
+- Når du skifter kanal, går fokus til beskedfeltet, ikke til medlemslisten.
 
 ## Opdateringer
 

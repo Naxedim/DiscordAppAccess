@@ -18,10 +18,10 @@ Tas pats pasirinkimas yra NVDA nustatymuose, kategorijoje Discord App Access: �
 - NVDA+F5: dar kartą perskaityti visą langą (nauja programa).
 - NVDA+F7: antraščių, nuorodų, mygtukų ir kitų elementų sąrašas (nauja programa).
 - Escape: uždaryti dialogo langą, kuriame esate; žinutės lauke grįžti į naršymo režimą.
-- Ctrl+End: žinučių sąraše, pasislinkus aukštyn, grįžti prie naujausių žinučių.
+- Ctrl+End: žinučių sąraše eiti į paskutinę žinutę.
 - Applications arba Shift+F10: elemento, kuriame esate, meniu; ties klaidingai parašytu žodžiu – pataisymai.
 - NVDA+alt+f: išvardyti rašybos klaidas žinutės lauke.
-- NVDA+alt+p: balso kanale pasakyti ryšio vėlinimą (ping).
+- NVDA+alt+p: balso kanale pasakyti ryšio vėlinimą (ping); paspaudus du kartus – ir vidurkį bei paketų praradimą.
 - Ctrl+Shift+M ir Ctrl+Shift+D: Discord klavišai mikrofonui ir garsui; NVDA pasako, kas pasikeitė.
 - Ctrl+6: atidaryti 6-ą serverį klaviatūrose, kuriose šis klavišas rašo „-“ (prancūziška AZERTY).
 - NVDA+alt+m: grįžti prie paskutinio meniu punkto (senesnė programa).
@@ -42,6 +42,7 @@ NVDA nustatymuose kategorija Discord App Access turi tris parinktis:
 - Discord languose (prisegtos žinutės, gautieji) pelė užvedama ant žinutės po NVDA žymekliu, todėl galima pasiekti mygtukus, kurie rodomi tik po pele, pavyzdžiui, „Pereiti“. Discord turi būti priekiniame plane.
 - Naršymo režimas veikia kaip tinklalapyje: rodyklės, greitosios naršymo klavišai (H žinutėms, D sritims, B mygtukams, K nuorodoms, E redagavimo laukams, I sąrašo elementams), Enter aktyvuoja.
 - Puslapis pats seka Discord: naujos žinutės, kanalų pasikeitimai.
+- Pakeitus kanalą, fokusas pereina į žinutės lauką; kur rašyti negalima, žymeklis pereina prie paskutinės žinutės.
 - Senesnės žinutės įkeliamos, kai pasiekiate kanalo viršų; ilgi sąrašai (draugai, nariai) įkeliami, kai pasiekiate jų pabaigą.
 - Enter ant serverio ar tiesioginės žinutės ją atidaro; ant kanalų kategorijos – sutraukia arba išskleidžia.
 - Rašant klaidingi žodžiai grojami NVDA klaidos garsu.
@@ -53,6 +54,7 @@ NVDA nustatymuose kategorija Discord App Access turi tris parinktis:
 
 - Kontekstiniai meniu perskaitomi visiškai; ant naudotojo garsumo slankiklio kairė ir dešinė keičia garsumą, aukštyn ir žemyn judama per meniu.
 - Serverių sąrašas pats persijungia į fokuso režimą.
+- Pakeitus kanalą, fokusas pereina į žinutės lauką, o ne į narių sąrašą.
 
 ## Naujinimai
 

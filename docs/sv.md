@@ -18,10 +18,10 @@ Dessa tangenter fungerar bara i Discord. De kan ändras i NVDA:s Inmatningsgeste
 - NVDA+F5: läs hela fönstret igen (nya appen).
 - NVDA+F7: lista över rubriker, länkar, knappar och andra element (nya appen).
 - Escape: stäng dialogrutan du är i; i meddelandefältet, tillbaka till läsläge.
-- Ctrl+End: i meddelandelistan, efter att du har rullat uppåt, tillbaka till de senaste meddelandena.
+- Ctrl+End: i meddelandelistan, gå till det senaste meddelandet.
 - Applications eller Skift+F10: meny för elementet du står på; på ett felstavat ord, rättelserna.
 - NVDA+alt+f: lista stavfelen i meddelandefältet.
-- NVDA+alt+p: i en röstkanal, säg pingen.
+- NVDA+alt+p: i en röstkanal, säg pingen; vid två tryck även genomsnittet och paketförlusten.
 - Ctrl+Skift+M och Ctrl+Skift+D: Discords tangenter för mikrofon och ljud; NVDA säger vad som ändrades.
 - Ctrl+6: öppna den sjätte servern, på tangentbord där den här tangenten ger "-" (franskt AZERTY).
 - NVDA+alt+m: tillbaka till det sista menyalternativet (äldre appen).
@@ -42,6 +42,7 @@ I NVDA:s inställningar har kategorin Discord App Access tre alternativ:
 - I Discords fönster (fästa meddelanden, inkorg) hålls musen över meddelandet under NVDA-markören, så att knappar som bara visas under musen, som ”Hoppa”, kan nås. Discord måste vara i förgrunden.
 - Läsläge fungerar som på en webbsida: piltangenter, snabbnavigeringstangenter (H för meddelanden, D för regioner, B för knappar, K för länkar, E för redigeringsfält, I för listobjekt), Enter för att aktivera.
 - Sidan följer Discord automatiskt: nya meddelanden, kanalbyten.
+- När du byter kanal går fokus till meddelandefältet; där du inte kan skriva går markören till det senaste meddelandet.
 - Äldre meddelanden läses in när du når toppen av en kanal; långa listor (vänner, medlemmar) läses in när du når slutet.
 - Enter på en server eller ett direktmeddelande öppnar det; på en kanalkategori fälls den ihop eller ut.
 - Felstavade ord spelar upp NVDA:s felljud medan du skriver.
@@ -53,6 +54,7 @@ I NVDA:s inställningar har kategorin Discord App Access tre alternativ:
 
 - Snabbmenyer läses upp i sin helhet; på reglaget för användarvolym ändrar vänster och höger volymen, upp och ner flyttar genom menyn.
 - Serverlistan växlar automatiskt till fokusläge.
+- När du byter kanal går fokus till meddelandefältet, inte till medlemslistan.
 
 ## Uppdateringar
 

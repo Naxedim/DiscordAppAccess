@@ -18,10 +18,10 @@ Nämä näppäimet toimivat vain Discordissa. Niitä voi muuttaa NVDA:n Näppäi
 - NVDA+F5: lukee koko ikkunan uudelleen (uusi sovellus).
 - NVDA+F7: luettelo otsikoista, linkeistä, painikkeista ja muista kohteista (uusi sovellus).
 - Escape: sulkee valintaikkunan, jossa olet; viestikentässä palaa selaustilaan.
-- Ctrl+End: viestiluettelossa ylös vierittämisen jälkeen palaa uusimpiin viesteihin.
+- Ctrl+End: viestiluettelossa siirtyy viimeisimpään viestiin.
 - Sovellus tai Vaihto+F10: kohteen valikko, jonka kohdalla olet; väärin kirjoitetulla sanalla korjausehdotukset.
 - NVDA+alt+f: luettelee viestikentän oikeinkirjoitusvirheet.
-- NVDA+alt+p: äänikanavalla kertoo pingin.
+- NVDA+alt+p: äänikanavalla kertoo pingin; kahdesti painettuna myös keskiarvon ja pakettihävikin.
 - Ctrl+Vaihto+M ja Ctrl+Vaihto+D: Discordin näppäimet mikrofonille ja äänelle; NVDA kertoo, mikä muuttui.
 - Ctrl+6: avaa 6. palvelimen näppäimistöillä, joilla tämä näppäin antaa "-" (ranskalainen AZERTY).
 - NVDA+alt+m: takaisin viimeiseen valikon vaihtoehtoon (vanhempi sovellus).
@@ -42,6 +42,7 @@ NVDA:n asetuksissa Discord App Access -luokassa on kolme vaihtoehtoa:
 - Discordin ikkunoissa (kiinnitetyt viestit, saapuneet) hiiri viedään NVDA-kohdistimen alla olevan viestin päälle, joten painikkeet, jotka näkyvät vain hiiren alla, kuten ”Siirry”, ovat tavoitettavissa. Discordin täytyy olla etualalla.
 - Selaustila toimii kuten verkkosivulla: nuolinäppäimet, pikanavigointinäppäimet (H viesteille, D alueille, B painikkeille, K linkeille, E muokkauskentille, I luettelon kohteille), Enter aktivoi.
 - Sivu seuraa Discordia itse: uudet viestit, kanavan vaihdot.
+- Kun vaihdat kanavaa, kohdistus siirtyy viestikenttään; jos kanavalle ei voi kirjoittaa, kohdistin siirtyy viimeisimpään viestiin.
 - Vanhemmat viestit latautuvat, kun saavut kanavan alkuun; pitkät luettelot (kaverit, jäsenet) latautuvat, kun saavut niiden loppuun.
 - Enter palvelimella tai yksityisviestillä avaa sen; kanavaluokassa sulkee tai avaa sen.
 - Väärin kirjoitetut sanat toistavat NVDA:n virheäänen kirjoittaessasi.
@@ -53,6 +54,7 @@ NVDA:n asetuksissa Discord App Access -luokassa on kolme vaihtoehtoa:
 
 - Kontekstivalikot luetaan kokonaan; käyttäjän äänenvoimakkuuden liukusäätimellä vasen ja oikea muuttavat äänenvoimakkuutta, ylös ja alas liikkuvat valikossa.
 - Palvelinluettelo siirtyy itse kohdistustilaan.
+- Kun vaihdat kanavaa, kohdistus siirtyy viestikenttään eikä jäsenluetteloon.
 
 ## Päivitykset
 

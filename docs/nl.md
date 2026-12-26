@@ -18,10 +18,10 @@ Deze toetsen werken alleen in Discord. Ze kunnen worden gewijzigd in de Invoerha
 - NVDA+F5: het hele venster opnieuw lezen (nieuwe app).
 - NVDA+F7: lijst met koppen, koppelingen, knoppen en andere elementen (nieuwe app).
 - Escape: sluit het dialoogvenster waarin u zit; in het berichtveld terug naar de bladermodus.
-- Ctrl+End: in de berichtenlijst, na omhoog scrollen, terug naar de meest recente berichten.
+- Ctrl+End: in de berichtenlijst naar het laatste bericht gaan.
 - Applications of Shift+F10: menu van het element waarop u staat; bij een verkeerd gespeld woord de correcties.
 - NVDA+alt+f: toon de spelfouten van het berichtveld.
-- NVDA+alt+p: in een spraakkanaal de ping uitspreken.
+- NVDA+alt+p: in een spraakkanaal de ping uitspreken; tweemaal gedrukt ook het gemiddelde en het pakketverlies.
 - Ctrl+Shift+M en Ctrl+Shift+D: de toetsen van Discord voor microfoon en geluid; NVDA zegt wat er is veranderd.
 - Ctrl+6: open de 6e server, op toetsenborden waarop deze toets "-" geeft (Frans AZERTY).
 - NVDA+alt+m: terug naar de laatste menuoptie (oudere app).
@@ -42,6 +42,7 @@ In de NVDA-instellingen heeft de categorie Discord App Access drie opties:
 - In de vensters van Discord (vastgemaakte berichten, inbox) wordt de muis boven het bericht onder de NVDA-cursor gehouden, zodat knoppen die alleen onder de muis verschijnen, zoals „Springen”, bereikbaar zijn. Discord moet op de voorgrond staan.
 - De bladermodus werkt zoals op een webpagina: pijltoetsen, snelnavigatietoetsen (H voor berichten, D voor regio's, B voor knoppen, K voor koppelingen, E voor invoervelden, I voor lijstitems), Enter om te activeren.
 - De pagina volgt Discord vanzelf: nieuwe berichten, kanaalwijzigingen.
+- Als je van kanaal wisselt, gaat de focus naar het berichtveld; waar je niet kunt schrijven, gaat de cursor naar het laatste bericht.
 - Oudere berichten worden geladen wanneer u de bovenkant van een kanaal bereikt; lange lijsten (vrienden, leden) worden geladen wanneer u het einde bereikt.
 - Enter op een server of een privébericht opent het; op een kanaalcategorie klapt het in of uit.
 - Verkeerd gespelde woorden laten het foutgeluid van NVDA horen terwijl u typt.
@@ -53,6 +54,7 @@ In de NVDA-instellingen heeft de categorie Discord App Access drie opties:
 
 - Contextmenu's worden volledig voorgelezen; op de volumeschuifregelaar van de gebruiker wijzigen links en rechts het volume, omhoog en omlaag gaan door het menu.
 - De serverlijst schakelt vanzelf over naar de focusmodus.
+- Als je van kanaal wisselt, gaat de focus naar het berichtveld, niet naar de ledenlijst.
 
 ## Updates
 

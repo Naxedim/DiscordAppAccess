@@ -18,10 +18,10 @@ Estas teclas funcionam somente no Discord. Elas podem ser alteradas em Comandos 
 - NVDA+F5: ler novamente a janela inteira (novo aplicativo).
 - NVDA+F7: lista de títulos, links, botões e outros elementos (novo aplicativo).
 - Escape: fechar a caixa de diálogo em que você está; no campo de mensagem, voltar ao modo de navegação.
-- Ctrl+End: na lista de mensagens, depois de rolar para cima, voltar às mensagens mais recentes.
+- Ctrl+End: na lista de mensagens, ir para a última mensagem.
 - Applications ou Shift+F10: menu do elemento em que você está; em uma palavra com erro ortográfico, as correções.
 - NVDA+alt+f: listar os erros de ortografia do campo de mensagem.
-- NVDA+alt+p: em um canal de voz, dizer o ping.
+- NVDA+alt+p: em um canal de voz, dizer o ping; pressionado duas vezes, também a média e a perda de pacotes.
 - Ctrl+Shift+M e Ctrl+Shift+D: teclas do Discord para microfone e som; o NVDA diz o que mudou.
 - Ctrl+6: abrir o 6º servidor, em teclados em que essa tecla dá "-" (AZERTY francês).
 - NVDA+alt+m: voltar à última opção do menu (aplicativo antigo).
@@ -42,6 +42,7 @@ Nas configurações do NVDA, a categoria Discord App Access tem três opções:
 - Nas janelas do Discord (mensagens fixadas, caixa de entrada), a mensagem sob o cursor do NVDA recebe o mouse por cima, de modo que os botões que só aparecem sob o mouse, como “Ir para”, podem ser alcançados. O Discord precisa estar em primeiro plano.
 - O modo de navegação funciona como em uma página da web: setas, teclas de navegação rápida (H para mensagens, D para regiões, B para botões, K para links, E para campos de edição, I para itens de lista), Enter para ativar.
 - A página acompanha o Discord sozinha: novas mensagens, mudanças de canal.
+- Ao mudar de canal, o foco vai para o campo de mensagem; onde não se pode escrever, o cursor vai para a última mensagem.
 - As mensagens mais antigas são carregadas quando você chega ao topo de um canal; listas longas (amigos, membros) são carregadas quando você chega ao fim delas.
 - Enter em um servidor ou em uma mensagem direta abre-o; em uma categoria de canais, recolhe ou expande.
 - Palavras com erro ortográfico tocam o som de erro do NVDA enquanto você digita.
@@ -53,6 +54,7 @@ Nas configurações do NVDA, a categoria Discord App Access tem três opções:
 
 - Os menus de contexto são lidos por inteiro; no controle deslizante de volume do usuário, esquerda e direita alteram o volume, e para cima e para baixo percorrem o menu.
 - A lista de servidores muda sozinha para o modo de foco.
+- Ao mudar de canal, o foco vai para o campo de mensagem, não para a lista de membros.
 
 ## Atualizações
 

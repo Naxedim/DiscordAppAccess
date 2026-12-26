@@ -18,10 +18,10 @@ Diese Tasten funktionieren nur in Discord. Sie können in NVDAs Eingabegesten ge
 - NVDA+F5: das ganze Fenster erneut vorlesen (neue App).
 - NVDA+F7: Liste der Überschriften, Links, Schaltflächen und anderer Elemente (neue App).
 - Esc: den Dialog schließen, in dem Sie sich befinden; im Nachrichtenfeld zurück in den Navigationsmodus.
-- Strg+Ende: in der Nachrichtenliste nach dem Hochscrollen zurück zu den neuesten Nachrichten.
+- Strg+Ende: in der Nachrichtenliste zur letzten Nachricht gehen.
 - Anwendungstaste oder Umschalt+F10: Menü des Elements, auf dem Sie sich befinden; bei einem falsch geschriebenen Wort die Korrekturen.
 - NVDA+alt+f: die Rechtschreibfehler des Nachrichtenfelds auflisten.
-- NVDA+alt+p: in einem Sprachkanal den Ping ansagen.
+- NVDA+alt+p: in einem Sprachkanal den Ping ansagen; zweimal gedrückt auch den Durchschnitt und den Paketverlust.
 - Strg+Umschalt+M und Strg+Umschalt+D: Discords Tasten für Mikrofon und Ton; NVDA sagt, was sich geändert hat.
 - Strg+6: den 6. Server öffnen, auf Tastaturen, bei denen diese Taste "-" ergibt (französisches AZERTY).
 - NVDA+alt+m: zurück zur letzten Menüoption (ältere App).
@@ -42,6 +42,7 @@ In den NVDA-Einstellungen hat die Kategorie Discord App Access drei Optionen:
 - In den Fenstern von Discord (angeheftete Nachrichten, Posteingang) wird die Nachricht unter dem NVDA-Cursor mit der Maus überfahren, sodass Schaltflächen erreichbar sind, die nur unter der Maus erscheinen, etwa „Springen“. Discord muss im Vordergrund sein.
 - Der Navigationsmodus funktioniert wie auf einer Webseite: Pfeiltasten, Tasten zur schnellen Navigation (H für Nachrichten, D für Bereiche, B für Schaltflächen, K für Links, E für Eingabefelder, I für Listeneinträge), Eingabetaste zum Aktivieren.
 - Die Seite folgt Discord von selbst: neue Nachrichten, Kanalwechsel.
+- Beim Kanalwechsel geht der Fokus in das Nachrichtenfeld; wo man nicht schreiben kann, geht der Cursor zur letzten Nachricht.
 - Ältere Nachrichten werden geladen, wenn Sie den Anfang eines Kanals erreichen; lange Listen (Freunde, Mitglieder) werden geladen, wenn Sie ihr Ende erreichen.
 - Die Eingabetaste auf einem Server oder einer Direktnachricht öffnet sie; auf einer Kanalkategorie klappt sie ein oder aus.
 - Falsch geschriebene Wörter spielen beim Tippen NVDAs Fehlerton ab.
@@ -53,6 +54,7 @@ In den NVDA-Einstellungen hat die Kategorie Discord App Access drei Optionen:
 
 - Kontextmenüs werden vollständig vorgelesen; auf dem Lautstärkeregler des Benutzers ändern Links und Rechts die Lautstärke, Hoch und Runter bewegen sich durch das Menü.
 - Die Serverliste wechselt von selbst in den Fokusmodus.
+- Beim Kanalwechsel geht der Fokus in das Nachrichtenfeld, nicht in die Mitgliederliste.
 
 ## Updates
 

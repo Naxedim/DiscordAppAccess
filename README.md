@@ -110,8 +110,8 @@ unchanged. No other application and no other add-on is affected.
 | Ctrl+Shift+M, Ctrl+Shift+D | New app: Discord's own keys (microphone, sound); NVDA says what changed |
 | Applications, Shift+F10 | New app: menu of the element you are on; on a misspelled word, the corrections |
 | NVDA+alt+f | List the spelling errors of the message field |
-| NVDA+alt+p | New app, in a voice channel: say the ping of the connection |
-| Ctrl+End | New app, in the message list after scrolling up: back to the most recent messages |
+| NVDA+alt+p | New app, in a voice channel: say the ping of the connection; pressed twice, also the average and the packet loss |
+| Ctrl+End | New app, in the message list: go to the last message, also after scrolling up |
 | Ctrl+6 | New app, keyboards where this key gives « - » (French AZERTY): opens the 6th item of the server list, which the new app does not do itself |
 
 A manual update check can be assigned a key in NVDA's Input gestures, category Discord.

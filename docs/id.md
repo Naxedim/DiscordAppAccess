@@ -18,10 +18,10 @@ Tombol-tombol ini hanya berfungsi di Discord. Tombol dapat diubah di Input gestu
 - NVDA+F5: baca ulang seluruh jendela (aplikasi baru).
 - NVDA+F7: daftar judul, tautan, tombol, dan elemen lain (aplikasi baru).
 - Escape: tutup dialog yang sedang dibuka; di kolom pesan, kembali ke mode penelusuran.
-- Ctrl+End: di daftar pesan, setelah menggulir ke atas, kembali ke pesan terbaru.
+- Ctrl+End: di daftar pesan, pergi ke pesan terakhir.
 - Applications atau Shift+F10: menu elemen yang sedang aktif; pada kata yang salah eja, koreksinya.
 - NVDA+alt+f: daftar kesalahan ejaan di kolom pesan.
-- NVDA+alt+p: di saluran suara, ucapkan ping.
+- NVDA+alt+p: di saluran suara, ucapkan ping; ditekan dua kali, juga rata-rata dan kehilangan paket.
 - Ctrl+Shift+M dan Ctrl+Shift+D: tombol Discord untuk mikrofon dan suara; NVDA menyebutkan apa yang berubah.
 - Ctrl+6: buka server ke-6, pada keyboard yang tombol ini menghasilkan "-" (AZERTY Prancis).
 - NVDA+alt+m: kembali ke opsi menu terakhir (aplikasi lama).
@@ -42,6 +42,7 @@ Di pengaturan NVDA, kategori Discord App Access memiliki tiga opsi:
 - Di jendela Discord (pesan yang disematkan, kotak masuk), pesan di bawah kursor NVDA diarahkan mouse-nya, sehingga tombol yang hanya muncul di bawah mouse, seperti "Lompat", dapat dijangkau. Discord harus berada di latar depan.
 - Mode penelusuran bekerja seperti di halaman web: tombol panah, tombol navigasi cepat (H untuk pesan, D untuk wilayah, B untuk tombol, K untuk tautan, E untuk kolom edit, I untuk item daftar), Enter untuk mengaktifkan.
 - Halaman mengikuti Discord dengan sendirinya: pesan baru, pergantian saluran.
+- Saat Anda berganti saluran, fokus pindah ke kolom pesan; di tempat Anda tidak dapat menulis, kursor pindah ke pesan terakhir.
 - Pesan lama dimuat saat Anda mencapai bagian atas saluran; daftar panjang (teman, anggota) dimuat saat Anda mencapai ujungnya.
 - Enter pada server atau pesan langsung akan membukanya; pada kategori saluran, melipat atau membukanya.
 - Kata yang salah eja memainkan suara kesalahan NVDA saat Anda mengetik.
@@ -53,6 +54,7 @@ Di pengaturan NVDA, kategori Discord App Access memiliki tiga opsi:
 
 - Menu konteks dibaca seluruhnya; pada penggeser volume pengguna, kiri dan kanan mengubah volume, atas dan bawah berpindah di dalam menu.
 - Daftar server beralih ke mode fokus dengan sendirinya.
+- Saat Anda berganti saluran, fokus pindah ke kolom pesan, bukan ke daftar anggota.
 
 ## Pembaruan
 

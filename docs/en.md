@@ -18,10 +18,10 @@ These keys work only in Discord. They can be changed in NVDA's Input gestures, c
 - NVDA+F5: read the whole window again (new app).
 - NVDA+F7: list of headings, links, buttons and other elements (new app).
 - Escape: close the dialog you are in; in the message field, back to browse mode.
-- Ctrl+End: in the message list, after scrolling up, back to the most recent messages.
+- Ctrl+End: in the message list, go to the last message.
 - Applications or Shift+F10: menu of the element you are on; on a misspelled word, the corrections.
 - NVDA+alt+f: list the spelling errors of the message field.
-- NVDA+alt+p: in a voice channel, say the ping.
+- NVDA+alt+p: in a voice channel, say the ping; pressed twice, also the average and the packet loss.
 - Ctrl+Shift+M and Ctrl+Shift+D: Discord's keys for microphone and sound; NVDA says what changed.
 - Ctrl+6: open the 6th server, on keyboards where this key gives "-" (French AZERTY).
 - NVDA+alt+m: back to the last menu option (older app).
@@ -42,6 +42,7 @@ In NVDA's settings, the Discord App Access category has three options:
 - In Discord's windows (pinned messages, inbox), the message under the NVDA cursor is hovered, so buttons that only appear under the mouse, such as "Jump", can be reached. Discord must be in the foreground.
 - Browse mode works as on a web page: arrows, quick navigation keys (H for messages, D for regions, B for buttons, K for links, E for edit fields, I for list items), Enter to activate.
 - The page follows Discord by itself: new messages, channel changes.
+- When you change channel, the focus goes to the message field; where you cannot write, the cursor goes to the last message.
 - Older messages load when you reach the top of a channel; long lists (friends, members) load as you reach their end.
 - Enter on a server or a direct message opens it; on a channel category, folds or unfolds it.
 - Misspelled words play NVDA's error sound as you type.
@@ -53,6 +54,7 @@ In NVDA's settings, the Discord App Access category has three options:
 
 - Context menus are read in full; on the user volume slider, left and right change the volume, up and down move through the menu.
 - The server list switches to focus mode by itself.
+- When you change channel, the focus goes to the message field, not to the member list.
 
 ## Updates
 

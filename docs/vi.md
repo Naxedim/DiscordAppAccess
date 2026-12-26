@@ -18,10 +18,10 @@ Các phím này chỉ hoạt động trong Discord. Có thể thay đổi trong 
 - NVDA+F5: đọc lại toàn bộ cửa sổ (ứng dụng mới).
 - NVDA+F7: danh sách tiêu đề, liên kết, nút và các phần tử khác (ứng dụng mới).
 - Escape: đóng hộp thoại bạn đang ở; trong ô tin nhắn, quay lại chế độ duyệt.
-- Ctrl+End: trong danh sách tin nhắn, sau khi cuộn lên, quay lại các tin nhắn mới nhất.
+- Ctrl+End: trong danh sách tin nhắn, đi đến tin nhắn cuối cùng.
 - Applications hoặc Shift+F10: menu của phần tử bạn đang ở; trên một từ sai chính tả, các gợi ý sửa.
 - NVDA+alt+f: liệt kê các lỗi chính tả của ô tin nhắn.
-- NVDA+alt+p: trong kênh thoại, đọc độ trễ ping.
+- NVDA+alt+p: trong kênh thoại, đọc độ trễ ping; nhấn hai lần để đọc cả mức trung bình và tỷ lệ mất gói.
 - Ctrl+Shift+M và Ctrl+Shift+D: phím của Discord cho micrô và âm thanh; NVDA cho biết điều gì đã thay đổi.
 - Ctrl+6: mở máy chủ thứ 6, trên các bàn phím mà phím này cho ra "-" (AZERTY của Pháp).
 - NVDA+alt+m: quay lại tùy chọn menu cuối cùng (ứng dụng cũ).
@@ -42,6 +42,7 @@ Trong cài đặt NVDA, danh mục Discord App Access có ba tùy chọn:
 - Trong các cửa sổ của Discord (tin nhắn đã ghim, hộp thư đến), tin nhắn dưới con trỏ NVDA được rê chuột lên, nên có thể tiếp cận các nút chỉ hiện khi rê chuột, như "Chuyển đến". Discord phải ở nền trước.
 - Chế độ duyệt hoạt động như trên trang web: phím mũi tên, phím điều hướng nhanh (H cho tin nhắn, D cho vùng, B cho nút, K cho liên kết, E cho ô soạn thảo, I cho mục danh sách), Enter để kích hoạt.
 - Trang tự theo dõi Discord: tin nhắn mới, thay đổi kênh.
+- Khi bạn đổi kênh, tiêu điểm chuyển đến ô nhập tin nhắn; ở nơi bạn không thể viết, con trỏ chuyển đến tin nhắn cuối cùng.
 - Tin nhắn cũ hơn được tải khi bạn lên đầu kênh; các danh sách dài (bạn bè, thành viên) được tải khi bạn xuống cuối danh sách.
 - Enter trên một máy chủ hoặc tin nhắn trực tiếp sẽ mở nó; trên một danh mục kênh, sẽ thu gọn hoặc mở rộng.
 - Từ sai chính tả phát âm thanh lỗi của NVDA khi bạn gõ.
@@ -53,6 +54,7 @@ Trong cài đặt NVDA, danh mục Discord App Access có ba tùy chọn:
 
 - Menu ngữ cảnh được đọc đầy đủ; trên thanh trượt âm lượng người dùng, trái và phải đổi âm lượng, lên và xuống di chuyển trong menu.
 - Danh sách máy chủ tự chuyển sang chế độ tập trung.
+- Khi bạn đổi kênh, tiêu điểm chuyển đến ô nhập tin nhắn, không phải danh sách thành viên.
 
 ## Cập nhật
 

@@ -18,10 +18,10 @@ Bu tuşlar yalnızca Discord'da çalışır. NVDA'nın Girdi hareketleri bölüm
 - NVDA+F5: tüm pencereyi yeniden oku (yeni uygulama).
 - NVDA+F7: başlıkların, bağlantıların, düğmelerin ve diğer öğelerin listesi (yeni uygulama).
 - Escape: içinde olduğunuz iletişim kutusunu kapatır; mesaj alanında göz atma kipine döner.
-- Ctrl+End: mesaj listesinde, yukarı kaydırdıktan sonra en son mesajlara döner.
+- Ctrl+End: mesaj listesinde son mesaja gider.
 - Applications veya Shift+F10: üzerinde bulunduğunuz öğenin menüsü; yanlış yazılmış bir kelimede düzeltmeler.
 - NVDA+alt+f: mesaj alanındaki yazım hatalarını listele.
-- NVDA+alt+p: bir ses kanalında ping değerini söyle.
+- NVDA+alt+p: bir ses kanalında ping değerini söyle; iki kez basılırsa ortalamayı ve paket kaybını da söyler.
 - Ctrl+Shift+M ve Ctrl+Shift+D: Discord'un mikrofon ve ses tuşları; NVDA neyin değiştiğini söyler.
 - Ctrl+6: bu tuşun "-" verdiği klavyelerde (Fransız AZERTY) 6. sunucuyu aç.
 - NVDA+alt+m: son menü seçeneğine dön (eski uygulama).
@@ -42,6 +42,7 @@ NVDA ayarlarında Discord App Access kategorisinin üç seçeneği vardır:
 - Discord'un pencerelerinde (sabitlenmiş mesajlar, gelen kutusu) NVDA imlecinin altındaki mesajın üzerine fare getirilir; böylece yalnızca fare üzerindeyken görünen düğmelere, örneğin “Git” düğmesine, ulaşılabilir. Discord ön planda olmalıdır.
 - Göz atma kipi bir web sayfasındaki gibi çalışır: oklar, hızlı gezinme tuşları (mesajlar için H, bölgeler için D, düğmeler için B, bağlantılar için K, düzenleme alanları için E, liste öğeleri için I), etkinleştirmek için Enter.
 - Sayfa Discord'u kendiliğinden izler: yeni mesajlar, kanal değişiklikleri.
+- Kanal değiştirdiğinizde odak mesaj alanına gider; yazamadığınız yerde imleç son mesaja gider.
 - Bir kanalın en üstüne ulaştığınızda eski mesajlar yüklenir; uzun listeler (arkadaşlar, üyeler) sonuna ulaştığınızda yüklenir.
 - Bir sunucu veya doğrudan mesaj üzerinde Enter onu açar; bir kanal kategorisinde daraltır veya genişletir.
 - Yanlış yazılmış kelimeler, siz yazarken NVDA'nın hata sesini çalar.
@@ -53,6 +54,7 @@ NVDA ayarlarında Discord App Access kategorisinin üç seçeneği vardır:
 
 - Bağlam menüleri tamamen okunur; kullanıcı ses düzeyi kaydırıcısında sol ve sağ ses düzeyini değiştirir, yukarı ve aşağı menüde gezdirir.
 - Sunucu listesi kendiliğinden odak kipine geçer.
+- Kanal değiştirdiğinizde odak üye listesine değil, mesaj alanına gider.
 
 ## Güncellemeler
 

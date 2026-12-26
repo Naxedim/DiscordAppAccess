@@ -18,10 +18,10 @@ Aceste taste funcționează doar în Discord. Pot fi schimbate în Gesturi de in
 - NVDA+F5: citește din nou întreaga fereastră (aplicația nouă).
 - NVDA+F7: lista de titluri, linkuri, butoane și alte elemente (aplicația nouă).
 - Escape: închide dialogul în care vă aflați; în câmpul de mesaj, înapoi la modul de navigare.
-- Ctrl+End: în lista de mesaje, după ce ați derulat în sus, înapoi la cele mai recente mesaje.
+- Ctrl+End: în lista de mesaje, mergi la ultimul mesaj.
 - Applications sau Shift+F10: meniul elementului pe care vă aflați; pe un cuvânt scris greșit, corecturile.
 - NVDA+alt+f: listează greșelile de ortografie din câmpul de mesaj.
-- NVDA+alt+p: pe un canal vocal, spune ping-ul.
+- NVDA+alt+p: pe un canal vocal, spune ping-ul; la două apăsări, și media și pierderea de pachete.
 - Ctrl+Shift+M și Ctrl+Shift+D: tastele Discord pentru microfon și sunet; NVDA spune ce s-a schimbat.
 - Ctrl+6: deschide al 6-lea server, pe tastaturile la care această tastă dă „-” (AZERTY franțuzesc).
 - NVDA+alt+m: înapoi la ultima opțiune din meniu (aplicația veche).
@@ -42,6 +42,7 @@ Aceste taste funcționează doar în Discord. Pot fi schimbate în Gesturi de in
 - În ferestrele Discord (mesaje fixate, mesaje primite), mesajul de sub cursorul NVDA este survolat cu mouse-ul, astfel încât butoanele care apar doar sub mouse, precum „Sari”, pot fi atinse. Discord trebuie să fie în prim-plan.
 - Modul de navigare funcționează ca pe o pagină web: săgeți, taste de navigare rapidă (H pentru mesaje, D pentru regiuni, B pentru butoane, K pentru linkuri, E pentru câmpuri de editare, I pentru elemente de listă), Enter pentru activare.
 - Pagina urmărește singură Discord: mesaje noi, schimbări de canal.
+- Când schimbați canalul, focalizarea trece în câmpul de mesaj; unde nu puteți scrie, cursorul trece la ultimul mesaj.
 - Mesajele mai vechi se încarcă atunci când ajungeți la începutul unui canal; listele lungi (prieteni, membri) se încarcă atunci când ajungeți la sfârșitul lor.
 - Enter pe un server sau pe un mesaj direct îl deschide; pe o categorie de canale, o restrânge sau o extinde.
 - Cuvintele scrise greșit redau sunetul de eroare al NVDA pe măsură ce tastați.
@@ -53,6 +54,7 @@ Aceste taste funcționează doar în Discord. Pot fi schimbate în Gesturi de in
 
 - Meniurile contextuale sunt citite integral; pe glisorul de volum al utilizatorului, stânga și dreapta schimbă volumul, iar sus și jos se deplasează prin meniu.
 - Lista de servere trece singură în modul de focalizare.
+- Când schimbați canalul, focalizarea trece în câmpul de mesaj, nu în lista de membri.
 
 ## Actualizări
 
