@@ -15,6 +15,8 @@ State = controlTypes.State
 
 # Au plus tant d'éléments écrits ou décrits : une page jamais sans fin, même si Phoenix boucle.
 NOEUDS_MAX = 6000
+# Rôles web qui font d'un groupe une région (touche D), à toute profondeur : Phoenix les donne depuis la 2.0.102170.
+ROLES_REGION = {"navigation", "main", "complementary", "region", "banner", "contentinfo", "search", "form"}
 
 class Noeud:
 	"""Un élément de l'arbre, avec ce qu'il faut pour l'écrire. element : l'élément UIA (ou ce qu'on veut)."""

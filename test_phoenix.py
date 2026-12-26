@@ -94,6 +94,68 @@ class Essais(unittest.TestCase):
 		self.assertEqual(liste, [])
 
 
+class SansModeNavigation(unittest.TestCase):
+	"""Ce que NVDA dit au focus : en mode formulaire, et partout quand le mode navigation est coupé (NVDA+alt+n)."""
+
+	class Element:
+		"""Un élément UIA de Phoenix ; web : ses propriétés web (rôle, puis propriétés)."""
+		windowClassName, UIAElement, states, next, isCurrent = "Zed::Window", object(), frozenset(), None, "aucun"
+		presType_layout, description = "disposition", "subMenu"
+
+		def __init__(self, role=None, name="", web=()):
+			self.role, self.name = role, name
+			self.web = dict(zip((30101, 30102), web))
+
+		def _getUIACacheablePropertyValue(self, numero):
+			return self.web.get(numero, "")
+
+	def _classes(self, *element, **web):
+		liste = []
+		phoenix.PartiePhoenix().chooseNVDAObjectOverlayClasses(self.Element(*element, **web), liste)
+		self.assertIs(liste.pop(), objets.ElementDePhoenix)
+		return liste
+
+	def test_region_dite_comme_dans_l_ancien_discord(self):
+		# Journal du 26/12 : « Encadré des serveurs, groupe » au lieu de « navigation région ».
+		for web, role, landmark in (("navigation", Role.LANDMARK, "navigation"), ("main", Role.LANDMARK, "main"),
+				("region", Role.REGION, None)):
+			self.assertEqual(self._classes(Role.GROUPING, "Serveurs", web=(web,)), [objets.RegionDePhoenix])
+			region = types.SimpleNamespace(_getUIACacheablePropertyValue=lambda numero, web=web: web)
+			self.assertIs(objets.RegionDePhoenix._get_role(region), role)
+			self.assertEqual(objets.RegionDePhoenix._get_landmark(region), landmark)
+		self.assertEqual(self._classes(Role.GROUPING, "", web=("navigation",)), [objets.RegionDePhoenix])
+		self.assertEqual(self._classes(Role.GROUPING, "Personne", web=("group",)), [])
+
+	def test_message_dit_article(self):
+		self.assertEqual(self._classes(Role.GROUPING, "Auteur , bonjour , 10:07", web=("article",)), [objets.MessageDePhoenix])
+		self.assertIs(objets.MessageDePhoenix._get_role(None), Role.ARTICLE)
+
+	def test_document_et_groupe_sans_nom_muets(self):
+		for role, web in ((Role.DOCUMENT, "document"), (Role.GROUPING, "group"), (Role.GROUPING, "region")):
+			self.assertEqual(self._classes(role, "", web=(web,)), [objets.ConteneurSansNom])
+		self.assertEqual(self._classes(Role.DOCUMENT, "Aide"), [])
+		self.assertEqual(objets.ConteneurSansNom._get_presentationType(self.Element()), "disposition")
+		self.assertIsNone(objets.ConteneurSansNom.reportFocus(self.Element()))
+
+	def test_description_sans_mots_anglais_ni_repetition(self):
+		for nom, description, attendu in (
+			("Plus", "subMenu", None), ("salon-1", "current page", None), ("Boîte", "opens dialog", None),
+			("Envoyer un MP Personne", "Envoyer un MP", None), ("Retour", "Retour Alt Flèche vers la gauche", "Alt Flèche vers la gauche"),
+			("Zoom", "Ajuste la taille.", "Ajuste la taille."), ("Personne", None, None), ("", "En ligne", "En ligne"),
+		):
+			self.assertEqual(objets.descriptionUtile(nom, description), attendu, nom)
+		recouvert = type("Recouvert", (objets.ElementDePhoenix, self.Element), {})
+		self.assertIsNone(recouvert(Role.BUTTON, "Plus")._get_description())
+
+	def test_salon_ouvert_page_courante_au_focus(self):
+		recouvert = type("Recouvert", (objets.ElementDePhoenix, self.Element), {})
+		courante = page_phoenix.IsCurrent.PAGE
+		self.assertIs(recouvert(Role.LINK, "salon-1", web=("link", "current=page"))._get_isCurrent(), courante)
+		self.assertEqual(recouvert(Role.LINK, "salon-2", web=("link", "level=2"))._get_isCurrent(), "aucun")
+		# Onglet des paramètres : « sélectionné » le dit déjà.
+		self.assertEqual(recouvert(Role.TAB, "Voix", web=("tab", "current=page"))._get_isCurrent(), "aucun")
+
+
 class CurseurDEcriture(unittest.TestCase):
 	"""Touche Applications dans la zone d'écriture : clic droit sur le mot du curseur (menu du correcteur)."""
 

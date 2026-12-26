@@ -14,9 +14,9 @@ import re
 import controlTypes
 
 try:
-	from ._discordPhoenixStructure import NOEUDS_MAX, Fiche, Noeud, Page  # noqa: F401 (Fiche : pour les essais)
+	from ._discordPhoenixStructure import NOEUDS_MAX, ROLES_REGION, Fiche, Noeud, Page  # noqa: F401 (Fiche : pour les essais)
 except ImportError:  # chargé hors du paquet appModules (page_phoenix.py, essais)
-	from _discordPhoenixStructure import NOEUDS_MAX, Fiche, Noeud, Page  # noqa: F401
+	from _discordPhoenixStructure import NOEUDS_MAX, ROLES_REGION, Fiche, Noeud, Page  # noqa: F401
 
 Role = controlTypes.Role
 State = controlTypes.State
@@ -47,9 +47,6 @@ CLASSE_TITRE = "mana-heading-named-by-text"
 ENFANTS_EN_LIGNE_MAX = 12
 # Fenêtre (0) > panneau Discord (1) > grandes parties (2).
 PROFONDEUR_REGION = 2
-# Rôles web qui font d'un groupe une région (touche D), à toute profondeur : Phoenix les donne depuis la 2.0.102170.
-ROLES_REGION = {"navigation", "main", "complementary", "region", "banner", "contentinfo", "search", "form"}
-
 
 
 def _champ(role, **valeurs):

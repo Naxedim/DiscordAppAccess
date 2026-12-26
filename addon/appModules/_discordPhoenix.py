@@ -36,8 +36,8 @@ from appModules._discordPhoenixEcriture import (
 	positionDuCurseurDEcriture, sansMenu, texteEtCurseur,
 )
 from appModules._discordPhoenixObjets import (
-	BoutonSansNom, CaseDeMenuPhoenix, FenetreDePhoenix, InterrupteurPhoenix, OptionDeSousMenu, RacinePhoenix,
-	documentPhoenixDuFocus, estRacinePhoenix, premiereOptionDuMenu, sansNombres,
+	BoutonSansNom, CaseDeMenuPhoenix, ElementDePhoenix, FenetreDePhoenix, InterrupteurPhoenix, OptionDeSousMenu,
+	RacinePhoenix, classeDuConteneur, documentPhoenixDuFocus, estRacinePhoenix, premiereOptionDuMenu, sansNombres,
 )
 from appModules._discordPhoenixRapport import texteDuRapport  # noqa: F401 (appelé par discord.py : phoenix.texteDuRapport)
 from appModules._discordPhoenixVoixEtServeurs import caractereDeLaTouche, lirePing, ouvrirServeur
@@ -127,11 +127,17 @@ class PartiePhoenix(appModuleHandler.AppModule):
 			suite(obj, clsList)
 		if not estPhoenix(obj):
 			return
+		role = _lire(obj, "role")
+		if _lire(obj, "UIAElement") is not None:
+			clsList.insert(0, ElementDePhoenix)
+			if role in (Role.GROUPING, Role.DOCUMENT):
+				classe = classeDuConteneur(obj, role)
+				if classe is not None:
+					clsList.insert(0, classe)
 		if estRacinePhoenix(obj):
 			clsList.insert(0, RacinePhoenix)
-		elif _lire(obj, "role") == Role.WINDOW and _lire(obj, "UIAElement") is not None and (_lire(obj, "name") or "").strip():
+		elif role == Role.WINDOW and _lire(obj, "UIAElement") is not None and (_lire(obj, "name") or "").strip():
 			clsList.insert(0, FenetreDePhoenix)
-		role = _lire(obj, "role")
 		if role in ROLES_BOUTON:
 			clsList.insert(0, BoutonSansNom)
 		if role == Role.EDITABLETEXT and hasattr(obj, "_get_TextInfo"):

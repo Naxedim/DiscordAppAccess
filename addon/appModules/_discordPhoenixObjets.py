@@ -1,9 +1,13 @@
 # -*- coding: utf-8 -*-
 """Discord App Access, nouvelle application Discord (Phoenix) : objets NVDA corrigés.
 
-Classes de recouvrement (boutons sans nom, fenêtres internes, interrupteurs, cases de menu, racine qui porte le
-mode navigation) et ce qu'il faut pour les reconnaître. Choisies par PartiePhoenix.chooseNVDAObjectOverlayClasses.
+Classes de recouvrement (régions, messages, boutons sans nom, fenêtres internes, interrupteurs, cases de menu, racine
+qui porte le mode navigation) et ce qu'il faut pour les reconnaître. Choisies par
+PartiePhoenix.chooseNVDAObjectOverlayClasses. C'est ce que NVDA dit au focus : en mode formulaire, et partout quand le
+mode navigation est coupé (NVDA+alt+n).
 """
+
+import re
 
 import addonHandler
 import api
@@ -12,6 +16,7 @@ from logHandler import log
 from NVDAObjects import NVDAObject
 
 from appModules._discordCommun import _lire, estPhoenix
+from appModules._discordPhoenixStructure import ROLES_REGION, estCourant
 from appModules._discordReglages import modeNavigation
 
 addonHandler.initTranslation()
@@ -21,6 +26,85 @@ Role = controlTypes.Role
 ROLES_OPTION_DE_MENU = {Role.MENUITEM, Role.CHECKMENUITEM, Role.RADIOMENUITEM, Role.CHECKBOX}
 # Au plus tant d'éléments parcourus dans un arbre (menu, rapport) : jamais de boucle sans fin.
 ELEMENTS_MAX = 400
+# Propriétés UIA (numéros fixes) où Phoenix met le rôle et les états qu'aurait l'élément dans une page web.
+UIA_ARIA_ROLE = 30101
+UIA_ARIA_PROPERTIES = 30102
+# Ce qu'UIA ne sait pas dire (ce bouton ouvre un menu, ce lien est la page ouverte), Phoenix l'écrit dans la description
+# avec les mots anglais de NVDA : NVDA les lisait tels quels, dans toutes les langues (relevés du 26/12).
+MOTS_ANGLAIS = {
+	"submenu", "opens dialog", "opens list", "opens grid", "opens tree", "current", "current page", "current step",
+	"current location", "current date", "current time",
+}
+
+
+def proprieteWeb(obj, numero):
+	"""Le texte d'une propriété web d'un élément (UIA_ARIA_ROLE, UIA_ARIA_PROPERTIES), ou None."""
+	try:
+		return obj._getUIACacheablePropertyValue(numero) or None
+	except Exception:
+		return None
+
+
+def descriptionUtile(nom, description):
+	"""Ce que la description d'un élément ajoute à son nom, ou None : rien si tous ses mots y sont déjà (« Envoyer un MP »
+	pour « Envoyer un MP Personne »), la suite si elle le répète (« Retour », puis « Retour Alt Flèche vers la gauche »)."""
+	texte, nom = (" ".join((t or "").split()) for t in (description, nom))
+	if texte.lower() in MOTS_ANGLAIS or set(re.findall(r"\w+", texte.lower())) <= set(re.findall(r"\w+", nom.lower())):
+		return None
+	return texte[len(nom):].strip() if nom and texte.startswith(nom + " ") else texte
+
+
+class ElementDePhoenix(NVDAObject):
+	"""Tout élément de Phoenix : sa description sans mots anglais ni répétition, « page courante » sur le salon ouvert."""
+
+	def _get_description(self):
+		return descriptionUtile(self.name, super().description)
+
+	def _get_isCurrent(self):
+		if self.role == Role.LINK and estCourant(proprieteWeb(self, UIA_ARIA_PROPERTIES)):
+			return controlTypes.IsCurrent.PAGE
+		return super().isCurrent
+
+
+class RegionDePhoenix(NVDAObject):
+	"""Partie de la fenêtre que Phoenix marque comme une région : « Encadré des serveurs, navigation région » en y
+	entrant, comme dans l'ancien Discord. NVDA disait « groupe » (journal du 26/12)."""
+
+	def _get_role(self):
+		return Role.REGION if proprieteWeb(self, UIA_ARIA_ROLE) == "region" else Role.LANDMARK
+
+	def _get_landmark(self):
+		region = proprieteWeb(self, UIA_ARIA_ROLE)
+		return region if region != "region" else None
+
+
+class MessageDePhoenix(NVDAObject):
+	"""Un message : « article », comme dans l'ancien Discord. NVDA disait « groupe »."""
+
+	def _get_role(self):
+		return Role.ARTICLE
+
+
+class ConteneurSansNom(NVDAObject):
+	"""Le document et le groupe sans nom autour de la liste des messages : rien à en dire. NVDA disait « document », puis
+	« groupe » : F6 pose le focus sur ce groupe un instant, avant le message."""
+
+	def _get_presentationType(self):
+		return self.presType_layout
+
+	def reportFocus(self):
+		pass
+
+
+def classeDuConteneur(obj, role):
+	"""La classe d'un groupe ou d'un document de Phoenix (région, message, sans nom), ou None."""
+	if not (_lire(obj, "name") or "").strip():
+		# Une région sans nom (les catégories d'émojis) se dit quand même, sauf « region », que NVDA tait aussi.
+		if role == Role.GROUPING and proprieteWeb(obj, UIA_ARIA_ROLE) in ROLES_REGION - {"region"}:
+			return RegionDePhoenix
+		return ConteneurSansNom
+	web = proprieteWeb(obj, UIA_ARIA_ROLE) if role == Role.GROUPING else None
+	return MessageDePhoenix if web == "article" else RegionDePhoenix if web in ROLES_REGION else None
 
 
 def etiquetteSuivante(obj):
@@ -163,7 +247,6 @@ def optionQuiOuvre(sousMenu):
 
 def sansNombres(texte):
 	"""Le texte sans ses nombres ni le mot qui suit chacun (« 0 minute, 15 secondes » -> « #, # »)."""
-	import re
 	return re.sub(r"\d+(?:\s|\xa0)*\w*", "#", texte or "")
 
 

@@ -51,7 +51,7 @@ _module("core", callLater=lambda delai, fonction: fonction())
 signales = []
 _module("browseMode", reportPassThrough=signales.append)
 _module("appModuleHandler", AppModule=_Base)
-_module("controlTypes", Role=Role, OutputReason=enum.Enum("OutputReason", "FOCUS CARET"))
+_module("controlTypes", Role=Role, State=enum.Enum("State", "FOCUSABLE"), OutputReason=enum.Enum("OutputReason", "FOCUS CARET"))
 _module("globalVars", appArgs=types.SimpleNamespace(configPath=tempfile.mkdtemp(prefix="essai-discord-"), secure=False))
 _module("config", conf=types.SimpleNamespace(spec={}))
 _module("globalPluginHandler", GlobalPlugin=_Base)
