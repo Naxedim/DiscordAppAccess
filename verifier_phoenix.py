@@ -4,7 +4,7 @@ changement des règles de la page. Sans NVDA ; lecture seule, ni touche ni clic 
 
 Usage :
   python verifier_phoenix.py [ARBRE.json] [--noms]
-      La fenêtre ouverte (ou un relevé d'arbre_phoenix.ps1) : les parties trouvées, puis ce qui est à regarder (bouton
+      La fenêtre ouverte (ou un relevé d'arbre_phoenix.py) : les parties trouvées, puis ce qui est à regarder (bouton
       lu deux fois, texte qui répète un bouton, message sans heure, texte de Discord absent de la page).
   python verifier_phoenix.py --garder NOM [ARBRE.json]
       En plus, garde ce relevé comme modèle : l'arbre et la page attendue, chaque mot remplacé par un mot neutre.
@@ -35,7 +35,9 @@ from _discordCommun import PONCTUATION, masquer  # noqa: E402
 
 MODELES = os.path.join(page_phoenix.ICI, "rapports", "modeles")
 # Ce qu'un modèle garde d'un élément, en plus de son nom et de sa valeur rendus neutres : rien d'autre n'y entre.
-CLES_SANS_TEXTE = ("type", "classe", "focalisable", "actif", "bascule", "deplie", "choisi", "rid")
+CLES_SANS_TEXTE = (
+	"type", "classe", "focalisable", "actif", "bascule", "deplie", "choisi", "rid", "niveau", "ariaRole", "aria",
+)
 
 
 def mots(texte):
@@ -47,31 +49,37 @@ def _estTexteSimple(noeud):
 
 
 def lignesDe(page):
-	"""[texte, noms des boutons] de chaque ligne de la page, dans l'ordre."""
+	"""[texte, boutons (nom, noeud)] de chaque ligne de la page, dans l'ordre."""
 	debuts = sorted(set(page.debutsDeLigne))
 	lignes = [[page.texte[debut:page.ligneDe(debut)[1]].strip(), []] for debut in debuts]
 	for fiche in page.fiches:
 		if fiche.champ is not None and fiche.champ.get("role") in pagePhoenix.ROLES_BOUTON:
-			lignes[bisect.bisect_right(debuts, fiche.debut) - 1][1].append(page.texte[fiche.debut:fiche.fin].strip())
+			lignes[bisect.bisect_right(debuts, fiche.debut) - 1][1].append(
+				(page.texte[fiche.debut:fiche.fin].strip(), fiche.noeud))
 	return lignes
 
 
 def _repetitions(page):
 	bouton = None
 	for texte, boutons in lignesDe(page):
-		if bouton and boutons and boutons[0] != bouton and boutons[0].startswith(bouton):
-			yield "bouton lu deux fois", boutons[0]
+		# Un bouton double contient des textes ; « Plus » (d'un message) puis « Plus d'options » (la zone pour écrire)
+		# sont deux boutons.
+		if bouton and boutons and boutons[0][1].enfants and boutons[0][0] != bouton and boutons[0][0].startswith(bouton):
+			yield "bouton lu deux fois", boutons[0][0]
 		elif bouton and not boutons and mots(texte) and mots(texte) <= mots(bouton):
 			yield "texte qui répète le bouton d'avant", texte
 			continue
-		bouton = boutons[-1] if boutons else None
+		bouton = boutons[-1][0] if boutons else None
 
 
 def _messagesSansHeure(page):
+	"""L'heure est dans la première ligne, ou dans l'en-tête (une réponse commence par ce à quoi elle répond)."""
+	titres = [f for f in page.fiches if (f.champ or {}).get("role") == Role.HEADING]
 	for fiche in page.fiches:
 		if fiche.champ is not None and fiche.champ.get("role") == Role.ARTICLE:
 			premiere = page.texte[fiche.debut:page.ligneDe(fiche.debut)[1]].strip()
-			if not any(c.isdigit() for c in premiere):
+			entetes = [page.texte[t.debut:t.fin] for t in titres if fiche.debut <= t.debut < fiche.fin]
+			if not any(c.isdigit() for ligne in [premiere] + entetes for c in ligne):
 				yield "message sans heure", premiere
 
 

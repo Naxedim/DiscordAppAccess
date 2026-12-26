@@ -2205,7 +2205,7 @@ class Verification(unittest.TestCase):
 		self.outil = importlib.import_module("verifier_phoenix")
 
 	def _releve(self):
-		"""Un relevé comme en écrit arbre_phoenix.ps1 : un message, un bouton double avec son infobulle."""
+		"""Un relevé comme en écrit arbre_phoenix.py : un message, un bouton double avec son infobulle."""
 		def element(type_, nom, *enfants, **autres):
 			return dict({"type": type_, "nom": nom, "classe": "", "focalisable": type_ == 50000, "rid": [len(nom), type_],
 				"enfants": list(enfants)}, **autres)
@@ -2223,9 +2223,13 @@ class Verification(unittest.TestCase):
 	def test_defauts_vus(self):
 		def bouton(nom):
 			return Noeud(Role.BUTTON, nom, focalisable=True)
+		double = bouton("Détails État")
+		double.enfants = [_texte("État"), Noeud(Role.GRAPHIC, "Signal")]
 		page = pagePhoenix.construirePage(Noeud(Role.WINDOW, "Discord", enfants=[
-			Noeud(Role.GROUPING, "Panneau", enfants=[bouton("Détails"), bouton("Détails État"), bouton("Réagir joie")]),
-			Noeud(Role.PANE, "", enfants=[_texte(":joie:")])]))
+			Noeud(Role.GROUPING, "Panneau", enfants=[bouton("Détails"), double, bouton("Réagir joie")]),
+			Noeud(Role.PANE, "", enfants=[_texte(":joie:")]),
+			# Deux boutons, dans un message puis dans la zone pour écrire : rien à signaler.
+			Noeud(Role.GROUPING, "Message", enfants=[bouton("Plus")]), bouton("Plus d'options")]))
 		racine = Noeud(Role.WINDOW, "Discord", enfants=[_texte("Appel entrant"), Noeud(Role.STATICTEXT, "", enfants=[
 			_texte("Réagir"), _texte("mardi 10:07")])])
 		self.assertEqual(self.outil.aRegarder(racine, page), [

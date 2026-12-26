@@ -2,16 +2,14 @@
 """Montre la page que le mode navigation de l'extension lira dans Discord Phoenix, sans NVDA.
 
 Usage : python page_phoenix.py [ARBRE.json] [--champs]
-Sans fichier, lit l'arbre de la fenêtre ouverte avec arbre_phoenix.ps1. --champs : rôles et états en plus.
+Sans fichier, lit l'arbre de la fenêtre ouverte (arbre_phoenix.py). --champs : rôles et états en plus.
 Chaque ligne commence par son rôle entre crochets quand elle en a un, comme NVDA l'annoncera.
 """
 
 import enum
 import json
 import os
-import subprocess
 import sys
-import tempfile
 import types
 
 ICI = os.path.dirname(os.path.abspath(__file__))
@@ -52,15 +50,14 @@ def noeud(d):
 		etats.add(structure.etatChoisi(role))
 	rid = tuple(d.get("rid") or ()) or None
 	return pagePhoenix.Noeud(role, d.get("nom"), d.get("classe"), bool(d.get("focalisable")), etats,
-		d.get("valeur") or None, [noeud(e) for e in d.get("enfants") or []], rid=rid)
+		d.get("valeur") or None, [noeud(e) for e in d.get("enfants") or []], rid=rid, niveau=d.get("niveau"))
 
 
 def lireJson(chemin=None):
 	"""Le relevé tel quel (dictionnaires) : celui du fichier, ou celui de la fenêtre ouverte."""
 	if chemin is None:
-		chemin = os.path.join(tempfile.gettempdir(), "arbre_phoenix.json")
-		subprocess.run(["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File",
-			os.path.join(ICI, "arbre_phoenix.ps1"), chemin], check=True)
+		import arbre_phoenix
+		return arbre_phoenix.lire()
 	with open(chemin, encoding="utf-8-sig") as f:
 		return json.load(f)
 

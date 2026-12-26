@@ -169,8 +169,9 @@ To add a feature, put it in the file of its role, or in a new file named after i
 `__gestures`) stay in the class NVDA reads them from (`_discordPhoenix.py`, `_discordPhoenixDocument.py`).
 
 - Tests: `python test_discord.py` (older app, module order, report) and `python test_phoenix.py` (new app).
-- Look at the page of the open new app without NVDA: `python page_phoenix.py` (reads the window with
-  `arbre_phoenix.ps1`).
+- Look at the page of the open new app without NVDA: `python page_phoenix.py` (`arbre_phoenix.py` reads the window).
+- The tests and these tools use two files of a toolbox kept in another folder (`boite a outils/nvda`): the package
+  builder and the UI Automation reader.
 - Translations: `traductions.py` writes `addon/locale` (`python traductions.py --verifier` checks them).
 - Build: the `.po` files are compiled into `.mo` files in the `.nvda-addon` package.
 
