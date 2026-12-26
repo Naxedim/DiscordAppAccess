@@ -29,10 +29,11 @@ UIA_VALUE = 30045
 UIA_EXPAND_COLLAPSE = 30070
 UIA_IS_SELECTED = 30079
 UIA_TOGGLE = 30086
+UIA_ARIA_ROLE = 30101
 UIA_HEADING_LEVEL = 30173
 PROPRIETES = (
 	UIA_RUNTIME_ID, UIA_CONTROL_TYPE, UIA_NAME, UIA_IS_KEYBOARD_FOCUSABLE, UIA_IS_ENABLED, UIA_CLASS_NAME,
-	UIA_IS_PASSWORD, UIA_VALUE, UIA_EXPAND_COLLAPSE, UIA_IS_SELECTED, UIA_TOGGLE, UIA_HEADING_LEVEL,
+	UIA_IS_PASSWORD, UIA_VALUE, UIA_EXPAND_COLLAPSE, UIA_IS_SELECTED, UIA_TOGGLE, UIA_ARIA_ROLE, UIA_HEADING_LEVEL,
 )
 TREE_SCOPE_SUBTREE = 7
 TREE_SCOPE_ELEMENT_ET_ENFANTS = 3
@@ -80,7 +81,7 @@ def roleUIA(typeDeControle):
 def _rolesPropres():
 	"""Pour chaque propriété lue seulement sur certains rôles (rôle UIA d'origine, avant la bascule), ces rôles.
 	Chaque propriété lue coûte un appel COM : sur ~950 éléments, surtout des textes et des groupes, lire les
-	12 propriétés partout prenait l'essentiel des 230 ms d'une relecture (journal du 16/12). La page ne se
+	toutes les propriétés partout prenait l'essentiel des 230 ms d'une relecture (journal du 16/12). La page ne se
 	sert de chacune que pour ces rôles (voir _discordPhoenixStructure.roleEtEtatsDeBascule et la page)."""
 	return {
 		UIA_TOGGLE: {Role.BUTTON, Role.CHECKBOX, Role.MENUITEM, Role.CHECKMENUITEM, Role.RADIOMENUITEM, Role.SPLITBUTTON},
@@ -88,6 +89,7 @@ def _rolesPropres():
 		UIA_IS_SELECTED: {Role.TREEVIEWITEM, Role.LISTITEM, Role.TAB, Role.RADIOBUTTON, Role.DATAITEM},
 		UIA_IS_PASSWORD: {Role.EDITABLETEXT},
 		UIA_VALUE: {Role.EDITABLETEXT, Role.COMBOBOX, Role.SLIDER, Role.SPINBUTTON, Role.PROGRESSBAR},
+		UIA_ARIA_ROLE: {Role.GROUPING},
 		UIA_HEADING_LEVEL: {Role.STATICTEXT},
 	}
 
@@ -122,8 +124,7 @@ def noeudDe(element, profondeur=0):
 		etats.add(structure.etatChoisi(role))
 	niveau = lire(UIA_HEADING_LEVEL, int)
 	if niveau and NIVEAU_TITRE_1 <= niveau <= NIVEAU_TITRE_1 + 8:
-		# Le rôle reste celui de Phoenix (texte) : les règles de la page (faites sur l'arbre vu de l'extérieur,
-		# où ces titres sont des textes) s'appliquent ; le niveau de Phoenix ne sert que si aucune ne donne de titre.
+		# Le rôle reste celui de Phoenix (texte) : c'est la page qui en fait un titre (niveauDeTitre).
 		niveau = niveau - NIVEAU_TITRE_1 + 1
 	else:
 		niveau = None
@@ -148,6 +149,7 @@ def noeudDe(element, profondeur=0):
 		element=element,
 		rid=tuple(rid) if rid else None,
 		niveau=niveau,
+		roleWeb=lire(UIA_ARIA_ROLE, str) or None,
 	)
 
 

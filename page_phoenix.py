@@ -50,7 +50,8 @@ def noeud(d):
 		etats.add(structure.etatChoisi(role))
 	rid = tuple(d.get("rid") or ()) or None
 	return pagePhoenix.Noeud(role, d.get("nom"), d.get("classe"), bool(d.get("focalisable")), etats,
-		d.get("valeur") or None, [noeud(e) for e in d.get("enfants") or []], rid=rid, niveau=d.get("niveau"))
+		d.get("valeur") or None, [noeud(e) for e in d.get("enfants") or []], rid=rid, niveau=d.get("niveau"),
+		roleWeb=d.get("ariaRole") if role == Role.GROUPING else None)
 
 
 def lireJson(chemin=None):

@@ -900,9 +900,87 @@ class Page(unittest.TestCase):
 		self.assertTrue(pagePhoenix._boutonDAuteur(Noeud(Role.BUTTON, "Personne")))
 		self.assertFalse(pagePhoenix._boutonDAuteur(Noeud(Role.BUTTON, "🖥️")))
 
+	def _message(self, nom, *enfants, texte="", suite=()):
+		"""Les lignes d'un message : enfants, les morceaux de son texte ; suite, ce qui vient après (aperçu, boutons)."""
+		contenu = Noeud(Role.GROUPING, texte, roleWeb="paragraph", enfants=list(enfants))
+		message = Noeud(Role.GROUPING, "Auteur , %s , 10:07" % nom, focalisable=True, enfants=[contenu] + list(suite))
+		page = pagePhoenix.construirePage(Noeud(Role.WINDOW, "Discord", enfants=[Noeud(Role.LIST, "Messages",
+			enfants=[Noeud(Role.LISTITEM, "", enfants=[message])])]))
+		lignes = [page.texte[d:f].strip() for d, f in (page.ligneDe(o) for o in sorted(set(page.debutsDeLigne)))]
+		self.assertEqual(lignes[0], "10:07")
+		return [ligne for ligne in lignes[1:] if ligne]
+
+	def _lien(self, nom="https://exemple.org"):
+		return Noeud(Role.LINK, nom, focalisable=True)
+
+	def test_paragraphe_perdu_entre_un_lien_et_son_apercu(self):
+		# Boîte de réception, 26/12 : après le lien, tout le message manquait, le nom du site étant pris dans ce texte.
+		mention = Noeud(Role.BUTTON, "@tous", focalisable=True, etats={State.COLLAPSED}, enfants=[_texte("@tous")])
+		apercu = Noeud(Role.GROUPING, "", roleWeb="article", enfants=[
+			_texte("Exemple.org"), self._lien("Le titre du site"), _texte("La description du site.")])
+		retirer = Noeud(Role.BUTTON, "Retirer les aperçus", focalisable=True)
+		reaction = Noeud(Role.BUTTON, "joie, 1 réaction", focalisable=True, enfants=[_texte("1")])
+		nom = ("@tous https://exemple.org\n\nL'équipe d'Exemple.org te salue.\nBonnes fêtes ! Retirer les aperçus "
+			"Le titre du site La description du site.")
+		self.assertEqual(self._message(nom, mention, self._lien(), suite=[retirer, apercu, reaction]), [
+			"@tous https://exemple.org", "L'équipe d'Exemple.org te salue.", "Bonnes fêtes !", "Retirer les aperçus",
+			"Exemple.org", "Le titre du site", "La description du site.", "joie, 1 réaction"])
+
+	def test_texte_perdu_entre_deux_liens(self):
+		self.assertEqual(self._message("voir https://a.org ou bien\nhttps://b.org, merci", _texte("voir"),
+			self._lien("https://a.org"), self._lien("https://b.org")), ["voir https://a.org ou bien", "https://b.org, merci"])
+
+	def test_message_court_jamais_relu_dans_le_nom(self):
+		# « e » était trouvé dans le nom de l'auteur, et la suite (« ur , e ») faisait une ligne (26/12).
+		self.assertEqual(self._message("e", _texte("e"), texte="e"), ["e"])
+		self.assertEqual(self._message("e e @Personne", _texte("e e "), Noeud(Role.BUTTON, "@Personne", focalisable=True)),
+			["e e @Personne"])
+
+	def test_morceau_introuvable_rien_n_est_ajoute_autour(self):
+		image = Noeud(Role.GRAPHIC, "chat")
+		self.assertEqual(self._message("un :minou: et la suite", _texte("un"), image, _texte("et la suite")),
+			["un chat et la suite"])
+		self.assertEqual(self._message("un :minou:", _texte("un"), image), ["un chat"])
+
+	def test_mots_en_gras_sur_leur_ligne(self):
+		# Aide d'un bot : une commande en gras puis son explication, chacune sur sa ligne ; le titre à part. Phoenix ne
+		# garde ces retours à la ligne que dans le nom.
+		def gras(texte):
+			return Noeud(Role.STATICTEXT, "", enfants=[_texte(texte)])
+		nom = "Commandes : ^a : la première.\n^b : la seconde.\n^c : la dernière."
+		morceaux = [Noeud(Role.STATICTEXT, "Commandes :", niveau=2, enfants=[_texte("Commandes :")])]
+		for commande, explication in (("^a :", "la première."), ("^b :", "la seconde."), ("^c :", "la dernière.")):
+			morceaux += [gras(commande), _texte(explication)]
+		self.assertEqual(self._message(nom, *morceaux, texte=nom), nom.replace(": ^a", ":\n^a").split("\n"))
+
+	def test_long_message_compose_tient_sur_sa_ligne(self):
+		# Au-delà de douze morceaux, chaque morceau était une ligne. « modifié » reste au bout de la ligne.
+		morceaux = []
+		for rang in range(8):
+			morceaux += [_texte("mot%d" % rang), Noeud(Role.BUTTON, "@Ami%d" % rang, focalisable=True)]
+		nom = " ".join(e.nom for e in morceaux)
+		morceaux.append(Noeud(Role.STATICTEXT, "Modification : hier", enfants=[_texte("(modifié)")]))
+		self.assertEqual(self._message(nom + " (modifié)", *morceaux, texte=nom), [nom + " (modifié)"])
+
+	def test_morceaux_qui_se_touchent(self):
+		self.assertEqual(self._message("salut @Personne, in**cro**yable !".replace("**", ""), _texte("salut "),
+			Noeud(Role.BUTTON, "@Personne", focalisable=True), _texte(", in"),
+			Noeud(Role.STATICTEXT, "", enfants=[_texte("cro")]), _texte("yable !")), ["salut @Personne, incroyable !"])
+
+	def test_mots_d_un_message_jamais_deja_dits(self):
+		# « 3 » après « 3 mentions » (compteur d'un serveur) est tu ; dans un message, chaque mot compte.
+		self.assertEqual(self._message("non non non", _texte("non"), Noeud(Role.STATICTEXT, "", enfants=[_texte("non")]),
+			_texte("non"), texte="non non non"), ["non non non"])
+		self.assertEqual(self._message("10", _texte("10"), texte="10"), ["10"])
+
+	def test_mot_apres_deux_mentions_pas_une_infobulle(self):
+		# Deux boutons puis un mot de leur nom : dans une barre, c'est une infobulle ; dans un message, un vrai mot.
+		self.assertEqual(self._message("oui @Ami @Personne personne", _texte("oui "), Noeud(Role.BUTTON, "@Ami", focalisable=True),
+			Noeud(Role.BUTTON, "@Personne", focalisable=True), _texte("personne")), ["oui @Ami @Personne personne"])
+
 	def test_lignes_apres_un_lien_prises_dans_le_nom(self):
 		# Phoenix arrête le texte au lien dans l'arbre ; la suite n'est que dans le nom du message.
-		corps = Noeud(Role.GROUPING, enfants=[
+		corps = Noeud(Role.GROUPING, roleWeb="paragraph", enfants=[
 			Noeud(Role.STATICTEXT, "ligne un\nvoici le lien :\n"),
 			Noeud(Role.LINK, "https://exemple.org", focalisable=True),
 		])

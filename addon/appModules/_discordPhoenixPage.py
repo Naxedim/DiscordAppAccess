@@ -8,6 +8,7 @@ _discordPhoenixStructure ; ce qu'on y cherche ensuite (liste des messages, touch
 _discordPhoenixReperes. Ce module ne dépend que de controlTypes : il s'essaie sans NVDA (test_phoenix.py).
 """
 
+import bisect
 import re
 
 import controlTypes
@@ -273,69 +274,123 @@ def heureDuNom(nom):
 
 
 def _feuilles(noeud):
-	"""Les textes des éléments sans enfant, dans l'ordre de l'arbre."""
+	"""Les textes des éléments sans enfant, dans l'ordre de l'arbre, blancs réduits à une espace."""
 	if not noeud.enfants:
 		if noeud.nom:
-			yield noeud.nom
+			yield " ".join(noeud.nom.split())
 		return
 	for enfant in noeud.enfants:
 		yield from _feuilles(enfant)
 
 
-def _resteDejaPris(noeud):
-	"""Vrai si un groupe sur une ligne dans ce noeud écrit déjà la suite de son nom (ancienne forme de Phoenix)."""
-	for enfant in noeud.enfants:
-		if enfant.role == Role.GROUPING and _enLigne(enfant, True) and resteDuNom(enfant):
-			return True
-		if _resteDejaPris(enfant):
-			return True
-	return False
+class _NomDeMessage:
+	"""Le texte d'un message tel que le dit le nom de l'article (« Auteur , texte , 10:07 »), complet, alors que l'arbre
+	perd des morceaux. Les places (débuts et fins) sont celles de « texte », où tout blanc est une espace : Phoenix met
+	« \\n\\n » dans l'arbre et une espace à sa place dans le nom (16/12), et l'inverse."""
+
+	def __init__(self, brut):
+		heure = HEURE_EN_FIN.search(brut)
+		auteur = brut.find(" , ")
+		self.brut = brut[auteur + 3 if auteur >= 0 else 0:heure.start() if heure else len(brut)]
+		self.texte = " ".join(self.brut.split())
+		self.mots = None
+
+	def retirerDeLaFin(self, texte):
+		"""Le texte ne compte plus s'il finit le nom : aperçu d'un lien, que la page écrit à sa place. Le nom du site
+		n'y est pas."""
+		if texte and self.texte.endswith(texte):
+			self.texte = self.texte[:-len(texte)].rstrip()
+
+	def chercher(self, texte, depuis):
+		"""(début, fin) du texte à partir de depuis, ou None. Juste après, il peut toucher ce qui précède ; plus loin,
+		seulement des mots entiers (« e » n'est pas dans « perdu »)."""
+		debut = depuis + 1 if self.texte.startswith(" ", depuis) else depuis
+		if self.texte.startswith(texte, debut):
+			return debut, debut + len(texte)
+		while True:
+			debut = self.texte.find(texte, debut)
+			fin = debut + len(texte)
+			if debut < 0:
+				return None
+			if not (self._dansUnMot(debut) or self._dansUnMot(fin)):
+				return debut, fin
+			debut += 1
+
+	def _dansUnMot(self, place):
+		return 0 < place < len(self.texte) and self.texte[place - 1].isalnum() and self.texte[place].isalnum()
+
+	def entre(self, debut, fin):
+		"""Ce qui sépare un morceau qui finit à debut d'un autre qui commence à fin, retours à la ligne compris."""
+		if self.mots is None:
+			self.mots, place = [], 0
+			for mot in re.finditer(r"\S+", self.brut):
+				self.mots.append((place, mot.start()))
+				place += mot.end() - mot.start() + 1
+		return self.brut[self._dansLeNom(debut - 1) + 1:self._dansLeNom(fin)]
+
+	def _dansLeNom(self, place):
+		if place >= len(self.texte):
+			place = len(self.texte)
+			if not place:
+				return 0
+			return self._dansLeNom(place - 1) + 1
+		debut, origine = self.mots[bisect.bisect_right(self.mots, (place, len(self.brut))) - 1]
+		return origine + place - debut
 
 
-def _chercher(nom, texte, depuis):
-	"""(début, fin) du texte dans le nom à partir de depuis, ou None. Les blancs comptent pour un seul, quels qu'ils
-	soient : Phoenix met « \\n\\n » dans un texte et une espace à sa place dans le nom de l'article (16/12)."""
-	mots = texte.split()
-	if not mots:
-		trouve = nom.find(texte, depuis)
-		return (trouve, trouve + len(texte)) if trouve >= 0 else None
-	resultat = re.compile(r"\s+".join(re.escape(mot) for mot in mots)).search(nom, depuis)
-	return (resultat.start(), resultat.end()) if resultat else None
+def _placeDe(noeud, nom, depuis):
+	"""(début, fin) dans le nom des textes du noeud, dans l'ordre, ou None s'il en manque un."""
+	debut = None
+	for texte in _feuilles(noeud):
+		trouve = nom.chercher(texte, depuis)
+		if trouve is None:
+			return None
+		debut = trouve[0] if debut is None else debut
+		depuis = trouve[1]
+	return None if debut is None else (debut, depuis)
 
 
-def suiteDuMessage(article, enfants):
-	"""Lignes d'un message que Phoenix ne met que dans le nom de l'article (après un lien, vu le 14/12 : le texte
-	s'arrête au lien dans l'arbre). Rend (rang du dernier enfant dont le texte est dans le nom, lignes), ou None.
-	Les textes du message sont cherchés dans le nom dans l'ordre ; on s'arrête au premier absent (réactions)."""
-	if not article.brut or _resteDejaPris(article):
-		return None
-	position, dernier = 0, None
-	for rang, enfant in enumerate(enfants):
-		positionEnfant = position
-		trouveTout = True
-		for texte in _feuilles(enfant):
-			trouve = _chercher(article.brut, texte, positionEnfant)
-			if trouve is None:
-				trouveTout = False
-				break
-			positionEnfant = trouve[1]
-		if not trouveTout:
-			# Un élément trouvé en partie ne compte pas : la suite écrirait ce qu'il écrit déjà lui-même
-			# (aperçu de bot du 16/12 : description lue deux fois).
-			break
-		position, dernier = positionEnfant, rang
-	if dernier is None:
-		return None
-	# La suite s'arrête où commence le texte d'un élément suivant (aperçu d'un lien, déjà lu par lui-même).
-	fin = len(article.brut)
-	for enfant in enfants[dernier + 1:]:
-		for texte in _feuilles(enfant):
-			trouve = _chercher(article.brut, texte, position)
-			if trouve is not None and trouve[0] < fin:
-				fin = trouve[0]
-	reste = HEURE_EN_FIN.sub("", article.brut[position:fin])
-	lignes = [ligne.strip() for ligne in reste.split("\n") if ligne.strip()]
-	return (dernier, lignes) if lignes else None
+def completerMessage(article, corps):
+	"""Remet dans le texte d'un message (un groupe « paragraph » parmi corps) ce que Phoenix ne laisse que dans le nom de
+	l'article : le texte qui suit un lien (14/12), même quand un aperçu vient ensuite (boîte de réception du 26/12, tout
+	un paragraphe perdu), et les retours à la ligne après un mot en gras. Un morceau absent du nom : rien n'est ajouté ni
+	avant ni après lui, on ne sait pas où il est."""
+	contenu = next((e for e in corps if e.roleWeb == "paragraph"), None)
+	if contenu is None or not contenu.enfants or not article.brut:
+		return
+	if len(contenu.enfants) == 1 and _estTexteSimple(contenu.enfants[0]) and contenu.enfants[0].brut == contenu.brut:
+		return  # neuf messages sur dix : un seul texte, complet
+	nom = _NomDeMessage(article.brut)
+	apercus = False
+	for element in reversed(corps[corps.index(contenu) + 1:]):
+		# Après le texte, le nom dit les aperçus, et ce qui est entre eux et lui (le bouton qui les retire).
+		apercus = apercus or element.roleWeb == "article"
+		for texte in reversed(list(_feuilles(element))) if apercus else ():
+			nom.retirerDeLaFin(texte)
+	enfants, fin, certain = [], 0, False
+	for enfant in contenu.enfants:
+		place = _placeDe(enfant, nom, fin)
+		if place is None:
+			certain = False
+			enfants.append(enfant)
+			continue
+		debut, finDeLEnfant = place
+		if certain:
+			perdu = nom.entre(fin, debut)
+			if perdu.strip() or "\n" in perdu:
+				_ajouterTexte(enfants, perdu)
+			enfant.colle = not perdu[-1:].isspace()
+		enfants.append(enfant)
+		fin, certain = finDeLEnfant, True
+	if certain and fin < len(nom.texte):
+		_ajouterTexte(enfants, nom.entre(fin, len(nom.texte)))
+	contenu.enfants = enfants
+
+
+def _ajouterTexte(enfants, texte):
+	morceau = Noeud(Role.STATICTEXT, texte)
+	morceau.colle = not texte[:1].isspace()
+	enfants.append(morceau)
 
 
 def enfantsAvecEtiquettes(noeud):
@@ -385,6 +440,8 @@ class _Ecrivain:
 		self.dialogue = None
 		# Dans un message (article), à toute profondeur : aucune règle de titre de la page n'y vaut.
 		self.message = False
+		# Dans le texte d'un message ou l'aperçu d'un lien : chaque mot compte, rien n'y est « déjà dit ».
+		self.texteCourant = False
 		# Phoenix marque lui-même les titres de cette page : ils font foi (construirePage).
 		self.titresDonnes = False
 		# Dans le titre d'une section qui se replie (Soundboard), « réduit » reste dit.
@@ -402,8 +459,8 @@ class _Ecrivain:
 			self.page.debutsDeLigne.append(self.pos)
 			self.ligneOuverte = False
 
-	def segment(self, texte, numeroChamp=None):
-		if self.ligneOuverte:
+	def segment(self, texte, numeroChamp=None, colle=False):
+		if self.ligneOuverte and not colle:
 			self._ecrire(" ", self.pile)
 		pile = self.pile + [numeroChamp] if numeroChamp is not None else self.pile
 		# Texte sur plusieurs lignes (brouillon écrit avec Maj+Entrée, nom de bouton) : chaque ligne est une ligne de
@@ -462,7 +519,7 @@ def _feuille(ecrivain, noeud, etiquette, profondeur, enLigne):
 	numero = ecrivain.ouvrir(noeud, champ, profondeur)
 	# Une zone d'édition montre son contenu ; son nom est dit par NVDA (alwaysReportName), pas écrit deux fois.
 	texte = (noeud.valeur or "") if noeud.role in ROLES_NOM_A_DIRE else libelle
-	ecrivain.segment(texte or " ", numero if champ is not None else None)
+	ecrivain.segment(texte or " ", numero if champ is not None else None, noeud.colle)
 	if noeud.role in (Role.RADIOBUTTON, Role.CHECKBOX, Role.SWITCH):
 		# Description écrite dans l'élément (choix « Isolement de la voix » des paramètres) : lue après lui,
 		# comme le texte d'une étiquette dans la page web.
@@ -526,13 +583,18 @@ def dejaDit(nom, precedent):
 
 
 def _texte(ecrivain, noeud, profondeur, enLigne):
-	if not noeud.nom or dejaDit(noeud.nom, ecrivain.dernierTexte):
+	if not noeud.nom:
+		if ecrivain.texteCourant and "\n" in noeud.brut:
+			ecrivain.finLigne()
 		return
-	precedente = ecrivain.page.fiches[-1].noeud if ecrivain.page.fiches else None
-	if (precedente is not None and precedente.role == Role.SWITCH and precedente.nom
-			and precedente.nom.lower() in noeud.nom.lower()):
-		# Infobulle d'un interrupteur : « Ne plus rendre muet » après « Rendre muet » (micro coupé, 15/12).
-		return
+	if not ecrivain.texteCourant:
+		if dejaDit(noeud.nom, ecrivain.dernierTexte):
+			return
+		precedente = ecrivain.page.fiches[-1].noeud if ecrivain.page.fiches else None
+		if (precedente is not None and precedente.role == Role.SWITCH and precedente.nom
+				and precedente.nom.lower() in noeud.nom.lower()):
+			# Infobulle d'un interrupteur : « Ne plus rendre muet » après « Rendre muet » (micro coupé, 15/12).
+			return
 	if not enLigne:
 		ecrivain.finLigne()
 	numero = ecrivain.ouvrir(noeud, None, profondeur)
@@ -543,10 +605,42 @@ def _texte(ecrivain, noeud, profondeur, enLigne):
 		if rang:
 			ecrivain.finLigne()
 		if ligne.strip():
-			ecrivain.segment(ligne.strip())
+			ecrivain.segment(ligne.strip(), colle=noeud.colle and not rang)
 	ecrivain.fermer(numero)
 	if not enLigne:
 		ecrivain.finLigne()
+
+
+def _estUnTexteCourant(ecrivain, noeud):
+	"""Vrai pour le texte d'un message et, dans un message, pour l'aperçu d'un lien ou d'un bot."""
+	return noeud.role == Role.GROUPING and (
+		noeud.roleWeb == "paragraph" or (noeud.roleWeb == "article" and ecrivain.message))
+
+
+def _texteCourant(ecrivain, noeud, profondeur):
+	"""Texte d'un message : ses morceaux se suivent sur la ligne, comme dans une page web (gras, mention, lien, émoji),
+	quel que soit leur nombre ; ses titres et ses listes ont leurs lignes. Aperçu d'un lien : le site, le titre et la
+	description ont chacun leur ligne, sauf deux morceaux qu'une espace joint (« 🖥️ » puis « Titre »)."""
+	ecrivain.finLigne()
+	numero = ecrivain.ouvrir(noeud, None, profondeur)
+	courantAvant, ecrivain.texteCourant = ecrivain.texteCourant, True
+	apercu = noeud.roleWeb == "article"
+	avant = None
+	for enfant in noeud.enfants:
+		if apercu and avant is not None and not (avant.brut[-1:].isspace() or enfant.brut[:1].isspace()):
+			ecrivain.finLigne()
+		avant = enfant
+		niveau = niveauDonne(enfant)
+		if niveau is not None:
+			_ligneDeTitre(ecrivain, [enfant], profondeur + 1, niveau)
+			continue
+		premier = enfant
+		while premier.role == Role.STATICTEXT and premier.enfants:
+			premier.enfants[0].colle, premier = premier.colle, premier.enfants[0]
+		_parcourir(ecrivain, enfant, profondeur + 1, enfant.role in ROLES_FEUILLE or _enLigne(enfant, True))
+	ecrivain.texteCourant = courantAvant
+	ecrivain.fermer(numero)
+	ecrivain.finLigne()
 
 
 def _parcourir(ecrivain, noeud, profondeur=0, enLigne=False, etiquette=None):
@@ -566,6 +660,9 @@ def _parcourir(ecrivain, noeud, profondeur=0, enLigne=False, etiquette=None):
 		return
 	if not noeud.enfants:
 		_texte(ecrivain, noeud, profondeur, enLigne)
+		return
+	if not enLigne and _estUnTexteCourant(ecrivain, noeud):
+		_texteCourant(ecrivain, noeud, profondeur)
 		return
 	if enLigne or _enLigne(noeud, ecrivain.message):
 		if not enLigne:
@@ -621,14 +718,8 @@ def _parcourir(ecrivain, noeud, profondeur=0, enLigne=False, etiquette=None):
 	if dansUnMessage:
 		ecrivain.message = True
 	entete = _enteteDArticle(enfants) if dansUnMessage else None
-	suite = None
-	if champ is not None and champ.get("role") == Role.ARTICLE:
-		# Le texte du message sans l'en-tête (auteur, heure) ni la ligne d'une commande d'application.
-		debutTexte = entete[1] if entete is not None else 0
-		corps = [e for e, _ in enfants[debutTexte:]]
-		suite = suiteDuMessage(noeud, corps)
-		if suite is not None:
-			suite = (suite[0] + debutTexte, suite[1])
+	if dansUnMessage:
+		completerMessage(noeud, [e for e, _ in enfants])
 		if entete is None:
 			# Message qui suit un autre de la même personne : pas d'en-tête, mais son heure en séparation
 			# (demande du joueur, 15/12 ; la date est déjà dans les séparations des jours).
@@ -639,9 +730,6 @@ def _parcourir(ecrivain, noeud, profondeur=0, enLigne=False, etiquette=None):
 				ecrivain.finLigne()
 	rang = 0
 	while rang < len(enfants):
-		if suite is not None and rang > suite[0]:
-			_ecrireLignes(ecrivain, suite[1])
-			suite = None
 		if entete is not None and rang == entete[0]:
 			_ligneDeTitre(
 				ecrivain, [e for e, _ in enfants[entete[0]:entete[1]]], profondeur + 1,
@@ -659,8 +747,6 @@ def _parcourir(ecrivain, noeud, profondeur=0, enLigne=False, etiquette=None):
 		else:
 			_parcourir(ecrivain, enfant, profondeur + 1, False, etiquetteEnfant)
 		rang += 1
-	if suite is not None:
-		_ecrireLignes(ecrivain, suite[1])
 	ecrivain.region = regionAvant
 	ecrivain.dialogue = dialogueAvant
 	ecrivain.message = messageAvant
@@ -668,13 +754,6 @@ def _parcourir(ecrivain, noeud, profondeur=0, enLigne=False, etiquette=None):
 	if champ is not None:
 		ecrivain.pile.pop()
 	ecrivain.fermer(numero)
-
-
-def _ecrireLignes(ecrivain, lignes):
-	for ligne in lignes:
-		ecrivain.finLigne()
-		ecrivain.segment(ligne)
-	ecrivain.finLigne()
 
 
 def estTitreImbrique(noeud):
@@ -933,14 +1012,14 @@ def _retirerInfobullesDesBarres(racine):
 	"""Barre de boutons (actions du message sous la souris) : Phoenix 2.0.102170 y met après un bouton le texte de son
 	infobulle, fait de mots de son nom : « Clique pour réagir avec joy », puis « :joy: » et « Clique pour réagir ».
 	Trois lignes par réaction ; ces textes ne sont plus lus.
-	Prudent : seulement dans un groupe fait en entier de boutons nommés (deux au moins) et de tels textes, et jamais
-	un texte qui est dans le nom du groupe (texte d'un message après une mention). Pas dans un texte composé :
-	« Activité, 6 membres » (bouton) puis « Activité — 6 » y perdait son titre de niveau 3 (niveauDeTitre)."""
+	Prudent : seulement dans un groupe fait en entier de boutons nommés (deux au moins) et de tels textes, jamais dans
+	le texte d'un message (« @Ami @Personne ami »), et jamais un texte qui est dans le nom du groupe. Pas dans un texte
+	composé : « Activité, 6 membres » (bouton) puis « Activité — 6 » y perdait son titre de niveau 3 (niveauDeTitre)."""
 	pile = [racine]
 	while pile:
 		noeud = pile.pop()
 		pile.extend(noeud.enfants)
-		if noeud.role != Role.GROUPING:
+		if noeud.role != Role.GROUPING or noeud.roleWeb == "paragraph":
 			continue
 		bouton, boutons, gardes = None, 0, []
 		for enfant in noeud.enfants:

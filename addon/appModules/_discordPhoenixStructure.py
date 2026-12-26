@@ -20,7 +20,7 @@ class Noeud:
 	"""Un élément de l'arbre, avec ce qu'il faut pour l'écrire. element : l'élément UIA (ou ce qu'on veut)."""
 
 	def __init__(self, role, nom="", classe="", focalisable=False, etats=None, valeur=None, enfants=None,
-			element=None, rid=None, niveau=None):
+			element=None, rid=None, niveau=None, roleWeb=None):
 		self.role = role
 		self.nom = (nom or "").strip()
 		# Le nom tel que Phoenix le donne : ses retours à la ligne sont ceux du message.
@@ -35,6 +35,11 @@ class Noeud:
 		self.element = element
 		self.rid = rid
 		self.niveau = niveau
+		# Pour un groupe, le rôle qu'il aurait dans une page web (ARIA) : « article » (message, aperçu d'un lien),
+		# « paragraph » (texte d'un message), « navigation », « main »... Phoenix le donne lui-même.
+		self.roleWeb = roleWeb
+		# Morceau d'un message qui touche le morceau d'avant (« @mention » puis « , »), sans espace entre les deux.
+		self.colle = False
 
 
 class Fiche:
