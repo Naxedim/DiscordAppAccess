@@ -1106,6 +1106,12 @@ class Page(unittest.TestCase):
 		self.assertEqual(self.page.parRid[(9, 1)].champ["role"], Role.ARTICLE)
 		self.assertNotIn("name", self.page.parRid[(9, 1)].champ)
 
+	def test_infobulle_affichee_jamais_dans_la_page(self):
+		# Dernier élément de la fenêtre, avec le nom du serveur ou du bouton sous la souris.
+		page = pagePhoenix.construirePage(Noeud(Role.WINDOW, "Discord", enfants=[
+			Noeud(Role.BUTTON, "Aide", focalisable=True), Noeud(Role.TOOLTIP, "Serveur", enfants=[_texte("Serveur")])]))
+		self.assertEqual(page.texte, "Aide\n")
+
 	def test_nom_pas_repete_sur_un_bouton(self):
 		boutons = reperes.fichesDuType(self.page, "button", "next", None)
 		self.assertTrue(all("name" not in f.champ for f in boutons))

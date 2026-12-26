@@ -38,6 +38,9 @@ ROLES_CONTENEUR = {
 }
 # Textes d'infobulle que Phoenix garde dans l'arbre (un par serveur dans la liste des serveurs).
 CLASSES_IGNOREES = {"mana-tooltip-text"}
+# Infobulle affichée en ce moment, sous la souris ou le focus : elle répète le nom d'un bouton ou d'un serveur, tout à la
+# fin de la fenêtre, et faisait une dernière ligne qui va et vient (relevés du 26/12).
+ROLES_IGNORES = {Role.TOOLTIP}
 # Classe des titres de Phoenix (paramètres du serveur), sans niveau ni rôle de titre dans l'arbre UIA.
 CLASSE_TITRE = "mana-heading-named-by-text"
 # Un groupe de petits éléments (texte d'un message avec ses émojis) tient sur une seule ligne.
@@ -645,7 +648,7 @@ def _texteCourant(ecrivain, noeud, profondeur):
 
 def _parcourir(ecrivain, noeud, profondeur=0, enLigne=False, etiquette=None):
 	ecrivain.compte += 1
-	if ecrivain.compte > NOEUDS_MAX or noeud.classe in CLASSES_IGNOREES:
+	if ecrivain.compte > NOEUDS_MAX or noeud.classe in CLASSES_IGNOREES or noeud.role in ROLES_IGNORES:
 		return
 	if noeud.role in ROLES_FEUILLE:
 		interieur = [e for e in noeud.enfants if e.focalisable]
