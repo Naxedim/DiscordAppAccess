@@ -154,6 +154,9 @@ msgstr "Đã có bản phát hành trước {new} của Discord App Access (đã
 msgid "Also offer &pre-release versions (test versions)"
 msgstr "Đề xuất cả &bản phát hành trước (bản thử nghiệm)"
 
+msgid "No menu for this element"
+msgstr "Không có menu cho phần tử này"
+
 msgid "&Install now"
 msgstr "&Cài đặt ngay"
 

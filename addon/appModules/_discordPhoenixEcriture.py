@@ -16,32 +16,52 @@ import core
 from logHandler import log
 from NVDAObjects import NVDAObject
 
-from appModules._discordCommun import _lire
+from appModules._discordCommun import CRANS_PAR_MESSAGE, PIXELS_PAR_CRAN, _lire
 from appModules._discordPhoenixObjets import estRacinePhoenix
 
 addonHandler.initTranslation()
 
 Role = controlTypes.Role
 
-# Clic droit sur un élément d'une liste hors de sa partie visible : défilement vers lui, essais et pause.
-ESSAIS_VISIBLE = 8
-CRANS_VERS_ELEMENT = 2
+# Clic droit sur un élément hors de la partie visible : essais, et pause (ms) entre deux (Phoenix défile en 200 ms).
+ESSAIS_VISIBLE = 5
 DELAI_APRES_DEFILEMENT = 250
-TYPE_LISTE_UIA = 50008
+# Types UIA des parties qui défilent : listes (messages, amis, membres) et arborescence des serveurs. Leur place à
+# l'écran est celle de leur partie visible ; celle de leurs éléments peut être au-dessus ou en dessous.
+TYPES_QUI_DEFILENT = (50008, 50023)
+# Un clic droit au milieu de l'un d'eux tombe sur autre chose : ils n'ont pas de menu à eux.
+ROLES_SANS_MENU = {Role.WINDOW, Role.DIALOG, Role.PANE, Role.DOCUMENT, Role.LIST, Role.TREEVIEW}
+
+
+def sansMenu(obj, fenetre):
+	"""Vrai si obj est la fenêtre de Discord, un volet, une liste, un groupe sans nom. C'est ce que NVDA rend pour un
+	texte qui n'est dans aucun élément focalisable (titre du salon, date) : le clic droit tombait au milieu de la
+	fenêtre et ouvrait le menu du message qui s'y trouvait (essai du 26/12)."""
+	role = _lire(obj, "role")
+	return obj == fenetre or role in ROLES_SANS_MENU or (
+		role == Role.GROUPING and not (_lire(obj, "name") or "").strip())
 
 
 def listeQuiContient(element, profondeur=12):
-	"""La liste UIA (amis, membres, MP) qui contient l'élément, ou None."""
+	"""La liste ou l'arborescence UIA qui contient l'élément (messages, amis, membres, serveurs), ou None."""
 	import UIAHandler
 	marcheur = UIAHandler.handler.clientObject.RawViewWalker
 	parent = marcheur.GetParentElement(element)
 	for _ in range(profondeur):
-		if parent is None:
+		# En haut de l'arbre : un pointeur nul, faux mais pas None (journal du 26/12 : « NULL COM pointer access »).
+		if not parent:
 			return None
-		if parent.CurrentControlType == TYPE_LISTE_UIA:
+		if parent.CurrentControlType in TYPES_QUI_DEFILENT:
 			return parent
 		parent = marcheur.GetParentElement(parent)
 	return None
+
+
+def cransVers(lieu, vue):
+	"""Les crans de molette (positifs vers le haut) qui amènent l'élément au milieu de la partie visible."""
+	distance = (vue[1] + vue[3] - lieu[1] - lieu[3]) // 2
+	crans = max(1, min(CRANS_PAR_MESSAGE, abs(distance) // PIXELS_PAR_CRAN))
+	return crans if distance > 0 else -crans
 
 
 def centreDe(obj):

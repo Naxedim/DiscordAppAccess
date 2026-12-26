@@ -154,6 +154,9 @@ msgstr "Elérhető a Discord App Access {new} előzetes verziója (telepítve: {
 msgid "Also offer &pre-release versions (test versions)"
 msgstr "&Előzetes verziók (tesztverziók) felkínálása is"
 
+msgid "No menu for this element"
+msgstr "Ehhez az elemhez nincs menü"
+
 msgid "&Install now"
 msgstr "&Telepítés most"
 

@@ -18,14 +18,12 @@ import wx
 from logHandler import log
 
 from . import _discordPhoenixReperes as reperes
-from ._discordCommun import messageDeSurvol, posterMessages, repond
+from ._discordCommun import messageDeSurvol, milieuVisible, posterMessages, rectangle, repond
 
 Role = controlTypes.Role
 
 # Relecture après le survol : Phoenix montre le bouton en moins de 600 ms (essai du 16/12).
 DELAI_APRES_SURVOL = 300
-# Marge (pixels) gardée dans la partie visible de la liste.
-MARGE_SURVOL = 5
 
 
 def _estArticle(fiche):
@@ -34,26 +32,6 @@ def _estArticle(fiche):
 
 def _estListe(fiche):
 	return fiche.champ is not None and fiche.champ.get("role") == Role.LIST
-
-
-def pointDeSurvol(lieu, vue):
-	"""Le point (écran) où survoler un message : son milieu, ramené dans la partie visible de sa liste. lieu et vue :
-	(gauche, haut, droite, bas). None si le message n'est pas visible du tout."""
-	gauche, haut, droite, bas = lieu
-	if vue is not None:
-		vGauche, vHaut, vDroite, vBas = vue
-		if bas <= vHaut or haut >= vBas or droite <= vGauche or gauche >= vDroite:
-			return None
-		haut, bas = max(haut, vHaut + MARGE_SURVOL), min(bas, vBas - MARGE_SURVOL)
-		gauche, droite = max(gauche, vGauche), min(droite, vDroite)
-	if bas <= haut or droite <= gauche:
-		return None
-	return (gauche + droite) // 2, (haut + bas) // 2
-
-
-def _rectangle(element):
-	r = element.CurrentBoundingRectangle
-	return r.left, r.top, r.right, r.bottom
 
 
 class Survol:
@@ -80,8 +58,8 @@ class Survol:
 				# Discord derrière une autre fenêtre : le survol n'y fait rien (essai du 16/12). Figé : rien.
 				return
 			listes = page.fichesContenant(decalage, _estListe)
-			vue = _rectangle(listes[0].noeud.element) if listes and listes[0].noeud.element is not None else None
-			point = pointDeSurvol(_rectangle(article.noeud.element), vue)
+			vue = rectangle(listes[0].noeud.element) if listes and listes[0].noeud.element is not None else None
+			point = milieuVisible(rectangle(article.noeud.element), vue)
 			if point is None:
 				return
 			if posterMessages(fenetre, [messageDeSurvol(fenetre, *point)]):

@@ -154,6 +154,9 @@ msgstr "Discord App Access {new} 시험판을 사용할 수 있습니다 (설치
 msgid "Also offer &pre-release versions (test versions)"
 msgstr "시험판(테스트 버전)도 제공(&P)"
 
+msgid "No menu for this element"
+msgstr "이 요소에는 메뉴가 없습니다"
+
 msgid "&Install now"
 msgstr "지금 설치(&I)"
 

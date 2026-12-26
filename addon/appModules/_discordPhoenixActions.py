@@ -9,6 +9,7 @@ import time
 
 import addonHandler
 import api
+import browseMode
 import controlTypes
 import core
 from logHandler import log
@@ -36,6 +37,9 @@ DUREE_FOCUS_PARASITE = 1.5
 DUREE_SANS_FORMULAIRE = 1.5
 # Un menu de Phoenix et ses options.
 ROLES_DE_MENU = {Role.POPUPMENU, Role.MENUITEM, Role.CHECKMENUITEM, Role.RADIOMENUITEM}
+# Touche Applications : le menu s'ouvre avant ce délai (s), défilement vers l'élément compris. Après, un menu qui
+# s'ouvre vient d'ailleurs.
+DELAI_OUVERTURE_DU_MENU = 5.0
 
 
 def elementAValider(obj, profondeur=4):
@@ -265,7 +269,76 @@ class Actions:
 		if self._focusParasite(obj):
 			log.info("discordAppAccess : focus déplacé par Discord dans la liste des serveurs, ignoré")
 			return
+		if self._retourDuMenu(obj):
+			return
 		return super().event_gainFocus(obj, nextHandler)
+
+	def focusSansParler(self, obj):
+		"""Met le focus sur l'élément du curseur sans que NVDA le redise ni ne quitte le mode navigation : ce que NVDA
+		fait lui-même dans une page web avant la touche Applications (_focusLastFocusableObject). Sans cela (essais du
+		26/12), l'élément et tout ce qui l'entoure étaient dits avant le menu, un long message était relu en entier
+		avant qu'Échap ne ferme sa fenêtre, et un serveur laissait la page en mode formulaire."""
+		dejaLa = obj == api.getFocusObject()
+		try:
+			obj.setFocus()
+			if dejaLa:
+				return
+			import speech
+			# Les états d'avant l'action, pour que NVDA dise ensuite seulement ce qui change.
+			speech.speakObject(obj, controlTypes.OutputReason.ONLYCACHE)
+			self._attendreCeFocus(obj)
+		except Exception:
+			log.debugWarning("discordAppAccess : focus impossible", exc_info=True)
+
+	def _attendreCeFocus(self, obj):
+		"""Le prochain événement de focus, s'il est pour obj, ne sera pas dit (NVDA : _objPendingFocusBeforeActivate).
+		_lastFocusObj oublié : s'il a disparu de Discord (option d'un menu fermé), NVDA dirait l'élément quand même."""
+		self._objPendingFocusBeforeActivate = obj
+		self._lastFocusObj = None
+
+	# Menu de la touche Applications : ouvert depuis le mode navigation, il y ramène en se fermant.
+
+	def menuDemande(self, cible):
+		self._avantMenu = {
+			"cible": cible, "ancre": self._ancre(), "place": self._selection[0], "demande": time.monotonic(),
+			"ouvert": False, "echap": False,
+		}
+
+	def _retourDuMenu(self, obj):
+		"""Le menu ouvert depuis le mode navigation vient de se fermer : le mode navigation revient, le curseur à la place
+		où était le joueur, et sa ligne est relue. Vrai si c'est fait. Discord rend le focus à l'élément, à la fenêtre ou
+		à la zone pour écrire : NVDA relisait tout un message, laissait un serveur en mode formulaire, ou ne disait que le
+		titre de la fenêtre (essais du 26/12)."""
+		avant = getattr(self, "_avantMenu", None)
+		if avant is None:
+			return False
+		if dansUnMenu(obj):
+			if not avant["ouvert"] and time.monotonic() - avant["demande"] > DELAI_OUVERTURE_DU_MENU:
+				# Un autre menu, ouvert plus tard (Entrée sur un bouton).
+				self._avantMenu = None
+				return False
+			avant["ouvert"], avant["echap"] = True, False
+			return False
+		if not avant["ouvert"]:
+			# Le focus posé sur l'élément juste avant le clic droit.
+			return False
+		self._avantMenu = None
+		if not avant["echap"] and obj != avant["cible"] and obj != self.rootNVDAObject:
+			# Une option a mené ailleurs (répondre, profil d'une personne) : NVDA suit.
+			return False
+		try:
+			self._relire()
+			place = self._retrouver(self._page, avant["ancre"], avant["place"])
+			if self.passThrough:
+				self.passThrough = False
+				browseMode.reportPassThrough(self)
+			self._allerEtLire(place)
+			# Discord rend parfois le focus en deux fois (la fenêtre, puis l'élément).
+			self._attendreCeFocus(avant["cible"])
+			return True
+		except Exception:
+			log.debugWarning("discordAppAccess : retour du menu impossible", exc_info=True)
+			return False
 
 	def _focusParasite(self, obj):
 		try:
@@ -285,6 +358,8 @@ class Actions:
 		# Commentaires, pas docstring : NVDA la montrerait dans l'aide de saisie (audit 1.3.4).
 		if self.passThrough and dansUnMenu(api.getFocusObject()):
 			# Menu ouvert : Échap le ferme tout de suite, comme NVDA le fait pour les menus d'une page web.
+			if getattr(self, "_avantMenu", None) is not None:
+				self._avantMenu["echap"] = True
 			gesture.send()
 			return
 		if self.passThrough and not getattr(self, "disableAutoPassThrough", False):
@@ -318,10 +393,7 @@ class Actions:
 		if cible is None:
 			gesture.send()
 			return
-		try:
-			cible.setFocus()
-		except Exception:
-			log.debugWarning("discordAppAccess : focus impossible avant Échap", exc_info=True)
+		self.focusSansParler(cible)
 		core.callLater(DELAI_ENTREE, self._envoyerQuandLeFocusEstPret, gesture.send, cible, 0, True)
 
 	# En mode formulaire, NVDA ne donne une touche à la page que si son script porte cette marque (comme son propre

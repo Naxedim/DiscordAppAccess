@@ -1063,7 +1063,7 @@ class Survol(unittest.TestCase):
 		self.survol = importlib.import_module("appModules._discordPhoenixSurvol")
 
 	def test_point_dans_la_partie_visible(self):
-		point = self.survol.pointDeSurvol
+		point = self.survol.milieuVisible
 		self.assertEqual(point((0, 100, 200, 300), (0, 0, 400, 500)), (100, 200))
 		# Message plus haut que la vue : ramené dans sa partie visible.
 		self.assertEqual(point((0, -500, 200, 300), (0, 0, 400, 500)), (100, 152))
@@ -1286,6 +1286,246 @@ class ClicDroit(unittest.TestCase):
 					sys.modules.pop(nom, None)
 				else:
 					sys.modules[nom] = module
+
+
+class ToucheApplications(unittest.TestCase):
+	"""Touche Applications en mode navigation (essais du 26/12) : un message au-dessus de la partie visible ne donnait
+	rien, un texte simple ouvrait le menu d'un autre message, et fermer le menu faisait perdre la place."""
+
+	LISTE, FENETRE = (300, 100, 1300, 900), (0, 0, 1400, 1000)
+
+	def setUp(self):
+		self.clics, self.dits, self.molette, self.attentes = [], [], [], []
+		self.lieu = (300, 200, 1300, 240)
+		essai = self
+
+		class Element:
+			def __init__(self, type_, lire):
+				self.CurrentControlType, self.lire = type_, lire
+
+			@property
+			def CurrentBoundingRectangle(self):
+				return types.SimpleNamespace(**dict(zip(("left", "top", "right", "bottom"), self.lire())))
+
+		class Nul:
+			"""Un pointeur COM nul : faux, et toute lecture échoue."""
+
+			def __bool__(self):
+				return False
+
+			def __getattr__(self, nom):
+				raise ValueError("NULL COM pointer access")
+		self.element = Element(50026, lambda: essai.lieu)
+		self.liste = Element(50008, lambda: essai.LISTE)
+		parents = {self.element: self.liste, self.liste: Nul()}
+		marcheur = types.SimpleNamespace(GetParentElement=lambda e: parents[e])
+		self.anciens = {nom: sys.modules.get(nom) for nom in ("UIAHandler", "winUser")}
+		sys.modules["UIAHandler"] = types.SimpleNamespace(
+			handler=types.SimpleNamespace(clientObject=types.SimpleNamespace(RawViewWalker=marcheur)))
+		self.cible = Objet(Role.GROUPING, "Auteur , bonjour , 10:07")
+		self.cible.UIAElement, self.cible.windowHandle = self.element, 7
+		self.phoenix = {nom: getattr(phoenix, nom) for nom in ("_clicDroitDansDiscord", "posterMessages", "repond")}
+		phoenix._clicDroitDansDiscord = lambda cible, x, y: self.clics.append((x, y))
+		phoenix.posterMessages = lambda fenetre, messages: self.molette.extend(messages)
+		phoenix.repond = lambda fenetre: True
+		self.callLater, phoenix.core.callLater = phoenix.core.callLater, lambda delai, f, *args: self.attentes.append(
+			lambda: f(*args))
+		self.message, phoenix.ui.message = phoenix.ui.message, self.dits.append
+
+	def tearDown(self):
+		for nom, valeur in self.phoenix.items():
+			setattr(phoenix, nom, valeur)
+		phoenix.core.callLater, phoenix.ui.message = self.callLater, self.message
+		for nom, module in self.anciens.items():
+			if module is None:
+				sys.modules.pop(nom, None)
+			else:
+				sys.modules[nom] = module
+
+	def _ouvrir(self):
+		phoenix.PartiePhoenix()._clicDroitVisible(self.cible, phoenix.ESSAIS_VISIBLE, True)
+
+	def test_element_visible_clique_tout_de_suite(self):
+		self._ouvrir()
+		self.assertEqual((self.clics, self.attentes, self.molette), ([(800, 220)], [], []))
+
+	def test_message_amene_par_discord(self):
+		# Le focus suffit : Discord fait défiler les messages. Aucune molette.
+		self.lieu = (300, -2700, 1300, -2660)
+		self._ouvrir()
+		self.assertEqual((self.clics, len(self.attentes)), ([], 1))
+		self.lieu = (300, 60, 1300, 140)
+		self.attentes.pop()()
+		# Visible en partie : cliqué dans sa partie visible.
+		self.assertEqual((self.clics, self.attentes, self.molette), ([(800, 122)], [], []))
+
+	def test_serveur_amene_par_la_molette(self):
+		# Le focus ne fait pas défiler les serveurs : la molette, de la distance qu'il faut (100 px par cran).
+		self.lieu = (300, -480, 1300, -440)
+		self._ouvrir()
+		self.attentes.pop()()
+		message, sens, _place = self.molette[0]
+		self.assertEqual((len(self.molette), sens >> 16), (1, 120 * 9))
+		self.lieu = (300, 420, 1300, 460)
+		self.attentes.pop()()
+		self.assertEqual(self.clics, [(800, 440)])
+
+	def test_molette_vers_le_bas(self):
+		self.assertEqual(phoenix.cransVers((0, 1500, 10, 1540), self.LISTE), -10)
+		self.assertEqual(phoenix.cransVers((0, 890, 10, 930), self.LISTE), -4)
+		self.assertEqual(phoenix.cransVers((0, -99999, 10, -99959), self.LISTE), 200)
+
+	def test_jamais_visible(self):
+		self.lieu = (300, -480, 1300, -440)
+		self._ouvrir()
+		while self.attentes:
+			self.attentes.pop()()
+		self.assertEqual((self.clics, self.dits), ([], ["Element not visible, menu not opened"]))
+
+	def test_hors_d_une_liste(self):
+		# En haut de l'arbre, le pointeur nul s'arrête là (il levait une erreur à chaque appui).
+		self.assertIsNone(ecriture.listeQuiContient(self.liste))
+		self.assertIs(ecriture.listeQuiContient(self.element), self.liste)
+
+	def test_pas_de_menu_pour_un_volet(self):
+		fenetre = Objet(Role.WINDOW, "Discord")
+		for role, nom, attendu in (
+			(Role.PANE, "Discord", True), (Role.LIST, "Messages", True), (Role.GROUPING, "", True),
+			(Role.GROUPING, "Auteur , bonjour , 10:07", False), (Role.BUTTON, "Aide", False), (Role.LINK, "Personne", False),
+			(Role.TREEVIEWITEM, "Serveur", False),
+		):
+			self.assertEqual(ecriture.sansMenu(Objet(role, nom), fenetre), attendu, (role, nom))
+		self.assertTrue(ecriture.sansMenu(fenetre, fenetre))
+
+	def _touche(self, cible, focus):
+		"""La touche Applications en mode navigation, curseur sur cible : (menu demandé pour, focus mis sur)."""
+		demandes, focus_ = [], []
+		document = types.SimpleNamespace(passThrough=False, currentFocusableNVDAObject=cible, casesACocher=None,
+			rootNVDAObject=Objet(Role.WINDOW, "Discord"), menuDemande=demandes.append, focusSansParler=focus_.append)
+		focus.treeInterceptor = document
+		api = sys.modules["api"]
+		ancien, api.getFocusObject = api.getFocusObject, lambda: focus
+		try:
+			phoenix.PartiePhoenix().script_menuContextuel(types.SimpleNamespace(send=lambda: self.dits.append("touche")))
+		finally:
+			api.getFocusObject = ancien
+		return demandes, focus_
+
+	def test_touche_sur_un_message(self):
+		self.assertEqual(self._touche(self.cible, Objet(Role.EDITABLETEXT, "Écrire")), ([self.cible], [self.cible]))
+		self.assertEqual((self.clics, self.dits), ([(800, 220)], []))
+
+	def test_touche_sur_un_texte_hors_de_tout_element(self):
+		volet = Objet(Role.PANE, "Discord")
+		self.assertEqual(self._touche(volet, Objet(Role.EDITABLETEXT, "Écrire")), ([], []))
+		self.assertEqual((self.clics, self.dits), ([], ["No menu for this element"]))
+
+
+class RetourDuMenu(unittest.TestCase):
+	"""Le menu de la touche Applications se ferme : mode navigation, curseur à la même place (essais du 26/12 : NVDA
+	relisait tout le message, laissait un serveur en mode formulaire, ou ne disait que le titre de la fenêtre)."""
+
+	def setUp(self):
+		module, _envois = _documentPhoenix()
+		self.document = document = module.DocumentPhoenix.__new__(module.DocumentPhoenix)
+		actions = sys.modules["appModules._discordPhoenixActions"]
+		self.nvda, self.lues, self.modes = [], [], []
+		module.browseMode.BrowseModeDocumentTreeInterceptor.event_gainFocus = (
+			lambda document, obj, suite: self.nvda.append(obj))
+		actions.browseMode.reportPassThrough = lambda document: self.modes.append(document.passThrough)
+		document.rootNVDAObject = types.SimpleNamespace(role=Role.WINDOW)
+		document._page = pagePhoenix.construirePage(Noeud(Role.WINDOW, "Discord", rid=(1,), enfants=[
+			Noeud(Role.LIST, "Messages", rid=(2,), enfants=[self._message(n) for n in (1, 2, 3)])]))
+		document._relire = lambda raison="autre": False
+		document._allerEtLire = self.lues.append
+		document.passThrough = False
+		self.place = document._page.texte.index("suite 2") + 3
+		document._selection = (self.place, self.place)
+		self.message = types.SimpleNamespace(role=Role.GROUPING, parent=None)
+		self.option = types.SimpleNamespace(role=Role.MENUITEM, parent=None)
+		self.zone = types.SimpleNamespace(role=Role.EDITABLETEXT, parent=None)
+
+	def _message(self, n):
+		texte = "bonjour %d\nsuite %d" % (n, n)
+		return Noeud(Role.LISTITEM, "", rid=(3, n), enfants=[
+			Noeud(Role.GROUPING, "Auteur , %s , 10:0%d" % (texte, n), focalisable=True, rid=(4, n), enfants=[
+				Noeud(Role.STATICTEXT, texte, rid=(5, n))])])
+
+	def _ouvrirLeMenu(self):
+		self.document.menuDemande(self.message)
+		# Le focus posé sur le message avant le clic droit : NVDA s'en occupe (sans rien dire).
+		self.document.event_gainFocus(self.message, None)
+		self.document.event_gainFocus(self.option, None)
+		self.document.passThrough = True
+		self.document._selection = (0, 0)
+		del self.nvda[:]
+
+	def test_ferme_par_echap(self):
+		# Discord rend le focus au message, à la fenêtre ou à la zone pour écrire.
+		for ouRevient in (self.message, self.document.rootNVDAObject, self.zone):
+			self._ouvrirLeMenu()
+			self.document._avantMenu["echap"] = True
+			self.document.event_gainFocus(ouRevient, None)
+			self.assertEqual((self.nvda, self.lues, self.modes), ([], [self.place], [False]))
+			self.assertFalse(self.document.passThrough)
+			# Un second événement pour le message ne sera pas dit.
+			self.assertIs(self.document._objPendingFocusBeforeActivate, self.message)
+			del self.lues[:], self.modes[:]
+			self.document._selection = (self.place, self.place)
+
+	def test_option_sans_suite(self):
+		# « Copier le texte » : le menu se ferme, le focus revient au message.
+		self._ouvrirLeMenu()
+		self.document.event_gainFocus(self.message, None)
+		self.assertEqual((self.nvda, self.lues), ([], [self.place]))
+
+	def test_option_qui_mene_ailleurs(self):
+		# « Répondre » : la zone pour écrire, en mode formulaire. NVDA suit, et la place est oubliée.
+		self._ouvrirLeMenu()
+		self.document.event_gainFocus(self.zone, None)
+		self.assertEqual((self.nvda, self.lues, self.document.passThrough), ([self.zone], [], True))
+		self.document.event_gainFocus(self.message, None)
+		self.assertEqual((len(self.nvda), self.lues), (2, []))
+
+	def test_menu_ouvert_plus_tard_autrement(self):
+		# Le clic droit n'a rien ouvert ; plus tard, Entrée sur un bouton ouvre un autre menu.
+		self.document.menuDemande(self.message)
+		self.document._avantMenu["demande"] -= 60
+		self.document.event_gainFocus(self.option, None)
+		self.document.event_gainFocus(self.message, None)
+		self.assertEqual((len(self.nvda), self.lues), (2, []))
+
+	def test_echap_dans_le_menu_le_note(self):
+		self._ouvrirLeMenu()
+		api, envois = sys.modules["api"], []
+		ancien, api.getFocusObject = api.getFocusObject, lambda: self.option
+		try:
+			self.document.script_echap(types.SimpleNamespace(send=lambda: envois.append(1)))
+		finally:
+			api.getFocusObject = ancien
+		self.assertEqual((envois, self.document._avantMenu["echap"]), ([1], True))
+		# Échap ne fermait qu'un sous-menu : on est encore dans le menu.
+		self.document.event_gainFocus(self.option, None)
+		self.assertFalse(self.document._avantMenu["echap"])
+
+	def test_focus_sans_parler(self):
+		faits = []
+		speech = sys.modules.get("speech")
+		sys.modules["speech"] = types.SimpleNamespace(speakObject=lambda obj, raison: faits.append(raison.name))
+		raisons = sys.modules["controlTypes"].OutputReason
+		if not hasattr(raisons, "ONLYCACHE"):
+			sys.modules["controlTypes"].OutputReason = enum.Enum("OutputReason", "FOCUS CARET QUICKNAV ONLYCACHE")
+		cible = types.SimpleNamespace(setFocus=lambda: faits.append("focus"))
+		try:
+			self.document.focusSansParler(cible)
+		finally:
+			sys.modules["controlTypes"].OutputReason = raisons
+			if speech is None:
+				del sys.modules["speech"]
+			else:
+				sys.modules["speech"] = speech
+		self.assertEqual(faits, ["focus", "ONLYCACHE"])
+		self.assertIs(self.document._objPendingFocusBeforeActivate, cible)
 
 
 class ModeNavigationDesactive(unittest.TestCase):

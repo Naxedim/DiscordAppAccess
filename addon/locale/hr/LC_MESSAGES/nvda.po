@@ -154,6 +154,9 @@ msgstr "Dostupna je probna verzija {new} dodatka Discord App Access (instalirana
 msgid "Also offer &pre-release versions (test versions)"
 msgstr "Nudi i &probne verzije (testne verzije)"
 
+msgid "No menu for this element"
+msgstr "Nema izbornika za ovaj element"
+
 msgid "&Install now"
 msgstr "&Instaliraj sada"
 

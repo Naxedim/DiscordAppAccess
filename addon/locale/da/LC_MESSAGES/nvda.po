@@ -154,6 +154,9 @@ msgstr "Discord App Access prøveversion {new} er tilgængelig (installeret: {ol
 msgid "Also offer &pre-release versions (test versions)"
 msgstr "Tilbyd også &prøveversioner (testversioner)"
 
+msgid "No menu for this element"
+msgstr "Ingen menu til dette element"
+
 msgid "&Install now"
 msgstr "&Installer nu"
 

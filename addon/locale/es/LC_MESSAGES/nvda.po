@@ -154,6 +154,9 @@ msgstr "La preversión {new} de Discord App Access está disponible (instalada: 
 msgid "Also offer &pre-release versions (test versions)"
 msgstr "Ofrecer también &preversiones (versiones de prueba)"
 
+msgid "No menu for this element"
+msgstr "Este elemento no tiene menú"
+
 msgid "&Install now"
 msgstr "&Instalar ahora"
 

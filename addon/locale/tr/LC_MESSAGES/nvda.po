@@ -154,6 +154,9 @@ msgstr "Discord App Access {new} ön sürümü mevcut (yüklü: {old}).\nÖn sü
 msgid "Also offer &pre-release versions (test versions)"
 msgstr "Ön &sürümleri de sun (deneme sürümleri)"
 
+msgid "No menu for this element"
+msgstr "Bu öğe için menü yok"
+
 msgid "&Install now"
 msgstr "Şimdi y&ükle"
 

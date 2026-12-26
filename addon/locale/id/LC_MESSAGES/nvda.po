@@ -154,6 +154,9 @@ msgstr "Discord App Access versi prarilis {new} tersedia (terpasang: {old}).\nVe
 msgid "Also offer &pre-release versions (test versions)"
 msgstr "Tawarkan juga &versi prarilis (versi uji coba)"
 
+msgid "No menu for this element"
+msgstr "Tidak ada menu untuk elemen ini"
+
 msgid "&Install now"
 msgstr "&Pasang sekarang"
 

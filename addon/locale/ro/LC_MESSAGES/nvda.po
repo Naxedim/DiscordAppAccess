@@ -154,6 +154,9 @@ msgstr "Versiunea preliminară {new} a Discord App Access este disponibilă (ins
 msgid "Also offer &pre-release versions (test versions)"
 msgstr "Oferă și &versiuni preliminare (versiuni de test)"
 
+msgid "No menu for this element"
+msgstr "Niciun meniu pentru acest element"
+
 msgid "&Install now"
 msgstr "&Instalează acum"
 

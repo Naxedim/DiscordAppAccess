@@ -154,6 +154,9 @@ msgstr "Discord App Access का प्री-रिलीज़ संस्�
 msgid "Also offer &pre-release versions (test versions)"
 msgstr "प्री-रिलीज़ संस्करण (परीक्षण संस्करण) भी प्रस्तावित करें(&P)"
 
+msgid "No menu for this element"
+msgstr "इस तत्व के लिए कोई मेनू नहीं है"
+
 msgid "&Install now"
 msgstr "अभी स्थापित करें(&I)"
 

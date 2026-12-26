@@ -97,6 +97,12 @@ def avertir(texte):
 WM_MOUSEWHEEL = 0x020A
 
 
+# Molette de Phoenix : 100 px par cran, exactement (journal du 16/12). Un message porte au plus CRANS_PAR_MESSAGE crans
+# (le nombre doit tenir sur 16 bits signés).
+PIXELS_PAR_CRAN = 100
+CRANS_PAR_MESSAGE = 200
+
+
 def messageDeMolette(x, y, crans):
 	"""(message, wParam, lParam) d'un tour de molette au point d'écran (x, y) ; crans > 0 vers le haut."""
 	return (WM_MOUSEWHEEL, ((120 * crans) & 0xFFFF) << 16, ((y & 0xFFFF) << 16) | (x & 0xFFFF))
@@ -165,6 +171,31 @@ def posterMessages(fenetre, messages):
 		if poster(fenetre, message, wParam, lParam):
 			postes += 1
 	return postes
+
+
+# Marge (pixels) gardée dans la partie visible d'une liste.
+MARGE_VISIBLE = 5
+
+
+def rectangle(element):
+	"""La place à l'écran d'un élément UIA : (gauche, haut, droite, bas)."""
+	r = element.CurrentBoundingRectangle
+	return r.left, r.top, r.right, r.bottom
+
+
+def milieuVisible(lieu, vue):
+	"""Le point (écran) où survoler ou cliquer un élément : son milieu, ramené dans la partie visible de sa liste. lieu
+	et vue : (gauche, haut, droite, bas). None si l'élément n'est pas visible du tout."""
+	gauche, haut, droite, bas = lieu
+	if vue is not None:
+		vGauche, vHaut, vDroite, vBas = vue
+		if bas <= vHaut or haut >= vBas or droite <= vGauche or gauche >= vDroite:
+			return None
+		haut, bas = max(haut, vHaut + MARGE_VISIBLE), min(bas, vBas - MARGE_VISIBLE)
+		gauche, droite = max(gauche, vGauche), min(droite, vDroite)
+	if bas <= haut or droite <= gauche:
+		return None
+	return (gauche + droite) // 2, (haut + bas) // 2
 
 
 def _lire(obj, attribut):

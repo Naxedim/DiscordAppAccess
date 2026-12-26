@@ -10,14 +10,11 @@ import time
 
 import addonHandler
 import braille
-import controlTypes
-import textInfos
-import textInfos.offsets
 import wx
 from logHandler import log
 
 from . import _discordPhoenixReperes as reperes
-from ._discordCommun import avertir, messageDeMolette, posterMessages
+from ._discordCommun import CRANS_PAR_MESSAGE, PIXELS_PAR_CRAN, avertir, messageDeMolette, posterMessages
 
 addonHandler.initTranslation()
 
@@ -27,12 +24,10 @@ addonHandler.initTranslation()
 # la liste (crans de 120, message posté à la fenêtre), au plus une fois par INTERVALLE_DEFILEMENT secondes.
 CRANS_DEFILEMENT = 20
 INTERVALLE_DEFILEMENT = 1.0
-# Monter d'un coup jusqu'au premier message chargé (cransJusquEnHaut) : 100 px par cran (journal du 16/12),
-# 5 crans de marge, 600 crans au plus (60 000 px) ; envoyés par messages de 200 crans au plus.
-PIXELS_PAR_CRAN = 100
+# Monter d'un coup jusqu'au premier message chargé (cransJusquEnHaut) : 5 crans de marge, 600 crans au plus
+# (60 000 px), envoyés par messages de CRANS_PAR_MESSAGE.
 CRANS_DE_MARGE = 5
 CRANS_MAX = 600
-CRANS_PAR_MESSAGE = 200
 # Liste d'amis, de MP, de membres : 10 crans font arriver une nouvelle fenêtre qui chevauche encore l'ancienne
 # (vu de l'extérieur le 15/12) ; 5 pour garder une marge.
 CRANS_LISTE = 5
@@ -273,12 +268,7 @@ class Defilement:
 		self._versLesRecents = 0
 		if dernier is None:
 			return
-		import speech
-		info = self.makeTextInfo(textInfos.offsets.Offsets(dernier.debut, dernier.debut))
-		self._selection = (dernier.debut, dernier.debut)
-		info.expand(textInfos.UNIT_LINE)
-		speech.speakTextInfo(info, unit=textInfos.UNIT_LINE, reason=controlTypes.OutputReason.CARET)
-		braille.handler.handleUpdate(self)
+		self._allerEtLire(dernier.debut)
 
 	def _surLeBoutonRecents(self, position):
 		bouton = reperes.boutonRecents(self._page)

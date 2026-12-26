@@ -23,6 +23,8 @@ import braille
 import browseMode
 import controlTypes
 import queueHandler
+import textInfos
+import textInfos.offsets
 import winUser
 from logHandler import log
 
@@ -227,6 +229,15 @@ class DocumentPhoenix(Surveillance, Defilement, Survol, Actions, browseMode.Brow
 
 	def _surUneLigne(self, fiche):
 		return self._page.ligneDe(fiche.debut) == self._page.ligneDe(fiche.fin - 1)
+
+	def _allerEtLire(self, decalage):
+		"""Curseur à ce décalage, et sa ligne lue comme après une flèche."""
+		import speech
+		self._selection = (decalage, decalage)
+		info = self.makeTextInfo(textInfos.offsets.Offsets(decalage, decalage))
+		info.expand(textInfos.UNIT_LINE)
+		speech.speakTextInfo(info, unit=textInfos.UNIT_LINE, reason=controlTypes.OutputReason.CARET)
+		braille.handler.handleUpdate(self)
 
 	# Touches rapides et liste des éléments.
 

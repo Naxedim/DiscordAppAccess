@@ -27,11 +27,13 @@ import ui
 from logHandler import log
 from scriptHandler import script
 
-from appModules._discordCommun import _lire, estPhoenix, masquer, messageDeMolette, posterMessages, repond, tracer
+from appModules._discordCommun import (
+	_lire, estPhoenix, masquer, messageDeMolette, milieuVisible, posterMessages, rectangle, repond, tracer,
+)
 from appModules._discordPhoenixEcriture import (
-	CRANS_VERS_ELEMENT, DELAI_APRES_DEFILEMENT, ESSAIS_VISIBLE, ZoneDEcriturePhoenix, centreDe, correcteur,
-	dansUneRecherche, echoSeulementEnEdition, jouerSonDeFaute, listeQuiContient, moduleCorrecteur, motFautif,
-	positionDuCurseurDEcriture, texteEtCurseur,
+	DELAI_APRES_DEFILEMENT, ESSAIS_VISIBLE, ZoneDEcriturePhoenix, centreDe, correcteur, cransVers, dansUneRecherche,
+	echoSeulementEnEdition, jouerSonDeFaute, listeQuiContient, moduleCorrecteur, motFautif,
+	positionDuCurseurDEcriture, sansMenu, texteEtCurseur,
 )
 from appModules._discordPhoenixObjets import (
 	BoutonSansNom, CaseDeMenuPhoenix, FenetreDePhoenix, InterrupteurPhoenix, RacinePhoenix, documentPhoenixDuFocus,
@@ -367,14 +369,25 @@ class PartiePhoenix(appModuleHandler.AppModule):
 			return
 		cible = focus
 		document = documentPhoenixDuFocus()
-		if document is not None and not document.passThrough:
+		if document is not None and document.passThrough:
+			document = None
+		if document is not None:
 			try:
 				cible = document.currentFocusableNVDAObject or focus
 			except Exception:
 				log.debugWarning("discordAppAccess : élément du curseur introuvable", exc_info=True)
+			if sansMenu(cible, document.rootNVDAObject):
+				# Translators: the Applications key was pressed on a text that has no context menu in Discord.
+				ui.message(_("No menu for this element"))
+				return
+			document.menuDemande(cible)
+			if cible != focus or _lire(focus, "role") != Role.EDITABLETEXT:
+				document.focusSansParler(cible)
+				self._clicDroitVisible(cible, ESSAIS_VISIBLE, True)
+				return
 		# Zone d'écriture : le menu du mot sous le curseur d'écriture (correcteur), comme dans l'ancien Discord.
-		position = (positionDuCurseurDEcriture(cible) if cible == focus else None) or centreDe(cible)
-		if cible == focus and _lire(focus, "role") == Role.EDITABLETEXT:
+		position = positionDuCurseurDEcriture(focus) or centreDe(focus)
+		if _lire(focus, "role") == Role.EDITABLETEXT:
 			# Mot faux sous le curseur : le menu des corrections (Phoenix n'en a pas).
 			verificateur = correcteur()
 			faute = motFautif(focus, verificateur) if verificateur is not None else None
@@ -387,51 +400,44 @@ class PartiePhoenix(appModuleHandler.AppModule):
 		if position is None:
 			gesture.send()
 			return
-		self._clicDroit(cible, focus, position)
+		_clicDroitDansDiscord(focus, *position)
 
-	def _clicDroit(self, cible, focus, position):
-		if cible != focus:
-			try:
-				cible.setFocus()
-			except Exception:
-				log.debugWarning("discordAppAccess : focus impossible", exc_info=True)
-			# Élément lu en mode navigation dans une liste que Phoenix fait défiler (amis, membres) : il peut être
-			# hors de la partie visible de la liste, et le clic tombait sur un autre (15/12 : menu et profil d'un
-			# autre ami). Le rendre visible d'abord, puis cliquer à sa place du moment.
-			if self._clicDroitVisible(cible, ESSAIS_VISIBLE):
-				return
-		_clicDroitDansDiscord(cible, *position)
+	def _clicDroitVisible(self, cible, essais, entier=False):
+		"""Mode navigation : clic droit au milieu de la partie visible de l'élément du curseur, à sa place du moment.
 
-	def _clicDroitVisible(self, cible, essais):
-		"""Vrai si l'élément est dans une liste : le clic droit est alors fait ici (tout de suite s'il est visible
-		dans la liste, sinon après un défilement vers lui). Faux s'il n'est dans aucune liste."""
+		Hors de l'écran, Discord amène lui-même un message qui reçoit le focus ; pour le reste (serveurs, amis), la
+		molette, de la distance qu'il faut (essais du 26/12). Avant, un message au-dessus de la vue ne donnait rien,
+		sans un mot ; et un ami hors de la vue, le menu d'un autre (15/12).
+		entier : visible en entier seulement ; le focus vient d'y aller, Discord le fait peut-être défiler."""
 		if not _discordRepondOuLeDit(cible):
 			# Discord figé (aussi entre deux défilements) : rien lu, c'est dit ; rien d'autre à faire.
-			return True
+			return
+		lieu = vue = liste = None
 		try:
 			element = cible.UIAElement
 			liste = listeQuiContient(element)
-			if liste is None:
-				return False
-			lieu = element.CurrentBoundingRectangle
-			vue = liste.CurrentBoundingRectangle
+			lieu, vue = rectangle(element), rectangle(liste) if liste is not None else self._placeDeLaFenetre()
 		except Exception:
 			log.debugWarning("discordAppAccess : place de l'élément illisible", exc_info=True)
-			return False
-		x, y = (lieu.left + lieu.right) // 2, (lieu.top + lieu.bottom) // 2
-		if vue.left <= x < vue.right and vue.top <= y < vue.bottom and lieu.bottom > lieu.top:
-			_clicDroitDansDiscord(cible, x, y)
-			return True
+		if lieu is not None:
+			point = milieuVisible(lieu, vue)
+			if point is not None and not (entier and vue is not None and (lieu[1] < vue[1] or lieu[3] > vue[3])):
+				_clicDroitDansDiscord(cible, *point)
+				return
 		if essais <= 0:
 			log.info("discordAppAccess : élément pas rendu visible, clic droit abandonné")
 			# Translators: the element under the browse cursor could not be scrolled into view for its menu.
 			ui.message(_("Element not visible, menu not opened"))
-			return True
-		sens = 1 if y < vue.top else -1
-		centre = ((vue.left + vue.right) // 2, (vue.top + vue.bottom) // 2)
-		posterMessages(_lire(cible, "windowHandle"), [messageDeMolette(*centre, sens * CRANS_VERS_ELEMENT)])
+			return
+		if not entier and lieu is not None and liste is not None:
+			centre = ((vue[0] + vue[2]) // 2, (vue[1] + vue[3]) // 2)
+			posterMessages(_lire(cible, "windowHandle"), [messageDeMolette(*centre, cransVers(lieu, vue))])
 		core.callLater(DELAI_APRES_DEFILEMENT, self._clicDroitVisible, cible, essais - 1)
-		return True
+
+	def _placeDeLaFenetre(self):
+		"""(gauche, haut, droite, bas) de la fenêtre au premier plan, None si illisible."""
+		lieu = _lire(api.getForegroundObject(), "location")
+		return (lieu[0], lieu[1], lieu[0] + lieu[2], lieu[1] + lieu[3]) if lieu else None
 
 	def _menuCorrecteur(self, obj, verificateur, faute, position):
 		"""Menu des corrections du mot faux : un menu de NVDA, ouvert comme celui de NVDA+N."""
@@ -485,7 +491,7 @@ class PartiePhoenix(appModuleHandler.AppModule):
 			core.callLater(DELAI_APRES_MENU, self._appliquerCorrection, obj, verificateur, mot, action, position, 1)
 			return
 		if genre == "discord":
-			self._clicDroit(obj, obj, position)
+			_clicDroitDansDiscord(obj, *position)
 			return
 		module = moduleCorrecteur()
 		lu = texteEtCurseur(obj)

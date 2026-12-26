@@ -154,6 +154,9 @@ msgstr "Доступна предварительная версия {new} Disco
 msgid "Also offer &pre-release versions (test versions)"
 msgstr "Предлагать также &предварительные версии (тестовые версии)"
 
+msgid "No menu for this element"
+msgstr "Для этого элемента нет меню"
+
 msgid "&Install now"
 msgstr "&Установить сейчас"
 

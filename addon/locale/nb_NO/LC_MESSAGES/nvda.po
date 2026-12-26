@@ -154,6 +154,9 @@ msgstr "Discord App Access forhåndsversjon {new} er tilgjengelig (installert: {
 msgid "Also offer &pre-release versions (test versions)"
 msgstr "Tilby også &forhåndsversjoner (testversjoner)"
 
+msgid "No menu for this element"
+msgstr "Ingen meny for dette elementet"
+
 msgid "&Install now"
 msgstr "&Installer nå"
 

@@ -154,6 +154,9 @@ msgstr "Доступна попередня версія {new} Discord App Acces
 msgid "Also offer &pre-release versions (test versions)"
 msgstr "Пропонувати також &попередні версії (тестові версії)"
 
+msgid "No menu for this element"
+msgstr "Для цього елемента немає меню"
+
 msgid "&Install now"
 msgstr "&Встановити зараз"
 

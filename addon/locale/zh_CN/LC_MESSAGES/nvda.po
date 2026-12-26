@@ -154,6 +154,9 @@ msgstr "Discord App Access {new} 预发布版本可用（已安装：{old}）。
 msgid "Also offer &pre-release versions (test versions)"
 msgstr "同时提供预发布版本（测试版）(&P)"
 
+msgid "No menu for this element"
+msgstr "此元素没有菜单"
+
 msgid "&Install now"
 msgstr "立即安装(&I)"
 

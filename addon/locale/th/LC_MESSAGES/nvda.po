@@ -154,6 +154,9 @@ msgstr "Discord App Access รุ่นก่อนวางจำหน่า�
 msgid "Also offer &pre-release versions (test versions)"
 msgstr "เสนอรุ่นก่อนวางจำหน่าย (รุ่นทดสอบ) ด้วย(&P)"
 
+msgid "No menu for this element"
+msgstr "ไม่มีเมนูสำหรับองค์ประกอบนี้"
+
 msgid "&Install now"
 msgstr "ติดตั้งทันที(&I)"
 
