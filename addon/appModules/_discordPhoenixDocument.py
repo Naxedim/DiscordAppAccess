@@ -47,6 +47,8 @@ NIVEAUX_AUTOUR = 8
 # Focus sur un volet ou une liste (toute la fenêtre, tous les messages) : NVDA en dit le nom, il ne lit pas tout son
 # contenu et le curseur ne bouge pas. De même pour un groupe sans nom (la partie qui défile).
 ROLES_DE_VOLET = {Role.PANE, Role.DOCUMENT, Role.LIST, Role.TREEVIEW}
+# Élément cherché en vain après une relecture : pas de nouvelle relecture pour lui pendant ce temps (secondes).
+DUREE_ABSENT = 2.0
 
 
 class DocumentPhoenix(Surveillance, Defilement, Survol, Actions, browseMode.BrowseModeDocumentTreeInterceptor):
@@ -220,12 +222,27 @@ class DocumentPhoenix(Surveillance, Defilement, Survol, Actions, browseMode.Brow
 			# chercher autour ensuite. Dans l'autre ordre, après Entrée sur un serveur, la zone pour écrire du
 			# nouveau salon n'était pas dans l'ancienne page : NVDA prenait ce qui l'entoure, toute la fenêtre, et
 			# lisait la page d'avant en entier (essai du 26/12 : 8671 caractères).
-			self._relire()
-			fiche = self._ficheDe(obj) or self._ficheAutour(obj)
+			if self._relireUtilePour(obj):
+				self._relire("absent")
+				fiche = self._ficheDe(obj)
+			fiche = fiche or self._ficheAutour(obj)
 		if fiche is None or (not self._surUneLigne(fiche) and (
 				fiche.noeud.role in ROLES_DE_VOLET or fiche.noeud.role == Role.GROUPING and not fiche.noeud.nom)):
 			raise LookupError
 		return fiche.debut, fiche.fin
+
+	def _relireUtilePour(self, obj):
+		"""Faux si relire toute la page (0,1 à 0,3 s) ne sert à rien pour cet élément absent : un volet, dont NVDA ne
+		dit que le nom, ou un élément qu'une relecture vient de ne pas trouver. NVDA demande plusieurs fois la place
+		de chaque focus, et Phoenix en met souvent sur un volet (26/12 : 20 en 5 minutes, Discord semblait ramer)."""
+		if getattr(obj, "role", None) in ROLES_DE_VOLET | {Role.LANDMARK, Role.REGION}:
+			return False
+		rid, maintenant = ridDe(obj), time.monotonic()
+		absent, depuis = getattr(self, "_absent", (None, 0))
+		if rid is not None and rid == absent and maintenant - depuis < DUREE_ABSENT:
+			return False
+		self._absent = (rid, maintenant)
+		return True
 
 	def _surUneLigne(self, fiche):
 		return self._page.ligneDe(fiche.debut) == self._page.ligneDe(fiche.fin - 1)

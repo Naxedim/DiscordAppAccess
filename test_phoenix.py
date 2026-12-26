@@ -2739,6 +2739,25 @@ class PlaceDuFocus(unittest.TestCase):
 		with self.assertRaises(LookupError):
 			self.document._decalagesDe(self._objet((60,), self._objet((61,), self.volet)))
 
+	def test_volet_absent_sans_relecture(self):
+		# 26/12 : 20 focus sur un volet en 5 minutes, toute la page relue à chaque fois, Discord semblait ramer.
+		self._relireVers(self.document._page)
+		for role in (Role.PANE, Role.REGION):
+			volet = self._objet((70,), self.fenetre)
+			volet.role = role
+			with self.assertRaises(LookupError):
+				self.document._decalagesDe(volet)
+		self.assertEqual(self.relectures, [])
+
+	def test_element_absent_une_seule_relecture(self):
+		# NVDA demande plusieurs fois la place du même focus.
+		self._relireVers(self.document._page)
+		for _ in range(3):
+			self.assertEqual(self._texte(self._objet((50,), self._objet((5,), self.volet))), "Aide")
+		self.assertEqual(self.relectures, ["absent"])
+		self.assertEqual(self._texte(self._objet((51,), self._objet((5,), self.volet))), "Aide")
+		self.assertEqual(self.relectures, ["absent", "absent"])
+
 	def test_focus_sur_le_volet_ou_une_liste(self):
 		# Discord y met parfois le focus en fermant une fenêtre : son nom, pas tout ce qu'il contient.
 		self._relireVers(None)
