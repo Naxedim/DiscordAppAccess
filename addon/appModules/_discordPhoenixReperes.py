@@ -291,8 +291,12 @@ def signatureDesBouts(nombre, premier, dernier):
 
 
 def signature(noeud):
-	"""La signature des enfants d'un noeud lu en entier (même calcul que la sonde, qui ne lit que les enfants)."""
-	return signatureDesEnfants([(enfant.rid, enfant.brut) for enfant in noeud.enfants])
+	"""La signature des enfants d'un noeud lu en entier (même calcul que la sonde, qui ne lit que les enfants) : sans
+	l'infobulle affichée à la fin de la fenêtre."""
+	enfants = [(enfant.rid, enfant.brut) for enfant in noeud.enfants]
+	while enfants and noeud.enfants[len(enfants) - 1].role == Role.TOOLTIP:
+		enfants.pop()
+	return signatureDesEnfants(enfants)
 
 
 def ajouterBoutonRecents(racine, nom):

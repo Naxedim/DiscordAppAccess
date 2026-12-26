@@ -2741,6 +2741,26 @@ class RelectureLegere(unittest.TestCase):
 		self.assertEqual(lecture.signatureUIA(Element(0)), (0, None, None))
 		self.assertEqual(lecture.signatureUIA(Element(None)), (0, None, None))
 
+	def test_infobulle_ne_fait_pas_relire_la_page(self):
+		"""L'infobulle du bouton sous la souris est le dernier enfant de la fenêtre : même signature avec ou sans elle."""
+		lecture = importlib.import_module("appModules._discordPhoenixLecture")
+
+		def element(enfants):
+			lus = [types.SimpleNamespace(GetCachedPropertyValueEx=lambda propriete, ignorer, e=e: {
+				lecture.UIA_RUNTIME_ID: list(e.rid), lecture.UIA_NAME: e.brut,
+				lecture.UIA_CONTROL_TYPE: 50022 if e.role == Role.TOOLTIP else 50026}[propriete]) for e in enfants]
+			return types.SimpleNamespace(GetCachedChildren=lambda: types.SimpleNamespace(Length=len(lus), GetElement=lus.__getitem__))
+
+		page = [Noeud(Role.GROUPING, "un", rid=(1,)), Noeud(Role.GROUPING, "deux", rid=(2,))]
+		bulle = Noeud(Role.TOOLTIP, "Aide", rid=(3,))
+		attendue = reperes.signature(Noeud(Role.WINDOW, enfants=page))
+		self.assertEqual(attendue, (2, (1,), ((2,), "deux")))
+		self.assertEqual(reperes.signature(Noeud(Role.WINDOW, enfants=page + [bulle])), attendue)
+		self.assertEqual(lecture.signatureUIA(element(page)), attendue)
+		self.assertEqual(lecture.signatureUIA(element(page + [bulle])), attendue)
+		self.assertEqual(lecture.signatureUIA(element([bulle])), (0, None, None))
+		self.assertEqual(reperes.signature(Noeud(Role.WINDOW, enfants=[bulle])), (0, None, None))
+
 	def test_duree_d_appel_ne_fait_pas_relire_la_page(self):
 		"""Nom du focus où seuls les nombres changent (durée de l'appel, toutes les 15 s) : ni lu ni relu."""
 		signaux, suites = [], []

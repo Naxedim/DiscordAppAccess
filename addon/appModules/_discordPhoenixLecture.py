@@ -35,6 +35,7 @@ PROPRIETES = (
 	UIA_RUNTIME_ID, UIA_CONTROL_TYPE, UIA_NAME, UIA_IS_KEYBOARD_FOCUSABLE, UIA_IS_ENABLED, UIA_CLASS_NAME,
 	UIA_IS_PASSWORD, UIA_VALUE, UIA_EXPAND_COLLAPSE, UIA_IS_SELECTED, UIA_TOGGLE, UIA_ARIA_ROLE, UIA_HEADING_LEVEL,
 )
+UIA_TYPE_INFOBULLE = 50022
 TREE_SCOPE_SUBTREE = 7
 TREE_SCOPE_ELEMENT_ET_ENFANTS = 3
 # UIA_HeadingLevel1 vaut 80051, ... jusqu'à 80059.
@@ -168,10 +169,11 @@ def requeteDeCache():
 
 
 def requeteDeSonde():
-	"""Identifiant et nom de l'élément et de ses enfants seulement."""
+	"""Identifiant, type et nom de l'élément et de ses enfants seulement."""
 	import UIAHandler
 	requete = UIAHandler.handler.clientObject.CreateCacheRequest()
 	requete.AddProperty(UIA_RUNTIME_ID)
+	requete.AddProperty(UIA_CONTROL_TYPE)
 	requete.AddProperty(UIA_NAME)
 	requete.TreeScope = TREE_SCOPE_ELEMENT_ET_ENFANTS
 	requete.TreeFilter = UIAHandler.handler.clientObject.RawViewCondition
@@ -182,10 +184,14 @@ def signatureUIA(element):
 	"""La signature (reperes.signatureDesEnfants) des enfants d'un élément lu avec la requête de sonde.
 
 	Seuls le nombre, le premier et le dernier enfant comptent : eux seuls sont lus (la sonde tourne deux fois
-	par seconde, la liste a souvent 50 messages ou plus)."""
+	par seconde, la liste a souvent 50 messages ou plus). L'infobulle affichée, dernier enfant de la fenêtre, ne compte
+	pas (reperes.signature non plus) : elle n'est pas dans la page, et faisait relire tout l'arbre à chaque bouton sous
+	la souris, à l'arrivée et au départ (26/12)."""
 	try:
 		tableau = element.GetCachedChildren()
 		nombre = tableau.Length if tableau else 0
+		while nombre and _valeur(tableau.GetElement(nombre - 1), UIA_CONTROL_TYPE, int) == UIA_TYPE_INFOBULLE:
+			nombre -= 1
 	except Exception:
 		nombre = 0
 	if not nombre:
