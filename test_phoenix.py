@@ -709,6 +709,49 @@ class Page(unittest.TestCase):
 		page = pagePhoenix.construirePage(Noeud(Role.WINDOW, "Discord", enfants=[carte]))
 		self.assertEqual(page.texte.count("Voir le jeu"), 1)
 
+	def _lignes(self, *enfants):
+		page = pagePhoenix.construirePage(Noeud(Role.WINDOW, "Discord", enfants=list(enfants)))
+		return [ligne for ligne in page_phoenix.montrer(page).split("\n") if ligne]
+
+	def test_activite_et_tag_d_un_ami(self):
+		# Relevé du 26/12 : « Jeu » seul au lieu de « Joue à Jeu », et le tag de serveur (une icône sans nom) nulle part.
+		def activite():
+			return Noeud(Role.GROUPING, "Joue à Jeu", enfants=[_texte("Jeu"), _texte("Jeu")])
+		ami = Noeud(Role.LISTITEM, "", enfants=[
+			_texte("Personne"), Noeud(Role.STATICTEXT, "Tag du serveur : XX", enfants=[Noeud(Role.GRAPHIC, "")]), activite()])
+		vocal = Noeud(Role.LISTITEM, "", enfants=[_texte("Ami"), Noeud(Role.GROUPING, "Dans un salon vocal (salon)", enfants=[
+			_texte("Dans un salon vocal"), _texte("salon")])])
+		amis = Noeud(Role.STATICTEXT, "Amis", niveau=1)
+		self.assertEqual([l.replace("[listitem] ", "") for l in self._lignes(amis, ami, vocal)], [
+			"[heading 1] Amis", "Personne", "Tag du serveur : XX", "Joue à Jeu", "Ami", "Dans un salon vocal (salon)"])
+		# Dans la liste des conversations : à la suite du lien, sans le tag.
+		prive = Noeud(Role.LINK, "Personne (message privé), En ligne", focalisable=True, enfants=[
+			Noeud(Role.GRAPHIC, "pseudo, En ligne"), _texte("Personne"), activite()])
+		self.assertEqual(self._lignes(prive), ["[link] Personne (message privé), En ligne Joue à Jeu"])
+		# Une partie titrée (« Membre depuis », la date) garde ses deux textes.
+		self.assertEqual(self._lignes(Noeud(Role.GROUPING, "Membre depuis", enfants=[_texte("Membre depuis"), _texte("hier")])),
+			["[région « Membre depuis »] [heading 2] Membre depuis", "hier"])
+
+	def test_titre_du_jeu_dans_un_bouton_de_la_carte(self):
+		# Colonne « En cours » : le titre n'était que dans l'un des boutons « Voir le jeu », dont le nom ne le dit pas.
+		def voir(*textes):
+			return Noeud(Role.BUTTON, "Voir le jeu", focalisable=True, enfants=[_texte(t) for t in textes])
+		carte = Noeud(Role.BUTTON, "Personne Joue sur Console", focalisable=True, etats={State.COLLAPSED}, enfants=[
+			_texte("Personne"), voir("Joue sur Console"), voir(), voir("Titre du jeu"), _texte("2 h")])
+		self.assertEqual(self._lignes(carte), [
+			"[button collapsed] Personne Joue sur Console", "Titre du jeu", "2 h [button] Voir le jeu"])
+
+	def test_carte_de_lien_des_parametres(self):
+		# Un lien qui contient un titre et du texte, avec ses propres liens : le titre, puis le reste sur sa ligne.
+		def titre(texte):
+			return Noeud(Role.STATICTEXT, texte, niveau=2)
+		self.assertEqual(self._lignes(Noeud(Role.LINK, "Appareils", focalisable=True, enfants=[titre("Appareils"), _texte("5 appareils connectés")])),
+			["[heading 2] [link] Appareils", "5 appareils connectés"])
+		carte = Noeud(Role.LINK, "Statut", focalisable=True, enfants=[
+			titre("Statut"), _texte("Respecte les "), Noeud(Role.LINK, "Conditions", focalisable=True), _texte(" et la "),
+			Noeud(Role.LINK, "Charte", focalisable=True), _texte(".")])
+		self.assertEqual(self._lignes(carte), ["[heading 2] [link] Statut", "Respecte les [link] Conditions et la [link] Charte ."])
+
 	def test_liste_des_membres_region_et_noms(self):
 		# Région qui commence par un texte à son nom : reste une région (complémentaire pour les membres).
 		groupe = Noeud(Role.GROUPING, "Membres du salon", enfants=[_texte("Membres du salon"), Noeud(Role.LIST, "Membres")])

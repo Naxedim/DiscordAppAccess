@@ -135,6 +135,26 @@ def _estTexteEmboite(noeud):
 		_estTexteSimple(e) or _estTexteEmboite(e) for e in noeud.enfants)
 
 
+def _estUnePhrase(noeud):
+	"""Vrai si le nom de l'élément est la phrase entière dont l'arbre ne donne que des mots, ou rien : l'activité d'un ami
+	(« Joue à Jeu », texte « Jeu » ; « Dans un salon vocal (salon) »), son tag de serveur (« Tag du serveur : XX », une
+	icône sans nom). L'ancien Discord écrivait la phrase ; la page n'en avait que les mots (26/12)."""
+	if not noeud.nom or not noeud.enfants or noeud.focalisable:
+		return False
+	if noeud.role == Role.STATICTEXT:
+		return all(not e.nom and not e.focalisable and not e.enfants for e in noeud.enfants)
+	return noeud.role == Role.GROUPING and all(
+		_estTexteSimple(e) and not e.niveau and dejaDit(e.nom, noeud.nom) for e in noeud.enfants)
+
+
+def _suiteDeCarte(noeud):
+	"""Carte de lien des paramètres (« Authentification multi-facteurs » : un titre, puis « Activé ») : ce qu'elle dit
+	après son titre, textes et liens. Vide pour un simple lien."""
+	if noeud.role != Role.LINK or not any(e.niveau for e in noeud.enfants):
+		return []
+	return [e for e in noeud.enfants if e.nom and not dejaDit(e.nom, noeud.nom)]
+
+
 def _contient(noeud, role, limite=None):
 	"""Vrai si un descendant a ce rôle (et, si limite est donné, se trouve sous un élément de rôle limite)."""
 	pile = [(e, limite is None) for e in noeud.enfants]
@@ -522,6 +542,10 @@ def _feuille(ecrivain, noeud, etiquette, profondeur, enLigne):
 	numero = ecrivain.ouvrir(noeud, champ, profondeur)
 	# Une zone d'édition montre son contenu ; son nom est dit par NVDA (alwaysReportName), pas écrit deux fois.
 	texte = (noeud.valeur or "") if noeud.role in ROLES_NOM_A_DIRE else libelle
+	if noeud.role == Role.LINK:
+		# Conversation privée de la liste : « Personne (message privé), En ligne », puis « Joue à Jeu ».
+		texte = " ".join([texte or ""] + [
+			e.nom for e in noeud.enfants if e.role == Role.GROUPING and _estUnePhrase(e) and not dejaDit(e.nom, libelle)])
 	ecrivain.segment(texte or " ", numero if champ is not None else None, noeud.colle)
 	if noeud.role in (Role.RADIOBUTTON, Role.CHECKBOX, Role.SWITCH):
 		# Description écrite dans l'élément (choix « Isolement de la voix » des paramètres) : lue après lui,
@@ -530,6 +554,11 @@ def _feuille(ecrivain, noeud, etiquette, profondeur, enLigne):
 			if not dejaDit(description, libelle) and not dejaDit(description, ecrivain.dernierTexte):
 				ecrivain.segment(description)
 	ecrivain.fermer(numero)
+	carte = _suiteDeCarte(noeud)
+	if carte:
+		if not enLigne:
+			_ecrireCarte(ecrivain, carte, profondeur)
+		return
 	if noeud.role in ROLES_BOUTON and not enLigne and not ecrivain.enTeteMessage and _ouvreQuelqueChose(noeud):
 		# Textes dans un bouton qui ouvre une fenêtre, seul sur sa ligne : « Gérer le profil et le statut »
 		# contient le nom, le pseudo et le statut. L'ancien Discord les lit sur leurs lignes après le bouton
@@ -546,21 +575,31 @@ def _feuille(ecrivain, noeud, etiquette, profondeur, enLigne):
 		ecrivain.finLigne()
 
 
+def _ecrireCarte(ecrivain, elements, profondeur):
+	"""La suite d'une carte de lien (_suiteDeCarte), sur la ligne d'après : une phrase peut y contenir des liens."""
+	ecrivain.finLigne()
+	for element in elements:
+		_parcourir(ecrivain, element, profondeur + 1, True)
+	ecrivain.finLigne()
+
+
 def _ouvreQuelqueChose(noeud):
 	"""Vrai pour un bouton réduit ou développé (il ouvre un menu ou une fenêtre)."""
 	return bool(noeud.etats & {State.EXPANDED, State.COLLAPSED})
 
 
 def _textesInterieurs(noeud):
-	"""Les textes simples sous un élément, hors des éléments actifs qu'il contient (lus à part)."""
-	pile = list(reversed(noeud.enfants))
+	"""Les textes simples sous un élément. Des éléments actifs qu'il contient (lus à part), seulement ce que leur nom ne
+	dit pas : le titre du jeu dans « Voir le profil du jeu » (colonne « En cours » de la page Amis, 26/12)."""
+	pile = [(e, None) for e in reversed(noeud.enfants)]
 	while pile:
-		courant = pile.pop()
+		courant, actif = pile.pop()
 		if courant.role in ROLES_FEUILLE and courant.focalisable:
-			continue
-		if _estTexteSimple(courant) and courant.nom and courant.classe not in CLASSES_IGNOREES:
+			actif = courant.nom
+		elif (_estTexteSimple(courant) and courant.nom and courant.classe not in CLASSES_IGNOREES
+				and not (actif and dejaDit(courant.nom, actif))):
 			yield courant.nom
-		pile.extend(reversed(courant.enfants))
+		pile.extend((e, actif) for e in reversed(courant.enfants))
 
 
 def _interieursActifs(ecrivain, noeud, libelleParent, profondeur, dejaEcrits=None):
@@ -661,7 +700,7 @@ def _parcourir(ecrivain, noeud, profondeur=0, enLigne=False, etiquette=None):
 			return
 		_feuille(ecrivain, noeud, etiquette, profondeur, enLigne)
 		return
-	if not noeud.enfants:
+	if not noeud.enfants or (not ecrivain.message and _estUnePhrase(noeud)):
 		_texte(ecrivain, noeud, profondeur, enLigne)
 		return
 	if not enLigne and _estUnTexteCourant(ecrivain, noeud):
@@ -747,6 +786,9 @@ def _parcourir(ecrivain, noeud, profondeur=0, enLigne=False, etiquette=None):
 		niveau = niveauDeTitre(ecrivain, noeud, enfants, rang)
 		if niveau is not None:
 			_ligneDeTitre(ecrivain, [enfant], profondeur + 1, niveau, etiquetteEnfant)
+			carte = _suiteDeCarte(enfant)
+			if carte:
+				_ecrireCarte(ecrivain, carte, profondeur + 1)
 		else:
 			_parcourir(ecrivain, enfant, profondeur + 1, False, etiquetteEnfant)
 		rang += 1
@@ -769,12 +811,13 @@ def estTitreImbrique(noeud):
 
 
 def niveauDonne(noeud, parent=None):
-	"""Le niveau de titre que Phoenix donne lui-même, ou None : à un texte, ou au texte d'un bouton du même nom (la
-	personne, en haut d'une conversation privée) ou d'un élément de liste (catégorie de salons). Un autre bouton qui dit
-	plus que son titre (« Serveur, actions du serveur ») reste un simple bouton, comme dans l'ancien Discord."""
+	"""Le niveau de titre que Phoenix donne lui-même, ou None : à un texte, ou au texte d'un bouton ou d'un lien du même
+	nom (la personne, en haut d'une conversation privée ; une carte des paramètres) ou d'un élément de liste (catégorie
+	de salons). Un autre bouton qui dit plus que son titre (« Serveur, actions du serveur ») reste un simple bouton,
+	comme dans l'ancien Discord."""
 	if noeud.role == Role.STATICTEXT and noeud.nom:
 		return noeud.niveau
-	if noeud.role in ROLES_BOUTON and noeud.nom:
+	if (noeud.role in ROLES_BOUTON or noeud.role == Role.LINK) and noeud.nom:
 		dansUneListe = parent is not None and parent.role == Role.LISTITEM
 		return next((e.niveau for e in noeud.enfants if e.niveau and (dansUneListe or e.nom == noeud.nom)), None)
 	return None
