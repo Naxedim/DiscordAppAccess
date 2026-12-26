@@ -21,7 +21,8 @@ Role = enum.Enum("Role", "BUTTON TOGGLEBUTTON SPLITBUTTON LINK EDITABLETEXT COMB
 	"TABLE TITLEBAR ARTICLE SWITCH LANDMARK REGION")
 State = enum.Enum("State", "FOCUSABLE READONLY UNAVAILABLE PROTECTED CHECKED PRESSED HALFCHECKED EXPANDED "
 	"COLLAPSED SELECTED ON HASPOPUP")
-sys.modules.setdefault("controlTypes", types.SimpleNamespace(Role=Role, State=State))
+IsCurrent = enum.Enum("IsCurrent", "NO YES PAGE")
+sys.modules.setdefault("controlTypes", types.SimpleNamespace(Role=Role, State=State, IsCurrent=IsCurrent))
 sys.path.insert(0, os.path.join(ICI, "addon", "appModules"))
 import _discordPhoenixPage as pagePhoenix  # noqa: E402
 import _discordPhoenixReperes as reperes  # noqa: E402
@@ -51,7 +52,8 @@ def noeud(d):
 	rid = tuple(d.get("rid") or ()) or None
 	return pagePhoenix.Noeud(role, d.get("nom"), d.get("classe"), bool(d.get("focalisable")), etats,
 		d.get("valeur") or None, [noeud(e) for e in d.get("enfants") or []], rid=rid, niveau=d.get("niveau"),
-		roleWeb=d.get("ariaRole") if role == Role.GROUPING else None)
+		roleWeb=d.get("ariaRole") if role == Role.GROUPING else None,
+		courant=role == Role.LINK and structure.estCourant(d.get("aria")))
 
 
 def lireJson(chemin=None):

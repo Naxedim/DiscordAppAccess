@@ -119,6 +119,8 @@ def decrirePage(page, champs=False, masque=None):
 				etats = [e for e in etats if e != "focusable" or champs]
 				if etats:
 					texte += " " + ",".join(sorted(etats))
+				if champ.get("current"):
+					texte += " page courante"
 				morceaux.append("[%s] " % texte)
 		lignes.append("".join(morceaux).rstrip())
 	return "\n".join(lignes)

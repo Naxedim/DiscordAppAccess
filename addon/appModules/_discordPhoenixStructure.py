@@ -20,7 +20,7 @@ class Noeud:
 	"""Un élément de l'arbre, avec ce qu'il faut pour l'écrire. element : l'élément UIA (ou ce qu'on veut)."""
 
 	def __init__(self, role, nom="", classe="", focalisable=False, etats=None, valeur=None, enfants=None,
-			element=None, rid=None, niveau=None, roleWeb=None):
+			element=None, rid=None, niveau=None, roleWeb=None, courant=False):
 		self.role = role
 		self.nom = (nom or "").strip()
 		# Le nom tel que Phoenix le donne : ses retours à la ligne sont ceux du message.
@@ -38,6 +38,8 @@ class Noeud:
 		# Pour un groupe, le rôle qu'il aurait dans une page web (ARIA) : « article » (message, aperçu d'un lien),
 		# « paragraph » (texte d'un message), « navigation », « main »... Phoenix le donne lui-même.
 		self.roleWeb = roleWeb
+		# Lien de ce qui est ouvert (le salon, la page Amis) : « aria-current » d'une page web.
+		self.courant = courant
 		# Morceau d'un message qui touche le morceau d'avant (« @mention » puis « , »), sans espace entre les deux.
 		self.colle = False
 
@@ -128,6 +130,12 @@ def roleEtEtatsDeBascule(role, bascule, deplie, nomme=True):
 	elif deplie in (0, 1) and role in (Role.BUTTON, Role.TOGGLEBUTTON, Role.COMBOBOX, Role.TREEVIEWITEM, Role.SPLITBUTTON):
 		etats.add(State.EXPANDED if deplie == 1 else State.COLLAPSED)
 	return role, etats
+
+
+def estCourant(proprietesWeb):
+	"""Vrai si les propriétés web d'un élément (UIA AriaProperties, « level=2;current=page ») le marquent comme la page
+	ouverte. Pas « current=location » (partie visible des paramètres) : elle change en défilant, sans être relue."""
+	return "current=page" in (proprietesWeb or "").split(";")
 
 
 def etatChoisi(role):

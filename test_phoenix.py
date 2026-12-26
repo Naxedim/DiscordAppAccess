@@ -752,6 +752,13 @@ class Page(unittest.TestCase):
 			Noeud(Role.LINK, "Charte", focalisable=True), _texte(".")])
 		self.assertEqual(self._lignes(carte), ["[heading 2] [link] Statut", "Respecte les [link] Conditions et la [link] Charte ."])
 
+	def test_salon_ouvert_page_courante(self):
+		self.assertTrue(structure.estCourant("level=2;current=page"))
+		for autre in (None, "", "level=2", "current=location", "haspopup=menu"):
+			self.assertFalse(structure.estCourant(autre))
+		liens = [Noeud(Role.LINK, "salon-1", focalisable=True, courant=True), Noeud(Role.LINK, "salon-2", focalisable=True)]
+		self.assertEqual(self._lignes(*liens), ["[link page courante] salon-1", "[link] salon-2"])
+
 	def test_sigle_d_un_serveur_sans_icone(self):
 		def barre(*textes):
 			page = pagePhoenix.construirePage(Noeud(Role.WINDOW, "Discord", enfants=[Noeud(Role.PANE, "Discord",

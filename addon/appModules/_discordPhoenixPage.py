@@ -76,7 +76,11 @@ def champDeFeuille(noeud, libelle, enLigne=False):
 			champ["alwaysReportName"] = True
 		return champ
 	# Le nom est déjà le texte de la ligne : NVDA le dirait deux fois (touches rapides, Tab).
-	return _champ(role, states=etats, value=noeud.valeur)
+	champ = _champ(role, states=etats, value=noeud.valeur)
+	if noeud.courant:
+		# Le salon ouvert : « page courante », comme dans l'ancien Discord (comparaison du 15/12).
+		champ["current"] = controlTypes.IsCurrent.PAGE
+	return champ
 
 
 def champDeConteneur(noeud, profondeur):
