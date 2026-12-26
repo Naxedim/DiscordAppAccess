@@ -25,7 +25,7 @@ import controlTypes
 import core
 import ui
 from logHandler import log
-from scriptHandler import script
+from scriptHandler import getLastScriptRepeatCount, script
 
 from appModules._discordCommun import (
 	_lire, estPhoenix, masquer, messageDeMolette, milieuVisible, posterMessages, rectangle, repond, tracer,
@@ -265,7 +265,8 @@ class PartiePhoenix(appModuleHandler.AppModule):
 		if not _discordRepondOuLeDit(focus):
 			return
 		try:
-			lirePing(_lire(focus, "windowHandle"))
+			# Deux appuis : aussi le ping moyen et les paquets perdus, dans la fenêtre des détails.
+			lirePing(_lire(focus, "windowHandle"), details=getLastScriptRepeatCount() > 0)
 		except Exception:
 			log.warning("discordAppAccess : ping illisible", exc_info=True)
 			# Translators: the voice connection ping could not be read.

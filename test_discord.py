@@ -63,7 +63,7 @@ _rien = lambda *a, **k: None
 _module("logHandler", log=types.SimpleNamespace(debug=_rien, debugWarning=_rien, info=_rien, warning=_rien, error=_rien))
 _module("appModules", __path__=[os.path.join(ICI, "addon", "appModules")])
 _module("NVDAObjects", NVDAObject=_Base)
-_module("scriptHandler", script=lambda **kw: (lambda f: f))
+_module("scriptHandler", getLastScriptRepeatCount=lambda: 0, script=lambda **kw: (lambda f: f))
 
 def _charger(nom, *chemin):
 	spec = importlib.util.spec_from_file_location(nom, os.path.join(ICI, "addon", *chemin))
