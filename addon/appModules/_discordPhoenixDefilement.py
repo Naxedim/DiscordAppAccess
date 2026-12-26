@@ -23,6 +23,9 @@ addonHandler.initTranslation()
 # Quand le curseur arrive sur l'un des premiers messages, la molette tourne vers le haut au-dessus de
 # la liste (crans de 120, message posté à la fenêtre), au plus une fois par INTERVALLE_DEFILEMENT secondes.
 CRANS_DEFILEMENT = 20
+# Retour aux messages récents (Ctrl+Fin) : jusqu'en bas des messages chargés à chaque pas. À 20 crans, il fallait 19 s
+# après 94 messages (journal du 26/12). Vers le haut, 221 crans d'un coup marchent déjà.
+CRANS_VERS_LES_RECENTS = 200
 INTERVALLE_DEFILEMENT = 1.0
 # Monter d'un coup jusqu'au premier message chargé (cransJusquEnHaut) : 5 crans de marge, 600 crans au plus
 # (60 000 px), envoyés par messages de CRANS_PAR_MESSAGE.
@@ -253,7 +256,7 @@ class Defilement:
 				return
 			avant = self._ridDuDernier()
 			self._dernierDefilement = time.monotonic()
-			self._defiler(self._objetDeFiche(liste), -1, CRANS_DEFILEMENT, "retour aux messages récents")
+			self._defiler(self._objetDeFiche(liste), -1, CRANS_VERS_LES_RECENTS, "retour aux messages récents")
 			wx.CallLater(DELAI_RECENTS, self._pasVersLesRecents, avant)
 		except Exception:
 			self._versLesRecents = 0
