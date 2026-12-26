@@ -177,17 +177,14 @@ class Surveillance:
 
 	def _relireSiVivant(self):
 		self._minuteurChangement = None
-		if getattr(self, "_focusAEcrire", False):
-			self._focusAEcrire = False
-			try:
-				if self.isAlive and self._discordRepond():
-					self._relire()
-					self._focusDansLaZone()
-			except Exception:
-				log.debugWarning("discordAppAccess : focus non mis dans la zone pour écrire", exc_info=True)
+		# Une seule relecture, qui sert aussi à trouver la zone pour écrire (deux de suite jusqu'au 26/12).
+		aEcrire, self._focusAEcrire = getattr(self, "_focusAEcrire", False), False
 		try:
-			if self.isAlive and not self._lectureContinue() and self._discordRepond() and self._relire():
-				braille.handler.handleUpdate(self)
+			if self.isAlive and (aEcrire or not self._lectureContinue()) and self._discordRepond():
+				if self._relire("salon"):
+					braille.handler.handleUpdate(self)
+				if aEcrire:
+					self._focusDansLaZone()
 			debut = getattr(self, "_debutChangement", None)
 			if debut is not None:
 				self._debutChangement = None

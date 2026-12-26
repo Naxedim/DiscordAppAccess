@@ -2886,6 +2886,22 @@ class RelectureLegere(unittest.TestCase):
 		self.sonde = False
 		self.document._sondeVoitUnChangement = lambda: self.sonde
 
+	def test_une_seule_relecture_apres_un_changement_de_salon(self):
+		document, mis = self.document, []
+		self.surveillance.braille.handler = types.SimpleNamespace(handleUpdate=lambda document: None)
+		type(document).isAlive = True
+		self.addCleanup(delattr, type(document), "isAlive")
+		document._page = pagePhoenix.Page()
+		document._discordRepond = lambda: True
+		document._focusDansLaZone = lambda: mis.append(1) or True
+		document._lectureContinue = lambda: True
+		document._focusAEcrire = True
+		document._relireSiVivant()
+		self.assertEqual((self.relectures, mis, document._focusAEcrire), (["salon"], [1], False))
+		# Zone déjà trouvée, lecture continue en cours : rien.
+		document._relireSiVivant()
+		self.assertEqual((self.relectures, mis), (["salon"], [1]))
+
 	def test_changement_d_etat_seul_vu(self):
 		# Audit 1.3.4 : micro coupé, même texte, l'afficheur braille gardait l'ancien état.
 		def page(etats):
