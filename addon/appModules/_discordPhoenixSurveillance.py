@@ -59,6 +59,10 @@ DELAI_DISCORD_FIGE = 2000
 ECHECS_SONDE_MAX = 3
 
 
+# Champ pour écrire pas encore là une seconde après le changement de salon : encore tant d'essais, un par seconde.
+ESSAIS_ZONE = 3
+
+
 def _etats(page):
 	"""Les états de chaque champ de la page, dans l'ordre : pour voir un changement d'état sans changement de texte."""
 	return [frozenset(fiche.champ.get("states", ())) for fiche in page.fiches if fiche.champ is not None]
@@ -123,10 +127,14 @@ class Surveillance:
 		log.info("discordAppAccess : changement de salon vu %d ms après la dernière touche, page relue en %d ms, "
 			"%d messages" % ((debut - getattr(self, "_derniereTouche", debut)) * 1000, (time.monotonic() - debut) * 1000,
 			reperes.nombreDeMessages(self._page) if getattr(self, "_page", None) is not None else 0))
-		self._debutChangement = debut
+		self._debutChangement = self._salonOuvertA = debut
 		# Demande du joueur (16/12) : au changement de serveur ou de salon, le focus va dans la zone pour écrire,
 		# comme Discord dans un navigateur. Sinon (zone pas encore là), à la relecture différée.
 		self._focusAEcrire = not self._focusDansLaZone()
+		self._essaisZone = ESSAIS_ZONE
+		self._programmerApresChangement()
+
+	def _programmerApresChangement(self):
 		precedent = getattr(self, "_minuteurChangement", None)
 		if precedent is not None:
 			try:
@@ -160,7 +168,11 @@ class Surveillance:
 		"""Met le focus dans la zone pour écrire de la page ; vrai si c'est fait."""
 		page = getattr(self, "_page", None)
 		fiche = reperes.zoneDEcriture(page) if page is not None else None
-		if fiche is None or not self._discordRepond():
+		if fiche is None:
+			log.info("discordAppAccess : changement de salon, pas de zone pour écrire (%s)" % (
+				"salon où l'on n'écrit pas" if self._salonSansZone() else "pas encore là"))
+			return False
+		if not self._discordRepond():
 			return False
 		try:
 			from ._discordPhoenixActions import annoncerLeFocus
@@ -172,8 +184,13 @@ class Surveillance:
 			log.info("discordAppAccess : changement de salon, focus dans la zone pour écrire")
 			return True
 		except Exception:
-			log.debugWarning("discordAppAccess : focus non mis dans la zone pour écrire", exc_info=True)
+			avertir("discordAppAccess : focus non mis dans la zone pour écrire")
 			return False
+
+	def _salonSansZone(self):
+		"""Vrai si Discord montre un avis (« Suis pour que... », pas la permission) à la place de la zone pour écrire."""
+		page = getattr(self, "_page", None)
+		return page is not None and reperes.avisSansZone(page)
 
 	def _relireSiVivant(self):
 		self._minuteurChangement = None
@@ -183,8 +200,10 @@ class Surveillance:
 			if self.isAlive and (aEcrire or not self._lectureContinue()) and self._discordRepond():
 				if self._relire("salon"):
 					braille.handler.handleUpdate(self)
-				if aEcrire:
-					self._focusDansLaZone()
+				if aEcrire and not self._focusDansLaZone() and self._zoneAAttendre():
+					self._essaisZone -= 1
+					self._focusAEcrire = True
+					self._programmerApresChangement()
 			debut = getattr(self, "_debutChangement", None)
 			if debut is not None:
 				self._debutChangement = None
@@ -192,6 +211,14 @@ class Surveillance:
 					reperes.nombreDeMessages(self._page), time.monotonic() - debut))
 		except Exception:
 			avertir("discordAppAccess : relecture impossible")
+
+	def _zoneAAttendre(self):
+		"""Vrai s'il faut réessayer (joueur, 26/12 : le champ arrivait parfois après les deux essais). Pas dans un salon où
+		l'on n'écrit pas, ni après une touche : le joueur lit déjà, le focus ne doit plus lui prendre sa place."""
+		return (
+			getattr(self, "_essaisZone", 0) > 0 and not self._salonSansZone()
+			and getattr(self, "_derniereTouche", 0) <= getattr(self, "_salonOuvertA", 0)
+		)
 
 	def _relire(self, raison="autre"):
 		# Discord figé : aucune lecture, NVDA attendrait avec lui (audit 1.3.4 : plusieurs appelants ne le

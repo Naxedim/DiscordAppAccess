@@ -354,6 +354,15 @@ def zoneDEcriture(page):
 	return None
 
 
+def avisSansZone(page):
+	"""Vrai si un avis (barre d'état écrite dans la page) est après la liste des messages, sans zone pour écrire :
+	salon d'annonces d'un autre serveur (relevé du 26/12)."""
+	liste = listeDesMessages(page)
+	return liste is not None and zoneDEcriture(page) is None and any(
+		fiche.debut >= liste.fin and fiche.fin > fiche.debut and fiche.noeud.role == Role.STATUSBAR
+		for fiche in page.fiches)
+
+
 def dansLaListeDesMessages(page, decalage):
 	"""Vrai si le curseur est dans la liste des messages ou sur le bouton des messages récents."""
 	for fiche in (listeDesMessages(page), boutonRecents(page)):

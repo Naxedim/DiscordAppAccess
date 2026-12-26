@@ -2913,6 +2913,69 @@ class RelectureLegere(unittest.TestCase):
 		document._relireSiVivant()
 		self.assertEqual((self.relectures, mis), (["salon"], [1]))
 
+	def _salonOuvert(self, zoneAuBoutDe, avis=False):
+		"""Relectures après l'ouverture d'un salon dont le champ arrive au bout de tant de relectures (None : jamais)."""
+		document = self.document
+		self.surveillance.braille.handler = types.SimpleNamespace(handleUpdate=lambda document: None)
+		type(document).isAlive = True
+		self.addCleanup(lambda: type(document).__dict__.get("isAlive") and delattr(type(document), "isAlive"))
+		document._discordRepond = lambda: True
+		document._lectureContinue = lambda: False
+		document._programmerApresChangement = lambda: self.programmes.append(1)
+		self.programmes = []
+
+		def relire(raison="autre"):
+			self.relectures.append(raison)
+			suite = []
+			if zoneAuBoutDe is not None and len(self.relectures) >= zoneAuBoutDe:
+				suite = [Noeud(Role.EDITABLETEXT, "Écrire", focalisable=True, rid=(9,), element=types.SimpleNamespace(
+					SetFocus=lambda: self.mis.append(1)))]
+			elif avis:
+				suite = [Noeud(Role.STATUSBAR, "Suis ce salon", enfants=[_texte("Suis ce salon")])]
+			document._page = pagePhoenix.construirePage(Noeud(Role.WINDOW, "Discord", enfants=[
+				Noeud(Role.LIST, "Messages", enfants=[Noeud(Role.LISTITEM, "Auteur, bonjour", rid=(1,), enfants=[
+					Noeud(Role.GROUPING, "Auteur, bonjour", focalisable=True, roleWeb="article", enfants=[
+						Noeud(Role.GROUPING, "", roleWeb="paragraph", enfants=[_texte("bonjour")])])])])] + suite))
+			return False
+		self.mis = []
+		document._relire = relire
+		document._page = pagePhoenix.Page()
+		document.rootNVDAObject = types.SimpleNamespace(windowHandle=1)
+		document._derniereTouche = 0
+		document._relireApresChangement()
+		return document
+
+	def test_champ_pour_ecrire_arrive_tard(self):
+		# Joueur, 26/12 : le focus n'allait plus toujours dans le champ.
+		document = self._salonOuvert(4)
+		while self.programmes:
+			self.programmes.pop()
+			document._relireSiVivant()
+		self.assertEqual((len(self.relectures), len(self.mis)), (4, 1))
+
+	def test_champ_jamais_la_on_s_arrete(self):
+		document = self._salonOuvert(None)
+		while self.programmes:
+			self.programmes.pop()
+			document._relireSiVivant()
+		self.assertEqual((len(self.relectures), self.mis), (2 + self.surveillance.ESSAIS_ZONE, []))
+
+	def test_salon_ou_l_on_n_ecrit_pas_pas_de_nouvel_essai(self):
+		document = self._salonOuvert(None, avis=True)
+		while self.programmes:
+			self.programmes.pop()
+			document._relireSiVivant()
+		self.assertEqual(len(self.relectures), 2)
+
+	def test_touche_pendant_l_attente_du_champ(self):
+		# Le joueur lit déjà les messages : le focus ne lui prend plus sa place.
+		document = self._salonOuvert(4)
+		document._derniereTouche = document._salonOuvertA + 1
+		while self.programmes:
+			self.programmes.pop()
+			document._relireSiVivant()
+		self.assertEqual((len(self.relectures), self.mis), (2, []))
+
 	def test_changement_d_etat_seul_vu(self):
 		# Audit 1.3.4 : micro coupé, même texte, l'afficheur braille gardait l'ancien état.
 		def page(etats):
