@@ -25,7 +25,7 @@
 - Ctrl+Shift+M 和 Ctrl+Shift+D：Discord 用於麥克風和聲音的按鍵；NVDA 會說明變更了什麼。
 - Ctrl+6：在此鍵輸入「-」的鍵盤（法文 AZERTY）上，開啟第 6 個伺服器。
 - NVDA+alt+m：回到上一個功能表選項（舊應用程式）。
-- NVDA+alt+r：儲存關於目前元素的報告。
+- NVDA+alt+r：儲存關於目前元素的匿名報告。
 - NVDA+alt+n：在附加元件的方式和 Discord 本身的方式之間切換（瀏覽模式開啟或關閉）。
 
 ## 設定
@@ -60,7 +60,7 @@
 
 ## 回報問題
 
-在發生問題的元素上按 NVDA+alt+r。報告儲存在 `%APPDATA%\nvda\discordAppAccess-reports`；其中的名稱和文字已被遮蓋，因此不含任何個人資訊。請連同說明一起傳送到 [GitHub](https://github.com/Naxedim/DiscordAppAccess/issues)。
+在發生問題的元素上按 NVDA+alt+r。報告儲存在 `%APPDATA%\nvda\discordAppAccess-reports`。報告是匿名的：在儲存檔案之前，人名、伺服器名稱與頻道名稱、訊息以及數字都會替換為中性代碼（m1、m2、0）。請連同說明一起傳送到 [GitHub](https://github.com/Naxedim/DiscordAppAccess/issues)。
 
 歡迎在[討論區](https://github.com/Naxedim/DiscordAppAccess/discussions)提出問題、想法和意見。
 

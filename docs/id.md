@@ -25,7 +25,7 @@ Tombol-tombol ini hanya berfungsi di Discord. Tombol dapat diubah di Input gestu
 - Ctrl+Shift+M dan Ctrl+Shift+D: tombol Discord untuk mikrofon dan suara; NVDA menyebutkan apa yang berubah.
 - Ctrl+6: buka server ke-6, pada keyboard yang tombol ini menghasilkan "-" (AZERTY Prancis).
 - NVDA+alt+m: kembali ke opsi menu terakhir (aplikasi lama).
-- NVDA+alt+r: simpan laporan tentang elemen saat ini.
+- NVDA+alt+r: simpan laporan anonim tentang elemen saat ini.
 - NVDA+alt+n: beralih antara cara add-on dan cara bawaan Discord (mode penelusuran aktif atau nonaktif).
 
 ## Pengaturan
@@ -60,7 +60,7 @@ Sekali sehari, add-on memeriksa GitHub untuk versi baru dan bertanya sebelum mem
 
 ## Melaporkan masalah
 
-Tekan NVDA+alt+r pada elemen tempat masalah terjadi. Laporan disimpan di `%APPDATA%\nvda\discordAppAccess-reports`; nama dan teks di dalamnya disamarkan, jadi tidak berisi hal pribadi. Kirim dengan deskripsi ke [GitHub](https://github.com/Naxedim/DiscordAppAccess/issues).
+Tekan NVDA+alt+r pada elemen tempat masalah terjadi. Laporan disimpan di `%APPDATA%\nvda\discordAppAccess-reports`. Laporan ini anonim: nama orang, server, dan kanal, pesan, serta angka diganti dengan kode netral (m1, m2, 0) sebelum berkas disimpan. Kirim dengan deskripsi ke [GitHub](https://github.com/Naxedim/DiscordAppAccess/issues).
 
 Pertanyaan, ide, dan masukan dipersilakan di [diskusi](https://github.com/Naxedim/DiscordAppAccess/discussions).
 

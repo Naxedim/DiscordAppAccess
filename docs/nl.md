@@ -25,7 +25,7 @@ Deze toetsen werken alleen in Discord. Ze kunnen worden gewijzigd in de Invoerha
 - Ctrl+Shift+M en Ctrl+Shift+D: de toetsen van Discord voor microfoon en geluid; NVDA zegt wat er is veranderd.
 - Ctrl+6: open de 6e server, op toetsenborden waarop deze toets "-" geeft (Frans AZERTY).
 - NVDA+alt+m: terug naar de laatste menuoptie (oudere app).
-- NVDA+alt+r: sla een rapport over het huidige element op.
+- NVDA+alt+r: sla een anoniem rapport over het huidige element op.
 - NVDA+alt+n: wisselen tussen de manier van de add-on en de eigen manier van Discord (bladermodus aan of uit).
 
 ## Instellingen
@@ -60,7 +60,7 @@ Eén keer per dag controleert de add-on op GitHub of er een nieuwe versie is en 
 
 ## Een probleem melden
 
-Druk op NVDA+alt+r op het element waar het probleem zich voordoet. Het rapport wordt opgeslagen in `%APPDATA%\nvda\discordAppAccess-reports`; namen en teksten erin zijn afgeschermd, dus het bevat niets persoonlijks. Stuur het met een beschrijving via [GitHub](https://github.com/Naxedim/DiscordAppAccess/issues).
+Druk op NVDA+alt+r op het element waar het probleem zich voordoet. Het rapport wordt opgeslagen in `%APPDATA%\nvda\discordAppAccess-reports`. Het is anoniem: namen van personen, servers en kanalen, berichten en getallen worden vóór het opslaan vervangen door neutrale codes (m1, m2, 0). Stuur het met een beschrijving via [GitHub](https://github.com/Naxedim/DiscordAppAccess/issues).
 
 Vragen, ideeën en feedback zijn welkom in de [discussies](https://github.com/Naxedim/DiscordAppAccess/discussions).
 

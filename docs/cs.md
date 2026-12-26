@@ -25,7 +25,7 @@ Tyto klávesy fungují pouze v Discordu. Lze je změnit v NVDA v dialogu Vstupn�
 - Ctrl+Shift+M a Ctrl+Shift+D: klávesy Discordu pro mikrofon a zvuk; NVDA řekne, co se změnilo.
 - Ctrl+6: otevře 6. server na klávesnicích, kde tato klávesa dává „-“ (francouzská AZERTY).
 - NVDA+alt+m: zpět na poslední položku nabídky (starší aplikace).
-- NVDA+alt+r: uloží hlášení o aktuálním prvku.
+- NVDA+alt+r: uloží anonymní hlášení o aktuálním prvku.
 - NVDA+alt+n: přepíná mezi způsobem doplňku a vlastním způsobem Discordu (režim prohlížení zapnutý nebo vypnutý).
 
 ## Nastavení
@@ -60,7 +60,7 @@ Jednou denně doplněk zkontroluje na GitHubu novou verzi a před instalací se 
 
 ## Hlášení problému
 
-Stiskněte NVDA+alt+r na prvku, kde se problém projevuje. Hlášení se uloží do `%APPDATA%\nvda\discordAppAccess-reports`; jména a texty v něm jsou zakryté, takže neobsahuje nic osobního. Pošlete ho s popisem na [GitHub](https://github.com/Naxedim/DiscordAppAccess/issues).
+Stiskněte NVDA+alt+r na prvku, kde se problém projevuje. Hlášení se uloží do `%APPDATA%\nvda\discordAppAccess-reports`. Je anonymní: jména osob, serverů a kanálů, zprávy i čísla se před uložením souboru nahradí neutrálními kódy (m1, m2, 0). Pošlete ho s popisem na [GitHub](https://github.com/Naxedim/DiscordAppAccess/issues).
 
 Dotazy, nápady a ohlasy jsou vítány v [diskuzích](https://github.com/Naxedim/DiscordAppAccess/discussions).
 

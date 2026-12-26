@@ -25,7 +25,7 @@ Diese Tasten funktionieren nur in Discord. Sie können in NVDAs Eingabegesten ge
 - Strg+Umschalt+M und Strg+Umschalt+D: Discords Tasten für Mikrofon und Ton; NVDA sagt, was sich geändert hat.
 - Strg+6: den 6. Server öffnen, auf Tastaturen, bei denen diese Taste "-" ergibt (französisches AZERTY).
 - NVDA+alt+m: zurück zur letzten Menüoption (ältere App).
-- NVDA+alt+r: einen Bericht über das aktuelle Element speichern.
+- NVDA+alt+r: einen anonymen Bericht über das aktuelle Element speichern.
 - NVDA+alt+n: zwischen der Art des Add-ons und Discords eigener Art wechseln (Navigationsmodus ein- oder ausgeschaltet).
 
 ## Einstellungen
@@ -60,7 +60,7 @@ Einmal am Tag prüft das Add-on auf GitHub, ob es eine neue Version gibt, und fr
 
 ## Ein Problem melden
 
-Drücken Sie NVDA+alt+r auf dem Element, bei dem das Problem auftritt. Der Bericht wird in `%APPDATA%\nvda\discordAppAccess-reports` gespeichert; Namen und Texte darin sind maskiert, er enthält also nichts Persönliches. Senden Sie ihn mit einer Beschreibung auf [GitHub](https://github.com/Naxedim/DiscordAppAccess/issues).
+Drücken Sie NVDA+alt+r auf dem Element, bei dem das Problem auftritt. Der Bericht wird in `%APPDATA%\nvda\discordAppAccess-reports` gespeichert. Er ist anonym: Namen von Personen, Servern und Kanälen, Nachrichten und Zahlen werden vor dem Speichern durch neutrale Codes (m1, m2, 0) ersetzt. Senden Sie ihn mit einer Beschreibung auf [GitHub](https://github.com/Naxedim/DiscordAppAccess/issues).
 
 Fragen, Ideen und Rückmeldungen sind in den [Diskussionen](https://github.com/Naxedim/DiscordAppAccess/discussions) willkommen.
 

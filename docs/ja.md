@@ -25,7 +25,7 @@ Discord で NVDA+alt+n を押すと、いつでも 2 つを切り替えられま
 - Ctrl+Shift+M と Ctrl+Shift+D: マイクとサウンド用の Discord のキー。NVDA が変更内容を読み上げます。
 - Ctrl+6: このキーが "-" になるキーボード (フランス語 AZERTY) で、6番目のサーバーを開きます。
 - NVDA+alt+m: 最後のメニュー項目に戻ります (古いアプリ)。
-- NVDA+alt+r: 現在の要素についてのレポートを保存します。
+- NVDA+alt+r: 現在の要素についての匿名のレポートを保存します。
 - NVDA+alt+n: アドオンの方法と Discord 自身の方法を切り替えます (ブラウズモードのオンまたはオフ)。
 
 ## 設定
@@ -60,7 +60,7 @@ NVDA の設定で、Discord App Access カテゴリには 3 つのオプショ�
 
 ## 問題の報告
 
-問題が起きている要素で NVDA+alt+r を押します。レポートは `%APPDATA%\nvda\discordAppAccess-reports` に保存されます。名前とテキストはマスクされているため、個人情報は含まれません。説明を添えて [GitHub](https://github.com/Naxedim/DiscordAppAccess/issues) に送ってください。
+問題が起きている要素で NVDA+alt+r を押します。レポートは `%APPDATA%\nvda\discordAppAccess-reports` に保存されます。レポートは匿名です。人、サーバー、チャンネルの名前、メッセージ、数字は、ファイルを保存する前に中立的な記号 (m1、m2、0) に置き換えられます。説明を添えて [GitHub](https://github.com/Naxedim/DiscordAppAccess/issues) に送ってください。
 
 質問、アイデア、ご意見は[ディスカッション](https://github.com/Naxedim/DiscordAppAccess/discussions)へどうぞ。
 

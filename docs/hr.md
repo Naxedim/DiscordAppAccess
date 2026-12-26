@@ -25,7 +25,7 @@ Ove tipke rade samo u Discordu. Mogu se promijeniti u NVDA-inim Input gestures, 
 - Ctrl+Shift+M i Ctrl+Shift+D: Discordove tipke za mikrofon i zvuk; NVDA kaže što se promijenilo.
 - Ctrl+6: otvori 6. poslužitelj, na tipkovnicama na kojima ta tipka daje "-" (francuski AZERTY).
 - NVDA+alt+m: povratak na zadnju opciju izbornika (starija aplikacija).
-- NVDA+alt+r: spremi izvješće o trenutnom elementu.
+- NVDA+alt+r: spremi anonimno izvješće o trenutnom elementu.
 - NVDA+alt+n: prebacivanje između načina dodatka i Discordovog vlastitog načina (način pregledavanja uključen ili isključen).
 
 ## Postavke
@@ -60,7 +60,7 @@ Jednom dnevno dodatak provjerava GitHub za novu verziju i pita prije instalacije
 
 ## Prijava problema
 
-Pritisni NVDA+alt+r na elementu na kojem se problem pojavljuje. Izvješće se sprema u `%APPDATA%\nvda\discordAppAccess-reports`; imena i tekstovi u njemu su maskirani, pa ne sadrži ništa osobno. Pošalji ga s opisom na [GitHub](https://github.com/Naxedim/DiscordAppAccess/issues).
+Pritisni NVDA+alt+r na elementu na kojem se problem pojavljuje. Izvješće se sprema u `%APPDATA%\nvda\discordAppAccess-reports`. Anonimno je: imena osoba, poslužitelja i kanala, poruke i brojevi zamjenjuju se neutralnim oznakama (m1, m2, 0) prije spremanja datoteke. Pošalji ga s opisom na [GitHub](https://github.com/Naxedim/DiscordAppAccess/issues).
 
 Pitanja, ideje i povratne informacije dobrodošli su u [raspravama](https://github.com/Naxedim/DiscordAppAccess/discussions).
 

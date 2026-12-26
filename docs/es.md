@@ -25,7 +25,7 @@ Estas teclas solo funcionan en Discord. Se pueden cambiar en los Gestos de entra
 - Ctrl+Mayús+M y Ctrl+Mayús+D: teclas de Discord para el micrófono y el sonido; NVDA dice qué ha cambiado.
 - Ctrl+6: abrir el 6.º servidor, en teclados donde esta tecla da "-" (AZERTY francés).
 - NVDA+alt+m: volver a la última opción del menú (aplicación anterior).
-- NVDA+alt+r: guardar un informe sobre el elemento actual.
+- NVDA+alt+r: guardar un informe anónimo sobre el elemento actual.
 - NVDA+alt+n: pasar de la forma del complemento a la forma propia de Discord y viceversa (modo de navegación activado o desactivado).
 
 ## Opciones
@@ -60,7 +60,7 @@ Una vez al día, el complemento busca en GitHub una versión nueva y pregunta an
 
 ## Informar de un problema
 
-Pulsa NVDA+alt+r en el elemento donde ocurre el problema. El informe se guarda en `%APPDATA%\nvda\discordAppAccess-reports`; los nombres y textos que contiene están ocultos, así que no incluye nada personal. Envíalo con una descripción en [GitHub](https://github.com/Naxedim/DiscordAppAccess/issues).
+Pulsa NVDA+alt+r en el elemento donde ocurre el problema. El informe se guarda en `%APPDATA%\nvda\discordAppAccess-reports`. Es anónimo: los nombres de personas, servidores y canales, los mensajes y los números se sustituyen por códigos neutros (m1, m2, 0) antes de guardar el archivo. Envíalo con una descripción en [GitHub](https://github.com/Naxedim/DiscordAppAccess/issues).
 
 Las preguntas, ideas y comentarios son bienvenidos en las [discusiones](https://github.com/Naxedim/DiscordAppAccess/discussions).
 

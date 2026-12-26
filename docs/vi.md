@@ -25,7 +25,7 @@ Các phím này chỉ hoạt động trong Discord. Có thể thay đổi trong 
 - Ctrl+Shift+M và Ctrl+Shift+D: phím của Discord cho micrô và âm thanh; NVDA cho biết điều gì đã thay đổi.
 - Ctrl+6: mở máy chủ thứ 6, trên các bàn phím mà phím này cho ra "-" (AZERTY của Pháp).
 - NVDA+alt+m: quay lại tùy chọn menu cuối cùng (ứng dụng cũ).
-- NVDA+alt+r: lưu báo cáo về phần tử hiện tại.
+- NVDA+alt+r: lưu báo cáo ẩn danh về phần tử hiện tại.
 - NVDA+alt+n: chuyển qua lại giữa cách của add-on và cách riêng của Discord (chế độ duyệt bật hoặc tắt).
 
 ## Cài đặt
@@ -60,7 +60,7 @@ Mỗi ngày một lần, add-on kiểm tra GitHub xem có phiên bản mới kh�
 
 ## Báo cáo sự cố
 
-Nhấn NVDA+alt+r trên phần tử gặp sự cố. Báo cáo được lưu trong `%APPDATA%\nvda\discordAppAccess-reports`; tên và văn bản trong báo cáo đã được che, nên không chứa thông tin cá nhân. Gửi kèm mô tả trên [GitHub](https://github.com/Naxedim/DiscordAppAccess/issues).
+Nhấn NVDA+alt+r trên phần tử gặp sự cố. Báo cáo được lưu trong `%APPDATA%\nvda\discordAppAccess-reports`. Báo cáo ẩn danh: tên người, máy chủ và kênh, tin nhắn và con số được thay bằng mã trung tính (m1, m2, 0) trước khi lưu tệp. Gửi kèm mô tả trên [GitHub](https://github.com/Naxedim/DiscordAppAccess/issues).
 
 Mọi câu hỏi, ý tưởng và góp ý đều được hoan nghênh trong [thảo luận](https://github.com/Naxedim/DiscordAppAccess/discussions).
 

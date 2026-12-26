@@ -25,7 +25,7 @@ Ces touches ne marchent que dans Discord. Elles se changent dans les Gestes de c
 - Ctrl+Maj+M et Ctrl+Maj+D : touches de Discord pour le micro et le son ; NVDA dit ce qui a changé.
 - Ctrl+6 : ouvrir le 6e serveur, sur les claviers où cette touche donne « - » (AZERTY).
 - NVDA+alt+m : revenir à la dernière option du menu (ancienne application).
-- NVDA+alt+r : enregistrer un rapport sur l'élément où l'on est.
+- NVDA+alt+r : enregistrer un rapport anonyme sur l'élément où l'on est.
 - NVDA+alt+n : passer de la façon de l'extension à celle de Discord, et inversement (mode navigation activé ou désactivé).
 
 ## Paramètres
@@ -60,7 +60,7 @@ Une fois par jour, l'extension cherche une nouvelle version sur GitHub et demand
 
 ## Signaler un problème
 
-Appuyer sur NVDA+alt+r sur l'élément où se trouve le problème. Le rapport est enregistré dans `%APPDATA%\nvda\discordAppAccess-reports` ; les noms et les textes y sont masqués, il ne contient rien de personnel. L'envoyer avec une description sur [GitHub](https://github.com/Naxedim/DiscordAppAccess/issues).
+Appuyer sur NVDA+alt+r sur l'élément où se trouve le problème. Le rapport est enregistré dans `%APPDATA%\nvda\discordAppAccess-reports`. Il est anonyme : les noms de personnes, de serveurs et de salons, les messages et les nombres sont remplacés par des codes neutres (m1, m2, 0) avant l'enregistrement. L'envoyer avec une description sur [GitHub](https://github.com/Naxedim/DiscordAppAccess/issues).
 
 Questions, idées et avis sont les bienvenus dans les [discussions](https://github.com/Naxedim/DiscordAppAccess/discussions).
 

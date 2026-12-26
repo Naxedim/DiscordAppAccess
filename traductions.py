@@ -1564,7 +1564,7 @@ DESCRIPTIONS = {
 - Older app: the server list switches to focus mode by itself: one server per line.
 - Both apps: the camera, screen share and activity buttons say what they do.
 - NVDA+alt+n: switches at any time between the add-on's browse mode and Discord's own keyboard navigation, where all of Discord's shortcuts reach it.
-- NVDA+alt+r: writes a report on the current element, to help fix a problem.
+- NVDA+alt+r: writes an anonymous report on the current element, to help fix a problem.
 - Once a day, looks for a new version on GitHub and asks: install now, tomorrow or in 7 days (not when installed from the Add-on Store).
 - Works alongside the Discord Message Hotkeys add-on.""",
 	"fr": """Rend les deux applications Discord pour ordinateur plus faciles à utiliser avec NVDA, dans toutes les langues de Discord : la nouvelle, écrite en Rust (Phoenix), et l'ancienne.
@@ -1579,7 +1579,7 @@ DESCRIPTIONS = {
 - Ancienne application : la liste des serveurs passe d'elle-même en mode formulaire : un serveur par ligne.
 - Les deux applications : les boutons caméra, partage d'écran et activité disent ce qu'ils font.
 - NVDA+alt+n : passe à tout moment du mode navigation de l'extension à la navigation au clavier propre à Discord, où tous les raccourcis de Discord lui arrivent.
-- NVDA+alt+r : écrit un rapport sur l'élément en cours, pour aider à corriger un problème.
+- NVDA+alt+r : écrit un rapport anonyme sur l'élément en cours, pour aider à corriger un problème.
 - Une fois par jour, cherche une nouvelle version sur GitHub et demande : installer maintenant, demain ou dans 7 jours (pas si l'extension vient de l'Add-on Store).
 - Fonctionne avec l'extension Discord Message Hotkeys.""",
 	"de": """Macht beide Discord-Desktop-Apps mit NVDA leichter bedienbar, in jeder Sprache von Discord: die neue, in Rust geschriebene App (Phoenix) und die ältere App.
@@ -1594,7 +1594,7 @@ DESCRIPTIONS = {
 - Ältere App: Die Serverliste wechselt von selbst in den Fokusmodus: ein Server pro Zeile.
 - Beide Apps: Die Schaltflächen für Kamera, Bildschirmübertragung und Aktivität sagen, was sie tun.
 - NVDA+Alt+N: wechselt jederzeit zwischen dem Browse-Modus der Erweiterung und der eigenen Tastaturnavigation von Discord, bei der alle Tastenkürzel von Discord dort ankommen.
-- NVDA+Alt+R: schreibt einen Bericht über das aktuelle Element, um ein Problem beheben zu helfen.
+- NVDA+Alt+R: schreibt einen anonymen Bericht über das aktuelle Element, um ein Problem beheben zu helfen.
 - Sucht einmal am Tag auf GitHub nach einer neuen Version und fragt: jetzt installieren, morgen oder in 7 Tagen (nicht bei Installation aus dem Add-on-Store).
 - Funktioniert zusammen mit der Erweiterung Discord Message Hotkeys.""",
 	"es": """Hace que las dos aplicaciones de escritorio de Discord sean más fáciles de usar con NVDA, en todos los idiomas de Discord: la nueva, escrita en Rust (Phoenix), y la antigua.
@@ -1609,7 +1609,7 @@ DESCRIPTIONS = {
 - Aplicación antigua: la lista de servidores pasa sola a modo foco: un servidor por línea.
 - Las dos aplicaciones: los botones de cámara, compartir pantalla y actividad dicen lo que hacen.
 - NVDA+alt+n: cambia en cualquier momento entre el modo exploración del complemento y la navegación con teclado propia de Discord, donde le llegan todos los atajos de Discord.
-- NVDA+alt+r: escribe un informe sobre el elemento actual, para ayudar a corregir un problema.
+- NVDA+alt+r: escribe un informe anónimo sobre el elemento actual, para ayudar a corregir un problema.
 - Una vez al día, busca una nueva versión en GitHub y pregunta: instalar ahora, mañana o en 7 días (no si se instaló desde la Tienda de complementos).
 - Funciona junto con el complemento Discord Message Hotkeys.""",
 	"pt_BR": """Torna os dois aplicativos de desktop do Discord mais fáceis de usar com o NVDA, em todos os idiomas do Discord: o novo, escrito em Rust (Phoenix), e o antigo.
@@ -1624,7 +1624,7 @@ DESCRIPTIONS = {
 - Aplicativo antigo: A lista de servidores passa sozinha para o modo de foco: um servidor por linha.
 - Os dois aplicativos: os botões de câmera, compartilhamento de tela e atividade dizem o que fazem.
 - NVDA+alt+n: alterna a qualquer momento entre o modo de navegação do complemento e a navegação pelo teclado própria do Discord, onde todos os atalhos do Discord chegam a ele.
-- NVDA+alt+r: grava um relatório sobre o elemento atual, para ajudar a corrigir um problema.
+- NVDA+alt+r: grava um relatório anônimo sobre o elemento atual, para ajudar a corrigir um problema.
 - Uma vez por dia, procura uma nova versão no GitHub e pergunta: instalar agora, amanhã ou em 7 dias (não quando instalado pela Loja de complementos).
 - Funciona junto com o complemento Discord Message Hotkeys.""",
 	"it": """Rende entrambe le app desktop di Discord più facili da usare con NVDA, in tutte le lingue di Discord: la nuova, scritta in Rust (Phoenix), e quella vecchia.
@@ -1639,7 +1639,7 @@ DESCRIPTIONS = {
 - App vecchia: L'elenco dei server passa da solo alla modalità focus: un server per riga.
 - Entrambe le app: I pulsanti fotocamera, condivisione schermo e attività dicono cosa fanno.
 - NVDA+alt+n: passa in qualsiasi momento dalla modalità navigazione del componente aggiuntivo alla navigazione da tastiera propria di Discord, dove gli arrivano tutte le scorciatoie di Discord.
-- NVDA+alt+r: scrive un rapporto sull'elemento corrente, per aiutare a correggere un problema.
+- NVDA+alt+r: scrive un rapporto anonimo sull'elemento corrente, per aiutare a correggere un problema.
 - Una volta al giorno cerca una nuova versione su GitHub e chiede: installa ora, domani o tra 7 giorni (non se installato dallo Store dei componenti aggiuntivi).
 - Funziona insieme al componente aggiuntivo Discord Message Hotkeys.""",
 	"nl": """Maakt beide Discord-desktopapps gemakkelijker te gebruiken met NVDA, in elke taal van Discord: de nieuwe app, geschreven in Rust (Phoenix), en de oudere app.
@@ -1654,7 +1654,7 @@ DESCRIPTIONS = {
 - Oudere app: de serverlijst schakelt zelf over naar focusmodus: één server per regel.
 - Beide apps: de knoppen voor camera, scherm delen en activiteit zeggen wat ze doen.
 - NVDA+alt+n: schakelt op elk moment tussen de bladermodus van de add-on en de eigen toetsenbordnavigatie van Discord, waarbij alle sneltoetsen van Discord Discord bereiken.
-- NVDA+alt+r: schrijft een rapport over het huidige element, om een probleem te helpen oplossen.
+- NVDA+alt+r: schrijft een anoniem rapport over het huidige element, om een probleem te helpen oplossen.
 - Zoekt eenmaal per dag op GitHub naar een nieuwe versie en vraagt: nu installeren, morgen of over 7 dagen (niet bij installatie via de Add-on Store).
 - Werkt samen met de add-on Discord Message Hotkeys.""",
 	"pl": """Ułatwia korzystanie z obu aplikacji Discord na komputerze z NVDA, w każdym języku Discorda: nowej, napisanej w Rust (Phoenix), i starszej.
@@ -1669,7 +1669,7 @@ DESCRIPTIONS = {
 - Starsza aplikacja: lista serwerów sama przełącza się w tryb formularza: jeden serwer w wierszu.
 - Obie aplikacje: przyciski kamery, udostępniania ekranu i aktywności mówią, co robią.
 - NVDA+alt+n: w dowolnym momencie przełącza między trybem przeglądania dodatku a własną nawigacją klawiaturą aplikacji Discord, w której docierają do niej wszystkie skróty Discorda.
-- NVDA+alt+r: zapisuje raport o bieżącym elemencie, aby pomóc naprawić problem.
+- NVDA+alt+r: zapisuje anonimowy raport o bieżącym elemencie, aby pomóc naprawić problem.
 - Raz dziennie sprawdza nową wersję na GitHub i pyta: zainstaluj teraz, jutro lub za 7 dni (nie gdy zainstalowano ze Sklepu z dodatkami).
 - Działa razem z dodatkiem Discord Message Hotkeys.""",
 	"ru": """Упрощает работу с обоими настольными приложениями Discord в NVDA, на любом языке Discord: новым, написанным на Rust (Phoenix), и старым.
@@ -1684,7 +1684,7 @@ DESCRIPTIONS = {
 - Старое приложение: список серверов сам переключается в режим редактирования: один сервер на строку.
 - Оба приложения: кнопки камеры, демонстрации экрана и активности говорят, что они делают.
 - NVDA+alt+n: в любой момент переключает между режимом просмотра дополнения и собственной навигацией с клавиатуры Discord, при которой до Discord доходят все его сочетания клавиш.
-- NVDA+alt+r: записывает отчёт о текущем элементе, чтобы помочь исправить проблему.
+- NVDA+alt+r: записывает анонимный отчёт о текущем элементе, чтобы помочь исправить проблему.
 - Раз в день ищет новую версию на GitHub и спрашивает: установить сейчас, завтра или через 7 дней (не при установке из магазина дополнений).
 - Работает вместе с дополнением Discord Message Hotkeys.""",
 	"uk": """Полегшує роботу з обома настільними програмами Discord у NVDA, будь-якою мовою Discord: новою, написаною на Rust (Phoenix), і старою.
@@ -1699,7 +1699,7 @@ DESCRIPTIONS = {
 - Стара програма: список серверів сам переходить у режим редагування: один сервер на рядок.
 - Обидві програми: кнопки камери, демонстрації екрана й активності кажуть, що вони роблять.
 - NVDA+alt+n: у будь-який момент перемикає між режимом перегляду додатка та власною навігацією клавіатурою Discord, за якої до Discord доходять усі його комбінації клавіш.
-- NVDA+alt+r: записує звіт про поточний елемент, щоб допомогти виправити проблему.
+- NVDA+alt+r: записує анонімний звіт про поточний елемент, щоб допомогти виправити проблему.
 - Раз на день шукає нову версію на GitHub і питає: встановити зараз, завтра чи через 7 днів (не при встановленні з крамниці додатків).
 - Працює разом із додатком Discord Message Hotkeys.""",
 	"tr": """Her iki Discord masaüstü uygulamasını NVDA ile, Discord'un tüm dillerinde daha kolay kullanılır hale getirir: Rust ile yazılmış yeni uygulama (Phoenix) ve eski uygulama.
@@ -1714,7 +1714,7 @@ DESCRIPTIONS = {
 - Eski uygulama: sunucu listesi kendiliğinden odak kipine geçer: her satırda bir sunucu.
 - Her iki uygulama: kamera, ekran paylaşımı ve etkinlik düğmeleri ne yaptıklarını söyler.
 - NVDA+alt+n: istediğiniz an eklentinin tarama kipi ile Discord'un kendi klavye gezinmesi arasında geçiş yapar; bu gezinmede Discord'un tüm kısayolları ona ulaşır.
-- NVDA+alt+r: bir sorunu düzeltmeye yardım etmek için geçerli öğe hakkında rapor yazar.
+- NVDA+alt+r: bir sorunu düzeltmeye yardım etmek için geçerli öğe hakkında anonim rapor yazar.
 - Günde bir kez GitHub'da yeni sürüm arar ve sorar: şimdi yükle, yarın veya 7 gün sonra (Eklenti Mağazası'ndan yüklendiğinde değil).
 - Discord Message Hotkeys eklentisiyle birlikte çalışır.""",
 	"cs": """Usnadňuje používání obou desktopových aplikací Discord s NVDA, ve všech jazycích Discordu: nové, napsané v Rustu (Phoenix), i staré.
@@ -1729,7 +1729,7 @@ DESCRIPTIONS = {
 - Stará aplikace: seznam serverů se sám přepne do režimu formuláře: jeden server na řádek.
 - Obě aplikace: tlačítka kamery, sdílení obrazovky a aktivity říkají, co dělají.
 - NVDA+alt+n: kdykoli přepíná mezi režimem procházení doplňku a vlastní klávesovou navigací aplikace Discord, kde k ní dorazí všechny klávesové zkratky Discordu.
-- NVDA+alt+r: zapíše zprávu o aktuálním prvku, aby pomohla opravit problém.
+- NVDA+alt+r: zapíše anonymní zprávu o aktuálním prvku, aby pomohla opravit problém.
 - Jednou denně hledá novou verzi na GitHubu a zeptá se: instalovat nyní, zítra nebo za 7 dní (ne při instalaci z Obchodu s doplňky).
 - Funguje společně s doplňkem Discord Message Hotkeys.""",
 	"hu": """Megkönnyíti mindkét Discord asztali alkalmazás használatát NVDA-val, a Discord minden nyelvén: az új, Rustban írt alkalmazásét (Phoenix) és a régiét.
@@ -1744,7 +1744,7 @@ DESCRIPTIONS = {
 - Régi alkalmazás: A szerverlista magától fókusz módba vált: soronként egy szerver.
 - Mindkét alkalmazás: A kamera, képernyőmegosztás és tevékenység gombok megmondják, mit csinálnak.
 - NVDA+alt+n: bármikor vált a bővítmény böngészési módja és a Discord saját billentyűzetes navigációja között, ahol a Discord összes billentyűparancsa eljut hozzá.
-- NVDA+alt+r: jelentést ír az aktuális elemről, hogy segítsen egy hiba javításában.
+- NVDA+alt+r: névtelen jelentést ír az aktuális elemről, hogy segítsen egy hiba javításában.
 - Naponta egyszer új verziót keres a GitHubon, és megkérdezi: telepítés most, holnap vagy 7 nap múlva (nem, ha a Kiegészítőboltból lett telepítve).
 - Együttműködik a Discord Message Hotkeys kiegészítővel.""",
 	"ro": """Face ambele aplicații desktop Discord mai ușor de folosit cu NVDA, în toate limbile Discord: cea nouă, scrisă în Rust (Phoenix), și cea veche.
@@ -1759,7 +1759,7 @@ DESCRIPTIONS = {
 - Aplicația veche: lista de servere trece singură în modul focus: un server pe linie.
 - Ambele aplicații: butoanele de cameră, partajare ecran și activitate spun ce fac.
 - NVDA+alt+n: comută oricând între modul de navigare al extensiei și navigarea de la tastatură proprie Discord, unde ajung la Discord toate comenzile rapide ale acestuia.
-- NVDA+alt+r: scrie un raport despre elementul curent, pentru a ajuta la corectarea unei probleme.
+- NVDA+alt+r: scrie un raport anonim despre elementul curent, pentru a ajuta la corectarea unei probleme.
 - O dată pe zi caută o versiune nouă pe GitHub și întreabă: instalează acum, mâine sau peste 7 zile (nu când a fost instalat din Magazinul de suplimente).
 - Funcționează împreună cu suplimentul Discord Message Hotkeys.""",
 	"fi": """Helpottaa kummankin Discordin työpöytäsovelluksen käyttöä NVDA:lla, kaikilla Discordin kielillä: uuden, Rustilla kirjoitetun sovelluksen (Phoenix) ja vanhan.
@@ -1774,7 +1774,7 @@ DESCRIPTIONS = {
 - Vanha sovellus: palvelinluettelo siirtyy itsestään vuorovaikutustilaan: yksi palvelin riviä kohti.
 - Molemmat sovellukset: kameran, näytön jaon ja aktiviteetin painikkeet kertovat, mitä ne tekevät.
 - NVDA+alt+n: vaihtaa milloin tahansa lisäosan selaustilan ja Discordin oman näppäimistöselauksen välillä, jossa kaikki Discordin pikanäppäimet pääsevät Discordille.
-- NVDA+alt+r: kirjoittaa raportin nykyisestä elementistä ongelman korjaamisen avuksi.
+- NVDA+alt+r: kirjoittaa anonyymin raportin nykyisestä elementistä ongelman korjaamisen avuksi.
 - Etsii kerran päivässä uutta versiota GitHubista ja kysyy: asenna nyt, huomenna vai 7 päivän päästä (ei, jos asennettu lisäosakaupasta).
 - Toimii yhdessä Discord Message Hotkeys -lisäosan kanssa.""",
 	"sv": """Gör båda Discords skrivbordsappar lättare att använda med NVDA, på alla Discords språk: den nya, skriven i Rust (Phoenix), och den äldre.
@@ -1789,7 +1789,7 @@ DESCRIPTIONS = {
 - Äldre appen: serverlistan går själv över till fokusläge: en server per rad.
 - Båda apparna: knapparna för kamera, skärmdelning och aktivitet säger vad de gör.
 - NVDA+alt+n: växlar när som helst mellan tilläggets bläddringsläge och Discords egen tangentbordsnavigering, där alla Discords kortkommandon når Discord.
-- NVDA+alt+r: skriver en rapport om det aktuella elementet, för att hjälpa till att rätta ett problem.
+- NVDA+alt+r: skriver en anonym rapport om det aktuella elementet, för att hjälpa till att rätta ett problem.
 - Söker en gång om dagen efter en ny version på GitHub och frågar: installera nu, i morgon eller om 7 dagar (inte när tillägget installerats från tilläggsbutiken).
 - Fungerar tillsammans med tillägget Discord Message Hotkeys.""",
 	"da": """Gør begge Discords skrivebordsapps lettere at bruge med NVDA, på alle Discords sprog: den nye, skrevet i Rust (Phoenix), og den ældre.
@@ -1804,7 +1804,7 @@ DESCRIPTIONS = {
 - Ældre app: serverlisten skifter selv til fokustilstand: én server pr. linje.
 - Begge apps: knapperne til kamera, skærmdeling og aktivitet siger, hvad de gør.
 - NVDA+alt+n: skifter når som helst mellem tilføjelsens gennemsynstilstand og Discords egen tastaturnavigation, hvor alle Discords genvejstaster når frem til Discord.
-- NVDA+alt+r: skriver en rapport om det aktuelle element for at hjælpe med at rette et problem.
+- NVDA+alt+r: skriver en anonym rapport om det aktuelle element for at hjælpe med at rette et problem.
 - Søger en gang om dagen efter en ny version på GitHub og spørger: installer nu, i morgen eller om 7 dage (ikke når tilføjelsen er installeret fra tilføjelsesbutikken).
 - Virker sammen med tilføjelsen Discord Message Hotkeys.""",
 	"nb_NO": """Gjør begge Discords skrivebordsapper enklere å bruke med NVDA, på alle Discords språk: den nye, skrevet i Rust (Phoenix), og den eldre.
@@ -1819,7 +1819,7 @@ DESCRIPTIONS = {
 - Eldre app: serverlisten går selv over i fokusmodus: én server per linje.
 - Begge appene: knappene for kamera, skjermdeling og aktivitet sier hva de gjør.
 - NVDA+alt+n: bytter når som helst mellom tilleggets lesemodus og Discords egen tastaturnavigasjon, der alle Discords hurtigtaster når fram til Discord.
-- NVDA+alt+r: skriver en rapport om gjeldende element, for å hjelpe til med å rette et problem.
+- NVDA+alt+r: skriver en anonym rapport om gjeldende element, for å hjelpe til med å rette et problem.
 - Ser én gang om dagen etter en ny versjon på GitHub og spør: installer nå, i morgen eller om 7 dager (ikke når tillegget er installert fra tilleggsbutikken).
 - Fungerer sammen med tillegget Discord Message Hotkeys.""",
 	"hr": """Olakšava korištenje obiju Discordovih aplikacija za računalo uz NVDA, na svim jezicima Discorda: nove, napisane u Rustu (Phoenix), i starije.
@@ -1834,7 +1834,7 @@ DESCRIPTIONS = {
 - Starija aplikacija: popis poslužitelja sam prelazi u način fokusa: jedan poslužitelj po retku.
 - Obje aplikacije: gumbi za kameru, dijeljenje zaslona i aktivnost govore što rade.
 - NVDA+alt+n: u bilo kojem trenutku prebacuje između načina pregledavanja dodatka i Discordove vlastite navigacije tipkovnicom, u kojoj do Discorda dolaze sve njegove tipkovne prečace.
-- NVDA+alt+r: zapisuje izvještaj o trenutnom elementu, kako bi pomogao ispraviti problem.
+- NVDA+alt+r: zapisuje anoniman izvještaj o trenutnom elementu, kako bi pomogao ispraviti problem.
 - Jednom dnevno traži novu verziju na GitHubu i pita: instaliraj sada, sutra ili za 7 dana (ne kada je instaliran iz Trgovine dodataka).
 - Radi zajedno s dodatkom Discord Message Hotkeys.""",
 	"lt": """Palengvina abiejų Discord kompiuterio programų naudojimą su NVDA, visomis Discord kalbomis: naujos, parašytos Rust (Phoenix), ir senesnės.
@@ -1849,7 +1849,7 @@ DESCRIPTIONS = {
 - Senesnė programa: serverių sąrašas pats persijungia į formų veikseną: vienas serveris eilutėje.
 - Abi programos: kameros, ekrano bendrinimo ir veiklos mygtukai pasako, ką jie daro.
 - NVDA+alt+n: bet kuriuo metu perjungia tarp papildinio naršymo režimo ir paties Discord naršymo klaviatūra, kai iki Discord pasiekia visi jo spartieji klavišai.
-- NVDA+alt+r: įrašo ataskaitą apie dabartinį elementą, kad padėtų ištaisyti problemą.
+- NVDA+alt+r: įrašo anoniminę ataskaitą apie dabartinį elementą, kad padėtų ištaisyti problemą.
 - Kartą per dieną ieško naujos versijos GitHub ir klausia: įdiegti dabar, rytoj ar po 7 dienų (ne, jei įdiegta iš priedų parduotuvės).
 - Veikia kartu su priedu Discord Message Hotkeys.""",
 	"el": """Κάνει και τις δύο εφαρμογές υπολογιστή του Discord πιο εύχρηστες με το NVDA, σε όλες τις γλώσσες του Discord: τη νέα, γραμμένη σε Rust (Phoenix), και την παλιά.
@@ -1864,7 +1864,7 @@ DESCRIPTIONS = {
 - Παλιά εφαρμογή: Η λίστα διακομιστών περνά μόνη της σε λειτουργία εστίασης: ένας διακομιστής ανά γραμμή.
 - Και οι δύο εφαρμογές: τα κουμπιά κάμερας, κοινής χρήσης οθόνης και δραστηριότητας λένε τι κάνουν.
 - NVDA+alt+n: εναλλάσσει ανά πάσα στιγμή μεταξύ της λειτουργίας περιήγησης της προσθήκης και της δικής του πλοήγησης με πληκτρολόγιο του Discord, όπου φτάνουν σε αυτό όλες οι συντομεύσεις του Discord.
-- NVDA+alt+r: γράφει μια αναφορά για το τρέχον στοιχείο, για να βοηθήσει στη διόρθωση ενός προβλήματος.
+- NVDA+alt+r: γράφει μια ανώνυμη αναφορά για το τρέχον στοιχείο, για να βοηθήσει στη διόρθωση ενός προβλήματος.
 - Μία φορά την ημέρα ψάχνει για νέα έκδοση στο GitHub και ρωτά: εγκατάσταση τώρα, αύριο ή σε 7 ημέρες (όχι όταν εγκαταστάθηκε από το Κατάστημα πρόσθετων).
 - Λειτουργεί μαζί με το πρόσθετο Discord Message Hotkeys.""",
 	"bg": """Улеснява използването на двете настолни приложения на Discord с NVDA, на всички езици на Discord: новото, написано на Rust (Phoenix), и старото.
@@ -1879,7 +1879,7 @@ DESCRIPTIONS = {
 - Старо приложение: списъкът със сървъри сам минава в режим на фокус: един сървър на ред.
 - И двете приложения: бутоните за камера, споделяне на екрана и активност казват какво правят.
 - NVDA+alt+n: превключва по всяко време между режима на преглед на добавката и собствената навигация с клавиатурата на Discord, при която до Discord достигат всички негови клавишни комбинации.
-- NVDA+alt+r: записва отчет за текущия елемент, за да помогне за отстраняване на проблем.
+- NVDA+alt+r: записва анонимен отчет за текущия елемент, за да помогне за отстраняване на проблем.
 - Веднъж на ден търси нова версия в GitHub и пита: инсталиране сега, утре или след 7 дни (не и при инсталиране от магазина за добавки).
 - Работи заедно с добавката Discord Message Hotkeys.""",
 	"ja": """NVDA で Discord の 2 つのデスクトップアプリを使いやすくします。Discord のすべての言語で動作します。Rust で書かれた新しいアプリ (Phoenix) と、従来のアプリの両方に対応します。
@@ -1894,7 +1894,7 @@ DESCRIPTIONS = {
 - 従来のアプリ: サーバー一覧では自動的にフォーカスモードになり、1 行に 1 つのサーバーが表示されます。
 - 両方のアプリ: カメラ、画面共有、アクティビティのボタンが何をするかを読み上げます。
 - NVDA+alt+n: アドオンのブラウズモードと、Discord のすべてのショートカットが Discord に届く Discord 独自のキーボード操作を、いつでも切り替えます。
-- NVDA+alt+r: 問題の修正に役立つよう、現在の要素のレポートを書き込みます。
+- NVDA+alt+r: 問題の修正に役立つよう、現在の要素の匿名レポートを書き込みます。
 - 1 日に 1 回 GitHub で新しいバージョンを確認し、今すぐインストール、明日、7 日後のどれにするかを尋ねます (アドオンストアからインストールした場合は除く)。
 - Discord Message Hotkeys アドオンと一緒に動作します。""",
 	"ko": """NVDA로 Discord의 두 데스크톱 앱을 더 쉽게 사용할 수 있게 합니다. Discord의 모든 언어에서 작동하며, Rust로 작성된 새 앱 (Phoenix)과 이전 앱을 모두 지원합니다.
@@ -1909,7 +1909,7 @@ DESCRIPTIONS = {
 - 이전 앱: 서버 목록은 자동으로 포커스 모드로 바뀌어 한 줄에 서버 하나씩 표시됩니다.
 - 두 앱 모두: 카메라, 화면 공유, 활동 버튼이 무슨 일을 하는지 알려 줍니다.
 - NVDA+alt+n: 애드온의 탐색 모드와, Discord의 모든 단축키가 Discord에 전달되는 Discord 자체 키보드 탐색을 언제든지 전환합니다.
-- NVDA+alt+r: 문제 해결에 도움이 되도록 현재 요소에 대한 보고서를 작성합니다.
+- NVDA+alt+r: 문제 해결에 도움이 되도록 현재 요소에 대한 익명 보고서를 작성합니다.
 - 하루에 한 번 GitHub에서 새 버전을 확인하고 지금 설치, 내일, 7일 후 중에서 묻습니다 (추가 기능 스토어에서 설치한 경우 제외).
 - Discord Message Hotkeys 추가 기능과 함께 작동합니다.""",
 	"zh_CN": """让 Discord 的两个桌面应用都更易于配合 NVDA 使用，支持 Discord 的所有语言：用 Rust 编写的新应用 (Phoenix) 和旧应用。
@@ -1924,7 +1924,7 @@ DESCRIPTIONS = {
 - 旧应用：服务器列表会自动切换到焦点模式：每行一个服务器。
 - 两个应用：摄像头、屏幕共享和活动按钮会说明自己的作用。
 - NVDA+alt+n：随时在插件的浏览模式与 Discord 自带的键盘导航之间切换，后者会把 Discord 的所有快捷键交给 Discord。
-- NVDA+alt+r：写入当前元素的报告，帮助修复问题。
+- NVDA+alt+r：写入当前元素的匿名报告，帮助修复问题。
 - 每天在 GitHub 上检查一次新版本并询问：立即安装、明天或 7 天后（从插件商店安装时不检查）。
 - 可与 Discord Message Hotkeys 插件同时使用。""",
 	"zh_TW": """讓 Discord 的兩個桌面應用程式都更容易搭配 NVDA 使用，支援 Discord 的所有語言：以 Rust 撰寫的新應用程式 (Phoenix) 和舊應用程式。
@@ -1939,7 +1939,7 @@ DESCRIPTIONS = {
 - 舊應用程式：伺服器清單會自動切換到焦點模式：每行一個伺服器。
 - 兩個應用程式：攝影機、螢幕分享和活動按鈕會說明自己的作用。
 - NVDA+alt+n：隨時在附加元件的瀏覽模式與 Discord 本身的鍵盤導覽之間切換，後者會把 Discord 的所有快速鍵交給 Discord。
-- NVDA+alt+r：寫入目前元素的報告，協助修正問題。
+- NVDA+alt+r：寫入目前元素的匿名報告，協助修正問題。
 - 每天在 GitHub 上檢查一次新版本並詢問：立即安裝、明天或 7 天後（從附加元件商店安裝時不檢查）。
 - 可與 Discord Message Hotkeys 附加元件一起使用。""",
 	"vi": """Giúp cả hai ứng dụng Discord trên máy tính dễ dùng hơn với NVDA, ở mọi ngôn ngữ của Discord: ứng dụng mới viết bằng Rust (Phoenix) và ứng dụng cũ.
@@ -1954,7 +1954,7 @@ DESCRIPTIONS = {
 - Ứng dụng cũ: danh sách máy chủ tự chuyển sang chế độ tương tác: mỗi dòng một máy chủ.
 - Cả hai ứng dụng: các nút camera, chia sẻ màn hình và hoạt động cho biết chúng làm gì.
 - NVDA+alt+n: chuyển bất cứ lúc nào giữa chế độ duyệt của tiện ích và điều hướng bằng bàn phím riêng của Discord, nơi mọi phím tắt của Discord đều đến được Discord.
-- NVDA+alt+r: ghi báo cáo về phần tử hiện tại, để giúp sửa lỗi.
+- NVDA+alt+r: ghi báo cáo ẩn danh về phần tử hiện tại, để giúp sửa lỗi.
 - Mỗi ngày một lần, tìm phiên bản mới trên GitHub và hỏi: cài ngay, ngày mai hoặc sau 7 ngày (không áp dụng khi cài từ Cửa hàng add-on).
 - Hoạt động cùng với add-on Discord Message Hotkeys.""",
 	"th": """ทำให้แอป Discord บนเดสก์ท็อปทั้งสองแอปใช้งานกับ NVDA ได้ง่ายขึ้น ในทุกภาษาของ Discord: แอปใหม่ที่เขียนด้วย Rust (Phoenix) และแอปเก่า
@@ -1969,7 +1969,7 @@ DESCRIPTIONS = {
 - แอปเก่า: รายการเซิร์ฟเวอร์จะเปลี่ยนเป็นโหมดโฟกัสเอง: หนึ่งเซิร์ฟเวอร์ต่อหนึ่งบรรทัด
 - ทั้งสองแอป: ปุ่มกล้อง แชร์หน้าจอ และกิจกรรม จะบอกว่าทำอะไร
 - NVDA+alt+n: สลับได้ทุกเมื่อระหว่างโหมดการเรียกดูของส่วนเสริมกับการนำทางด้วยแป้นพิมพ์ของ Discord เอง ซึ่งแป้นลัดทั้งหมดของ Discord จะส่งถึง Discord
-- NVDA+alt+r: เขียนรายงานเกี่ยวกับองค์ประกอบปัจจุบัน เพื่อช่วยแก้ปัญหา
+- NVDA+alt+r: เขียนรายงานแบบไม่ระบุตัวตนเกี่ยวกับองค์ประกอบปัจจุบัน เพื่อช่วยแก้ปัญหา
 - วันละครั้ง จะตรวจหารุ่นใหม่บน GitHub และถามว่า ติดตั้งทันที พรุ่งนี้ หรืออีก 7 วัน (ยกเว้นเมื่อติดตั้งจากร้านค้าส่วนเสริม)
 - ทำงานร่วมกับส่วนเสริม Discord Message Hotkeys ได้""",
 	"hi": """NVDA के साथ Discord के दोनों डेस्कटॉप ऐप को उपयोग में आसान बनाता है, Discord की हर भाषा में: Rust में लिखा नया ऐप (Phoenix) और पुराना ऐप।
@@ -1984,7 +1984,7 @@ DESCRIPTIONS = {
 - पुराना ऐप: सर्वर सूची अपने आप फ़ोकस मोड में चली जाती है: हर पंक्ति में एक सर्वर।
 - दोनों ऐप: कैमरा, स्क्रीन साझा करने और गतिविधि के बटन बताते हैं कि वे क्या करते हैं।
 - NVDA+alt+n: किसी भी समय एक्सटेंशन के ब्राउज़ मोड और Discord के अपने कीबोर्ड नेविगेशन के बीच बदलता है, जहाँ Discord के सभी शॉर्टकट Discord तक पहुँचते हैं।
-- NVDA+alt+r: किसी समस्या को ठीक करने में मदद के लिए वर्तमान तत्व की रिपोर्ट लिखता है।
+- NVDA+alt+r: किसी समस्या को ठीक करने में मदद के लिए वर्तमान तत्व की गुमनाम रिपोर्ट लिखता है।
 - दिन में एक बार GitHub पर नया संस्करण खोजता है और पूछता है: अभी स्थापित करें, कल या 7 दिन बाद (ऐड-ऑन स्टोर से स्थापित होने पर नहीं)।
 - Discord Message Hotkeys ऐड-ऑन के साथ काम करता है।""",
 	"id": """Membuat kedua aplikasi desktop Discord lebih mudah digunakan dengan NVDA, dalam semua bahasa Discord: aplikasi baru yang ditulis dengan Rust (Phoenix) dan aplikasi lama.
@@ -1999,7 +1999,7 @@ DESCRIPTIONS = {
 - Aplikasi lama: daftar server beralih sendiri ke mode fokus: satu server per baris.
 - Kedua aplikasi: tombol kamera, berbagi layar, dan aktivitas menyebutkan fungsinya.
 - NVDA+alt+n: beralih kapan saja antara mode jelajah pengaya dan navigasi keyboard bawaan Discord, di mana semua pintasan Discord sampai ke Discord.
-- NVDA+alt+r: menulis laporan tentang elemen saat ini, untuk membantu memperbaiki masalah.
+- NVDA+alt+r: menulis laporan anonim tentang elemen saat ini, untuk membantu memperbaiki masalah.
 - Sekali sehari mencari versi baru di GitHub dan bertanya: pasang sekarang, besok, atau dalam 7 hari (tidak jika dipasang dari Toko Add-on).
 - Bekerja bersama add-on Discord Message Hotkeys.""",
 }

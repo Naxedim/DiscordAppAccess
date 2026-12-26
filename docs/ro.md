@@ -25,7 +25,7 @@ Aceste taste funcționează doar în Discord. Pot fi schimbate în Gesturi de in
 - Ctrl+Shift+M și Ctrl+Shift+D: tastele Discord pentru microfon și sunet; NVDA spune ce s-a schimbat.
 - Ctrl+6: deschide al 6-lea server, pe tastaturile la care această tastă dă „-” (AZERTY franțuzesc).
 - NVDA+alt+m: înapoi la ultima opțiune din meniu (aplicația veche).
-- NVDA+alt+r: salvează un raport despre elementul curent.
+- NVDA+alt+r: salvează un raport anonim despre elementul curent.
 - NVDA+alt+n: trece de la modul suplimentului la modul propriu al Discord și invers (modul de navigare activat sau dezactivat).
 
 ## Setări
@@ -60,7 +60,7 @@ O dată pe zi, suplimentul verifică pe GitHub dacă există o versiune nouă ș
 
 ## Raportarea unei probleme
 
-Apăsați NVDA+alt+r pe elementul la care apare problema. Raportul este salvat în `%APPDATA%\nvda\discordAppAccess-reports`; numele și textele din el sunt mascate, deci nu conține nimic personal. Trimiteți-l cu o descriere pe [GitHub](https://github.com/Naxedim/DiscordAppAccess/issues).
+Apăsați NVDA+alt+r pe elementul la care apare problema. Raportul este salvat în `%APPDATA%\nvda\discordAppAccess-reports`. Este anonim: numele de persoane, de servere și de canale, mesajele și numerele sunt înlocuite cu coduri neutre (m1, m2, 0) înainte de salvarea fișierului. Trimiteți-l cu o descriere pe [GitHub](https://github.com/Naxedim/DiscordAppAccess/issues).
 
 Întrebările, ideile și părerile sunt binevenite în [discuții](https://github.com/Naxedim/DiscordAppAccess/discussions).
 

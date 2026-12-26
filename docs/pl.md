@@ -25,7 +25,7 @@ Te klawisze działają tylko w Discordzie. Można je zmienić w oknie Zdarzenia 
 - Ctrl+Shift+M i Ctrl+Shift+D: klawisze Discorda dla mikrofonu i dźwięku; NVDA mówi, co się zmieniło.
 - Ctrl+6: otwórz 6. serwer na klawiaturach, na których ten klawisz daje „-” (francuski AZERTY).
 - NVDA+alt+m: powrót do ostatniej opcji menu (starsza aplikacja).
-- NVDA+alt+r: zapisz raport o bieżącym elemencie.
+- NVDA+alt+r: zapisz anonimowy raport o bieżącym elemencie.
 - NVDA+alt+n: przełącz między sposobem dodatku a własnym sposobem Discorda (tryb przeglądania włączony lub wyłączony).
 
 ## Ustawienia
@@ -60,7 +60,7 @@ Raz dziennie dodatek sprawdza w serwisie GitHub, czy jest nowa wersja, i pyta pr
 
 ## Zgłaszanie problemu
 
-Naciśnij NVDA+alt+r na elemencie, na którym występuje problem. Raport jest zapisywany w `%APPDATA%\nvda\discordAppAccess-reports`; nazwy i teksty w nim są zamaskowane, więc nie zawiera niczego osobistego. Wyślij go z opisem na [GitHub](https://github.com/Naxedim/DiscordAppAccess/issues).
+Naciśnij NVDA+alt+r na elemencie, na którym występuje problem. Raport jest zapisywany w `%APPDATA%\nvda\discordAppAccess-reports`. Jest anonimowy: nazwy osób, serwerów i kanałów, wiadomości i liczby są przed zapisaniem pliku zastępowane neutralnymi kodami (m1, m2, 0). Wyślij go z opisem na [GitHub](https://github.com/Naxedim/DiscordAppAccess/issues).
 
 Pytania, pomysły i opinie są mile widziane w [dyskusjach](https://github.com/Naxedim/DiscordAppAccess/discussions).
 

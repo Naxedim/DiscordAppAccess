@@ -25,7 +25,7 @@ Bu tuşlar yalnızca Discord'da çalışır. NVDA'nın Girdi hareketleri bölüm
 - Ctrl+Shift+M ve Ctrl+Shift+D: Discord'un mikrofon ve ses tuşları; NVDA neyin değiştiğini söyler.
 - Ctrl+6: bu tuşun "-" verdiği klavyelerde (Fransız AZERTY) 6. sunucuyu aç.
 - NVDA+alt+m: son menü seçeneğine dön (eski uygulama).
-- NVDA+alt+r: geçerli öğe hakkında bir rapor kaydet.
+- NVDA+alt+r: geçerli öğe hakkında anonim bir rapor kaydet.
 - NVDA+alt+n: eklentinin yolu ile Discord'un kendi yolu arasında geçiş yap (göz atma kipi açık veya kapalı).
 
 ## Ayarlar
@@ -60,7 +60,7 @@ Eklenti günde bir kez GitHub'da yeni sürüm olup olmadığına bakar ve yükle
 
 ## Sorun bildirme
 
-Sorunun yaşandığı öğede NVDA+alt+r tuşlarına basın. Rapor `%APPDATA%\nvda\discordAppAccess-reports` klasörüne kaydedilir; içindeki isimler ve metinler maskelenir, bu yüzden kişisel hiçbir şey içermez. Bir açıklamayla birlikte [GitHub](https://github.com/Naxedim/DiscordAppAccess/issues) üzerinden gönderin.
+Sorunun yaşandığı öğede NVDA+alt+r tuşlarına basın. Rapor `%APPDATA%\nvda\discordAppAccess-reports` klasörüne kaydedilir. Rapor anonimdir: kişi, sunucu ve kanal adları, mesajlar ve sayılar dosya kaydedilmeden önce nötr kodlarla (m1, m2, 0) değiştirilir. Bir açıklamayla birlikte [GitHub](https://github.com/Naxedim/DiscordAppAccess/issues) üzerinden gönderin.
 
 Sorular, fikirler ve geri bildirimler [tartışmalarda](https://github.com/Naxedim/DiscordAppAccess/discussions) memnuniyetle karşılanır.
 

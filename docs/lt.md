@@ -25,7 +25,7 @@ Tas pats pasirinkimas yra NVDA nustatymuose, kategorijoje Discord App Access: �
 - Ctrl+Shift+M ir Ctrl+Shift+D: Discord klavišai mikrofonui ir garsui; NVDA pasako, kas pasikeitė.
 - Ctrl+6: atidaryti 6-ą serverį klaviatūrose, kuriose šis klavišas rašo „-“ (prancūziška AZERTY).
 - NVDA+alt+m: grįžti prie paskutinio meniu punkto (senesnė programa).
-- NVDA+alt+r: išsaugoti ataskaitą apie esamą elementą.
+- NVDA+alt+r: išsaugoti anoniminę ataskaitą apie esamą elementą.
 - NVDA+alt+n: perjungti tarp priedo būdo ir paties Discord būdo (naršymo režimas įjungtas arba išjungtas).
 
 ## Nustatymai
@@ -60,7 +60,7 @@ Kartą per dieną priedas patikrina, ar GitHub yra nauja versija, ir paklausia p
 
 ## Pranešimas apie problemą
 
-Paspauskite NVDA+alt+r ant elemento, kuriame kyla problema. Ataskaita išsaugoma aplanke `%APPDATA%\nvda\discordAppAccess-reports`; vardai ir tekstai joje paslėpti, todėl joje nėra nieko asmeniško. Atsiųskite ją su aprašymu per [GitHub](https://github.com/Naxedim/DiscordAppAccess/issues).
+Paspauskite NVDA+alt+r ant elemento, kuriame kyla problema. Ataskaita išsaugoma aplanke `%APPDATA%\nvda\discordAppAccess-reports`. Ji anoniminė: žmonių vardai, serverių ir kanalų pavadinimai, žinutės ir skaičiai prieš išsaugant failą pakeičiami neutraliais kodais (m1, m2, 0). Atsiųskite ją su aprašymu per [GitHub](https://github.com/Naxedim/DiscordAppAccess/issues).
 
 Klausimai, idėjos ir atsiliepimai laukiami [diskusijose](https://github.com/Naxedim/DiscordAppAccess/discussions).
 

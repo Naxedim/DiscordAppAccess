@@ -38,7 +38,8 @@ Download: https://github.com/Naxedim/DiscordAppAccess/releases/latest
 It has also been submitted to the NVDA Add-on Store.
 
 Feedback is welcome: NVDA+alt+r writes a report about the current element, which helps a lot to fix a
-problem. Reports may contain names of people, servers and channels: read them before sharing.
+problem. Reports are anonymous: names of people, servers and channels, messages and numbers are replaced by
+neutral codes before the file is saved.
 
 Naxedim
 
@@ -90,8 +91,8 @@ Téléchargement : https://github.com/Naxedim/DiscordAppAccess/releases/latest
 Elle a aussi été proposée à l'Add-on Store de NVDA.
 
 Vos retours sont les bienvenus : NVDA+alt+r écrit un rapport sur l'élément en cours, très utile pour corriger
-un problème. Les rapports peuvent contenir des noms de personnes, de serveurs et de salons : relisez-les avant
-de les partager.
+un problème. Les rapports sont anonymes : les noms de personnes, de serveurs et de salons, les messages et les
+nombres sont remplacés par des codes neutres avant l'enregistrement.
 
 Naxedim
 

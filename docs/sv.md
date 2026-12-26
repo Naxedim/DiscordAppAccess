@@ -25,7 +25,7 @@ Dessa tangenter fungerar bara i Discord. De kan ändras i NVDA:s Inmatningsgeste
 - Ctrl+Skift+M och Ctrl+Skift+D: Discords tangenter för mikrofon och ljud; NVDA säger vad som ändrades.
 - Ctrl+6: öppna den sjätte servern, på tangentbord där den här tangenten ger "-" (franskt AZERTY).
 - NVDA+alt+m: tillbaka till det sista menyalternativet (äldre appen).
-- NVDA+alt+r: spara en rapport om det aktuella elementet.
+- NVDA+alt+r: spara en anonym rapport om det aktuella elementet.
 - NVDA+alt+n: växla mellan tilläggets sätt och Discords eget sätt (läsläge på eller av).
 
 ## Inställningar
@@ -60,7 +60,7 @@ En gång om dagen letar tillägget efter en ny version på GitHub och frågar in
 
 ## Rapportera ett problem
 
-Tryck NVDA+alt+r på elementet där problemet uppstår. Rapporten sparas i `%APPDATA%\nvda\discordAppAccess-reports`; namn och texter i den är maskerade, så den innehåller inget personligt. Skicka den med en beskrivning på [GitHub](https://github.com/Naxedim/DiscordAppAccess/issues).
+Tryck NVDA+alt+r på elementet där problemet uppstår. Rapporten sparas i `%APPDATA%\nvda\discordAppAccess-reports`. Den är anonym: namn på personer, servrar och kanaler, meddelanden och siffror ersätts med neutrala koder (m1, m2, 0) innan filen sparas. Skicka den med en beskrivning på [GitHub](https://github.com/Naxedim/DiscordAppAccess/issues).
 
 Frågor, idéer och synpunkter är välkomna i [diskussionerna](https://github.com/Naxedim/DiscordAppAccess/discussions).
 

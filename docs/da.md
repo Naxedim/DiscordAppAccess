@@ -25,7 +25,7 @@ Disse taster virker kun i Discord. De kan ændres i NVDA's Inputbevægelser, kat
 - Ctrl+Skift+M og Ctrl+Skift+D: Discords taster til mikrofon og lyd; NVDA siger, hvad der er ændret.
 - Ctrl+6: åbn den 6. server, på tastaturer hvor denne tast giver "-" (fransk AZERTY).
 - NVDA+alt+m: tilbage til den sidste menuindstilling (ældre program).
-- NVDA+alt+r: gem en rapport om det aktuelle element.
+- NVDA+alt+r: gem en anonym rapport om det aktuelle element.
 - NVDA+alt+n: skift mellem tilføjelsens måde og Discords egen måde (gennemsynstilstand slået til eller fra).
 
 ## Indstillinger
@@ -60,7 +60,7 @@ I NVDA's indstillinger har kategorien Discord App Access tre valgmuligheder:
 
 ## Rapportering af et problem
 
-Tryk på NVDA+alt+r på det element, hvor problemet opstår. Rapporten gemmes i `%APPDATA%\nvda\discordAppAccess-reports`; navne og tekster i den er maskeret, så den indeholder intet personligt. Send den med en beskrivelse på [GitHub](https://github.com/Naxedim/DiscordAppAccess/issues).
+Tryk på NVDA+alt+r på det element, hvor problemet opstår. Rapporten gemmes i `%APPDATA%\nvda\discordAppAccess-reports`. Den er anonym: navne på personer, servere og kanaler, beskeder og tal erstattes af neutrale koder (m1, m2, 0), før filen gemmes. Send den med en beskrivelse på [GitHub](https://github.com/Naxedim/DiscordAppAccess/issues).
 
 Spørgsmål, idéer og kommentarer er velkomne i [diskussionerne](https://github.com/Naxedim/DiscordAppAccess/discussions).
 

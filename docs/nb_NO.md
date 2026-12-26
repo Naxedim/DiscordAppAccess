@@ -25,7 +25,7 @@ Disse tastene fungerer bare i Discord. De kan endres i NVDAs Inndatagester, kate
 - Ctrl+Shift+M og Ctrl+Shift+D: Discords taster for mikrofon og lyd; NVDA sier hva som er endret.
 - Ctrl+6: åpne den sjette serveren, på tastaturer der denne tasten gir «-» (fransk AZERTY).
 - NVDA+alt+m: tilbake til det siste menyvalget (eldre program).
-- NVDA+alt+r: lagre en rapport om gjeldende element.
+- NVDA+alt+r: lagre en anonym rapport om gjeldende element.
 - NVDA+alt+n: bytt mellom tilleggets måte og Discords egen måte (bla-modus på eller av).
 
 ## Innstillinger
@@ -60,7 +60,7 @@ En gang om dagen sjekker tillegget GitHub etter en ny versjon og spør før den 
 
 ## Rapportere et problem
 
-Trykk NVDA+alt+r på elementet der problemet oppstår. Rapporten lagres i `%APPDATA%\nvda\discordAppAccess-reports`; navn og tekster i den er maskert, så den inneholder ikke noe personlig. Send den med en beskrivelse på [GitHub](https://github.com/Naxedim/DiscordAppAccess/issues).
+Trykk NVDA+alt+r på elementet der problemet oppstår. Rapporten lagres i `%APPDATA%\nvda\discordAppAccess-reports`. Den er anonym: navn på personer, servere og kanaler, meldinger og tall erstattes med nøytrale koder (m1, m2, 0) før filen lagres. Send den med en beskrivelse på [GitHub](https://github.com/Naxedim/DiscordAppAccess/issues).
 
 Spørsmål, ideer og tilbakemeldinger er velkomne i [diskusjonene](https://github.com/Naxedim/DiscordAppAccess/discussions).
 

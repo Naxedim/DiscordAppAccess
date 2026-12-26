@@ -25,7 +25,7 @@ Discord에서 NVDA+alt+n을 누르면 언제든지 둘 사이를 전환할 수 �
 - Ctrl+Shift+M 및 Ctrl+Shift+D: 마이크와 소리를 위한 Discord 키. NVDA가 바뀐 내용을 말합니다.
 - Ctrl+6: 이 키가 "-"를 입력하는 키보드(프랑스어 AZERTY)에서 6번째 서버를 엽니다.
 - NVDA+alt+m: 마지막 메뉴 옵션으로 돌아갑니다(이전 앱).
-- NVDA+alt+r: 현재 요소에 대한 보고서를 저장합니다.
+- NVDA+alt+r: 현재 요소에 대한 익명 보고서를 저장합니다.
 - NVDA+alt+n: 추가 기능의 방식과 Discord 자체의 방식 사이를 전환합니다(탐색 모드 켜짐 또는 꺼짐).
 
 ## 설정
@@ -60,7 +60,7 @@ NVDA 설정의 Discord App Access 범주에는 세 가지 옵션이 있습니다
 
 ## 문제 보고
 
-문제가 발생하는 요소에서 NVDA+alt+r을 누르십시오. 보고서는 `%APPDATA%\nvda\discordAppAccess-reports`에 저장됩니다. 이름과 텍스트는 가려져 있으므로 개인 정보가 들어 있지 않습니다. 설명과 함께 [GitHub](https://github.com/Naxedim/DiscordAppAccess/issues)로 보내십시오.
+문제가 발생하는 요소에서 NVDA+alt+r을 누르십시오. 보고서는 `%APPDATA%\nvda\discordAppAccess-reports`에 저장됩니다. 보고서는 익명입니다. 사람, 서버, 채널의 이름과 메시지, 숫자는 파일을 저장하기 전에 중립적인 코드(m1, m2, 0)로 바뀝니다. 설명과 함께 [GitHub](https://github.com/Naxedim/DiscordAppAccess/issues)로 보내십시오.
 
 질문, 아이디어, 의견은 [토론](https://github.com/Naxedim/DiscordAppAccess/discussions)에 남겨 주세요.
 

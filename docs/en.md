@@ -25,7 +25,7 @@ These keys work only in Discord. They can be changed in NVDA's Input gestures, c
 - Ctrl+Shift+M and Ctrl+Shift+D: Discord's keys for microphone and sound; NVDA says what changed.
 - Ctrl+6: open the 6th server, on keyboards where this key gives "-" (French AZERTY).
 - NVDA+alt+m: back to the last menu option (older app).
-- NVDA+alt+r: save a report about the current element.
+- NVDA+alt+r: save an anonymous report about the current element.
 - NVDA+alt+n: switch between the add-on's way and Discord's own way (browse mode on or off).
 
 ## Settings
@@ -60,7 +60,7 @@ Once a day, the add-on checks GitHub for a new version and asks before installin
 
 ## Reporting a problem
 
-Press NVDA+alt+r on the element where the problem happens. The report is saved in `%APPDATA%\nvda\discordAppAccess-reports`; names and texts in it are masked, so it holds nothing personal. Send it with a description on [GitHub](https://github.com/Naxedim/DiscordAppAccess/issues).
+Press NVDA+alt+r on the element where the problem happens. The report is saved in `%APPDATA%\nvda\discordAppAccess-reports`. It is anonymous: names of people, servers and channels, messages and numbers are replaced by neutral codes (m1, m2, 0) before the file is saved. Send it with a description on [GitHub](https://github.com/Naxedim/DiscordAppAccess/issues).
 
 Questions, ideas and feedback are welcome in the [discussions](https://github.com/Naxedim/DiscordAppAccess/discussions).
 

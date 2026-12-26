@@ -25,7 +25,7 @@ Questi tasti funzionano solo in Discord. Possono essere cambiati nei Gesti di in
 - Ctrl+Maiusc+M e Ctrl+Maiusc+D: tasti di Discord per microfono e audio; NVDA dice cosa è cambiato.
 - Ctrl+6: apre il 6° server, sulle tastiere in cui questo tasto dà "-" (AZERTY francese).
 - NVDA+alt+m: torna all'ultima voce del menu (vecchia app).
-- NVDA+alt+r: salva un rapporto sull'elemento corrente.
+- NVDA+alt+r: salva un rapporto anonimo sull'elemento corrente.
 - NVDA+alt+n: passa dal modo del componente aggiuntivo al modo proprio di Discord e viceversa (modalità navigazione attiva o disattivata).
 
 ## Impostazioni
@@ -60,7 +60,7 @@ Una volta al giorno, il componente aggiuntivo controlla su GitHub se c'è una nu
 
 ## Segnalare un problema
 
-Premi NVDA+alt+r sull'elemento in cui si verifica il problema. Il rapporto viene salvato in `%APPDATA%\nvda\discordAppAccess-reports`; i nomi e i testi al suo interno sono oscurati, quindi non contiene nulla di personale. Invialo con una descrizione su [GitHub](https://github.com/Naxedim/DiscordAppAccess/issues).
+Premi NVDA+alt+r sull'elemento in cui si verifica il problema. Il rapporto viene salvato in `%APPDATA%\nvda\discordAppAccess-reports`. È anonimo: i nomi di persone, server e canali, i messaggi e i numeri vengono sostituiti da codici neutri (m1, m2, 0) prima del salvataggio. Invialo con una descrizione su [GitHub](https://github.com/Naxedim/DiscordAppAccess/issues).
 
 Domande, idee e commenti sono benvenuti nelle [discussioni](https://github.com/Naxedim/DiscordAppAccess/discussions).
 

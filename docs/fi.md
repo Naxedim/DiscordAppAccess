@@ -25,7 +25,7 @@ Nämä näppäimet toimivat vain Discordissa. Niitä voi muuttaa NVDA:n Näppäi
 - Ctrl+Vaihto+M ja Ctrl+Vaihto+D: Discordin näppäimet mikrofonille ja äänelle; NVDA kertoo, mikä muuttui.
 - Ctrl+6: avaa 6. palvelimen näppäimistöillä, joilla tämä näppäin antaa "-" (ranskalainen AZERTY).
 - NVDA+alt+m: takaisin viimeiseen valikon vaihtoehtoon (vanhempi sovellus).
-- NVDA+alt+r: tallentaa raportin nykyisestä kohteesta.
+- NVDA+alt+r: tallentaa anonyymin raportin nykyisestä kohteesta.
 - NVDA+alt+n: vaihtaa lisäosan tavan ja Discordin oman tavan välillä (selaustila päällä tai pois).
 
 ## Asetukset
@@ -60,7 +60,7 @@ Kerran päivässä lisäosa tarkistaa GitHubista uuden version ja kysyy ennen as
 
 ## Ongelmasta ilmoittaminen
 
-Paina NVDA+alt+r kohteella, jossa ongelma esiintyy. Raportti tallennetaan kansioon `%APPDATA%\nvda\discordAppAccess-reports`; sen nimet ja tekstit on peitetty, joten siinä ei ole mitään henkilökohtaista. Lähetä se kuvauksen kanssa [GitHubiin](https://github.com/Naxedim/DiscordAppAccess/issues).
+Paina NVDA+alt+r kohteella, jossa ongelma esiintyy. Raportti tallennetaan kansioon `%APPDATA%\nvda\discordAppAccess-reports`. Se on anonyymi: ihmisten, palvelinten ja kanavien nimet, viestit ja numerot korvataan neutraaleilla koodeilla (m1, m2, 0) ennen tiedoston tallentamista. Lähetä se kuvauksen kanssa [GitHubiin](https://github.com/Naxedim/DiscordAppAccess/issues).
 
 Kysymykset, ideat ja palaute ovat tervetulleita [keskusteluihin](https://github.com/Naxedim/DiscordAppAccess/discussions).
 

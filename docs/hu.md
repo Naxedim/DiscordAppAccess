@@ -25,7 +25,7 @@ Ezek a billentyűk csak a Discordban működnek. Az NVDA Input gestures párbesz
 - Ctrl+Shift+M és Ctrl+Shift+D: a Discord billentyűi a mikrofonhoz és a hanghoz; az NVDA bemondja, mi változott.
 - Ctrl+6: megnyitja a 6. szervert azokon a billentyűzeteken, ahol ez a billentyű "-" jelet ad (francia AZERTY).
 - NVDA+alt+m: vissza az utolsó menüponthoz (régebbi alkalmazás).
-- NVDA+alt+r: jelentés mentése az aktuális elemről.
+- NVDA+alt+r: névtelen jelentés mentése az aktuális elemről.
 - NVDA+alt+n: váltás a kiegészítő módja és a Discord saját módja között (böngészési mód be- vagy kikapcsolva).
 
 ## Beállítások
@@ -60,7 +60,7 @@ Naponta egyszer a bővítmény megnézi a GitHubon, van-e új verzió, és telep
 
 ## Hiba jelentése
 
-Nyomd meg az NVDA+alt+r billentyűt azon az elemen, ahol a hiba történik. A jelentés ide kerül: `%APPDATA%\nvda\discordAppAccess-reports`; a benne lévő nevek és szövegek el vannak takarva, így semmi személyes nincs benne. Küldd el leírással a [GitHub](https://github.com/Naxedim/DiscordAppAccess/issues) oldalra.
+Nyomd meg az NVDA+alt+r billentyűt azon az elemen, ahol a hiba történik. A jelentés ide kerül: `%APPDATA%\nvda\discordAppAccess-reports`. Névtelen: a személyek, szerverek és csatornák nevét, az üzeneteket és a számokat a fájl mentése előtt semleges kódok (m1, m2, 0) váltják fel. Küldd el leírással a [GitHub](https://github.com/Naxedim/DiscordAppAccess/issues) oldalra.
 
 Kérdéseket, ötleteket és visszajelzéseket szívesen fogadunk a [beszélgetésekben](https://github.com/Naxedim/DiscordAppAccess/discussions).
 
