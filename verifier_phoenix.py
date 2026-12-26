@@ -1,0 +1,225 @@
+# -*- coding: utf-8 -*-
+"""Vérifie la page que l'extension lit dans Discord Phoenix : après une mise à jour de Discord, ou avant et après un
+changement des règles de la page. Sans NVDA ; lecture seule, ni touche ni clic envoyés.
+
+Usage :
+  python verifier_phoenix.py [ARBRE.json] [--noms]
+      La fenêtre ouverte (ou un relevé d'arbre_phoenix.ps1) : les parties trouvées, puis ce qui est à regarder (bouton
+      lu deux fois, texte qui répète un bouton, message sans heure, texte de Discord absent de la page).
+  python verifier_phoenix.py --garder NOM [ARBRE.json]
+      En plus, garde ce relevé comme modèle : l'arbre et la page attendue, chaque mot remplacé par un mot neutre.
+  python verifier_phoenix.py --comparer [--accepter]
+      Refait la page de chaque modèle avec les règles actuelles et montre les lignes qui changent. --accepter : ces
+      changements sont voulus, les pages attendues sont remplacées.
+
+Les textes sont masqués (lettres -> x) ; --noms les montre : ce sont des noms de personnes, ne rien en committer.
+Modèles : rapports/modeles, dossier ignoré par Git. Code de sortie : 0 rien à signaler, 1 sinon.
+"""
+
+import bisect
+import difflib
+import glob
+import json
+import os
+import re
+import sys
+import types
+
+import page_phoenix
+from page_phoenix import Role, pagePhoenix, reperes
+
+# _discordCommun (masquer) demande deux modules de NVDA.
+sys.modules.setdefault("globalVars", types.ModuleType("globalVars"))
+sys.modules.setdefault("logHandler", types.SimpleNamespace(log=None))
+from _discordCommun import PONCTUATION, masquer  # noqa: E402
+
+MODELES = os.path.join(page_phoenix.ICI, "rapports", "modeles")
+# Ce qu'un modèle garde d'un élément, en plus de son nom et de sa valeur rendus neutres : rien d'autre n'y entre.
+CLES_SANS_TEXTE = ("type", "classe", "focalisable", "actif", "bascule", "deplie", "choisi", "rid")
+
+
+def mots(texte):
+	return set(re.findall(r"\w+", (texte or "").lower()))
+
+
+def _estTexteSimple(noeud):
+	return noeud.role == Role.STATICTEXT and not noeud.enfants and bool(noeud.nom)
+
+
+def lignesDe(page):
+	"""[texte, noms des boutons] de chaque ligne de la page, dans l'ordre."""
+	debuts = sorted(set(page.debutsDeLigne))
+	lignes = [[page.texte[debut:page.ligneDe(debut)[1]].strip(), []] for debut in debuts]
+	for fiche in page.fiches:
+		if fiche.champ is not None and fiche.champ.get("role") in pagePhoenix.ROLES_BOUTON:
+			lignes[bisect.bisect_right(debuts, fiche.debut) - 1][1].append(page.texte[fiche.debut:fiche.fin].strip())
+	return lignes
+
+
+def _repetitions(page):
+	bouton = None
+	for texte, boutons in lignesDe(page):
+		if bouton and boutons and boutons[0] != bouton and boutons[0].startswith(bouton):
+			yield "bouton lu deux fois", boutons[0]
+		elif bouton and not boutons and mots(texte) and mots(texte) <= mots(bouton):
+			yield "texte qui répète le bouton d'avant", texte
+			continue
+		bouton = boutons[-1] if boutons else None
+
+
+def _messagesSansHeure(page):
+	for fiche in page.fiches:
+		if fiche.champ is not None and fiche.champ.get("role") == Role.ARTICLE:
+			premiere = page.texte[fiche.debut:page.ligneDe(fiche.debut)[1]].strip()
+			if not any(c.isdigit() for c in premiere):
+				yield "message sans heure", premiere
+
+
+def _textesAbsents(racine, page):
+	dits = mots(page.texte)
+	for fiche in page.fiches:
+		dits |= mots((fiche.champ or {}).get("name"))
+	pile = [racine]
+	while pile:
+		noeud = pile.pop()
+		if noeud.classe in pagePhoenix.CLASSES_IGNOREES or noeud.role in pagePhoenix.ROLES_FEUILLE:
+			# Infobulle ; un bouton, un lien, un serveur : son nom dit déjà ce qu'il contient.
+			continue
+		avant = None
+		for enfant in noeud.enfants:
+			dateLongue = (
+				avant is not None and _estTexteSimple(avant) and _estTexteSimple(enfant)
+				and enfant.nom.endswith(avant.nom.split()[-1]))
+			if (_estTexteSimple(enfant) and enfant.classe not in pagePhoenix.CLASSES_IGNOREES and not dateLongue
+					and not mots(enfant.nom) <= dits):
+				yield "texte de Discord absent de la page", enfant.nom
+			avant = enfant
+		pile.extend(reversed(noeud.enfants))
+
+
+def aRegarder(racine, page):
+	"""[(ce qui semble mal lu, texte)]. racine : l'arbre tel que relevé, pas celui que construirePage a modifié."""
+	return list(_repetitions(page)) + list(_messagesSansHeure(page)) + list(_textesAbsents(racine, page))
+
+
+def parties(racine, page):
+	"""Ce qui a été trouvé, en une ligne : pour voir qu'une partie de la fenêtre n'est plus reconnue."""
+	roles = [fiche.champ.get("role") for fiche in page.fiches if fiche.champ is not None]
+	niveaux = [fiche.champ.get("level") for fiche in page.fiches if (fiche.champ or {}).get("role") == Role.HEADING]
+	return "serveurs %d, messages %d, zones d'édition %d, régions %d, titres %s, boutons %d, lignes %d" % (
+		len(reperes.serveursDuPremierNiveau(racine)), reperes.nombreDeMessages(page), roles.count(Role.EDITABLETEXT),
+		roles.count(Role.LANDMARK), ", ".join("%d de niveau %s" % (niveaux.count(n), n) for n in sorted(set(niveaux))) or "0",
+		sum(1 for role in roles if role in pagePhoenix.ROLES_BOUTON), len(page.debutsDeLigne))
+
+
+class Neutre:
+	"""Remplace chaque mot par un mot neutre, toujours le même : les noms disparaissent, les répétitions que suivent les
+	règles de la page restent. Un nombre garde sa longueur (une heure reste une heure), un émoji devient 🙂."""
+
+	def __init__(self):
+		self.connus = {}
+		self.nombres = {}
+
+	def _mot(self, trouve):
+		mot = trouve.group(0)
+		cle = mot.lower()
+		if cle not in self.connus:
+			if re.fullmatch("[0-9]+", cle):
+				rang = self.nombres.get(len(cle), 0)
+				self.nombres[len(cle)] = rang + 1
+				self.connus[cle] = str(rang).zfill(len(cle))
+			else:
+				self.connus[cle] = "mot%d" % len(self.connus)
+		neutre = self.connus[cle]
+		if len(mot) > 1 and mot.isupper():
+			return neutre.upper()
+		return neutre.capitalize() if mot[0].isupper() else neutre
+
+	def __call__(self, texte):
+		texte = re.sub(r"\w+", self._mot, texte)
+		return "".join(c if c.isalnum() or c.isspace() or c in PONCTUATION else "🙂" for c in texte)
+
+
+def neutraliser(releve, neutre):
+	"""Le relevé sans aucun texte venu de Discord."""
+	copie = {cle: releve[cle] for cle in CLES_SANS_TEXTE if cle in releve}
+	for cle in ("nom", "valeur"):
+		if releve.get(cle) is not None:
+			copie[cle] = neutre(str(releve[cle]))
+	copie["enfants"] = [neutraliser(enfant, neutre) for enfant in releve.get("enfants") or []]
+	return copie
+
+
+def _page(releve):
+	return pagePhoenix.construirePage(page_phoenix.noeud(releve))
+
+
+def _forme(page):
+	"""Les rôles de la page, sans aucun texte."""
+	return [(fiche.champ.get("role"), fiche.champ.get("level")) for fiche in page.fiches if fiche.champ is not None]
+
+
+def _ecrire(chemin, texte):
+	with open(chemin, "w", encoding="utf-8", newline="\n") as f:
+		f.write(texte)
+
+
+def garder(nom, releve):
+	"""Ajoute un modèle ; vrai si la page neutre a la même forme que la vraie."""
+	propre = neutraliser(releve, Neutre())
+	page = _page(propre)
+	os.makedirs(MODELES, exist_ok=True)
+	chemin = os.path.join(MODELES, re.sub(r"[^\w.-]+", "-", nom))
+	_ecrire(chemin + ".json", json.dumps(propre, ensure_ascii=False, separators=(",", ":")))
+	_ecrire(chemin + ".txt", page_phoenix.montrer(page))
+	return _forme(page) == _forme(_page(releve))
+
+
+def comparer(accepter=False):
+	"""Nombre de modèles dont la page a changé."""
+	changes = 0
+	chemins = sorted(glob.glob(os.path.join(MODELES, "*.json")))
+	if not chemins:
+		print("Aucun modèle : en garder un avec --garder NOM.")
+	for chemin in chemins:
+		with open(chemin, encoding="utf-8") as f:
+			obtenue = page_phoenix.montrer(_page(json.load(f)))
+		with open(chemin[:-5] + ".txt", encoding="utf-8") as f:
+			attendue = f.read()
+		# Sans les deux lignes d'en-tête du format.
+		ecarts = list(difflib.unified_diff(attendue.split("\n"), obtenue.split("\n"), n=0, lineterm=""))[2:]
+		ecarts = [ligne for ligne in ecarts if not ligne.startswith("@@")]
+		print("%s : %s" % (os.path.basename(chemin)[:-5], "%d lignes changées" % len(ecarts) if ecarts else "identique"))
+		for ligne in ecarts:
+			print("  " + ligne)
+		changes += bool(ecarts)
+		if ecarts and accepter:
+			_ecrire(chemin[:-5] + ".txt", obtenue)
+	return changes
+
+
+def main(arguments):
+	options = {a for a in arguments if a.startswith("--")}
+	reste = [a for a in arguments if not a.startswith("--")]
+	if options - {"--noms", "--garder", "--comparer", "--accepter"} or ("--garder" in options and not reste):
+		print(__doc__)
+		return 2
+	if "--comparer" in options:
+		return 1 if comparer("--accepter" in options) else 0
+	nom = reste.pop(0) if "--garder" in options else None
+	releve = page_phoenix.lireJson(reste[0] if reste else None)
+	racine, page = page_phoenix.noeud(releve), _page(releve)
+	print("Trouvé : " + parties(racine, page))
+	trouves = aRegarder(racine, page)
+	print("À regarder : %d" % len(trouves))
+	for quoi, texte in trouves:
+		print("  %s : %s" % (quoi, texte if "--noms" in options else masquer(texte)))
+	if nom is not None:
+		fidele = garder(nom, releve)
+		print("Modèle gardé, sans aucun nom." if fidele else "Modèle gardé, mais sa page n'a pas la forme de la vraie.")
+	return 1 if trouves else 0
+
+
+if __name__ == "__main__":
+	sys.stdout.reconfigure(encoding="utf-8")
+	sys.exit(main(sys.argv[1:]))

@@ -55,13 +55,18 @@ def noeud(d):
 		d.get("valeur") or None, [noeud(e) for e in d.get("enfants") or []], rid=rid)
 
 
-def lireArbre(chemin=None):
+def lireJson(chemin=None):
+	"""Le relevé tel quel (dictionnaires) : celui du fichier, ou celui de la fenêtre ouverte."""
 	if chemin is None:
 		chemin = os.path.join(tempfile.gettempdir(), "arbre_phoenix.json")
 		subprocess.run(["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File",
 			os.path.join(ICI, "arbre_phoenix.ps1"), chemin], check=True)
 	with open(chemin, encoding="utf-8-sig") as f:
-		return noeud(json.load(f))
+		return json.load(f)
+
+
+def lireArbre(chemin=None):
+	return noeud(lireJson(chemin))
 
 
 def montrer(page, champs=False):

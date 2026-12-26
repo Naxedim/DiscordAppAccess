@@ -1906,6 +1906,68 @@ def _message(rid, texte):
 	return Noeud(Role.LISTITEM, texte, rid=rid, enfants=[Noeud(Role.GROUPING, texte, focalisable=True)])
 
 
+class Verification(unittest.TestCase):
+	"""Outil verifier_phoenix.py : il voit une page mal lue, et ne garde aucun nom dans ses modèles."""
+
+	def setUp(self):
+		self.outil = importlib.import_module("verifier_phoenix")
+
+	def _releve(self):
+		"""Un relevé comme en écrit arbre_phoenix.ps1 : un message, un bouton double avec son infobulle."""
+		def element(type_, nom, *enfants, **autres):
+			return dict({"type": type_, "nom": nom, "classe": "", "focalisable": type_ == 50000, "rid": [len(nom), type_],
+				"enfants": list(enfants)}, **autres)
+		message = element(50026, "Zoé , Salut Max 🦊 , 10:07", element(50020, "Zoé 10:07", element(50000, "Zoé"), element(50020, "10:07")),
+			element(50026, "Salut Max 🦊", element(50020, "Salut Max 🦊")), focalisable=True)
+		return element(50032, "Discord",
+			element(50008, "Messages", element(50007, "", message)),
+			element(50026, "Panneau", element(50000, "Détails"), element(50020, "7 ms", classe="mana-tooltip-text"),
+				element(50000, "Détails État", element(50020, "État"), element(50020, "Détails"))),
+			element(50004, "Écrire", focalisable=True, valeur="Brouillon pour Zoé", inconnu="Zoé"))
+
+	def test_page_saine(self):
+		self.assertEqual(self.outil.aRegarder(_fenetre(), pagePhoenix.construirePage(_fenetre())), [])
+
+	def test_defauts_vus(self):
+		def bouton(nom):
+			return Noeud(Role.BUTTON, nom, focalisable=True)
+		page = pagePhoenix.construirePage(Noeud(Role.WINDOW, "Discord", enfants=[
+			Noeud(Role.GROUPING, "Panneau", enfants=[bouton("Détails"), bouton("Détails État"), bouton("Réagir joie")]),
+			Noeud(Role.PANE, "", enfants=[_texte(":joie:")])]))
+		racine = Noeud(Role.WINDOW, "Discord", enfants=[_texte("Appel entrant"), Noeud(Role.STATICTEXT, "", enfants=[
+			_texte("Réagir"), _texte("mardi 10:07")])])
+		self.assertEqual(self.outil.aRegarder(racine, page), [
+			("bouton lu deux fois", "Détails État"), ("texte qui répète le bouton d'avant", ":joie:"),
+			("texte de Discord absent de la page", "Appel entrant"), ("texte de Discord absent de la page", "mardi 10:07")])
+
+	def test_modele_sans_aucun_nom_et_de_meme_forme(self):
+		import contextlib
+		import io
+		import json
+		ancien, sortie = self.outil.MODELES, io.StringIO()
+		with tempfile.TemporaryDirectory() as dossier, contextlib.redirect_stdout(sortie):
+			self.outil.MODELES = dossier
+			try:
+				self.assertTrue(self.outil.garder("essai 1", self._releve()))
+				ecrit = ""
+				for nom in ("essai-1.json", "essai-1.txt"):
+					with open(os.path.join(dossier, nom), encoding="utf-8") as f:
+						ecrit += f.read()
+				for mot in ("zoé", "max", "salut", "brouillon", "détails", "10:07", "🦊", "inconnu"):
+					self.assertNotIn(mot, ecrit.lower())
+				self.assertIn("mana-tooltip-text", ecrit)
+				# Mêmes règles : rien n'a changé. Une règle retirée : le modèle le voit.
+				self.assertEqual(self.outil.comparer(), 0)
+				regle, pagePhoenix._fusionnerBoutonsDoubles = pagePhoenix._fusionnerBoutonsDoubles, lambda racine: None
+				try:
+					self.assertEqual(self.outil.comparer(), 1)
+				finally:
+					pagePhoenix._fusionnerBoutonsDoubles = regle
+			finally:
+				self.outil.MODELES = ancien
+		self.assertIn("identique", sortie.getvalue())
+
+
 class CurseurApresRelecture(unittest.TestCase):
 	"""Le curseur garde sa place quand Discord change la page : message modifié ou supprimé, anciens messages chargés,
 	barre d'actions disparue, salon changé, arbre refait (26/12). La durée de l'appel, au-dessus, s'allonge à chaque
