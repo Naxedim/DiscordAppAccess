@@ -682,6 +682,17 @@ class Page(unittest.TestCase):
 		lignes = [page.texte[d:f].strip() for d, f in (page.ligneDe(o) for o in sorted(set(page.debutsDeLigne)))]
 		self.assertEqual([l for l in lignes if l], ["Détails", "État", "Micro"])
 
+	def test_bouton_double_fusionne_malgre_une_infobulle(self):
+		# Phoenix 2.0.102170 (26/12) : une infobulle (le ping) entre les deux boutons, qui revenaient tous les deux.
+		panneau = Noeud(Role.GROUPING, "Panneau", enfants=[
+			Noeud(Role.BUTTON, "Détails", focalisable=True),
+			Noeud(Role.STATICTEXT, "7 ms", classe="mana-tooltip-text"),
+			Noeud(Role.BUTTON, "Détails État", focalisable=True, enfants=[_texte("État"), _texte("Détails")]),
+			Noeud(Role.SWITCH, "Micro", focalisable=True)])
+		page = pagePhoenix.construirePage(Noeud(Role.WINDOW, "Discord", enfants=[panneau]))
+		lignes = [page.texte[d:f].strip() for d, f in (page.ligneDe(o) for o in sorted(set(page.debutsDeLigne)))]
+		self.assertEqual([l for l in lignes if l], ["Détails", "État", "Micro"])
+
 	def test_texte_autour_des_liens(self):
 		# Paragraphe dont les enfants sont ses liens : le texte entre les liens reste ; texte qui finit par le
 		# nom du lien suivant : le lien n'est pas lu deux fois.

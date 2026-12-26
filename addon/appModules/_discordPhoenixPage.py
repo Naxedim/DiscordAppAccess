@@ -893,14 +893,19 @@ def _fusionnerBoutonsDoubles(racine):
 	"""Bouton suivi d'un autre bouton qui répète son nom et ne contient que des textes : « Détails de la voix » puis
 	« Détails de la voix Voix connectée » (textes « Voix connectée », « Détails de la voix ») dans le panneau du bas
 	en vocal (joueur, 15/12 : deux boutons). Le second devient ses textes qui ne répètent pas le premier : un
-	bouton, puis « Voix connectée », comme l'état de la connexion dans l'ancien Discord."""
+	bouton, puis « Voix connectée », comme l'état de la connexion dans l'ancien Discord.
+	Une infobulle entre les deux est passée : Phoenix 2.0.102170 y met le ping (« 7 ms »), et les deux boutons
+	étaient de nouveau lus (26/12)."""
 	pile = [racine]
 	while pile:
 		noeud = pile.pop()
 		enfants = noeud.enfants
 		rang = 1
 		while rang < len(enfants):
-			avant, courant = enfants[rang - 1], enfants[rang]
+			precedent = rang - 1
+			while precedent > 0 and enfants[precedent].classe in CLASSES_IGNOREES:
+				precedent -= 1
+			avant, courant = enfants[precedent], enfants[rang]
 			if (
 				avant.role in ROLES_BOUTON and courant.role in ROLES_BOUTON and avant.nom and courant.nom
 				and courant.nom != avant.nom and courant.nom.startswith(avant.nom)
