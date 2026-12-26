@@ -814,6 +814,15 @@ class Page(unittest.TestCase):
 			Noeud(Role.LINK, "Charte", focalisable=True), _texte(".")])
 		self.assertEqual(self._lignes(carte), ["[heading 2] [link] Statut", "Respecte les [link] Conditions et la [link] Charte ."])
 
+	def test_resultats_de_la_navigation_rapide(self):
+		# Ctrl+K : les résultats sont dans un groupe de la liste, sans rien dedans.
+		def resultat(nom, choisi=False):
+			return Noeud(Role.LISTITEM, nom, etats={State.SELECTED} if choisi else ())
+		liste = Noeud(Role.LIST, "Résultats", enfants=[Noeud(Role.PANE, "Résultats", focalisable=True, enfants=[
+			_texte("Récents"), resultat("salon-1, Serveur", True), resultat("salon-2, Serveur")])])
+		self.assertEqual(self._lignes(liste), ["[list de 2 readonly] Récents",
+			"[listitem selected] salon-1, Serveur", "[listitem] salon-2, Serveur"])
+
 	def test_barre_de_titre_de_windows_pas_lue(self):
 		barre = Noeud(Role.TITLEBAR, "", focalisable=True, enfants=[Noeud(Role.MENUBAR, "Système", focalisable=True, enfants=[
 			Noeud(Role.MENUITEM, "Système", focalisable=True)]), Noeud(Role.BUTTON, "Réduire", focalisable=True)])

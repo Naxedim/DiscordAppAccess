@@ -133,11 +133,24 @@ def champDeConteneur(noeud, profondeur):
 		champ["landmark"] = type_
 		return champ
 	if role == Role.LIST:
-		elements = sum(1 for e in noeud.enfants if e.role == Role.LISTITEM) or len(noeud.enfants)
+		elements = _elementsDeListe(noeud) or len(noeud.enfants)
 		champ = _champ(role, name=noeud.nom, states=set(noeud.etats) | {State.READONLY})
 		champ["_childcontrolcount"] = elements
 		return champ
 	return _champ(role, name=noeud.nom, states=set(noeud.etats))
+
+
+def _elementsDeListe(liste):
+	"""Le nombre d'éléments d'une liste. Phoenix les met parfois dans un groupe de la liste : la navigation rapide
+	(Ctrl+K) était dite « liste avec 1 élément » (26/12)."""
+	nombre, pile = 0, [liste]
+	while pile:
+		for enfant in pile.pop().enfants:
+			if enfant.role == Role.LISTITEM:
+				nombre += 1
+			elif enfant.role in (Role.GROUPING, Role.PANE):
+				pile.append(enfant)
+	return nombre
 
 
 def _estTexteSimple(noeud):
@@ -727,7 +740,16 @@ def _parcourir(ecrivain, noeud, profondeur=0, enLigne=False, etiquette=None):
 		_feuille(ecrivain, noeud, etiquette, profondeur, enLigne)
 		return
 	if not noeud.enfants or (not ecrivain.message and _estUnePhrase(noeud)):
+		# Résultat de la navigation rapide (Ctrl+K), émoji : un élément de liste d'un seul texte, que la touche I trouve.
+		element = noeud.role == Role.LISTITEM and noeud.nom and not enLigne
+		if element:
+			ecrivain.finLigne()
+			numero = ecrivain.ouvrir(noeud, champDeConteneur(noeud, profondeur), profondeur)
+			ecrivain.pile.append(numero)
 		_texte(ecrivain, noeud, profondeur, enLigne)
+		if element:
+			ecrivain.pile.pop()
+			ecrivain.fermer(numero)
 		return
 	if not enLigne and _estUnTexteCourant(ecrivain, noeud):
 		_texteCourant(ecrivain, noeud, profondeur)
