@@ -1841,7 +1841,10 @@ def _documentPhoenix():
 			self.actives.append(obj)
 
 	offsets = _module("textInfos.offsets", OffsetsTextInfo=type("OffsetsTextInfo", (), {}), Offsets=tuple)
-	_module("textInfos", offsets=offsets, FieldCommand=object, ControlField=dict, UNIT_CONTROLFIELD="controlField")
+	champ = type("ControlField", (dict,), {
+		"PRESCAT_CONTAINER": "conteneur", "getPresentationCategory": lambda self, *args, **kwargs: "une ligne"})
+	_module("textInfos", offsets=offsets, FieldCommand=lambda commande, champ: (commande, champ), ControlField=champ,
+		UNIT_CONTROLFIELD="controlField")
 	_module("browseMode", BrowseModeDocumentTreeInterceptor=Interceptor,
 		BrowseModeDocumentTextInfo=type("BrowseModeDocumentTextInfo", (), {}), TextInfoQuickNavItem=object)
 	for nom in ("braille", "winUser", "wx"):
@@ -1857,6 +1860,23 @@ def _documentPhoenix():
 			file.EN_FILE.append(fonction) if file.EN_FILE is not None else fonction(*args))
 	module = importlib.import_module("appModules._discordPhoenixDocument")
 	return module, envois
+
+
+class ChampsPourNVDA(unittest.TestCase):
+	"""Ce que NVDA reçoit de la page : les textes et leurs champs."""
+
+	def test_arborescence_dite_une_fois_comme_une_liste(self):
+		_documentPhoenix()
+		serveurs = [Noeud(Role.TREEVIEWITEM, "Serveur %d" % n, focalisable=True) for n in (1, 2)]
+		page = pagePhoenix.construirePage(Noeud(Role.WINDOW, "Discord", enfants=[
+			Noeud(Role.TREEVIEW, "", enfants=serveurs), Noeud(Role.LINK, "Aide", focalisable=True)]))
+		module = sys.modules["appModules._discordPhoenixTexte"]
+		texte = module.TextePhoenix.__new__(module.TextePhoenix)
+		texte.obj, texte._startOffset, texte._endOffset = types.SimpleNamespace(_page=page), 0, len(page.texte)
+		champs = {c[1]["role"]: c[1] for c in texte.getTextWithFields() if isinstance(c, tuple) and c[0] == "controlStart"}
+		self.assertEqual(champs[Role.TREEVIEW].getPresentationCategory([], {}), "conteneur")
+		self.assertEqual(champs[Role.LINK].getPresentationCategory([], {}), "une ligne")
+		self.assertEqual(dict(champs[Role.TREEVIEW])["role"], Role.TREEVIEW)
 
 
 class EntreeSurUnServeur(unittest.TestCase):

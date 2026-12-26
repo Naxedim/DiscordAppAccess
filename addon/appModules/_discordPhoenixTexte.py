@@ -14,6 +14,19 @@ import textInfos.offsets
 ROLES_A_CASE = (controlTypes.Role.CHECKBOX, controlTypes.Role.SWITCH, controlTypes.Role.RADIOBUTTON)
 
 
+class ChampArborescence(textInfos.ControlField):
+	"""La liste des serveurs. NVDA redit le rôle d'une arborescence à chaque ligne, comme celui d'une case à cocher :
+	« arborescence » avant chaque serveur (journal du 26/12). Ici comme une liste, en y entrant et en en sortant."""
+
+	def getPresentationCategory(self, *args, **kwargs):
+		return self.PRESCAT_CONTAINER
+
+
+def champPourNVDA(valeurs):
+	arborescence = valeurs.get("role") == controlTypes.Role.TREEVIEW
+	return (ChampArborescence if arborescence else textInfos.ControlField)(valeurs)
+
+
 class TextePhoenix(browseMode.BrowseModeDocumentTextInfo, textInfos.offsets.OffsetsTextInfo):
 	# Décalages en caractères Python (les émojis comptent pour un).
 	encoding = None
@@ -80,7 +93,7 @@ class TextePhoenix(browseMode.BrowseModeDocumentTextInfo, textInfos.offsets.Offs
 			if isinstance(element, str):
 				sortie.append(element)
 			elif element[0] == "start":
-				sortie.append(textInfos.FieldCommand("controlStart", textInfos.ControlField(element[1])))
+				sortie.append(textInfos.FieldCommand("controlStart", champPourNVDA(element[1])))
 			else:
 				sortie.append(textInfos.FieldCommand("controlEnd", None))
 		return sortie
