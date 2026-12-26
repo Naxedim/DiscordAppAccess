@@ -2,6 +2,7 @@
 """Essais de la logique de l'extension, avec de faux modules NVDA."""
 
 import builtins
+import collections
 import enum
 import importlib.util
 import os
@@ -10,6 +11,7 @@ import sys
 import tempfile
 import types
 import unittest
+import unittest.mock
 
 Role = enum.Enum("Role", "MENU POPUPMENU MENUITEM CHECKMENUITEM RADIOMENUITEM SLIDER STATICTEXT GROUPING DOCUMENT BUTTON TOGGLEBUTTON TREEVIEW SECTION GRAPHIC CHECKBOX WINDOW DIALOG PANE LIST")
 
@@ -47,7 +49,7 @@ class FieldCommand:
 
 
 _module("textInfos", FieldCommand=FieldCommand)
-_module("core", callLater=lambda delai, fonction: fonction())
+_module("core", callLater=lambda delai, fonction, *arguments: fonction(*arguments))
 signales = []
 _module("browseMode", reportPassThrough=signales.append)
 _module("appModuleHandler", AppModule=_Base)
@@ -78,6 +80,93 @@ maj = _charger("discordAppAccessUpdate", "globalPlugins", "discordAppAccessUpdat
 class Faux:
 	def __init__(self, role, name="", children=(), parent=None):
 		self.role, self.name, self.children, self.parent = role, name, list(children), parent
+
+
+class SalonDeLAncien(unittest.TestCase):
+	"""Changement de salon dans l'ancien Discord : focus dans le champ, pas sur la liste des membres (joueur, 26/12)."""
+
+	def setUp(self):
+		self.module = sys.modules["appModules._discordAncienSalon"]
+		self.attente, self.fait, self.titre = [], [], "#salon-1 | Serveur"
+		nom = collections.namedtuple("Nom", "name")
+		self.nom = nom
+		self.recherche = types.SimpleNamespace(role=nom("EDITABLETEXT"), states={nom("FOCUSABLE")})
+		self.champ = types.SimpleNamespace(role=nom("EDITABLETEXT"), states={nom("MULTILINE")},
+			setFocus=lambda: self.fait.append("champ"))
+		self.edits = [self.recherche, self.champ]
+		self.tampon = types.SimpleNamespace(derniereTouche=0, passThrough=False,
+			_iterNodesByType=lambda genre, *a: [types.SimpleNamespace(obj=o) for o in self.edits])
+		self.salon = type("S", (self.module.ChangementDeSalon,), {
+			"_lireLeDernierMessage": lambda s, tampon: self.fait.append("dernier message")})()
+		for cible, attribut, faux in (
+			(self.module.core, "callLater", lambda delai, f, *a: self.attente.append((delai, f, a))),
+			(self.module.api, "getFocusObject", lambda: self.focus),
+			(self.module, "titreDuSalon", lambda obj: self.titre),
+		):
+			remplace = unittest.mock.patch.object(cible, attribut, faux, create=True)
+			remplace.start()
+			self.addCleanup(remplace.stop)
+		self._focus("EDITABLETEXT")
+		self._attendre()
+
+	def _focus(self, role):
+		self.focus = types.SimpleNamespace(role=self.nom(role), treeInterceptor=self.tampon, windowClassName="Chrome")
+		self.salon.suivreLeSalon(self.focus)
+
+	def _attendre(self):
+		tours = 0
+		while self.attente:
+			_delai, fonction, arguments = self.attente.pop(0)
+			fonction(*arguments)
+			tours += 1
+		return tours
+
+	def test_membres_apres_un_changement_de_salon(self):
+		self.titre = "#salon-2 | Serveur"
+		self._focus("SECTION")
+		self._attendre()
+		self.assertEqual(self.fait, ["champ"])
+
+	def test_membres_dans_le_meme_salon_on_n_y_touche_pas(self):
+		self._focus("SECTION")
+		self._attendre()
+		self.assertEqual(self.fait, [])
+
+	def test_titre_qui_suit_le_focus(self):
+		self._focus("SECTION")
+		_delai, fonction, arguments = self.attente.pop(0)
+		fonction(*arguments)
+		self.titre = "#salon-2 | Serveur"
+		self._attendre()
+		self.assertEqual(self.fait, ["champ"])
+
+	def test_salon_sans_champ_dernier_message(self):
+		self.edits, self.titre = [self.recherche], "#salon-2 | Serveur"
+		self._focus("DOCUMENT")
+		self.assertEqual(self._attendre(), self.module.ESSAIS)
+		self.assertEqual(self.fait, ["dernier message"])
+
+	def test_une_touche_ou_un_autre_focus_arrete(self):
+		self.titre = "#salon-2 | Serveur"
+		self._focus("SECTION")
+		self.tampon.derniereTouche = float("inf")
+		self._attendre()
+		self.tampon.derniereTouche, self.titre = 0, "#salon-3 | Serveur"
+		self._focus("SECTION")
+		self._focus("BUTTON")
+		self._attendre()
+		self.assertEqual(self.fait, [])
+
+	def test_nouvelle_application_laissee(self):
+		commun = sys.modules["appModules._discordCommun"]
+		self.titre = "#salon-2 | Serveur"
+		self.salon.suivreLeSalon(types.SimpleNamespace(role=self.nom("SECTION"), treeInterceptor=self.tampon,
+			windowClassName=commun.CLASSE_FENETRE_PHOENIX))
+		self.assertEqual(self.attente, [])
+
+	def test_messages_non_lus_pas_un_changement(self):
+		for titre in ("(3) #salon-1", "• #salon-1", "#salon-1"):
+			self.assertEqual(self.module.NON_LUS.sub("", titre), "#salon-1")
 
 
 class Essais(unittest.TestCase):
@@ -484,8 +573,8 @@ class Essais(unittest.TestCase):
 		finally:
 			sys.modules["appModules"].__path__ = [nous]
 		# Ancienne application, puis nouvelle, puis l'autre extension.
-		self.assertEqual([c.__module__ for c in combine.AppModule.__mro__[1:4]],
-			["appModules._discordAncien", "appModules._discordPhoenix", autre.__name__])
+		self.assertEqual([c.__module__ for c in combine.AppModule.__mro__[1:5]],
+			["appModules._discordAncien", "appModules._discordAncienSalon", "appModules._discordPhoenix", autre.__name__])
 		module, classes, suite = combine.AppModule(), [], []
 		module.chooseNVDAObjectOverlayClasses(Faux(Role.BUTTON), classes)
 		self.assertEqual(classes, [ancien.BoutonSansNom, "autre"])

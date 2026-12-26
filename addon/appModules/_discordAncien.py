@@ -3,7 +3,8 @@
 sans nom, liste des serveurs, retour dans le menu (NVDA+alt+m).
 
 Tout ce qui ne sert qu'à l'ancienne application est ici (et ses essais dans test_discord.py) : le jour où
-tout le monde est passé à la nouvelle, retirer ce fichier et la ligne qui le nomme dans discord.py.
+tout le monde est passé à la nouvelle, retirer ce fichier, _discordAncienSalon.py (focus après un changement de salon) et
+la ligne qui le nomme dans discord.py.
 """
 
 import time
@@ -20,6 +21,7 @@ from logHandler import log
 from NVDAObjects import NVDAObject
 from scriptHandler import script
 
+from appModules._discordAncienSalon import ChangementDeSalon
 from appModules._discordCommun import _lire, masquer, masquerIA2, tracer
 from appModules._discordReglages import modeNavigation
 
@@ -241,6 +243,12 @@ def completerTampon(base, texte):
 	class TamponDiscord(base):
 		TextInfo = texte
 		dansLesServeurs = None
+		derniereTouche = 0
+
+		def getAlternativeScript(self, gesture, script):
+			# Appelé par NVDA à chaque touche : son heure seulement (voir _discordAncienSalon).
+			self.derniereTouche = time.monotonic()
+			return super().getAlternativeScript(gesture, script)
 
 		def shouldPassThrough(self, obj, reason=None):
 			if reason == controlTypes.OutputReason.FOCUS and listeServeurs(obj) is not None:
@@ -411,7 +419,7 @@ def texteDuRapport(focus, ancetres):
 	return "\n".join(lignes) + "\n"
 
 
-class PartieAncienne(appModuleHandler.AppModule):
+class PartieAncienne(ChangementDeSalon, appModuleHandler.AppModule):
 	"""Ce que l'extension fait dans l'ancienne application. Comme avant la nouvelle, elle s'applique à tous les
 	éléments de Discord : ainsi rien ne change pour ceux qui ont essayé la nouvelle avec les deux extensions."""
 
@@ -438,6 +446,7 @@ class PartieAncienne(appModuleHandler.AppModule):
 
 	def event_gainFocus(self, obj, nextHandler):
 		role = _lire(obj, "role")
+		self.suivreLeSalon(obj)
 		tracer("focus %s %r" % (getattr(role, "name", role), masquer(_lire(obj, "name"))))
 		if role in ROLES_MODE_FORMULAIRE or (role == Role.SLIDER and self._dansUnMenu()):
 			document = _lire(obj, "treeInterceptor")

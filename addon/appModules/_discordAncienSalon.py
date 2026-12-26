@@ -1,0 +1,149 @@
+# -*- coding: utf-8 -*-
+"""Discord App Access, ANCIENNE application : après un changement de salon, le focus dans le champ pour écrire.
+
+Au changement de serveur, l'ancien Discord met lui-même le focus sur la liste des membres, ou sur la page entière dans un
+salon où l'on n'écrit pas (joueur, 26/12). Comme dans la nouvelle application : le focus va dans le champ, ou à défaut le
+curseur va sur le dernier message, lu. Seulement juste après un changement de salon (le titre de la fenêtre a changé) et
+jamais après une touche : F6 ou Tab vers les membres restent libres.
+
+À retirer avec _discordAncien.py. Aucun texte de Discord : rôles et états seulement.
+"""
+
+import itertools
+import re
+import time
+
+import api
+import browseMode
+import controlTypes
+import core
+import textInfos
+from logHandler import log
+
+from appModules._discordCommun import _lire, estPhoenix
+
+# Rôles (noms) sur lesquels Discord pose le focus au lieu du champ : une partie de la page, ou toute la page.
+ROLES_CONTENEUR = {"SECTION", "LANDMARK", "REGION", "GROUPING", "DOCUMENT"}
+# Millisecondes entre deux essais, et leur nombre : le temps que Discord remplisse le salon et que NVDA le lise.
+DELAI_ESSAI = 300
+ESSAIS = 6
+# Essais pendant lesquels on attend que le titre change (il peut suivre le focus de peu).
+ESSAIS_DU_TITRE = 2
+# Le titre du salon où l'on s'installe est retenu après ce temps sans autre focus.
+DELAI_NOTER = 1000
+CHAMPS_MAX = 10
+PARENTS_MAX = 8
+# « (3) » ou « • » devant le titre : messages non lus, pas un changement de salon.
+NON_LUS = re.compile(r"^(?:\(\d+\+?\)|•)\s*")
+
+
+def titreDuSalon(obj):
+	"""Le titre de la fenêtre de Discord, sans le nombre de messages non lus ; None si on ne peut pas le lire."""
+	try:
+		import winUser
+		fenetre = winUser.getAncestor(obj.windowHandle, winUser.GA_ROOT)
+		return NON_LUS.sub("", winUser.getWindowText(fenetre)) or None
+	except Exception:
+		return None
+
+
+def _objetDe(element):
+	return _lire(element, "obj") or _lire(_lire(element, "textInfo"), "NVDAObjectAtStart")
+
+
+def champPourEcrire(tampon):
+	"""Le champ pour écrire un message : la première zone d'édition de plusieurs lignes (la recherche n'en a qu'une)."""
+	for element in itertools.islice(tampon._iterNodesByType("edit"), CHAMPS_MAX):
+		obj = _objetDe(element)
+		etats = {getattr(etat, "name", "") for etat in _lire(obj, "states") or ()}
+		if "MULTILINE" in etats and not etats & {"READONLY", "UNAVAILABLE"}:
+			return obj
+	return None
+
+
+def dernierMessage(tampon):
+	"""La place du dernier message dans la page de NVDA, sinon None."""
+	fin = tampon.makeTextInfo(textInfos.POSITION_LAST)
+	element = next(iter(tampon._iterNodesByType("article", "previous", fin)), None)
+	if element is None:
+		return None
+	# L'aperçu d'un lien est aussi un article, dans celui du message : le plus extérieur des deux.
+	message = courant = _objetDe(element)
+	for _ in range(PARENTS_MAX):
+		courant = _lire(courant, "parent")
+		if courant is None:
+			break
+		if getattr(_lire(courant, "role"), "name", "") == "ARTICLE":
+			message = courant
+	try:
+		return tampon.makeTextInfo(message)
+	except Exception:
+		return element.textInfo.copy()
+
+
+class ChangementDeSalon:
+	"""À mêler au module de l'ancienne application, qui appelle suivreLeSalon à chaque focus."""
+
+	_titreNote = None
+	_numeroDuFocus = 0
+
+	def suivreLeSalon(self, obj):
+		if estPhoenix(obj) or not _lire(obj, "treeInterceptor"):
+			return
+		self._numeroDuFocus += 1
+		if self._titreNote is None:
+			self._titreNote = titreDuSalon(obj)
+		elif getattr(_lire(obj, "role"), "name", "") in ROLES_CONTENEUR:
+			core.callLater(DELAI_ESSAI, self._versLeChamp, obj, self._numeroDuFocus, time.monotonic(), ESSAIS)
+			return
+		core.callLater(DELAI_NOTER, self._noterLeTitre, obj, self._numeroDuFocus)
+
+	def _noterLeTitre(self, obj, numero):
+		if numero == self._numeroDuFocus:
+			self._titreNote = titreDuSalon(obj) or self._titreNote
+
+	def _versLeChamp(self, obj, numero, debut, essais):
+		"""obj : où Discord a mis le focus ; debut : à quelle heure."""
+		try:
+			tampon = _lire(obj, "treeInterceptor")
+			if numero != self._numeroDuFocus or not tampon or api.getFocusObject() != obj:
+				return
+			titre = titreDuSalon(obj)
+			if titre is None:
+				return
+			if titre == self._titreNote:
+				if ESSAIS - essais + 1 < ESSAIS_DU_TITRE:
+					core.callLater(DELAI_ESSAI, self._versLeChamp, obj, numero, debut, essais - 1)
+				return
+			if getattr(tampon, "derniereTouche", 0) > debut:
+				# Le joueur lit ou se déplace déjà : on ne lui prend pas sa place.
+				self._titreNote = titre
+				return
+			champ = champPourEcrire(tampon)
+			if champ is None and essais > 1:
+				core.callLater(DELAI_ESSAI, self._versLeChamp, obj, numero, debut, essais - 1)
+				return
+			self._titreNote = titre
+			if champ is not None:
+				log.info("discordAppAccess : ancien Discord, changement de salon, focus dans le champ pour écrire")
+				champ.setFocus()
+			else:
+				self._lireLeDernierMessage(tampon)
+		except Exception:
+			log.debugWarning("discordAppAccess : ancien Discord, focus non mis après un changement de salon", exc_info=True)
+
+	def _lireLeDernierMessage(self, tampon):
+		info = dernierMessage(tampon)
+		if info is None:
+			return
+		if tampon.passThrough:
+			if getattr(tampon, "disableAutoPassThrough", False):
+				return
+			tampon.passThrough = False
+			browseMode.reportPassThrough(tampon)
+		import speech
+		log.info("discordAppAccess : ancien Discord, changement de salon, curseur sur le dernier message")
+		info.collapse()
+		tampon.selection = info
+		info.expand(textInfos.UNIT_LINE)
+		speech.speakTextInfo(info, unit=textInfos.UNIT_LINE, reason=controlTypes.OutputReason.CARET)
