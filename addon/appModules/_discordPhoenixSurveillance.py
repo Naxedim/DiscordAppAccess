@@ -70,24 +70,33 @@ class Surveillance:
 	# Lecture de l'arbre.
 
 	def _ancre(self, decalage=None):
-		"""L'élément sous ce décalage (le curseur par défaut) et la place dans cet élément, pour le retrouver
-		après relecture."""
+		"""Les éléments sous ce décalage (le curseur par défaut), du plus intérieur au plus extérieur, chacun avec
+		la place dans cet élément, pour le retrouver après relecture."""
 		if decalage is None:
 			decalage = self._selection[0]
-		for fiche in self._page.fichesContenant(max(decalage - 1, 0) if decalage == len(self._page.texte) else decalage):
-			if fiche.noeud.rid is not None:
-				return fiche.noeud.rid, decalage - fiche.debut
-		return None
+		fiches = self._page.fichesContenant(max(decalage - 1, 0) if decalage == len(self._page.texte) else decalage)
+		return [(fiche.noeud.rid, decalage - fiche.debut) for fiche in fiches if fiche.noeud.rid is not None]
 
 	def _retrouver(self, page, ancre, ancien, fin=False):
 		"""Le décalage d'une ancre dans la nouvelle page (fin : la fin d'une sélection peut être au bout de
-		l'élément)."""
+		l'élément).
+
+		Élément disparu (message supprimé, bouton d'une barre d'actions) : la même place dans le plus proche de ceux qui
+		le contenaient, au début de la ligne. Avant (26/12), le décalage brut : un texte qui s'allonge plus haut
+		(durée d'un appel) envoyait le curseur ailleurs. Les deux cas sont comptés au bilan du journal."""
 		longueur = len(page.texte)
-		if ancre is not None:
-			fiche = page.parRid.get(ancre[0])
-			if fiche is not None:
-				borne = fiche.fin if fin else max(fiche.fin - 1, fiche.debut)
-				return max(min(fiche.debut + ancre[1], borne), 0)
+		for rang, (rid, place) in enumerate(ancre or ()):
+			fiche = page.parRid.get(rid)
+			if fiche is None:
+				continue
+			borne = fiche.fin if fin else max(fiche.fin - 1, fiche.debut)
+			decalage = max(min(fiche.debut + place, borne), 0)
+			if rang == 0 or fin:
+				return decalage
+			self._compter("parent", 0)
+			return page.ligneDe(decalage)[0]
+		if not fin:
+			self._compter("perdu", 0)
 		return max(min(ancien, longueur if fin else longueur - 1), 0)
 
 	def _titreDeFenetre(self):

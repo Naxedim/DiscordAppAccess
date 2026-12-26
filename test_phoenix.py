@@ -1906,6 +1906,112 @@ def _message(rid, texte):
 	return Noeud(Role.LISTITEM, texte, rid=rid, enfants=[Noeud(Role.GROUPING, texte, focalisable=True)])
 
 
+class CurseurApresRelecture(unittest.TestCase):
+	"""Le curseur garde sa place quand Discord change la page : message modifié ou supprimé, anciens messages chargés,
+	barre d'actions disparue, salon changé, arbre refait (26/12). La durée de l'appel, au-dessus, s'allonge à chaque
+	fois : un décalage brut tomberait à côté."""
+
+	def setUp(self):
+		_documentPhoenix()
+		self.document = importlib.import_module("appModules._discordPhoenixSurveillance").Surveillance()
+
+	def _page(self, numeros, duree="3 minutes", textes=None, versions=None, barre=None, arbre=0):
+		"""numeros : les messages ; textes, versions : autre texte, autre élément de texte d'un message ; barre : le
+		message qui a la barre d'actions ; arbre : change tous les identifiants."""
+		def message(n):
+			texte = (textes or {}).get(n, "bonjour %d" % n)
+			enfants = [
+				Noeud(Role.STATICTEXT, "Auteur 10:%02d" % n, rid=(arbre, 7, n), enfants=[
+					Noeud(Role.BUTTON, "Auteur", focalisable=True, rid=(arbre, 8, n)),
+					Noeud(Role.STATICTEXT, "10:%02d" % n, rid=(arbre, 9, n))]),
+				Noeud(Role.GROUPING, texte, rid=(arbre, 10, n), enfants=[
+					Noeud(Role.STATICTEXT, texte, rid=(arbre, 11, n, (versions or {}).get(n, 0)))]),
+			]
+			if n == barre:
+				enfants.append(Noeud(Role.GROUPING, "Actions", rid=(arbre, 12, n), enfants=[
+					Noeud(Role.BUTTON, nom, focalisable=True, rid=(arbre, 13, n, nom)) for nom in ("Répondre", "Plus")]))
+			return Noeud(Role.LISTITEM, "", rid=(arbre, 5, n), enfants=[
+				Noeud(Role.GROUPING, "Auteur , %s , 10:%02d" % (texte, n), focalisable=True, rid=(arbre, 6, n), enfants=enfants)])
+		return pagePhoenix.construirePage(Noeud(Role.WINDOW, "Discord", rid=(arbre, 1), enfants=[
+			Noeud(Role.STATICTEXT, duree, rid=(arbre, 3)),
+			Noeud(Role.LIST, "Messages", rid=(arbre, 2), enfants=[message(n) for n in numeros])]))
+
+	def _apres(self, avant, sous, apres):
+		"""Curseur au 3e caractère du texte « sous », puis relecture : (ligne du curseur, place dans la ligne)."""
+		self.document._page = avant
+		ancien = avant.texte.index(sous) + 2
+		nouveau = self.document._retrouver(apres, self.document._ancre(ancien), ancien)
+		debut, fin = apres.ligneDe(nouveau)
+		return apres.texte[debut:fin].strip(), nouveau - debut
+
+	def _comptes(self):
+		lectures = getattr(self.document, "_lectures", None)
+		return {quoi: nombre for quoi, (nombre, _duree) in lectures.compteurs.items()} if lectures is not None else {}
+
+	LONGUE = "3 heures, 50 minutes, 23 secondes"
+
+	def test_message_modifie(self):
+		apres = self._page([1, 2, 3], self.LONGUE, textes={2: "bonjour 2 et plus"})
+		self.assertEqual(self._apres(self._page([1, 2, 3]), "bonjour 2", apres), ("bonjour 2 et plus", 2))
+		self.assertEqual(self._comptes(), {})
+
+	def test_message_modifie_avec_un_autre_element_de_texte(self):
+		apres = self._page([1, 2, 3], self.LONGUE, textes={2: "bonsoir 2"}, versions={2: 1})
+		self.assertEqual(self._apres(self._page([1, 2, 3]), "bonjour 2", apres), ("bonsoir 2", 0))
+		self.assertEqual(self._comptes(), {"parent": 1})
+
+	def test_message_supprime(self):
+		# Le message suivant prend sa place, ou le précédent si c'était le dernier.
+		self.assertEqual(self._apres(self._page([1, 2, 3]), "bonjour 2", self._page([1, 3], self.LONGUE)), ("bonjour 3", 0))
+		self.assertEqual(self._apres(self._page([1, 2, 3]), "bonjour 3", self._page([1, 2], self.LONGUE)), ("bonjour 2", 0))
+		self.assertEqual(self._comptes(), {"parent": 2})
+
+	def test_anciens_messages_charges_au_dessus(self):
+		apres = self._page([0, 1, 2, 3], self.LONGUE)
+		self.assertEqual(self._apres(self._page([2, 3]), "bonjour 2", apres), ("bonjour 2", 2))
+		self.assertEqual(self._comptes(), {})
+
+	def test_barre_d_actions_disparue(self):
+		# La souris n'est plus sur le message : le curseur reste dans ce message.
+		avant = self._page([1, 2, 3], barre=2)
+		self.assertEqual(self._apres(avant, "Répondre", self._page([1, 2, 3], self.LONGUE)), ("bonjour 2", 0))
+		self.assertEqual(self._comptes(), {"parent": 1})
+
+	def test_salon_change(self):
+		ligne, place = self._apres(self._page([1, 2, 3]), "bonjour 2", self._page([11, 12, 13], self.LONGUE))
+		self.assertEqual((ligne, place), ("bonjour 12", 0))
+		self.assertEqual(self._comptes(), {"parent": 1})
+
+	def test_arbre_entierement_refait(self):
+		# Plus aucun identifiant connu : l'ancien décalage, sans sortir de la page.
+		avant = self._page([1, 2, 3])
+		self.assertEqual(self._apres(avant, "bonjour 2", self._page([1, 2, 3], arbre=1)), ("bonjour 2", 2))
+		self._apres(avant, "bonjour 3", self._page([1], arbre=1))
+		self.assertEqual(self._comptes(), {"perdu": 2})
+
+	def test_fin_de_selection_non_comptee(self):
+		avant, apres = self._page([1, 2, 3]), self._page([1, 3], self.LONGUE)
+		self.document._page = avant
+		fin = avant.texte.index("bonjour 2") + len("bonjour 2")
+		nouvelle = self.document._retrouver(apres, self.document._ancre(fin), fin, fin=True)
+		self.assertLessEqual(nouvelle, len(apres.texte))
+		self.assertEqual(self._comptes(), {})
+
+	def test_compte_ecrit_au_journal_seulement_s_il_y_en_a(self):
+		lecture = importlib.import_module("appModules._discordPhoenixLecture")
+		for quoi, fin in ((None, None), ("parent", " ; curseur replacé dans son parent 1"), ("perdu", " ; curseur perdu 1")):
+			bilan = lecture.Bilan()
+			bilan.compter("complete", 0.030, "nom")
+			if quoi:
+				bilan.compter(quoi, 0)
+			bilan.debut -= lecture.BILAN_TOUTES_LES
+			ligne = bilan.ligne()
+			if quoi:
+				self.assertTrue(ligne.endswith(fin), ligne)
+			else:
+				self.assertNotIn("curseur", ligne)
+
+
 class RelectureLegere(unittest.TestCase):
 	"""Sonde légère : tout l'arbre n'est relu que si la fenêtre ou la liste des messages a changé (joueur, 16/12)."""
 

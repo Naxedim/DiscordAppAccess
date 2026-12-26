@@ -234,6 +234,11 @@ class Bilan:
 		etapes = ", ".join(
 			"%s %d ms" % (etape, self._moyenne(etape) * 1000) for etape in ("uia", "noeuds", "page") if etape in self.compteurs
 		)
+		# Curseur dont l'élément a disparu pendant une relecture (Surveillance._retrouver) : seulement s'il y en a.
+		curseur = ", ".join(
+			"%s %d" % (mot, self.compteurs[quoi][0])
+			for quoi, mot in (("parent", "replacé dans son parent"), ("perdu", "perdu")) if quoi in self.compteurs
+		)
 		self._remettreAZero()
 		if not completes and not sondes:
 			# Discord pas au premier plan : rien à dire (le journal du 16/12 avait une ligne vide par minute).
@@ -244,6 +249,7 @@ class Bilan:
 				duree, completes, dureeCompletes * 1000 / completes if completes else 0,
 				" : " + etapes if etapes else "", raisons or "aucune", sondes, dureeSondes * 1000 / sondes if sondes else 0,
 			)
+			+ (" ; curseur " + curseur if curseur else "")
 		)
 
 	def _moyenne(self, quoi):
