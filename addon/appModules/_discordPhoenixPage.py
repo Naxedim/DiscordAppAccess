@@ -844,32 +844,33 @@ def _ligneDeTitre(ecrivain, noeuds, profondeur, niveauTitre=3, etiquette=None, e
 	# Un titre est toujours écrit, même s'il répète le texte d'avant (« Voix » après « Voix & Vidéo »).
 	ecrivain.dernierTexte = None
 	ecrivain.pile.append(numero)
-	textes = [0]
-
-	def poser(noeud, etiquette, niveau):
+	textes = 0
+	ecrivain.garderEtats = not enteteDeMessage
+	ecrivain.enTeteMessage = enteteDeMessage
+	# Une pile, pas une fonction interne qui s'appelle elle-même : celle-ci se retenait en mémoire, et avec elle la
+	# page entière et ses éléments UIA, jusqu'au passage du ramasse-miettes de Python (mesuré le 26/12 : 840
+	# éléments sur 840 encore là après chaque relecture).
+	pile = [(noeud, etiquette if rang == 0 else None, profondeur) for rang, noeud in enumerate(noeuds)]
+	pile.reverse()
+	while pile:
+		noeud, etiquetteDuNoeud, niveau = pile.pop()
 		if noeud.classe in CLASSES_IGNOREES:
-			return
+			continue
 		if enteteDeMessage and _estTexteSimple(noeud):
-			textes[0] += 1
-			if textes[0] > 1:
-				return
+			textes += 1
+			if textes > 1:
+				continue
 		if noeud.role in ROLES_BOUTON and niveauTitre == 1 and noeud is not noeuds[0] and noeud.nom == noeuds[0].nom:
 			# Titre 1 qui n'est qu'un bouton à son nom (le pseudo en tête d'une conversation) : Chrome lit un
 			# simple texte (dans la boîte de réception, le titre 2 d'un salon garde son bouton, comme Chrome).
 			ecrivain.enTeteMessage = True
-			_parcourir(ecrivain, noeud, niveau, True, etiquette)
+			_parcourir(ecrivain, noeud, niveau, True, etiquetteDuNoeud)
 			ecrivain.enTeteMessage = False
-			return
+			continue
 		if noeud.role in ROLES_FEUILLE or not noeud.enfants:
-			_parcourir(ecrivain, noeud, niveau, True, etiquette)
-			return
-		for enfant, etiquetteEnfant in enfantsAvecEtiquettes(noeud):
-			poser(enfant, etiquetteEnfant, niveau + 1)
-
-	ecrivain.garderEtats = not enteteDeMessage
-	ecrivain.enTeteMessage = enteteDeMessage
-	for rang, noeud in enumerate(noeuds):
-		poser(noeud, etiquette if rang == 0 else None, profondeur)
+			_parcourir(ecrivain, noeud, niveau, True, etiquetteDuNoeud)
+			continue
+		pile.extend(reversed([(e, etiquetteEnfant, niveau + 1) for e, etiquetteEnfant in enfantsAvecEtiquettes(noeud)]))
 	ecrivain.garderEtats = False
 	ecrivain.enTeteMessage = False
 	ecrivain.pile.pop()

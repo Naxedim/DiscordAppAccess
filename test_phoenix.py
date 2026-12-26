@@ -421,6 +421,30 @@ class Page(unittest.TestCase):
 			"[button] Caméra non disponible",
 		])
 
+	def test_page_remplacee_liberee_tout_de_suite(self):
+		"""Une page abandonnée ne doit pas attendre le ramasse-miettes : elle tient un élément UIA par noeud, et elle est
+		refaite plusieurs fois par minute (26/12 : tout restait en mémoire)."""
+		import gc
+		import weakref
+		racine = _fenetre()
+		noeuds, pile = [], [racine]
+		while pile:
+			noeud = pile.pop()
+			noeuds.append(weakref.ref(noeud))
+			pile.extend(noeud.enfants)
+		del noeud
+		gc.collect()
+		actif = gc.isenabled()
+		gc.disable()
+		try:
+			page = pagePhoenix.construirePage(racine)
+			self.assertIn("bonjour", page.texte)
+			del page, racine
+			self.assertEqual([n() for n in noeuds if n() is not None], [])
+		finally:
+			if actif:
+				gc.enable()
+
 	def test_lignes_couvrent_le_texte(self):
 		for numero, debut in enumerate(self.page.debutsDeLigne):
 			fin = self.page.ligneDe(debut)[1]
