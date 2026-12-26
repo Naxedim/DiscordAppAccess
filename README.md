@@ -48,8 +48,9 @@ The add-on builds one, modelled on Discord in a web browser (same headings, regi
   recent messages back. Once you have scrolled up, a "Go to recent messages" button follows the last loaded
   message (the new app has none), and Ctrl+End in the message list does the same: Discord scrolls down to the
   most recent messages and the cursor goes to the last one. Elsewhere, Ctrl+End stays NVDA's key.
-- Ping: the new app no longer shows it in the bottom panel; in a voice channel, NVDA+alt+p says the average and
-  last latency and the packet loss (the add-on opens the voice details window, reads it and closes it).
+- Ping: in a voice channel, it is read in the bottom panel, after the "Voice Details" button, and NVDA+alt+p says it
+  directly. Press NVDA+alt+p twice for the average and last latency and the packet loss (the add-on opens the voice
+  details window, reads it and closes it).
 
 ## Older app
 
@@ -214,9 +215,9 @@ Nouvelle application (Phoenix) :
   récents. Une fois remonté, un bouton « Aller aux messages récents » suit le dernier message chargé (la
   nouvelle application n'en a pas), et Ctrl+Fin dans la liste des messages fait de même : Discord descend
   jusqu'aux messages récents et le curseur va sur le dernier. Ailleurs, Ctrl+Fin reste la touche de NVDA.
-- Ping : la nouvelle application ne le montre plus dans le panneau du bas ; en vocal, NVDA+alt+p dit la latence
-  moyenne, la dernière latence et la perte de paquets (l'extension ouvre la fenêtre des détails de la voix, la
-  lit et la referme).
+- Ping : en vocal, il se lit dans le panneau du bas, après le bouton « Détails de la voix », et NVDA+alt+p le dit
+  directement. Deux appuis sur NVDA+alt+p donnent la latence moyenne, la dernière latence et la perte de paquets
+  (l'extension ouvre la fenêtre des détails de la voix, la lit et la referme).
 
 Ancienne application :
 - Menus contextuels (touche Applications sur une personne, un salon, un message) lus en entier.

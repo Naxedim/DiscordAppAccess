@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Discord App Access, nouvelle application Discord (Phoenix) : ping et serveurs, lus directement dans la fenêtre.
 
-NVDA+alt+p ouvre « Détails de la voix », lit le ping et la referme ; Ctrl+6 ouvre le 6e serveur (la touche ne
+NVDA+alt+p lit le ping (deux appuis : ouvre « Détails de la voix », lit tout et la referme) ; Ctrl+6 ouvre le 6e serveur (la touche ne
 marche pas dans Phoenix avec un clavier où 6 donne « - »). Par UIAutomation, sans la page du mode navigation.
 """
 
@@ -17,6 +17,8 @@ except ImportError:
 
 addonHandler.initTranslation()
 
+# Classe des infobulles que Phoenix garde dans l'arbre (la même que dans _discordPhoenixPage).
+CLASSES_IGNOREES = {"mana-tooltip-text"}
 # NVDA+alt+p : la fenêtre des détails de la voix s'ouvre en moins d'une seconde (essai du 15/12).
 DELAI_PING = 200
 ESSAIS_PING = 10
@@ -82,10 +84,21 @@ def lignesDuPing(marcheur, fenetre):
 	return [t.replace("\xa0", " ") for t in textes[1:] if any(c.isdigit() for c in t)]
 
 
-def lirePing(fenetre):
-	"""NVDA+alt+p : Phoenix ne montre le ping que dans la fenêtre « Détails de la voix » (l'ancien Discord le
-	montrait dans le panneau du bas). Ouverte par Invoke (sans toucher au focus), lue, refermée par Invoke si elle
-	était fermée (essais de l'assistant, 15/12)."""
+def pingAffiche(marcheur, bouton):
+	"""Le ping (« 13 ms ») que Phoenix 2.0.102170 garde dans l'infobulle placée juste après le bouton « Détails de la
+	voix », affichée ou non (8 relevés du 26/12 en vocal) ; None s'il n'y est pas."""
+	import UIAHandler
+	suivant = marcheur.GetNextSiblingElement(bouton)
+	if not suivant or suivant.CurrentControlType != UIAHandler.UIA_TextControlTypeId:
+		return None
+	texte = (suivant.CurrentName or "").replace("\xa0", " ").strip()
+	return texte if suivant.CurrentClassName in CLASSES_IGNOREES and any(c.isdigit() for c in texte) else None
+
+
+def lirePing(fenetre, details=False):
+	"""NVDA+alt+p : le ping, lu directement (demande du joueur, 26/12 : comme dans l'ancien Discord, sans rien ouvrir).
+	details (deux appuis), ou si l'infobulle n'est pas là : toutes les lignes de la fenêtre « Détails de la voix », ouverte
+	par Invoke (sans toucher au focus), lue, refermée par Invoke si elle était fermée (essais de l'assistant, 15/12)."""
 	import UIAHandler
 	client = UIAHandler.handler.clientObject
 	marcheur = client.RawViewWalker
@@ -94,6 +107,10 @@ def lirePing(fenetre):
 	if bouton is None:
 		# Translators: the ping command was used while not connected to a voice channel.
 		ui.message(_("Not connected to a voice channel"))
+		return
+	ping = None if details else pingAffiche(marcheur, bouton)
+	if ping:
+		ui.message(ping)
 		return
 	avant = len(_fenetresUIA(marcheur, racine))
 	log.debug("discordAppAccess : ping, racine %r, bouton %r, fenêtres avant %d" % (

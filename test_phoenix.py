@@ -50,7 +50,7 @@ _journal = types.SimpleNamespace(info=lambda *a, **k: None, warning=lambda *a, *
 	debug=lambda *a, **k: None, debugWarning=lambda *a, **k: None)
 _module("logHandler", log=_journal)
 _module("NVDAObjects", NVDAObject=_Base)
-_module("scriptHandler", script=lambda **k: (lambda f: f))
+_module("scriptHandler", getLastScriptRepeatCount=lambda: 0, script=lambda **k: (lambda f: f))
 _module("appModules").__path__ = [os.path.join(EXTENSION, "appModules")]
 
 
@@ -902,7 +902,8 @@ class Page(unittest.TestCase):
 			Noeud(Role.SWITCH, "Micro", focalisable=True)])
 		page = pagePhoenix.construirePage(Noeud(Role.WINDOW, "Discord", enfants=[panneau]))
 		lignes = [page.texte[d:f].strip() for d, f in (page.ligneDe(o) for o in sorted(set(page.debutsDeLigne)))]
-		self.assertEqual([l for l in lignes if l], ["Détails", "État", "Micro"])
+		# Le ping est écrit après le bouton, comme dans le panneau de l'ancien Discord (joueur, 26/12).
+		self.assertEqual([l for l in lignes if l], ["Détails", "7 ms", "État", "Micro"])
 
 	def _lignesDe(self, *enfants):
 		page = pagePhoenix.construirePage(Noeud(Role.WINDOW, "Discord", enfants=list(enfants)))
@@ -2800,6 +2801,58 @@ class PlaceDuFocus(unittest.TestCase):
 		self.assertEqual(self.relectures, [])
 		# Une liste d'une ligne se lit.
 		self.assertEqual(self._texte(self._objet((3,), self.volet)), "Serveur")
+
+
+class Ping(unittest.TestCase):
+	"""NVDA+alt+p lit le ping dans l'infobulle du bouton, sans ouvrir la fenêtre des détails (joueur, 26/12)."""
+
+	def setUp(self):
+		self.module = importlib.import_module("appModules._discordPhoenixVoixEtServeurs")
+		self.dits, self.ouvertures = [], []
+		uia = types.SimpleNamespace(UIA_TextControlTypeId=50020, UIA_WindowControlTypeId=50032,
+			handler=types.SimpleNamespace(clientObject=types.SimpleNamespace(
+				RawViewWalker=self, ElementFromHandle=lambda fenetre: types.SimpleNamespace(CurrentName=""))))
+		self.bouton = types.SimpleNamespace(CurrentName="Détails", GetCurrentPattern=self._ouvrir)
+		for remplace in (
+			unittest.mock.patch.dict(sys.modules, UIAHandler=uia),
+			unittest.mock.patch.object(self.module, "boutonDesDetailsDeLaVoix", lambda marcheur, racine: self.bouton),
+			unittest.mock.patch.object(self.module, "_fenetresUIA", lambda marcheur, racine: []),
+			unittest.mock.patch.object(self.module.ui, "message", self.dits.append),
+			unittest.mock.patch.object(self.module.core, "callLater", lambda *a: None, create=True),
+		):
+			remplace.start()
+			self.addCleanup(remplace.stop)
+		self._infobulle("13\xa0ms")
+
+	def _infobulle(self, texte, classe="mana-tooltip-text", genre=50020):
+		self.suivant = types.SimpleNamespace(CurrentControlType=genre, CurrentName=texte, CurrentClassName=classe)
+
+	def GetNextSiblingElement(self, element):
+		return self.suivant
+
+	def _ouvrir(self, motif):
+		self.ouvertures.append(1)
+		raise OSError("ouverture demandée")
+
+	def _lire(self, **reste):
+		try:
+			self.module.lirePing(1, **reste)
+		except (OSError, AttributeError):
+			self.ouvertures = [1]
+		return self.dits, self.ouvertures
+
+	def test_lu_sans_rien_ouvrir(self):
+		self.assertEqual(self._lire(), (["13 ms"], []))
+
+	def test_deux_appuis_ouvrent_les_details(self):
+		self.assertEqual(self._lire(details=True), ([], [1]))
+
+	def test_sans_infobulle_la_fenetre_comme_avant(self):
+		for texte, classe, genre in (("Connexion", "mana-tooltip-text", 50020), ("13 ms", "", 50020), ("13 ms", "", 50000)):
+			self.dits.clear()
+			self.ouvertures.clear()
+			self._infobulle(texte, classe, genre)
+			self.assertEqual(self._lire(), ([], [1]))
 
 
 class CurseurApresRelecture(unittest.TestCase):

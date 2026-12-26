@@ -1159,8 +1159,7 @@ def _fusionnerBoutonsDoubles(racine):
 	« Détails de la voix Voix connectée » (textes « Voix connectée », « Détails de la voix ») dans le panneau du bas
 	en vocal (joueur, 15/12 : deux boutons). Le second devient ses textes qui ne répètent pas le premier : un
 	bouton, puis « Voix connectée », comme l'état de la connexion dans l'ancien Discord.
-	Une infobulle entre les deux est passée : Phoenix 2.0.102170 y met le ping (« 7 ms »), et les deux boutons
-	étaient de nouveau lus (26/12)."""
+	Phoenix 2.0.102170 met entre les deux une infobulle, le ping (« 7 ms ») : écrit après le bouton."""
 	pile = [racine]
 	while pile:
 		noeud = pile.pop()
@@ -1177,6 +1176,9 @@ def _fusionnerBoutonsDoubles(racine):
 				and courant.enfants and all(_estTexteSimple(e) for e in courant.enfants)
 			):
 				textes = [e for e in courant.enfants if e.nom and e.nom != avant.nom]
+				# Le ping, comme dans le panneau de l'ancien Discord (demande du joueur, 26/12) : une ligne après le bouton.
+				textes[:0] = [Noeud(Role.STATICTEXT, bulle.nom, rid=bulle.rid) for bulle in enfants[precedent + 1:rang]
+					if any(c.isdigit() for c in bulle.nom)]
 				enfants[rang:rang + 1] = textes
 				rang += len(textes)
 				continue
