@@ -2606,6 +2606,25 @@ class Verification(unittest.TestCase):
 			("bouton lu deux fois", "Détails État"), ("texte qui répète le bouton d'avant", ":joie:"),
 			("texte de Discord absent de la page", "Appel entrant"), ("texte de Discord absent de la page", "mardi 10:07")])
 
+	def test_messages_et_regions_perdus(self):
+		def fenetre():
+			message = Noeud(Role.GROUPING, "Auteur , bonjour à toute la compagnie , 10:07", focalisable=True, roleWeb="article", enfants=[
+				Noeud(Role.STATICTEXT, "Auteur 10:07", niveau=3, rid=(3,), enfants=[_texte("Auteur"), _texte("10:07")]),
+				Noeud(Role.GROUPING, "bonjour à toute la compagnie", roleWeb="paragraph", enfants=[_texte("bonjour à toute la compagnie")])])
+			activite = Noeud(Role.GROUPING, "Joue à Jeu", enfants=[_texte("Jeu")])
+			return Noeud(Role.WINDOW, "Discord", rid=(1,), enfants=[Noeud(Role.PANE, "Discord", enfants=[
+				Noeud(Role.GROUPING, "Salon", roleWeb="main", rid=(2,), enfants=[
+					Noeud(Role.LIST, "Messages", enfants=[Noeud(Role.LISTITEM, "", enfants=[message])]), activite])])])
+		self.assertEqual(self.outil.aRegarder(fenetre(), pagePhoenix.construirePage(fenetre())), [])
+		page = pagePhoenix.construirePage(fenetre())
+		page.texte = page.texte.replace("toute la", "**** **").replace("Joue à", "**** *")
+		for fiche in page.fiches:
+			if (fiche.champ or {}).get("landmark"):
+				fiche.champ = None
+		self.assertEqual(self.outil.aRegarder(fenetre(), page), [
+			("mots d'un message absents de la page", "toute la"), ("texte de Discord absent de la page", "Joue à Jeu"),
+			("région de Discord absente de la page", "Salon")])
+
 	def test_titres_perdus_ou_inventes(self):
 		def fenetre():
 			return Noeud(Role.WINDOW, "Fils", rid=(1,), enfants=[

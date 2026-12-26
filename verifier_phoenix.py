@@ -5,8 +5,8 @@ changement des règles de la page. Sans NVDA ; lecture seule, ni touche ni clic 
 Usage :
   python verifier_phoenix.py [ARBRE.json] [--noms]
       La fenêtre ouverte (ou un relevé d'arbre_phoenix.py) : les parties trouvées, puis ce qui est à regarder (bouton
-      lu deux fois, texte qui répète un bouton, message sans heure, texte de Discord absent de la page, titre de Discord
-      qui n'en est pas un dans la page, ou l'inverse).
+      lu deux fois, texte qui répète un bouton, message sans heure, mots d'un message perdus ou lus deux fois, texte de
+      Discord absent de la page, titre ou région de Discord qui n'en est pas dans la page, ou l'inverse).
   python verifier_phoenix.py --garder NOM [ARBRE.json]
       En plus, garde ce relevé comme modèle : l'arbre et la page attendue, chaque mot remplacé par un mot neutre.
   python verifier_phoenix.py --comparer [--accepter]
@@ -18,6 +18,7 @@ Modèles : rapports/modeles, dossier ignoré par Git. Code de sortie : 0 rien à
 """
 
 import bisect
+import collections
 import difflib
 import glob
 import json
@@ -39,6 +40,8 @@ MODELES = os.path.join(page_phoenix.ICI, "rapports", "modeles")
 CLES_SANS_TEXTE = (
 	"type", "classe", "focalisable", "actif", "bascule", "deplie", "choisi", "rid", "niveau", "ariaRole", "aria",
 )
+# Une ligne plus courte peut revenir dans un message (« ok », le nom d'un bouton).
+LIGNE_LONGUE = 12
 
 
 def mots(texte):
@@ -87,25 +90,71 @@ def _messagesSansHeure(page):
 				yield "message sans heure", premiere
 
 
+def _messagesIncomplets(page):
+	"""Phoenix met le texte entier d'un message dans le nom de l'article : la page doit en avoir chaque mot, une fois."""
+	def compter(texte):
+		return collections.Counter(re.findall(r"\w+", texte.lower()))
+	for fiche in page.fiches:
+		if (fiche.champ or {}).get("role") != Role.ARTICLE or not fiche.noeud.brut:
+			continue
+		attendu, lu = pagePhoenix._NomDeMessage(fiche.noeud.brut).texte, page.texte[fiche.debut:fiche.fin]
+		# L'icône d'un salon cité (« Texte ») est dans le nom de l'article, pas dans la page : le lien suffit.
+		icones, pile = [], [fiche.noeud]
+		while pile:
+			noeud = pile.pop()
+			icones.extend(e.nom for e in noeud.enfants if noeud.role == Role.LINK and e.role == Role.GRAPHIC)
+			pile.extend(noeud.enfants)
+		perdus = compter(attendu) - compter(lu) - compter(" ".join(icones))
+		if perdus:
+			yield "mots d'un message absents de la page", " ".join(perdus)
+		lignes = collections.Counter(ligne.strip() for ligne in lu.split("\n") if len(ligne.strip()) > LIGNE_LONGUE)
+		for ligne, fois in lignes.items():
+			if fois > max(1, attendu.count(ligne)):
+				yield "ligne d'un message lue deux fois", ligne
+
+
 def _textesAbsents(racine, page):
+	"""Textes, et phrases entières (« Joue à Jeu » d'un groupe dont l'arbre ne donne que « Jeu »), que la page n'a pas."""
 	dits = mots(page.texte)
 	for fiche in page.fiches:
 		dits |= mots((fiche.champ or {}).get("name"))
-	pile = [racine]
+	pile = [(racine, False)]
 	while pile:
-		noeud = pile.pop()
-		if noeud.classe in pagePhoenix.CLASSES_IGNOREES or noeud.role in pagePhoenix.ROLES_FEUILLE:
-			# Infobulle ; un bouton, un lien, un serveur : son nom dit déjà ce qu'il contient.
+		noeud, dansUneListe = pile.pop()
+		if noeud.classe in pagePhoenix.CLASSES_IGNOREES or noeud.role == Role.TOOLTIP:
+			continue
+		if noeud.role in pagePhoenix.ROLES_FEUILLE and dansUneListe:
+			# Un serveur, un salon, une conversation : son nom dit déjà ce qu'il contient (icône, badges).
 			continue
 		avant = None
 		for enfant in noeud.enfants:
+			if enfant.roleWeb == "paragraph":  # texte d'un message : vérifié mot par mot (_messagesIncomplets)
+				continue
 			dateLongue = (
 				avant is not None and _estTexteSimple(avant) and _estTexteSimple(enfant)
 				and enfant.nom.endswith(avant.nom.split()[-1]))
-			if (_estTexteSimple(enfant) and enfant.classe not in pagePhoenix.CLASSES_IGNOREES and not dateLongue
-					and not mots(enfant.nom) <= dits):
+			if ((_estTexteSimple(enfant) or pagePhoenix._estUnePhrase(enfant)) and not dateLongue
+					and enfant.classe not in pagePhoenix.CLASSES_IGNOREES and not mots(enfant.nom) <= dits
+					and not (avant is None and noeud.role == Role.PANE and _estUnSigle(noeud))):
 				yield "texte de Discord absent de la page", enfant.nom
 			avant = enfant
+		dansUneListe = dansUneListe or noeud.role in (Role.LISTITEM, Role.TREEVIEW)
+		pile.extend((enfant, dansUneListe) for enfant in reversed(noeud.enfants) if enfant.roleWeb != "paragraph")
+
+
+def _estUnSigle(barre):
+	"""Vrai si la barre du haut commence par le sigle d'un serveur sans icône : la page ne le lit pas, exprès."""
+	return len(barre.enfants) > 1 and pagePhoenix._estUnSigle(*barre.enfants[:2])
+
+
+def _regionsPerdues(racine, page):
+	"""Parties que Phoenix marque et où la touche D ne va pas. Pas « region » : la page en tait quelques-unes, exprès."""
+	lues = {fiche.noeud.rid for fiche in page.fiches if (fiche.champ or {}).get("landmark")}
+	pile = [racine]
+	while pile:
+		noeud = pile.pop()
+		if noeud.roleWeb in pagePhoenix.ROLES_REGION - {"region"} and noeud.rid not in lues:
+			yield "région de Discord absente de la page", noeud.nom
 		pile.extend(reversed(noeud.enfants))
 
 
@@ -134,8 +183,8 @@ def _titres(racine, page):
 
 def aRegarder(racine, page):
 	"""[(ce qui semble mal lu, texte)]. racine : l'arbre tel que relevé, pas celui que construirePage a modifié."""
-	return (list(_repetitions(page)) + list(_messagesSansHeure(page)) + list(_textesAbsents(racine, page))
-		+ list(_titres(racine, page)))
+	return (list(_repetitions(page)) + list(_messagesSansHeure(page)) + list(_messagesIncomplets(page))
+		+ list(_textesAbsents(racine, page)) + list(_titres(racine, page)) + list(_regionsPerdues(racine, page)))
 
 
 def parties(racine, page):
