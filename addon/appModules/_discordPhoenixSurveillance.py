@@ -200,10 +200,13 @@ class Surveillance:
 			if self.isAlive and (aEcrire or not self._lectureContinue()) and self._discordRepond():
 				if self._relire("salon"):
 					braille.handler.handleUpdate(self)
-				if aEcrire and not self._focusDansLaZone() and self._zoneAAttendre():
-					self._essaisZone -= 1
-					self._focusAEcrire = True
-					self._programmerApresChangement()
+				if aEcrire and not self._focusDansLaZone():
+					if self._zoneAAttendre():
+						self._essaisZone -= 1
+						self._focusAEcrire = True
+						self._programmerApresChangement()
+					elif not self._toucheDepuisLOuverture():
+						self._lireLeDernierMessage()
 			debut = getattr(self, "_debutChangement", None)
 			if debut is not None:
 				self._debutChangement = None
@@ -216,9 +219,26 @@ class Surveillance:
 		"""Vrai s'il faut réessayer (joueur, 26/12 : le champ arrivait parfois après les deux essais). Pas dans un salon où
 		l'on n'écrit pas, ni après une touche : le joueur lit déjà, le focus ne doit plus lui prendre sa place."""
 		return (
-			getattr(self, "_essaisZone", 0) > 0 and not self._salonSansZone()
-			and getattr(self, "_derniereTouche", 0) <= getattr(self, "_salonOuvertA", 0)
-		)
+			getattr(self, "_essaisZone", 0) > 0 and not self._salonSansZone() and not self._toucheDepuisLOuverture())
+
+	def _toucheDepuisLOuverture(self):
+		return getattr(self, "_derniereTouche", 0) > getattr(self, "_salonOuvertA", 0)
+
+	def _lireLeDernierMessage(self):
+		"""Salon où l'on n'écrit pas (demande du joueur, 26/12) : à défaut de champ, le curseur va sur le dernier message,
+		lu comme après Ctrl+Fin ; les flèches lisent autour. Rien si le joueur est ailleurs que dans Discord, si une
+		lecture continue est en cours ou s'il a choisi lui-même le mode formulaire."""
+		dernier = reperes.dernierMessage(self._page)
+		if dernier is None or api.getFocusObject() not in self or self._lectureContinue():
+			return
+		if self.passThrough:
+			if self.disableAutoPassThrough:
+				return
+			import browseMode
+			self.passThrough = False
+			browseMode.reportPassThrough(self)
+		log.info("discordAppAccess : changement de salon, curseur sur le dernier message")
+		self._allerEtLire(dernier.debut)
 
 	def _relire(self, raison="autre"):
 		# Discord figé : aucune lecture, NVDA attendrait avec lui (audit 1.3.4 : plusieurs appelants ne le

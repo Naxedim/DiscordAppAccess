@@ -10,6 +10,7 @@ import sys
 import tempfile
 import types
 import unittest
+import unittest.mock
 
 ICI = os.path.dirname(os.path.abspath(__file__))
 EXTENSION = os.path.join(ICI, "addon")
@@ -2937,7 +2938,17 @@ class RelectureLegere(unittest.TestCase):
 					Noeud(Role.GROUPING, "Auteur, bonjour", focalisable=True, roleWeb="article", enfants=[
 						Noeud(Role.GROUPING, "", roleWeb="paragraph", enfants=[_texte("bonjour")])])])])] + suite))
 			return False
-		self.mis = []
+		self.mis, self.lus = [], []
+		document._allerEtLire = lambda decalage: self.lus.append(document._page.texte[decalage:].split("\n")[0])
+		document.passThrough = document.disableAutoPassThrough = False
+		self.focus = "message"
+		for cible, nom, faux in (
+			(self.surveillance.api, "getFocusObject", lambda: self.focus),
+			(type(document), "__contains__", lambda document, obj: obj == "message"),
+		):
+			remplacement = unittest.mock.patch.object(cible, nom, faux, create=True)
+			remplacement.start()
+			self.addCleanup(remplacement.stop)
 		document._relire = relire
 		document._page = pagePhoenix.Page()
 		document.rootNVDAObject = types.SimpleNamespace(windowHandle=1)
@@ -2966,6 +2977,20 @@ class RelectureLegere(unittest.TestCase):
 			self.programmes.pop()
 			document._relireSiVivant()
 		self.assertEqual(len(self.relectures), 2)
+		# Demande du joueur : le curseur sur le dernier message, lu, pour lire facilement les derniers.
+		self.assertEqual(self.lus, ["bonjour"])
+
+	def test_dernier_message_pas_lu_hors_de_discord(self):
+		document = self._salonOuvert(None, avis=True)
+		self.focus = "autre fenêtre"
+		document._relireSiVivant()
+		self.assertEqual(self.lus, [])
+
+	def test_dernier_message_mode_formulaire_choisi(self):
+		document = self._salonOuvert(None, avis=True)
+		document.passThrough = document.disableAutoPassThrough = True
+		document._relireSiVivant()
+		self.assertEqual((self.lus, document.passThrough), ([], True))
 
 	def test_touche_pendant_l_attente_du_champ(self):
 		# Le joueur lit déjà les messages : le focus ne lui prend plus sa place.
@@ -2974,7 +2999,7 @@ class RelectureLegere(unittest.TestCase):
 		while self.programmes:
 			self.programmes.pop()
 			document._relireSiVivant()
-		self.assertEqual((len(self.relectures), self.mis), (2, []))
+		self.assertEqual((len(self.relectures), self.mis, self.lus), (2, [], []))
 
 	def test_changement_d_etat_seul_vu(self):
 		# Audit 1.3.4 : micro coupé, même texte, l'afficheur braille gardait l'ancien état.
