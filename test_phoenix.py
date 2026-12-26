@@ -1037,6 +1037,31 @@ class Page(unittest.TestCase):
 			enfants=[Noeud(Role.LISTITEM, "", enfants=[message])])]))
 		self.assertEqual([l.strip() for l in page.texte.split("\n") if l.strip()], ["Auteur 10:07", "@Ami et @Personne"])
 
+	def test_entete_avec_un_tag_de_serveur_garde_son_heure(self):
+		# Relevé du 26/12 : le tag prenait la place de l'heure.
+		entete = Noeud(Role.STATICTEXT, "Auteur 10:07", niveau=3, enfants=[
+			self._mention("Auteur"), _texte("Tag du serveur : XX"), _texte("10:07"), _texte("samedi 26 décembre 2026 10:07")])
+		message = Noeud(Role.GROUPING, "Auteur , bonjour , 10:07", focalisable=True, enfants=[entete, Noeud(
+			Role.GROUPING, "bonjour", roleWeb="paragraph", enfants=[_texte("bonjour")])])
+		page = pagePhoenix.construirePage(Noeud(Role.WINDOW, "Discord", enfants=[Noeud(Role.LIST, "Messages",
+			enfants=[Noeud(Role.LISTITEM, "", enfants=[message])])]))
+		self.assertEqual([l.strip() for l in page.texte.split("\n") if l.strip()],
+			["Auteur Tag du serveur : XX 10:07", "bonjour"])
+
+	def test_messages_non_lus_de_la_boite_de_reception(self):
+		# Articles non focalisables, dans des éléments de liste qui le sont ; l'avatar porte le nom de l'auteur.
+		def message(texte, *avant):
+			return Noeud(Role.LISTITEM, "", focalisable=True, enfants=[Noeud(Role.GROUPING, "Auteur , %s , 10:07" % texte,
+				roleWeb="article", enfants=list(avant) + [
+					Noeud(Role.GROUPING, texte, roleWeb="paragraph", enfants=[_texte(texte)])])])
+		entete = Noeud(Role.STATICTEXT, "Auteur 10:06", niveau=3, enfants=[self._mention("Auteur"), _texte("10:06")])
+		fenetre = Noeud(Role.WINDOW, "Boîte de réception", focalisable=True, enfants=[
+			message("bonjour", Noeud(Role.GRAPHIC, "Auteur"), entete), message("ça va ?")])
+		page = pagePhoenix.construirePage(Noeud(Role.WINDOW, "Discord", enfants=[fenetre]))
+		self.assertEqual([l.strip() for l in page.texte.split("\n") if l.strip()],
+			["Auteur 10:06", "bonjour", "10:07", "ça va ?"])
+		self.assertEqual(len(reperes.fichesDuType(page, "article", "next", None)), 2)
+
 	def test_reaction_apres_le_texte_pas_un_en_tete(self):
 		reaction = Noeud(Role.BUTTON, "joie, 1 réaction", focalisable=True, enfants=[_texte("1")])
 		contenu = Noeud(Role.GROUPING, "bonjour", roleWeb="paragraph", enfants=[_texte("bonjour")])

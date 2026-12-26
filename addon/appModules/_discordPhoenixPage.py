@@ -88,9 +88,14 @@ def champDeConteneur(noeud, profondeur):
 		if noeud.nom:
 			champ["alwaysReportName"] = True
 		return champ
-	if role == Role.GROUPING and noeud.focalisable and noeud.nom and profondeur >= PROFONDEUR_REGION:
+	if (
+		role == Role.GROUPING and noeud.nom and profondeur >= PROFONDEUR_REGION
+		and (noeud.focalisable or noeud.roleWeb == "article")
+	):
 		# Un message : dans l'ancien Discord, un article focalisable au même nom (auteur, texte, heure).
 		# NVDA ne dit pas son nom en lisant (le contenu suit), comme avant.
+		# Dans « Messages non lus » (boîte de réception), c'est l'élément de la liste autour de lui qui est focalisable :
+		# l'heure des messages à la suite y manquait, et la touche des articles n'y allait pas (26/12).
 		return _champ(Role.ARTICLE, states=set(noeud.etats))
 	if role == Role.GROUPING:
 		# Seules les grandes parties de la fenêtre (serveurs, salons, messages, membres) sont annoncées, comme
@@ -780,7 +785,7 @@ def _parcourir(ecrivain, noeud, profondeur=0, enLigne=False, etiquette=None):
 			rang = entete[1]
 			continue
 		enfant, etiquetteEnfant = enfants[rang]
-		if entete is not None and estLigneDeCommande(enfant):
+		if entete is not None and (estLigneDeCommande(enfant) or _estLAvatar(enfant, enfants[entete[0]][0], rang < entete[0])):
 			rang += 1
 			continue
 		niveau = niveauDeTitre(ecrivain, noeud, enfants, rang)
@@ -943,6 +948,12 @@ def estLigneDeCommande(noeud):
 	)
 
 
+def _estLAvatar(noeud, entete, avant):
+	"""L'image d'un auteur juste avant l'en-tête qui dit son nom (boîte de réception, « Personne » deux fois de suite).
+	Dans un salon, elle n'a pas de nom ; l'ancien Discord ne la lisait pas."""
+	return avant and noeud.role == Role.GRAPHIC and bool(noeud.nom) and entete.nom.startswith(noeud.nom)
+
+
 def _enteteDArticle(enfants):
 	"""(début, fin) des enfants d'un message qui forment son en-tête (auteur, heure), ou None.
 
@@ -982,8 +993,8 @@ def _enteteDArticle(enfants):
 
 
 def _ligneDeTitre(ecrivain, noeuds, profondeur, niveauTitre=3, etiquette=None, enteteDeMessage=False):
-	"""Un titre sur une ligne. enteteDeMessage : auteur et heure courte, la date longue (infobulle de l'heure)
-	est sautée, comme dans l'ancien Discord."""
+	"""Un titre sur une ligne. enteteDeMessage : l'auteur, son tag de serveur s'il en a un, l'heure courte ; la date
+	longue (infobulle de l'heure) est sautée, comme dans l'ancien Discord."""
 	ecrivain.finLigne()
 	suite = []
 	if not enteteDeMessage and len(noeuds) == 1 and noeuds[0].role == Role.STATICTEXT:
@@ -1000,7 +1011,7 @@ def _ligneDeTitre(ecrivain, noeuds, profondeur, niveauTitre=3, etiquette=None, e
 	# Un titre est toujours écrit, même s'il répète le texte d'avant (« Voix » après « Voix & Vidéo »).
 	ecrivain.dernierTexte = None
 	ecrivain.pile.append(numero)
-	textes = 0
+	heureDite = False
 	ecrivain.garderEtats = not enteteDeMessage
 	ecrivain.enTeteMessage = enteteDeMessage
 	# Une pile, pas une fonction interne qui s'appelle elle-même : celle-ci se retenait en mémoire, et avec elle la
@@ -1013,9 +1024,9 @@ def _ligneDeTitre(ecrivain, noeuds, profondeur, niveauTitre=3, etiquette=None, e
 		if noeud.classe in CLASSES_IGNOREES:
 			continue
 		if enteteDeMessage and _estTexteSimple(noeud):
-			textes += 1
-			if textes > 1:
+			if heureDite:
 				continue
+			heureDite = _estUneHeure(noeud)
 		if noeud.role in ROLES_BOUTON and niveauTitre == 1 and noeud.nom == noeuds[0].nom:
 			# Titre 1 qui n'est qu'un bouton à son nom, dans le titre ou autour (le pseudo en tête d'une conversation) :
 			# Chrome lit un simple texte (dans la boîte de réception, le titre 2 d'un salon garde son bouton, comme Chrome).
