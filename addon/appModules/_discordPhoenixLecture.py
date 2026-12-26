@@ -184,6 +184,17 @@ def requeteDeSonde():
 	return requete
 
 
+def enfantsUIA(element):
+	"""[(rid, nom, élément)] des enfants d'un élément lu avec la requête de sonde, dans l'ordre."""
+	tableau = element.GetCachedChildren()
+	enfants = []
+	for rang in range(tableau.Length if tableau else 0):
+		enfant = tableau.GetElement(rang)
+		rid = _valeur(enfant, UIA_RUNTIME_ID, tuple)
+		enfants.append((tuple(rid) if rid else None, _valeur(enfant, UIA_NAME, str) or "", enfant))
+	return enfants
+
+
 def signatureUIA(element):
 	"""La signature (reperes.signatureDesEnfants) des enfants d'un élément lu avec la requête de sonde.
 
@@ -242,6 +253,7 @@ class Bilan:
 			return None
 		completes, dureeCompletes = self.compteurs.get("complete", (0, 0.0))
 		sondes, dureeSondes = self.compteurs.get("sonde", (0, 0.0))
+		zones, dureeZones = self.compteurs.get("zone", (0, 0.0))
 		raisons = ", ".join("%s %d" % (raison, nombre) for raison, nombre in sorted(self.raisons.items()))
 		etapes = ", ".join(
 			"%s %d ms" % (etape, self._moyenne(etape) * 1000) for etape in ("uia", "noeuds", "page") if etape in self.compteurs
@@ -252,7 +264,7 @@ class Bilan:
 			for quoi, mot in (("parent", "replacé dans son parent"), ("perdu", "perdu")) if quoi in self.compteurs
 		)
 		self._remettreAZero()
-		if not completes and not sondes:
+		if not completes and not sondes and not zones:
 			# Discord pas au premier plan : rien à dire (le journal du 16/12 avait une ligne vide par minute).
 			return None
 		return (
@@ -261,6 +273,7 @@ class Bilan:
 				duree, completes, dureeCompletes * 1000 / completes if completes else 0,
 				" : " + etapes if etapes else "", raisons or "aucune", sondes, dureeSondes * 1000 / sondes if sondes else 0,
 			)
+			+ (", %d par zone (%.1f ms en moyenne)" % (zones, dureeZones * 1000 / zones) if zones else "")
 			+ (" ; curseur " + curseur if curseur else "")
 		)
 

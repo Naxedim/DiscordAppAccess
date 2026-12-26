@@ -160,6 +160,7 @@ Sources: `addon/appModules/`. Each file has one role; its first lines say what i
   - `_discordPhoenixStructure.py`: what a page is made of (Noeud, Fiche, Page);
   - `_discordPhoenixPage.py`: writing rules, from the tree to the page (pure Python, tested without NVDA);
   - `_discordPhoenixReperes.py`: what is looked up in the page (message list, servers, quick navigation);
+  - `_discordPhoenixZones.py`: the tree split into zones, so that only what changed is read again;
   - `_discordPhoenixSurveillance.py`: when to read again (timer, keys, channel or name changes);
   - `_discordPhoenixDefilement.py`: lists that load while scrolling (older messages, members);
   - `_discordPhoenixActions.py`: Enter, Escape and focus where the new app does not behave like a web page;

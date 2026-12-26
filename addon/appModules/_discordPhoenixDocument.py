@@ -6,6 +6,7 @@ Phoenix n'a pas de document : l'extension en fabrique un. DocumentPhoenix assemb
 - _discordPhoenixPage : la page écrite à partir de l'arbre (pur Python, essayée sans NVDA), faite des
   Noeud, Fiche et Page de _discordPhoenixStructure ;
 - _discordPhoenixReperes : ce qu'on cherche dans la page (liste des messages, serveurs, touches rapides) ;
+- _discordPhoenixZones : l'arbre par zones, pour ne relire que ce qui a changé ;
 - _discordPhoenixSurveillance : quand relire (minuteur, touches, changement de salon ou de nom) ;
 - _discordPhoenixDefilement : listes qui se chargent en défilant (anciens messages, membres) ;
 - _discordPhoenixActions : Entrée, Échap et focus quand Phoenix ne réagit pas comme une page web ;

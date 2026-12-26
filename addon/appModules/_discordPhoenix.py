@@ -187,7 +187,7 @@ class PartiePhoenix(appModuleHandler.AppModule):
 				document = getattr(obj, "treeInterceptor", None)
 				signaler = getattr(document, "changementSignale", None)
 				if signaler is not None:
-					signaler()
+					signaler(obj)
 			except Exception:
 				log.debugWarning("discordAppAccess : changement de nom non transmis à la page", exc_info=True)
 		suite = getattr(super(), "event_nameChange", None)

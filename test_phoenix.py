@@ -8,6 +8,7 @@ import os
 import re
 import sys
 import tempfile
+import time
 import types
 import unittest
 import unittest.mock
@@ -2908,6 +2909,253 @@ class CurseurApresRelecture(unittest.TestCase):
 				self.assertNotIn("curseur", ligne)
 
 
+class FenetreSimulee:
+	"""Une fenêtre de Phoenix qui change, lue comme par UIA : les lectures sont comptées."""
+
+	def __init__(self):
+		self.serveurs = [[n, "Serveur %d" % n] for n in range(6)]
+		self.membres = [[n, "Personne %d" % n] for n in range(5)]
+		# numéro, texte, réaction (pas dans le nom du message)
+		self.messages = [[n, "bonjour %d" % n, None] for n in range(20)]
+		self.avis = self.menu = False
+		self.volets = True
+		self.lectures = []
+
+	def _element(self, noeud):
+		"""Un élément UIA : le même identifiant retrouve le noeud du moment."""
+		return types.SimpleNamespace(rid=noeud.rid, CurrentBoundingRectangle=types.SimpleNamespace(top=0, bottom=0))
+
+	def arbre(self):
+		def n(role, nom, rid, enfants=(), **reste):
+			noeud = Noeud(role, nom, rid=rid, enfants=list(enfants), **reste)
+			noeud.element = self._element(noeud)
+			return noeud
+
+		def message(numero, texte, reaction):
+			corps = [n(Role.STATICTEXT, "Auteur", (31, numero)), n(Role.GROUPING, texte, (32, numero), [
+				n(Role.STATICTEXT, texte, (33, numero, texte))], roleWeb="paragraph")]
+			if reaction:
+				corps.append(n(Role.BUTTON, reaction, (34, numero), focalisable=True))
+			nom = "Auteur , %s , 10:%02d" % (texte, numero % 60)
+			return n(Role.LISTITEM, nom, (3, numero), [
+				n(Role.GROUPING, nom, (30, numero), corps, focalisable=True, roleWeb="article")])
+
+		liste = n(Role.LIST, "Messages", (20,), [message(*m) for m in self.messages])
+		bas = [n(Role.STATUSBAR, "Avis", (23,), [n(Role.STATICTEXT, "Suis ce salon", (24,))])] if self.avis else []
+		zones = [
+			n(Role.GROUPING, "Serveurs", (10,), [n(Role.TREEVIEW, "Serveurs", (11,), [
+				n(Role.TREEVIEWITEM, nom, (12, rang), focalisable=True) for rang, nom in self.serveurs])], roleWeb="navigation"),
+			n(Role.GROUPING, "salon-1", (13,), [
+				n(Role.BUTTON, "Fils", (14,), focalisable=True),
+				n(Role.DOCUMENT, "", (15,), [n(Role.GROUPING, "", (16,), [liste])]),
+				n(Role.EDITABLETEXT, "Écrire", (17,), focalisable=True)] + bas, roleWeb="main"),
+		]
+		if self.volets:
+			zones.append(n(Role.GROUPING, "Membres", (18,), [n(Role.LIST, "Membres", (19,), [
+				n(Role.LISTITEM, nom, (21, rang), focalisable=True) for rang, nom in self.membres])], roleWeb="complementary"))
+		enfants = [n(Role.PANE, "", (2,), zones)]
+		if self.menu:
+			enfants.append(n(Role.WINDOW, "Menu", (40,), [n(Role.MENUITEM, "Répondre", (41,), focalisable=True)]))
+		return n(Role.WINDOW, "Discord", (1,), enfants)
+
+	def _trouver(self, element):
+		"""L'élément tel qu'il est maintenant ; l'arbre n'est refait que si la fenêtre a changé (essai plus court)."""
+		etat = repr((self.serveurs, self.membres, self.messages, self.avis, self.menu, self.volets))
+		if etat != getattr(self, "_etat", None):
+			self._etat, self._parRid, pile = etat, {}, [self.arbre()]
+			while pile:
+				noeud = pile.pop()
+				self._parRid[noeud.rid] = noeud
+				pile.extend(noeud.enfants)
+		if element.rid not in self._parRid:
+			raise OSError("élément disparu")
+		return self._parRid[element.rid]
+
+	def lire(self, element):
+		self.lectures.append(element.rid)
+		# Une copie, comme UIA en rend un nouveau à chaque lecture.
+		return sys.modules["appModules._discordPhoenixZones"].copie(self._trouver(element))
+
+	def enfantsDe(self, element):
+		return [(enfant.rid, enfant.brut, enfant.element) for enfant in self._trouver(element).enfants]
+
+
+class RelectureParZone(unittest.TestCase):
+	"""Seule la zone qui change est relue, et la page est celle d'une lecture complète (idée du joueur, 26/12)."""
+
+	def setUp(self):
+		_documentPhoenix()
+		self.zones = importlib.import_module("appModules._discordPhoenixZones")
+		self.surveillance = importlib.import_module("appModules._discordPhoenixSurveillance")
+		self.fenetre = fenetre = FenetreSimulee()
+		self.surveillance.braille.handler = types.SimpleNamespace(handleUpdate=lambda document: None)
+		document = self.document = self.surveillance.Surveillance()
+		document._page, document._selection, document._requete = pagePhoenix.Page(), (0, 0), "tout"
+		document._mesurerChargement = lambda page: None
+		document._discordRepond = lambda: True
+		document._titreDeFenetre = lambda: "salon-1"
+		document._lireElement = fenetre.lire
+		document._enfantsDe = fenetre.enfantsDe
+		self.completes = []
+
+		def relire(raison="autre"):
+			self.completes.append(raison)
+			document._zones, document._toutSale, document._nomChange = self.zones.Zones(fenetre.arbre()), False, False
+			document._derniereLectureComplete = time.monotonic()
+			return document._refairePage()
+
+		document._relire = relire
+		document._sondeVoitUnChangement = self._sonde
+		relire("première")
+
+	def _sonde(self):
+		"""Ce que la vraie sonde voit : les bouts de la fenêtre et de la liste, les zones du volet."""
+		document, arbre = self.document, self.fenetre.arbre()
+		if reperes.signature(arbre) != document._signatureRacine or [
+				zone.rid for zone in arbre.enfants[0].enfants] != document._zones.ridsDuVolet():
+			document._toutSale = True
+			return True
+		if reperes.signature(reperes.noeudListeDesMessages(arbre)) == document._signatureListe:
+			return False
+		document._zones.zoneDesMessages().marques.add(self.zones.LISTE)
+		return True
+
+	def _nomChange(self, *rid):
+		element = types.SimpleNamespace(GetRuntimeId=lambda: rid, cachedClassName="")
+		self.document.changementSignale(types.SimpleNamespace(UIAElement=element, role=Role.BUTTON))
+
+	def _curseurSur(self, *rid):
+		debut = self.document._page.parRid[rid].debut
+		self.document._selection = (debut, debut)
+
+	def _comme_une_lecture_complete(self):
+		attendue = pagePhoenix.construirePage(self.fenetre.arbre())
+		self.assertEqual(self.document._page.texte, attendue.texte)
+		self.assertEqual([(f.debut, f.fin, f.champ) for f in self.document._page.fiches],
+			[(f.debut, f.fin, f.champ) for f in attendue.fiches])
+
+	def test_message_recu_un_seul_lu(self):
+		self.fenetre.messages.append([20, "nouveau", None])
+		self.assertTrue(self.document._relireSiBesoin())
+		self.assertEqual((self.fenetre.lectures, self.completes), ([(3, 20)], ["première"]))
+		self._comme_une_lecture_complete()
+
+	def test_reaction_signalee_ou_sous_le_curseur(self):
+		self.fenetre.messages[4][2] = "1 réaction"
+		self._curseurSur(3, 9)
+		self._nomChange(33, 4, "bonjour 4")
+		self.document._relireSiBesoin()
+		self.assertEqual(sorted(self.fenetre.lectures), [(3, 4), (3, 9)])
+		self._comme_une_lecture_complete()
+		# Aucun signal : le message du curseur est relu quand même.
+		self.fenetre.messages[9][2] = "2 réactions"
+		self.assertTrue(self.document._relireSiBesoin())
+		self._comme_une_lecture_complete()
+		self.assertEqual(self.completes, ["première"])
+
+	def test_ailleurs_seulement_marque_puis_relu_avant_la_touche(self):
+		self._curseurSur(3, 9)
+		self.fenetre.membres[2][1] = "Personne absente"
+		self._nomChange(21, 2)
+		self.assertFalse(getattr(self.document, "_nomChange", False))
+		self.assertEqual(self.fenetre.lectures, [])
+		self.assertTrue(self.document._relireSiBesoin(self.surveillance.AGE_MAX_COMPLET_AVANT_TOUCHE))
+		self.assertIn((18,), self.fenetre.lectures)
+		self.assertNotIn((10,), self.fenetre.lectures)
+		self._comme_une_lecture_complete()
+
+	def test_titre_de_la_fenetre_et_infobulle_ne_font_rien_relire(self):
+		self._nomChange(1)
+		element = types.SimpleNamespace(GetRuntimeId=lambda: (99,), cachedClassName="mana-tooltip-text")
+		self.document.changementSignale(types.SimpleNamespace(UIAElement=element, role=Role.STATICTEXT))
+		self.assertFalse(getattr(self.document, "_nomChange", False))
+		self.assertFalse(any(zone.marques for zone in self.document._zones.zones))
+
+	def test_menu_ouvert_ou_volet_cache_tout_relu(self):
+		self.fenetre.menu = True
+		self.assertTrue(self.document._relireSiBesoin())
+		self.fenetre.volets = False
+		self.assertTrue(self.document._relireSiBesoin())
+		self.assertEqual(self.completes, ["première", "sonde", "sonde"])
+		self._comme_une_lecture_complete()
+
+	def test_element_disparu_pendant_la_lecture_tout_relu(self):
+		self.document._lireElement = lambda element: (_ for _ in ()).throw(OSError("disparu"))
+		self._curseurSur(12, 3)
+		self.fenetre.serveurs[3][1] = "Serveur 3, non lus"
+		self._nomChange(12, 3)
+		self.assertTrue(self.document._relireSiBesoin())
+		self.assertEqual(self.completes, ["première", "zone"])
+		self.assertFalse(self.document._zonesEnCours)
+		self._comme_une_lecture_complete()
+
+	def test_vieilles_zones_relues_au_calme(self):
+		self.fenetre.membres.append([7, "Personne arrivée"])
+		self.assertFalse(self.document._relireSiBesoin())
+		for zone in self.document._zones.zones:
+			zone.lueA -= self.surveillance.AGE_ZONE + 1
+		self.assertTrue(self.document._relireSiBesoin())
+		self.assertEqual(self.completes, ["première"])
+		self._comme_une_lecture_complete()
+
+	def test_retour_dans_discord_tout_relu(self):
+		for zone in self.document._zones.zones:
+			zone.lueA -= self.surveillance.AGE_ZONE_PERIMEE + 1
+		self.document._relireSiBesoin()
+		self.assertEqual(self.completes, ["première", "retour"])
+
+	def test_arbre_brut_jamais_touche_par_la_page(self):
+		avant = self.zones.copie(self.document._zones.racine)
+		self.document._remonte = True
+		self.document._refairePage()
+		self.assertTrue(self.zones.pareils(avant, self.document._zones.racine))
+
+	def test_mille_changements_au_hasard_comme_une_lecture_complete(self):
+		import random
+		hasard, fenetre, document = random.Random(26), self.fenetre, self.document
+		numero = 100
+		for tour in range(1000):
+			geste = hasard.randrange(9)
+			if geste == 0:
+				numero += 1
+				fenetre.messages.append([numero, "message %d" % numero, None])
+			elif geste == 1:
+				fenetre.messages[:0] = [[numero + rang, "ancien %d" % rang, None] for rang in range(1, hasard.randrange(2, 30))]
+				numero += 30
+				# Comme Phoenix : des anciens chargés en haut, les récents retirés en bas.
+				del fenetre.messages[60:]
+			elif geste == 2 and len(fenetre.messages) > 25:
+				del fenetre.messages[:hasard.randrange(1, 20)]
+			elif geste == 3:
+				# Modifié ou retiré au milieu : Phoenix signale le changement de nom ; un retrait change le nombre.
+				choisi = hasard.choice(fenetre.messages)
+				choisi[1] = "modifié %d" % tour
+				self._nomChange(3, choisi[0])
+			elif geste == 4 and len(fenetre.messages) > 5:
+				del fenetre.messages[hasard.randrange(len(fenetre.messages))]
+			elif geste == 5:
+				choisi = hasard.choice(fenetre.messages)
+				choisi[2] = hasard.choice([None, "%d réactions" % tour])
+				self._nomChange(30, choisi[0])
+			elif geste == 6:
+				rang = hasard.randrange(5)
+				fenetre.membres[rang][1] = "Personne %d, statut %d" % (rang, tour)
+				self._nomChange(21, rang)
+			elif geste == 7:
+				rang = hasard.randrange(6)
+				fenetre.serveurs[rang][1] = "Serveur %d, %d non lus" % (rang, tour)
+				self._nomChange(12, rang)
+			else:
+				fenetre.menu = not fenetre.menu
+			document._selection = (hasard.randrange(len(document._page.texte)),) * 2
+			document._relireSiBesoin(hasard.choice(
+				[self.surveillance.AGE_MAX_COMPLET, self.surveillance.AGE_MAX_COMPLET_AVANT_TOUCHE]))
+			with self.subTest(tour=tour, geste=geste):
+				self._comme_une_lecture_complete()
+		# Les seules lectures complètes : le menu ouvert ou fermé.
+		self.assertEqual(set(self.completes), {"première", "sonde"})
+
+
 class RelectureLegere(unittest.TestCase):
 	"""Sonde légère : tout l'arbre n'est relu que si la fenêtre ou la liste des messages a changé (joueur, 16/12)."""
 
@@ -3114,7 +3362,7 @@ class RelectureLegere(unittest.TestCase):
 		"""Nom du focus où seuls les nombres changent (durée de l'appel, toutes les 15 s) : ni lu ni relu."""
 		signaux, suites = [], []
 		focus = types.SimpleNamespace(name="Durée de l'appel 0 minute, 15 secondes",
-			treeInterceptor=types.SimpleNamespace(changementSignale=lambda: signaux.append(1)))
+			treeInterceptor=types.SimpleNamespace(changementSignale=lambda obj: signaux.append(1)))
 		anciens = (phoenix.estPhoenix, phoenix.api.getFocusObject)
 		phoenix.estPhoenix = lambda obj: True
 		phoenix.api.getFocusObject = lambda: focus

@@ -1,8 +1,9 @@
 # -*- coding: utf-8 -*-
 """Discord App Access, nouvelle application Discord (Phoenix) : la page suit la fenêtre.
 
-Surveillance (classe mêlée au document) : lecture complète de l'arbre, sonde légère, relecture après un
-changement de salon ou de nom, minuteur. La lecture UIA elle-même est dans _discordPhoenixLecture.
+Surveillance (classe mêlée au document) : lecture complète de l'arbre, sonde légère, relecture par zone, relecture après
+un changement de salon ou de nom, minuteur. La lecture UIA elle-même est dans _discordPhoenixLecture, les zones de l'arbre
+dans _discordPhoenixZones.
 """
 
 import time
@@ -23,7 +24,9 @@ except ImportError:  # pragma: no cover
 from ._discordCommun import avertir, repond
 from . import _discordPhoenixPage as pagePhoenix
 from . import _discordPhoenixReperes as reperes
-from ._discordPhoenixLecture import Bilan, noeudDe, noterSiLente, requeteDeCache, requeteDeSonde, signatureUIA
+from ._discordPhoenixLecture import (
+	Bilan, enfantsUIA, noeudDe, noterSiLente, requeteDeCache, requeteDeSonde, ridDe, signatureUIA)
+from ._discordPhoenixZones import LISTE, RESTE, Zones, copie
 
 addonHandler.initTranslation()
 
@@ -34,14 +37,21 @@ DELAI_HORS_DISCORD = 5000
 DELAI_RETOUR = 50
 # Relecture légère (demande du joueur, 16/12 : « plus fiable et beaucoup plus optimisé ») : Phoenix ne signale
 # aucun ajout ni retrait d'élément (écoute UIA de 60 s pendant l'activité : aucun StructureChanged), seulement des
-# changements de nom. Toutes les DELAI_RELECTURE ms, une sonde ne lit que les enfants de la fenêtre et de la liste
-# des messages ; tout l'arbre n'est relu que si elle voit un changement, après un changement de nom (au bout de
-# DELAI_APRES_NOM ms), ou si la lecture complète a plus de AGE_MAX_COMPLET s (AGE_MAX_COMPLET_AVANT_TOUCHE avant
-# une touche lue par NVDA) : le reste de la fenêtre (non lus, statuts) change sans que la sonde le voie.
-# Journal du 16/12 : une relecture complète coûtait 230 ms et ce filet en faisait 9 sur 10 (environ 30 par
-# minute) ; la sonde et les changements de nom voient déjà les messages : filet espacé.
-AGE_MAX_COMPLET = 10.0
-AGE_MAX_COMPLET_AVANT_TOUCHE = 5.0
+# changements de nom. Toutes les DELAI_RELECTURE ms, une sonde ne lit que les enfants de la fenêtre, de son grand volet et
+# de la liste des messages.
+# Relecture par zone (idée du joueur, 26/12 : seule compte la zone où l'on est) : un changement ne fait relire que la zone
+# où il a lieu, tout de suite si le curseur y est, sinon avant la prochaine touche ou au prochain réveil. Le reste change
+# parfois sans que rien ne le dise : la zone du curseur est relue au bout de AGE_ZONE_DU_CURSEUR s avant une touche, les
+# autres au bout de AGE_ZONE s, les plus vieilles d'abord, BUDGET_DES_ZONES s de lecture par réveil. Tout l'arbre n'est
+# relu qu'au changement de salon, quand la fenêtre change de forme (menu, fenêtre interne, volet), en cas de doute, et au
+# bout de AGE_MAX_COMPLET s. Avant : 50 relectures complètes par minute en changeant souvent de salon, dont plus de la
+# moitié pour un nom changé n'importe où.
+AGE_ZONE_DU_CURSEUR = 1.0
+AGE_ZONE = 10.0
+AGE_ZONE_PERIMEE = 25.0
+BUDGET_DES_ZONES = 0.015
+AGE_MAX_COMPLET = 60.0
+AGE_MAX_COMPLET_AVANT_TOUCHE = 30.0
 DELAI_APRES_NOM = 150
 # Pas de relecture juste après une touche : NVDA reste vif.
 CALME_APRES_TOUCHE = 0.25
@@ -259,49 +269,165 @@ class Surveillance:
 	# Relecture légère : sonde, puis relecture complète seulement si besoin.
 
 	def _relireSiBesoin(self, ageMax=AGE_MAX_COMPLET):
-		"""Relit tout si un nom a changé, si la lecture complète est trop vieille ou si la sonde voit un
-		changement. Vrai si la page a changé."""
+		"""Relit ce qui a pu changer : les zones marquées ou vieilles, ou tout si la lecture complète est trop vieille ou si
+		la fenêtre a changé de forme. Vrai si la page a changé."""
 		if not self._discordRepond():
 			return False
-		if getattr(self, "_nomChange", False):
-			return self._relire("nom")
 		if time.monotonic() - getattr(self, "_derniereLectureComplete", 0) > ageMax:
 			return self._relire("filet")
-		if self._sondeVoitUnChangement():
+		if self._toutSale or getattr(self, "_nomChange", False) and self._zones is None:
+			return self._relire("nom")
+		if self._sondeVoitUnChangement() and (self._toutSale or self._zones is None):
 			return self._relire("sonde")
-		return False
+		return self._relireZones(avantTouche=ageMax == AGE_MAX_COMPLET_AVANT_TOUCHE)
+
+	# Relecture par zone.
+
+	_zones = None
+	_toutSale = False
+	# Vrai pendant une relecture par zone : un appel UIA peut laisser passer un minuteur, qui toucherait à l'arbre.
+	_zonesEnCours = False
+
+	def _zoneDuCurseur(self):
+		"""(zone, place) sous le curseur : place est l'identifiant du message, dans la liste des messages."""
+		for rid, _place in self._ancre():
+			zone, place = self._zones.zoneDe(rid)
+			if zone is not None:
+				return zone, place
+		return None, None
+
+	def _relireZones(self, avantTouche=False, seulementMarquees=False):
+		"""Relit les zones marquées, puis celles qui sont trop vieilles. Vrai si la page a changé."""
+		zones = self._zones
+		if zones is None or self._zonesEnCours:
+			return False
+		debut = time.monotonic()
+		self._nomChange = False
+		ici, message = self._zoneDuCurseur()
+		if not seulementMarquees:
+			if debut - min((zone.lueA for zone in zones.zones), default=debut) > AGE_ZONE_PERIMEE:
+				# Retour dans Discord après un moment : une lecture complète vaut mieux que quinze petites.
+				return self._relire("retour")
+			if ici is not None:
+				if message not in (None, RESTE, LISTE):
+					# Une réaction ajoutée n'est pas dans le nom du message : celui du curseur est toujours relu.
+					ici.marques.add(message)
+				if avantTouche and not ici.chemin and debut - ici.lueA > AGE_ZONE_DU_CURSEUR:
+					ici.marques.add(RESTE)
+		faites, change = 0, False
+		self._zonesEnCours = True
+		try:
+			for zone in sorted(zones.zones, key=lambda zone: (not zone.marques, zone.lueA)):
+				if not zone.marques:
+					if seulementMarquees or avantTouche or debut - zone.lueA < AGE_ZONE:
+						continue
+					if time.monotonic() - debut > BUDGET_DES_ZONES:
+						break
+					zone.marques.update((RESTE, LISTE))
+				change = zones.relire(zone, self._lireElement, self._enfantsDe) or change
+				faites += 1
+		except Exception:
+			# Élément parti pendant la lecture, autre forme : la lecture complète s'en charge.
+			log.debugWarning("discordAppAccess : zone non relue, page relue en entier", exc_info=True)
+			return self._relire("zone")
+		finally:
+			self._zonesEnCours = False
+		if not faites:
+			return False
+		self._derniereLecture = time.monotonic()
+		self._compter("zone", self._derniereLecture - debut)
+		noterSiLente("zone", self._derniereLecture - debut)
+		return self._refairePage() if change else False
+
+	def _lireElement(self, element):
+		if self._requete is None:
+			self._requete = requeteDeCache()
+		return noeudDe(element.BuildUpdatedCache(self._requete))
+
+	def _enfantsDe(self, element):
+		if getattr(self, "_requeteSonde", None) is None:
+			self._requeteSonde = requeteDeSonde()
+		return enfantsUIA(element.BuildUpdatedCache(self._requeteSonde))
+
+	def _marquer(self, obj):
+		"""Marque ce que cet élément, dont le nom a changé, fait relire. Vrai s'il faut le relire bientôt."""
+		zones = self._zones
+		if obj is None or zones is None:
+			self._toutSale = True
+			return True
+		rid = ridDe(obj)
+		if rid is not None and rid == zones.racine.rid:
+			# Le titre de la fenêtre : _salonChange le compare déjà.
+			return False
+		zone, place = zones.zoneDe(rid)
+		ici, _message = self._zoneDuCurseur()
+		if zone is None:
+			if getattr(obj, "role", None) in pagePhoenix.ROLES_IGNORES or self._estUneInfobulle(obj):
+				return False
+			# Élément apparu depuis la dernière lecture, on ne sait pas où : la zone du curseur, et les messages.
+			zone, place = ici, LISTE
+			messages = zones.zoneDesMessages()
+			if messages is not None:
+				messages.marques.add(LISTE)
+			if zone is None:
+				return False
+		if not zone.chemin:
+			zone.marques.add(RESTE)
+		else:
+			zone.marques.add(place)
+		return zone is ici
+
+	@staticmethod
+	def _estUneInfobulle(obj):
+		try:
+			return obj.UIAElement.cachedClassName in pagePhoenix.CLASSES_IGNOREES
+		except Exception:
+			return False
 
 	def _sondeVoitUnChangement(self):
-		"""Les enfants de la fenêtre (fenêtres internes, menus) et de la liste des messages, comparés à la
-		dernière lecture complète. En cas de doute (liste disparue, erreur UIA) : vrai."""
+		"""Les enfants de la fenêtre (fenêtres internes, menus), de son grand volet et de la liste des messages, comparés à
+		la dernière lecture. En cas de doute (liste disparue, erreur UIA) : vrai, et _toutSale dit de tout relire ; pour la
+		liste des messages seule, elle est marquée."""
 		debut = time.monotonic()
 		try:
 			if getattr(self, "_requeteSonde", None) is None:
 				self._requeteSonde = requeteDeSonde()
 			racine = self.rootNVDAObject.UIAElement.BuildUpdatedCache(self._requeteSonde)
 			if signatureUIA(racine) != getattr(self, "_signatureRacine", None):
+				self._toutSale = True
 				return True
+			zones = self._zones
+			if zones is not None and zones.volet is not None and zones.volet.element is not None:
+				if [rid for rid, _nom, _element in self._enfantsDe(zones.volet.element)] != zones.ridsDuVolet():
+					self._toutSale = True
+					return True
 			liste = getattr(self, "_liste", None)
 			if liste is None:
 				self._echecsSonde = 0
 				return False
 			change = signatureUIA(liste.BuildUpdatedCache(self._requeteSonde)) != getattr(self, "_signatureListe", None)
 			self._echecsSonde = 0
+			if change and zones is not None and zones.zoneDesMessages() is not None:
+				zones.zoneDesMessages().marques.add(LISTE)
 			return change
 		except Exception:
 			# Audit 1.3.4 : une sonde qui échoue à chaque tic faisait une relecture complète toutes les 500 ms.
 			# Après ECHECS_SONDE_MAX échecs de suite, on s'en remet au filet (AGE_MAX_COMPLET).
 			self._echecsSonde = getattr(self, "_echecsSonde", 0) + 1
 			log.debugWarning("discordAppAccess : sonde impossible (%d de suite)" % self._echecsSonde, exc_info=True)
-			return self._echecsSonde <= ECHECS_SONDE_MAX
+			self._toutSale = self._echecsSonde <= ECHECS_SONDE_MAX
+			return self._toutSale
 		finally:
 			self._derniereLecture = time.monotonic()
 			self._compter("sonde", self._derniereLecture - debut)
 			noterSiLente("sonde", self._derniereLecture - debut)
 
-	def changementSignale(self):
-		"""Phoenix signale qu'un nom a changé (message modifié, réaction, non lus) : relecture complète bientôt,
-		une seule pour une rafale de changements."""
+	def changementSignale(self, obj=None):
+		"""Phoenix signale que le nom de cet élément a changé (message modifié, réaction, non lus). Dans la zone du curseur :
+		relue bientôt, une fois pour une rafale. Ailleurs : seulement marquée, relue avant la prochaine touche ou au
+		prochain réveil."""
+		if not self._marquer(obj):
+			return
 		self._nomChange = True
 		if getattr(self, "_minuteurNom", None) is not None:
 			return
@@ -320,7 +446,7 @@ class Surveillance:
 				api.getFocusObject() in self and calme and not isScriptWaiting() and not self._lectureContinue()
 				and self._discordRepond()
 			):
-				if self._relire("nom"):
+				if self._relire("nom") if self._toutSale else self._relireZones(seulementMarquees=True):
 					braille.handler.handleUpdate(self)
 			# Sinon le drapeau reste : la prochaine vérification (minuteur ou touche) relira.
 		except Exception:
@@ -333,9 +459,6 @@ class Surveillance:
 
 	def _relireSansMesure(self):
 		self._titre = self._titreDeFenetre()
-		debut, fin = self._selection
-		ancre = self._ancre(debut)
-		ancreFin = self._ancre(fin) if fin != debut else None
 		if self._requete is None:
 			self._requete = requeteDeCache()
 		# Durée de chaque étape au bilan : Phoenix (UIA), conversion en noeuds (appels COM), page (pur Python).
@@ -346,11 +469,21 @@ class Surveillance:
 			# Aussi quand Discord répond par une erreur après une longue attente.
 			t1 = time.monotonic()
 			noterSiLente("complète", t1 - t0)
-		self._racine = noeudDe(element)
-		t2 = time.monotonic()
+		zones = Zones(noeudDe(element))
 		self._compter("uia", t1 - t0)
-		self._compter("noeuds", t2 - t1)
-		# Ce que la sonde comparera, pris avant que la page ne touche à l'arbre (boutons fusionnés, bouton ajouté).
+		self._compter("noeuds", time.monotonic() - t1)
+		self._zones, self._toutSale = zones, False
+		return self._refairePage()
+
+	def _refairePage(self):
+		"""La page, d'après l'arbre brut tel qu'il est maintenant. Vrai si son texte a changé."""
+		t3 = time.monotonic()
+		debut, fin = self._selection
+		ancre = self._ancre(debut)
+		ancreFin = self._ancre(fin) if fin != debut else None
+		# Une copie : la page touche à l'arbre (boutons fusionnés, bouton ajouté), les zones le gardent tel que Phoenix le
+		# donne. La sonde compare des signatures prises avant.
+		self._racine = copie(self._zones.racine)
 		self._signatureRacine = reperes.signature(self._racine)
 		liste = reperes.noeudListeDesMessages(self._racine)
 		self._liste = liste.element if liste is not None else None
@@ -364,7 +497,6 @@ class Surveillance:
 			# Translators: button added after the messages, when the user has scrolled up; it goes back to the
 			# most recent messages (the new Discord app has no such button).
 			reperes.ajouterBoutonRecents(self._racine, _("Go to recent messages"))
-		t3 = time.monotonic()
 		page = pagePhoenix.construirePage(self._racine)
 		self._compter("page", time.monotonic() - t3)
 		change = page.texte != self._page.texte
