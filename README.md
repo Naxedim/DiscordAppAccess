@@ -104,7 +104,7 @@ unchanged. No other application and no other add-on is affected.
 | Key | Action |
 | --- | --- |
 | NVDA+alt+n | Switch between the add-on's way (browse mode) and Discord's own way, in both apps |
-| NVDA+alt+r | Write a report about the current element (to report a bug), in both apps |
+| NVDA+alt+r | Write an anonymous report about the current element (to report a bug), in both apps |
 | NVDA+alt+m | Older app: return to the last menu option |
 | Ctrl+Shift+M, Ctrl+Shift+D | New app: Discord's own keys (microphone, sound); NVDA says what changed |
 | Applications, Shift+F10 | New app: menu of the element you are on; on a misspelled word, the corrections |
@@ -115,8 +115,17 @@ unchanged. No other application and no other add-on is affected.
 
 A manual update check can be assigned a key in NVDA's Input gestures, category Discord.
 
-Reports are written to `%APPDATA%\nvda\discordAppAccess-reports`. Names and texts in them are masked
-(letters become x, digits 0): they hold no names of people, servers or channels.
+### What a report contains
+
+Reports (NVDA+alt+r) are written to `%APPDATA%\nvda\discordAppAccess-reports` and are anonymous. Before the file is
+saved, everything that comes from Discord (names of people, servers and channels, messages, links, identifiers) is
+masked: each word becomes a number (`m1`, `m2`...), each figure becomes `0`, each emoji or symbol `*`, and the middle
+of a long text is left out. Neither the words nor their length can be recovered from it. What stays is what helps to
+fix a problem: the type and state of each element, and the same number for the same word. The focus trace
+(`trace.txt`, same folder) is masked in the same way.
+
+NVDA's own log is not part of the add-on and is not masked: at its debug and input/output levels, NVDA writes
+everything it says, names and messages included. Read it before you share it.
 
 ## Installation
 

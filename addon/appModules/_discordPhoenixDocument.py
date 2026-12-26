@@ -14,6 +14,7 @@ Ici : ce qui lie ces pièces à NVDA (vie du document, touches, objets NVDA de l
 Les touches de toutes les pièces sont dans __gestures, ici : NVDA ne lit qu'une table par classe.
 """
 
+import bisect
 import builtins
 import time
 
@@ -142,9 +143,11 @@ class DocumentPhoenix(Surveillance, Defilement, Survol, Actions, browseMode.Brow
 		"""La page lue par NVDA et l'arbre de Phoenix d'où elle vient, relus à l'instant."""
 		from ._discordCommun import masquer
 		self._relire()
-		# Textes de Discord masqués : rien de personnel dans un rapport (demande du joueur, 16/12).
+		# Textes de Discord masqués : rien de personnel dans un rapport (demande du joueur, 16/12). La place du curseur
+		# est donnée par la ligne : le masquage change la longueur des textes.
 		return "\n".join([
-			"Page du mode navigation (curseur au caractère %d) :" % self._selection[0],
+			"Page du mode navigation (curseur à la ligne %d) :" % bisect.bisect_right(
+				self._page.debutsDeLigne, self._selection[0]),
 			reperes.decrirePage(self._page, True, masquer),
 			"",
 			"Arbre de Phoenix vu par NVDA :",

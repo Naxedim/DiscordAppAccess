@@ -5,6 +5,7 @@ import builtins
 import enum
 import importlib.util
 import os
+import re
 import sys
 import tempfile
 import types
@@ -105,7 +106,9 @@ class Essais(unittest.TestCase):
 		menu = Faux(Role.MENU, "Actions", [premier, Faux(Role.MENUITEM, "Mentionner")])
 		texte = ancien.texteDuRapport(premier, [menu])
 		# Tout le menu est là, textes masqués : rien de personnel dans un rapport (demande du joueur, 16/12).
-		self.assertIn("rôle=MENUITEM ; nom='xxxxxxxxxx'", texte)
+		numeros = re.findall(r"rôle=MENUITEM ; nom='(m\d+)'", texte)
+		# L'élément en cours, puis les deux options du menu : on y retrouve l'élément en cours par son numéro.
+		self.assertEqual((len(numeros), numeros[0] == numeros[1], numeros[1] == numeros[2]), (3, True, False))
 		self.assertNotIn("Mentionner", texte)
 
 	def test_erreur_au_journal_une_fois_par_minute(self):
@@ -123,14 +126,45 @@ class Essais(unittest.TestCase):
 		self.assertEqual(vus, ["warning", "debug", "debug"])
 
 	def test_rapport_sans_rien_de_personnel(self):
-		masquer = sys.modules["appModules._discordCommun"].masquer
-		self.assertEqual(masquer("Léa a écrit : « bonjour 🙂 » à 12:05"), "xxx x xxxxx : « xxxxxxx * » x 00:00")
+		commun = sys.modules["appModules._discordCommun"]
+		masquer = commun.masquer
+		commun._numeros.clear()
 		self.assertIsNone(masquer(None))
-		ia2 = sys.modules["appModules._discordCommun"].masquerIA2({"tag": "div", "id": "message-content-1234",
+		self.assertEqual(masquer("Auteur , bonjour 🙂 , 12:05"), "m1 , m2 * , 0:0")
+		# Le même mot garde son numéro, avec ou sans signe autour : une répétition se voit.
+		self.assertEqual(masquer("@Auteur: (bonjour)\nle 26/12/2026"), "m1: m2\nm3 0/0/0")
+		self.assertEqual(masquer(" serveur-secret "), " m4 ")
+		self.assertEqual([masquer(t) for t in ("", " ", "\ufffc", "...", "1 234 €", "+33612345678")],
+			["", " ", "\ufffc", "*", "0 0 *", "0"])
+		ia2 = commun.masquerIA2({"tag": "div", "id": "message-content-1234", "setsize": "136",
 			"src": "https://cdn.discordapp.com/avatars/42/a.png"})
-		self.assertEqual(ia2["tag"], "div")
-		self.assertNotIn("1234", ia2["id"])
-		self.assertNotIn("discordapp", ia2["src"])
+		self.assertEqual((ia2["tag"], ia2["setsize"]), ("div", "0"))
+		for cle in ("id", "src"):
+			self.assertRegex(ia2[cle], r"^m\d+$")
+
+	def test_masquage_sans_longueur_ni_signe(self):
+		# Demande du joueur (26/12) : « anonymise complètement ». La longueur des mots, la ponctuation ou les émojis d'un
+		# pseudo ne doivent pas le trahir : seul le numéro distingue deux noms.
+		masquer = sys.modules["appModules._discordCommun"].masquer
+		formes = {re.sub(r"\d+", "N", masquer(nom)) for nom in (
+			"Bo", "PersonneAuNomTresLong", "xX_Per.sonne-42_Xx", "~*[Personne]*~", "🦊Personne🦊", "Пример", "名前")}
+		self.assertEqual(formes, {"mN"})
+		# Ni celle d'un message : au-delà de six mots ou de quatre lignes, le milieu disparaît.
+		messages = {re.sub(r"\d+", "N", masquer(" ".join(["mot"] * n))) for n in (7, 30, 2000)}
+		self.assertEqual(messages, {"mN mN mN … mN mN mN"})
+		self.assertEqual(masquer("\n".join("abcdefgh")).count("\n"), masquer("\n".join("abcdefghijkl")).count("\n"))
+
+	def test_trace_annonce_la_seance(self):
+		commun = sys.modules["appModules._discordCommun"]
+		commun._seanceNotee = False
+		chemin = os.path.join(commun.dossierRapports(), "trace.txt")
+		if os.path.exists(chemin):
+			os.remove(chemin)
+		commun.tracer("focus BUTTON 'm1'")
+		commun.tracer("focus BUTTON 'm2'")
+		with open(chemin, encoding="utf-8") as f:
+			lignes = f.read().splitlines()
+		self.assertEqual((len(lignes), "nouvelle séance" in lignes[0]), (3, True))
 
 	def test_menu_force_le_mode_formulaire(self):
 		document = types.SimpleNamespace(passThrough=False)

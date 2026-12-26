@@ -12,7 +12,7 @@ Usage :
       Refait la page de chaque modèle avec les règles actuelles et montre les lignes qui changent. --accepter : ces
       changements sont voulus, les pages attendues sont remplacées.
 
-Les textes sont masqués (lettres -> x) ; --noms les montre : ce sont des noms de personnes, ne rien en committer.
+Les textes sont masqués (chaque mot -> un numéro) ; --noms les montre : ce sont des noms de personnes, ne rien en committer.
 Modèles : rapports/modeles, dossier ignoré par Git. Code de sortie : 0 rien à signaler, 1 sinon.
 """
 

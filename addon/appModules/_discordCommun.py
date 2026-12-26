@@ -2,6 +2,7 @@
 """Discord App Access : ce qui sert aux deux applications Discord (trace, dossier des rapports)."""
 
 import os
+import re
 import time
 
 import globalVars
@@ -15,30 +16,57 @@ TRACE_MAX = 200000
 CLASSE_FENETRE_PHOENIX = "Zed::Window"
 
 
-# Signes gardés tels quels dans un texte masqué : ils disent la forme du texte, rien de personnel.
 PONCTUATION = "!\"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~«»’‘“”…–—·•"
-# Attributs IA2 de l'ancien Discord sans rien de personnel (les autres sont masqués : id, src, href...).
+# Seuls signes gardés dans un texte masqué, isolés ou en fin de mot : Discord assemble ses noms avec les deux premiers
+# (« Auteur , message , 12:05 »), NVDA écrit le dernier à la place d'un objet sans texte.
+SIGNES_GARDES = (",", ":", "\ufffc")
+# Mots montrés au début et à la fin d'une ligne, lignes au début et à la fin d'un texte ; entre les deux, « … ».
+MOTS_AU_BORD = 3
+LIGNES_AU_BORD = 2
+# Mot -> numéro, tant que NVDA tourne : le même mot a le même numéro dans la trace et dans tous les rapports.
+_numeros = {}
+# Attributs IA2 de l'ancien Discord sans rien de personnel (les autres sont masqués : id, src, href, et setsize ou
+# posinset, qui disent combien d'amis ou de membres).
 IA2_SURS = {"tag", "display", "xml-roles", "class", "haspopup", "text-model", "explicit-name", "formatting",
-	"text-input-type", "level", "setsize", "posinset", "live", "relevant", "atomic", "busy"}
+	"text-input-type", "level", "live", "relevant", "atomic", "busy"}
+
+
+def _bords(liste, nombre, montrer):
+	"""montrer(x) pour le début et la fin de la liste, « … » à la place du milieu : sa longueur ne se devine pas."""
+	if len(liste) <= 2 * nombre:
+		return [montrer(x) for x in liste]
+	return [montrer(x) for x in liste[:nombre]] + ["…"] + [montrer(x) for x in liste[-nombre:]]
+
+
+def _masquerMot(mot):
+	if mot in SIGNES_GARDES:
+		return mot
+	coeur = mot.strip(PONCTUATION)
+	fin = mot[-1] if mot[-1] in SIGNES_GARDES else ""
+	if any(c.isalpha() for c in coeur):
+		return "m%d%s" % (_numeros.setdefault(coeur, len(_numeros) + 1), fin)
+	if any(c.isdigit() for c in coeur):
+		# Une heure ou une date reste reconnaissable (0:0, 0/0/0), sans sa valeur.
+		return (re.sub(r"\d+", "0", coeur) if re.fullmatch(r"\d+([:./]\d+)*", coeur) else "0") + fin
+	return "*"
+
+
+def _masquerLigne(ligne):
+	propre = " ".join(_bords(ligne.split(), MOTS_AU_BORD, _masquerMot))
+	# L'espace au bord reste : deux textes collés l'un à l'autre sont une faute à voir.
+	return " " * ligne[:1].isspace() + propre + " " * (bool(propre) and ligne[-1:].isspace())
 
 
 def masquer(texte):
-	"""Un texte venu de Discord sans rien de personnel, pour les rapports et la trace (demande du joueur, 16/12) :
-	lettres -> x, chiffres -> 0, émojis et autres signes -> *. Espaces et ponctuation restent : la forme du texte
-	(longueurs, virgules, heures) suffit pour comprendre une page mal lue. None reste None."""
+	"""Un texte venu de Discord sans rien de personnel, pour les rapports et la trace (demandes du joueur, 16 et 26/12).
+
+	Mot -> m et un numéro, nombre -> 0, émoji ou signe -> *. Le premier masquage (lettres -> x) gardait la longueur des
+	mots et la ponctuation : mesuré le 26/12 sur une vraie page, la moitié des textes avaient une forme à eux seuls, donc
+	un pseudo ou un message se reconnaissait. Ce qui sert à comprendre une page mal lue reste : un même mot lu deux fois
+	a le même numéro, et l'on voit les virgules, les heures, les retours à la ligne. None reste None."""
 	if texte is None:
 		return None
-	sortie = []
-	for c in str(texte):
-		if c.isalpha():
-			sortie.append("x")
-		elif c.isdigit():
-			sortie.append("0")
-		elif c.isspace() or c in PONCTUATION:
-			sortie.append(c)
-		else:
-			sortie.append("*")
-	return "".join(sortie)
+	return "\n".join(_bords(str(texte).split("\n"), LIGNES_AU_BORD, _masquerLigne))
 
 
 def masquerIA2(attributs):
@@ -157,12 +185,21 @@ def dossierRapports():
 	return dossier
 
 
+_seanceNotee = False
+
+
 def tracer(texte):
 	"""Note ce qui arrive au focus, pour comprendre un blocage après coup."""
+	global _seanceNotee
 	try:
 		chemin = os.path.join(dossierRapports(), "trace.txt")
 		grand = os.path.isfile(chemin) and os.path.getsize(chemin) > TRACE_MAX
+		heure = time.strftime("%d %H:%M:%S")
 		with open(chemin, "w" if grand else "a", encoding="utf-8") as f:
-			f.write("%s %s\n" % (time.strftime("%d %H:%M:%S"), texte))
+			if not _seanceNotee:
+				# Un numéro ne désigne le même mot que jusqu'à la séance suivante.
+				f.write("%s nouvelle séance de NVDA, numéros des mots remis à 1\n" % heure)
+				_seanceNotee = True
+			f.write("%s %s\n" % (heure, texte))
 	except Exception:
 		log.debug("discordAppAccess : trace impossible", exc_info=True)

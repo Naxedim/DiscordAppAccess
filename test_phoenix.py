@@ -5,6 +5,7 @@ import builtins
 import enum
 import importlib.util
 import os
+import re
 import sys
 import tempfile
 import types
@@ -452,15 +453,37 @@ class Page(unittest.TestCase):
 			self.assertEqual(self.page.ligneDe(fin - 1), (debut, fin))
 
 	def test_rapport_sans_rien_de_personnel(self):
-		# Demande du joueur (16/12) : la page et l'arbre du rapport NVDA+alt+r gardent la forme, pas les textes.
-		masque = lambda texte: "".join("x" if c.isalpha() else c for c in texte)
-		page = reperes.decrirePage(self.page, True, masque)
-		arbre = "\n".join(reperes.decrireArbre(pagePhoenix.Noeud(Role.WINDOW, "Discord", enfants=[
-			pagePhoenix.Noeud(Role.BUTTON, "Auteur", classe="Zed::Button")]), masque=masque))
-		for texte in ("Auteur", "bonjour", "Salon", "Serveur", "Discord"):
-			self.assertNotIn(texte, page + arbre)
-		self.assertIn("[heading 3]", page)
-		self.assertIn("classe=Zed::Button", arbre)
+		"""Le rapport NVDA+alt+r entier, tel qu'il est écrit (joueur, 16 et 26/12) : aucun mot venu de Discord."""
+		module, _envois = _documentPhoenix()
+		rapport = sys.modules["appModules._discordPhoenixRapport"]
+		racine = _fenetre()
+		mots, pile = set(), [racine]
+		while pile:
+			noeud = pile.pop()
+			mots.update(re.findall(r"\w{3,}", "%s %s" % (noeud.brut or "", noeud.valeur or "")))
+			pile.extend(noeud.enfants)
+		document = module.DocumentPhoenix.__new__(module.DocumentPhoenix)
+		document._relire = lambda: None
+		document._racine, document._page = racine, self.page
+		document._selection = (self.page.texte.index("bonjour"),) * 2
+		focus = Objet(Role.BUTTON, "xX_Personne.Une-42_Xx 🦊")
+		focus.description, focus.value, focus.UIAAutomationId = "Joue à Partie secrète", "personne@exemple.fr", "user-123456789012"
+		focus.UIAClassName, focus.children = "Zed::Button", [Objet(Role.STATICTEXT, "Serveur caché\nsalon-1")]
+		mots.update(re.findall(r"\w{3,}", "xX_Personne.Une-42_Xx Joue Partie secrète personne@exemple.fr user-123456789012 "
+			"Serveur caché salon-1 salon-2"))
+		ancien, rapport.documentPhoenixDuFocus = rapport.documentPhoenixDuFocus, lambda: document
+		try:
+			texte = phoenix.texteDuRapport(focus, [Objet(Role.WINDOW, "#salon-2 | Serveur caché - Discord")])
+		finally:
+			rapport.documentPhoenixDuFocus = ancien
+		self.assertGreater(len(mots), 20)
+		self.assertEqual([mot for mot in mots if re.search(r"\b%s\b" % re.escape(mot), texte)], [])
+		# Chaque nom ne contient que ce que le masquage écrit (la classe vient du programme).
+		for nom in re.findall(r"'([^']*)'", re.sub("classe='.*?'", "", texte)) + re.findall(r"« (.*?) »", texte):
+			self.assertRegex(nom, r"^(m\d+[,:]?|0([:./]0)*[,:]?|[*…,: ]|\\n)*$")
+		# Ce qui sert à comprendre le problème reste.
+		for attendu in ("classe='Zed::Button'", "[heading 3]", "(curseur à la ligne 4)", "Arbre de Phoenix vu par NVDA :"):
+			self.assertIn(attendu, texte)
 
 	def test_texte_sur_plusieurs_lignes(self):
 		# Audit 1.3.4 : un « \n » dans un texte n'était pas compté, NVDA lisait deux lignes comme une.
