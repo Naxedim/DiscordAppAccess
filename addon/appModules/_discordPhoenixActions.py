@@ -34,6 +34,8 @@ ESSAIS_FENETRE = 6
 # Focus donné par Phoenix à un serveur jusqu'à ce délai (s) après une touche lue par NVDA : ignoré.
 DUREE_FOCUS_PARASITE = 1.5
 DUREE_SANS_FORMULAIRE = 1.5
+# Un menu de Phoenix et ses options.
+ROLES_DE_MENU = {Role.POPUPMENU, Role.MENUITEM, Role.CHECKMENUITEM, Role.RADIOMENUITEM}
 
 
 def elementAValider(obj, profondeur=4):
@@ -168,6 +170,22 @@ def dansUneFenetre(obj, niveaux=12):
 	return False
 
 
+def dansUnMenu(obj, niveaux=4):
+	"""Vrai si obj est un menu de Phoenix (touche Applications, bouton qui s'ouvre), une de ses options, ou un élément
+	d'une option (curseur du volume d'une personne, boutons radio des notifications)."""
+	courant = obj
+	for _ in range(niveaux):
+		if courant is None:
+			return False
+		try:
+			if courant.role in ROLES_DE_MENU:
+				return True
+			courant = courant.parent
+		except Exception:
+			return False
+	return False
+
+
 def replierOuDeplier(obj):
 	"""Catégorie de salons : Entrée en mode navigation la replie ou la déplie, comme dans l'ancien Discord.
 	doAction échoue et le clic de souris de NVDA ne fait rien (joueur, 15/12) ; le motif UIA ExpandCollapse de
@@ -265,6 +283,10 @@ class Actions:
 		# dedans ; en mode navigation il est souvent resté ailleurs (liste des serveurs), Échap ne fermait rien
 		# (joueur, 15/12). Le focus va d'abord dans la boîte, puis Échap part. En mode formulaire : comme NVDA.
 		# Commentaires, pas docstring : NVDA la montrerait dans l'aide de saisie (audit 1.3.4).
+		if self.passThrough and dansUnMenu(api.getFocusObject()):
+			# Menu ouvert : Échap le ferme tout de suite, comme NVDA le fait pour les menus d'une page web.
+			gesture.send()
+			return
 		if self.passThrough and not getattr(self, "disableAutoPassThrough", False):
 			return self.script_disablePassThrough(gesture)
 		if self.passThrough and self._dansLaZoneDEcriture():
@@ -296,6 +318,11 @@ class Actions:
 		except Exception:
 			log.debugWarning("discordAppAccess : focus impossible avant Échap", exc_info=True)
 		core.callLater(DELAI_ENTREE, self._envoyerQuandLeFocusEstPret, gesture.send, cible, 0, True)
+
+	# En mode formulaire, NVDA ne donne une touche à la page que si son script porte cette marque (comme son propre
+	# script_disablePassThrough). Sans elle, Échap partait toujours à Discord : seul NVDA+espace ramenait au mode
+	# navigation, depuis la zone de message comme depuis un serveur (essai du 26/12).
+	script_echap.ignoreTreeInterceptorPassThrough = True
 
 	def _dansLaZoneDEcriture(self):
 		try:

@@ -1601,6 +1601,35 @@ class EntreeSurUnServeur(unittest.TestCase):
 			page.ficheAFocaliserPourEchap, page.dansUneBoite = anciens
 			self.document.disableAutoPassThrough = False
 
+	def test_echap_ramene_au_mode_navigation_sauf_dans_un_menu(self):
+		# Essai du 26/12 : en mode formulaire, NVDA ne lance un script de la page que s'il porte cette marque ; sans
+		# elle, Échap partait toujours à Discord.
+		self.assertTrue(self.document.script_echap.ignoreTreeInterceptorPassThrough)
+		faits = []
+		geste = types.SimpleNamespace(send=lambda: faits.append("échap"))
+		self.document.script_disablePassThrough = lambda g: faits.append("navigation")
+		self.document.passThrough = True
+		menu = types.SimpleNamespace(role=Role.POPUPMENU, parent=None)
+		option = types.SimpleNamespace(role=Role.MENUITEM, parent=menu)
+		cas = [
+			(menu, "échap"), (option, "échap"),
+			(types.SimpleNamespace(role=Role.SLIDER, parent=option), "échap"),
+			(types.SimpleNamespace(role=Role.RADIOBUTTON, parent=menu), "échap"),
+			(self.serveur, "navigation"),
+			(types.SimpleNamespace(role=Role.EDITABLETEXT, parent=None), "navigation"),
+		]
+		api = sys.modules["api"]
+		ancien = api.getFocusObject
+		try:
+			for objet, attendu in cas:
+				faits.clear()
+				api.getFocusObject = lambda objet=objet: objet
+				self.document.script_echap(geste)
+				self.assertEqual(faits, [attendu], objet.role)
+		finally:
+			api.getFocusObject = ancien
+			self.document.passThrough = False
+
 	def test_focus_parasite_sur_un_serveur(self):
 		serveur = Noeud(Role.TREEVIEWITEM, "Serveur", focalisable=True)
 		membres = Noeud(Role.LIST, "Membres", enfants=[Noeud(Role.LISTITEM, "Personne", focalisable=True)])
