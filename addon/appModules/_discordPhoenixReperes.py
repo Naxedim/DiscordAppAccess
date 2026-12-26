@@ -58,6 +58,14 @@ def _role(*roles):
 TYPES_RAPIDES = {
 	"heading": _role(Role.HEADING),
 	"link": _role(Role.LINK),
+	# Phoenix ne dit pas quels liens ont été suivis.
+	"unvisitedLink": _role(Role.LINK),
+	"tab": _role(Role.TAB),
+	"slider": _role(Role.SLIDER),
+	"progressBar": _role(Role.PROGRESSBAR),
+	"toggleButton": _role(Role.TOGGLEBUTTON),
+	"menuItem": _role(Role.MENUITEM, Role.CHECKMENUITEM, Role.RADIOMENUITEM),
+	"grouping": _role(Role.GROUPING),
 	"button": _role(Role.BUTTON, Role.TOGGLEBUTTON, Role.SPLITBUTTON),
 	"edit": _role(Role.EDITABLETEXT),
 	"comboBox": _role(Role.COMBOBOX),
@@ -379,10 +387,12 @@ def bordDeListe(page, decalage):
 
 
 def fichesDuType(page, type_, direction, decalage):
-	"""Les fiches d'un type, dans l'ordre où le mode navigation les parcourt depuis decalage (None : le début)."""
+	"""Les fiches d'un type, dans l'ordre où le mode navigation les parcourt depuis decalage (None : le début).
+	Un type que Phoenix n'a jamais (tableau, cadre, citation...) : aucune, et NVDA dit « pas de tableau suivant » comme
+	sur une page web ; NotImplementedError lui faisait dire « Non supporté dans ce document » (touche T, 26/12)."""
 	test = TYPES_RAPIDES.get(type_)
 	if test is None:
-		raise NotImplementedError(type_)
+		return []
 	if direction == "up":
 		return page.fichesContenant(decalage or 0, test)
 	choisies = [f for f in page.fiches if f.fin > f.debut and test(f)]

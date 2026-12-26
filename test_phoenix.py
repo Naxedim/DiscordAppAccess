@@ -562,8 +562,11 @@ class Page(unittest.TestCase):
 		self.assertEqual([f.champ["name"] for f in regions], ["Serveurs", "Salon"])
 		boutons = reperes.fichesDuType(self.page, "button", "previous", len(self.page.texte))
 		self.assertEqual(self.page.texte[boutons[0].debut:boutons[0].fin], "Caméra non disponible")
-		with self.assertRaises(NotImplementedError):
-			reperes.fichesDuType(self.page, "table", "next", None)
+		for type_ in ("table", "visitedLink", "blockQuote"):
+			for direction in ("next", "previous", "up"):
+				self.assertEqual(reperes.fichesDuType(self.page, type_, direction, 3), [])
+		self.assertEqual(reperes.fichesDuType(self.page, "unvisitedLink", "next", None),
+			reperes.fichesDuType(self.page, "link", "next", None))
 
 	def test_conteneur_autour_du_curseur(self):
 		# Audit 1.3.4 : virgule et Maj+virgule ne connaissaient que les régions.
