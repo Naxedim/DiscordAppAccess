@@ -5,7 +5,8 @@ changement des règles de la page. Sans NVDA ; lecture seule, ni touche ni clic 
 Usage :
   python verifier_phoenix.py [ARBRE.json] [--noms]
       La fenêtre ouverte (ou un relevé d'arbre_phoenix.py) : les parties trouvées, puis ce qui est à regarder (bouton
-      lu deux fois, texte qui répète un bouton, message sans heure, texte de Discord absent de la page).
+      lu deux fois, texte qui répète un bouton, message sans heure, texte de Discord absent de la page, titre de Discord
+      qui n'en est pas un dans la page, ou l'inverse).
   python verifier_phoenix.py --garder NOM [ARBRE.json]
       En plus, garde ce relevé comme modèle : l'arbre et la page attendue, chaque mot remplacé par un mot neutre.
   python verifier_phoenix.py --comparer [--accepter]
@@ -49,24 +50,27 @@ def _estTexteSimple(noeud):
 
 
 def lignesDe(page):
-	"""[texte, boutons (nom, noeud)] de chaque ligne de la page, dans l'ordre."""
+	"""[texte, boutons (nom, noeud), vrai si c'est un titre] de chaque ligne de la page, dans l'ordre."""
 	debuts = sorted(set(page.debutsDeLigne))
-	lignes = [[page.texte[debut:page.ligneDe(debut)[1]].strip(), []] for debut in debuts]
+	lignes = [[page.texte[debut:page.ligneDe(debut)[1]].strip(), [], False] for debut in debuts]
 	for fiche in page.fiches:
-		if fiche.champ is not None and fiche.champ.get("role") in pagePhoenix.ROLES_BOUTON:
-			lignes[bisect.bisect_right(debuts, fiche.debut) - 1][1].append(
-				(page.texte[fiche.debut:fiche.fin].strip(), fiche.noeud))
+		role = (fiche.champ or {}).get("role")
+		ligne = lignes[bisect.bisect_right(debuts, fiche.debut) - 1]
+		if role in pagePhoenix.ROLES_BOUTON:
+			ligne[1].append((page.texte[fiche.debut:fiche.fin].strip(), fiche.noeud))
+		elif role == Role.HEADING:
+			ligne[2] = True
 	return lignes
 
 
 def _repetitions(page):
 	bouton = None
-	for texte, boutons in lignesDe(page):
+	for texte, boutons, titre in lignesDe(page):
 		# Un bouton double contient des textes ; « Plus » (d'un message) puis « Plus d'options » (la zone pour écrire)
 		# sont deux boutons.
 		if bouton and boutons and boutons[0][1].enfants and boutons[0][0] != bouton and boutons[0][0].startswith(bouton):
 			yield "bouton lu deux fois", boutons[0][0]
-		elif bouton and not boutons and mots(texte) and mots(texte) <= mots(bouton):
+		elif bouton and not boutons and not titre and mots(texte) and mots(texte) <= mots(bouton):
 			yield "texte qui répète le bouton d'avant", texte
 			continue
 		bouton = boutons[-1][0] if boutons else None
@@ -105,9 +109,33 @@ def _textesAbsents(racine, page):
 		pile.extend(reversed(noeud.enfants))
 
 
+def _titres(racine, page):
+	"""Titres que Phoenix marque et que la page n'a pas, puis titres que la page est seule à voir."""
+	lus = {fiche.noeud.rid: fiche for fiche in page.fiches if (fiche.champ or {}).get("role") == Role.HEADING}
+	if not pagePhoenix._aDesTitres(racine):
+		return
+	pile = [(racine, None)]
+	while pile:
+		noeud, parent = pile.pop()
+		niveau = pagePhoenix.niveauDonne(noeud, parent)
+		# La fiche d'un titre est celle du titre, ou de son premier morceau.
+		trouves = [rid for rid in [noeud.rid] + [e.rid for e in noeud.enfants] if rid in lus]
+		if niveau and not trouves:
+			yield "titre de Discord absent de la page", noeud.nom
+		if niveau or (parent is not None and parent.role == Role.WINDOW and noeud.nom == parent.nom):
+			for rid in trouves:
+				del lus[rid]
+		if noeud.role not in pagePhoenix.ROLES_FEUILLE:
+			pile.extend((enfant, noeud) for enfant in reversed(noeud.enfants))
+	for fiche in lus.values():
+		if fiche.noeud.role not in pagePhoenix.ROLES_BOUTON:  # section de la Soundboard : un bouton
+			yield "titre que Discord ne marque pas", page.texte[fiche.debut:fiche.fin].strip()
+
+
 def aRegarder(racine, page):
 	"""[(ce qui semble mal lu, texte)]. racine : l'arbre tel que relevé, pas celui que construirePage a modifié."""
-	return list(_repetitions(page)) + list(_messagesSansHeure(page)) + list(_textesAbsents(racine, page))
+	return (list(_repetitions(page)) + list(_messagesSansHeure(page)) + list(_textesAbsents(racine, page))
+		+ list(_titres(racine, page)))
 
 
 def parties(racine, page):

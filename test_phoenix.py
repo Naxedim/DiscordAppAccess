@@ -1163,7 +1163,7 @@ class Fenetres(unittest.TestCase):
 			Noeud(Role.GROUPING, "Salons privés", enfants=[
 				Noeud(Role.LIST, "Messages privés", focalisable=True, enfants=[
 					Noeud(Role.LISTITEM, "", enfants=[Noeud(Role.LINK, "Amis", focalisable=True)]),
-					Noeud(Role.STATICTEXT, "Messages privés Plus Créer un MP", enfants=[
+					Noeud(Role.STATICTEXT, "Messages privés Plus Créer un MP", niveau=2, enfants=[
 						_texte("Messages privés"), Noeud(Role.BUTTON, "Plus", focalisable=True),
 						Noeud(Role.BUTTON, "Créer un MP", focalisable=True)]),
 				]),
@@ -1172,12 +1172,14 @@ class Fenetres(unittest.TestCase):
 				_texte("Message privé"),
 				Noeud(Role.STATICTEXT, "Personne", niveau=1, enfants=[Noeud(Role.BUTTON, "Personne", focalisable=True)]),
 			]),
-			Noeud(Role.GROUPING, "Personne (salon)", enfants=[_texte("Discussion de Personne"), Noeud(Role.DOCUMENT, "")]),
+			Noeud(Role.GROUPING, "Personne (salon)", enfants=[
+				Noeud(Role.STATICTEXT, "Discussion de Personne", niveau=2), Noeud(Role.DOCUMENT, "")]),
 		])])
 		lignes = page_phoenix.montrer(pagePhoenix.construirePage(fenetre)).split("\n")
 		self.assertTrue(any(l.endswith("[heading 2] Messages privés") for l in lignes), lignes)
 		self.assertIn("[button] Plus", lignes)
 		self.assertIn("[heading 1] Personne", lignes)
+		self.assertTrue(any(l.endswith("[heading 2] Discussion de Personne") for l in lignes), lignes)
 
 	def test_niveau_donne_par_phoenix(self):
 		# Dans NVDA, Phoenix marque ses titres (niveau UIA) : un texte qu'aucune règle ne prend garde ce niveau.
@@ -1187,6 +1189,59 @@ class Fenetres(unittest.TestCase):
 		])])
 		lignes = page_phoenix.montrer(pagePhoenix.construirePage(fenetre)).split("\n")
 		self.assertIn("[heading 2] Activité en cours", lignes)
+
+	def _lignes(self, *enfants):
+		volet = Noeud(Role.PANE, "Discord", focalisable=True, enfants=list(enfants))
+		return page_phoenix.montrer(pagePhoenix.construirePage(Noeud(Role.WINDOW, "Discord", enfants=[volet]))).split("\n")
+
+	def test_conversation_privee_titre_dans_le_bouton(self):
+		# Phoenix 2.0.102170 : le titre 1 est dans le bouton de la personne. La page n'avait aucun titre 1, et l'en-tête
+		# (le nom, les dix boutons, la recherche) était une seule ligne.
+		def bouton(nom, *enfants):
+			return Noeud(Role.BUTTON, nom, focalisable=True, enfants=list(enfants))
+		lignes = self._lignes(Noeud(Role.GROUPING, "En-tête du salon", enfants=[
+			_texte("Message privé"), bouton("Personne", Noeud(Role.STATICTEXT, "Personne", niveau=1)),
+			bouton("Démarrer un appel vocal"), bouton("Messages épinglés")]))
+		self.assertEqual(lignes[1:4], ["[heading 1] Personne", "[button] Démarrer un appel vocal", "[button] Messages épinglés"])
+
+	def test_page_amis_banniere_pas_un_titre(self):
+		lignes = self._lignes(Noeud(Role.GROUPING, "Amis", enfants=[
+			Noeud(Role.STATICTEXT, "Amis", niveau=1), Noeud(Role.BUTTON, "Tous", focalisable=True),
+			_texte("Tu cherches une personne bloquée ?"), Noeud(Role.STATICTEXT, "En ligne — 2", niveau=2)]))
+		self.assertTrue(lignes[0].endswith("[heading 1] Amis"), lignes)
+		self.assertIn("Tu cherches une personne bloquée ?", lignes)
+		self.assertIn("[heading 2] En ligne — 2", lignes)
+
+	def test_serveur_bouton_categorie_titre(self):
+		# Le nom du serveur est un bouton qui dit plus que son titre : bouton. Une catégorie de salons : titre 3.
+		def bouton(nom, titre, niveau):
+			return Noeud(Role.BUTTON, nom, focalisable=True, enfants=[Noeud(Role.STATICTEXT, titre, niveau=niveau)])
+		lignes = self._lignes(Noeud(Role.GROUPING, "Serveur (serveur)", enfants=[
+			bouton("Serveur, actions du serveur", "Serveur", 2),
+			Noeud(Role.LIST, "Salons", enfants=[Noeud(Role.LISTITEM, "", enfants=[bouton("Textuels (catégorie)", "Textuels", 3)])])]))
+		self.assertTrue(lignes[0].endswith("[button] Serveur, actions du serveur"), lignes)
+		self.assertTrue(lignes[1].endswith("[heading 3] [button] Textuels (catégorie)"), lignes)
+
+	def test_titre_d_une_fenetre_toujours_de_niveau_1(self):
+		fenetre = Noeud(Role.WINDOW, "Fils", focalisable=True, enfants=[
+			Noeud(Role.STATICTEXT, "Fils", niveau=2, enfants=[_texte("Fils")]),
+			Noeud(Role.GROUPING, "Aucun fil", enfants=[_texte("Aucun fil"), Noeud(Role.BUTTON, "Créer un fil", focalisable=True)])])
+		lignes = page_phoenix.montrer(pagePhoenix.construirePage(Noeud(Role.WINDOW, "Discord", enfants=[fenetre]))).split("\n")
+		self.assertEqual(lignes[0], "[dialog « Fils »] [heading 1] Fils")
+		# Un texte au nom de son groupe n'est pas un titre si Phoenix ne le dit pas.
+		self.assertNotIn("heading", lignes[1])
+
+	def test_message_de_la_boite_garde_son_niveau(self):
+		# Boîte de réception : le salon en titre 2, ses messages en titres 3 (niveaux de Phoenix).
+		message = Noeud(Role.GROUPING, "Personne , salut , 10:07", focalisable=True, enfants=[
+			Noeud(Role.STATICTEXT, "Personne 10:07", niveau=3, enfants=[
+				Noeud(Role.BUTTON, "Personne", focalisable=True), _texte("10:07")]), _texte("salut")])
+		fenetre = Noeud(Role.WINDOW, "Boîte de réception", focalisable=True, enfants=[
+			_texte("Boîte de réception"), Noeud(Role.STATICTEXT, "salon-2", niveau=2, enfants=[
+				Noeud(Role.BUTTON, "salon-2", focalisable=True)]), message])
+		lignes = page_phoenix.montrer(pagePhoenix.construirePage(Noeud(Role.WINDOW, "Discord", enfants=[fenetre]))).split("\n")
+		self.assertIn("[heading 2] [button] salon-2", lignes)
+		self.assertIn("[article] [heading 3] Personne 10:07", lignes)
 
 	def test_profil_comme_chrome(self):
 		# Chrome : rôles = simples éléments de liste, parties nommées = groupes (pas de régions).
@@ -2235,6 +2290,21 @@ class Verification(unittest.TestCase):
 		self.assertEqual(self.outil.aRegarder(racine, page), [
 			("bouton lu deux fois", "Détails État"), ("texte qui répète le bouton d'avant", ":joie:"),
 			("texte de Discord absent de la page", "Appel entrant"), ("texte de Discord absent de la page", "mardi 10:07")])
+
+	def test_titres_perdus_ou_inventes(self):
+		def fenetre():
+			return Noeud(Role.WINDOW, "Fils", rid=(1,), enfants=[
+				Noeud(Role.STATICTEXT, "Fils", rid=(2,)), Noeud(Role.STATICTEXT, "Salon", niveau=2, rid=(3,)),
+				Noeud(Role.STATICTEXT, "Bannière", rid=(4,))])
+		page = pagePhoenix.construirePage(fenetre())
+		self.assertEqual(self.outil.aRegarder(fenetre(), page), [])
+		for fiche in page.fiches:
+			if fiche.noeud.rid == (3,):
+				fiche.champ = None
+			elif fiche.noeud.rid == (4,):
+				fiche.champ = {"role": Role.HEADING, "level": 1}
+		self.assertEqual(self.outil.aRegarder(fenetre(), page), [
+			("titre de Discord absent de la page", "Salon"), ("titre que Discord ne marque pas", "Bannière")])
 
 	def test_modele_sans_aucun_nom_et_de_meme_forme(self):
 		import contextlib

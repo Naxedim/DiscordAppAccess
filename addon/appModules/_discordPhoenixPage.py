@@ -188,11 +188,15 @@ def classerRegions(enfants, dansDialogue=False):
 		partie.enTeteDuSalon = avecDocument and rang == principal - 1
 
 
-def _enLigne(noeud):
+def _enLigne(noeud, dansUnMessage=False):
 	"""Vrai si les enfants tiennent sur une ligne : texte d'un message avec émojis, en-tête auteur et heure."""
 	if noeud.role == Role.STATICTEXT:
 		return True
 	if noeud.role != Role.GROUPING or noeud.focalisable or len(noeud.enfants) > ENFANTS_EN_LIGNE_MAX:
+		return False
+	if not dansUnMessage and any(niveauDonne(e) for e in noeud.enfants):
+		# En-tête d'une conversation privée : le titre 1 et les dix boutons étaient une seule ligne, où Entrée n'ouvrait
+		# que le premier (26/12).
 		return False
 	# Éléments d'une arborescence (MP non lus en haut de la liste des serveurs) : un par ligne, comme l'ancien
 	# Discord, sinon Entrée sur la ligne n'ouvre que le premier.
@@ -281,7 +285,7 @@ def _feuilles(noeud):
 def _resteDejaPris(noeud):
 	"""Vrai si un groupe sur une ligne dans ce noeud écrit déjà la suite de son nom (ancienne forme de Phoenix)."""
 	for enfant in noeud.enfants:
-		if enfant.role == Role.GROUPING and _enLigne(enfant) and resteDuNom(enfant):
+		if enfant.role == Role.GROUPING and _enLigne(enfant, True) and resteDuNom(enfant):
 			return True
 		if _resteDejaPris(enfant):
 			return True
@@ -381,6 +385,8 @@ class _Ecrivain:
 		self.dialogue = None
 		# Dans un message (article), à toute profondeur : aucune règle de titre de la page n'y vaut.
 		self.message = False
+		# Phoenix marque lui-même les titres de cette page : ils font foi (construirePage).
+		self.titresDonnes = False
 		# Dans le titre d'une section qui se replie (Soundboard), « réduit » reste dit.
 		self.garderEtats = False
 		self.enTeteMessage = False
@@ -561,7 +567,7 @@ def _parcourir(ecrivain, noeud, profondeur=0, enLigne=False, etiquette=None):
 	if not noeud.enfants:
 		_texte(ecrivain, noeud, profondeur, enLigne)
 		return
-	if enLigne or _enLigne(noeud):
+	if enLigne or _enLigne(noeud, ecrivain.message):
 		if not enLigne:
 			ecrivain.finLigne()
 		numero = ecrivain.ouvrir(noeud, None, profondeur)
@@ -639,7 +645,7 @@ def _parcourir(ecrivain, noeud, profondeur=0, enLigne=False, etiquette=None):
 		if entete is not None and rang == entete[0]:
 			_ligneDeTitre(
 				ecrivain, [e for e, _ in enfants[entete[0]:entete[1]]], profondeur + 1,
-				2 if ecrivain.dialogue is not None else 3, enteteDeMessage=True,
+				enfants[entete[0]][0].niveau or (2 if ecrivain.dialogue is not None else 3), enteteDeMessage=True,
 			)
 			rang = entete[1]
 			continue
@@ -647,18 +653,7 @@ def _parcourir(ecrivain, noeud, profondeur=0, enLigne=False, etiquette=None):
 		if entete is not None and estLigneDeCommande(enfant):
 			rang += 1
 			continue
-		niveau = niveauDeTitre(ecrivain.region, noeud, enfants, rang, ecrivain.dialogue)
-		if ecrivain.message:
-			# Message modifié : Phoenix met son texte dans un groupe du même nom avec « (modifié) », que la règle
-			# « texte au début d'une partie du même nom » prenait pour un titre 2. L'ancien Discord n'en fait pas
-			# de titre (joueur, 16/12, Phoenix 2.0.101652). Restent les titres marqués par Phoenix (Markdown).
-			niveau = None
-		if niveau is None and enfant.niveau and enfant.role == Role.STATICTEXT:
-			niveau = enfant.niveau  # titre marqué par Phoenix lui-même, qu'aucune règle ne prend
-		if niveau is None and enfant.role == Role.STATICTEXT and enfant.nom and enfant.classe == CLASSE_TITRE:
-			# Titres des paramètres du serveur (« Membres récents », « Rôles », « Webhooks ») : Phoenix ne les
-			# marque que par leur classe ; l'ancien Discord en fait des titres (comparaison du 15/12).
-			niveau = 2
+		niveau = niveauDeTitre(ecrivain, noeud, enfants, rang)
 		if niveau is not None:
 			_ligneDeTitre(ecrivain, [enfant], profondeur + 1, niveau, etiquetteEnfant)
 		else:
@@ -691,13 +686,45 @@ def estTitreImbrique(noeud):
 	)
 
 
-def niveauDeTitre(region, parent, enfants, rang, dialogue=None):
-	"""Le niveau de titre de l'enfant, comme dans la page de l'ancien Discord, ou None.
+def niveauDonne(noeud, parent=None):
+	"""Le niveau de titre que Phoenix donne lui-même, ou None : à un texte, ou au texte d'un bouton du même nom (la
+	personne, en haut d'une conversation privée) ou d'un élément de liste (catégorie de salons). Un autre bouton qui dit
+	plus que son titre (« Serveur, actions du serveur ») reste un simple bouton, comme dans l'ancien Discord."""
+	if noeud.role == Role.STATICTEXT and noeud.nom:
+		return noeud.niveau
+	if noeud.role in ROLES_BOUTON and noeud.nom:
+		dansUneListe = parent is not None and parent.role == Role.LISTITEM
+		return next((e.niveau for e in noeud.enfants if e.niveau and (dansUneListe or e.nom == noeud.nom)), None)
+	return None
 
+
+def niveauDeTitre(ecrivain, parent, enfants, rang):
+	"""Le niveau de titre de l'enfant de ce rang, ou None. Dans l'ordre :
+	- dans une fenêtre, le texte qui porte son nom (« Boîte de réception », « Fils ») : niveau 1 ;
+	- le niveau que Phoenix donne lui-même (niveauDonne) ;
+	- dans un message, rien d'autre : modifié, son texte est dans un groupe du même nom avec « (modifié) », que la règle
+	  « au début d'une partie du même nom » prenait pour un titre 2 (joueur, 16/12) ;
+	- un bouton qui contient un texte qui contient un seul texte du même nom (section de la Soundboard) : niveau 3 ;
+	- si Phoenix ne marque aucun titre dans toute la page, la forme de l'arbre (_titreDApresLaForme)."""
+	enfant = enfants[rang][0]
+	if parent.role == Role.WINDOW and enfant.nom == parent.nom and (_estTexteSimple(enfant) or estTitreImbrique(enfant)):
+		return 1
+	donne = niveauDonne(enfant, parent)
+	if donne or ecrivain.message:
+		return donne
+	if enfant.role in ROLES_BOUTON and len(enfant.enfants) == 1 and estTitreImbrique(enfant.enfants[0]):
+		return 3
+	return None if ecrivain.titresDonnes else _titreDApresLaForme(ecrivain.region, ecrivain.dialogue, parent, enfants, rang)
+
+
+def _titreDApresLaForme(region, dialogue, parent, enfants, rang):
+	"""Le niveau de titre de l'enfant quand Phoenix n'en donne aucun, comme dans la page de l'ancien Discord, ou None.
+
+	Ne sert plus depuis que Phoenix marque ses titres (2.0.102170), et ne doit pas : la forme seule en inventait (la
+	bannière de la page Amis en titre 1 et « Amis » en titre 2, le texte des messages non lus, « Ce salon n'a pas encore
+	de message épinglé » ; comparaison du 26/12 sur 26 écrans).
 	- un texte qui contient un seul texte du même nom (titres des paramètres) : niveau 1 directement dans une
-	  fenêtre (nom de la page), niveau 2 ailleurs ; un bouton qui contient un tel texte (section de la
-	  Soundboard) : niveau 3 ;
-	- dans une fenêtre, son premier texte s'il porte le nom de la fenêtre (« Boîte de réception ») : niveau 1 ;
+	  fenêtre (nom de la page), niveau 2 ailleurs ;
 	- un texte juste avant une liste du même nom (« Salons »), ou au début d'une partie du même nom
 	  (« Encadré des paramètres ») : niveau 2 ;
 	- le premier texte d'une liste (« En ligne — 21 ») : niveau 2, niveau 3 dans les membres ;
@@ -711,20 +738,17 @@ def niveauDeTitre(region, parent, enfants, rang, dialogue=None):
 	  « bouton réduit », le premier titre 2 de la partie est « Salons » (vu au journal, 14/12) ;
 	- dans l'en-tête du salon, le texte composé (nom du serveur et du salon) : niveau 1 ;
 	- le premier bouton d'un élément de liste s'il se déplie (catégorie de salons) : niveau 3, hors d'une fenêtre
-	  (« Ton statut », « Orbs » dans la fenêtre du profil : de simples boutons dans l'ancien Discord).
+	  (« Ton statut », « Orbs » dans la fenêtre du profil : de simples boutons dans l'ancien Discord) ;
+	- un texte de la classe des titres (« Membres récents », « Webhooks » des paramètres du serveur) : niveau 2.
 	region : la région en cours (type, en-tête du salon, titres déjà posés) ou None ; dialogue : la fenêtre
 	en cours ou None.
 	"""
 	enfant = enfants[rang][0]
 	suivant = enfants[rang + 1][0] if rang + 1 < len(enfants) else None
 	# Dans un élément de liste, un texte dans un texte du même nom est un nom de membre (en couleur), pas un titre
-	# des paramètres (« Ryu » titre 2 dans la liste des membres, journal du 15/12).
+	# des paramètres (un pseudo titre 2 dans la liste des membres, journal du 15/12).
 	if estTitreImbrique(enfant) and parent.role != Role.LISTITEM:
 		return 1 if parent.role == Role.WINDOW else 2
-	if enfant.role in ROLES_BOUTON and len(enfant.enfants) == 1 and estTitreImbrique(enfant.enfants[0]):
-		return 3
-	if parent.role == Role.WINDOW and _estTexteSimple(enfant) and enfant.nom == parent.nom:
-		return 1
 	if _estTexteSimple(enfant) and suivant is not None and suivant.role == Role.LIST and suivant.nom == enfant.nom:
 		return 2
 	type_ = region["type"] if region is not None else None
@@ -753,13 +777,11 @@ def niveauDeTitre(region, parent, enfants, rang, dialogue=None):
 		State.EXPANDED in enfant.etats or State.COLLAPSED in enfant.etats
 	):
 		return 3
-	if region is None:
-		return None
-	faits = region["faits"]
-	if region["enTete"] and enfant.role == Role.STATICTEXT and enfant.enfants and "titre1" not in faits:
-		faits.add("titre1")
+	if (region is not None and region["enTete"] and enfant.role == Role.STATICTEXT and enfant.enfants
+			and "titre1" not in region["faits"]):
+		region["faits"].add("titre1")
 		return 1
-	return None
+	return 2 if enfant.role == Role.STATICTEXT and enfant.nom and enfant.classe == CLASSE_TITRE else None
 
 
 def _estUneHeure(noeud):
@@ -860,9 +882,9 @@ def _ligneDeTitre(ecrivain, noeuds, profondeur, niveauTitre=3, etiquette=None, e
 			textes += 1
 			if textes > 1:
 				continue
-		if noeud.role in ROLES_BOUTON and niveauTitre == 1 and noeud is not noeuds[0] and noeud.nom == noeuds[0].nom:
-			# Titre 1 qui n'est qu'un bouton à son nom (le pseudo en tête d'une conversation) : Chrome lit un
-			# simple texte (dans la boîte de réception, le titre 2 d'un salon garde son bouton, comme Chrome).
+		if noeud.role in ROLES_BOUTON and niveauTitre == 1 and noeud.nom == noeuds[0].nom:
+			# Titre 1 qui n'est qu'un bouton à son nom, dans le titre ou autour (le pseudo en tête d'une conversation) :
+			# Chrome lit un simple texte (dans la boîte de réception, le titre 2 d'un salon garde son bouton, comme Chrome).
 			ecrivain.enTeteMessage = True
 			_parcourir(ecrivain, noeud, niveau, True, etiquetteDuNoeud)
 			ecrivain.enTeteMessage = False
@@ -887,8 +909,20 @@ def construirePage(racine):
 	_textesAutourDesLiens(racine)
 	_regrouperMotsSepares(racine)
 	ecrivain = _Ecrivain()
+	ecrivain.titresDonnes = _aDesTitres(racine)
 	_parcourir(ecrivain, racine)
 	return ecrivain.terminer()
+
+
+def _aDesTitres(racine):
+	"""Vrai si Phoenix marque au moins un titre dans la page."""
+	pile = [racine]
+	while pile:
+		noeud = pile.pop()
+		if noeud.niveau:
+			return True
+		pile.extend(noeud.enfants)
+	return False
 
 
 def _mots(texte):
