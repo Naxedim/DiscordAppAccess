@@ -40,7 +40,9 @@ ROLES_CONTENEUR = {
 CLASSES_IGNOREES = {"mana-tooltip-text"}
 # Infobulle affichée en ce moment, sous la souris ou le focus : elle répète le nom d'un bouton ou d'un serveur, tout à la
 # fin de la fenêtre, et faisait une dernière ligne qui va et vient (relevés du 26/12).
-ROLES_IGNORES = {Role.TOOLTIP}
+# Barre de titre que Windows ajoute (« barre de menu Système », Réduire, Restaurer, Fermer) : quatre lignes en tête de
+# chaque page, que l'ancien Discord n'avait pas ; ses propres boutons Minimiser, Maximiser et Fermer sont dans la page.
+ROLES_IGNORES = {Role.TOOLTIP, Role.TITLEBAR}
 # Classe des titres de Phoenix (paramètres du serveur), sans niveau ni rôle de titre dans l'arbre UIA.
 CLASSE_TITRE = "mana-heading-named-by-text"
 # Un groupe de petits éléments (texte d'un message avec ses émojis) tient sur une seule ligne.

@@ -814,6 +814,12 @@ class Page(unittest.TestCase):
 			Noeud(Role.LINK, "Charte", focalisable=True), _texte(".")])
 		self.assertEqual(self._lignes(carte), ["[heading 2] [link] Statut", "Respecte les [link] Conditions et la [link] Charte ."])
 
+	def test_barre_de_titre_de_windows_pas_lue(self):
+		barre = Noeud(Role.TITLEBAR, "", focalisable=True, enfants=[Noeud(Role.MENUBAR, "Système", focalisable=True, enfants=[
+			Noeud(Role.MENUITEM, "Système", focalisable=True)]), Noeud(Role.BUTTON, "Réduire", focalisable=True)])
+		self.assertEqual(self._lignes(barre, _texte("Amis"), Noeud(Role.BUTTON, "Minimiser", focalisable=True)),
+			["Amis", "[button] Minimiser"])
+
 	def test_salon_ouvert_page_courante(self):
 		self.assertTrue(structure.estCourant("level=2;current=page"))
 		for autre in (None, "", "level=2", "current=location", "haspopup=menu"):
