@@ -717,6 +717,48 @@ class Page(unittest.TestCase):
 		lignes = [page.texte[d:f].strip() for d, f in (page.ligneDe(o) for o in sorted(set(page.debutsDeLigne)))]
 		self.assertEqual([l for l in lignes if l], ["Détails", "État", "Micro"])
 
+	def _lignesDe(self, *enfants):
+		page = pagePhoenix.construirePage(Noeud(Role.WINDOW, "Discord", enfants=list(enfants)))
+		lignes = [page.texte[d:f].strip() for d, f in (page.ligneDe(o) for o in sorted(set(page.debutsDeLigne)))]
+		return [l for l in lignes if l]
+
+	def test_infobulles_d_une_barre_de_boutons_non_relues(self):
+		# Phoenix 2.0.102170 (26/12) : barre d'actions du message sous la souris, trois lignes par réaction rapide.
+		def bouton(nom):
+			return Noeud(Role.BUTTON, nom, focalisable=True)
+		barre = Noeud(Role.GROUPING, "Actions", enfants=[
+			bouton("Réagir avec joie"), _texte(":joie:"), _texte("Réagir"),
+			bouton("Réagir avec rire"), _texte(":rire:"), _texte("Réagir"),
+			bouton("Répondre"), _texte("Répondre"), bouton("Plus"), _texte("Plus")])
+		self.assertEqual(self._lignesDe(barre), ["Réagir avec joie", "Réagir avec rire", "Répondre", "Plus"])
+
+	def test_titre_d_un_groupe_de_membres_reste_un_titre(self):
+		# Bouton « Activité, 6 membres » puis texte « Activité — 6 » : sans ce texte, la ligne n'était plus un titre (H).
+		titre = Noeud(Role.STATICTEXT, "Activité, 6 membres", enfants=[
+			Noeud(Role.BUTTON, "Activité, 6 membres", focalisable=True), _texte("Activité — 6"),
+			Noeud(Role.BUTTON, "Paramètres", focalisable=True)])
+		membre = Noeud(Role.LISTITEM, "Personne", focalisable=True)
+		page = pagePhoenix.construirePage(
+			Noeud(Role.WINDOW, "Discord", enfants=[Noeud(Role.LIST, "Membres", enfants=[titre, membre])]))
+		titres = [f for f in page.fiches if f.champ and f.champ.get("role") == Role.HEADING]
+		self.assertEqual(len(titres), 1)
+		self.assertIn("Activité, 6 membres", page.texte[titres[0].debut:titres[0].fin])
+
+	def test_infobulles_jamais_un_vrai_texte_retire(self):
+		def bouton(nom):
+			return Noeud(Role.BUTTON, nom, focalisable=True)
+		# Message : la réponse « max ? » après deux mentions est dans le nom du groupe.
+		message = Noeud(Role.GROUPING, "@Zoé @Max Dupont max ?", enfants=[
+			bouton("@Zoé"), bouton("@Max Dupont"), _texte("max ?")])
+		self.assertIn("max ?", " ".join(self._lignesDe(message)))
+		# Réglages : un autre texte dans le groupe, ce n'est pas une barre ; le titre suivant reste.
+		reglages = Noeud(Role.GROUPING, "", enfants=[
+			_texte("Compte"), bouton("Modifier la confidentialité"), _texte("Confidentialité"), bouton("Fermer")])
+		self.assertIn("la confidentialité Confidentialité", " ".join(self._lignesDe(reglages)))
+		# Un seul bouton : le texte reste aussi.
+		seul = Noeud(Role.GROUPING, "", enfants=[bouton("Ouvrir le salon"), _texte("Salon")])
+		self.assertIn("Salon", " ".join(self._lignesDe(seul)))
+
 	def test_texte_autour_des_liens(self):
 		# Paragraphe dont les enfants sont ses liens : le texte entre les liens reste ; texte qui finit par le
 		# nom du lien suivant : le lien n'est pas lu deux fois.

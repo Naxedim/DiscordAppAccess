@@ -882,12 +882,46 @@ def _ligneDeTitre(ecrivain, noeuds, profondeur, niveauTitre=3, etiquette=None, e
 
 def construirePage(racine):
 	"""La page de tout l'arbre sous racine (un Noeud)."""
+	_retirerInfobullesDesBarres(racine)
 	_fusionnerBoutonsDoubles(racine)
 	_textesAutourDesLiens(racine)
 	_regrouperMotsSepares(racine)
 	ecrivain = _Ecrivain()
 	_parcourir(ecrivain, racine)
 	return ecrivain.terminer()
+
+
+def _mots(texte):
+	return set(re.findall(r"\w+", texte.lower()))
+
+
+def _retirerInfobullesDesBarres(racine):
+	"""Barre de boutons (actions du message sous la souris) : Phoenix 2.0.102170 y met après un bouton le texte de son
+	infobulle, fait de mots de son nom : « Clique pour réagir avec joy », puis « :joy: » et « Clique pour réagir ».
+	Trois lignes par réaction ; ces textes ne sont plus lus.
+	Prudent : seulement dans un groupe fait en entier de boutons nommés (deux au moins) et de tels textes, et jamais
+	un texte qui est dans le nom du groupe (texte d'un message après une mention). Pas dans un texte composé :
+	« Activité, 6 membres » (bouton) puis « Activité — 6 » y perdait son titre de niveau 3 (niveauDeTitre)."""
+	pile = [racine]
+	while pile:
+		noeud = pile.pop()
+		pile.extend(noeud.enfants)
+		if noeud.role != Role.GROUPING:
+			continue
+		bouton, boutons, gardes = None, 0, []
+		for enfant in noeud.enfants:
+			if enfant.role in ROLES_BOUTON and enfant.nom:
+				bouton = enfant
+				boutons += 1
+			elif enfant.classe not in CLASSES_IGNOREES:
+				mots = _mots(enfant.nom) if bouton is not None and _estTexteSimple(enfant) else None
+				if not mots or not mots <= _mots(bouton.nom) or enfant.nom in noeud.nom:
+					break
+				continue
+			gardes.append(enfant)
+		else:
+			if boutons >= 2:
+				noeud.enfants = gardes
 
 
 def _fusionnerBoutonsDoubles(racine):
