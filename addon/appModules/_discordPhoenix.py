@@ -31,9 +31,9 @@ from appModules._discordCommun import (
 	_lire, estPhoenix, masquer, messageDeMolette, milieuVisible, posterMessages, rectangle, repond, tracer,
 )
 from appModules._discordPhoenixEcriture import (
-	DELAI_APRES_DEFILEMENT, ESSAIS_VISIBLE, ZoneDEcriturePhoenix, centreDe, correcteur, cransVers, dansUneRecherche,
-	echoSeulementEnEdition, jouerSonDeFaute, listeQuiContient, moduleCorrecteur, motFautif,
-	positionDuCurseurDEcriture, sansMenu, texteEtCurseur,
+	DELAI_APRES_DEFILEMENT, ESSAIS_VISIBLE, ChampDeRecherchePhoenix, ZoneDEcriturePhoenix, centreDe, correcteur, cransVers,
+	dansUneRecherche, echoSeulementEnEdition, estUnChampDeRecherche, jouerSonDeFaute, listeQuiContient, moduleCorrecteur,
+	motFautif, positionDuCurseurDEcriture, sansMenu, texteEtCurseur,
 )
 from appModules._discordPhoenixObjets import (
 	BoutonSansNom, CaseDeMenuPhoenix, ElementDePhoenix, FenetreDePhoenix, InterrupteurPhoenix, OptionDeSousMenu,
@@ -140,8 +140,11 @@ class PartiePhoenix(appModuleHandler.AppModule):
 			clsList.insert(0, FenetreDePhoenix)
 		if role in ROLES_BOUTON:
 			clsList.insert(0, BoutonSansNom)
-		if role == Role.EDITABLETEXT and hasattr(obj, "_get_TextInfo"):
-			clsList.insert(0, ZoneDEcriturePhoenix)
+		if hasattr(obj, "_get_TextInfo"):
+			if role == Role.EDITABLETEXT:
+				clsList.insert(0, ZoneDEcriturePhoenix)
+			elif estUnChampDeRecherche(obj):
+				clsList.insert(0, ChampDeRecherchePhoenix)
 		etats = _lire(obj, "states") or ()
 		if (
 			role == Role.TOGGLEBUTTON and (_lire(obj, "name") or "").strip()
@@ -208,8 +211,8 @@ class PartiePhoenix(appModuleHandler.AppModule):
 			if _lire(obj, "role") == Role.EDITABLETEXT:
 				core.callLater(DELAI_VERIFICATION, self._verifierMotTape, obj)
 		if ch and ch.isprintable() and estPhoenix(obj) and echoSeulementEnEdition() and dansUneRecherche(obj):
-			# Ctrl+K : Phoenix en fait une liste déroulante puis met le focus sur le premier résultat ; NVDA, réglé
-			# pour dire les caractères dans les zones d'édition, se taisait. Chrome les disait (comparaison 15/12).
+			# Ctrl+K : Phoenix met le focus sur le premier résultat ; NVDA, réglé pour dire les caractères dans les
+			# zones d'édition, se taisait. Chrome les disait (comparaison 15/12).
 			try:
 				import speech
 				speech.speakSpelling(ch)

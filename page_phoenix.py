@@ -42,8 +42,11 @@ TYPES = {
 
 
 def noeud(d):
+	role = TYPES.get(d.get("type"), Role.UNKNOWN)
+	if role == Role.COMBOBOX and d.get("texteModifiable"):
+		role = Role.EDITABLETEXT
 	role, etats = structure.roleEtEtatsDeBascule(
-		TYPES.get(d.get("type"), Role.UNKNOWN), d.get("bascule"), d.get("deplie"), bool((d.get("nom") or "").strip())
+		role, d.get("bascule"), d.get("deplie"), bool((d.get("nom") or "").strip())
 	)
 	if d.get("actif") is False:
 		etats.add(State.UNAVAILABLE)

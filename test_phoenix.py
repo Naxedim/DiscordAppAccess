@@ -409,6 +409,65 @@ class Correcteur(unittest.TestCase):
 			phoenix.PartiePhoenix().chooseNVDAObjectOverlayClasses(Uia(fenetre), classes)
 			self.assertEqual(phoenix.ZoneDEcriturePhoenix in classes, attendu)
 
+	def test_recherche_en_zone_d_edition(self):
+		# Joueur, 26/12 : « pour rechercher dans le serveur, cela serait mieux un champ d'édition ». Une liste de choix des
+		# paramètres n'a pas de texte (relevé du 26/12) : elle reste une liste déroulante.
+		class Uia:
+			role, windowClassName, UIATextPattern, TextInfo = Role.COMBOBOX, "Zed::Window", None, None
+
+			def _get_TextInfo(self):
+				return "texte de NVDA"
+
+		class Champ(Uia):
+			UIATextPattern = object()
+			states = frozenset({State.FOCUSABLE, State.EXPANDED})
+
+		for objet, attendu in ((Champ(), [phoenix.ChampDeRecherchePhoenix]), (Uia(), [])):
+			classes = []
+			phoenix.PartiePhoenix().chooseNVDAObjectOverlayClasses(objet, classes)
+			self.assertEqual(classes, attendu)
+		recherche = type("Recherche", (phoenix.ChampDeRecherchePhoenix, Champ), {})()
+		self.assertIs(recherche._get_role(), Role.EDITABLETEXT)
+		self.assertEqual(recherche._get_states(), {State.FOCUSABLE})
+		# Pas de fautes d'orthographe : ni à la relecture, ni à la frappe.
+		self.assertEqual(recherche._get_TextInfo(), "texte de NVDA")
+		self.assertIsNone(phoenix.motFautif(recherche, None))
+		# NVDA dit déjà les caractères d'une zone d'édition : pas deux fois. Sur un résultat, l'extension les dit.
+		recherche.role = Role.EDITABLETEXT
+		self.assertFalse(phoenix.dansUneRecherche(recherche))
+		fenetre = types.SimpleNamespace(role=Role.DIALOG, children=[recherche], windowClassName="Zed::Window")
+		self.assertTrue(phoenix.dansUneRecherche(types.SimpleNamespace(role=Role.LISTITEM, parent=fenetre)))
+
+	def test_recherche_en_zone_d_edition_dans_la_page(self):
+		lecture = importlib.import_module("appModules._discordPhoenixLecture")
+
+		class Element:
+			def __init__(self, texte):
+				self.texte = texte
+
+			def GetCachedPropertyValueEx(self, propriete, ignorer):
+				return {lecture.UIA_CONTROL_TYPE: 50003, lecture.UIA_NAME: "Rechercher", lecture.UIA_EXPAND_COLLAPSE: 1,
+					lecture.UIA_IS_KEYBOARD_FOCUSABLE: True}.get(propriete)
+
+			def GetCurrentPropertyValueEx(self, propriete, ignorer):
+				if self.texte is None:
+					raise OSError("élément disparu")
+				return self.texte
+
+			def GetCachedChildren(self):
+				return None
+
+		ancien = lecture.roleUIA
+		lecture.roleUIA = lambda type_: Role.COMBOBOX
+		try:
+			for texte, role, etats in ((True, Role.EDITABLETEXT, set()), (False, Role.COMBOBOX, {State.EXPANDED}),
+					(None, Role.COMBOBOX, {State.EXPANDED})):
+				noeud = lecture.noeudDe(Element(texte))
+				self.assertIs(noeud.role, role)
+				self.assertEqual(noeud.etats & {State.EXPANDED, State.COLLAPSED}, etats)
+		finally:
+			lecture.roleUIA = ancien
+
 	def test_entree_vide_le_mot_tape(self):
 		# Après l'envoi, NVDA collait le dernier mot du message envoyé au premier mot du suivant.
 		appels = []

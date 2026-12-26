@@ -139,7 +139,10 @@ def texteEtCurseur(obj):
 
 def motFautif(obj, verificateur, avantLeCurseur=False):
 	"""Le mot du curseur d'écriture s'il est faux : (texte, curseur, début, fin), sinon None.
-	avantLeCurseur : le mot qui finit juste avant le caractère qu'on vient de taper."""
+	avantLeCurseur : le mot qui finit juste avant le caractère qu'on vient de taper.
+	Rien dans une recherche : on y tape des noms et des filtres, pas des phrases."""
+	if isinstance(obj, ChampDeRecherchePhoenix):
+		return None
 	lu = texteEtCurseur(obj)
 	if lu is None:
 		return None
@@ -292,6 +295,25 @@ class ZoneDEcriturePhoenix(NVDAObject):
 	}
 
 
+class ChampDeRecherchePhoenix(ZoneDEcriturePhoenix):
+	"""Champ de recherche (serveur, Ctrl+K, émojis) : « édition », comme un champ où l'on écrit. Phoenix en fait une liste
+	déroulante (joueur, 26/12 : « liste déroulante, développé »). Ses fautes d'orthographe ne sont pas signalées."""
+
+	def _get_role(self):
+		return Role.EDITABLETEXT
+
+	def _get_states(self):
+		return super().states - {controlTypes.State.COLLAPSED, controlTypes.State.EXPANDED}
+
+	def _get_TextInfo(self):
+		return super(ZoneDEcriturePhoenix, self)._get_TextInfo()
+
+
+def estUnChampDeRecherche(obj):
+	"""Vrai pour une liste déroulante où l'on écrit. Une liste de choix (paramètres) ne donne aucun texte à NVDA."""
+	return _lire(obj, "role") == Role.COMBOBOX and _lire(obj, "UIATextPattern") is not None
+
+
 # Sélection dans la zone d'écriture : relue toutes les DELAI_SELECTION ms jusqu'à ce qu'elle change, au plus
 # ESSAIS_SELECTION fois (Phoenix applique la touche avec retard quand on vient de taper).
 DELAI_SELECTION = 30
@@ -333,8 +355,9 @@ def echoSeulementEnEdition():
 
 
 def dansUneRecherche(obj, niveaux=5):
-	"""Vrai pour la liste déroulante d'une fenêtre de Phoenix (Ctrl+K) ou pour un résultat d'une fenêtre qui en
-	contient une. Seulement la structure : aucun texte de Discord."""
+	"""Vrai pour une liste déroulante de Phoenix ou pour un résultat d'une fenêtre qui contient une recherche (Ctrl+K : le
+	focus passe au premier résultat pendant la frappe). Pas pour le champ de recherche lui-même : c'est une zone d'édition,
+	NVDA y dit les caractères. Seulement la structure : aucun texte de Discord."""
 	role = _lire(obj, "role")
 	if role == Role.COMBOBOX:
 		return True
@@ -349,6 +372,9 @@ def dansUneRecherche(obj, niveaux=5):
 		if _lire(courant, "role") in (Role.WINDOW, Role.DIALOG):
 			if estRacinePhoenix(courant):
 				return False
-			return any(_lire(enfant, "role") == Role.COMBOBOX for enfant in (_lire(courant, "children") or ()))
+			return any(
+				isinstance(enfant, ChampDeRecherchePhoenix) or _lire(enfant, "role") == Role.COMBOBOX
+				for enfant in (_lire(courant, "children") or ()))
 	return False
+
 

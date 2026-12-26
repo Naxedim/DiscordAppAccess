@@ -25,6 +25,7 @@ UIA_IS_KEYBOARD_FOCUSABLE = 30009
 UIA_IS_ENABLED = 30010
 UIA_CLASS_NAME = 30012
 UIA_IS_PASSWORD = 30019
+UIA_TEXTE_MODIFIABLE = 30040
 UIA_VALUE = 30045
 UIA_EXPAND_COLLAPSE = 30070
 UIA_IS_SELECTED = 30079
@@ -81,6 +82,16 @@ def roleUIA(typeDeControle):
 	return UIAHandler.UIAControlTypesToNVDARoles.get(typeDeControle, Role.UNKNOWN)
 
 
+def aUnTexte(element):
+	"""Vrai si l'élément donne un texte où l'on écrit (motif Text d'UIA). Demandé en direct, pas dans la requête de cache :
+	utile seulement aux listes déroulantes, une ou deux par page."""
+	try:
+		return element.GetCurrentPropertyValueEx(UIA_TEXTE_MODIFIABLE, True) is True
+	except Exception:
+		log.debugWarning("discordAppAccess : liste déroulante illisible", exc_info=True)
+		return False
+
+
 def _rolesPropres():
 	"""Pour chaque propriété lue seulement sur certains rôles (rôle UIA d'origine, avant la bascule), ces rôles.
 	Chaque propriété lue coûte un appel COM : sur ~950 éléments, surtout des textes et des groupes, lire les
@@ -111,6 +122,9 @@ def noeudDe(element, profondeur=0):
 		_ROLES_PROPRES = _rolesPropres()
 	propres = _ROLES_PROPRES
 	roleBrut = roleUIA(_valeur(element, UIA_CONTROL_TYPE, int))
+	if roleBrut == Role.COMBOBOX and aUnTexte(element):
+		# Recherche (serveur, Ctrl+K, émojis) : une zone d'édition, comme au focus (ChampDeRecherchePhoenix).
+		roleBrut = Role.EDITABLETEXT
 
 	def lire(propriete, type_):
 		return _valeur(element, propriete, type_) if roleBrut in propres[propriete] else None
