@@ -886,6 +886,11 @@ def niveauDeTitre(ecrivain, parent, enfants, rang):
 	if parent.role == Role.WINDOW and enfant.nom == parent.nom and (_estTexteSimple(enfant) or estTitreImbrique(enfant)):
 		return 1
 	donne = niveauDonne(enfant, parent)
+	if (donne == 3 and not ecrivain.message and rang == 0 and parent.role == Role.GROUPING and enfant.nom == parent.nom
+			and enfant.role == Role.STATICTEXT):
+		# Rubriques d'un profil (« Membre depuis ») : touche 2 comme dans l'ancien Discord (demande du joueur, 15/12),
+		# même si Phoenix les marque maintenant de niveau 3.
+		return 2
 	if donne or ecrivain.message:
 		return donne
 	if enfant.role in ROLES_BOUTON and len(enfant.enfants) == 1 and estTitreImbrique(enfant.enfants[0]):

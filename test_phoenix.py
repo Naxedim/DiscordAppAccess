@@ -823,6 +823,17 @@ class Page(unittest.TestCase):
 		self.assertEqual(self._lignes(liste), ["[list de 2 readonly] Récents",
 			"[listitem selected] salon-1, Serveur", "[listitem] salon-2, Serveur"])
 
+	def test_rubriques_d_un_profil_titres_2(self):
+		# Demande du joueur (15/12), gardée quand Phoenix les marque de niveau 3.
+		def rubrique(nom):
+			return Noeud(Role.GROUPING, nom, roleWeb="region", enfants=[
+				Noeud(Role.STATICTEXT, nom, niveau=3, enfants=[_texte(nom)]), _texte("hier")])
+		profil = Noeud(Role.GROUPING, "Profil", roleWeb="complementary", enfants=[
+			Noeud(Role.STATICTEXT, "Profil", niveau=2), rubrique("Membre depuis"), rubrique("Note")])
+		titres = [ligne for ligne in self._lignes(profil) if "heading" in ligne]
+		self.assertEqual([ligne[ligne.index("[heading"):] for ligne in titres],
+			["[heading 2] Profil", "[heading 2] Membre depuis", "[heading 2] Note"])
+
 	def test_barre_de_titre_de_windows_pas_lue(self):
 		barre = Noeud(Role.TITLEBAR, "", focalisable=True, enfants=[Noeud(Role.MENUBAR, "Système", focalisable=True, enfants=[
 			Noeud(Role.MENUITEM, "Système", focalisable=True)]), Noeud(Role.BUTTON, "Réduire", focalisable=True)])
