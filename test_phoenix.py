@@ -752,6 +752,15 @@ class Page(unittest.TestCase):
 			Noeud(Role.LINK, "Charte", focalisable=True), _texte(".")])
 		self.assertEqual(self._lignes(carte), ["[heading 2] [link] Statut", "Respecte les [link] Conditions et la [link] Charte ."])
 
+	def test_sigle_d_un_serveur_sans_icone(self):
+		def barre(*textes):
+			page = pagePhoenix.construirePage(Noeud(Role.WINDOW, "Discord", enfants=[Noeud(Role.PANE, "Discord",
+				enfants=[_texte(t) for t in textes])]))
+			return [ligne for ligne in page.texte.split("\n") if ligne]
+		self.assertEqual(barre("SN", "Serveur Neutre"), ["Serveur Neutre"])
+		self.assertEqual(barre("S&N", "Serveur & Neutre"), ["Serveur & Neutre"])
+		self.assertEqual(barre("OK", "Serveur Neutre"), ["OK", "Serveur Neutre"])
+
 	def test_regions_donnees_par_phoenix(self):
 		# Page Amis : la colonne « En cours » et les onglets sont dans la partie principale ; la touche D n'y allait pas.
 		principale = Noeud(Role.GROUPING, "Amis", roleWeb="main", enfants=[

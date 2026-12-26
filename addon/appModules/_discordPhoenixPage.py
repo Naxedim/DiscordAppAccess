@@ -149,6 +149,14 @@ def _estTexteEmboite(noeud):
 		_estTexteSimple(e) or _estTexteEmboite(e) for e in noeud.enfants)
 
 
+def _estUnSigle(noeud, suivant):
+	"""« SN » juste avant « Serveur Neutre », dans la barre du haut : l'icône d'un serveur qui n'a pas d'image, faite des
+	premières lettres de son nom. Une ligne pour rien (26/12)."""
+	if not (_estTexteSimple(noeud) and _estTexteSimple(suivant)) or len(noeud.nom) >= len(suivant.nom):
+		return False
+	return noeud.nom == re.sub(r"\s", "", re.sub(r"\w+", lambda mot: mot.group(0)[0], suivant.nom.replace("'s ", " ")))
+
+
 def _estUnePhrase(noeud):
 	"""Vrai si le nom de l'élément est la phrase entière dont l'arbre ne donne que des mots, ou rien : l'activité d'un ami
 	(« Joue à Jeu », texte « Jeu » ; « Dans un salon vocal (salon) »), son tag de serveur (« Tag du serveur : XX », une
@@ -796,6 +804,9 @@ def _parcourir(ecrivain, noeud, profondeur=0, enLigne=False, etiquette=None):
 			continue
 		enfant, etiquetteEnfant = enfants[rang]
 		if entete is not None and (estLigneDeCommande(enfant) or _estLAvatar(enfant, enfants[entete[0]][0], rang < entete[0])):
+			rang += 1
+			continue
+		if noeud.role == Role.PANE and rang + 1 < len(enfants) and _estUnSigle(enfant, enfants[rang + 1][0]):
 			rang += 1
 			continue
 		niveau = niveauDeTitre(ecrivain, noeud, enfants, rang)
