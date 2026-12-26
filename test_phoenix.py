@@ -973,6 +973,34 @@ class Page(unittest.TestCase):
 			_texte("non"), texte="non non non"), ["non non non"])
 		self.assertEqual(self._message("10", _texte("10"), texte="10"), ["10"])
 
+	def _mention(self, nom):
+		return Noeud(Role.BUTTON, nom, focalisable=True)
+
+	def test_message_qui_commence_par_une_mention_pas_un_en_tete(self):
+		# Lu en titre, sans son heure, et tout ce qui suivait la seconde mention manquait (26/12).
+		self.assertEqual(self._message("@Ami bonjour @Personne ça va ?", self._mention("@Ami"), _texte(" bonjour "),
+			self._mention("@Personne"), _texte(" ça va ?")), ["@Ami bonjour @Personne ça va ?"])
+
+	def test_message_entre_deux_mentions_pas_une_ligne_de_commande(self):
+		# « @Ami et @Personne », avec l'en-tête : pris pour « pseudo a utilisé me », le message disparaissait.
+		entete = Noeud(Role.STATICTEXT, "Auteur 10:07", niveau=3, enfants=[self._mention("Auteur"), _texte("10:07")])
+		texte = Noeud(Role.GROUPING, "", roleWeb="paragraph", enfants=[
+			self._mention("@Ami"), _texte(" et "), self._mention("@Personne")])
+		message = Noeud(Role.GROUPING, "Auteur , @Ami et @Personne , 10:07", focalisable=True, enfants=[entete, texte])
+		page = pagePhoenix.construirePage(Noeud(Role.WINDOW, "Discord", enfants=[Noeud(Role.LIST, "Messages",
+			enfants=[Noeud(Role.LISTITEM, "", enfants=[message])])]))
+		self.assertEqual([l.strip() for l in page.texte.split("\n") if l.strip()], ["Auteur 10:07", "@Ami et @Personne"])
+
+	def test_reaction_apres_le_texte_pas_un_en_tete(self):
+		reaction = Noeud(Role.BUTTON, "joie, 1 réaction", focalisable=True, enfants=[_texte("1")])
+		contenu = Noeud(Role.GROUPING, "bonjour", roleWeb="paragraph", enfants=[_texte("bonjour")])
+		message = Noeud(Role.GROUPING, "Auteur , bonjour , 10:07", focalisable=True, enfants=[contenu, reaction, _texte("Réagir")])
+		page = pagePhoenix.construirePage(Noeud(Role.WINDOW, "Discord", enfants=[Noeud(Role.LIST, "Messages",
+			enfants=[Noeud(Role.LISTITEM, "", enfants=[message])])]))
+		self.assertEqual([l.strip() for l in page.texte.split("\n") if l.strip()],
+			["10:07", "bonjour", "joie, 1 réaction", "Réagir"])
+		self.assertFalse([f for f in page.fiches if f.champ and f.champ.get("role") == Role.HEADING])
+
 	def test_mot_apres_deux_mentions_pas_une_infobulle(self):
 		# Deux boutons puis un mot de leur nom : dans une barre, c'est une infobulle ; dans un message, un vrai mot.
 		self.assertEqual(self._message("oui @Ami @Personne personne", _texte("oui "), Noeud(Role.BUTTON, "@Ami", focalisable=True),

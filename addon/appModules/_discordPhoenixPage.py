@@ -890,7 +890,8 @@ def estLigneDeCommande(noeud):
 	l'heure, jamais par un bouton. L'ancien Discord ne la lisait pas (le joueur, 14/12)."""
 	enfants = noeud.enfants
 	return (
-		noeud.role == Role.GROUPING and not noeud.nom and not noeud.focalisable and len(enfants) >= 3
+		noeud.role == Role.GROUPING and noeud.roleWeb != "paragraph" and not noeud.nom and not noeud.focalisable
+		and len(enfants) >= 3
 		and enfants[0].role in ROLES_BOUTON and enfants[-1].role in ROLES_BOUTON
 		and any(_estTexteSimple(e) for e in enfants[1:-1])
 	)
@@ -899,9 +900,17 @@ def estLigneDeCommande(noeud):
 def _enteteDArticle(enfants):
 	"""(début, fin) des enfants d'un message qui forment son en-tête (auteur, heure), ou None.
 
-	Soit un élément qui contient l'auteur puis l'heure, soit le bouton de l'auteur suivi de textes simples.
-	Les boutons d'une réponse (« Aller à la réponse »...) ne sont suivis d'aucun texte : ils sont passés.
+	Phoenix en fait un titre, toujours avant le texte du message : un message qui commence par une mention
+	(« @Ami bonjour @Personne, ça va ? ») était pris pour un en-tête, lu en titre et coupé ; une réaction aussi, après
+	le texte, et l'heure manquait (26/12).
+	Sans titre de Phoenix : un élément qui contient l'auteur puis l'heure, ou le bouton de l'auteur suivi de textes
+	simples. Les boutons d'une réponse (« Aller à la réponse »...) ne sont suivis d'aucun texte : ils sont passés.
 	"""
+	texte = next((rang for rang, (e, _etiquette) in enumerate(enfants) if e.roleWeb == "paragraph"), len(enfants))
+	enfants = enfants[:texte]
+	for rang, (enfant, _etiquette) in enumerate(enfants):
+		if enfant.niveau:
+			return rang, rang + 1
 	for rang, (enfant, _etiquette) in enumerate(enfants):
 		if estLigneDeCommande(enfant):
 			continue
