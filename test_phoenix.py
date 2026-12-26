@@ -2020,6 +2020,72 @@ class Verification(unittest.TestCase):
 		self.assertIn("identique", sortie.getvalue())
 
 
+class PlaceDuFocus(unittest.TestCase):
+	"""Où est, dans la page, l'élément qui prend le focus. Essai du 26/12 : après Entrée sur un serveur, NVDA lisait en
+	entier la page d'avant (8671 caractères), la seule chose qui entourait la zone pour écrire du nouveau salon."""
+
+	def setUp(self):
+		module, _envois = _documentPhoenix()
+		self.document = module.DocumentPhoenix.__new__(module.DocumentPhoenix)
+		self.fenetre = self.document.rootNVDAObject = self._objet((1,))
+		self.volet = self._objet((2,), self.fenetre)
+		self.document._page = self._page("salon-1", 30)
+		self.relectures = []
+
+	def _objet(self, rid, parent=None):
+		return types.SimpleNamespace(UIAElement=types.SimpleNamespace(GetRuntimeId=lambda: rid), parent=parent)
+
+	def _page(self, salon, zone):
+		return pagePhoenix.construirePage(Noeud(Role.WINDOW, "Discord", rid=(1,), enfants=[
+			Noeud(Role.PANE, "Discord", focalisable=True, rid=(2,), enfants=[
+				Noeud(Role.TREEVIEW, "Serveurs", rid=(3,), enfants=[
+					Noeud(Role.TREEVIEWITEM, "Serveur", focalisable=True, rid=(4,))]),
+				Noeud(Role.BUTTON, "Aide", focalisable=True, rid=(5,)),
+				Noeud(Role.EDITABLETEXT, "Écrire dans %s" % salon, focalisable=True, rid=(zone,), valeur="brouillon"),
+			])]))
+
+	def _relireVers(self, page):
+		def relire(raison="autre"):
+			self.relectures.append(raison)
+			self.document._page = page
+		self.document._relire = relire
+
+	def _texte(self, obj):
+		debut, fin = self.document._decalagesDe(obj)
+		return self.document._page.texte[debut:fin].strip()
+
+	def test_element_de_la_page_sans_relecture(self):
+		self._relireVers(None)
+		self.assertEqual(self._texte(self._objet((4,), self.volet)), "Serveur")
+		self.assertEqual(self.document._decalagesDe(self.fenetre), (0, len(self.document._page.texte)))
+		self.assertEqual(self.relectures, [])
+
+	def test_salon_ouvert_la_zone_pour_ecrire_du_nouveau_salon(self):
+		self._relireVers(self._page("salon-2", 31))
+		self.assertEqual(self._texte(self._objet((31,), self.volet)), "brouillon")
+		self.assertEqual(len(self.relectures), 1)
+
+	def test_element_absent_dans_un_bouton(self):
+		# L'image d'un bouton, que la page n'écrit pas : la place du bouton.
+		self._relireVers(self.document._page)
+		self.assertEqual(self._texte(self._objet((50,), self._objet((5,), self.volet))), "Aide")
+
+	def test_element_absent_dans_toute_la_fenetre(self):
+		# NVDA dira l'objet seul (LookupError dans event_gainFocus), jamais la page entière.
+		self._relireVers(self.document._page)
+		with self.assertRaises(LookupError):
+			self.document._decalagesDe(self._objet((60,), self._objet((61,), self.volet)))
+
+	def test_focus_sur_le_volet_ou_une_liste(self):
+		# Discord y met parfois le focus en fermant une fenêtre : son nom, pas tout ce qu'il contient.
+		self._relireVers(None)
+		with self.assertRaises(LookupError):
+			self.document._decalagesDe(self.volet)
+		self.assertEqual(self.relectures, [])
+		# Une liste d'une ligne se lit.
+		self.assertEqual(self._texte(self._objet((3,), self.volet)), "Serveur")
+
+
 class CurseurApresRelecture(unittest.TestCase):
 	"""Le curseur garde sa place quand Discord change la page : message modifié ou supprimé, anciens messages chargés,
 	barre d'actions disparue, salon changé, arbre refait (26/12). La durée de l'appel, au-dessus, s'allonge à chaque

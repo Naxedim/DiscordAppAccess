@@ -300,11 +300,16 @@ class Actions:
 			if self.passThrough:
 				# Mode formulaire mis par NVDA+espace : NVDA envoie Échap à Discord. Si le focus est hors de la
 				# boîte ouverte (resté sur un serveur, journal du 15/12), il faut d'abord l'y mettre.
-				decalages = self._decalagesDe(api.getFocusObject())
-				if decalages is None or reperes.dansUneBoite(self._page, decalages[0]):
-					gesture.send()
-					return
-				position = decalages[0]
+				try:
+					decalages = self._decalagesDe(api.getFocusObject())
+				except LookupError:
+					# Focus sur un élément qui n'est pas dans la page : la place du curseur.
+					decalages = None
+				if decalages is not None:
+					if reperes.dansUneBoite(self._page, decalages[0]):
+						gesture.send()
+						return
+					position = decalages[0]
 			fiche = reperes.ficheAFocaliserPourEchap(self._page, position)
 			cible = self._objetDeFiche(fiche) if fiche is not None else None
 		except Exception:
@@ -329,8 +334,7 @@ class Actions:
 			focus = api.getFocusObject()
 			if getattr(focus, "role", None) != controlTypes.Role.EDITABLETEXT:
 				return False
-			decalages = self._decalagesDe(focus)
-			return decalages is not None and not reperes.dansUneBoite(self._page, decalages[0])
+			return not reperes.dansUneBoite(self._page, self._decalagesDe(focus)[0])
 		except Exception:
 			log.debugWarning("discordAppAccess : zone d'écriture non vérifiée", exc_info=True)
 			return False

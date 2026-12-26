@@ -21,6 +21,7 @@ import time
 import addonHandler
 import braille
 import browseMode
+import controlTypes
 import queueHandler
 import winUser
 from logHandler import log
@@ -36,6 +37,14 @@ from ._discordPhoenixSurvol import Survol
 from ._discordPhoenixTexte import ElementRapide, TextePhoenix
 
 addonHandler.initTranslation()
+
+Role = controlTypes.Role
+
+# Focus sur un élément qui n'est pas dans la page : au plus tant de niveaux remontés pour trouver ce qui le contient.
+NIVEAUX_AUTOUR = 8
+# Focus sur un volet ou une liste (toute la fenêtre, tous les messages) : NVDA en dit le nom, il ne lit pas tout son
+# contenu et le curseur ne bouge pas. De même pour un groupe sans nom (la partie qui défile).
+ROLES_DE_VOLET = {Role.PANE, Role.DOCUMENT, Role.LIST, Role.TREEVIEW}
 
 
 class DocumentPhoenix(Surveillance, Defilement, Survol, Actions, browseMode.BrowseModeDocumentTreeInterceptor):
@@ -181,23 +190,43 @@ class DocumentPhoenix(Surveillance, Defilement, Survol, Actions, browseMode.Brow
 				return obj
 		return self.rootNVDAObject
 
-	def _decalagesDe(self, obj, relire=True):
+	def _ficheDe(self, obj):
+		"""La fiche de l'élément lui-même dans la page lue, None s'il n'y est pas ou s'il n'y a rien écrit."""
+		rid = ridDe(obj)
+		fiche = self._page.parRid.get(rid) if rid else None
+		return fiche if fiche is not None and fiche.fin > fiche.debut else None
+
+	def _ficheAutour(self, obj):
+		"""La fiche de l'élément qui contient obj, seulement si elle tient sur une ligne (bouton, lien, carte)."""
+		for _ in range(NIVEAUX_AUTOUR):
+			obj = getattr(obj, "parent", None)
+			if obj is None or obj == self.rootNVDAObject:
+				return None
+			fiche = self._ficheDe(obj)
+			if fiche is not None:
+				return fiche if self._surUneLigne(fiche) else None
+		return None
+
+	def _decalagesDe(self, obj):
+		"""La place d'un objet NVDA dans la page. LookupError s'il n'y est pas : NVDA dit alors l'objet seul, et le
+		curseur ne bouge pas (event_gainFocus)."""
 		if obj == self.rootNVDAObject:
 			return 0, len(self._page.texte)
-		courant = obj
-		for _ in range(8):
-			rid = ridDe(courant)
-			fiche = self._page.parRid.get(rid) if rid else None
-			if fiche is not None and fiche.fin > fiche.debut:
-				return fiche.debut, fiche.fin
-			courant = getattr(courant, "parent", None)
-			if courant is None or courant == self.rootNVDAObject:
-				break
-		if relire:
-			# Élément apparu depuis la dernière lecture (menu, fenêtre de profil) : on relit tout.
+		fiche = self._ficheDe(obj)
+		if fiche is None:
+			# Élément apparu depuis la dernière lecture (salon ouvert, menu, fenêtre de profil) : relire d'abord,
+			# chercher autour ensuite. Dans l'autre ordre, après Entrée sur un serveur, la zone pour écrire du
+			# nouveau salon n'était pas dans l'ancienne page : NVDA prenait ce qui l'entoure, toute la fenêtre, et
+			# lisait la page d'avant en entier (essai du 26/12 : 8671 caractères).
 			self._relire()
-			return self._decalagesDe(obj, relire=False)
-		raise LookupError
+			fiche = self._ficheDe(obj) or self._ficheAutour(obj)
+		if fiche is None or (not self._surUneLigne(fiche) and (
+				fiche.noeud.role in ROLES_DE_VOLET or fiche.noeud.role == Role.GROUPING and not fiche.noeud.nom)):
+			raise LookupError
+		return fiche.debut, fiche.fin
+
+	def _surUneLigne(self, fiche):
+		return self._page.ligneDe(fiche.debut) == self._page.ligneDe(fiche.fin - 1)
 
 	# Touches rapides et liste des éléments.
 
