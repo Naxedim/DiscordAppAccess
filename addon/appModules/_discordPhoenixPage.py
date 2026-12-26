@@ -47,6 +47,8 @@ CLASSE_TITRE = "mana-heading-named-by-text"
 ENFANTS_EN_LIGNE_MAX = 12
 # Fenêtre (0) > panneau Discord (1) > grandes parties (2).
 PROFONDEUR_REGION = 2
+# Rôles web qui font d'un groupe une région (touche D), à toute profondeur : Phoenix les donne depuis la 2.0.102170.
+ROLES_REGION = {"navigation", "main", "complementary", "region", "banner", "contentinfo", "search", "form"}
 
 
 
@@ -98,20 +100,27 @@ def champDeConteneur(noeud, profondeur):
 		# l'heure des messages à la suite y manquait, et la touche des articles n'y allait pas (26/12).
 		return _champ(Role.ARTICLE, states=set(noeud.etats))
 	if role == Role.GROUPING:
-		# Seules les grandes parties de la fenêtre (serveurs, salons, messages, membres) sont annoncées, comme
-		# les régions d'une page (touche D). Les autres groupes répètent leur contenu (un message entier).
-		if not noeud.nom or noeud.focalisable or profondeur > PROFONDEUR_REGION:
+		# Seules les régions sont annoncées (touche D) : celles que Phoenix marque, sinon les grandes parties de la
+		# fenêtre (serveurs, salons, messages, membres). Les autres groupes répètent leur contenu (un message entier).
+		type_ = noeud.roleWeb if noeud.roleWeb in ROLES_REGION else None
+		interieure = profondeur > PROFONDEUR_REGION
+		if noeud.focalisable or (type_ is None and interieure) or (not noeud.nom and type_ in (None, "region")):
 			return None
+		if type_ is None:
+			type_ = getattr(noeud, "typeRegion", None) or "region"
+		premier = noeud.enfants[0] if noeud.enfants else None
 		if (
-			getattr(noeud, "typeRegion", None) == "groupe" and len(noeud.enfants) > 1
-			and _estTexteSimple(noeud.enfants[0]) and noeud.enfants[0].nom == noeud.nom
+			len(noeud.enfants) > 1 and premier.role == Role.STATICTEXT and premier.nom == noeud.nom
+			and ((type_ == "groupe" and _estTexteSimple(premier)) or (type_ == "region" and interieure))
 		):
-			# Partie d'une fenêtre qui commence par son titre (« Membre depuis » d'un profil) : le titre la nomme
-			# déjà. Pas les régions de la page : « Liste des membres » perdait sa région complémentaire (15/12).
+			# Partie qui commence par son titre (« Membre depuis » d'un profil) : le titre la nomme déjà. Pas les
+			# régions de la page : « Liste des membres » perdait sa région complémentaire (15/12).
+			return None
+		if type_ == "region" and interieure and len(noeud.enfants) < 2:
+			# Une région autour d'un seul réglage (« Paramètres de la sensibilité... ») répète son nom.
 			return None
 		# Comme dans Chrome : « region » est une région (rôle REGION), les autres sont des points de repère
 		# (« principale région », « navigation région »...), sinon NVDA dit « groupe ».
-		type_ = getattr(noeud, "typeRegion", None) or "region"
 		if type_ == "groupe":
 			champ = _champ(Role.GROUPING, name=noeud.nom, states=set(noeud.etats))
 			champ["alwaysReportName"] = True
@@ -182,7 +191,8 @@ def _taille(noeud):
 
 
 def classerRegions(enfants, dansDialogue=False):
-	"""Donne à chaque grande partie le type de région de l'ancien Discord (page web), d'après sa structure :
+	"""Donne à chaque grande partie que Phoenix ne marque pas lui-même (ROLES_REGION) le type de région de l'ancien
+	Discord (page web), d'après sa structure :
 	navigation (liste des serveurs, salons du serveur, messages privés), main (le salon : il contient le
 	document des messages ; sans document, la plus grande partie qui n'est pas une navigation, comme la page
 	Amis), complementary (membres, après le salon) ; les autres restent des régions nommées. La partie juste

@@ -752,6 +752,19 @@ class Page(unittest.TestCase):
 			Noeud(Role.LINK, "Charte", focalisable=True), _texte(".")])
 		self.assertEqual(self._lignes(carte), ["[heading 2] [link] Statut", "Respecte les [link] Conditions et la [link] Charte ."])
 
+	def test_regions_donnees_par_phoenix(self):
+		# Page Amis : la colonne « En cours » et les onglets sont dans la partie principale ; la touche D n'y allait pas.
+		principale = Noeud(Role.GROUPING, "Amis", roleWeb="main", enfants=[
+			Noeud(Role.GROUPING, "Amis", roleWeb="navigation", enfants=[Noeud(Role.TAB, "Tous", focalisable=True)]),
+			Noeud(Role.GROUPING, "Personne", roleWeb="group", enfants=[_texte("Personne"), _texte("hier")]),
+			Noeud(Role.GROUPING, "En cours", roleWeb="complementary", enfants=[
+				_texte("rien"), Noeud(Role.GROUPING, "Membre depuis", roleWeb="region", enfants=[_texte("Membre depuis"), _texte("hier")]),
+				Noeud(Role.GROUPING, "Paramètres du volume", roleWeb="region", enfants=[
+					Noeud(Role.SLIDER, "Volume", focalisable=True, valeur="50%")])])])
+		page = pagePhoenix.construirePage(Noeud(Role.WINDOW, "Discord", enfants=[Noeud(Role.PANE, "Discord", enfants=[principale])]))
+		regions = [(f.champ["landmark"], f.champ.get("name")) for f in reperes.fichesDuType(page, "landmark", "next", None)]
+		self.assertEqual(regions, [("main", "Amis"), ("navigation", "Amis"), ("complementary", "En cours")])
+
 	def test_liste_des_membres_region_et_noms(self):
 		# Région qui commence par un texte à son nom : reste une région (complémentaire pour les membres).
 		groupe = Noeud(Role.GROUPING, "Membres du salon", enfants=[_texte("Membres du salon"), Noeud(Role.LIST, "Membres")])
