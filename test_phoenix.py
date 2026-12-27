@@ -3986,6 +3986,28 @@ class RelectureParZone(unittest.TestCase):
 			self.assertEqual(self.fenetre.lectures, [(3, 2)])
 		self.assertEqual(self.completes, ["première", "vide"])
 
+	def test_reaction_non_signalee_vue_avant_la_lecture_complete(self):
+		# Relecture du 27/12 : loin du curseur et sans signal, elle n'était vue qu'au bout d'une minute.
+		self._curseurSur(3, 9)
+		horloge = [time.monotonic()]
+		with unittest.mock.patch.object(self.surveillance.time, "monotonic", lambda: horloge[0]):
+			def attendre(secondes):
+				for _ in range(int(secondes * 2)):
+					horloge[0] += 0.5
+					self.document._relireSiBesoin()
+			attendre(5)
+			self.fenetre.messages[4][2] = "1 réaction"
+			attendre(32)
+			self._comme_une_lecture_complete()
+			self.assertIn("1 réaction", self.document._page.texte)
+			# La liste entière lue une fois en 37 s, et pas avant une touche.
+			self.assertEqual((self.fenetre.lectures.count((20,)), self.completes), (1, ["première"]))
+			self.document._derniereLectureComplete = horloge[0]
+			for zone in self.document._zones.zones:
+				zone.lueA, zone.listeLueA = horloge[0] - self.surveillance.AGE_ZONE - 1, horloge[0] - 60
+			self.document._relireSiBesoin(self.surveillance.AGE_MAX_COMPLET_AVANT_TOUCHE)
+			self.assertEqual((self.fenetre.lectures.count((20,)), self.completes), (1, ["première"]))
+
 	def test_sans_messages_pas_relu_sans_fin(self):
 		# Relecture du 27/12 : une page sans liste de messages (Paramètres, Amis) était relue toutes les 2 s, sans fin.
 		self.fenetre.messages.clear()

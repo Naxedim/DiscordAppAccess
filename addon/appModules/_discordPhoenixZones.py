@@ -24,6 +24,7 @@ except ImportError:  # hors du paquet (page_phoenix.py)
 # Marques d'une zone à relire, en plus de l'identifiant d'un message.
 RESTE = "reste"  # tout, sauf les messages de la liste
 LISTE = "liste"  # messages ajoutés, retirés ou renommés
+TOUS = "tous"  # tous les messages en détail : une réaction n'est pas dans le nom du message
 # Au-delà de tant de messages à relire, la liste entière coûte moins cher.
 MESSAGES_UN_PAR_UN = 15
 
@@ -60,9 +61,11 @@ class Zone:
 		self.parent, self.rang = parent, rang
 		# De la zone à la liste des messages, les deux comprises ; vide si la liste n'est pas dans cette zone.
 		self.chemin = chemin
-		# marques : RESTE, LISTE, et des identifiants de messages.
+		# marques : RESTE, LISTE, TOUS, et des identifiants de messages.
 		self.marques = set()
 		self.lueA = lueA
+		# Heure de la dernière lecture en détail de tous les messages.
+		self.listeLueA = lueA
 		self.indexer()
 
 	noeud = property(lambda self: self.parent.enfants[self.rang])
@@ -148,21 +151,26 @@ class Zones:
 	def relire(self, zone, lire, enfantsDe, maintenant=None):
 		"""Relit ce qui est marqué dans la zone. Vrai si quelque chose y a changé."""
 		marques, zone.marques = zone.marques, set()
+		if maintenant is None:
+			maintenant = time.monotonic()
 		if not zone.chemin:
 			neuf = lire(zone.noeud.element)
 			change = self._remplacer(zone.parent, zone.rang, neuf)
-			zone.lueA = time.monotonic() if maintenant is None else maintenant
+			zone.lueA = zone.listeLueA = maintenant
 		else:
 			change = False
 			if RESTE in marques:
 				change = self._relireAutourDeLaListe(zone, lire, enfantsDe)
-			messages = marques - {RESTE, LISTE}
-			if LISTE in marques or len(messages) > MESSAGES_UN_PAR_UN:
+			messages = marques - {RESTE, LISTE, TOUS}
+			if TOUS in marques:
+				change = self._relireTout(lire) or change
+				zone.listeLueA = maintenant
+			elif LISTE in marques or len(messages) > MESSAGES_UN_PAR_UN:
 				change = self._relireListe(lire, enfantsDe, messages) or change
 			elif messages:
 				change = self._relireMessages(lire, messages) or change
-			if RESTE in marques and LISTE in marques:
-				zone.lueA = time.monotonic() if maintenant is None else maintenant
+			if RESTE in marques and marques & {LISTE, TOUS}:
+				zone.lueA = maintenant
 		if change:
 			zone.indexer()
 		return change
@@ -227,13 +235,23 @@ class Zones:
 
 		gardes = [garde(rid, nom) for rid, nom, _element in vus]
 		if gardes.count(None) > MESSAGES_UN_PAR_UN:
-			neufs = lire(liste.element).enfants
-			enfants = [self._neufOuAncien(anciens.get(neuf.rid), neuf) for neuf in neufs]
-		else:
-			enfants = [
-				ancien or self._neufOuAncien(anciens.get(rid), lire(element))
-				for ancien, (rid, _nom, element) in zip(gardes, vus)
-			]
+			return self._relireTout(lire)
+		return self._garnir([
+			ancien or self._neufOuAncien(anciens.get(rid), lire(element))
+			for ancien, (rid, _nom, element) in zip(gardes, vus)
+		])
+
+	def _relireTout(self, lire):
+		"""Tous les messages en détail, en une seule lecture."""
+		neufs = lire(self.liste.element).enfants
+		if not neufs and self.liste.enfants:
+			raise ZonePerdue("liste des messages vide")
+		anciens = {enfant.rid: enfant for enfant in self.liste.enfants if enfant.rid is not None}
+		return self._garnir([self._neufOuAncien(anciens.get(neuf.rid), neuf) for neuf in neufs])
+
+	def _garnir(self, enfants):
+		"""Met ces messages dans la liste. Vrai s'ils ont changé."""
+		liste = self.liste
 		if len(enfants) == len(liste.enfants) and all(a is b for a, b in zip(enfants, liste.enfants)):
 			return False
 		liste.enfants[:] = enfants

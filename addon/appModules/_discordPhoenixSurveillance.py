@@ -27,7 +27,7 @@ from . import _discordPhoenixPage as pagePhoenix
 from . import _discordPhoenixReperes as reperes
 from ._discordPhoenixLecture import (
 	Bilan, enfantsUIA, noeudDe, noterSiLente, requeteDeCache, requeteDeSonde, ridDe, signatureUIA)
-from ._discordPhoenixZones import LISTE, RESTE, Zones, copie
+from ._discordPhoenixZones import LISTE, RESTE, TOUS, Zones, copie
 
 addonHandler.initTranslation()
 
@@ -50,6 +50,9 @@ DELAI_RETOUR = 50
 AGE_ZONE_DU_CURSEUR = 1.0
 AGE_ZONE = 10.0
 AGE_ZONE_PERIMEE = 25.0
+# Messages tous relus en détail au bout de ce temps (secondes) : une réaction que Phoenix n'a pas signalée n'était vue
+# qu'à la lecture complète, une minute après (relecture du 27/12). Une trentaine de millisecondes pour 60 messages.
+AGE_LISTE_EN_DETAIL = 25.0
 # Salon qui vient de s'ouvrir, sans aucun message (pas encore arrivés, ou vide) : la sonde n'a pas de liste à suivre ; la
 # conversation est relue au bout de AGE_SANS_LISTE secondes, pendant DUREE_SANS_LISTE secondes au plus. Ensuite, comme les
 # autres zones. Relecture du 27/12 : Paramètres, Amis, recherche, sans messages eux non plus, étaient relus sans fin.
@@ -409,6 +412,8 @@ class Surveillance:
 					and time.monotonic() - debut <= BUDGET_DES_ZONES
 				):
 					zone.marques.update((RESTE, LISTE))
+					if zone.chemin and debut - zone.listeLueA > AGE_LISTE_EN_DETAIL:
+						zone.marques.add(TOUS)
 				if not zone.marques:
 					continue
 				change = zones.relire(zone, self._lireElement, self._enfantsDe) or change
