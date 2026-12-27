@@ -479,11 +479,15 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 			log.error("discordAppAccess : réveil de la recherche impossible", exc_info=True)
 		self._minuteur = core.callLater(DELAI_REVEIL, self._reveil)
 
+	# La recherche note sa date depuis son fil, la réponse son report depuis celui de NVDA.
+	_verrou = threading.Lock()
+
 	def _noter(self, cle, valeur):
 		try:
-			etat = lireEtat(self._chemin)
-			etat[cle] = valeur
-			ecrireEtat(self._chemin, etat)
+			with self._verrou:
+				etat = lireEtat(self._chemin)
+				etat[cle] = valeur
+				ecrireEtat(self._chemin, etat)
 		except Exception:
 			log.error("discordAppAccess : état de la recherche non enregistré", exc_info=True)
 
@@ -643,8 +647,12 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 			log.info("discordAppAccess : question sur la mise à jour %s fermée par l'arrêt de NVDA" % version)
 			return
 		log.info("discordAppAccess : réponse à la mise à jour %s : %s" % (version, reponse))
-		report = apresLaReponse(reponse, time.time())
+		maintenant = time.time()
+		report = apresLaReponse(reponse, maintenant)
 		if report is not None:
+			if reponse == DEMAIN:
+				# Recherche demandée pendant un report de 7 jours, puis fenêtre fermée : le report tombait à un jour (audit 1.4.2).
+				report = max(report, reportEnCours(lireEtat(self._chemin)["postponedUntil"], maintenant))
 			self._noter("postponedUntil", report)
 		if reponse != INSTALLER:
 			return

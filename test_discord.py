@@ -669,6 +669,21 @@ class Essais(unittest.TestCase):
 			del maj.core._hasShutdownBeenTriggered
 		self.assertEqual(len(notes), 2)
 
+	def test_fermer_ne_raccourcit_pas_un_report(self):
+		# Audit 1.4.2 : report de 7 jours, recherche par le bouton, Échap : la question revenait le lendemain.
+		extension = maj.GlobalPlugin()
+		extension._chemin = os.path.join(tempfile.mkdtemp(prefix="essai-etat-"), maj.FICHIER_ETAT)
+
+		def joursApres(reponse):
+			extension._repondre(reponse, "9.0.0", "adresse")
+			return round((maj.lireEtat(extension._chemin)["postponedUntil"] - time.time()) / maj.JOUR)
+		self.assertEqual([joursApres(r) for r in (maj.DEMAIN, maj.SEPT_JOURS, maj.DEMAIN)], [1, 7, 7])
+		# 3 jours, choisi : c'est ce que le joueur veut.
+		self.assertEqual(joursApres(maj.TROIS_JOURS), 3)
+		# Une date impossible ne compte pas.
+		extension._noter("postponedUntil", time.time() + 400 * maj.JOUR)
+		self.assertEqual(joursApres(maj.DEMAIN), 1)
+
 	def test_etat_garde_dans_un_fichier_a_nous(self):
 		chemin = os.path.join(tempfile.mkdtemp(prefix="essai-etat-"), maj.FICHIER_ETAT)
 		self.assertEqual(maj.lireEtat(chemin), {"lastCheck": 0.0, "postponedUntil": 0.0})
