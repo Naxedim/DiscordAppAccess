@@ -2656,6 +2656,7 @@ class EntreeSurUnServeur(unittest.TestCase):
 		self.document._discordRepond = lambda: True
 		self.document._pasVersLesRecents = suites.append
 		self.document._relire = lambda *a: setattr(self.document, "_page", chargee)
+		self.document._joueurAilleurs = lambda: False
 		self.document._remonte, self.document._derniereTouche = False, 5
 		self.document._confirmerRecents((2,), 5)
 		self.assertEqual(suites, [])
@@ -2709,6 +2710,54 @@ class EntreeSurUnServeur(unittest.TestCase):
 		self.document._versLesRecents = 0
 		self.assertTrue(self.document.allerAuxRecents())
 		self.assertEqual(chaines, [1, 1])
+
+	def test_retour_aux_recents_interrompu_par_le_joueur(self):
+		# Audit 1.4.2 : la molette continuait, puis le curseur était ramené au dernier message et lu.
+		document = self.document
+		document.isAlive = True
+		document._page = pagePhoenix.construirePage(Noeud(Role.WINDOW, "Discord", enfants=[Noeud(Role.LIST, "Messages",
+			enfants=[Noeud(Role.LISTITEM, "", enfants=[Noeud(Role.GROUPING, "Auteur , message , 12:00", rid=(1,),
+				focalisable=True, enfants=[_texte("message")])])])]))
+		document._discordRepond = lambda: True
+		document._relire = lambda *a: False
+		document._dernierVisible = lambda: False
+		document._objetDeFiche = lambda fiche: None
+		focus, salon, suites, lus = [types.SimpleNamespace(windowHandle=1)], [False], [], []
+		document._salonChange = lambda: salon[0]
+		document._allerEtLire = lus.append
+		defilement = sys.modules["appModules._discordPhoenixDefilement"]
+		wx = types.SimpleNamespace(CallLater=lambda delai, fonction, *args: suites.append((fonction, args)))
+		with unittest.mock.patch.object(defilement, "wx", wx), \
+				unittest.mock.patch.object(defilement.api, "getFocusObject", lambda: focus[0]):
+			def pas():
+				fonction, args = suites.pop()
+				fonction(*args)
+				return len(suites)
+
+			def lancer():
+				suites.clear()
+				focus[0], salon[0], document._derniereToucheVoulue = types.SimpleNamespace(windowHandle=1), False, 7
+				document.allerAuxRecents()
+				self.assertEqual((len(suites), pas()), (1, 1))
+
+			def touche():
+				document._derniereToucheVoulue = 8
+
+			def autreFenetre():
+				focus[0] = types.SimpleNamespace(windowHandle=2)
+
+			def autreSalon():
+				salon[0] = True
+
+			for geste in (touche, autreFenetre, autreSalon):
+				lancer()
+				geste()
+				self.assertEqual((pas(), document._versLesRecents, lus), (0, 0, []), geste.__name__)
+			# Ctrl+Fin pressé de nouveau en chemin : la chaîne reprend.
+			lancer()
+			touche()
+			document.allerAuxRecents()
+			self.assertEqual(pas(), 1)
 
 	def test_chaine_arretee_remise_a_zero(self):
 		# Relecture du 16/12 : chaîne arrêtée sans arriver en bas (Discord figé, liste introuvable), le

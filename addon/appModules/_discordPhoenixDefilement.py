@@ -9,6 +9,7 @@ la molette est postée à la fenêtre (posterMessages), le pointeur ne bouge pas
 import time
 
 import addonHandler
+import api
 import braille
 import wx
 from logHandler import log
@@ -209,7 +210,7 @@ class Defilement:
 	def _verifierEnBas(self, ridAvant):
 		"""Après un défilement vers le bas fait en lisant : si l'on est arrivé en bas, le bouton s'en va."""
 		try:
-			if not self.isAlive or not getattr(self, "_remonte", False):
+			if not self.isAlive or not getattr(self, "_remonte", False) or api.getFocusObject() not in self:
 				return
 			self._relire()
 			if self._enBas(ridAvant):
@@ -234,10 +235,19 @@ class Defilement:
 			self, "_dernierDefilement", 0) < 2 * DELAI_RECENTS / 1000
 		self._versLesRecents = ESSAIS_RECENTS
 		self._recentsAConfirmer = True
+		self._toucheDesRecents = getattr(self, "_derniereToucheVoulue", 0)
 		if not enCours:
 			# Ctrl+Fin pressé deux fois : une seule chaîne de défilement (deux allaient deux fois plus vite).
 			self._pasVersLesRecents(None)
 		return True
+
+	def _joueurAilleurs(self):
+		"""Vrai si le joueur a fait autre chose depuis Ctrl+Fin : une touche, un autre salon, une autre application. La
+		molette s'arrête, et le curseur reste où il l'a mis (audit 1.4.2 : il était ramené au dernier message, lu par-dessus
+		ce que le joueur faisait). Ctrl+Fin de nouveau reprend."""
+		return (
+			getattr(self, "_derniereToucheVoulue", 0) != getattr(self, "_toucheDesRecents", 0)
+			or api.getFocusObject() not in self or self._salonChange())
 
 	def _pasVersLesRecents(self, ridAvant):
 		# Toute sortie sans nouveau défilement remet _versLesRecents à zéro : sinon Ctrl+Fin croyait la chaîne
@@ -245,6 +255,11 @@ class Defilement:
 		try:
 			# Discord figé : aucune lecture (NVDA se figerait avec lui), la chaîne s'arrête ; Ctrl+Fin la relance.
 			if not self.isAlive or not self._discordRepond():
+				self._versLesRecents = 0
+				return
+			# Pas au premier pas : la liste des éléments (NVDA+F7), d'où l'on active le bouton, a encore le focus.
+			if ridAvant is not None and self._joueurAilleurs():
+				log.info("discordAppAccess : retour aux messages récents interrompu, le joueur est ailleurs")
 				self._versLesRecents = 0
 				return
 			if ridAvant is not None:
@@ -283,7 +298,10 @@ class Defilement:
 		"""Phoenix charge parfois la suite plus d'une seconde après la molette : le curseur était alors sur un message qui
 		n'est plus le dernier. Une seule fois par Ctrl+Fin, et jamais après une touche (le joueur lit déjà)."""
 		try:
-			if not self.isAlive or getattr(self, "_derniereTouche", 0) != touche or not self._discordRepond():
+			if (
+				not self.isAlive or getattr(self, "_derniereTouche", 0) != touche or self._joueurAilleurs()
+				or not self._discordRepond()
+			):
 				return
 			self._relire()
 			dernier = reperes.dernierMessage(self._page)
