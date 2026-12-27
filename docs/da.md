@@ -75,6 +75,28 @@ GNU General Public License version 2. Forfatter: Naxedim.
 
 Den nyeste version står først.
 
+### 1.4.3
+
+#### Nyt
+
+- Ældre program: NVDA+alt+n og NVDA+alt+p siger, at de er til det nye program.
+
+#### Rettet
+
+- Nyt program: efter NVDA+alt+n virker gennemsynstilstand med det samme.
+- Nyt program: når du skifter kanal, går fokus til beskedfeltet uden at blive taget fra dig, hvis du allerede er i gang med noget andet.
+- Nyt program: når Discord er frosset, venter NVDA ikke længere sammen med det og siger, at Discord ikke svarer.
+- Nyt program: den tekst, du lige har sendt, læses ikke længere op igen.
+- Nyt program: K, B og F sætter markøren på selve elementet, ikke længere lige før det.
+- Nyt program: NVDA+F7 sorterer overskrifter efter niveau og virker på det valgte element, selv om siden har ændret sig.
+- Nyt program: Sig alt ruller ikke længere i beskederne, mens de læses op.
+- Nyt program: tilbagevenden til de seneste beskeder stopper, så snart du gør noget andet.
+- Nyt program: ved to tryk læser NVDA+alt+p kun detaljerne om taleforbindelsen.
+- Nyt program: NVDA+alt+r skriver altid en rapport, også når siden ikke kan læses.
+- Begge programmer: der søges nu virkelig efter opdateringer hver 3. time, og igen efter 5 minutter, når der ikke er netværk.
+- Begge programmer: når en opdatering tilbydes, er fokus på I morgen, så et tryk på Enter i det øjeblik ikke installerer den; spørgsmålet siges igen, når du vender tilbage til dets vindue.
+- Begge programmer: en allerede installeret opdatering tilbydes ikke igen, før NVDA genstarter.
+
 ### 1.4.2
 
 #### Nyt

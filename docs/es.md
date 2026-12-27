@@ -75,6 +75,28 @@ GNU General Public License version 2. Autor: Naxedim.
 
 La versión más reciente aparece primero.
 
+### 1.4.3
+
+#### Novedades
+
+- Aplicación anterior: NVDA+alt+n y NVDA+alt+p dicen que son para la aplicación nueva.
+
+#### Correcciones
+
+- Aplicación nueva: después de NVDA+alt+n, el modo exploración funciona enseguida.
+- Aplicación nueva: al cambiar de canal, el foco va al campo de mensaje sin que se le quite si ya está haciendo otra cosa.
+- Aplicación nueva: cuando Discord se congela, NVDA ya no espera con él y dice que Discord no responde.
+- Aplicación nueva: el texto que acaba de enviar ya no se vuelve a leer.
+- Aplicación nueva: K, B y F ponen el cursor en el propio elemento, ya no justo antes.
+- Aplicación nueva: NVDA+F7 ordena los encabezados por nivel y actúa sobre el elemento elegido aunque la página haya cambiado.
+- Aplicación nueva: Verbalizar todo ya no desplaza los mensajes mientras los lee.
+- Aplicación nueva: la vuelta a los mensajes recientes se detiene en cuanto usted hace otra cosa.
+- Aplicación nueva: con dos pulsaciones, NVDA+alt+p solo lee los detalles de la voz.
+- Aplicación nueva: NVDA+alt+r escribe siempre un informe, incluso cuando la página no se puede leer.
+- Ambas aplicaciones: las actualizaciones se buscan de verdad cada 3 horas, y de nuevo a los 5 minutos cuando no hay red.
+- Ambas aplicaciones: cuando se ofrece una actualización, el foco está en Mañana, para que un Intro pulsado en ese momento no la instale; la pregunta se repite cuando vuelve a su ventana.
+- Ambas aplicaciones: una actualización ya instalada no se vuelve a ofrecer antes de que se reinicie NVDA.
+
 ### 1.4.2
 
 #### Novedades

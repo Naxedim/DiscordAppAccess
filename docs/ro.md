@@ -75,6 +75,28 @@ GNU General Public License version 2. Autor: Naxedim.
 
 Cea mai recentă versiune este prima.
 
+### 1.4.3
+
+#### Noutăți
+
+- Aplicația veche: NVDA+alt+n și NVDA+alt+p spun că sunt pentru aplicația nouă.
+
+#### Corecturi
+
+- Aplicația nouă: după NVDA+alt+n, modul de navigare funcționează imediat.
+- Aplicația nouă: când schimbați canalul, focalizarea trece în câmpul de mesaj fără să vă fie luată dacă faceți deja altceva.
+- Aplicația nouă: când Discord îngheață, NVDA nu mai așteaptă odată cu el și spune că Discord nu răspunde.
+- Aplicația nouă: textul pe care tocmai l-ați trimis nu mai este citit din nou.
+- Aplicația nouă: K, B și F pun cursorul chiar pe element, nu chiar înaintea lui.
+- Aplicația nouă: NVDA+F7 ordonează titlurile după nivel și acționează asupra elementului ales chiar dacă pagina s-a schimbat.
+- Aplicația nouă: Rostește tot nu mai derulează mesajele în timp ce le citește.
+- Aplicația nouă: revenirea la mesajele recente se oprește imediat ce faceți altceva.
+- Aplicația nouă: la două apăsări, NVDA+alt+p citește doar detaliile despre voce.
+- Aplicația nouă: NVDA+alt+r scrie întotdeauna un raport, chiar și când pagina nu poate fi citită.
+- Ambele aplicații: actualizările sunt căutate cu adevărat la fiecare 3 ore și din nou după 5 minute când nu există rețea.
+- Ambele aplicații: când este propusă o actualizare, focalizarea este pe Mâine, pentru ca un Enter apăsat în acel moment să nu o instaleze; întrebarea este rostită din nou când reveniți în fereastra ei.
+- Ambele aplicații: o actualizare deja instalată nu mai este propusă din nou înainte de repornirea NVDA.
+
 ### 1.4.2
 
 #### Noutăți

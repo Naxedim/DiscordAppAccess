@@ -75,6 +75,28 @@ GNU General Public License version 2. Tác giả: Naxedim.
 
 Phiên bản mới nhất nằm trên cùng.
 
+### 1.4.3
+
+#### Tính năng mới
+
+- Ứng dụng cũ: NVDA+alt+n và NVDA+alt+p thông báo rằng chúng dành cho ứng dụng mới.
+
+#### Đã sửa
+
+- Ứng dụng mới: sau khi nhấn NVDA+alt+n, chế độ duyệt hoạt động ngay.
+- Ứng dụng mới: khi bạn đổi kênh, tiêu điểm chuyển đến ô nhập tin nhắn mà không bị giành khỏi bạn nếu bạn đã đang làm việc khác.
+- Ứng dụng mới: khi Discord bị treo, NVDA không còn chờ theo mà báo rằng Discord không phản hồi.
+- Ứng dụng mới: văn bản bạn vừa gửi không còn bị đọc lại.
+- Ứng dụng mới: K, B và F đặt con trỏ ngay trên phần tử, không còn ở ngay trước nó.
+- Ứng dụng mới: NVDA+F7 sắp xếp tiêu đề theo cấp và thao tác đúng phần tử đã chọn dù trang đã thay đổi.
+- Ứng dụng mới: Đọc tất cả không còn cuộn các tin nhắn trong khi đọc chúng.
+- Ứng dụng mới: việc quay về các tin nhắn gần đây sẽ dừng ngay khi bạn làm việc khác.
+- Ứng dụng mới: khi nhấn hai lần, NVDA+alt+p chỉ đọc chi tiết về kết nối thoại.
+- Ứng dụng mới: NVDA+alt+r luôn ghi báo cáo, ngay cả khi không đọc được trang.
+- Cả hai ứng dụng: bản cập nhật giờ được kiểm tra thực sự cứ 3 giờ một lần, và kiểm tra lại sau 5 phút khi không có mạng.
+- Cả hai ứng dụng: khi có đề nghị cập nhật, tiêu điểm nằm ở Ngày mai, để phím Enter gõ đúng lúc đó không cài đặt bản cập nhật; câu hỏi được đọc lại khi bạn quay lại cửa sổ của nó.
+- Cả hai ứng dụng: bản cập nhật đã cài đặt không còn được đề nghị lại trước khi NVDA khởi động lại.
+
 ### 1.4.2
 
 #### Tính năng mới

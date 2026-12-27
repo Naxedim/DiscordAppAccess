@@ -75,6 +75,28 @@ GNU General Public License version 2. Autor: Naxedim.
 
 Nejnovější verze je uvedena jako první.
 
+### 1.4.3
+
+#### Novinky
+
+- Starší aplikace: NVDA+alt+n a NVDA+alt+p oznámí, že jsou určeny pro novou aplikaci.
+
+#### Opravy
+
+- Nová aplikace: po NVDA+alt+n funguje režim prohlížení hned.
+- Nová aplikace: při změně kanálu přejde fokus do pole pro zprávu, ale nebude vám sebrán, pokud už děláte něco jiného.
+- Nová aplikace: když Discord přestane reagovat, NVDA už nečeká s ním a oznámí, že Discord neodpovídá.
+- Nová aplikace: právě odeslaný text se už nečte znovu.
+- Nová aplikace: K, B a F umístí kurzor přímo na prvek, už ne těsně před něj.
+- Nová aplikace: NVDA+F7 řadí nadpisy podle úrovně a provede akci se zvoleným prvkem, i když se stránka změnila.
+- Nová aplikace: plynulé čtení už během čtení neposouvá zprávy.
+- Nová aplikace: návrat k nejnovějším zprávám se zastaví, jakmile začnete dělat něco jiného.
+- Nová aplikace: při dvojím stisku přečte NVDA+alt+p jen podrobnosti o hlasovém spojení.
+- Nová aplikace: NVDA+alt+r vždy zapíše hlášení, i když stránku nelze přečíst.
+- Obě aplikace: aktualizace se teď opravdu hledají každé 3 hodiny, a když není síť, znovu po 5 minutách.
+- Obě aplikace: když je nabídnuta aktualizace, fokus je na tlačítku Zítra, aby ji Enter stisknutý v tu chvíli nenainstaloval; otázka se zopakuje, když se vrátíte do jejího okna.
+- Obě aplikace: už nainstalovaná aktualizace se před restartem NVDA znovu nenabízí.
+
 ### 1.4.2
 
 #### Novinky

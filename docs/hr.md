@@ -75,6 +75,28 @@ GNU General Public License version 2. Autor: Naxedim.
 
 Najnovija verzija je prva.
 
+### 1.4.3
+
+#### Novo
+
+- Starija aplikacija: NVDA+alt+n i NVDA+alt+p kažu da su namijenjeni novoj aplikaciji.
+
+#### Ispravljeno
+
+- Nova aplikacija: nakon NVDA+alt+n modus pregleda radi odmah.
+- Nova aplikacija: kad promijenite kanal, fokus ide u polje za poruku, ali vam se ne oduzima ako već radite nešto drugo.
+- Nova aplikacija: kad se Discord zamrzne, NVDA više ne čeka s njim i kaže da Discord ne reagira.
+- Nova aplikacija: tekst koji ste upravo poslali više se ne čita ponovno.
+- Nova aplikacija: K, B i F postavljaju kursor na sam element, a ne više neposredno ispred njega.
+- Nova aplikacija: NVDA+F7 razvrstava naslove po razini i djeluje na odabrani element čak i ako se stranica promijenila.
+- Nova aplikacija: Izgovori sve više ne pomiče poruke dok ih čita.
+- Nova aplikacija: povratak na nedavne poruke prekida se čim počnete raditi nešto drugo.
+- Nova aplikacija: kad se pritisne dvaput, NVDA+alt+p čita samo pojedinosti o glasovnoj vezi.
+- Nova aplikacija: NVDA+alt+r uvijek zapisuje izvješće, čak i kad se stranica ne može pročitati.
+- Obje aplikacije: ažuriranja se sada doista traže svaka 3 sata, a kad nema mreže, ponovno nakon 5 minuta.
+- Obje aplikacije: kad se ponudi ažuriranje, fokus je na gumbu Sutra, tako da ga Enter pritisnut u tom trenutku ne instalira; pitanje se ponovno izgovara kad se vratite u njegov prozor.
+- Obje aplikacije: već instalirano ažuriranje više se ne nudi ponovno prije ponovnog pokretanja NVDA-a.
+
 ### 1.4.2
 
 #### Novo

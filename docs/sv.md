@@ -75,6 +75,28 @@ GNU General Public License version 2. Upphovsman: Naxedim.
 
 Den senaste versionen kommer först.
 
+### 1.4.3
+
+#### Nytt
+
+- Äldre appen: NVDA+alt+n och NVDA+alt+p säger att de är till för den nya appen.
+
+#### Rättat
+
+- Nya appen: efter NVDA+alt+n fungerar läsläget direkt.
+- Nya appen: när du byter kanal går fokus till meddelandefältet utan att tas ifrån dig om du redan gör något annat.
+- Nya appen: när Discord hänger sig väntar NVDA inte längre med det utan säger att Discord inte svarar.
+- Nya appen: texten du just skickade läses inte längre upp igen.
+- Nya appen: K, B och F sätter markören på själva elementet, inte längre precis före det.
+- Nya appen: NVDA+F7 sorterar rubrikerna efter nivå och utför åtgärden på det valda elementet även om sidan har ändrats.
+- Nya appen: Läs allt rullar inte längre meddelandena medan de läses.
+- Nya appen: återgången till de senaste meddelandena avbryts så fort du gör något annat.
+- Nya appen: vid två tryck läser NVDA+alt+p bara upp röstdetaljerna.
+- Nya appen: NVDA+alt+r skriver alltid en rapport, även när sidan inte kan läsas.
+- Båda apparna: uppdateringar söks nu verkligen var tredje timme, och igen efter 5 minuter när nätverk saknas.
+- Båda apparna: när en uppdatering erbjuds ligger fokus på I morgon, så att ett Enter som trycks just då inte installerar den; frågan läses upp igen när du kommer tillbaka till dess fönster.
+- Båda apparna: en redan installerad uppdatering erbjuds inte längre igen innan NVDA startats om.
+
 ### 1.4.2
 
 #### Nytt

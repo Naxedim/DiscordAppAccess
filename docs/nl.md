@@ -75,6 +75,28 @@ GNU General Public License version 2. Auteur: Naxedim.
 
 De nieuwste versie staat bovenaan.
 
+### 1.4.3
+
+#### Nieuw
+
+- Oudere app: NVDA+alt+n en NVDA+alt+p zeggen dat ze voor de nieuwe app zijn.
+
+#### Opgelost
+
+- Nieuwe app: na NVDA+alt+n werkt de bladermodus meteen.
+- Nieuwe app: als u van kanaal wisselt, gaat de focus naar het berichtveld, zonder u te worden afgenomen als u al iets anders doet.
+- Nieuwe app: als Discord vastloopt, wacht NVDA niet meer mee en zegt dat Discord niet reageert.
+- Nieuwe app: de tekst die u net hebt verzonden wordt niet meer opnieuw gelezen.
+- Nieuwe app: K, B en F zetten de cursor op het element zelf, niet meer er net vóór.
+- Nieuwe app: NVDA+F7 sorteert koppen op niveau en werkt op het gekozen element, ook als de pagina is veranderd.
+- Nieuwe app: Alles lezen verschuift de berichten niet meer tijdens het lezen.
+- Nieuwe app: het terugkeren naar recente berichten stopt zodra u iets anders doet.
+- Nieuwe app: tweemaal gedrukt leest NVDA+alt+p alleen de details van de spraakverbinding.
+- Nieuwe app: NVDA+alt+r schrijft altijd een rapport, ook als de pagina niet kan worden gelezen.
+- Beide apps: er wordt nu echt om de 3 uur naar updates gezocht, en na 5 minuten opnieuw als er geen netwerk is.
+- Beide apps: als een update wordt aangeboden, staat de focus op Morgen, zodat een Enter die op dat moment wordt getypt die niet installeert; de vraag wordt opnieuw uitgesproken als u terugkeert naar het venster ervan.
+- Beide apps: een al geïnstalleerde update wordt niet meer opnieuw aangeboden vóór NVDA opnieuw is gestart.
+
 ### 1.4.2
 
 #### Nieuw

@@ -75,6 +75,28 @@ GNU General Public License version 2. Yazar: Naxedim.
 
 En yeni sürüm en üsttedir.
 
+### 1.4.3
+
+#### Yenilikler
+
+- Eski uygulama: NVDA+alt+n ve NVDA+alt+p, yeni uygulama için olduklarını söyler.
+
+#### Düzeltmeler
+
+- Yeni uygulama: NVDA+alt+n tuşlarından sonra tarama kipi hemen çalışır.
+- Yeni uygulama: kanal değiştirdiğinizde odak mesaj alanına gider, ancak başka bir şeyle uğraşmaya başladıysanız odak sizden alınmaz.
+- Yeni uygulama: Discord donduğunda NVDA artık onunla birlikte beklemez ve Discord'un yanıt vermediğini söyler.
+- Yeni uygulama: az önce gönderdiğiniz metin artık yeniden okunmaz.
+- Yeni uygulama: K, B ve F imleci artık öğenin hemen öncesine değil, öğenin kendisine koyar.
+- Yeni uygulama: NVDA+F7 başlıkları düzeylerine göre sıralar ve sayfa değişmiş olsa bile seçilen öğe üzerinde işlem yapar.
+- Yeni uygulama: Tümünü oku artık mesajları okurken kaydırmaz.
+- Yeni uygulama: son mesajlara dönüş, başka bir şey yaptığınız anda durur.
+- Yeni uygulama: iki kez basıldığında NVDA+alt+p yalnızca ses bağlantısının ayrıntılarını okur.
+- Yeni uygulama: sayfa okunamadığında bile NVDA+alt+r her zaman bir rapor yazar.
+- Her iki uygulama: güncellemeler artık gerçekten 3 saatte bir, ağ yoksa 5 dakika sonra yeniden denetlenir.
+- Her iki uygulama: bir güncelleme önerildiğinde odak Yarın düğmesindedir, böylece o anda basılan Enter onu yüklemez; penceresine döndüğünüzde soru yeniden söylenir.
+- Her iki uygulama: yüklenmiş bir güncelleme, NVDA yeniden başlatılmadan önce artık tekrar önerilmez.
+
 ### 1.4.2
 
 #### Yenilikler

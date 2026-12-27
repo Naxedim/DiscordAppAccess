@@ -75,6 +75,28 @@ GNU General Public License version 2. Autor: Naxedim.
 
 Die neueste Version steht zuerst.
 
+### 1.4.3
+
+#### Neu
+
+- Ältere App: NVDA+alt+n und NVDA+alt+p sagen, dass sie für die neue App sind.
+
+#### Behoben
+
+- Neue App: Nach NVDA+alt+n funktioniert der Lesemodus sofort.
+- Neue App: Beim Kanalwechsel geht der Fokus in das Nachrichtenfeld, ohne Ihnen weggenommen zu werden, wenn Sie schon etwas anderes tun.
+- Neue App: Wenn Discord hängt, wartet NVDA nicht mehr mit ihm, sondern sagt, dass Discord nicht reagiert.
+- Neue App: Der gerade gesendete Text wird nicht mehr erneut gelesen.
+- Neue App: K, B und F setzen den Cursor auf das Element selbst, nicht mehr kurz davor.
+- Neue App: NVDA+F7 sortiert die Überschriften nach Ebene und wirkt auf das gewählte Element, auch wenn sich die Seite geändert hat.
+- Neue App: „Alles vorlesen“ scrollt die Nachrichten beim Lesen nicht mehr.
+- Neue App: Die Rückkehr zu den neuesten Nachrichten bricht ab, sobald Sie etwas anderes tun.
+- Neue App: Zweimal gedrückt liest NVDA+alt+p nur die Details zur Sprachverbindung.
+- Neue App: NVDA+alt+r schreibt immer einen Bericht, auch wenn die Seite nicht gelesen werden kann.
+- Beide Apps: Updates werden wirklich alle 3 Stunden gesucht, und ohne Netzwerk erneut nach 5 Minuten.
+- Beide Apps: Wenn ein Update angeboten wird, liegt der Fokus auf Morgen, damit ein in diesem Moment getipptes Enter es nicht installiert; die Frage wird erneut angesagt, wenn Sie in ihr Fenster zurückkehren.
+- Beide Apps: Ein bereits installiertes Update wird vor dem Neustart von NVDA nicht mehr erneut angeboten.
+
 ### 1.4.2
 
 #### Neu

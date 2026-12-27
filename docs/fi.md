@@ -75,6 +75,28 @@ GNU General Public License version 2. Tekijä: Naxedim.
 
 Uusin versio on ensimmäisenä.
 
+### 1.4.3
+
+#### Uutta
+
+- Vanhempi sovellus: NVDA+alt+n ja NVDA+alt+p kertovat, että ne ovat uutta sovellusta varten.
+
+#### Korjattu
+
+- Uusi sovellus: NVDA+alt+n-komennon jälkeen selaustila toimii heti.
+- Uusi sovellus: kun vaihdat kanavaa, kohdistus siirtyy viestikenttään, mutta sitä ei viedä sinulta, jos teet jo jotain muuta.
+- Uusi sovellus: kun Discord jäätyy, NVDA ei enää odota sen mukana vaan kertoo, että Discord ei vastaa.
+- Uusi sovellus: juuri lähettämääsi tekstiä ei enää lueta uudelleen.
+- Uusi sovellus: K, B ja F vievät kohdistimen itse kohteeseen, eivät enää juuri sen eteen.
+- Uusi sovellus: NVDA+F7 järjestää otsikot tason mukaan ja toimii valitussa kohteessa, vaikka sivu olisi muuttunut.
+- Uusi sovellus: jatkuva luku ei enää vieritä viestejä lukiessaan niitä.
+- Uusi sovellus: paluu uusimpiin viesteihin keskeytyy heti, kun teet jotain muuta.
+- Uusi sovellus: kahdesti painettuna NVDA+alt+p lukee vain ääniyhteyden tiedot.
+- Uusi sovellus: NVDA+alt+r kirjoittaa aina raportin, myös silloin kun sivua ei voi lukea.
+- Molemmat sovellukset: päivityksiä etsitään nyt todella 3 tunnin välein, ja ilman verkkoyhteyttä uudelleen 5 minuutin kuluttua.
+- Molemmat sovellukset: kun päivitystä tarjotaan, kohdistus on Huomenna-painikkeessa, jotta sillä hetkellä painettu Enter ei asenna sitä; kysymys luetaan uudelleen, kun palaat sen ikkunaan.
+- Molemmat sovellukset: jo asennettua päivitystä ei enää tarjota uudelleen ennen NVDA:n uudelleenkäynnistystä.
+
 ### 1.4.2
 
 #### Uutta

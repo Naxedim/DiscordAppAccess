@@ -75,6 +75,28 @@ GNU General Public License version 2. Autorius: Naxedim.
 
 Naujausia versija pateikiama pirma.
 
+### 1.4.3
+
+#### Naujovės
+
+- Senesnė programa: NVDA+alt+n ir NVDA+alt+p pasako, kad jie skirti naujai programai.
+
+#### Pataisymai
+
+- Nauja programa: paspaudus NVDA+alt+n, naršymo veiksena veikia iš karto.
+- Nauja programa: pakeitus kanalą, fokusas pereina į žinutės lauką, bet nėra iš jūsų atimamas, jei jau darote ką nors kita.
+- Nauja programa: kai Discord užstringa, NVDA nebelaukia kartu ir pasako, kad Discord neatsako.
+- Nauja programa: ką tik išsiųstas tekstas nebeskaitomas dar kartą.
+- Nauja programa: K, B ir F perkelia žymeklį ant paties elemento, o nebe prieš jį.
+- Nauja programa: NVDA+F7 rikiuoja antraštes pagal lygį ir veikia su pasirinktu elementu, net jei puslapis pasikeitė.
+- Nauja programa: komanda „Skaityti viską“ nebeslenka žinučių, kol jas skaito.
+- Nauja programa: grįžimas prie naujausių žinučių nutraukiamas, kai tik imatės ko nors kito.
+- Nauja programa: paspaudus du kartus, NVDA+alt+p perskaito tik balso ryšio duomenis.
+- Nauja programa: NVDA+alt+r visada įrašo ataskaitą, net kai puslapio perskaityti nepavyksta.
+- Abi programos: naujinimų dabar tikrai ieškoma kas 3 valandas, o kai nėra tinklo – dar kartą po 5 minučių.
+- Abi programos: kai siūlomas naujinimas, fokusas yra ant mygtuko „Rytoj“, kad tuo metu paspaustas Enter jo neįdiegtų; klausimas pakartojamas, kai grįžtate į jo langą.
+- Abi programos: jau įdiegtas naujinimas nebesiūlomas dar kartą, kol NVDA nepaleista iš naujo.
+
 ### 1.4.2
 
 #### Naujovės

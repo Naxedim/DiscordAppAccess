@@ -75,6 +75,28 @@ GNU General Public License version 2. Pembuat: Naxedim.
 
 Versi terbaru ada di urutan pertama.
 
+### 1.4.3
+
+#### Baru
+
+- Aplikasi lama: NVDA+alt+n dan NVDA+alt+p memberi tahu bahwa keduanya untuk aplikasi baru.
+
+#### Diperbaiki
+
+- Aplikasi baru: setelah NVDA+alt+n, mode jelajah langsung berfungsi.
+- Aplikasi baru: saat Anda berganti saluran, fokus pindah ke kolom pesan tanpa direbut dari Anda jika Anda sudah melakukan hal lain.
+- Aplikasi baru: saat Discord macet, NVDA tidak lagi ikut menunggu dan memberi tahu bahwa Discord tidak merespons.
+- Aplikasi baru: teks yang baru saja Anda kirim tidak lagi dibaca ulang.
+- Aplikasi baru: K, B, dan F menempatkan kursor pada elemen itu sendiri, tidak lagi tepat sebelumnya.
+- Aplikasi baru: NVDA+F7 mengurutkan judul menurut tingkat, dan bertindak pada elemen yang dipilih meskipun halaman sudah berubah.
+- Aplikasi baru: Baca semua tidak lagi menggulir pesan saat membacanya.
+- Aplikasi baru: proses kembali ke pesan terbaru berhenti begitu Anda melakukan hal lain.
+- Aplikasi baru: jika ditekan dua kali, NVDA+alt+p hanya membaca rincian koneksi suara.
+- Aplikasi baru: NVDA+alt+r selalu menulis laporan, bahkan saat halaman tidak dapat dibaca.
+- Kedua aplikasi: pembaruan kini benar-benar dicari setiap 3 jam, dan sekali lagi setelah 5 menit jika tidak ada jaringan.
+- Kedua aplikasi: saat pembaruan ditawarkan, fokus berada di Besok, sehingga Enter yang ditekan pada saat itu tidak memasangnya; pertanyaannya diucapkan lagi saat Anda kembali ke jendelanya.
+- Kedua aplikasi: pembaruan yang sudah dipasang tidak lagi ditawarkan sebelum NVDA dimulai ulang.
+
 ### 1.4.2
 
 #### Baru

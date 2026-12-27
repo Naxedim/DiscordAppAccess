@@ -75,6 +75,28 @@ GNU General Public License version 2. Autore: Naxedim.
 
 La versione più recente è la prima.
 
+### 1.4.3
+
+#### Novità
+
+- Vecchia app: NVDA+alt+n e NVDA+alt+p dicono che sono per la nuova app.
+
+#### Correzioni
+
+- Nuova app: dopo NVDA+alt+n, la modalità navigazione funziona subito.
+- Nuova app: quando si cambia canale, il focus va nel campo del messaggio senza esserti tolto se stai già facendo altro.
+- Nuova app: quando Discord si blocca, NVDA non aspetta più insieme a lui e dice che Discord non risponde.
+- Nuova app: il testo che hai appena inviato non viene più riletto.
+- Nuova app: K, B e F mettono il cursore sull'elemento stesso, non più subito prima.
+- Nuova app: NVDA+F7 ordina i titoli per livello e agisce sull'elemento scelto anche se la pagina è cambiata.
+- Nuova app: Dire tutto non fa più scorrere i messaggi mentre li legge.
+- Nuova app: il ritorno ai messaggi recenti si interrompe appena fai qualcos'altro.
+- Nuova app: premuto due volte, NVDA+alt+p legge solo i dettagli della voce.
+- Nuova app: NVDA+alt+r scrive sempre un rapporto, anche quando la pagina non può essere letta.
+- Entrambe le app: gli aggiornamenti vengono cercati davvero ogni 3 ore, e di nuovo dopo 5 minuti quando manca la rete.
+- Entrambe le app: quando viene proposto un aggiornamento, il focus è su Domani, così un Invio premuto in quel momento non lo installa; la domanda viene ripetuta quando torni alla sua finestra.
+- Entrambe le app: un aggiornamento già installato non viene più riproposto prima del riavvio di NVDA.
+
 ### 1.4.2
 
 #### Novità

@@ -75,6 +75,28 @@ GNU General Public License version 2. Szerző: Naxedim.
 
 A legújabb verzió van elöl.
 
+### 1.4.3
+
+#### Újdonságok
+
+- Régebbi alkalmazás: az NVDA+alt+n és az NVDA+alt+p bemondja, hogy az új alkalmazáshoz valók.
+
+#### Javítások
+
+- Új alkalmazás: az NVDA+alt+n után a böngészőmód azonnal működik.
+- Új alkalmazás: csatornaváltáskor a fókusz az üzenetmezőbe kerül, de nem veszi el öntől, ha már mással foglalkozik.
+- Új alkalmazás: ha a Discord lefagy, az NVDA már nem várakozik vele együtt, hanem közli, hogy a Discord nem válaszol.
+- Új alkalmazás: az imént elküldött szöveg már nem hangzik el újra.
+- Új alkalmazás: a K, B és F a kurzort magára az elemre viszi, már nem közvetlenül elé.
+- Új alkalmazás: az NVDA+F7 szint szerint rendezi a címsorokat, és a kiválasztott elemen hajtja végre a műveletet, még ha az oldal meg is változott.
+- Új alkalmazás: a folyamatos felolvasás olvasás közben már nem görgeti az üzeneteket.
+- Új alkalmazás: a legfrissebb üzenetekhez való visszatérés leáll, amint mást csinál.
+- Új alkalmazás: kétszer megnyomva az NVDA+alt+p csak a hangkapcsolat részleteit olvassa fel.
+- Új alkalmazás: az NVDA+alt+r mindig ír jelentést, akkor is, ha az oldal nem olvasható.
+- Mindkét alkalmazás: a frissítések keresése most már valóban 3 óránként történik, hálózat hiányában pedig 5 perc múlva újra.
+- Mindkét alkalmazás: frissítés felkínálásakor a fókusz a Holnap gombon van, így az abban a pillanatban lenyomott Enter nem telepíti; a kérdés újra elhangzik, amikor visszatér az ablakába.
+- Mindkét alkalmazás: a már telepített frissítést a program az NVDA újraindítása előtt nem kínálja fel újra.
+
 ### 1.4.2
 
 #### Újdonságok
