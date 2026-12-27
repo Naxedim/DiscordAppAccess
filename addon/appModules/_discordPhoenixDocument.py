@@ -165,10 +165,16 @@ class DocumentPhoenix(Surveillance, Defilement, Survol, Actions, browseMode.Brow
 		except Exception:
 			avertir("discordAppAccess : relecture impossible")
 
+	# L'arbre de Phoenix dont vient la page ; None tant qu'aucune lecture n'a réussi.
+	_racine = None
+
 	def texteDuRapport(self):
 		"""La page lue par NVDA et l'arbre de Phoenix d'où elle vient, relus à l'instant."""
 		from ._discordCommun import masquer
 		self._relire()
+		if self._racine is None:
+			# Aucune lecture n'a encore réussi : le rapport doit quand même s'écrire (audit 1.4.2).
+			return "Page du mode navigation : pas encore lue.\n"
 		# Textes de Discord masqués : rien de personnel dans un rapport (demande du joueur, 16/12). La place du curseur
 		# est donnée par la ligne : le masquage change la longueur des textes.
 		return "\n".join([

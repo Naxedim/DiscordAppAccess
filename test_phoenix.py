@@ -2429,6 +2429,14 @@ class EntreeSurUnServeur(unittest.TestCase):
 			self.assertEqual((document._echecsLecture, document._toutSale), (0, False))
 			self.assertFalse(document._lectureEnEchec())
 
+	def test_rapport_sans_aucune_lecture(self):
+		# Audit 1.4.2 : NVDA+alt+r échouait si la toute première lecture de la page avait échoué.
+		self.document._relire = lambda raison="autre": False
+		self.assertIn("pas encore lue", self.document.texteDuRapport())
+		racine = _fenetre()
+		self.document._racine, self.document._page, self.document._selection = racine, pagePhoenix.construirePage(racine), (0, 0)
+		self.assertIn("Arbre de Phoenix", self.document.texteDuRapport())
+
 	def test_discord_fige_aucune_relecture(self):
 		# Audit 1.3.4 : _relire et _relireSiBesoin ne lisent rien si Discord est figé, quel que soit l'appelant.
 		self.document._discordRepond = lambda: False
