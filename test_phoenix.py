@@ -1542,6 +1542,8 @@ class Survol(unittest.TestCase):
 					enfants=[message(1), message(2)])])])
 		document = types.SimpleNamespace(_page=pagePhoenix.construirePage(racine), _ridSurvole=None,
 			rootNVDAObject=types.SimpleNamespace(windowHandle=7), _minuteurSurvol=None, _relireApresSurvol=None)
+		continue_ = []
+		document._lectureContinue = lambda: bool(continue_)
 		postes = []
 		anciens = (self.survol.posterMessages, self.survol.messageDeSurvol, self.survol.repond, self.survol.wx,
 			sys.modules.get("winUser"))
@@ -1574,6 +1576,10 @@ class Survol(unittest.TestCase):
 			self.assertEqual(postes[-1], (100, 145))
 			# Deux messages survolés de suite : une seule relecture en attente.
 			self.assertEqual((len(minuteurs), arretes), (2, [0]))
+			# Lecture continue : aucun survol, la page ne change pas sous la voix.
+			continue_.append(1)
+			survoler(texte.index("épinglé 2"))
+			self.assertEqual((len(postes), len(minuteurs)), (2, 2))
 		finally:
 			(self.survol.posterMessages, self.survol.messageDeSurvol, self.survol.repond, self.survol.wx,
 				winUser) = anciens
@@ -1604,6 +1610,26 @@ class RelectureApresSurvol(unittest.TestCase):
 			document._ridSurvole = rid
 			document._relireApresSurvol()
 			self.assertEqual((lectures, document._minuteurSurvol), (attendu, None))
+
+	def test_le_message_quitte_est_relu_aussi(self):
+		# Liste lue message par message : les boutons du message survolé avant restaient dans la page.
+		_documentPhoenix()
+		survol, faits = importlib.import_module("appModules._discordPhoenixSurvol"), []
+		zone = types.SimpleNamespace(chemin=["liste"], marques=set())
+
+		class Document(survol.Survol):
+			isAlive = True
+			_zones = types.SimpleNamespace(zoneDe=lambda rid: (zone, rid) if rid else (None, None))
+			_discordRepond = lambda self: True
+
+			def _relireZones(self, seulementMarquees):
+				faits.append(sorted(zone.marques))
+				zone.marques.clear()
+		document = Document()
+		for rid in ((3, 1), (3, 2), (3, 3)):
+			document._ridSurvole = rid
+			document._relireApresSurvol()
+		self.assertEqual(faits, [[(3, 1)], [(3, 1), (3, 2)], [(3, 2), (3, 3)]])
 
 
 class Fenetres(unittest.TestCase):

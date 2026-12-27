@@ -37,11 +37,16 @@ class Survol:
 	"""Pièce du document : survol du message sous le curseur, dans les fenêtres de Discord."""
 
 	_ridSurvole = None
+	# Le message survolé à la relecture précédente : ses boutons ne sont plus là, il est relu avec le nouveau.
+	_ridRelu = None
 	# Une seule relecture en attente : dix messages parcourus vite faisaient dix lectures complètes (audit 1.4.2).
 	_minuteurSurvol = None
 
 	def _survoler(self, decalage):
 		try:
+			if self._lectureContinue():
+				# Chaque message lu était survolé, et la page relue sous la voix (relecture du 27/12).
+				return
 			page = self._page
 			if not reperes.dansUneBoite(page, decalage):
 				# Hors des fenêtres : au retour, le message sera survolé de nouveau (fenêtre rouverte).
@@ -80,6 +85,12 @@ class Survol:
 			zone, place = self._zones.zoneDe(self._ridSurvole) if self._zones is not None else (None, None)
 			if zone is not None:
 				zone.marques.add(place if zone.chemin else RESTE)
+				# Fenêtre dont la liste est lue message par message : celui d'avant gardait un bouton « Y aller » qui n'existe
+				# plus (relecture du 27/12).
+				avant, placeDAvant = self._zones.zoneDe(self._ridRelu)
+				if avant is not None:
+					avant.marques.add(placeDAvant if avant.chemin else RESTE)
+			self._ridRelu = self._ridSurvole
 			if self._relire("survol") if zone is None else self._relireZones(seulementMarquees=True):
 				import braille
 				braille.handler.handleUpdate(self)
