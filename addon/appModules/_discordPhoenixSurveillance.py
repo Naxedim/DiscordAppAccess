@@ -21,7 +21,7 @@ except ImportError:  # pragma: no cover
 	def isScriptWaiting():
 		return False
 
-from ._discordCommun import avertir, repond
+from ._discordCommun import avertir, repond, titreSansCompteur
 from . import _discordPhoenixPage as pagePhoenix
 from . import _discordPhoenixReperes as reperes
 from ._discordPhoenixLecture import (
@@ -63,6 +63,8 @@ AGE_MAX_AVANT_TOUCHE = 0.3
 # à l'autre, les relectures complètes ne s'empilent plus (Phoenix a déjà planté sous des lectures UIA rapprochées
 # juste après un changement d'onglet, 15/12). La sonde voit ensuite ce qui arrive plus tard.
 DELAI_APRES_CHANGEMENT = 1000
+# Page du nouveau salon lue il y a moins de ce temps (secondes), pour une autre raison : pas relue tout de suite.
+AGE_DEJA_LU = 0.5
 # Discord figé (il ne traite plus ses messages) : rien n'est lu, nouvel essai après ce délai (millisecondes).
 DELAI_DISCORD_FIGE = 2000
 # Sonde en échec : relecture complète les ECHECS_SONDE_MAX premières fois, puis seulement le filet.
@@ -113,9 +115,15 @@ class Surveillance:
 			self._compter("perdu", 0)
 		return max(min(ancien, longueur if fin else longueur - 1), 0)
 
+	# _titre : le salon dont l'ouverture a été suivie (focus dans le champ). _titreLu : celui de la dernière lecture complète.
+	# Un seul des deux jusqu'à la 1.4.2 : une lecture faite pour une autre raison juste après le changement (focus absent
+	# de la page) prenait le nouveau titre, le changement n'était plus vu et le focus n'allait pas dans le champ.
+	_titre = None
+	_titreLu = None
+
 	def _titreDeFenetre(self):
 		try:
-			return winUser.getWindowText(self.rootNVDAObject.windowHandle)
+			return titreSansCompteur(winUser.getWindowText(self.rootNVDAObject.windowHandle))
 		except Exception:
 			return None
 
@@ -130,8 +138,11 @@ class Surveillance:
 		après, Phoenix remplissant les messages après le titre."""
 		self._remonte = False
 		debut = time.monotonic()
-		if self._relire():
+		dejaLu = self._titreLu is not None and self._titreLu == self._titreDeFenetre()
+		if not (dejaLu and debut - getattr(self, "_derniereLectureComplete", 0) < AGE_DEJA_LU) and self._relire():
 			braille.handler.handleUpdate(self)
+		# Discord figé : rien n'a été lu, le changement sera vu de nouveau.
+		self._titre = self._titreLu
 		# Mesure (joueur, 16/12 : latence au changement de certains serveurs) : à comparer avec les blocages de
 		# Discord (comparer_blocages.py). Aucun nom : seulement des durées et un nombre.
 		log.info("discordAppAccess : changement de salon vu %d ms après la dernière touche, page relue en %d ms, "
@@ -207,15 +218,19 @@ class Surveillance:
 		# Une seule relecture, qui sert aussi à trouver la zone pour écrire (deux de suite jusqu'au 26/12).
 		aEcrire, self._focusAEcrire = getattr(self, "_focusAEcrire", False), False
 		try:
+			if self.isAlive and api.getFocusObject() in self and self._salonChange() and self._discordRepond():
+				# Encore un autre salon, que le minuteur n'a pas encore vu : c'est lui qui compte.
+				self._relireApresChangement()
+				return
 			if self.isAlive and (aEcrire or not self._lectureContinue()) and self._discordRepond():
 				if self._relire("salon"):
 					braille.handler.handleUpdate(self)
-				if aEcrire and not self._focusDansLaZone():
+				if aEcrire and self._peutPrendreLeFocus() and not self._focusDansLaZone():
 					if self._zoneAAttendre():
 						self._essaisZone -= 1
 						self._focusAEcrire = True
 						self._programmerApresChangement()
-					elif not self._toucheDepuisLOuverture():
+					else:
 						self._lireLeDernierMessage()
 			debut = getattr(self, "_debutChangement", None)
 			if debut is not None:
@@ -225,14 +240,22 @@ class Surveillance:
 		except Exception:
 			avertir("discordAppAccess : relecture impossible")
 
+	def _peutPrendreLeFocus(self):
+		"""Une seconde ou plus après l'ouverture du salon : le focus (ou le curseur) ne bouge plus si le joueur est parti dans
+		une autre application, s'il a appuyé sur une touche ou s'il écoute une lecture continue : il lit déjà, et le focus
+		mis dans le champ lui prenait sa place, ou ramenait Discord devant (audit 1.4.2)."""
+		if api.getFocusObject() in self and not self._toucheDepuisLOuverture() and not self._lectureContinue():
+			return True
+		log.info("discordAppAccess : changement de salon, le joueur est déjà ailleurs, focus laissé où il est")
+		return False
+
 	def _zoneAAttendre(self):
 		"""Vrai s'il faut réessayer (joueur, 26/12 : le champ arrivait parfois après les deux essais). Pas dans un salon où
-		l'on n'écrit pas, ni après une touche : le joueur lit déjà, le focus ne doit plus lui prendre sa place."""
-		return (
-			getattr(self, "_essaisZone", 0) > 0 and not self._salonSansZone() and not self._toucheDepuisLOuverture())
+		l'on n'écrit pas."""
+		return getattr(self, "_essaisZone", 0) > 0 and not self._salonSansZone()
 
 	def _toucheDepuisLOuverture(self):
-		return getattr(self, "_derniereTouche", 0) > getattr(self, "_salonOuvertA", 0)
+		return getattr(self, "_derniereToucheVoulue", 0) > getattr(self, "_salonOuvertA", 0)
 
 	def _lireLeDernierMessage(self):
 		"""Salon où l'on n'écrit pas (demande du joueur, 26/12) : à défaut de champ, le curseur va sur le dernier message,
@@ -458,7 +481,7 @@ class Surveillance:
 		self._lectures.compter(quoi, duree, raison)
 
 	def _relireSansMesure(self):
-		self._titre = self._titreDeFenetre()
+		titre = self._titreDeFenetre()
 		if self._requete is None:
 			self._requete = requeteDeCache()
 		# Durée de chaque étape au bilan : Phoenix (UIA), conversion en noeuds (appels COM), page (pur Python).
@@ -472,7 +495,7 @@ class Surveillance:
 		zones = Zones(noeudDe(element))
 		self._compter("uia", t1 - t0)
 		self._compter("noeuds", time.monotonic() - t1)
-		self._zones, self._toutSale = zones, False
+		self._zones, self._toutSale, self._titreLu = zones, False, titre
 		return self._refairePage()
 
 	def _refairePage(self):

@@ -282,7 +282,7 @@ class SalonDeLAncien(unittest.TestCase):
 
 	def test_messages_non_lus_pas_un_changement(self):
 		for titre in ("(3) #salon-1", "• #salon-1", "#salon-1"):
-			self.assertEqual(self.module.NON_LUS.sub("", titre), "#salon-1")
+			self.assertEqual(self.module.titreSansCompteur(titre), "#salon-1")
 
 
 class Essais(unittest.TestCase):

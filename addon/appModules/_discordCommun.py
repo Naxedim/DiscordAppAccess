@@ -94,6 +94,14 @@ def avertir(texte):
 		log.debugWarning(texte, exc_info=True)
 
 
+# « (3) » ou « • » devant le titre de la fenêtre : messages non lus, pas un changement de salon.
+NON_LUS = re.compile(r"^(?:\(\d+\+?\)|•)\s*")
+
+
+def titreSansCompteur(titre):
+	return NON_LUS.sub("", titre or "") or None
+
+
 WM_MOUSEWHEEL = 0x020A
 
 
@@ -151,6 +159,21 @@ def repond(fenetre, delai=DELAI_REPONSE):
 		return bool(envoyer(fenetre, WM_NULL, 0, 0, SMTO_BLOCK | SMTO_ABORTIFHUNG, delai, ctypes.byref(resultat)))
 	except Exception:
 		return True
+
+
+def auPremierPlan(fenetre):
+	"""Vrai si Discord est au premier plan : la fenêtre donnée, ou une autre du même processus (relecture du 16/12). Faux
+	aussi si on ne peut pas le savoir : une touche, un clic ou un focus tomberait peut-être dans une autre application."""
+	if not fenetre:
+		return False
+	try:
+		import winUser
+		devant = winUser.getForegroundWindow()
+		return bool(devant) and (
+			winUser.getWindowThreadProcessID(devant)[0] == winUser.getWindowThreadProcessID(fenetre)[0])
+	except Exception:
+		log.debugWarning("discordAppAccess : fenêtre au premier plan illisible", exc_info=True)
+		return False
 
 
 def posterMessages(fenetre, messages):

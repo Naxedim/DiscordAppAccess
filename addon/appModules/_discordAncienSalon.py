@@ -12,7 +12,6 @@ Le mode navigation reste (joueur, 27/12) : NVDA mettait le mode formulaire en ar
 """
 
 import itertools
-import re
 import time
 
 import api
@@ -22,7 +21,7 @@ import core
 import textInfos
 from logHandler import log
 
-from appModules._discordCommun import _lire, estPhoenix
+from appModules._discordCommun import _lire, estPhoenix, titreSansCompteur
 
 # Rôles (noms) sur lesquels Discord pose le focus au lieu du champ : une partie de la page, ou toute la page.
 ROLES_CONTENEUR = {"SECTION", "LANDMARK", "REGION", "GROUPING", "DOCUMENT"}
@@ -37,8 +36,6 @@ DELAI_NOTER = 1000
 DUREE_SANS_FORMULAIRE = 2.0
 CHAMPS_MAX = 10
 PARENTS_MAX = 8
-# « (3) » ou « • » devant le titre : messages non lus, pas un changement de salon.
-NON_LUS = re.compile(r"^(?:\(\d+\+?\)|•)\s*")
 
 
 def titreDuSalon(obj):
@@ -46,7 +43,7 @@ def titreDuSalon(obj):
 	try:
 		import winUser
 		fenetre = winUser.getAncestor(obj.windowHandle, winUser.GA_ROOT)
-		return NON_LUS.sub("", winUser.getWindowText(fenetre)) or None
+		return titreSansCompteur(winUser.getWindowText(fenetre))
 	except Exception:
 		return None
 

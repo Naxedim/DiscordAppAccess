@@ -1726,6 +1726,49 @@ class ClicDroit(unittest.TestCase):
 					sys.modules[nom] = module
 
 
+class FocusDonneParLExtension(unittest.TestCase):
+	"""Le focus que l'extension pose ou annonce : seulement si le joueur est encore dans Discord (audit 1.4.2)."""
+
+	def setUp(self):
+		_documentPhoenix()
+		self.actions = importlib.import_module("appModules._discordPhoenixActions")
+		self.devant, self.focus, self.poses, self.evenements = [5], types.SimpleNamespace(windowHandle=5), [], []
+		self.element = types.SimpleNamespace(CurrentName="", SetFocus=lambda: self.poses.append(1),
+			BuildUpdatedCache=lambda requete: self.element, FindFirst=lambda portee, condition: self.element)
+		client = types.SimpleNamespace(CreatePropertyCondition=lambda *a: None, CompareElements=lambda a, b: a is b)
+		uia = types.SimpleNamespace(handler=types.SimpleNamespace(clientObject=client, baseCacheRequest=None),
+			TreeScope_Descendants=4, UIA_IsKeyboardFocusablePropertyId=1)
+		for remplace in (
+			unittest.mock.patch.dict(sys.modules, {
+				"UIAHandler": uia, "winUser": types.SimpleNamespace(getForegroundWindow=lambda: self.devant[0],
+					getWindowThreadProcessID=lambda fenetre: ({5: 1, 6: 1, 200: 2}[fenetre], 0)),
+				"eventHandler": types.SimpleNamespace(queueEvent=lambda nom, objet: self.evenements.append(nom)),
+				"NVDAObjects.UIA": types.SimpleNamespace(UIA=lambda UIAElement: types.SimpleNamespace(name=""))}),
+			unittest.mock.patch.object(self.actions, "repond", lambda fenetre: True),
+			unittest.mock.patch.object(self.actions, "_fenetresUIA", lambda obj: [self.element]),
+			unittest.mock.patch.object(self.actions.api, "getFocusObject", lambda: self.focus),
+		):
+			remplace.start()
+			self.addCleanup(remplace.stop)
+
+	def test_fenetre_ouverte_par_entree(self):
+		bouton = types.SimpleNamespace(windowHandle=5)
+		self.actions.focusDansLaNouvelleFenetre(bouton, 0)
+		self.assertEqual((self.poses, self.evenements), ([1], ["gainFocus"]))
+		# Alt+Tab juste après Entrée : le focus ne ramène pas Discord devant.
+		self.devant[0] = 200
+		self.actions.focusDansLaNouvelleFenetre(bouton, 0)
+		self.assertEqual((self.poses, self.evenements), ([1], ["gainFocus"]))
+
+	def test_annonce_seulement_dans_discord(self):
+		self.actions.annoncerLeFocus(self.element, 5)
+		self.assertEqual(self.evenements, ["gainFocus"])
+		for devant, fenetre in ((200, 5), (5, 200)):
+			self.devant[0], self.focus = devant, types.SimpleNamespace(windowHandle=fenetre)
+			self.actions.annoncerLeFocus(self.element, 5)
+		self.assertEqual(self.evenements, ["gainFocus"])
+
+
 class ToucheApplications(unittest.TestCase):
 	"""Touche Applications en mode navigation (essais du 26/12) : un message au-dessus de la partie visible ne donnait
 	rien, un texte simple ouvrait le menu d'un autre message, et fermer le menu faisait perdre la place."""
@@ -3288,10 +3331,12 @@ class RelectureLegere(unittest.TestCase):
 		document._page = pagePhoenix.Page()
 		document._discordRepond = lambda: True
 		document._focusDansLaZone = lambda: mis.append(1) or True
-		document._lectureContinue = lambda: True
+		document._lectureContinue = lambda: False
+		document._peutPrendreLeFocus = lambda: True
 		document._focusAEcrire = True
 		document._relireSiVivant()
 		self.assertEqual((self.relectures, mis, document._focusAEcrire), (["salon"], [1], False))
+		document._lectureContinue = lambda: True
 		# Zone déjà trouvée, lecture continue en cours : rien.
 		document._relireSiVivant()
 		self.assertEqual((self.relectures, mis), (["salon"], [1]))
@@ -3377,11 +3422,82 @@ class RelectureLegere(unittest.TestCase):
 	def test_touche_pendant_l_attente_du_champ(self):
 		# Le joueur lit déjà les messages : le focus ne lui prend plus sa place.
 		document = self._salonOuvert(4)
-		document._derniereTouche = document._salonOuvertA + 1
+		document._derniereToucheVoulue = document._salonOuvertA + 1
 		while self.programmes:
 			self.programmes.pop()
 			document._relireSiVivant()
 		self.assertEqual((len(self.relectures), self.mis, self.lus), (2, [], []))
+
+	def test_champ_arrive_mais_le_joueur_est_deja_ailleurs(self):
+		# Audit 1.4.2 : la relecture différée mettait le focus dans le champ sans regarder où en était le joueur.
+		for cas in ("touche", "autre fenêtre", "lecture continue"):
+			with self.subTest(cas):
+				self.relectures.clear()
+				document = self._salonOuvert(2)
+				if cas == "touche":
+					document._derniereToucheVoulue = document._salonOuvertA + 1
+				elif cas == "autre fenêtre":
+					self.focus = cas
+				else:
+					document._lectureContinue = lambda: True
+				self.programmes.clear()
+				document._relireSiVivant()
+				self.assertEqual((len(self.relectures), self.mis, self.lus, self.programmes), (2, [], [], []))
+
+	def test_changement_de_salon_jamais_manque(self):
+		# Une lecture faite pour une autre raison juste après le changement prenait le nouveau titre : plus vu.
+		document, titre = self.document, ["#salon-1 - Discord"]
+		self.surveillance.braille.handler = types.SimpleNamespace(handleUpdate=lambda document: None)
+		document._titreDeFenetre = lambda: titre[0]
+		document._discordRepond = lambda: True
+		document._programmerApresChangement = lambda: None
+		focus = []
+		document._focusDansLaZone = lambda: focus.append(titre[0]) or True
+
+		def relire(raison="autre"):
+			self.relectures.append(raison)
+			document._titreLu, document._derniereLectureComplete = titre[0], self.module.time.monotonic()
+			return False
+		document._relire = relire
+		document._titre = titre[0]
+		self.assertFalse(document._salonChange())
+		titre[0] = "#salon-2 - Discord"
+		document._relire("absent")
+		self.assertTrue(document._salonChange())
+		document._relireApresChangement()
+		# Page déjà lue à l'instant : une seule lecture en tout.
+		self.assertEqual((self.relectures, focus), (["absent"], ["#salon-2 - Discord"]))
+		self.assertFalse(document._salonChange())
+		# Lue il y a plus longtemps : relue.
+		titre[0] = "#salon-3 - Discord"
+		document._relire("filet")
+		document._derniereLectureComplete -= 1
+		document._relireApresChangement()
+		self.assertEqual(self.relectures, ["absent", "filet", "autre"])
+		# Discord figé : rien n'est lu, le changement reste à voir.
+		titre[0], document._relire = "#salon-4 - Discord", lambda raison="autre": False
+		document._relireApresChangement()
+		self.assertTrue(document._salonChange())
+
+	def test_encore_un_autre_salon_a_la_relecture_differee(self):
+		document = self._salonOuvert(None)
+		changes = []
+		document._salonChange = lambda: True
+		document._relireApresChangement = lambda: changes.append(1)
+		document._relireSiVivant()
+		self.assertEqual((changes, len(self.relectures), self.mis), ([1], 1, []))
+
+	def test_compteur_de_non_lus_pas_un_changement_de_salon(self):
+		for titre, attendu in (("(3) #salon-1 | Serveur - Discord", "#salon-1 | Serveur - Discord"), ("• Amis", "Amis"),
+				("(12+) Amis", "Amis"), ("Amis (3)", "Amis (3)"), ("", None), (None, None)):
+			self.assertEqual(communModule.titreSansCompteur(titre), attendu)
+
+	def test_touches_qui_ne_font_rien_dans_discord(self):
+		# Ctrl pour faire taire la voix, NVDA+T : le focus va quand même dans le champ (joueur, 26/12).
+		touche = lambda modifieurs, seule=False: types.SimpleNamespace(isModifier=seule, modifierNames=modifieurs)
+		for geste, attendu in ((touche([], True), True), (touche(["NVDA"]), True), (touche([]), False),
+				(touche(["control"]), False), (None, False)):
+			self.assertEqual(self.module.sansEffetDansDiscord(geste), attendu)
 
 	def test_changement_d_etat_seul_vu(self):
 		# Audit 1.3.4 : micro coupé, même texte, l'afficheur braille gardait l'ancien état.

@@ -28,7 +28,7 @@ from logHandler import log
 from scriptHandler import getLastScriptRepeatCount, script
 
 from appModules._discordCommun import (
-	_lire, estPhoenix, masquer, messageDeMolette, milieuVisible, posterMessages, rectangle, repond, tracer,
+	_lire, auPremierPlan, estPhoenix, masquer, messageDeMolette, milieuVisible, posterMessages, rectangle, repond, tracer,
 )
 from appModules._discordPhoenixEcriture import (
 	DELAI_APRES_DEFILEMENT, ESSAIS_VISIBLE, ChampDeRecherchePhoenix, ZoneDEcriturePhoenix, centreDe, correcteur, cransVers,
@@ -66,16 +66,7 @@ def _clicDroitDansDiscord(cible, x, y):
 	reste où il est : ramené ailleurs, il pourrait survoler le menu qui vient de s'ouvrir."""
 	import mouseHandler
 	import winUser
-	fenetre = _lire(cible, "windowHandle")
-	try:
-		devant = winUser.getForegroundWindow()
-		# Même processus, pas même fenêtre : une autre fenêtre de Discord devant (relecture du 16/12) reste Discord.
-		dansDiscord = bool(fenetre) and bool(devant) and (
-			winUser.getWindowThreadProcessID(devant)[0] == winUser.getWindowThreadProcessID(fenetre)[0])
-	except Exception:
-		log.debugWarning("discordAppAccess : fenêtre au premier plan illisible", exc_info=True)
-		dansDiscord = False
-	if not dansDiscord:
+	if not auPremierPlan(_lire(cible, "windowHandle")):
 		log.info("discordAppAccess : Discord n'est plus au premier plan, clic droit abandonné")
 		# Dit, plus seulement écrit au journal : sans cela la touche Applications ne faisait rien, sans un mot.
 		# Translators: the context menu was not opened because the Discord window is no longer in the foreground.

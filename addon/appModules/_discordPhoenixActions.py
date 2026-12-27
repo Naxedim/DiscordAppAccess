@@ -15,7 +15,7 @@ import core
 from logHandler import log
 
 from . import _discordPhoenixReperes as reperes
-from ._discordCommun import repond
+from ._discordCommun import auPremierPlan, repond
 
 addonHandler.initTranslation()
 
@@ -115,7 +115,9 @@ def focusDansLaNouvelleFenetre(obj, avant, essai=0):
 	"""Après Entrée en mode navigation : si une fenêtre de Phoenix vient de s'ouvrir (« Détails de la voix »),
 	le focus sur son premier élément focalisable. Phoenix le laisse sur le bouton et NVDA ne disait rien (joueur,
 	15/12) ; dans l'ancien Discord, le focus entrait dans la fenêtre, annoncée « dialogue »."""
-	if not repond(getattr(obj, "windowHandle", None)):
+	fenetre = getattr(obj, "windowHandle", None)
+	if not auPremierPlan(fenetre) or not repond(fenetre):
+		# Le joueur est parti ailleurs (Alt+Tab) : lui donner ce focus ramènerait Discord devant (audit 1.4.2).
 		return
 	try:
 		fenetres = _fenetresUIA(obj)
@@ -141,8 +143,9 @@ def focusDansLaNouvelleFenetre(obj, avant, essai=0):
 def annoncerLeFocus(element, fenetre=None):
 	"""Phoenix ne signale pas à NVDA le focus posé par l'extension (journal du 15/12 : focus mis sur l'onglet,
 	rien dit). Si NVDA n'y est pas, l'événement de focus lui est donné, comme si Phoenix l'avait envoyé.
-	fenetre : la fenêtre de Discord, pour ne rien lire s'il est figé."""
-	if not repond(fenetre):
+	fenetre : la fenêtre de Discord, pour ne rien lire s'il est figé, et ne rien dire si le joueur est parti ailleurs entre
+	temps (audit 1.4.2 : NVDA se croyait encore dans Discord)."""
+	if not auPremierPlan(fenetre) or getattr(api.getFocusObject(), "windowHandle", None) != fenetre or not repond(fenetre):
 		return
 	try:
 		import UIAHandler

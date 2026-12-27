@@ -52,6 +52,15 @@ ROLES_DE_VOLET = {Role.PANE, Role.DOCUMENT, Role.LIST, Role.TREEVIEW}
 DUREE_ABSENT = 2.0
 
 
+def sansEffetDansDiscord(gesture):
+	"""Vrai pour une touche qui ne lit ni ne change rien dans Discord : Ctrl ou Maj seule (faire taire la voix), commande de
+	NVDA (NVDA+T). Elle n'empêche pas le focus d'aller dans le champ d'un salon qui vient de s'ouvrir."""
+	try:
+		return bool(gesture.isModifier or "NVDA" in gesture.modifierNames)
+	except Exception:
+		return False
+
+
 class DocumentPhoenix(Surveillance, Defilement, Survol, Actions, browseMode.BrowseModeDocumentTreeInterceptor):
 	TextInfo = TextePhoenix
 	# NVDA gère lui-même le curseur : chaque focus le déplace.
@@ -63,8 +72,9 @@ class DocumentPhoenix(Surveillance, Defilement, Survol, Actions, browseMode.Brow
 		self._objets = {}
 		self._minuteur = None
 		self._requete = None
-		self._titre = None
 		super().__init__(rootNVDAObject)
+		# Le salon déjà ouvert : ce n'est pas un changement de salon.
+		self._titre = self._titreDeFenetre()
 		try:
 			self._relire()
 		except Exception:
@@ -116,6 +126,8 @@ class DocumentPhoenix(Surveillance, Defilement, Survol, Actions, browseMode.Brow
 
 	def getAlternativeScript(self, gesture, script):
 		self._derniereTouche = time.monotonic()
+		if not sansEffetDansDiscord(gesture):
+			self._derniereToucheVoulue = self._derniereTouche
 		if not self.passThrough and script is not None:
 			self._derniereToucheDeNavigation = self._derniereTouche
 		if self.passThrough:
