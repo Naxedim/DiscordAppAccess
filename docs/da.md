@@ -75,7 +75,7 @@ GNU General Public License version 2. Forfatter: Naxedim.
 
 Den nyeste version står først.
 
-### 1.5.0
+### 1.4.2
 
 #### Nyt
 

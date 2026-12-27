@@ -75,7 +75,7 @@ GNU General Public License version 2. Autorius: Naxedim.
 
 Naujausia versija pateikiama pirma.
 
-### 1.5.0
+### 1.4.2
 
 #### Naujovės
 

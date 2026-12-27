@@ -75,7 +75,7 @@ GNU General Public License version 2. Yazar: Naxedim.
 
 En yeni sürüm en üsttedir.
 
-### 1.5.0
+### 1.4.2
 
 #### Yenilikler
 

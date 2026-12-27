@@ -75,7 +75,7 @@ GNU General Public License version 2. Autore: Naxedim.
 
 La versione più recente è la prima.
 
-### 1.5.0
+### 1.4.2
 
 #### Novità
 

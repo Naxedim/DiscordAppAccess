@@ -75,7 +75,7 @@ GNU General Public License version 2. 작성자: Naxedim.
 
 최신 버전이 맨 앞에 있습니다.
 
-### 1.5.0
+### 1.4.2
 
 #### 새 기능
 

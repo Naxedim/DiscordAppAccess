@@ -75,7 +75,7 @@ GNU General Public License version 2. Pembuat: Naxedim.
 
 Versi terbaru ada di urutan pertama.
 
-### 1.5.0
+### 1.4.2
 
 #### Baru
 

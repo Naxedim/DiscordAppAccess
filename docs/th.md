@@ -75,7 +75,7 @@ GNU General Public License version 2 ผู้พัฒนา: Naxedim
 
 รุ่นล่าสุดอยู่บนสุด
 
-### 1.5.0
+### 1.4.2
 
 #### สิ่งใหม่
 
