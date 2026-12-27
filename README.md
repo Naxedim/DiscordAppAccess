@@ -94,8 +94,8 @@ window it opens). In these cases only, the add-on acts as a user would, inside D
 Wherever the new app offers a UI Automation pattern (Invoke, Select, ExpandCollapse), the add-on uses it
 instead and sends nothing. In the older app, the add-on only passes your own keys on to Discord.
 
-Network: the only connection is the daily update check to the GitHub releases of this add-on (none when it was
-installed from the Add-on Store). Nothing is collected or sent anywhere; reports stay on your computer.
+Network: the only connections go to the GitHub releases of this add-on: the update check, each time NVDA starts and then
+every 3 hours, and the download of an update you accepted (none when it was installed from the Add-on Store). Nothing is collected or sent anywhere; reports stay on your computer.
 
 Discord Message Hotkeys: NVDA loads only one module per application, from the first folder of its list of app
 module folders, and that order depends on add-on names. This add-on always puts its own folder first; when
@@ -260,8 +260,9 @@ Partout où la nouvelle application offre un moyen d'UI Automation (Invoke, Sele
 l'extension s'en sert et n'envoie rien. Dans l'ancienne application, l'extension ne fait que transmettre vos
 propres touches à Discord.
 
-Réseau : la seule connexion est la recherche de mise à jour quotidienne sur les publications GitHub de cette
-extension (aucune quand elle vient de l'Add-on Store). Rien n'est collecté ni envoyé ; les rapports restent sur
+Réseau : les seules connexions vont aux publications GitHub de cette extension : la recherche de mise à jour, à chaque
+démarrage de NVDA puis toutes les 3 heures, et le téléchargement d'une mise à jour que vous acceptez (aucune quand elle
+vient de l'Add-on Store). Rien n'est collecté ni envoyé ; les rapports restent sur
 votre ordinateur.
 
 Discord Message Hotkeys : NVDA ne charge qu'un module par application, celui du premier dossier de sa liste.
