@@ -190,6 +190,18 @@ class PartiePhoenix(appModuleHandler.AppModule):
 		else:
 			nextHandler()
 
+	def event_valueChange(self, obj, nextHandler):
+		if estPhoenix(obj):
+			# Le texte d'un champ a changé (lettre tapée, message envoyé) : la page le relira en mode navigation.
+			signaler = getattr(_lire(obj, "treeInterceptor"), "champChange", None)
+			if signaler is not None:
+				signaler()
+		suite = getattr(super(), "event_valueChange", None)
+		if suite is not None:
+			suite(obj, nextHandler)
+		else:
+			nextHandler()
+
 	def event_typedCharacter(self, obj, nextHandler, ch):
 		suite = getattr(super(), "event_typedCharacter", None)
 		if suite is not None:

@@ -157,7 +157,7 @@ class DocumentPhoenix(Surveillance, Defilement, Survol, Actions, browseMode.Brow
 			elif self._salonChange():
 				self._relireApresChangement()
 			elif (
-				time.monotonic() - getattr(self, "_derniereLecture", 0) > AGE_MAX_AVANT_TOUCHE
+				(self._champChange or time.monotonic() - getattr(self, "_derniereLecture", 0) > AGE_MAX_AVANT_TOUCHE)
 				and not self._lectureContinue()
 			):
 				if self._relireSiBesoin(AGE_MAX_COMPLET_AVANT_TOUCHE):

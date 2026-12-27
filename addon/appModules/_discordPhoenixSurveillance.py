@@ -344,6 +344,14 @@ class Surveillance:
 				return zone, place
 		return None, None
 
+	_champChange = False
+
+	def champChange(self):
+		"""Phoenix signale le texte d'un champ à chaque lettre : seulement noté ici, rien n'est lu (joueur, 15/12 : latence en
+		écrivant). La zone du champ est relue une fois revenu au mode navigation. Audit 1.4.2 : après l'envoi, les flèches
+		relisaient l'ancien brouillon pendant 10 à 25 s."""
+		self._champChange = True
+
 	def _zonesDesChamps(self):
 		"""(zone, place) de chaque champ où l'on écrit : celui de la conversation, celui de « Modifier le message »."""
 		places = [self._zones.zoneDe(fiche.noeud.rid) for fiche in self._page.fiches
@@ -372,6 +380,10 @@ class Surveillance:
 				for zone, _place in self._zonesDesChamps():
 					if debut - zone.lueA > AGE_SANS_LISTE:
 						zone.marques.add(RESTE)
+		if self._champChange and not getattr(self, "passThrough", False):
+			self._champChange = False
+			for zone, place in self._zonesDesChamps():
+				zone.marques.add(place if zone.chemin else RESTE)
 		faites, change = 0, False
 		self._zonesEnCours = True
 		try:
@@ -537,7 +549,7 @@ class Surveillance:
 		zones = Zones(noeudDe(element))
 		self._compter("uia", t1 - t0)
 		self._compter("noeuds", time.monotonic() - t1)
-		self._zones, self._toutSale, self._titreLu = zones, False, titre
+		self._zones, self._toutSale, self._titreLu, self._champChange = zones, False, titre, False
 		return self._refairePage()
 
 	def _refairePage(self):

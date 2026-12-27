@@ -95,6 +95,20 @@ class Essais(unittest.TestCase):
 		app.chooseNVDAObjectOverlayClasses(Objet(Role.BUTTON, windowClassName="Chrome_WidgetWin_1"), liste)
 		self.assertEqual(liste, [])
 
+	def test_texte_d_un_champ_change(self):
+		faits = []
+		page = types.SimpleNamespace(champChange=lambda: faits.append("page"))
+		for fenetre, attendu in (("Zed::Window", ["page", "suite"]), ("Chrome_WidgetWin_1", ["suite"])):
+			faits.clear()
+			obj = types.SimpleNamespace(windowClassName=fenetre, treeInterceptor=page)
+			phoenix.PartiePhoenix().event_valueChange(obj, lambda: faits.append("suite"))
+			self.assertEqual(faits, attendu)
+		# Sans page (mode navigation désactivé) : NVDA suit quand même.
+		faits.clear()
+		obj.windowClassName, obj.treeInterceptor = "Zed::Window", None
+		phoenix.PartiePhoenix().event_valueChange(obj, lambda: faits.append("suite"))
+		self.assertEqual(faits, ["suite"])
+
 
 class SansModeNavigation(unittest.TestCase):
 	"""Ce que NVDA dit au focus : en mode formulaire, et partout quand le mode navigation est coupé (NVDA+alt+n)."""
@@ -3271,6 +3285,7 @@ class FenetreSimulee:
 		# numéro, texte, réaction (pas dans le nom du message)
 		self.messages = [[n, "bonjour %d" % n, None] for n in range(20)]
 		self.avis = self.menu = False
+		self.brouillon = ""
 		self.volets = True
 		self.lectures = []
 
@@ -3301,7 +3316,7 @@ class FenetreSimulee:
 			n(Role.GROUPING, "salon-1", (13,), [
 				n(Role.BUTTON, "Fils", (14,), focalisable=True),
 				n(Role.DOCUMENT, "", (15,), [n(Role.GROUPING, "", (16,), [liste])]),
-				n(Role.EDITABLETEXT, "Écrire", (17,), focalisable=True)] + bas, roleWeb="main"),
+				n(Role.EDITABLETEXT, "Écrire", (17,), focalisable=True, valeur=self.brouillon)] + bas, roleWeb="main"),
 		]
 		if self.volets:
 			zones.append(n(Role.GROUPING, "Membres", (18,), [n(Role.LIST, "Membres", (19,), [
@@ -3313,7 +3328,8 @@ class FenetreSimulee:
 
 	def _trouver(self, element):
 		"""L'élément tel qu'il est maintenant ; l'arbre n'est refait que si la fenêtre a changé (essai plus court)."""
-		etat = repr((self.serveurs, self.membres, self.messages, self.avis, self.menu, self.volets))
+		etat = repr((self.serveurs, self.membres, self.messages, self.avis, self.menu, self.volets,
+			self.brouillon))
 		if etat != getattr(self, "_etat", None):
 			self._etat, self._parRid, pile = etat, {}, [self.arbre()]
 			while pile:
@@ -3500,6 +3516,33 @@ class RelectureParZone(unittest.TestCase):
 		self.assertEqual(self.fenetre.lectures, [(20,)])
 		self.assertEqual(self.completes, ["première"])
 		self._comme_une_lecture_complete()
+
+	def test_brouillon_relu_apres_l_envoi(self):
+		# Audit 1.4.2 : après l'envoi, la page gardait l'ancien brouillon 10 à 25 s.
+		document = self.document
+		self._curseurSur(12, 3)
+		document.passThrough = True
+		for lettre in "bonjour à tous":
+			self.fenetre.brouillon += lettre
+			document.champChange()
+			document._relireSiBesoin()
+		# En écrivant : rien n'est lu pour le champ (latence), quel que soit le nombre de lettres.
+		self.assertNotIn((17,), self.fenetre.lectures)
+		self.assertNotIn("bonjour à tous", document._page.texte)
+		document.passThrough = False
+		document._relireSiBesoin(self.surveillance.AGE_MAX_COMPLET_AVANT_TOUCHE)
+		self.assertIn("bonjour à tous", document._page.texte)
+		self._comme_une_lecture_complete()
+		self.fenetre.brouillon = ""
+		document.champChange()
+		document._relireSiBesoin()
+		self.assertNotIn("bonjour à tous", document._page.texte)
+		self._comme_une_lecture_complete()
+		self.assertEqual(self.completes, ["première"])
+		# Rien de neuf : le champ n'est pas relu à chaque réveil.
+		self.fenetre.lectures.clear()
+		document._relireSiBesoin()
+		self.assertEqual(self.fenetre.lectures, [])
 
 	def test_conversation_vide_puis_premiers_messages(self):
 		# Audit 1.4.2 : salon lu avant l'arrivée de ses messages, chacun était vu avec 10 s de retard.
