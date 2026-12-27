@@ -2313,6 +2313,43 @@ class EntreeSurUnServeur(unittest.TestCase):
 		self.assertEqual(reponses, [True] * surveillance.ECHECS_SONDE_MAX + [False, False])
 		del self.document.rootNVDAObject
 
+	def test_lecture_complete_en_echec_espacee(self):
+		# Audit 1.4.2 : sonde et lecture complète en échec, 20 lectures complètes en 20 réveils (10 s).
+		surveillance = sys.modules["appModules._discordPhoenixSurveillance"]
+		document, horloge, essais, reussit = self.document, [1000.0], [], []
+
+		def lire():
+			essais.append(horloge[0])
+			if not reussit:
+				raise OSError("UIA")
+			document._toutSale = False
+			return True
+		document._relireSansMesure = lire
+		document._sondeVoitUnChangement = lambda: False
+		document._relireZones = lambda avantTouche: False
+		document._derniereLectureComplete, document._toutSale = 1000.0, True
+
+		def reveils(nombre):
+			for _ in range(nombre):
+				horloge[0] += 0.5
+				try:
+					document._relireSiBesoin()
+				except OSError:
+					pass
+			return len(essais)
+		with unittest.mock.patch.object(surveillance.time, "monotonic", lambda: horloge[0]):
+			self.assertEqual(reveils(20), surveillance.ECHECS_SONDE_MAX)
+			self.assertEqual(reveils(20), surveillance.ECHECS_SONDE_MAX + 1)
+			# Un salon s'ouvre pendant ce temps : pas relu non plus à chaque réveil.
+			document._programmerApresChangement = lambda: self.fail("salon suivi sans être lu")
+			document._relireApresChangement()
+			self.assertEqual(len(essais), surveillance.ECHECS_SONDE_MAX + 1)
+			# Discord va mieux : tout repart au premier succès.
+			reussit.append(1)
+			reveils(21)
+			self.assertEqual((document._echecsLecture, document._toutSale), (0, False))
+			self.assertFalse(document._lectureEnEchec())
+
 	def test_discord_fige_aucune_relecture(self):
 		# Audit 1.3.4 : _relire et _relireSiBesoin ne lisent rien si Discord est figé, quel que soit l'appelant.
 		self.document._discordRepond = lambda: False
@@ -3403,6 +3440,19 @@ class RelectureParZone(unittest.TestCase):
 		self.assertTrue(self.document._relireSiBesoin())
 		self.assertEqual(self.completes, ["première", "zone"])
 		self.assertFalse(self.document._zonesEnCours)
+		self._comme_une_lecture_complete()
+
+	def test_zone_perdue_et_discord_fige_relu_plus_tard(self):
+		# Audit 1.4.2 : la lecture complète de secours ne se faisait pas, et rien ne disait qu'elle restait à faire.
+		relire, self.document._relire = self.document._relire, lambda raison="autre": self.completes.append("figé") and False
+		self.document._lireElement = lambda element: (_ for _ in ()).throw(OSError("disparu"))
+		self._curseurSur(12, 3)
+		self.fenetre.serveurs[3][1] = "Serveur 3, non lus"
+		self._nomChange(12, 3)
+		self.assertFalse(self.document._relireSiBesoin())
+		self.document._relire = relire
+		self.assertTrue(self.document._relireSiBesoin())
+		self.assertEqual(self.completes, ["première", "figé", "nom"])
 		self._comme_une_lecture_complete()
 
 	def test_vieilles_zones_relues_au_calme(self):

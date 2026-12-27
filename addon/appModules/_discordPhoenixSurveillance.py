@@ -69,6 +69,8 @@ AGE_DEJA_LU = 0.5
 DELAI_DISCORD_FIGE = 2000
 # Sonde en échec : relecture complète les ECHECS_SONDE_MAX premières fois, puis seulement le filet.
 ECHECS_SONDE_MAX = 3
+# Lecture complète en échec autant de fois de suite : la suivante après ce délai (secondes), pas au prochain réveil.
+DELAI_APRES_ECHECS = 10.0
 
 
 # Champ pour écrire pas encore là une seconde après le changement de salon : encore tant d'essais, un par seconde.
@@ -136,6 +138,9 @@ class Surveillance:
 	def _relireApresChangement(self):
 		"""Changement de salon : relire tout de suite (la touche lit déjà le nouveau salon), puis une fois un peu
 		après, Phoenix remplissant les messages après le titre."""
+		if self._lectureEnEchec():
+			# Le changement sera vu de nouveau au réveil qui suit le délai.
+			return
 		self._remonte = False
 		debut = time.monotonic()
 		dejaLu = self._titreLu is not None and self._titreLu == self._titreDeFenetre()
@@ -281,7 +286,12 @@ class Surveillance:
 		debutLecture = time.monotonic()
 		self._nomChange = False
 		try:
-			return self._relireSansMesure()
+			change = self._relireSansMesure()
+			self._echecsLecture = 0
+			return change
+		except Exception:
+			self._echecsLecture += 1
+			raise
 		finally:
 			self._derniereLecture = self._derniereLectureComplete = time.monotonic()
 			duree = self._derniereLecture - debutLecture
@@ -289,12 +299,20 @@ class Surveillance:
 			if duree > 0.15:
 				log.debug("discordAppAccess : relecture lente, %d ms" % (duree * 1000))
 
+	_echecsLecture = 0
+
+	def _lectureEnEchec(self):
+		"""Vrai tant qu'il vaut mieux ne rien demander à Discord : la lecture complète vient d'échouer plusieurs fois de suite.
+		Audit 1.4.2 : elle était retentée toutes les 500 ms, sans fin, sur un Discord déjà en difficulté."""
+		return self._echecsLecture >= ECHECS_SONDE_MAX and (
+			time.monotonic() - getattr(self, "_derniereLectureComplete", 0) < DELAI_APRES_ECHECS)
+
 	# Relecture légère : sonde, puis relecture complète seulement si besoin.
 
 	def _relireSiBesoin(self, ageMax=AGE_MAX_COMPLET):
 		"""Relit ce qui a pu changer : les zones marquées ou vieilles, ou tout si la lecture complète est trop vieille ou si
 		la fenêtre a changé de forme. Vrai si la page a changé."""
-		if not self._discordRepond():
+		if self._lectureEnEchec() or not self._discordRepond():
 			return False
 		if time.monotonic() - getattr(self, "_derniereLectureComplete", 0) > ageMax:
 			return self._relire("filet")
@@ -355,6 +373,8 @@ class Surveillance:
 		except Exception:
 			# Élément parti pendant la lecture, autre forme : la lecture complète s'en charge.
 			log.debugWarning("discordAppAccess : zone non relue, page relue en entier", exc_info=True)
+			# Si elle ne se fait pas non plus (Discord figé, erreur) : à refaire, les marques sont déjà parties.
+			self._toutSale = True
 			return self._relire("zone")
 		finally:
 			self._zonesEnCours = False
@@ -470,7 +490,7 @@ class Surveillance:
 			calme = time.monotonic() - getattr(self, "_derniereTouche", 0) > CALME_APRES_TOUCHE
 			if (
 				api.getFocusObject() in self and calme and not isScriptWaiting() and not self._lectureContinue()
-				and self._discordRepond()
+				and not self._lectureEnEchec() and self._discordRepond()
 			):
 				if self._relire("nom") if self._toutSale else self._relireZones(seulementMarquees=True):
 					braille.handler.handleUpdate(self)
