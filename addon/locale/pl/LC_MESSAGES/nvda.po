@@ -163,6 +163,9 @@ msgstr "Szukaj wersji ws&tępnej"
 msgid "No menu for this element"
 msgstr "Brak menu dla tego elementu"
 
+msgid "Element no longer in the page"
+msgstr "Elementu nie ma już na stronie"
+
 msgid "&Install now"
 msgstr "&Zainstaluj teraz"
 

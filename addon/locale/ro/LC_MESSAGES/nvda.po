@@ -163,6 +163,9 @@ msgstr "&Caută o versiune preliminară"
 msgid "No menu for this element"
 msgstr "Niciun meniu pentru acest element"
 
+msgid "Element no longer in the page"
+msgstr "Elementul nu mai este în pagină"
+
 msgid "&Install now"
 msgstr "&Instalează acum"
 

@@ -163,6 +163,9 @@ msgstr "Előzetes &verzió keresése"
 msgid "No menu for this element"
 msgstr "Ehhez az elemhez nincs menü"
 
+msgid "Element no longer in the page"
+msgstr "Az elem már nincs az oldalon"
+
 msgid "&Install now"
 msgstr "&Telepítés most"
 

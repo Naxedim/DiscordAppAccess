@@ -163,6 +163,9 @@ msgstr "檢查預先發行版本(&R)"
 msgid "No menu for this element"
 msgstr "此元素沒有選單"
 
+msgid "Element no longer in the page"
+msgstr "該元素已不在頁面中"
+
 msgid "&Install now"
 msgstr "立即安裝(&I)"
 

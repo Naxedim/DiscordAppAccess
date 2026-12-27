@@ -163,6 +163,9 @@ msgstr "&Vyhledat předběžnou verzi"
 msgid "No menu for this element"
 msgstr "Tento prvek nemá žádnou nabídku"
 
+msgid "Element no longer in the page"
+msgstr "Prvek už na stránce není"
+
 msgid "&Install now"
 msgstr "&Instalovat nyní"
 

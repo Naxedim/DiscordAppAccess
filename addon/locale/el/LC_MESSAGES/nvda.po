@@ -163,6 +163,9 @@ msgstr "&Αναζήτηση προ-έκδοσης"
 msgid "No menu for this element"
 msgstr "Δεν υπάρχει μενού για αυτό το στοιχείο"
 
+msgid "Element no longer in the page"
+msgstr "Το στοιχείο δεν υπάρχει πλέον στη σελίδα"
+
 msgid "&Install now"
 msgstr "&Εγκατάσταση τώρα"
 

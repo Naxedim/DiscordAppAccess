@@ -163,6 +163,9 @@ msgstr "Potraži probnu &verziju"
 msgid "No menu for this element"
 msgstr "Nema izbornika za ovaj element"
 
+msgid "Element no longer in the page"
+msgstr "Element više nije na stranici"
+
 msgid "&Install now"
 msgstr "&Instaliraj sada"
 

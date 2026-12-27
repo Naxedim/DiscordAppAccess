@@ -5,10 +5,13 @@ TextePhoenix fait de la page (_discordPhoenixPage.Page) un texte à décalages p
 ElementRapide sert aux touches rapides et à la liste des éléments (NVDA+F7).
 """
 
+import addonHandler
 import browseMode
 import controlTypes
 import textInfos
 import textInfos.offsets
+
+addonHandler.initTranslation()
 
 # Cases et interrupteurs : leur texte est dans la page, pas dans leur nom.
 ROLES_A_CASE = (controlTypes.Role.CHECKBOX, controlTypes.Role.SWITCH, controlTypes.Role.RADIOBUTTON)
@@ -102,8 +105,48 @@ class TextePhoenix(browseMode.BrowseModeDocumentTextInfo, textInfos.offsets.Offs
 class ElementRapide(browseMode.TextInfoQuickNavItem):
 	def __init__(self, itemType, document, fiche):
 		self.fiche = fiche
+		self._pageLue = document._page
 		info = document.makeTextInfo(textInfos.offsets.Offsets(fiche.debut, fiche.fin))
 		super().__init__(itemType, document, info)
+
+	def _dansLaPage(self):
+		"""Retrouve l'élément si la page a été relue depuis (NVDA+F7 resté ouvert, un message arrivé) : sa place a changé, et
+		l'action partait sur un autre (audit 1.4.2). Faux s'il n'est plus dans la page."""
+		page = self.document._page
+		if page is self._pageLue:
+			return True
+		noeud, champ = self.fiche.noeud, self.fiche.champ or {}
+		fiches = [f for f in page.fiches if f.noeud is noeud or (noeud.rid is not None and f.noeud.rid == noeud.rid)]
+		if not fiches:
+			return False
+		# Un titre et le bouton qu'il contient ont le même élément de Discord : celui du même rôle d'abord.
+		fiche = next((f for f in fiches if (f.champ or {}).get("role") == champ.get("role")), fiches[0])
+		self.fiche, self._pageLue = fiche, page
+		self.textInfo = self.document.makeTextInfo(textInfos.offsets.Offsets(fiche.debut, fiche.fin))
+		return True
+
+	_absenceDite = False
+
+	def _direAbsent(self):
+		"""Une seule fois : NVDA dit l'élément, puis y va."""
+		if self._absenceDite:
+			return
+		self._absenceDite = True
+		import ui
+		# Translators: the item chosen in the elements list (NVDA+F7) disappeared from Discord meanwhile.
+		ui.message(_("Element no longer in the page"))
+
+	def report(self, readUnit=None):
+		if not self._dansLaPage():
+			self._direAbsent()
+			return
+		super().report(readUnit=readUnit)
+
+	def activate(self):
+		if not self._dansLaPage():
+			self._direAbsent()
+			return
+		super().activate()
 
 	@property
 	def obj(self):
@@ -121,6 +164,9 @@ class ElementRapide(browseMode.TextInfoQuickNavItem):
 		return super().isChild(parent)
 
 	def moveTo(self):
+		if not self._dansLaPage():
+			self._direAbsent()
+			return
 		if self.document.passThrough and self.document._objetDeFiche(self.fiche) is None:
 			# Bouton ajouté par l'extension, en mode formulaire : NVDA donnerait le focus à la racine (relecture du
 			# 16/12). Retour au mode navigation, curseur sur le bouton.

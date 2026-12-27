@@ -163,6 +163,9 @@ msgstr "ตรวจหารุ่นก่อนวางจำหน่าย
 msgid "No menu for this element"
 msgstr "ไม่มีเมนูสำหรับองค์ประกอบนี้"
 
+msgid "Element no longer in the page"
+msgstr "องค์ประกอบนี้ไม่อยู่ในหน้าแล้ว"
+
 msgid "&Install now"
 msgstr "ติดตั้งทันที(&I)"
 

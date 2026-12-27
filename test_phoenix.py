@@ -2290,7 +2290,7 @@ def _documentPhoenix():
 		def activate(self):
 			self.document.faits.append(("active", self.textInfo))
 
-	offsets = _module("textInfos.offsets", OffsetsTextInfo=type("OffsetsTextInfo", (), {}), Offsets=tuple)
+	offsets = _module("textInfos.offsets", OffsetsTextInfo=type("OffsetsTextInfo", (), {}), Offsets=lambda *place: place)
 	champ = type("ControlField", (dict,), {
 		"PRESCAT_CONTAINER": "conteneur", "getPresentationCategory": lambda self, *args, **kwargs: "une ligne"})
 	_module("textInfos", offsets=offsets, FieldCommand=lambda commande, champ: (commande, champ), ControlField=champ,
@@ -2446,10 +2446,10 @@ class EntreeSurUnServeur(unittest.TestCase):
 		ancien = getattr(browse, "reportPassThrough", None)
 		browse.reportPassThrough = annonces.append
 		try:
-			document = types.SimpleNamespace(passThrough=True, _objetDeFiche=lambda fiche: None,
+			document = types.SimpleNamespace(passThrough=True, _objetDeFiche=lambda fiche: None, _page=None,
 				_set_selection=lambda info, reason=None: selections.append(info))
 			element = texte.ElementRapide.__new__(texte.ElementRapide)
-			element.document = document
+			element.document, element._pageLue = document, None
 			element.fiche = None
 			element.textInfo = types.SimpleNamespace(copy=lambda: types.SimpleNamespace(collapse=lambda: None))
 			element.moveTo()
@@ -2457,6 +2457,45 @@ class EntreeSurUnServeur(unittest.TestCase):
 			browse.reportPassThrough = ancien
 		self.assertFalse(document.passThrough)
 		self.assertEqual((len(annonces), len(selections)), (1, 1))
+
+	def test_element_choisi_retrouve_apres_une_relecture(self):
+		# Audit 1.4.2 : un message arrivé pendant que NVDA+F7 est ouvert, et l'action partait sur un autre élément.
+		texte = sys.modules["appModules._discordPhoenixTexte"]
+
+		def page(*serveurs):
+			lien = lambda nom, rid: Noeud(Role.LINK, nom, focalisable=True, rid=rid)  # noqa: E731
+			titre = Noeud(Role.STATICTEXT, "Titre", niveau=2, rid=(8,), enfants=[
+				Noeud(Role.BUTTON, "Titre", focalisable=True, rid=(8,))])
+			racine = Noeud(Role.WINDOW, "Discord", enfants=[Noeud(Role.GROUPING, "Partie", enfants=[
+				lien("Serveur %d" % n, (7, n)) for n in serveurs] + [titre])])
+			return pagePhoenix.construirePage(racine)
+		document = types.SimpleNamespace(_page=page(1, 2, 3), passThrough=False, faits=[], makeTextInfo=lambda place: place)
+		dits = []
+
+		def element(genre, nom):
+			fiche = next(f for f in reperes.fichesDuType(document._page, genre, "next", None)
+				if document._page.texte[f.debut:f.fin].strip() == nom)
+			return texte.ElementRapide(genre, document, fiche)
+
+		def dernier():
+			quoi, (debut, fin) = document.faits.pop()
+			return quoi, document._page.texte[debut:fin].strip()
+		with unittest.mock.patch.object(sys.modules["ui"], "message", dits.append):
+			lien, autre, titre = element("link", "Serveur 2"), element("link", "Serveur 2"), element("heading", "Titre")
+			document._page = page(9, 8, 1, 2, 3)
+			for geste, quoi in (("activate", "active"), ("report", "dit"), ("moveTo", "va")):
+				getattr(lien, geste)()
+				self.assertEqual(dernier(), (quoi, "Serveur 2"))
+			# Le titre reste le titre, pas le bouton du même élément qu'il contient.
+			titre.report()
+			self.assertEqual((dernier(), titre.fiche.champ["role"]), (("dit", "Titre"), Role.HEADING))
+			self.assertEqual(dits, [])
+			# Disparu : rien n'est activé, dit une fois.
+			document._page = page(1, 3)
+			autre.report()
+			autre.moveTo()
+			lien.activate()
+			self.assertEqual((document.faits, dits), ([], ["Element no longer in the page"] * 2))
 
 	def test_titres_ranges_par_niveau_dans_la_liste_des_elements(self):
 		# Audit 1.4.2 : NVDA+F7 montrait les titres à plat, un titre ne contenant pas le suivant.

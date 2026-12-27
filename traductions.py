@@ -67,6 +67,7 @@ PHRASES = [
 	"Check for a &stable update",
 	"Check for a pre-&release",
 	"No menu for this element",
+	"Element no longer in the page",
 ]
 
 # Dans l'ordre de PHRASES.
@@ -124,6 +125,7 @@ TRADUCTIONS = {
 		"Chercher une mise à jour &stable",
 		"&Chercher une préversion",
 		"Pas de menu pour cet élément",
+		"Cet élément n'est plus dans la page",
 	],
 	"de": [
 		"Menü, Pfeiltaste erneut drücken",
@@ -178,6 +180,7 @@ TRADUCTIONS = {
 		"Nach &stabiler Version suchen",
 		"&Nach Vorabversion suchen",
 		"Kein Menü für dieses Element",
+		"Element nicht mehr auf der Seite",
 	],
 	"es": [
 		"Menú, pulsa la flecha otra vez",
@@ -232,6 +235,7 @@ TRADUCTIONS = {
 		"&Buscar una versión estable",
 		"Buscar una p&reversión",
 		"Este elemento no tiene menú",
+		"El elemento ya no está en la página",
 	],
 	"pt_BR": [
 		"Menu, pressione a seta novamente",
@@ -286,6 +290,7 @@ TRADUCTIONS = {
 		"Procurar uma versão &estável",
 		"Procurar um pré-&lançamento",
 		"Nenhum menu para este elemento",
+		"O elemento não está mais na página",
 	],
 	"it": [
 		"Menu, premi di nuovo la freccia",
@@ -340,6 +345,7 @@ TRADUCTIONS = {
 		"Cerca una versione &stabile",
 		"&Cerca una versione in anteprima",
 		"Nessun menu per questo elemento",
+		"L'elemento non è più nella pagina",
 	],
 	"nl": [
 		"Menu, druk opnieuw op de pijl",
@@ -394,6 +400,7 @@ TRADUCTIONS = {
 		"&Stabiele versie zoeken",
 		"Pre-&release zoeken",
 		"Geen menu voor dit element",
+		"Element staat niet meer op de pagina",
 	],
 	"pl": [
 		"Menu, naciśnij strzałkę ponownie",
@@ -448,6 +455,7 @@ TRADUCTIONS = {
 		"Szukaj &stabilnej wersji",
 		"Szukaj wersji ws&tępnej",
 		"Brak menu dla tego elementu",
+		"Elementu nie ma już na stronie",
 	],
 	"ru": [
 		"Меню, нажмите стрелку ещё раз",
@@ -502,6 +510,7 @@ TRADUCTIONS = {
 		"Найти &стабильную версию",
 		"Найти предварительную &версию",
 		"Для этого элемента нет меню",
+		"Элемента больше нет на странице",
 	],
 	"uk": [
 		"Меню, натисніть стрілку ще раз",
@@ -556,6 +565,7 @@ TRADUCTIONS = {
 		"Знайти &стабільну версію",
 		"Знайти попередню &версію",
 		"Для цього елемента немає меню",
+		"Елемента більше немає на сторінці",
 	],
 	"tr": [
 		"Menü, ok tuşuna yeniden basın",
@@ -610,6 +620,7 @@ TRADUCTIONS = {
 		"&Kararlı sürümü denetle",
 		"Ö&n sürümü denetle",
 		"Bu öğe için menü yok",
+		"Öğe artık sayfada değil",
 	],
 	"cs": [
 		"Nabídka, stiskněte šipku znovu",
@@ -664,6 +675,7 @@ TRADUCTIONS = {
 		"Vyhledat &stabilní verzi",
 		"&Vyhledat předběžnou verzi",
 		"Tento prvek nemá žádnou nabídku",
+		"Prvek už na stránce není",
 	],
 	"hu": [
 		"Menü, nyomja meg újra a nyilat",
@@ -718,6 +730,7 @@ TRADUCTIONS = {
 		"&Stabil verzió keresése",
 		"Előzetes &verzió keresése",
 		"Ehhez az elemhez nincs menü",
+		"Az elem már nincs az oldalon",
 	],
 	"ro": [
 		"Meniu, apăsați din nou săgeata",
@@ -772,6 +785,7 @@ TRADUCTIONS = {
 		"Caută o versiune &stabilă",
 		"&Caută o versiune preliminară",
 		"Niciun meniu pentru acest element",
+		"Elementul nu mai este în pagină",
 	],
 	"fi": [
 		"Valikko, paina nuolta uudelleen",
@@ -826,6 +840,7 @@ TRADUCTIONS = {
 		"Etsi &vakaa versio",
 		"E&tsi esiversio",
 		"Tällä elementillä ei ole valikkoa",
+		"Elementti ei ole enää sivulla",
 	],
 	"sv": [
 		"Meny, tryck på pilen igen",
@@ -880,6 +895,7 @@ TRADUCTIONS = {
 		"Sök efter en &stabil version",
 		"Sök &efter en förhandsversion",
 		"Ingen meny för det här elementet",
+		"Elementet finns inte längre på sidan",
 	],
 	"da": [
 		"Menu, tryk på pilen igen",
@@ -934,6 +950,7 @@ TRADUCTIONS = {
 		"Søg efter en &stabil version",
 		"Søg &efter en prøveversion",
 		"Ingen menu til dette element",
+		"Elementet er ikke længere på siden",
 	],
 	"nb_NO": [
 		"Meny, trykk på pilen igjen",
@@ -988,6 +1005,7 @@ TRADUCTIONS = {
 		"Se etter en &stabil versjon",
 		"Se &etter en forhåndsversjon",
 		"Ingen meny for dette elementet",
+		"Elementet er ikke lenger på siden",
 	],
 	"hr": [
 		"Izbornik, ponovno pritisnite strelicu",
@@ -1042,6 +1060,7 @@ TRADUCTIONS = {
 		"Potraži &stabilnu verziju",
 		"Potraži probnu &verziju",
 		"Nema izbornika za ovaj element",
+		"Element više nije na stranici",
 	],
 	"lt": [
 		"Meniu, dar kartą paspauskite rodyklę",
@@ -1096,6 +1115,7 @@ TRADUCTIONS = {
 		"Ieškoti &stabilios versijos",
 		"Ieškoti išankstinės &versijos",
 		"Šiam elementui meniu nėra",
+		"Elemento puslapyje nebėra",
 	],
 	"el": [
 		"Μενού, πατήστε ξανά το βέλος",
@@ -1150,6 +1170,7 @@ TRADUCTIONS = {
 		"Αναζήτηση &σταθερής έκδοσης",
 		"&Αναζήτηση προ-έκδοσης",
 		"Δεν υπάρχει μενού για αυτό το στοιχείο",
+		"Το στοιχείο δεν υπάρχει πλέον στη σελίδα",
 	],
 	"bg": [
 		"Меню, натиснете стрелката отново",
@@ -1204,6 +1225,7 @@ TRADUCTIONS = {
 		"Търсене на &стабилна версия",
 		"Търсене на предварителна &версия",
 		"Няма меню за този елемент",
+		"Елементът вече не е на страницата",
 	],
 	"ja": [
 		"メニュー、矢印キーをもう一度押してください",
@@ -1258,6 +1280,7 @@ TRADUCTIONS = {
 		"安定版を確認する(&S)",
 		"プレリリース版を確認する(&R)",
 		"この要素にはメニューがありません",
+		"この要素はもうページにありません",
 	],
 	"ko": [
 		"메뉴, 화살표를 다시 누르세요",
@@ -1312,6 +1335,7 @@ TRADUCTIONS = {
 		"안정 버전 확인(&S)",
 		"시험판 확인(&R)",
 		"이 요소에는 메뉴가 없습니다",
+		"요소가 더 이상 페이지에 없습니다",
 	],
 	"zh_CN": [
 		"菜单，请再按一次方向键",
@@ -1366,6 +1390,7 @@ TRADUCTIONS = {
 		"检查稳定版本(&S)",
 		"检查预发布版本(&R)",
 		"此元素没有菜单",
+		"该元素已不在页面中",
 	],
 	"zh_TW": [
 		"選單，請再按一次方向鍵",
@@ -1420,6 +1445,7 @@ TRADUCTIONS = {
 		"檢查穩定版本(&S)",
 		"檢查預先發行版本(&R)",
 		"此元素沒有選單",
+		"該元素已不在頁面中",
 	],
 	"vi": [
 		"Menu, hãy nhấn lại phím mũi tên",
@@ -1474,6 +1500,7 @@ TRADUCTIONS = {
 		"&Kiểm tra bản ổn định",
 		"Kiểm tra bản phát hành &trước",
 		"Không có menu cho phần tử này",
+		"Phần tử không còn trong trang",
 	],
 	"th": [
 		"เมนู กดลูกศรอีกครั้ง",
@@ -1528,6 +1555,7 @@ TRADUCTIONS = {
 		"ตรวจหารุ่นเสถียร(&S)",
 		"ตรวจหารุ่นก่อนวางจำหน่าย(&R)",
 		"ไม่มีเมนูสำหรับองค์ประกอบนี้",
+		"องค์ประกอบนี้ไม่อยู่ในหน้าแล้ว",
 	],
 	"hi": [
 		"मेनू, तीर कुंजी फिर से दबाएँ",
@@ -1582,6 +1610,7 @@ TRADUCTIONS = {
 		"स्थिर संस्करण जाँचें(&S)",
 		"प्री-रिलीज़ संस्करण जाँचें(&R)",
 		"इस तत्व के लिए कोई मेनू नहीं है",
+		"यह तत्व अब पृष्ठ में नहीं है",
 	],
 	"id": [
 		"Menu, tekan panah lagi",
@@ -1636,6 +1665,7 @@ TRADUCTIONS = {
 		"Periksa versi &stabil",
 		"Pe&riksa versi prarilis",
 		"Tidak ada menu untuk elemen ini",
+		"Elemen sudah tidak ada di halaman",
 	],
 }
 

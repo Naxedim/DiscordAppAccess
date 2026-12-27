@@ -163,6 +163,9 @@ msgstr "Søg &efter en prøveversion"
 msgid "No menu for this element"
 msgstr "Ingen menu til dette element"
 
+msgid "Element no longer in the page"
+msgstr "Elementet er ikke længere på siden"
+
 msgid "&Install now"
 msgstr "&Installer nu"
 

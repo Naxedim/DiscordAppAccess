@@ -163,6 +163,9 @@ msgstr "Buscar una p&reversión"
 msgid "No menu for this element"
 msgstr "Este elemento no tiene menú"
 
+msgid "Element no longer in the page"
+msgstr "El elemento ya no está en la página"
+
 msgid "&Install now"
 msgstr "&Instalar ahora"
 

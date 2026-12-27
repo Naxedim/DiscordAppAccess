@@ -163,6 +163,9 @@ msgstr "Pe&riksa versi prarilis"
 msgid "No menu for this element"
 msgstr "Tidak ada menu untuk elemen ini"
 
+msgid "Element no longer in the page"
+msgstr "Elemen sudah tidak ada di halaman"
+
 msgid "&Install now"
 msgstr "&Pasang sekarang"
 

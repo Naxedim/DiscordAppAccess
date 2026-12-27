@@ -163,6 +163,9 @@ msgstr "プレリリース版を確認する(&R)"
 msgid "No menu for this element"
 msgstr "この要素にはメニューがありません"
 
+msgid "Element no longer in the page"
+msgstr "この要素はもうページにありません"
+
 msgid "&Install now"
 msgstr "今すぐインストール(&I)"
 

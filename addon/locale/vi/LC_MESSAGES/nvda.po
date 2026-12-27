@@ -163,6 +163,9 @@ msgstr "Kiểm tra bản phát hành &trước"
 msgid "No menu for this element"
 msgstr "Không có menu cho phần tử này"
 
+msgid "Element no longer in the page"
+msgstr "Phần tử không còn trong trang"
+
 msgid "&Install now"
 msgstr "&Cài đặt ngay"
 

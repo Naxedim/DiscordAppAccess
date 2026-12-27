@@ -163,6 +163,9 @@ msgstr "Ieškoti išankstinės &versijos"
 msgid "No menu for this element"
 msgstr "Šiam elementui meniu nėra"
 
+msgid "Element no longer in the page"
+msgstr "Elemento puslapyje nebėra"
+
 msgid "&Install now"
 msgstr "Į&diegti dabar"
 

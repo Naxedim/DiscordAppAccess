@@ -163,6 +163,9 @@ msgstr "시험판 확인(&R)"
 msgid "No menu for this element"
 msgstr "이 요소에는 메뉴가 없습니다"
 
+msgid "Element no longer in the page"
+msgstr "요소가 더 이상 페이지에 없습니다"
+
 msgid "&Install now"
 msgstr "지금 설치(&I)"
 

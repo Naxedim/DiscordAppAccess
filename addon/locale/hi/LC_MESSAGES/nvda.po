@@ -163,6 +163,9 @@ msgstr "प्री-रिलीज़ संस्करण जाँचें
 msgid "No menu for this element"
 msgstr "इस तत्व के लिए कोई मेनू नहीं है"
 
+msgid "Element no longer in the page"
+msgstr "यह तत्व अब पृष्ठ में नहीं है"
+
 msgid "&Install now"
 msgstr "अभी स्थापित करें(&I)"
 

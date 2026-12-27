@@ -163,6 +163,9 @@ msgstr "Procurar um pré-&lançamento"
 msgid "No menu for this element"
 msgstr "Nenhum menu para este elemento"
 
+msgid "Element no longer in the page"
+msgstr "O elemento não está mais na página"
+
 msgid "&Install now"
 msgstr "&Instalar agora"
 

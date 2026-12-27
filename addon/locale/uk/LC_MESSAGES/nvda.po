@@ -163,6 +163,9 @@ msgstr "Знайти попередню &версію"
 msgid "No menu for this element"
 msgstr "Для цього елемента немає меню"
 
+msgid "Element no longer in the page"
+msgstr "Елемента більше немає на сторінці"
+
 msgid "&Install now"
 msgstr "&Встановити зараз"
 

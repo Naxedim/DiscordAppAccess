@@ -163,6 +163,9 @@ msgstr "Ö&n sürümü denetle"
 msgid "No menu for this element"
 msgstr "Bu öğe için menü yok"
 
+msgid "Element no longer in the page"
+msgstr "Öğe artık sayfada değil"
+
 msgid "&Install now"
 msgstr "Şimdi y&ükle"
 

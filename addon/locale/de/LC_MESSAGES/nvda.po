@@ -163,6 +163,9 @@ msgstr "&Nach Vorabversion suchen"
 msgid "No menu for this element"
 msgstr "Kein Menü für dieses Element"
 
+msgid "Element no longer in the page"
+msgstr "Element nicht mehr auf der Seite"
+
 msgid "&Install now"
 msgstr "Jetzt &installieren"
 

@@ -163,6 +163,9 @@ msgstr "E&tsi esiversio"
 msgid "No menu for this element"
 msgstr "Tällä elementillä ei ole valikkoa"
 
+msgid "Element no longer in the page"
+msgstr "Elementti ei ole enää sivulla"
+
 msgid "&Install now"
 msgstr "&Asenna nyt"
 
