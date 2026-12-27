@@ -171,3 +171,6 @@ msgstr "7일 후에 알림(&7)"
 
 msgid "&Tomorrow"
 msgstr "내일(&T)"
+
+msgid "Remind me in &3 days"
+msgstr "3일 후에 알림(&3)"

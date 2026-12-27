@@ -10,6 +10,7 @@ import os
 import re
 import sys
 import tempfile
+import time
 import types
 import unittest
 import unittest.mock
@@ -582,15 +583,54 @@ class Essais(unittest.TestCase):
 		# Horloge reculée : on ne reste pas bloqué.
 		self.assertTrue(maj.doitChercher(10 * jour, 20 * jour, 0))
 
-	def test_report_de_sept_jours(self):
+	def test_reports_d_un_trois_et_sept_jours(self):
 		maintenant = 100 * maj.JOUR
-		report = maj.apresLaReponse(maj.SEPT_JOURS, maintenant)
-		self.assertEqual(report, maintenant + 7 * maj.JOUR)
-		self.assertFalse(maj.doitChercher(maintenant + 6 * maj.JOUR, 0, report))
-		self.assertTrue(maj.doitChercher(maintenant + 7 * maj.JOUR, 0, report))
-		# « Demain » ne reporte pas : la recherche du lendemain repose la question.
-		self.assertIsNone(maj.apresLaReponse(maj.DEMAIN, maintenant))
+		for reponse, jours in ((maj.DEMAIN, 1), (maj.TROIS_JOURS, 3), (maj.SEPT_JOURS, 7)):
+			report = maj.apresLaReponse(reponse, maintenant)
+			self.assertEqual(report, maintenant + jours * maj.JOUR)
+			self.assertFalse(maj.doitChercher(report - 1, 0, report))
+			self.assertTrue(maj.doitChercher(report, 0, report))
 		self.assertIsNone(maj.apresLaReponse(maj.INSTALLER, maintenant))
+
+	def test_boite_de_nvda_quatre_choix_et_fermeture_d_une_journee(self):
+		# Joueur, 27/12 : bouton de 3 jours ; fermer la fenêtre reporte d'une journée.
+		boutons = []
+
+		class Boite:
+			def __init__(self, *arguments, **options):
+				pass
+
+			def addButton(self, code, texte, callback, defaultFocus=False, fallbackAction=False):
+				boutons.append((code, texte, callback, fallbackAction))
+
+			def Show(self):
+				pass
+
+		_module("gui", mainFrame=types.SimpleNamespace(prePopup=lambda: None, postPopup=lambda: None))
+		_module("gui.message", MessageDialog=Boite, DialogType=types.SimpleNamespace(STANDARD=1),
+			ReturnCode=enum.Enum("ReturnCode", "CUSTOM_1 CUSTOM_2 CUSTOM_3 CUSTOM_4"))
+		try:
+			reponses = []
+			for rang in range(4):
+				del boutons[:]
+				maj.boiteDeNVDA("titre", "question", reponses.append)
+				boutons[rang][2](None)
+		finally:
+			del sys.modules["gui.message"], sys.modules["gui"]
+		self.assertEqual([b[1] for b in boutons],
+			["&Installer maintenant", "&Demain", "Me le rappeler dans &3 jours", "Me le rappeler dans &7 jours"])
+		self.assertEqual(reponses, [maj.INSTALLER, maj.DEMAIN, maj.TROIS_JOURS, maj.SEPT_JOURS])
+		self.assertEqual(len({b[0] for b in boutons}), 4)
+		# Échap et le bouton de fermeture : le choix de repli de NVDA.
+		self.assertEqual([b[1] for b in boutons if b[3]], ["&Demain"])
+
+	def test_fermeture_notee_dans_l_etat(self):
+		extension = maj.GlobalPlugin()
+		notes = []
+		extension._noter = lambda cle, valeur: notes.append((cle, round((valeur - time.time()) / maj.JOUR)))
+		extension._repondre(maj.DEMAIN, "9.0.0", "adresse")
+		extension._repondre(maj.TROIS_JOURS, "9.0.0", "adresse")
+		self.assertEqual(notes, [("postponedUntil", 1), ("postponedUntil", 3)])
 
 	def test_etat_garde_dans_un_fichier_a_nous(self):
 		chemin = os.path.join(tempfile.mkdtemp(prefix="essai-etat-"), maj.FICHIER_ETAT)

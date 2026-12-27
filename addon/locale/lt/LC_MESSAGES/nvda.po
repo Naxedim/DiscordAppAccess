@@ -171,3 +171,6 @@ msgstr "Priminti po &7 dienų"
 
 msgid "&Tomorrow"
 msgstr "&Rytoj"
+
+msgid "Remind me in &3 days"
+msgstr "Priminti po &3 dienų"

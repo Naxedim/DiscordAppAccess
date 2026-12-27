@@ -171,3 +171,6 @@ msgstr "7 दिन बाद याद दिलाएँ(&7)"
 
 msgid "&Tomorrow"
 msgstr "कल(&T)"
+
+msgid "Remind me in &3 days"
+msgstr "3 दिन बाद याद दिलाएँ(&3)"

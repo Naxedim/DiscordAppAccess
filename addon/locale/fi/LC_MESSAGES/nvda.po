@@ -171,3 +171,6 @@ msgstr "Muistuta &7 päivän päästä"
 
 msgid "&Tomorrow"
 msgstr "&Huomenna"
+
+msgid "Remind me in &3 days"
+msgstr "Muistuta &3 päivän päästä"

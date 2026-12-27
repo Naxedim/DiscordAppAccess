@@ -171,3 +171,6 @@ msgstr "Nhắc tôi sau &7 ngày"
 
 msgid "&Tomorrow"
 msgstr "&Ngày mai"
+
+msgid "Remind me in &3 days"
+msgstr "Nhắc tôi sau &3 ngày"

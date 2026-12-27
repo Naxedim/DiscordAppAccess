@@ -171,3 +171,6 @@ msgstr "Amintește-mi peste &7 zile"
 
 msgid "&Tomorrow"
 msgstr "&Mâine"
+
+msgid "Remind me in &3 days"
+msgstr "Amintește-mi peste &3 zile"

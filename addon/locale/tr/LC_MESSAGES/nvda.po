@@ -171,3 +171,6 @@ msgstr "&7 gün sonra hatırlat"
 
 msgid "&Tomorrow"
 msgstr "&Yarın"
+
+msgid "Remind me in &3 days"
+msgstr "&3 gün sonra hatırlat"

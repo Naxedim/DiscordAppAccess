@@ -38,7 +38,6 @@ SECOURS_ANNONCE = 1500
 # Tant que NVDA tourne, on regarde chaque heure si une journée est passée depuis la dernière recherche.
 DELAI_REVEIL = 60 * 60 * 1000
 JOUR = 24 * 60 * 60
-REPORT = 7 * JOUR
 DELAI_RESEAU = 20
 TAILLE_MAX = 5 * 1024 * 1024
 SECTION = "discordAppAccess"
@@ -53,7 +52,7 @@ config.conf.spec[SECTION].setdefault("browseMode", "boolean(default=True)")
 config.conf.spec[SECTION].setdefault("preReleases", "boolean(default=False)")
 
 # Réponses de la boîte de mise à jour.
-INSTALLER, DEMAIN, SEPT_JOURS = "installer", "demain", "septJours"
+INSTALLER, DEMAIN, TROIS_JOURS, SEPT_JOURS = "installer", "demain", "troisJours", "septJours"
 
 
 def doitChercher(maintenant, derniere, reportee):
@@ -62,7 +61,7 @@ def doitChercher(maintenant, derniere, reportee):
 
 
 def lireEtat(chemin):
-	"""{"lastCheck": heure de la dernière recherche réussie, "postponedUntil": fin du report de 7 jours}."""
+	"""{"lastCheck": heure de la dernière recherche réussie, "postponedUntil": fin du report}."""
 	etat = {"lastCheck": 0.0, "postponedUntil": 0.0}
 	try:
 		with open(chemin, encoding="utf-8") as f:
@@ -83,13 +82,12 @@ def ecrireEtat(chemin, etat):
 
 
 def apresLaReponse(reponse, maintenant):
-	"""La valeur de postponedUntil après la réponse, ou None pour ne rien changer.
+	"""La valeur de postponedUntil après la réponse, ou None pour ne rien changer (installation).
 
-	« Demain » ne change rien : la recherche du lendemain reposera la question.
+	Fermer la fenêtre (Échap, bouton de fermeture) vaut « Demain » : une journée (joueur, 27/12).
 	"""
-	if reponse == SEPT_JOURS:
-		return maintenant + REPORT
-	return None
+	jours = {DEMAIN: 1, TROIS_JOURS: 3, SEPT_JOURS: 7}.get(reponse)
+	return None if jours is None else maintenant + jours * JOUR
 
 
 def versionEnNombres(texte):
@@ -255,6 +253,8 @@ def boiteDeNVDA(titre, question, auChoix):
 	boite.addButton(ReturnCode.CUSTOM_1, _("&Install now"), callback=lambda p: choisir(INSTALLER), defaultFocus=True)
 	# Translators: button of the update dialog (also Escape): ask again tomorrow.
 	boite.addButton(ReturnCode.CUSTOM_2, _("&Tomorrow"), callback=lambda p: choisir(DEMAIN), fallbackAction=True)
+	# Translators: button of the update dialog: ask again in 3 days.
+	boite.addButton(ReturnCode.CUSTOM_4, _("Remind me in &3 days"), callback=lambda p: choisir(TROIS_JOURS))
 	# Translators: button of the update dialog: ask again in 7 days.
 	boite.addButton(ReturnCode.CUSTOM_3, _("Remind me in &7 days"), callback=lambda p: choisir(SEPT_JOURS))
 	# prePopup AVANT Show, comme le veut NVDA (il remonte sa fenêtre principale : après, il passerait devant la
@@ -294,6 +294,8 @@ class BoiteFaiteMain:
 			(INSTALLER, _("&Install now")),
 			# Translators: button of the update dialog (also Escape): ask again tomorrow.
 			(DEMAIN, _("&Tomorrow")),
+			# Translators: button of the update dialog: ask again in 3 days.
+			(TROIS_JOURS, _("Remind me in &3 days")),
 			# Translators: button of the update dialog: ask again in 7 days.
 			(SEPT_JOURS, _("Remind me in &7 days")),
 		):

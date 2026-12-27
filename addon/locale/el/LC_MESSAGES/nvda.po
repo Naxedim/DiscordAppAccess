@@ -171,3 +171,6 @@ msgstr "Υπενθύμιση σε &7 ημέρες"
 
 msgid "&Tomorrow"
 msgstr "&Αύριο"
+
+msgid "Remind me in &3 days"
+msgstr "Υπενθύμιση σε &3 ημέρες"

@@ -171,3 +171,6 @@ msgstr "Podsjeti me za &7 dana"
 
 msgid "&Tomorrow"
 msgstr "&Sutra"
+
+msgid "Remind me in &3 days"
+msgstr "Podsjeti me za &3 dana"

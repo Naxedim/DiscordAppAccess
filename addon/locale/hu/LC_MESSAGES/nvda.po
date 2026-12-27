@@ -171,3 +171,6 @@ msgstr "Emlékeztessen &7 nap múlva"
 
 msgid "&Tomorrow"
 msgstr "&Holnap"
+
+msgid "Remind me in &3 days"
+msgstr "Emlékeztessen &3 nap múlva"

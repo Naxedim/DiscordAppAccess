@@ -171,3 +171,6 @@ msgstr "In &7 Tagen erinnern"
 
 msgid "&Tomorrow"
 msgstr "&Morgen"
+
+msgid "Remind me in &3 days"
+msgstr "In &3 Tagen erinnern"
