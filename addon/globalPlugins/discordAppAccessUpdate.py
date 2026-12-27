@@ -590,6 +590,7 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 			self._boite = None
 		# La question est dite par nous, au focus du premier bouton (voir event_gainFocus).
 		self._question = question.replace("\n", " ")
+		self._focusDedans = self._questionDite = False
 		if self._boite is None:
 			self._boite = BoiteFaiteMain(titre, question, auChoix, demande)
 			self._hwndBoite = self._boite.GetHandle()
@@ -610,8 +611,11 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 
 	# Constaté le 13/12/2026 : NVDA lit le titre de la boîte puis le bouton, jamais son texte (ni la version).
 	# On dit donc la question nous-mêmes au moment où le focus entre dans la boîte : titre, question, bouton.
+	# À chaque fois qu'il y entre, pas en passant d'un bouton à l'autre : dite une seule fois, elle était perdue si la boîte
+	# s'ouvrait session verrouillée ou si l'on allait voir ailleurs avant de répondre (audit 1.4.2).
 	_hwndBoite = None
 	_question = None
+	_focusDedans = _questionDite = False
 
 	def _estDansLaBoite(self, obj):
 		if not self._hwndBoite:
@@ -625,17 +629,18 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 			return False
 
 	def event_gainFocus(self, obj, nextHandler):
-		if self._question and self._estDansLaBoite(obj):
-			question, self._question = self._question, None
-			ui.message(question)
+		dedans = bool(self._question) and self._estDansLaBoite(obj)
+		if dedans and not self._focusDedans:
+			self._questionDite = True
+			ui.message(self._question)
+		self._focusDedans = dedans
 		nextHandler()
 
 	def _annonceDeSecours(self, titre):
 		"""Si le focus n'est jamais entré dans la boîte, on dit tout de même titre et question."""
-		if self._question and self._boite is not None:
-			question, self._question = self._question, None
+		if self._question and self._boite is not None and not self._questionDite:
 			log.info("discordAppAccess : focus absent de la boîte, annonce de secours")
-			ui.message("%s. %s" % (titre, question))
+			ui.message("%s. %s" % (titre, self._question))
 
 	def _repondre(self, reponse, version, adresse):
 		self._boite = None

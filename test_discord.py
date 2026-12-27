@@ -717,7 +717,7 @@ class Essais(unittest.TestCase):
 		for interdit in ("wx.MessageDialog(", "MessageBox(", "messageBox(", "ShowModal(", "SetYesNoCancelLabels("):
 			self.assertNotIn(interdit, source)
 
-	def test_question_dite_au_focus_de_la_boite_une_seule_fois(self):
+	def test_question_dite_en_entrant_dans_la_boite(self):
 		_module("winUser", GA_ROOT=2, getAncestor=lambda fenetre, mode: {11: 10, 21: 20}.get(fenetre, fenetre))
 		extension = maj.GlobalPlugin()
 		extension._hwndBoite, extension._question = 10, "La version v1.2.0 est disponible."
@@ -727,11 +727,29 @@ class Essais(unittest.TestCase):
 		extension.event_gainFocus(ailleurs, lambda: suite.append("ailleurs"))
 		self.assertNotEqual(dits[-1:], ["La version v1.2.0 est disponible."])
 		extension.event_gainFocus(bouton, lambda: suite.append("bouton"))
-		# La question passe avant que NVDA dise le bouton, et une seule fois.
+		# La question passe avant que NVDA dise le bouton, et pas à chaque bouton.
 		self.assertEqual(dits[-1], "La version v1.2.0 est disponible.")
 		avant = len(dits)
 		extension.event_gainFocus(bouton, lambda: suite.append("bouton"))
 		self.assertEqual((len(dits), suite), (avant, ["ailleurs", "bouton", "bouton"]))
+		# Sorti (session verrouillée, autre fenêtre) puis revenu : redite (audit 1.4.2).
+		extension.event_gainFocus(ailleurs, lambda: None)
+		extension.event_gainFocus(bouton, lambda: None)
+		self.assertEqual((len(dits), dits[-1]), (avant + 1, "La version v1.2.0 est disponible."))
+		# Annonce de secours : seulement si le focus n'est jamais entré ; la question reste à dire en entrant.
+		extension._boite = object()
+		extension._annonceDeSecours("Mise à jour")
+		self.assertEqual(len(dits), avant + 1)
+		extension._focusDedans = extension._questionDite = False
+		extension._annonceDeSecours("Mise à jour")
+		self.assertEqual(dits[-1], "Mise à jour. La version v1.2.0 est disponible.")
+		extension.event_gainFocus(bouton, lambda: None)
+		self.assertEqual((len(dits), dits[-1]), (avant + 3, "La version v1.2.0 est disponible."))
+		# Répondu : plus rien à dire.
+		extension._noter = lambda cle, valeur: None
+		extension._repondre(maj.DEMAIN, "9.0.0", "adresse")
+		extension.event_gainFocus(bouton, lambda: None)
+		self.assertEqual(len(dits), avant + 3)
 
 	def test_terminate_arrete_tout(self):
 		# Audit 1.3.4 : après NVDA+ctrl+F3, l'ancienne instance cherchait encore chaque heure.
