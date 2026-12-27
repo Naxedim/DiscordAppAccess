@@ -250,13 +250,17 @@ class ZoneDEcriturePhoenix(NVDAObject):
 		# taisait (journal du 15/12 : muet après la frappe, lu quand la zone était calme). On attend qu'elle change.
 		global _numeroDeSelection
 		import textInfos
-		# Discord figé (audit 1.4.2) : la touche part, rien n'est lu.
+		# Discord figé (audit 1.4.2) : la touche part, rien n'est lu, et c'est dit (relecture du 27/12 : muet).
+		fige = not repond(_lire(self, "windowHandle"))
 		try:
-			avant = self.makeTextInfo(textInfos.POSITION_SELECTION) if repond(_lire(self, "windowHandle")) else None
+			avant = None if fige else self.makeTextInfo(textInfos.POSITION_SELECTION)
 		except Exception:
 			avant = None
 		gesture.send()
 		viderMotTape()
+		if fige:
+			import ui
+			ui.message(_("Discord is not responding"))
 		if avant is None:
 			return
 		_numeroDeSelection += 1
@@ -267,6 +271,9 @@ class ZoneDEcriturePhoenix(NVDAObject):
 			# Une autre touche de sélection est partie : c'est elle qui annoncera.
 			return
 		if not repond(_lire(self, "windowHandle")):
+			# Figé un instant : la sélection sera dite quand il répondra (relecture du 27/12 : jamais dite).
+			if essais > 0:
+				core.callLater(DELAI_SELECTION_FIGE, self._annoncerSelection, avant, essais - ESSAIS_SELECTION // 5, numero)
 			return
 		import textInfos
 		try:
@@ -321,6 +328,8 @@ def estUnChampDeRecherche(obj):
 # ESSAIS_SELECTION fois (Phoenix applique la touche avec retard quand on vient de taper).
 DELAI_SELECTION = 30
 ESSAIS_SELECTION = 20
+# Discord figé entre-temps : au plus 5 essais, espacés, chacun attendant déjà sa réponse 150 ms.
+DELAI_SELECTION_FIGE = 500
 _numeroDeSelection = 0
 
 

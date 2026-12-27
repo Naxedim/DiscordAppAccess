@@ -531,17 +531,24 @@ class Correcteur(unittest.TestCase):
 		self.assertEqual(len(attentes), 3)
 
 	def test_selection_pas_lue_si_discord_est_fige(self):
-		envois, attentes = [], []
+		envois, attentes, dits = [], [], []
 		zone = object.__new__(phoenix.ZoneDEcriturePhoenix)
 		zone.makeTextInfo = lambda position: self.fail("lecture de Discord figé")
 		with unittest.mock.patch.object(ecriture, "repond", lambda fenetre: False), \
 				unittest.mock.patch.dict(sys.modules, speech=types.SimpleNamespace(clearTypedWordBuffer=lambda: None),
-					textInfos=types.SimpleNamespace(POSITION_SELECTION="selection")), \
+					textInfos=types.SimpleNamespace(POSITION_SELECTION="selection"), ui=types.SimpleNamespace(message=dits.append)), \
 				unittest.mock.patch.object(ecriture.core, "callLater", lambda *a: attentes.append(a)):
 			zone.script_selection(types.SimpleNamespace(send=lambda: envois.append(1)))
+			self.assertEqual((envois, attentes, len(dits)), ([1], [], 1))
+			# Figé après la touche : quelques essais espacés, puis plus rien.
 			ecriture._numeroDeSelection = 3
-			zone._annoncerSelection(None, 5, 3)
-		self.assertEqual((envois, attentes), ([1], []))
+			essais = ecriture.ESSAIS_SELECTION
+			while essais is not None:
+				del attentes[:]
+				zone._annoncerSelection(None, essais, 3)
+				essais = attentes[0][3] if attentes else None
+				envois.append(1)
+		self.assertEqual((len(envois), len(dits)), (1 + 5 + 1, 1))
 
 	@unittest.skipUnless(sys.platform == "win32", "correcteur de Windows")
 	def test_vrai_correcteur_de_windows(self):
