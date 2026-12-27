@@ -150,12 +150,18 @@ def versionDuManifeste():
 
 
 def libelles(langue):
-	"""Les deux cases et les deux boutons du panneau, comme NVDA les dit dans cette langue (sans la lettre de raccourci)."""
+	"""Les trois cases et les deux boutons du panneau, comme NVDA les dit dans cette langue : sans la lettre de raccourci, ni
+	l'explication entre parenthèses de la case des préversions, que le guide donne en toutes lettres."""
 	import traductions
-	return [re.sub(r"\(&\w\)$", "", texte).replace("&", "") for source, texte in (
-		(p, p if langue == "en" else traductions.TRADUCTIONS[langue][traductions.PHRASES.index(p)]) for p in (
+	return [re.sub(r"\s*[(（][^)）]*[)）]", "", re.sub(r"\(&\w\)$", "", texte)).replace("&", "") for texte in (
+		p if langue == "en" else traductions.TRADUCTIONS[langue][traductions.PHRASES.index(p)] for p in (
 			"Use &browse mode in the new Discord app", "Check for &updates on GitHub automatically",
-			"Check for a &stable update", "Check for a pre-&release"))]
+			"Also offer &pre-release versions (test versions)", "Check for a &stable update", "Check for a pre-&release"))]
+
+
+def fois(libelle, texte):
+	"""Combien de fois ce nom est dans le texte, sans compter les blancs (« プレリリース版 (テスト版) も » sans sa parenthèse)."""
+	return "".join(texte.split()).count("".join(libelle.split()))
 
 
 def verifier():
@@ -178,8 +184,8 @@ def verifier():
 		for repere in REPERES:
 			if repere.lower() not in texte.lower():
 				erreurs.append("%s : %r manque" % (langue, repere))
-		for libelle in libelles(langue):
-			if libelle not in texte:
+		for anglais, libelle in zip(libelles("en"), libelles(langue)):
+			if fois(libelle, texte) < fois(anglais, modele):
 				erreurs.append("%s : %r manque (nom exact dans les paramètres de NVDA)" % (langue, libelle))
 		if texte.count("`") != modele.count("`"):
 			erreurs.append("%s : nombre de ` différent (code)" % langue)

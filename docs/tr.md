@@ -34,7 +34,7 @@ NVDA ayarlarında Discord App Access kategorisinin üç seçeneği ve iki düğm
 
 - Yeni Discord uygulamasında tarama kipini kullan (varsayılan olarak açık). Kapalıyken eklenti sayfa oluşturmaz: Discord'un kendi klavye erişimini (Tab, oklar, F6) kullanırsınız ve Discord'un tüm tuşları ona ulaşır, örneğin bir mesajda Q, R veya E. NVDA+alt+n aynı şeyi yapar. Eski uygulama değişmez.
 - GitHub'da güncellemeleri otomatik denetle (eklenti Eklenti Mağazası'ndan geldiyse gösterilmez).
-- Ön sürümleri de öner (varsayılan olarak kapalı; eklenti Eklenti Mağazası'ndan geldiyse gösterilmez). Ön sürümler, resmî sürümden önce GitHub'da yayımlanan test sürümleridir. Daha az test edilmiştir ve kararlı sürümlerden daha fazla hata içerebilir.
+- Ön sürümleri de sun (varsayılan olarak kapalı; eklenti Eklenti Mağazası'ndan geldiyse gösterilmez). Ön sürümler, resmî sürümden önce GitHub'da yayımlanan test sürümleridir. Daha az test edilmiştir ve kararlı sürümlerden daha fazla hata içerebilir.
 - Kararlı sürümü denetle ve Ön sürümü denetle: GitHub'da hemen arama yapan iki düğme (eklenti Eklenti Mağazası'ndan geldiyse gösterilmez).
 
 ## Yeni uygulama
@@ -59,7 +59,7 @@ NVDA ayarlarında Discord App Access kategorisinin üç seçeneği ve iki düğm
 
 ## Güncellemeler
 
-NVDA her başladığında ve ardından 3 saatte bir, eklenti GitHub'da yeni sürüm olup olmadığına bakar ve yüklemeden önce sorar: şimdi, yarın, 3 gün sonra veya 7 gün sonra. Soru kapatılırsa bir gün ertelenir. “Ön sürümleri de öner” işaretliyse eklenti test sürümlerini de önerir ve bunu sorusunda belirtir. Ön sürümler daha az test edilmiştir ve kararlı sürümlerden daha fazla hata içerebilir. Eklenti Add-on Store'dan yüklendiyse denetim yapılmaz: güncellemeyi Store yapar.
+NVDA her başladığında ve ardından 3 saatte bir, eklenti GitHub'da yeni sürüm olup olmadığına bakar ve yüklemeden önce sorar: şimdi, yarın, 3 gün sonra veya 7 gün sonra. Soru kapatılırsa bir gün ertelenir. “Ön sürümleri de sun” işaretliyse eklenti test sürümlerini de önerir ve bunu sorusunda belirtir. Ön sürümler daha az test edilmiştir ve kararlı sürümlerden daha fazla hata içerebilir. Eklenti Add-on Store'dan yüklendiyse denetim yapılmaz: güncellemeyi Store yapar.
 
 ## Sorun bildirme
 

@@ -34,7 +34,7 @@ NVDA:n asetuksissa Discord App Access -luokassa on kolme vaihtoehtoa ja kaksi pa
 
 - Käytä selaustilaa uudessa Discord-sovelluksessa (oletuksena päällä). Kun se on pois päältä, lisäosa ei luo sivua: käytät Discordin omaa näppäimistökäyttöä (Tab, nuolet, F6), ja kaikki Discordin näppäimet välittyvät sille, kuten Q, R tai E viestin kohdalla. NVDA+alt+n tekee saman. Vanhempi sovellus ei muutu.
 - Tarkista päivitykset GitHubista automaattisesti (ei näy, kun lisäosa on peräisin Lisäosakaupasta).
-- Tarjoa myös esiversioita (oletuksena pois päältä; ei näy, kun lisäosa on peräisin Lisäosakaupasta). Esiversiot ovat testiversioita, jotka julkaistaan GitHubissa ennen virallista versiota. Ne on testattu vähemmän ja niissä voi olla enemmän virheitä kuin vakaissa versioissa.
+- Tarjoa myös esiversiot (oletuksena pois päältä; ei näy, kun lisäosa on peräisin Lisäosakaupasta). Esiversiot ovat testiversioita, jotka julkaistaan GitHubissa ennen virallista versiota. Ne on testattu vähemmän ja niissä voi olla enemmän virheitä kuin vakaissa versioissa.
 - Etsi vakaa versio ja Etsi esiversio: kaksi painiketta, jotka etsivät GitHubista heti (eivät näy, kun lisäosa on peräisin Lisäosakaupasta).
 
 ## Uusi sovellus
@@ -59,7 +59,7 @@ NVDA:n asetuksissa Discord App Access -luokassa on kolme vaihtoehtoa ja kaksi pa
 
 ## Päivitykset
 
-Aina kun NVDA käynnistyy ja sen jälkeen 3 tunnin välein lisäosa tarkistaa GitHubista uuden version ja kysyy ennen asennusta: nyt, huomenna, 3 päivän päästä vai 7 päivän päästä. Kysymyksen sulkeminen lykkää sitä päivällä. Kun ”Tarjoa myös esiversioita” on valittuna, se tarjoaa myös testiversioita ja kertoo sen kysymyksessään. Esiversiot on testattu vähemmän ja niissä voi olla enemmän virheitä kuin vakaissa versioissa. Tarkistusta ei tehdä, jos se on asennettu Lisäosakaupasta: Kauppa päivittää sen.
+Aina kun NVDA käynnistyy ja sen jälkeen 3 tunnin välein lisäosa tarkistaa GitHubista uuden version ja kysyy ennen asennusta: nyt, huomenna, 3 päivän päästä vai 7 päivän päästä. Kysymyksen sulkeminen lykkää sitä päivällä. Kun ”Tarjoa myös esiversiot” on valittuna, se tarjoaa myös testiversioita ja kertoo sen kysymyksessään. Esiversiot on testattu vähemmän ja niissä voi olla enemmän virheitä kuin vakaissa versioissa. Tarkistusta ei tehdä, jos se on asennettu Lisäosakaupasta: Kauppa päivittää sen.
 
 ## Ongelmasta ilmoittaminen
 

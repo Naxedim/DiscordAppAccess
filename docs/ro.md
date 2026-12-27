@@ -34,7 +34,7 @@ Aceste taste funcționează doar în Discord. Cele care încep cu NVDA+alt pot f
 
 - Folosește modul de navigare în noua aplicație Discord (activată implicit). Când este dezactivată, suplimentul nu creează nicio pagină: folosiți accesul propriu de la tastatură al Discord (Tab, săgeți, F6), iar toate tastele Discord ajung la Discord, de exemplu Q, R sau E pe un mesaj. NVDA+alt+n face același lucru. Aplicația veche nu se schimbă.
 - Caută automat actualizări pe GitHub (nu este afișată când suplimentul provine din Add-on Store).
-- Oferă și versiunile preliminare (dezactivată implicit; nu este afișată când suplimentul provine din Add-on Store). Versiunile preliminare sunt versiuni de test publicate pe GitHub înaintea celei oficiale. Sunt mai puțin testate și pot avea mai multe erori decât versiunile stabile.
+- Oferă și versiuni preliminare (dezactivată implicit; nu este afișată când suplimentul provine din Add-on Store). Versiunile preliminare sunt versiuni de test publicate pe GitHub înaintea celei oficiale. Sunt mai puțin testate și pot avea mai multe erori decât versiunile stabile.
 - Caută o versiune stabilă și Caută o versiune preliminară: două butoane care verifică imediat pe GitHub (nu sunt afișate când suplimentul provine din Add-on Store).
 
 ## Aplicația nouă
@@ -59,7 +59,7 @@ Aceste taste funcționează doar în Discord. Cele care încep cu NVDA+alt pot f
 
 ## Actualizări
 
-La fiecare pornire a NVDA și apoi la fiecare 3 ore, suplimentul verifică pe GitHub dacă există o versiune nouă și întreabă înainte de a o instala: acum, mâine, peste 3 zile sau peste 7 zile. Închiderea întrebării o amână cu o zi. Cu „Oferă și versiunile preliminare” bifat, oferă și versiuni de test și spune acest lucru în întrebarea sa. Versiunile preliminare sunt mai puțin testate și pot avea mai multe erori decât versiunile stabile. Nu se face nicio verificare dacă a fost instalat din Magazinul de suplimente (Add-on Store): îl actualizează magazinul.
+La fiecare pornire a NVDA și apoi la fiecare 3 ore, suplimentul verifică pe GitHub dacă există o versiune nouă și întreabă înainte de a o instala: acum, mâine, peste 3 zile sau peste 7 zile. Închiderea întrebării o amână cu o zi. Cu „Oferă și versiuni preliminare” bifat, oferă și versiuni de test și spune acest lucru în întrebarea sa. Versiunile preliminare sunt mai puțin testate și pot avea mai multe erori decât versiunile stabile. Nu se face nicio verificare dacă a fost instalat din Magazinul de suplimente (Add-on Store): îl actualizează magazinul.
 
 ## Raportarea unei probleme
 

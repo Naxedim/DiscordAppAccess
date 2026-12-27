@@ -34,7 +34,7 @@ Nas configurações do NVDA, a categoria Discord App Access tem três opções e
 
 - Usar o modo de navegação no novo aplicativo do Discord (ativada por padrão). Quando está desativada, o complemento não cria nenhuma página: você usa o acesso por teclado do próprio Discord (Tab, setas, F6), e todas as teclas do Discord chegam a ele, como Q, R ou E em uma mensagem. NVDA+alt+n faz o mesmo. O aplicativo antigo não muda.
 - Procurar atualizações no GitHub automaticamente (não é mostrada quando o complemento vem da Add-on Store).
-- Oferecer também versões de pré-lançamento (desativada por padrão; não é mostrada quando o complemento vem da Add-on Store). As versões de pré-lançamento são versões de teste publicadas no GitHub antes da oficial. Elas são menos testadas e podem ter mais erros do que as versões estáveis.
+- Oferecer também pré-lançamentos (desativada por padrão; não é mostrada quando o complemento vem da Add-on Store). As versões de pré-lançamento são versões de teste publicadas no GitHub antes da oficial. Elas são menos testadas e podem ter mais erros do que as versões estáveis.
 - Procurar uma versão estável e Procurar um pré-lançamento: dois botões que consultam o GitHub na hora (não são mostrados quando o complemento vem da Add-on Store).
 
 ## Novo aplicativo
@@ -59,7 +59,7 @@ Nas configurações do NVDA, a categoria Discord App Access tem três opções e
 
 ## Atualizações
 
-Sempre que o NVDA inicia e, depois, a cada 3 horas, o complemento verifica no GitHub se há uma nova versão e pergunta antes de instalá-la: agora, amanhã, em 3 dias ou em 7 dias. Fechar a pergunta a adia por um dia. Com “Oferecer também versões de pré-lançamento” marcada, ele também oferece versões de teste e diz isso na pergunta. As versões de pré-lançamento são menos testadas e podem ter mais erros do que as versões estáveis. Não há verificação quando ele foi instalado pela Add-on Store: a Store o atualiza.
+Sempre que o NVDA inicia e, depois, a cada 3 horas, o complemento verifica no GitHub se há uma nova versão e pergunta antes de instalá-la: agora, amanhã, em 3 dias ou em 7 dias. Fechar a pergunta a adia por um dia. Com “Oferecer também pré-lançamentos” marcada, ele também oferece versões de teste e diz isso na pergunta. As versões de pré-lançamento são menos testadas e podem ter mais erros do que as versões estáveis. Não há verificação quando ele foi instalado pela Add-on Store: a Store o atualiza.
 
 ## Relatar um problema
 

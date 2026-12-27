@@ -34,7 +34,7 @@ En las opciones de NVDA, la categoría Discord App Access tiene tres opciones y 
 
 - Usar el modo exploración en la nueva aplicación de Discord (activada por defecto). Cuando está desactivada, el complemento no crea ninguna página: se usa el acceso por teclado propio de Discord (Tab, flechas, F6), y todas las teclas de Discord le llegan, como Q, R o E sobre un mensaje. NVDA+alt+n hace lo mismo. La aplicación anterior no cambia.
 - Buscar actualizaciones en GitHub automáticamente (no se muestra cuando el complemento procede de la Tienda de complementos).
-- Ofrecer también versiones preliminares (desactivada por defecto; no se muestra cuando el complemento procede de la Tienda de complementos). Las versiones preliminares son versiones de prueba publicadas en GitHub antes de la oficial. Están menos probadas y pueden tener más errores que las versiones estables.
+- Ofrecer también preversiones (desactivada por defecto; no se muestra cuando el complemento procede de la Tienda de complementos). Las versiones preliminares son versiones de prueba publicadas en GitHub antes de la oficial. Están menos probadas y pueden tener más errores que las versiones estables.
 - Buscar una versión estable y Buscar una preversión: dos botones que buscan en GitHub al momento (no se muestran cuando el complemento procede de la Tienda de complementos).
 
 ## Aplicación nueva
@@ -59,7 +59,7 @@ En las opciones de NVDA, la categoría Discord App Access tiene tres opciones y 
 
 ## Actualizaciones
 
-Cada vez que se inicia NVDA, y después cada 3 horas, el complemento busca en GitHub una versión nueva y pregunta antes de instalarla: ahora, mañana, en 3 días o en 7 días. Cerrar la pregunta la aplaza un día. Con «Ofrecer también versiones preliminares» marcada, ofrece también versiones de prueba y lo dice en su pregunta. Las versiones preliminares están menos probadas y pueden tener más errores que las versiones estables. No hay búsqueda cuando se instaló desde la Tienda de complementos: la Tienda la actualiza.
+Cada vez que se inicia NVDA, y después cada 3 horas, el complemento busca en GitHub una versión nueva y pregunta antes de instalarla: ahora, mañana, en 3 días o en 7 días. Cerrar la pregunta la aplaza un día. Con «Ofrecer también preversiones» marcada, ofrece también versiones de prueba y lo dice en su pregunta. Las versiones preliminares están menos probadas y pueden tener más errores que las versiones estables. No hay búsqueda cuando se instaló desde la Tienda de complementos: la Tienda la actualiza.
 
 ## Informar de un problema
 

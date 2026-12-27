@@ -34,7 +34,7 @@ I NVDA's indstillinger har kategorien Discord App Access tre valgmuligheder og t
 
 - Brug gennemsynstilstand i den nye Discord-app (slået til som standard). Når den er slået fra, laver tilføjelsen ingen side: du bruger Discords egen tastaturadgang (Tab, piletaster, F6), og alle Discords taster når frem til Discord, for eksempel Q, R eller E på en besked. NVDA+alt+n gør det samme. Det ældre program ændres ikke.
 - Søg automatisk efter opdateringer på GitHub (vises ikke, når tilføjelsen kommer fra Add-on Store).
-- Tilbyd også forhåndsversioner (slået fra som standard; vises ikke, når tilføjelsen kommer fra Add-on Store). Forhåndsversioner er testversioner, der udgives på GitHub før den officielle version. De er mindre testet og kan have flere fejl end stabile versioner.
+- Tilbyd også prøveversioner (slået fra som standard; vises ikke, når tilføjelsen kommer fra Add-on Store). Forhåndsversioner er testversioner, der udgives på GitHub før den officielle version. De er mindre testet og kan have flere fejl end stabile versioner.
 - Søg efter en stabil version og Søg efter en prøveversion: to knapper, der straks søger på GitHub (vises ikke, når tilføjelsen kommer fra Add-on Store).
 
 ## Nyt program
@@ -59,7 +59,7 @@ I NVDA's indstillinger har kategorien Discord App Access tre valgmuligheder og t
 
 ## Opdateringer
 
-Hver gang NVDA starter, og derefter hver tredje time, søger tilføjelsen på GitHub efter en ny version og spørger, før den installeres: nu, i morgen, om 3 dage eller om 7 dage. Lukkes spørgsmålet, udskydes det en dag. Når „Tilbyd også forhåndsversioner“ er markeret, tilbyder den også testversioner og siger det i sit spørgsmål. Forhåndsversioner er mindre testet og kan have flere fejl end stabile versioner. Der søges ikke, når den er installeret fra Add-on Store: det er Store, der opdaterer den.
+Hver gang NVDA starter, og derefter hver tredje time, søger tilføjelsen på GitHub efter en ny version og spørger, før den installeres: nu, i morgen, om 3 dage eller om 7 dage. Lukkes spørgsmålet, udskydes det en dag. Når „Tilbyd også prøveversioner“ er markeret, tilbyder den også testversioner og siger det i sit spørgsmål. Forhåndsversioner er mindre testet og kan have flere fejl end stabile versioner. Der søges ikke, når den er installeret fra Add-on Store: det er Store, der opdaterer den.
 
 ## Rapportering af et problem
 
