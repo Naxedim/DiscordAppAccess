@@ -178,6 +178,89 @@ class SalonDeLAncien(unittest.TestCase):
 		self._attendre()
 		self.assertEqual(self.fait, [])
 
+	def _formulaire(self, obj):
+		"""Ce que fait NVDA quand obj reçoit le focus : le mode formulaire est-il mis ?"""
+		class Base:
+			def shouldPassThrough(self, obj, reason=None):
+				return True
+		tampon = ancien.completerTampon(Base, object)()
+		tampon.__dict__.update(vars(self.tampon))
+		return tampon.shouldPassThrough(obj, reason=ancien.controlTypes.OutputReason.FOCUS)
+
+	def _champFocalise(self):
+		"""Discord met lui-même le focus dans le champ (message privé)."""
+		self.focus = types.SimpleNamespace(role=self.nom("EDITABLETEXT"), states={self.nom("MULTILINE")},
+			treeInterceptor=self.tampon, windowClassName="Chrome")
+		self.salon.suivreLeSalon(self.focus)
+
+	def _curseur(self, *absent):
+		"""La page de NVDA, où le champ n'est pas encore pendant len(absent) essais ; rend les places du curseur."""
+		absent, places = list(absent), []
+
+		def makeTextInfo(obj):
+			if absent:
+				raise LookupError(absent.pop())
+			return types.SimpleNamespace(collapse=lambda: None, compareEndPoints=lambda autre, comment: 1)
+		self.tampon.makeTextInfo, self.tampon.selection = makeTextInfo, None
+		self.tampon._set_selection = lambda info, reason: places.append(reason.name)
+		return places
+
+	def test_mode_navigation_garde_dans_le_champ(self):
+		# Joueur, 27/12 : pas de mode formulaire au changement de salon.
+		self.assertTrue(self._formulaire(self.champ))
+		self.titre = "#salon-2 | Serveur"
+		self._focus("SECTION")
+		self._attendre()
+		self.assertEqual(self.fait, ["champ"])
+		self.assertFalse(self._formulaire(self.champ))
+		# Ailleurs que dans le champ, comme avant.
+		self.assertTrue(self._formulaire(self.recherche))
+		# Une touche (Tab, Entrée, F6...) : NVDA fait comme d'habitude.
+		self.tampon.derniereTouche = self.module.time.monotonic() + 1
+		self.assertTrue(self._formulaire(self.champ))
+
+	def test_mode_formulaire_choisi_garde(self):
+		self.tampon.disableAutoPassThrough = self.tampon.passThrough = True
+		self.titre = "@ami"
+		places = self._curseur()
+		self._champFocalise()
+		self.assertTrue(self._formulaire(self.focus))
+		self._attendre()
+		self.assertEqual((self.tampon.passThrough, places), (True, []))
+
+	def test_champ_focalise_par_discord(self):
+		# Journal du 27/12, Ctrl+1 : Discord met lui-même le focus dans le champ d'un message privé.
+		self.titre = "@ami"
+		places = self._curseur("pas encore lu", "pas encore lu")
+		self._champFocalise()
+		self.assertFalse(self._formulaire(self.focus))
+		self._attendre()
+		self.assertEqual((self.tampon.passThrough, places), (False, ["FOCUS"]))
+
+	def test_champ_focalise_avant_le_nouveau_titre(self):
+		places = self._curseur()
+		self._champFocalise()
+		self.assertTrue(self._formulaire(self.focus))
+		self.titre, self.tampon.passThrough = "@ami", True
+		self._attendre()
+		self.assertEqual((self.tampon.passThrough, signales[-1], places), (False, self.tampon, ["FOCUS"]))
+
+	def test_champ_du_meme_salon_comme_avant(self):
+		places = self._curseur()
+		self.tampon.passThrough = True
+		self._champFocalise()
+		self.assertTrue(self._formulaire(self.focus))
+		self._attendre()
+		self.assertEqual((self.tampon.passThrough, places), (True, []))
+
+	def test_entree_dans_le_champ_juste_apres_l_ouverture(self):
+		self.titre = "@ami"
+		places = self._curseur()
+		self._champFocalise()
+		self.tampon.derniereTouche, self.tampon.passThrough = self.module.time.monotonic() + 1, True
+		self._attendre()
+		self.assertEqual((self.tampon.passThrough, places), (True, []))
+
 	def test_nouvelle_application_laissee(self):
 		commun = sys.modules["appModules._discordCommun"]
 		self.titre = "#salon-2 | Serveur"

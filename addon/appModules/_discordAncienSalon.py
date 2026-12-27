@@ -6,6 +6,8 @@ salon où l'on n'écrit pas (joueur, 26/12). Comme dans la nouvelle application 
 curseur va sur le dernier message, lu. Seulement juste après un changement de salon (le titre de la fenêtre a changé) et
 jamais après une touche : F6 ou Tab vers les membres restent libres.
 
+Le mode navigation reste (joueur, 27/12) : NVDA mettait le mode formulaire en arrivant dans le champ. Entrée pour écrire.
+
 À retirer avec _discordAncien.py. Aucun texte de Discord : rôles et états seulement.
 """
 
@@ -31,6 +33,8 @@ ESSAIS = 6
 ESSAIS_DU_TITRE = 2
 # Le titre du salon où l'on s'installe est retenu après ce temps sans autre focus.
 DELAI_NOTER = 1000
+# Le focus demandé arrive dans le champ avant ce délai (secondes) : pas de mode formulaire.
+DUREE_SANS_FORMULAIRE = 2.0
 CHAMPS_MAX = 10
 PARENTS_MAX = 8
 # « (3) » ou « • » devant le titre : messages non lus, pas un changement de salon.
@@ -51,19 +55,34 @@ def _objetDe(element):
 	return _lire(element, "obj") or _lire(_lire(element, "textInfo"), "NVDAObjectAtStart")
 
 
-def champPourEcrire(tampon):
-	"""Le champ pour écrire un message : la première zone d'édition de plusieurs lignes.
+def estLeChamp(obj):
+	"""Vrai pour une zone d'édition de plusieurs lignes, comme le champ pour écrire un message.
 
 	La recherche du serveur, placée avant, a aussi plusieurs lignes, mais c'est une liste déroulante modifiable (relevé
 	du 27/12) : NVDA la range parmi les zones d'édition, son rôle seul la distingue.
 	"""
+	if getattr(_lire(obj, "role"), "name", "") != "EDITABLETEXT":
+		return False
+	etats = {getattr(etat, "name", "") for etat in _lire(obj, "states") or ()}
+	return "MULTILINE" in etats and not etats & {"READONLY", "UNAVAILABLE"}
+
+
+def champPourEcrire(tampon):
+	"""Le champ pour écrire un message : la première zone d'édition de plusieurs lignes."""
 	for element in itertools.islice(tampon._iterNodesByType("edit"), CHAMPS_MAX):
 		obj = _objetDe(element)
-		etats = {getattr(etat, "name", "") for etat in _lire(obj, "states") or ()}
-		role = getattr(_lire(obj, "role"), "name", "")
-		if role == "EDITABLETEXT" and "MULTILINE" in etats and not etats & {"READONLY", "UNAVAILABLE"}:
+		if estLeChamp(obj):
 			return obj
 	return None
+
+
+def salonVientDeSOuvrir(tampon):
+	"""Vrai si le focus qui arrive dans le champ vient du changement de salon, pas du joueur : aucune touche depuis, et pas
+	de mode formulaire choisi avec NVDA+espace."""
+	ouvert = getattr(tampon, "salonOuvertA", 0)
+	return (
+		not getattr(tampon, "disableAutoPassThrough", False) and getattr(tampon, "derniereTouche", 0) <= ouvert
+		and time.monotonic() - ouvert < DUREE_SANS_FORMULAIRE)
 
 
 def dernierMessage(tampon):
@@ -103,6 +122,12 @@ class ChangementDeSalon:
 		elif getattr(_lire(obj, "role"), "name", "") in ROLES_CONTENEUR:
 			core.callLater(DELAI_ESSAI, self._versLeChamp, obj, self._numeroDuFocus, time.monotonic(), ESSAIS)
 			return
+		elif estLeChamp(obj):
+			# Message privé : Discord met lui-même le focus dans le champ. NVDA traite ce focus juste après.
+			debut = time.monotonic()
+			if titreDuSalon(obj) not in (None, self._titreNote):
+				tampon.salonOuvertA = debut
+			core.callLater(DELAI_ESSAI, self._resterEnNavigation, obj, self._numeroDuFocus, debut)
 		core.callLater(DELAI_NOTER, self._noterLeTitre, obj, self._numeroDuFocus)
 
 	def _reprendreLeTitre(self, tampon):
@@ -117,6 +142,39 @@ class ChangementDeSalon:
 		tampon = _lire(obj, "treeInterceptor")
 		if numero == self._numeroDuFocus and tampon and not self._reprendreLeTitre(tampon):
 			self._titreNote = titreDuSalon(obj) or self._titreNote
+
+	def _resterEnNavigation(self, obj, numero, debut):
+		"""Focus mis par Discord dans le champ d'un nouveau salon, à l'heure debut : le mode navigation, même si le titre a
+		changé après le focus, et le curseur dans le champ, pour qu'Entrée permette d'écrire."""
+		tampon = _lire(obj, "treeInterceptor")
+		if (
+			numero != self._numeroDuFocus or not tampon or titreDuSalon(obj) in (None, self._titreNote)
+			or getattr(tampon, "derniereTouche", 0) > debut or getattr(tampon, "disableAutoPassThrough", False)
+		):
+			return
+		if tampon.passThrough:
+			tampon.passThrough = False
+			browseMode.reportPassThrough(tampon)
+		self._curseurDansLeChamp(obj, numero, debut, ESSAIS)
+
+	def _curseurDansLeChamp(self, obj, numero, debut, essais):
+		tampon = _lire(obj, "treeInterceptor")
+		if numero != self._numeroDuFocus or not tampon or tampon.passThrough or getattr(tampon, "derniereTouche", 0) > debut:
+			return
+		try:
+			info = tampon.makeTextInfo(obj)
+		except Exception:
+			# NVDA n'a pas encore lu le nouveau salon.
+			if essais > 1:
+				core.callLater(DELAI_ESSAI, self._curseurDansLeChamp, obj, numero, debut, essais - 1)
+			return
+		try:
+			info.collapse()
+			if info.compareEndPoints(tampon.selection, "startToStart") != 0:
+				tampon.salonOuvertA = time.monotonic()
+				tampon._set_selection(info, reason=controlTypes.OutputReason.FOCUS)
+		except Exception:
+			log.debugWarning("discordAppAccess : ancien Discord, curseur non mis dans le champ", exc_info=True)
 
 	def _versLeChamp(self, obj, numero, debut, essais):
 		"""obj : où Discord a mis le focus ; debut : à quelle heure."""
@@ -142,6 +200,7 @@ class ChangementDeSalon:
 			self._titreNote = titre
 			if champ is not None:
 				log.info("discordAppAccess : ancien Discord, changement de salon, focus dans le champ pour écrire")
+				tampon.salonOuvertA = time.monotonic()
 				champ.setFocus()
 			else:
 				self._lireLeDernierMessage(tampon)

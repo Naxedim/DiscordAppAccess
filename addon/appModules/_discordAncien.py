@@ -21,7 +21,7 @@ from logHandler import log
 from NVDAObjects import NVDAObject
 from scriptHandler import script
 
-from appModules._discordAncienSalon import ChangementDeSalon, titreDuSalon
+from appModules._discordAncienSalon import ChangementDeSalon, estLeChamp, salonVientDeSOuvrir, titreDuSalon
 from appModules._discordCommun import _lire, masquer, masquerIA2, tracer
 from appModules._discordReglages import modeNavigation
 
@@ -245,6 +245,7 @@ def completerTampon(base, texte):
 		dansLesServeurs = None
 		derniereTouche = 0
 		titreALaTouche = None
+		salonOuvertA = 0
 
 		def getAlternativeScript(self, gesture, script):
 			# Appelé par NVDA à chaque touche, avant que Discord la reçoive.
@@ -261,6 +262,8 @@ def completerTampon(base, texte):
 			if reason == controlTypes.OutputReason.FOCUS and listeServeurs(obj) is not None:
 				self.dansLesServeurs = True
 				return True
+			if reason == controlTypes.OutputReason.FOCUS and salonVientDeSOuvrir(self) and estLeChamp(obj):
+				return False
 			return super().shouldPassThrough(obj, reason=reason)
 
 		def _get_selection(self):
