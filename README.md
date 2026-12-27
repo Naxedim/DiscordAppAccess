@@ -117,7 +117,8 @@ unchanged. No other application and no other add-on is affected.
 | Ctrl+6 | New app, keyboards where this key gives « - » (French AZERTY): opens the 6th item of the server list, which the new app does not do itself |
 
 The add-on's own keys (NVDA+alt+...) can be changed in NVDA's Input gestures, category Discord: open it
-while Discord has the focus. A manual update check can be assigned a key there too.
+while Discord has the focus. A manual update check can be assigned a key there too (unless the add-on
+comes from the Add-on Store, which updates it itself).
 
 ### What a report contains
 

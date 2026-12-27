@@ -448,9 +448,11 @@ class PartieAncienne(ChangementDeSalon, appModuleHandler.AppModule):
 		Rend toujours vrai : NVDA exécute la touche."""
 		try:
 			focus = api.getFocusObject()
-			noter = getattr(_lire(focus, "treeInterceptor"), "noterLaTouche", None)
-			if noter is not None and _lire(focus, "appModule") is self:
-				noter()
+			# L'application d'abord : partout ailleurs, chaque touche passe ici, et rien d'autre n'est lu.
+			if _lire(focus, "appModule") is self:
+				noter = getattr(_lire(focus, "treeInterceptor"), "noterLaTouche", None)
+				if noter is not None:
+					noter()
 		except Exception:
 			log.debugWarning("discordAppAccess : touche non notée", exc_info=True)
 		return True
