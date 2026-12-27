@@ -176,9 +176,9 @@ TRADUCTIONS = {
 		"Discord: Mikrofon oder Ton stummschalten, dann den neuen Zustand ansagen",
 		"Discord: Kontextmenü des aktuellen Elements öffnen",
 		"Discord ist nicht im Vordergrund, Menü nicht geöffnet",
-		"Discord: Browse-Modus in Discord ein- oder ausschalten",
-		"Browse-Modus in Discord ein",
-		"Browse-Modus in Discord aus, Tastaturnavigation von Discord",
+		"Discord: Lesemodus in Discord ein- oder ausschalten",
+		"Lesemodus in Discord ein",
+		"Lesemodus in Discord aus, Tastaturnavigation von Discord",
 		"&Lesemodus in der neuen Discord-App verwenden",
 		"Automatisch auf GitHub nach &Updates suchen",
 		"Discord App Access Vorabversion {new} ist verfügbar (installiert: {old}).\nVorabversionen sind weniger getestet und können mehr Fehler enthalten als stabile Versionen.\nJetzt herunterladen und installieren?",
@@ -524,9 +524,9 @@ TRADUCTIONS = {
 		"Discord: отключить микрофон или звук, затем сообщить новое состояние",
 		"Discord: открыть контекстное меню текущего элемента",
 		"Discord не на переднем плане, меню не открыто",
-		"Discord: включить или выключить режим просмотра в Discord",
-		"Режим просмотра включён в Discord",
-		"Режим просмотра выключён в Discord, навигация с клавиатуры Discord",
+		"Discord: включить или выключить режим обзора в Discord",
+		"Режим обзора включён в Discord",
+		"Режим обзора выключен в Discord, навигация с клавиатуры Discord",
 		"Использовать &режим обзора в новом приложении Discord",
 		"Автоматически проверять &обновления на GitHub",
 		"Доступна предварительная версия {new} Discord App Access (установлена: {old}).\nПредварительные версии менее протестированы и могут содержать больше ошибок, чем стабильные.\nЗагрузить и установить сейчас?",
@@ -1803,7 +1803,7 @@ DESCRIPTIONS = {
 - Ältere App: Wenn Discord den Fokus auf die Seite fallen lässt, während ein Menü offen ist, kehrt der Fokus zur letzten Option zurück (NVDA+Alt+M tut dies von Hand).
 - Ältere App: Die Serverliste wechselt von selbst in den Fokusmodus: ein Server pro Zeile.
 - Beide Apps: Die Schaltflächen für Kamera, Bildschirmübertragung und Aktivität sagen, was sie tun.
-- Neue App, NVDA+Alt+N: wechselt jederzeit zwischen dem Browse-Modus der Erweiterung und der eigenen Tastaturnavigation von Discord, bei der alle Tastenkürzel von Discord dort ankommen.
+- Neue App, NVDA+Alt+N: wechselt jederzeit zwischen dem Lesemodus der Erweiterung und der eigenen Tastaturnavigation von Discord, bei der alle Tastenkürzel von Discord dort ankommen.
 - NVDA+Alt+R: schreibt einen anonymen Bericht über das aktuelle Element, um ein Problem beheben zu helfen.
 - Sucht bei jedem Start von NVDA und alle 3 Stunden auf GitHub nach einer neuen Version und fragt: jetzt installieren, morgen, in 3 Tagen oder in 7 Tagen (nicht bei Installation aus dem Add-on-Store).
 - Funktioniert zusammen mit der Erweiterung Discord Message Hotkeys.""",
@@ -1883,7 +1883,7 @@ DESCRIPTIONS = {
 - Przy każdym uruchomieniu NVDA i co 3 godziny sprawdza nową wersję na GitHub i pyta: zainstaluj teraz, jutro, za 3 dni lub za 7 dni (nie gdy zainstalowano ze Sklepu z dodatkami).
 - Działa razem z dodatkiem Discord Message Hotkeys.""",
 	"ru": """Упрощает работу с обоими настольными приложениями Discord в NVDA, на любом языке Discord: новым, написанным на Rust (Phoenix), и старым.
-- Новое приложение (Phoenix): режим просмотра, как на веб-странице и в старом приложении: стрелки читают окно, работают клавиши быстрой навигации (H для каждого сообщения, D для областей, B, K, E, F...), NVDA+F7 выводит список элементов, Enter активирует, Shift со стрелками выделяет текст.
+- Новое приложение (Phoenix): режим обзора, как на веб-странице и в старом приложении: стрелки читают окно, работают клавиши быстрой навигации (H для каждого сообщения, D для областей, B, K, E, F...), NVDA+F7 выводит список элементов, Enter активирует, Shift со стрелками выделяет текст.
 - Новое приложение: страница следует за Discord без задержки, при смене канала и при поступлении новых сообщений.
 - Новое приложение: входящие, настройки, Soundboard и демонстрация экрана являются диалогами с теми же заголовками и областями, что и Discord в веб-браузере.
 - Новое приложение: микрофон и звук являются переключателями (клавиша X), как в старом приложении; Ctrl+Shift+M и Ctrl+Shift+D сообщают, что изменилось. Клавиша Приложения: меню элемента, на котором вы находитесь; стрелки больше не застревают на флажках в меню.
@@ -1893,7 +1893,7 @@ DESCRIPTIONS = {
 - Старое приложение: если Discord сбрасывает фокус на страницу, пока меню открыто, фокус возвращается на последний пункт (NVDA+alt+m делает это вручную).
 - Старое приложение: список серверов сам переключается в режим редактирования: один сервер на строку.
 - Оба приложения: кнопки камеры, демонстрации экрана и активности говорят, что они делают.
-- Новое приложение, NVDA+alt+n: в любой момент переключает между режимом просмотра дополнения и собственной навигацией с клавиатуры Discord, при которой до Discord доходят все его сочетания клавиш.
+- Новое приложение, NVDA+alt+n: в любой момент переключает между режимом обзора дополнения и собственной навигацией с клавиатуры Discord, при которой до Discord доходят все его сочетания клавиш.
 - NVDA+alt+r: записывает анонимный отчёт о текущем элементе, чтобы помочь исправить проблему.
 - При каждом запуске NVDA и каждые 3 часа ищет новую версию на GitHub и спрашивает: установить сейчас, завтра, через 3 дня или через 7 дней (не при установке из магазина дополнений).
 - Работает вместе с дополнением Discord Message Hotkeys.""",

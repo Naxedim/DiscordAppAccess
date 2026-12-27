@@ -134,13 +134,13 @@ msgid "Discord is not in the foreground, menu not opened"
 msgstr "Discord не на переднем плане, меню не открыто"
 
 msgid "Discord: turn browse mode on or off in Discord"
-msgstr "Discord: включить или выключить режим просмотра в Discord"
+msgstr "Discord: включить или выключить режим обзора в Discord"
 
 msgid "Browse mode on in Discord"
-msgstr "Режим просмотра включён в Discord"
+msgstr "Режим обзора включён в Discord"
 
 msgid "Browse mode off in Discord, Discord keyboard navigation"
-msgstr "Режим просмотра выключён в Discord, навигация с клавиатуры Discord"
+msgstr "Режим обзора выключен в Discord, навигация с клавиатуры Discord"
 
 msgid "Use &browse mode in the new Discord app"
 msgstr "Использовать &режим обзора в новом приложении Discord"
