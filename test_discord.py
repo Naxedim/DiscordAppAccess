@@ -614,7 +614,7 @@ class Essais(unittest.TestCase):
 				pass
 
 			def addButton(self, code, texte, callback, defaultFocus=False, fallbackAction=False):
-				boutons.append((code, texte, callback, fallbackAction))
+				boutons.append((code, texte, callback, fallbackAction, defaultFocus))
 
 			def Show(self):
 				pass
@@ -628,6 +628,11 @@ class Essais(unittest.TestCase):
 				del boutons[:]
 				maj.boiteDeNVDA("titre", "question", reponses.append)
 				boutons[rang][2](None)
+			# Question venue d'elle-même : Entrée ne doit rien installer (audit 1.4.2). Demandée : « Installer » d'abord.
+			parDefaut = [b[1] for b in boutons if b[4]]
+			del boutons[:]
+			maj.boiteDeNVDA("titre", "question", reponses.append, True)
+			self.assertEqual((parDefaut, [b[1] for b in boutons if b[4]]), (["&Demain"], ["&Installer maintenant"]))
 		finally:
 			del sys.modules["gui.message"], sys.modules["gui"]
 		self.assertEqual([b[1] for b in boutons],

@@ -243,10 +243,12 @@ def _priorite():
 _priorite()
 
 
-def boiteDeNVDA(titre, question, auChoix):
+def boiteDeNVDA(titre, question, auChoix, demande=False):
 	"""La boîte de message de NVDA lui-même (gui.message.MessageDialog, NVDA 2025.1 et plus), non modale.
 
 	NVDA la lit comme ses propres boîtes : titre, texte, puis bouton. Rend None si elle n'existe pas.
+	demande : la recherche a été demandée, le focus va sur « Installer maintenant ». Sinon sur « Demain » : la question vient
+	alors d'elle-même et prend le focus, une Entrée tapée à ce moment lançait le téléchargement (audit 1.4.2).
 	"""
 	try:
 		import gui
@@ -264,9 +266,10 @@ def boiteDeNVDA(titre, question, auChoix):
 
 	boite = MessageDialog(gui.mainFrame, question, titre, DialogType.STANDARD, buttons=None)
 	# Translators: button of the update dialog.
-	boite.addButton(ReturnCode.CUSTOM_1, _("&Install now"), callback=lambda p: choisir(INSTALLER), defaultFocus=True)
+	boite.addButton(ReturnCode.CUSTOM_1, _("&Install now"), callback=lambda p: choisir(INSTALLER), defaultFocus=demande)
 	# Translators: button of the update dialog (also Escape): ask again tomorrow.
-	boite.addButton(ReturnCode.CUSTOM_2, _("&Tomorrow"), callback=lambda p: choisir(DEMAIN), fallbackAction=True)
+	boite.addButton(ReturnCode.CUSTOM_2, _("&Tomorrow"), callback=lambda p: choisir(DEMAIN), fallbackAction=True,
+		defaultFocus=not demande)
 	# Translators: button of the update dialog: ask again in 3 days.
 	boite.addButton(ReturnCode.CUSTOM_4, _("Remind me in &3 days"), callback=lambda p: choisir(TROIS_JOURS))
 	# Translators: button of the update dialog: ask again in 7 days.
@@ -291,7 +294,7 @@ class BoiteFaiteMain:
 	le 13/12/2026, NVDA s'est figé 15 s, muet, à son ouverture.)
 	"""
 
-	def __init__(self, titre, question, auChoix):
+	def __init__(self, titre, question, auChoix, demande=False):
 		import gui
 		import wx
 
@@ -319,7 +322,9 @@ class BoiteFaiteMain:
 			self.boutons.append(bouton)
 		colonne.Add(ligne, flag=wx.ALIGN_CENTER | wx.BOTTOM, border=6)
 		self.fenetre.SetSizerAndFit(colonne)
-		self.boutons[0].SetDefault()
+		# Comme dans boiteDeNVDA : « Demain » si la question vient d'elle-même.
+		self._premier = self.boutons[0 if demande else 1]
+		self._premier.SetDefault()
 		self.fenetre.Bind(wx.EVT_CLOSE, lambda evt: self.choisir(DEMAIN))
 		self.fenetre.Bind(wx.EVT_CHAR_HOOK, self._touche)
 
@@ -328,7 +333,7 @@ class BoiteFaiteMain:
 		self.fenetre.CentreOnScreen()
 		self.fenetre.Show()
 		self.fenetre.Raise()
-		self.boutons[0].SetFocus()
+		self._premier.SetFocus()
 
 	def GetHandle(self):
 		return self.fenetre.GetHandle()
@@ -579,14 +584,14 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 		titre = _("Discord App Access update")
 		auChoix = lambda reponse: self._repondre(reponse, version, adresse)  # noqa: E731
 		try:
-			self._boite = boiteDeNVDA(titre, question, auChoix)
+			self._boite = boiteDeNVDA(titre, question, auChoix, demande)
 		except Exception:
 			log.error("discordAppAccess : boîte de NVDA impossible, fenêtre de remplacement", exc_info=True)
 			self._boite = None
 		# La question est dite par nous, au focus du premier bouton (voir event_gainFocus).
 		self._question = question.replace("\n", " ")
 		if self._boite is None:
-			self._boite = BoiteFaiteMain(titre, question, auChoix)
+			self._boite = BoiteFaiteMain(titre, question, auChoix, demande)
 			self._hwndBoite = self._boite.GetHandle()
 			self._boite.montrer()
 			log.info("discordAppAccess : boîte de mise à jour ouverte (fenêtre de remplacement)")
