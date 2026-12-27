@@ -1623,13 +1623,19 @@ class RelectureApresSurvol(unittest.TestCase):
 			_discordRepond = lambda self: True
 
 			def _relireZones(self, seulementMarquees):
-				faits.append(sorted(zone.marques))
+				faits.append(sorted(zone.marques, key=str))
 				zone.marques.clear()
 		document = Document()
 		for rid in ((3, 1), (3, 2), (3, 3)):
 			document._ridSurvole = rid
 			document._relireApresSurvol()
-		self.assertEqual(faits, [[(3, 1)], [(3, 1), (3, 2)], [(3, 2), (3, 3)]])
+		# Le premier : tous les messages, Discord en montrait peut-être déjà un avec ses boutons à l'ouverture.
+		self.assertEqual(faits, [[(3, 1), "tous"], [(3, 1), (3, 2)], [(3, 2), (3, 3)]])
+		# Sorti de la fenêtre puis revenu : comme à l'ouverture.
+		with unittest.mock.patch.object(survol.reperes, "dansUneBoite", lambda page, decalage: False):
+			document._page, document._lectureContinue = None, lambda: False
+			document._survoler(0)
+		self.assertEqual((document._ridSurvole, document._ridRelu), (None, None))
 
 
 class Fenetres(unittest.TestCase):

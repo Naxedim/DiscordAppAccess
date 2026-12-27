@@ -17,7 +17,7 @@ from logHandler import log
 
 from . import _discordPhoenixReperes as reperes
 from ._discordCommun import messageDeSurvol, milieuVisible, posterMessages, rectangle, repond
-from ._discordPhoenixZones import RESTE
+from ._discordPhoenixZones import RESTE, TOUS
 
 Role = controlTypes.Role
 
@@ -50,7 +50,7 @@ class Survol:
 			page = self._page
 			if not reperes.dansUneBoite(page, decalage):
 				# Hors des fenêtres : au retour, le message sera survolé de nouveau (fenêtre rouverte).
-				self._ridSurvole = None
+				self._ridSurvole = self._ridRelu = None
 				return
 			articles = page.fichesContenant(decalage, _estArticle)
 			if not articles or articles[0].noeud.element is None:
@@ -90,6 +90,9 @@ class Survol:
 				avant, placeDAvant = self._zones.zoneDe(self._ridRelu)
 				if avant is not None:
 					avant.marques.add(placeDAvant if avant.chemin else RESTE)
+				elif zone.chemin:
+					# Premier survol dans cette fenêtre : à l'ouverture, Discord montre déjà le bouton d'un autre message.
+					zone.marques.add(TOUS)
 			self._ridRelu = self._ridSurvole
 			if self._relire("survol") if zone is None else self._relireZones(seulementMarquees=True):
 				import braille
