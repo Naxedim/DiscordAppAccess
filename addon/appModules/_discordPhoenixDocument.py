@@ -180,7 +180,11 @@ class DocumentPhoenix(Surveillance, Defilement, Survol, Actions, browseMode.Brow
 	def texteDuRapport(self):
 		"""La page lue par NVDA et l'arbre de Phoenix d'où elle vient, relus à l'instant."""
 		from ._discordCommun import masquer
-		self._relire()
+		try:
+			self._relire()
+		except Exception:
+			# Un rapport sert surtout quand quelque chose ne va pas : la page déjà lue (relecture du 27/12).
+			log.debugWarning("discordAppAccess : page non relue pour le rapport", exc_info=True)
 		if self._racine is None:
 			# Aucune lecture n'a encore réussi : le rapport doit quand même s'écrire (audit 1.4.2).
 			return "Page du mode navigation : pas encore lue.\n"

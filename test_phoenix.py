@@ -2488,6 +2488,14 @@ class EntreeSurUnServeur(unittest.TestCase):
 				self.document.curseurSurLeFocus(object())
 			self.assertTrue(self.document._hadFirstGainFocus)
 
+	def test_rapport_malgre_une_lecture_en_echec(self):
+		def echoue(*args):
+			raise OSError("UIA")
+		racine = _fenetre()
+		self.document._page, self.document._selection = pagePhoenix.construirePage(racine), (0, 0)
+		self.document._racine, self.document._relire = racine, echoue
+		self.assertIn("Arbre de Phoenix", self.document.texteDuRapport())
+
 	def test_rapport_sans_aucune_lecture(self):
 		# Audit 1.4.2 : NVDA+alt+r échouait si la toute première lecture de la page avait échoué.
 		self.document._relire = lambda raison="autre": False
