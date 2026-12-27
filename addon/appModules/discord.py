@@ -94,6 +94,10 @@ class AppModule(ancien.PartieAncienne, phoenix.PartiePhoenix, _baseDuModule()):
 	)
 	def script_modeNavigation(self, gesture):
 		# Demande du joueur (16/12) : sans mode navigation, toutes les touches de Discord lui arrivent (q, r, e...).
+		# Nouvelle application seulement (joueur, 27/12) : l'ancienne est déjà une page web, NVDA+espace y suffit.
+		if not estPhoenix(api.getFocusObject()):
+			gesture.send()
+			return
 		actif = not reglages.modeNavigation()
 		if actif:
 			# Translators: announced when browse mode is turned on in Discord.

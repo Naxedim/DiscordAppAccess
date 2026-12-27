@@ -142,8 +142,8 @@ msgstr "Selaustila käytössä Discordissa"
 msgid "Browse mode off in Discord, Discord keyboard navigation"
 msgstr "Selaustila pois käytöstä Discordissa, Discordin oma näppäimistöselaus"
 
-msgid "Use &browse mode in Discord"
-msgstr "Käytä &selaustilaa Discordissa"
+msgid "Use &browse mode in the new Discord app"
+msgstr "Käytä &selaustilaa uudessa Discord-sovelluksessa"
 
 msgid "Check for &updates on GitHub once a day"
 msgstr "Tarkista &päivitykset GitHubista kerran päivässä"

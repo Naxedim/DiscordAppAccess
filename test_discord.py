@@ -63,7 +63,17 @@ _rien = lambda *a, **k: None
 _module("logHandler", log=types.SimpleNamespace(debug=_rien, debugWarning=_rien, info=_rien, warning=_rien, error=_rien))
 _module("appModules", __path__=[os.path.join(ICI, "addon", "appModules")])
 _module("NVDAObjects", NVDAObject=_Base)
-_module("scriptHandler", getLastScriptRepeatCount=lambda: 0, script=lambda **kw: (lambda f: f))
+
+
+def _script(**reglages):
+	"""Comme script() de NVDA : la description, la catégorie et les touches restent sur la commande."""
+	def poser(commande):
+		commande.reglages = reglages
+		return commande
+	return poser
+
+
+_module("scriptHandler", getLastScriptRepeatCount=lambda: 0, script=_script)
 
 def _charger(nom, *chemin):
 	spec = importlib.util.spec_from_file_location(nom, os.path.join(ICI, "addon", *chemin))
@@ -743,7 +753,7 @@ class Essais(unittest.TestCase):
 
 
 class EssaisModeNavigation(unittest.TestCase):
-	"""Mode navigation activé ou désactivé dans Discord (panneau des réglages et NVDA+alt+n)."""
+	"""Mode navigation activé ou désactivé dans la nouvelle application (panneau des réglages et NVDA+alt+n)."""
 
 	def setUp(self):
 		self.config = sys.modules["config"]
@@ -753,10 +763,13 @@ class EssaisModeNavigation(unittest.TestCase):
 		self.appliques = []
 		self.appliquer, self.reglages.appliquer = self.reglages.appliquer, lambda: self.appliques.append(1)
 		del dits[:]
+		self.focus = types.SimpleNamespace(windowClassName="Zed::Window")
+		sys.modules["api"].getFocusObject = lambda: self.focus
 
 	def tearDown(self):
 		self.config.conf = self.avant
 		self.reglages.appliquer = self.appliquer
+		del sys.modules["api"].getFocusObject
 
 	def test_actif_par_defaut_si_reglage_illisible(self):
 		self.config.conf = types.SimpleNamespace(spec={})
@@ -772,22 +785,50 @@ class EssaisModeNavigation(unittest.TestCase):
 		self.assertEqual(dits[-1], "Mode navigation activé dans Discord")
 		self.assertEqual(self.appliques, [1, 1])
 
-	def test_pas_de_page_dans_l_ancien_discord_si_desactive(self):
+	def test_touche_laissee_a_l_ancien_discord(self):
+		# Joueur, 27/12 : l'ancien Discord est déjà une page web, la touche n'y change rien.
+		self.focus = types.SimpleNamespace(windowClassName="Chrome_WidgetWin_1")
+		envois = []
+		discord.AppModule().script_modeNavigation(types.SimpleNamespace(send=lambda: envois.append(1)))
+		self.assertEqual((envois, self.appliques, dits), ([1], [], []))
+		self.assertTrue(self.config.conf["discordAppAccess"]["browseMode"])
+
+	def test_l_ancien_discord_garde_sa_page_si_desactive(self):
+		class Page:
+			TextInfo = object
+
 		class Base:
-			shouldCreateTreeInterceptor = True
+			treeInterceptorClass = Page
 
-		Document = type("Document", (ancien.DocumentDiscord, Base), {})
-		Document.shouldCreateTreeInterceptor = property(Document._get_shouldCreateTreeInterceptor)
-		self.assertTrue(Document().shouldCreateTreeInterceptor)
-		self.config.conf["discordAppAccess"]["browseMode"] = False
-		self.assertFalse(Document().shouldCreateTreeInterceptor)
+		class Document(ancien.DocumentDiscord, Base):
+			pass
 
-	def test_pas_de_page_meme_avec_nvda_espace(self):
-		# Joueur, 16/12 : NVDA+espace crée la page de force dès qu'un objet en a une classe, sans regarder
-		# shouldCreateTreeInterceptor. Désactivé, l'objet n'a plus de classe de page.
 		self.config.conf["discordAppAccess"]["browseMode"] = False
-		with self.assertRaises(NotImplementedError):
-			ancien.DocumentDiscord._get_treeInterceptorClass(object())
+		self.assertTrue(issubclass(Document()._get_treeInterceptorClass(), Page))
+		self.assertFalse(hasattr(ancien.DocumentDiscord, "_get_shouldCreateTreeInterceptor"))
+
+	def test_desactiver_ne_ferme_que_les_pages_du_nouveau_discord(self):
+		nouvelle, ancienne = (types.SimpleNamespace(rootNVDAObject=types.SimpleNamespace(windowClassName=nom))
+			for nom in ("Zed::Window", "Chrome_WidgetWin_1"))
+		fermees = []
+		_module("treeInterceptorHandler", runningTable=[nouvelle, ancienne],
+			killTreeInterceptor=fermees.append)
+		self.config.conf["discordAppAccess"]["browseMode"] = False
+		try:
+			self.appliquer()
+		finally:
+			del sys.modules["treeInterceptorHandler"]
+		self.assertEqual(fermees, [nouvelle])
+
+	def test_touches_de_l_extension_modifiables(self):
+		# Joueur, 27/12 : NVDA ne montre dans les Gestes de commandes que les commandes qui ont une description.
+		touches = {}
+		for classe in discord.AppModule.__mro__:
+			for nom, commande in vars(classe).items():
+				reglages = getattr(commande, "reglages", None)
+				if nom.startswith("script_") and reglages and "NVDA+alt+" in reglages.get("gesture", ""):
+					touches[reglages["gesture"]] = bool(reglages.get("description")) and reglages.get("category") == "Discord"
+		self.assertEqual(touches, {"kb:NVDA+alt+%s" % lettre: True for lettre in "nrmfp"})
 
 	def test_reglage_declare_sans_effacer_la_mise_a_jour(self):
 		self.assertEqual(set(self.avant.spec["discordAppAccess"]), {"autoCheck", "browseMode", "preReleases"})

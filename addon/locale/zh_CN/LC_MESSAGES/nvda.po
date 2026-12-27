@@ -142,8 +142,8 @@ msgstr "Discord 中的浏览模式已开启"
 msgid "Browse mode off in Discord, Discord keyboard navigation"
 msgstr "Discord 中的浏览模式已关闭，使用 Discord 键盘导航"
 
-msgid "Use &browse mode in Discord"
-msgstr "在 Discord 中使用浏览模式(&B)"
+msgid "Use &browse mode in the new Discord app"
+msgstr "在 Discord 新应用中使用浏览模式(&B)"
 
 msgid "Check for &updates on GitHub once a day"
 msgstr "每天在 GitHub 上检查一次更新(&U)"

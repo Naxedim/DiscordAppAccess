@@ -142,8 +142,8 @@ msgstr "Chế độ duyệt đã bật trong Discord"
 msgid "Browse mode off in Discord, Discord keyboard navigation"
 msgstr "Chế độ duyệt đã tắt trong Discord, điều hướng bằng bàn phím của Discord"
 
-msgid "Use &browse mode in Discord"
-msgstr "Dùng chế độ &duyệt trong Discord"
+msgid "Use &browse mode in the new Discord app"
+msgstr "Dùng chế độ &duyệt trong ứng dụng Discord mới"
 
 msgid "Check for &updates on GitHub once a day"
 msgstr "Kiểm tra &cập nhật trên GitHub mỗi ngày một lần"

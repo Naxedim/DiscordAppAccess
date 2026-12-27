@@ -142,8 +142,8 @@ msgstr "Discord 탐색 모드 켜짐"
 msgid "Browse mode off in Discord, Discord keyboard navigation"
 msgstr "Discord 탐색 모드 꺼짐, Discord 키보드 탐색"
 
-msgid "Use &browse mode in Discord"
-msgstr "Discord에서 탐색 모드 사용(&B)"
+msgid "Use &browse mode in the new Discord app"
+msgstr "새 Discord 앱에서 브라우즈 모드 사용(&B)"
 
 msgid "Check for &updates on GitHub once a day"
 msgstr "하루에 한 번 GitHub에서 업데이트 확인(&U)"

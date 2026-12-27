@@ -142,8 +142,8 @@ msgstr "Discord のブラウズモードオン"
 msgid "Browse mode off in Discord, Discord keyboard navigation"
 msgstr "Discord のブラウズモードオフ、Discord のキーボード操作"
 
-msgid "Use &browse mode in Discord"
-msgstr "Discord でブラウズモードを使う(&B)"
+msgid "Use &browse mode in the new Discord app"
+msgstr "Discord の新しいアプリでブラウズモードを使う(&B)"
 
 msgid "Check for &updates on GitHub once a day"
 msgstr "1 日に 1 回 GitHub でアップデートを確認する(&U)"

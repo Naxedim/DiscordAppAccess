@@ -10,16 +10,17 @@ Its own messages are translated into the 30 languages of Discord.
 
 *Français plus bas.*
 
-## Two ways to use Discord: NVDA+alt+n
+## Two ways to use the new Discord app: NVDA+alt+n
 
-In Discord, **NVDA+alt+n** switches at any time between:
+In the new app, **NVDA+alt+n** switches at any time between:
 
 - **the add-on's way** (default): browse mode, with everything described below;
 - **Discord's own way**: the add-on makes no page; you move with Discord's own keys (Tab, arrows, F6) and all
   of Discord's shortcuts reach it (Q, R, E on a message...).
 
 NVDA says which one is on, and the choice is kept after a restart. The same choice is in NVDA's settings,
-category Discord App Access: "Use browse mode in Discord".
+category Discord App Access: "Use browse mode in the new Discord app". The older app is already a web page: it
+always keeps browse mode, and NVDA+space is enough to use Discord's own keys there.
 
 ## New app (Phoenix)
 
@@ -104,7 +105,7 @@ unchanged. No other application and no other add-on is affected.
 
 | Key | Action |
 | --- | --- |
-| NVDA+alt+n | Switch between the add-on's way (browse mode) and Discord's own way, in both apps |
+| NVDA+alt+n | New app: switch between the add-on's way (browse mode) and Discord's own way |
 | NVDA+alt+r | Write an anonymous report about the current element (to report a bug), in both apps |
 | NVDA+alt+m | Older app: return to the last menu option |
 | Ctrl+Shift+M, Ctrl+Shift+D | New app: Discord's own keys (microphone, sound); NVDA says what changed |
@@ -114,7 +115,8 @@ unchanged. No other application and no other add-on is affected.
 | Ctrl+End | New app, in the message list: go to the last message, also after scrolling up |
 | Ctrl+6 | New app, keyboards where this key gives « - » (French AZERTY): opens the 6th item of the server list, which the new app does not do itself |
 
-A manual update check can be assigned a key in NVDA's Input gestures, category Discord.
+The add-on's own keys (NVDA+alt+...) can be changed in NVDA's Input gestures, category Discord: open it
+while Discord has the focus. A manual update check can be assigned a key there too.
 
 ### What a report contains
 
@@ -187,14 +189,16 @@ Extension NVDA qui rend les deux applications Discord pour ordinateur plus facil
 d'écran, dans toutes les langues de Discord : la **nouvelle**, écrite en Rust (Phoenix, à choisir dans
 Paramètres > Phoenix), et l'**ancienne**.
 
-**Deux façons d'utiliser Discord : NVDA+alt+n.** Dans Discord, ce raccourci passe à tout moment de l'une à
-l'autre :
+**Deux façons d'utiliser le nouveau Discord : NVDA+alt+n.** Dans la nouvelle application, ce raccourci
+passe à tout moment de l'une à l'autre :
 - **la façon de l'extension** (par défaut) : le mode navigation, avec tout ce qui est décrit plus bas ;
 - **la façon propre à Discord** : l'extension ne fait aucune page ; on se déplace avec les touches de Discord
   (Tab, flèches, F6) et tous les raccourcis de Discord lui arrivent (Q, R, E sur un message...).
 
 NVDA dit laquelle est active, et le choix est gardé après un redémarrage. Le même choix se trouve dans les
-paramètres de NVDA, catégorie Discord App Access : « Utiliser le mode navigation dans Discord ».
+paramètres de NVDA, catégorie Discord App Access : « Utiliser le mode navigation dans la nouvelle application
+Discord ». L'ancienne application est déjà une page web : elle garde toujours le mode navigation, et NVDA+espace y
+suffit pour se servir des touches de Discord.
 
 Nouvelle application (Phoenix) :
 - Mode navigation comme sur une page web et dans l'ancienne application : flèches, touches de navigation rapide

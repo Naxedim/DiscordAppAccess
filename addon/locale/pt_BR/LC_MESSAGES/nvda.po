@@ -142,8 +142,8 @@ msgstr "Modo de navegação ativado no Discord"
 msgid "Browse mode off in Discord, Discord keyboard navigation"
 msgstr "Modo de navegação desativado no Discord, navegação pelo teclado do Discord"
 
-msgid "Use &browse mode in Discord"
-msgstr "Usar o modo de &navegação no Discord"
+msgid "Use &browse mode in the new Discord app"
+msgstr "Usar o modo de &navegação no novo aplicativo do Discord"
 
 msgid "Check for &updates on GitHub once a day"
 msgstr "Procurar &atualizações no GitHub uma vez por dia"

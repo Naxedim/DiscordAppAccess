@@ -142,8 +142,8 @@ msgstr "Režim procházení zapnut v aplikaci Discord"
 msgid "Browse mode off in Discord, Discord keyboard navigation"
 msgstr "Režim procházení vypnut v aplikaci Discord, klávesová navigace aplikace Discord"
 
-msgid "Use &browse mode in Discord"
-msgstr "Používat &režim procházení v aplikaci Discord"
+msgid "Use &browse mode in the new Discord app"
+msgstr "Používat &režim prohlížení v nové aplikaci Discord"
 
 msgid "Check for &updates on GitHub once a day"
 msgstr "Jednou denně hledat &aktualizace na GitHub"

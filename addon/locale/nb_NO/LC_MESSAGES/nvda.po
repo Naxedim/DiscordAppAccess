@@ -142,8 +142,8 @@ msgstr "Lesemodus på i Discord"
 msgid "Browse mode off in Discord, Discord keyboard navigation"
 msgstr "Lesemodus av i Discord, tastaturnavigasjon i Discord"
 
-msgid "Use &browse mode in Discord"
-msgstr "Bruk &lesemodus i Discord"
+msgid "Use &browse mode in the new Discord app"
+msgstr "Bruk &nettmodus i den nye Discord-appen"
 
 msgid "Check for &updates on GitHub once a day"
 msgstr "Se etter &oppdateringer på GitHub én gang om dagen"

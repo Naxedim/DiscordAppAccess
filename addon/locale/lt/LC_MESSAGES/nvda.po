@@ -142,8 +142,8 @@ msgstr "Naršymo režimas įjungtas Discord programoje"
 msgid "Browse mode off in Discord, Discord keyboard navigation"
 msgstr "Naršymo režimas išjungtas Discord programoje, Discord naršymas klaviatūra"
 
-msgid "Use &browse mode in Discord"
-msgstr "Naudoti &naršymo režimą Discord programoje"
+msgid "Use &browse mode in the new Discord app"
+msgstr "Naudoti &naršymo veikseną naujoje Discord programoje"
 
 msgid "Check for &updates on GitHub once a day"
 msgstr "Kartą per dieną &tikrinti naujinimus GitHub"

@@ -142,8 +142,8 @@ msgstr "Mode jelajah aktif di Discord"
 msgid "Browse mode off in Discord, Discord keyboard navigation"
 msgstr "Mode jelajah nonaktif di Discord, navigasi keyboard Discord"
 
-msgid "Use &browse mode in Discord"
-msgstr "Gunakan mode &jelajah di Discord"
+msgid "Use &browse mode in the new Discord app"
+msgstr "Gunakan mode &jelajah di aplikasi Discord baru"
 
 msgid "Check for &updates on GitHub once a day"
 msgstr "Periksa &pembaruan di GitHub sekali sehari"

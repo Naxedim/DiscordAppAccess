@@ -142,8 +142,8 @@ msgstr "Discord'da tarama kipi açık"
 msgid "Browse mode off in Discord, Discord keyboard navigation"
 msgstr "Discord'da tarama kipi kapalı, Discord klavye gezinmesi"
 
-msgid "Use &browse mode in Discord"
-msgstr "Discord'da &tarama kipini kullan"
+msgid "Use &browse mode in the new Discord app"
+msgstr "Yeni Discord uygulamasında &tarama kipini kullan"
 
 msgid "Check for &updates on GitHub once a day"
 msgstr "Günde bir kez GitHub'da &güncellemeleri denetle"

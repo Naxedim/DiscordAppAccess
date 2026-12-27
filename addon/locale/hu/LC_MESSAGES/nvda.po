@@ -142,8 +142,8 @@ msgstr "Böngészési mód bekapcsolva a Discordban"
 msgid "Browse mode off in Discord, Discord keyboard navigation"
 msgstr "Böngészési mód kikapcsolva a Discordban, a Discord billentyűzetes navigációja"
 
-msgid "Use &browse mode in Discord"
-msgstr "&Böngészési mód használata a Discordban"
+msgid "Use &browse mode in the new Discord app"
+msgstr "&Böngészőmód használata az új Discord alkalmazásban"
 
 msgid "Check for &updates on GitHub once a day"
 msgstr "Naponta egyszer &frissítések keresése a GitHubon"

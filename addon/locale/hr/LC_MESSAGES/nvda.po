@@ -142,8 +142,8 @@ msgstr "Način pregledavanja uključen u aplikaciji Discord"
 msgid "Browse mode off in Discord, Discord keyboard navigation"
 msgstr "Način pregledavanja isključen u aplikaciji Discord, Discordova navigacija tipkovnicom"
 
-msgid "Use &browse mode in Discord"
-msgstr "Koristi &način pregledavanja u aplikaciji Discord"
+msgid "Use &browse mode in the new Discord app"
+msgstr "Koristi &način pregledavanja u novoj aplikaciji Discord"
 
 msgid "Check for &updates on GitHub once a day"
 msgstr "Jednom dnevno provjeri &ažuriranja na GitHubu"

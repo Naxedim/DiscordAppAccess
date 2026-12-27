@@ -142,8 +142,8 @@ msgstr "Режим на преглед включен в Discord"
 msgid "Browse mode off in Discord, Discord keyboard navigation"
 msgstr "Режим на преглед изключен в Discord, навигация с клавиатурата на Discord"
 
-msgid "Use &browse mode in Discord"
-msgstr "Използване на &режима на преглед в Discord"
+msgid "Use &browse mode in the new Discord app"
+msgstr "Използване на &режима на разглеждане в новото приложение Discord"
 
 msgid "Check for &updates on GitHub once a day"
 msgstr "Проверка за &актуализации в GitHub веднъж дневно"

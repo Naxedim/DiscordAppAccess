@@ -23,7 +23,6 @@ from scriptHandler import script
 
 from appModules._discordAncienSalon import ChangementDeSalon, estLeChamp, salonVientDeSOuvrir, titreDuSalon
 from appModules._discordCommun import _lire, masquer, masquerIA2, tracer
-from appModules._discordReglages import modeNavigation
 
 addonHandler.initTranslation()
 
@@ -288,14 +287,8 @@ def tamponDiscord(base):
 
 
 class DocumentDiscord(NVDAObject):
-	def _get_shouldCreateTreeInterceptor(self):
-		# Mode navigation désactivé dans les réglages de l'extension : la navigation au clavier de Discord seule.
-		return modeNavigation() and super().shouldCreateTreeInterceptor
-
 	def _get_treeInterceptorClass(self):
-		if not modeNavigation():
-			# NVDA+espace forcerait la page malgré shouldCreateTreeInterceptor (voir RacinePhoenix).
-			raise NotImplementedError
+		# Une page web de base : le réglage du mode navigation ne la concerne pas (joueur, 27/12).
 		base = super().treeInterceptorClass
 		if not getattr(base, "TextInfo", None):
 			return base

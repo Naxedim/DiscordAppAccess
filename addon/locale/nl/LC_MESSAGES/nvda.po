@@ -142,8 +142,8 @@ msgstr "Bladermodus aan in Discord"
 msgid "Browse mode off in Discord, Discord keyboard navigation"
 msgstr "Bladermodus uit in Discord, toetsenbordnavigatie van Discord"
 
-msgid "Use &browse mode in Discord"
-msgstr "&Bladermodus gebruiken in Discord"
+msgid "Use &browse mode in the new Discord app"
+msgstr "&Bladermodus gebruiken in de nieuwe Discord-app"
 
 msgid "Check for &updates on GitHub once a day"
 msgstr "Eén keer per dag op &updates controleren op GitHub"

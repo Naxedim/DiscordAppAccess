@@ -142,8 +142,8 @@ msgstr "Bläddringsläge på i Discord"
 msgid "Browse mode off in Discord, Discord keyboard navigation"
 msgstr "Bläddringsläge av i Discord, Discords tangentbordsnavigering"
 
-msgid "Use &browse mode in Discord"
-msgstr "Använd &bläddringsläge i Discord"
+msgid "Use &browse mode in the new Discord app"
+msgstr "Använd &läsläge i den nya Discord-appen"
 
 msgid "Check for &updates on GitHub once a day"
 msgstr "Sök efter &uppdateringar på GitHub en gång om dagen"

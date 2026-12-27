@@ -348,7 +348,7 @@ def panneauDesReglages(parStore):
 		def makeSettings(self, settingsSizer):
 			aide = guiHelper.BoxSizerHelper(self, sizer=settingsSizer)
 			# Translators: checkbox in the Discord App Access settings panel.
-			self.caseNavigation = aide.addItem(wx.CheckBox(self, label=_("Use &browse mode in Discord")))
+			self.caseNavigation = aide.addItem(wx.CheckBox(self, label=_("Use &browse mode in the new Discord app")))
 			self.caseNavigation.SetValue(config.conf[SECTION]["browseMode"])
 			self.caseMiseAJour = None
 			if not parStore:

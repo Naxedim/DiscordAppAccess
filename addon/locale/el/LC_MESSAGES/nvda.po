@@ -142,8 +142,8 @@ msgstr "Λειτουργία περιήγησης ενεργή στο Discord"
 msgid "Browse mode off in Discord, Discord keyboard navigation"
 msgstr "Λειτουργία περιήγησης ανενεργή στο Discord, πλοήγηση με πληκτρολόγιο του Discord"
 
-msgid "Use &browse mode in Discord"
-msgstr "Χρήση &λειτουργίας περιήγησης στο Discord"
+msgid "Use &browse mode in the new Discord app"
+msgstr "Χρήση &λειτουργίας περιήγησης στη νέα εφαρμογή Discord"
 
 msgid "Check for &updates on GitHub once a day"
 msgstr "Έλεγχος για &ενημερώσεις στο GitHub μία φορά την ημέρα"
