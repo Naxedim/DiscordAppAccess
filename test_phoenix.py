@@ -2164,8 +2164,10 @@ def _documentPhoenix():
 		UNIT_CONTROLFIELD="controlField")
 	_module("browseMode", BrowseModeDocumentTreeInterceptor=Interceptor,
 		BrowseModeDocumentTextInfo=type("BrowseModeDocumentTextInfo", (), {}), TextInfoQuickNavItem=object)
-	for nom in ("braille", "winUser", "wx"):
+	for nom in ("braille", "wx"):
 		_module(nom)
+	# Discord au premier plan, quelle que soit la fenêtre.
+	_module("winUser", getForegroundWindow=lambda: 1, getWindowThreadProcessID=lambda fenetre: (1, 0))
 	envois = []
 	_module("keyboardHandler", KeyboardInputGesture=types.SimpleNamespace(
 		fromName=lambda nom: types.SimpleNamespace(send=lambda: envois.append(nom))))
@@ -2204,6 +2206,15 @@ class EntreeSurUnServeur(unittest.TestCase):
 		self.document = self.module.DocumentPhoenix.__new__(self.module.DocumentPhoenix)
 		self.serveur = types.SimpleNamespace(role=Role.TREEVIEWITEM, parent=None, focus=[])
 		self.serveur.setFocus = lambda: self.serveur.focus.append(1)
+		self.document.rootNVDAObject = types.SimpleNamespace(windowHandle=1)
+		# Phoenix a mis le focus sur l'élément demandé, pas dans une zone d'écriture.
+		actions = sys.modules["appModules._discordPhoenixActions"]
+		surveillance = sys.modules["appModules._discordPhoenixSurveillance"]
+		for module, nom, faux in ((actions, "repond", lambda fenetre: True), (surveillance, "repond", lambda fenetre: True),
+				(actions, "autreZoneDEcritureFocalisee", lambda cible: None)):
+			remplacement = unittest.mock.patch.object(module, nom, faux)
+			remplacement.start()
+			self.addCleanup(remplacement.stop)
 
 	def test_aucune_relecture_avant_une_touche_en_mode_formulaire(self):
 		base = self.module.browseMode.BrowseModeDocumentTreeInterceptor
@@ -2471,6 +2482,32 @@ class EntreeSurUnServeur(unittest.TestCase):
 		finally:
 			actions.autreZoneDEcritureFocalisee, actions.repond = anciens
 			sys.modules["ui"].message = ancienMessage
+
+	def test_entree_jamais_dans_une_autre_application(self):
+		# Audit 1.4.2 : Alt+Tab pendant l'attente, Entrée ou Échap partait dans l'autre application.
+		actions = sys.modules["appModules._discordPhoenixActions"]
+		texte, dits, clics = types.SimpleNamespace(role=Role.STATICTEXT, parent=self.serveur), [], []
+		with unittest.mock.patch.object(actions, "auPremierPlan", lambda fenetre: False), \
+				unittest.mock.patch.object(sys.modules["ui"], "message", dits.append):
+			self.document._activateNVDAObject(texte)
+			self.document._envoyerEntree(None, secours=lambda: clics.append(1))
+		self.assertEqual((self.envois, dits, clics), ([], [], []))
+
+	def test_entree_pas_envoyee_si_le_focus_est_illisible(self):
+		actions = sys.modules["appModules._discordPhoenixActions"]
+		dits, clics = [], []
+		with unittest.mock.patch.object(actions, "autreZoneDEcritureFocalisee", lambda cible: actions.FOCUS_ILLISIBLE), \
+				unittest.mock.patch.object(sys.modules["ui"], "message", dits.append):
+			self.document._envoyerEntree(None, secours=lambda: clics.append(1))
+			self.assertEqual((self.envois, dits, clics), ([], [], [1]))
+			self.document._envoyerEntree(None)
+		self.assertEqual((self.envois, dits), ([], ["Discord is not responding"]))
+		# Une erreur de Discord au moment de le demander : illisible, pas « aucune zone ».
+		uia = types.SimpleNamespace(handler=types.SimpleNamespace(clientObject=types.SimpleNamespace()))
+		with unittest.mock.patch.dict(sys.modules, UIAHandler=uia):
+			module = importlib.util.module_from_spec(actions.__spec__)
+			actions.__spec__.loader.exec_module(module)
+			self.assertEqual(module.autreZoneDEcritureFocalisee(None), module.FOCUS_ILLISIBLE)
 
 	def test_haut_des_messages_fait_defiler_une_fois(self):
 		defiles = []

@@ -82,9 +82,14 @@ def _fenetresUIA(obj):
 	return [trouves.GetElement(i) for i in range(trouves.Length if trouves else 0)]
 
 
+# Réponse d'autreZoneDEcritureFocalisee quand Discord ne dit pas où est son focus.
+FOCUS_ILLISIBLE = "illisible"
+
+
 def autreZoneDEcritureFocalisee(cible):
 	"""La zone d'édition de Phoenix qui a le focus si ce n'est pas la cible (objet NVDA de Phoenix) : une touche
-	envoyée maintenant y arriverait (Entrée enverrait le brouillon). Sinon, ou illisible : None."""
+	envoyée maintenant y arriverait (Entrée enverrait le brouillon). Sinon None ; FOCUS_ILLISIBLE si on ne peut pas le
+	savoir : c'est peut-être une zone d'écriture."""
 	try:
 		import UIAHandler
 		client = UIAHandler.handler.clientObject
@@ -97,7 +102,7 @@ def autreZoneDEcritureFocalisee(cible):
 		return focus
 	except Exception:
 		log.debugWarning("discordAppAccess : focus de Discord illisible", exc_info=True)
-		return None
+		return FOCUS_ILLISIBLE
 
 
 def fenetresOuvertes(obj):
@@ -435,21 +440,26 @@ class Actions:
 	def _envoyerQuandLeFocusEstPret(self, envoyer, cible, essai=0, dansUneBoiteOk=False, secours=None):
 		"""Envoie la touche (Entrée, Échap) une fois le focus demandé à Phoenix arrivé. Audit 1.3.4 : la touche
 		partait 100 ms après, sans vérifier ; si Phoenix n'avait pas encore bougé le focus et qu'il était resté
-		dans une zone d'écriture, Entrée envoyait le brouillon dans le salon. Discord figé : rien n'est envoyé."""
+		dans une zone d'écriture, Entrée envoyait le brouillon dans le salon. Discord figé, ou plus au premier plan (la
+		touche irait à l'autre application, audit 1.4.2) : rien n'est envoyé."""
 		if getattr(self, "_termine", False):
 			return
 		fenetre = getattr(getattr(self, "rootNVDAObject", None), "windowHandle", None)
 		if not repond(fenetre):
 			log.info("discordAppAccess : Discord ne répond pas, touche non envoyée")
 			return
-		zone = autreZoneDEcritureFocalisee(cible)
-		if zone is None or (dansUneBoiteOk and self._elementDansUneBoite(zone)):
+		devant = auPremierPlan(fenetre)
+		zone = autreZoneDEcritureFocalisee(cible) if devant else None
+		if devant and (zone is None or (dansUneBoiteOk and self._elementDansUneBoite(zone))):
 			# Échap : une zone de recherche dans la boîte à fermer ne gêne pas (Phoenix y met parfois le focus).
 			envoyer()
 			return
 		if essai < ESSAIS_FOCUS:
 			core.callLater(DELAI_ENTREE, self._envoyerQuandLeFocusEstPret, envoyer, cible, essai + 1, dansUneBoiteOk,
 				secours)
+			return
+		if not devant:
+			log.info("discordAppAccess : Discord n'est plus au premier plan, touche non envoyée")
 			return
 		if secours is not None:
 			# Rien n'est envoyé dans la zone d'écriture ; l'action passe autrement (clic de NVDA).
@@ -459,7 +469,11 @@ class Actions:
 			except Exception:
 				log.debugWarning("discordAppAccess : action de secours impossible", exc_info=True)
 			return
-		log.info("discordAppAccess : focus resté dans une zone d'écriture, touche non envoyée")
 		import ui
+		if zone is FOCUS_ILLISIBLE:
+			log.info("discordAppAccess : focus de Discord illisible, touche non envoyée")
+			ui.message(_("Discord is not responding"))
+			return
+		log.info("discordAppAccess : focus resté dans une zone d'écriture, touche non envoyée")
 		# Translators: Enter or Escape was not sent to Discord, because the focus stayed in a text field.
 		ui.message(_("Focus still in a text field, key not sent"))
