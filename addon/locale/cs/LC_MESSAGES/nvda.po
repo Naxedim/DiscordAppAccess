@@ -166,6 +166,9 @@ msgstr "Tento prvek nemá žádnou nabídku"
 msgid "Element no longer in the page"
 msgstr "Prvek už na stránce není"
 
+msgid "Discord App Access {version} is already installed, restart NVDA to use it"
+msgstr "Discord App Access {version} je už nainstalován, pro použití restartujte NVDA"
+
 msgid "&Install now"
 msgstr "&Instalovat nyní"
 

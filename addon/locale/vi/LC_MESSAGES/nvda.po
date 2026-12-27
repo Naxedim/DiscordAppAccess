@@ -166,6 +166,9 @@ msgstr "Không có menu cho phần tử này"
 msgid "Element no longer in the page"
 msgstr "Phần tử không còn trong trang"
 
+msgid "Discord App Access {version} is already installed, restart NVDA to use it"
+msgstr "Discord App Access {version} đã được cài đặt, hãy khởi động lại NVDA để dùng"
+
 msgid "&Install now"
 msgstr "&Cài đặt ngay"
 

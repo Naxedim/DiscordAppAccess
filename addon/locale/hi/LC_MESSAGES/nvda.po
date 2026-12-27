@@ -166,6 +166,9 @@ msgstr "इस तत्व के लिए कोई मेनू नहीं
 msgid "Element no longer in the page"
 msgstr "यह तत्व अब पृष्ठ में नहीं है"
 
+msgid "Discord App Access {version} is already installed, restart NVDA to use it"
+msgstr "Discord App Access {version} पहले से इंस्टॉल है, इसका उपयोग करने के लिए NVDA को पुनः आरंभ करें"
+
 msgid "&Install now"
 msgstr "अभी स्थापित करें(&I)"
 

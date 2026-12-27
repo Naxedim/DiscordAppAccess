@@ -166,6 +166,9 @@ msgstr "Niciun meniu pentru acest element"
 msgid "Element no longer in the page"
 msgstr "Elementul nu mai este în pagină"
 
+msgid "Discord App Access {version} is already installed, restart NVDA to use it"
+msgstr "Discord App Access {version} este deja instalat, repornește NVDA pentru a-l folosi"
+
 msgid "&Install now"
 msgstr "&Instalează acum"
 

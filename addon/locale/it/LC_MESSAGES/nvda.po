@@ -166,6 +166,9 @@ msgstr "Nessun menu per questo elemento"
 msgid "Element no longer in the page"
 msgstr "L'elemento non è più nella pagina"
 
+msgid "Discord App Access {version} is already installed, restart NVDA to use it"
+msgstr "Discord App Access {version} è già installato, riavvia NVDA per usarlo"
+
 msgid "&Install now"
 msgstr "&Installa ora"
 

@@ -166,6 +166,9 @@ msgstr "Δεν υπάρχει μενού για αυτό το στοιχείο"
 msgid "Element no longer in the page"
 msgstr "Το στοιχείο δεν υπάρχει πλέον στη σελίδα"
 
+msgid "Discord App Access {version} is already installed, restart NVDA to use it"
+msgstr "Το Discord App Access {version} είναι ήδη εγκατεστημένο, επανεκκινήστε το NVDA για να το χρησιμοποιήσετε"
+
 msgid "&Install now"
 msgstr "&Εγκατάσταση τώρα"
 

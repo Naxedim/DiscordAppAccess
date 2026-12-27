@@ -166,6 +166,9 @@ msgstr "ไม่มีเมนูสำหรับองค์ประกอ
 msgid "Element no longer in the page"
 msgstr "องค์ประกอบนี้ไม่อยู่ในหน้าแล้ว"
 
+msgid "Discord App Access {version} is already installed, restart NVDA to use it"
+msgstr "ติดตั้ง Discord App Access {version} แล้ว เริ่ม NVDA ใหม่เพื่อใช้งาน"
+
 msgid "&Install now"
 msgstr "ติดตั้งทันที(&I)"
 

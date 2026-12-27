@@ -166,6 +166,9 @@ msgstr "Tällä elementillä ei ole valikkoa"
 msgid "Element no longer in the page"
 msgstr "Elementti ei ole enää sivulla"
 
+msgid "Discord App Access {version} is already installed, restart NVDA to use it"
+msgstr "Discord App Access {version} on jo asennettu, ota se käyttöön käynnistämällä NVDA uudelleen"
+
 msgid "&Install now"
 msgstr "&Asenna nyt"
 

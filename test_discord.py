@@ -8,6 +8,7 @@ import json
 import importlib.util
 import os
 import re
+import shutil
 import sys
 import tempfile
 import time
@@ -993,6 +994,26 @@ class RechercheDepuisLesParametres(unittest.TestCase):
 			self.assertEqual((essais(), len(appels)), (0, 8))
 		finally:
 			maj.core.callLater = avant
+
+	def test_deja_installee_en_attente_de_relance(self):
+		# Audit 1.4.2 : installée sans relancer NVDA, la même version était proposée à chaque recherche.
+		addons = os.path.join(sys.modules["globalVars"].appArgs.configPath, "addons")
+		dossiers = [os.path.join(addons, nom) for nom in ("discordAppAccess", "discordAppAccess.pendingInstall")]
+		self.addCleanup(lambda: [shutil.rmtree(dossier) for dossier in dossiers])
+		for dossier, version in zip(dossiers, ("1.3.1", '"1.4.0"')):
+			os.makedirs(dossier)
+			with open(os.path.join(dossier, "manifest.ini"), "w", encoding="utf-8") as f:
+				f.write('name = discordAppAccess\nminimumNVDAVersion = 2025.1\nversion = %s\n' % version)
+		self.assertEqual(maj.versionInstallee("discordAppAccess"), "1.4.0")
+		self.module.chercher(False)
+		self.assertEqual((self.proposees, dits), ([], []))
+		self.module.chercherMaintenant(False)
+		self.assertEqual((self.proposees, dits[1:]),
+			([], ["Discord App Access 1.4.0 est déjà installée, relance NVDA pour l'utiliser"]))
+		# Une version encore plus récente : proposée.
+		self.module.chercherMaintenant(True)
+		self.assertEqual([p[0] for p in self.proposees], ["v1.4.1"])
+		self.assertIsNone(maj.versionInstallee("autreExtension"))
 
 	def test_deux_boutons_coup_sur_coup(self):
 		# Le second pendant la première recherche : les deux ont leur réponse.

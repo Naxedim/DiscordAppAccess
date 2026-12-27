@@ -68,6 +68,7 @@ PHRASES = [
 	"Check for a pre-&release",
 	"No menu for this element",
 	"Element no longer in the page",
+	"Discord App Access {version} is already installed, restart NVDA to use it",
 ]
 
 # Dans l'ordre de PHRASES.
@@ -126,6 +127,7 @@ TRADUCTIONS = {
 		"&Chercher une préversion",
 		"Pas de menu pour cet élément",
 		"Cet élément n'est plus dans la page",
+		"Discord App Access {version} est déjà installée, relance NVDA pour l'utiliser",
 	],
 	"de": [
 		"Menü, Pfeiltaste erneut drücken",
@@ -181,6 +183,7 @@ TRADUCTIONS = {
 		"&Nach Vorabversion suchen",
 		"Kein Menü für dieses Element",
 		"Element nicht mehr auf der Seite",
+		"Discord App Access {version} ist bereits installiert, NVDA neu starten, um es zu verwenden",
 	],
 	"es": [
 		"Menú, pulsa la flecha otra vez",
@@ -236,6 +239,7 @@ TRADUCTIONS = {
 		"Buscar una p&reversión",
 		"Este elemento no tiene menú",
 		"El elemento ya no está en la página",
+		"Discord App Access {version} ya está instalado, reinicia NVDA para usarlo",
 	],
 	"pt_BR": [
 		"Menu, pressione a seta novamente",
@@ -291,6 +295,7 @@ TRADUCTIONS = {
 		"Procurar um pré-&lançamento",
 		"Nenhum menu para este elemento",
 		"O elemento não está mais na página",
+		"Discord App Access {version} já está instalado, reinicie o NVDA para usá-lo",
 	],
 	"it": [
 		"Menu, premi di nuovo la freccia",
@@ -346,6 +351,7 @@ TRADUCTIONS = {
 		"&Cerca una versione in anteprima",
 		"Nessun menu per questo elemento",
 		"L'elemento non è più nella pagina",
+		"Discord App Access {version} è già installato, riavvia NVDA per usarlo",
 	],
 	"nl": [
 		"Menu, druk opnieuw op de pijl",
@@ -401,6 +407,7 @@ TRADUCTIONS = {
 		"Pre-&release zoeken",
 		"Geen menu voor dit element",
 		"Element staat niet meer op de pagina",
+		"Discord App Access {version} is al geïnstalleerd, start NVDA opnieuw om het te gebruiken",
 	],
 	"pl": [
 		"Menu, naciśnij strzałkę ponownie",
@@ -456,6 +463,7 @@ TRADUCTIONS = {
 		"Szukaj wersji ws&tępnej",
 		"Brak menu dla tego elementu",
 		"Elementu nie ma już na stronie",
+		"Discord App Access {version} jest już zainstalowany, uruchom NVDA ponownie, aby go używać",
 	],
 	"ru": [
 		"Меню, нажмите стрелку ещё раз",
@@ -511,6 +519,7 @@ TRADUCTIONS = {
 		"Найти предварительную &версию",
 		"Для этого элемента нет меню",
 		"Элемента больше нет на странице",
+		"Discord App Access {version} уже установлен, перезапустите NVDA, чтобы его использовать",
 	],
 	"uk": [
 		"Меню, натисніть стрілку ще раз",
@@ -566,6 +575,7 @@ TRADUCTIONS = {
 		"Знайти попередню &версію",
 		"Для цього елемента немає меню",
 		"Елемента більше немає на сторінці",
+		"Discord App Access {version} уже встановлено, перезапустіть NVDA, щоб його використовувати",
 	],
 	"tr": [
 		"Menü, ok tuşuna yeniden basın",
@@ -621,6 +631,7 @@ TRADUCTIONS = {
 		"Ö&n sürümü denetle",
 		"Bu öğe için menü yok",
 		"Öğe artık sayfada değil",
+		"Discord App Access {version} zaten yüklü, kullanmak için NVDA'yı yeniden başlatın",
 	],
 	"cs": [
 		"Nabídka, stiskněte šipku znovu",
@@ -676,6 +687,7 @@ TRADUCTIONS = {
 		"&Vyhledat předběžnou verzi",
 		"Tento prvek nemá žádnou nabídku",
 		"Prvek už na stránce není",
+		"Discord App Access {version} je už nainstalován, pro použití restartujte NVDA",
 	],
 	"hu": [
 		"Menü, nyomja meg újra a nyilat",
@@ -731,6 +743,7 @@ TRADUCTIONS = {
 		"Előzetes &verzió keresése",
 		"Ehhez az elemhez nincs menü",
 		"Az elem már nincs az oldalon",
+		"A Discord App Access {version} már telepítve van, a használatához indítsa újra az NVDA-t",
 	],
 	"ro": [
 		"Meniu, apăsați din nou săgeata",
@@ -786,6 +799,7 @@ TRADUCTIONS = {
 		"&Caută o versiune preliminară",
 		"Niciun meniu pentru acest element",
 		"Elementul nu mai este în pagină",
+		"Discord App Access {version} este deja instalat, repornește NVDA pentru a-l folosi",
 	],
 	"fi": [
 		"Valikko, paina nuolta uudelleen",
@@ -841,6 +855,7 @@ TRADUCTIONS = {
 		"E&tsi esiversio",
 		"Tällä elementillä ei ole valikkoa",
 		"Elementti ei ole enää sivulla",
+		"Discord App Access {version} on jo asennettu, ota se käyttöön käynnistämällä NVDA uudelleen",
 	],
 	"sv": [
 		"Meny, tryck på pilen igen",
@@ -896,6 +911,7 @@ TRADUCTIONS = {
 		"Sök &efter en förhandsversion",
 		"Ingen meny för det här elementet",
 		"Elementet finns inte längre på sidan",
+		"Discord App Access {version} är redan installerat, starta om NVDA för att använda det",
 	],
 	"da": [
 		"Menu, tryk på pilen igen",
@@ -951,6 +967,7 @@ TRADUCTIONS = {
 		"Søg &efter en prøveversion",
 		"Ingen menu til dette element",
 		"Elementet er ikke længere på siden",
+		"Discord App Access {version} er allerede installeret, genstart NVDA for at bruge det",
 	],
 	"nb_NO": [
 		"Meny, trykk på pilen igjen",
@@ -1006,6 +1023,7 @@ TRADUCTIONS = {
 		"Se &etter en forhåndsversjon",
 		"Ingen meny for dette elementet",
 		"Elementet er ikke lenger på siden",
+		"Discord App Access {version} er allerede installert, start NVDA på nytt for å bruke det",
 	],
 	"hr": [
 		"Izbornik, ponovno pritisnite strelicu",
@@ -1061,6 +1079,7 @@ TRADUCTIONS = {
 		"Potraži probnu &verziju",
 		"Nema izbornika za ovaj element",
 		"Element više nije na stranici",
+		"Discord App Access {version} već je instaliran, ponovno pokrenite NVDA za korištenje",
 	],
 	"lt": [
 		"Meniu, dar kartą paspauskite rodyklę",
@@ -1116,6 +1135,7 @@ TRADUCTIONS = {
 		"Ieškoti išankstinės &versijos",
 		"Šiam elementui meniu nėra",
 		"Elemento puslapyje nebėra",
+		"Discord App Access {version} jau įdiegtas, kad juo naudotumėtės, paleiskite NVDA iš naujo",
 	],
 	"el": [
 		"Μενού, πατήστε ξανά το βέλος",
@@ -1171,6 +1191,7 @@ TRADUCTIONS = {
 		"&Αναζήτηση προ-έκδοσης",
 		"Δεν υπάρχει μενού για αυτό το στοιχείο",
 		"Το στοιχείο δεν υπάρχει πλέον στη σελίδα",
+		"Το Discord App Access {version} είναι ήδη εγκατεστημένο, επανεκκινήστε το NVDA για να το χρησιμοποιήσετε",
 	],
 	"bg": [
 		"Меню, натиснете стрелката отново",
@@ -1226,6 +1247,7 @@ TRADUCTIONS = {
 		"Търсене на предварителна &версия",
 		"Няма меню за този елемент",
 		"Елементът вече не е на страницата",
+		"Discord App Access {version} вече е инсталиран, рестартирайте NVDA, за да го използвате",
 	],
 	"ja": [
 		"メニュー、矢印キーをもう一度押してください",
@@ -1281,6 +1303,7 @@ TRADUCTIONS = {
 		"プレリリース版を確認する(&R)",
 		"この要素にはメニューがありません",
 		"この要素はもうページにありません",
+		"Discord App Access {version} はすでにインストールされています。使うには NVDA を再起動してください",
 	],
 	"ko": [
 		"메뉴, 화살표를 다시 누르세요",
@@ -1336,6 +1359,7 @@ TRADUCTIONS = {
 		"시험판 확인(&R)",
 		"이 요소에는 메뉴가 없습니다",
 		"요소가 더 이상 페이지에 없습니다",
+		"Discord App Access {version}이(가) 이미 설치되어 있습니다. 사용하려면 NVDA를 다시 시작하세요",
 	],
 	"zh_CN": [
 		"菜单，请再按一次方向键",
@@ -1391,6 +1415,7 @@ TRADUCTIONS = {
 		"检查预发布版本(&R)",
 		"此元素没有菜单",
 		"该元素已不在页面中",
+		"Discord App Access {version} 已安装，重新启动 NVDA 即可使用",
 	],
 	"zh_TW": [
 		"選單，請再按一次方向鍵",
@@ -1446,6 +1471,7 @@ TRADUCTIONS = {
 		"檢查預先發行版本(&R)",
 		"此元素沒有選單",
 		"該元素已不在頁面中",
+		"Discord App Access {version} 已安裝，重新啟動 NVDA 即可使用",
 	],
 	"vi": [
 		"Menu, hãy nhấn lại phím mũi tên",
@@ -1501,6 +1527,7 @@ TRADUCTIONS = {
 		"Kiểm tra bản phát hành &trước",
 		"Không có menu cho phần tử này",
 		"Phần tử không còn trong trang",
+		"Discord App Access {version} đã được cài đặt, hãy khởi động lại NVDA để dùng",
 	],
 	"th": [
 		"เมนู กดลูกศรอีกครั้ง",
@@ -1556,6 +1583,7 @@ TRADUCTIONS = {
 		"ตรวจหารุ่นก่อนวางจำหน่าย(&R)",
 		"ไม่มีเมนูสำหรับองค์ประกอบนี้",
 		"องค์ประกอบนี้ไม่อยู่ในหน้าแล้ว",
+		"ติดตั้ง Discord App Access {version} แล้ว เริ่ม NVDA ใหม่เพื่อใช้งาน",
 	],
 	"hi": [
 		"मेनू, तीर कुंजी फिर से दबाएँ",
@@ -1611,6 +1639,7 @@ TRADUCTIONS = {
 		"प्री-रिलीज़ संस्करण जाँचें(&R)",
 		"इस तत्व के लिए कोई मेनू नहीं है",
 		"यह तत्व अब पृष्ठ में नहीं है",
+		"Discord App Access {version} पहले से इंस्टॉल है, इसका उपयोग करने के लिए NVDA को पुनः आरंभ करें",
 	],
 	"id": [
 		"Menu, tekan panah lagi",
@@ -1666,6 +1695,7 @@ TRADUCTIONS = {
 		"Pe&riksa versi prarilis",
 		"Tidak ada menu untuk elemen ini",
 		"Elemen sudah tidak ada di halaman",
+		"Discord App Access {version} sudah terpasang, mulai ulang NVDA untuk menggunakannya",
 	],
 }
 

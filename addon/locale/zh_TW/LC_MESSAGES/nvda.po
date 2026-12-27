@@ -166,6 +166,9 @@ msgstr "此元素沒有選單"
 msgid "Element no longer in the page"
 msgstr "該元素已不在頁面中"
 
+msgid "Discord App Access {version} is already installed, restart NVDA to use it"
+msgstr "Discord App Access {version} 已安裝，重新啟動 NVDA 即可使用"
+
 msgid "&Install now"
 msgstr "立即安裝(&I)"
 

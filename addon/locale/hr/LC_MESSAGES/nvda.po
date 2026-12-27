@@ -166,6 +166,9 @@ msgstr "Nema izbornika za ovaj element"
 msgid "Element no longer in the page"
 msgstr "Element više nije na stranici"
 
+msgid "Discord App Access {version} is already installed, restart NVDA to use it"
+msgstr "Discord App Access {version} već je instaliran, ponovno pokrenite NVDA za korištenje"
+
 msgid "&Install now"
 msgstr "&Instaliraj sada"
 

@@ -196,6 +196,22 @@ def installeeParLeStore(nom):
 	return os.path.isfile(os.path.join(globalVars.appArgs.configPath, "addons", nom + ".json"))
 
 
+def versionInstallee(nom):
+	"""Le plus grand numéro de l'extension sur le disque, ou None. Une mise à jour installée attend la relance de NVDA dans
+	addons/NOM.pendingInstall : pendant ce temps, l'ancienne tourne encore (audit 1.4.2 : la même version était
+	reproposée)."""
+	meilleure = None
+	for dossier in (nom + ".pendingInstall", nom):
+		try:
+			with open(os.path.join(globalVars.appArgs.configPath, "addons", dossier, "manifest.ini"), encoding="utf-8") as f:
+				lue = re.search(r"^version\s*=\s*[\"']?([^\"'\r\n]+)", f.read(), re.MULTILINE)
+		except (OSError, ValueError):
+			continue
+		if lue and versionEnNombres(lue[1]) and (meilleure is None or plusRecente(lue[1], meilleure)):
+			meilleure = lue[1].strip()
+	return meilleure
+
+
 def _lireAdresse(adresse):
 	requete = urllib.request.Request(adresse, headers={"User-Agent": "discordAppAccess-update-check"})
 	with urllib.request.urlopen(requete, timeout=DELAI_RESEAU) as reponse:
@@ -565,7 +581,18 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 			if preversions or not selonLaCase:
 				# Une recherche de version stable seule ne remplace pas l'automatique, préversions comprises.
 				self._noter("lastCheck", time.time())
-			if adresse and plusRecente(version, locale):
+			enAttente = versionInstallee(extension.name)
+			if not plusRecente(enAttente, locale):
+				enAttente = None
+			if enAttente and adresse and not plusRecente(version, enAttente):
+				log.info("discordAppAccess : %s déjà installée, elle attend la relance de NVDA (%s tourne encore)" % (
+					enAttente, locale))
+				if demande:
+					core.callLater(
+						# Translators: the update is installed, NVDA was not restarted yet. {version} is its version.
+						0, ui.message, _("Discord App Access {version} is already installed, restart NVDA to use it").format(
+							version=enAttente))
+			elif adresse and plusRecente(version, locale):
 				log.info("discordAppAccess : version %s disponible (installée : %s, préversion : %s)" % (
 					version, locale, preversion))
 				core.callLater(0, self._proposer, version, locale, adresse, preversion, demande)
