@@ -54,7 +54,7 @@ Az NVDA beállításaiban a Discord App Access kategóriának három beállítá
 
 - A helyi menük teljes egészében felolvasásra kerülnek; a felhasználói hangerő csúszkán a balra és jobbra nyíl a hangerőt módosítja, a fel és le nyíl a menüben lépked.
 - A szerverlista magától fókusz módba vált.
-- Csatornaváltáskor a fókusz az üzenetmezőbe kerül, nem a taglistára.
+- Csatornaváltáskor a fókusz az üzenetmezőbe kerül, nem a taglistára, és a böngészési mód bekapcsolva marad: az íráshoz nyomja meg az Entert.
 
 ## Frissítések
 
@@ -69,3 +69,123 @@ Kérdéseket, ötleteket és visszajelzéseket szívesen fogadunk a [beszélget�
 ## Licenc
 
 GNU General Public License version 2. Szerző: Naxedim.
+
+## Kiadási megjegyzések
+
+A legújabb verzió van elöl. Az 1.3.2–1.3.8 előzetes verziók változásai az 1.4.0 alatt találhatók.
+
+### 1.4.2 (előzetes verzió)
+
+#### Újdonságok
+
+- Új alkalmazás: a keresőmezők (szerverkeresés, Ctrl+K, emoji) szerkesztőmezők; az E billentyű rájuk ugrik.
+- Régebbi alkalmazás: csatornaváltáskor a böngészési mód bekapcsolva marad az üzenetmezőben; az íráshoz nyomja meg az Entert.
+- Ez az útmutató tartalmazza a kiadási megjegyzéseket.
+
+#### Javítások
+
+- Régebbi alkalmazás: csatornaváltáskor a fókusz már nem kerül a szerver keresőmezőjébe, és nem marad a taglistán.
+
+### 1.4.1 (előzetes verzió)
+
+#### Újdonságok
+
+- Új alkalmazás: gyorsabb olvasás; egy új üzenet vagy reakció csak az ablak érintett részét frissíti.
+- Új alkalmazás: az NVDA+alt+p azonnal bemondja a pinget; kétszer megnyomva az átlagot és a csomagvesztést is.
+- Új alkalmazás: a D billentyű a Discord minden régióját eléri, a megnyitott csatorna pedig aktuális oldalként hangzik el.
+- Új alkalmazás: a további lehetőségeket megnyitó menüpont almenüként hangzik el.
+- Régebbi alkalmazás: csatornaváltáskor a fókusz a taglista helyett az üzenetmezőbe kerül.
+- Mindkét alkalmazás: ahol nem lehet írni, ott a kurzor az utolsó üzenetre kerül, és az NVDA felolvassa.
+- Mindkét alkalmazás: a jelentések semmit sem őriznek meg a szövegekből, még a szavak hosszát sem.
+
+#### Javítások
+
+- Új alkalmazás: csatornaváltáskor a fókusz megbízhatóbban kerül az üzenetmezőbe.
+- Új alkalmazás: az üzenetlistában a Ctrl+End mindig az utolsó üzenetre ugrik, és sokkal gyorsabban.
+- Új alkalmazás: az üzenetek egyetlen szava sem vész el és nem csonkul többé.
+- Új alkalmazás: a beérkezett üzenetek az idejükkel együtt hangzanak el, és a név már nem hangzik el kétszer.
+- Új alkalmazás: ha a kurzor alatti elem eltűnik, a kurzor a helye közelében marad.
+- Új alkalmazás: az Applications billentyű a megfelelő elem menüjét nyitja meg akkor is, ha az a képernyőn kívül van, majd visszatér ugyanarra a helyre.
+- Új alkalmazás: a tevékenységek, a szervercímkék és a hivatkozáskártyák teljes egészében elhangzanak.
+
+### 1.4.0
+
+#### Újdonságok
+
+- Mindkét alkalmazás: az NVDA+alt+n vált a kiegészítő böngészési módja és a Discord saját billentyűzetes elérése között.
+- Mindkét alkalmazás: Discord App Access kategória az NVDA beállításaiban.
+- Mindkét alkalmazás: ez az útmutató a Discord 30 nyelvén.
+- Mindkét alkalmazás: a jelentések névtelenek.
+- Új alkalmazás: szerver- vagy csatornaváltáskor a fókusz az üzenetmezőbe kerül.
+- Új alkalmazás: felfelé görgetés után az üzenetlista utáni gomb visszavisz a friss üzenetekhez; a Ctrl+End ugyanezt teszi.
+- Új alkalmazás: a vessző és a Shift+vessző a lista vagy az üzenet végére, illetve elejére ugrik.
+- Új alkalmazás: a Ctrl+6 megnyitja a 6. szervert azokon a billentyűzeteken, ahol ez a billentyű "-" jelet ad.
+- Új alkalmazás: az Enter összecsukja vagy kinyitja a csatornakategóriát, és megnyitja a menüvel rendelkező gombokat.
+- Új alkalmazás: az Escape bezárja a beérkezett üzeneteket, a beállításokat és a többi párbeszédablakot; az üzenetmezőben visszatér böngészési módba.
+- Új alkalmazás: elérhetők azok a gombok, amelyek csak az egér alatt jelennek meg, például az „Ugrás”.
+- Új alkalmazás: az NVDA+alt+p bemondja a pinget hangcsatornában.
+- Új alkalmazás: ha a Discord lefagy, az NVDA ezt közli, ahelyett hogy vele együtt lefagyna.
+
+#### Javítások
+
+- Új alkalmazás: az üzenetmezőbe gépelés már nem akadozik.
+- Új alkalmazás: a többsoros üzenetek teljes egészében, soronként hangzanak el.
+- Új alkalmazás: az ugyanattól a személytől származó, egymást követő üzenet bemondja az idejét.
+- Új alkalmazás: a szerkesztett üzenet szövege már nem címsorként hangzik el.
+- Új alkalmazás: a régebbi üzenetek és a hosszú listák (barátok, tagok) olvasás közben teljesen betöltődnek.
+- Új alkalmazás: a szerverlista tetején lévő olvasatlan közvetlen üzenetek soronként egyesével jelennek meg, és mindegyik megnyitható.
+- Új alkalmazás: az Enter többé nem küldhet el véletlenül egy piszkozatot.
+- Új alkalmazás: üzenetküldés után az üzenet utolsó szava már nem olvad össze a következő első szavával.
+- Új alkalmazás: a hívás időtartama már nem szakítja meg a beszédet.
+- Új alkalmazás: a beállításokban a kiválasztott választógomb bejelöltként hangzik el, az értékek pedig csak egyszer.
+
+### 1.3.1
+
+#### Újdonságok
+
+- Mindkét alkalmazás: az NVDA+alt+f felsorolja az üzenetmező helyesírási hibáit.
+- Új alkalmazás: gépelés közben hang szól a hibásan írt szavaknál, az Applications billentyű pedig javításokat kínál.
+- Új alkalmazás: a régebbi üzenetek betöltődnek, amikor a csatorna tetejére ér.
+
+#### Javítások
+
+- Új alkalmazás: az üzenetmezőben az Applications billentyű a kurzornál lévő szó menüjét nyitja meg.
+- Új alkalmazás: az üzenetmező szövege csak egyszer hangzik el.
+
+### 1.3.0
+
+#### Újdonságok
+
+- Az új Discord alkalmazás (Phoenix) támogatása: böngészési mód, mint egy weboldalon, gyorsnavigációs billentyűkkel, címsorokkal és régiókkal, a Discordot magától követő oldalon.
+- Új alkalmazás: az Enter egy szerveren vagy közvetlen üzeneten megnyitja azt.
+- Új alkalmazás: a mikrofon és a hang kapcsoló; a Ctrl+Shift+M és a Ctrl+Shift+D bemondja, mi változott.
+- Új alkalmazás: az Applications billentyű megnyitja annak az elemnek a menüjét, amelyen éppen áll.
+
+### 1.2.1
+
+#### Javítások
+
+- A frissítésre vonatkozó kérdés már nem fagyasztja le az NVDA-t, és a gombjai előtt hangzik el.
+
+### 1.2.0
+
+#### Javítások
+
+- A kiegészítő együtt működik a Discord Message Hotkeys kiegészítővel.
+
+### 1.1.0
+
+#### Újdonságok
+
+- A kiegészítő naponta egyszer frissítéseket keres; azonnal telepítheti, vagy kérheti, hogy holnap vagy 7 nap múlva kérdezze meg újra.
+
+### 1.0.0
+
+Az első nyilvános verzió, a régebbi alkalmazáshoz.
+
+#### Újdonságok
+
+- A helyi menük teljes egészében felolvasásra kerülnek; a felhasználói hangerő csúszkán a fel és le nyíl a menüben lépked.
+- A szerverlista magától fókusz módba vált.
+- A kamera, a képernyőmegosztás és a tevékenységek gombjai elmondják, mit csinálnak.
+- A kiegészítő a Discord 30 nyelvén beszél, és a GitHubon keres frissítéseket.

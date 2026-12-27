@@ -54,7 +54,7 @@ NVDA nustatymuose kategorija Discord App Access turi tris parinktis:
 
 - Kontekstiniai meniu perskaitomi visiškai; ant naudotojo garsumo slankiklio kairė ir dešinė keičia garsumą, aukštyn ir žemyn judama per meniu.
 - Serverių sąrašas pats persijungia į fokuso režimą.
-- Pakeitus kanalą, fokusas pereina į žinutės lauką, o ne į narių sąrašą.
+- Pakeitus kanalą, fokusas pereina į žinutės lauką, o ne į narių sąrašą, ir lieka įjungtas naršymo režimas: norėdami rašyti, paspauskite Enter.
 
 ## Naujinimai
 
@@ -69,3 +69,123 @@ Klausimai, idėjos ir atsiliepimai laukiami [diskusijose](https://github.com/Nax
 ## Licencija
 
 GNU General Public License version 2. Autorius: Naxedim.
+
+## Versijų pastabos
+
+Naujausia versija pateikiama pirma. Išankstinių versijų nuo 1.3.2 iki 1.3.8 pakeitimai aprašyti prie 1.4.0.
+
+### 1.4.2 (išankstinė versija)
+
+#### Naujovės
+
+- Nauja programa: paieškos laukai (serverio paieška, Ctrl+K, jaustukai) yra redagavimo laukai; į juos pereinama klavišu E.
+- Senesnė programa: pakeitus kanalą, žinutės lauke lieka įjungtas naršymo režimas; norėdami rašyti, paspauskite Enter.
+- Šiame vadove yra versijų pastabos.
+
+#### Pataisymai
+
+- Senesnė programa: pakeitus kanalą, fokusas nebepereina į serverio paieškos lauką ir nebelieka narių sąraše.
+
+### 1.4.1 (išankstinė versija)
+
+#### Naujovės
+
+- Nauja programa: greitesnis skaitymas; nauja žinutė ar reakcija atnaujina tik tą lango dalį, kurioje ji atsiranda.
+- Nauja programa: NVDA+alt+p iškart pasako ryšio vėlinimą (ping); paspaudus du kartus – ir vidurkį bei paketų praradimą.
+- Nauja programa: klavišu D pasiekiama kiekviena Discord sritis, o atidarytas kanalas pranešamas kaip dabartinis puslapis.
+- Nauja programa: meniu punktas, atveriantis kitus punktus, pranešamas kaip submeniu.
+- Senesnė programa: pakeitus kanalą, fokusas pereina į žinutės lauką, o ne į narių sąrašą.
+- Abi programos: kur rašyti negalima, žymeklis pereina prie paskutinės žinutės ir NVDA ją perskaito.
+- Abi programos: ataskaitose iš tekstų nelieka nieko, net žodžių ilgio.
+
+#### Pataisymai
+
+- Nauja programa: pakeitus kanalą, fokusas į žinutės lauką pereina patikimiau.
+- Nauja programa: Ctrl+End žinučių sąraše visada pereina į paskutinę žinutę, ir daug greičiau.
+- Nauja programa: nė vienas žinutės žodis nebedingsta ir nebenukerpamas.
+- Nauja programa: gautųjų žinutės skaitomos su laiku, o vardas nebeskaitomas du kartus.
+- Nauja programa: kai elementas po žymekliu dingsta, žymeklis lieka netoli tos vietos.
+- Nauja programa: klavišas Applications atveria reikiamo elemento meniu, net kai elementas nematomas ekrane, ir grįžta į tą pačią vietą.
+- Nauja programa: veiklos, serverių žymės ir nuorodų kortelės perskaitomos visiškai.
+
+### 1.4.0
+
+#### Naujovės
+
+- Abi programos: NVDA+alt+n perjungia tarp priedo naršymo režimo ir paties Discord klaviatūros prieigos.
+- Abi programos: kategorija Discord App Access NVDA nustatymuose.
+- Abi programos: šis vadovas 30 Discord kalbų.
+- Abi programos: ataskaitos yra anoniminės.
+- Nauja programa: pakeitus serverį ar kanalą, fokusas pereina į žinutės lauką.
+- Nauja programa: paslinkus aukštyn, po žinučių sąrašo esantis mygtukas grąžina prie naujausių žinučių; Ctrl+End daro tą patį.
+- Nauja programa: kablelis ir Shift+kablelis peršoka į sąrašo ar žinutės pabaigą arba pradžią.
+- Nauja programa: Ctrl+6 atidaro 6-ą serverį klaviatūrose, kuriose šis klavišas rašo „-“.
+- Nauja programa: Enter sutraukia arba išskleidžia kanalų kategoriją ir atveria mygtukus, turinčius meniu.
+- Nauja programa: Escape uždaro gautuosius, nustatymus ir kitus dialogo langus; žinutės lauke grįžta į naršymo režimą.
+- Nauja programa: galima pasiekti mygtukus, kurie rodomi tik po pele, pavyzdžiui, „Pereiti“.
+- Nauja programa: NVDA+alt+p pasako ryšio vėlinimą (ping) balso kanale.
+- Nauja programa: jei Discord užstringa, NVDA tai pasako, užuot strigęs kartu.
+
+#### Pataisymai
+
+- Nauja programa: rašymas žinutės lauke nebestringa.
+- Nauja programa: kelių eilučių žinutės perskaitomos visiškai, eilutė po eilutės.
+- Nauja programa: žinutė, einanti po kitos to paties asmens žinutės, pasako savo laiką.
+- Nauja programa: redaguotos žinutės tekstas nebeskaitomas kaip antraštė.
+- Nauja programa: senesnės žinutės ir ilgi sąrašai (draugai, nariai) skaitant įkeliami visiškai.
+- Nauja programa: neperskaitytos tiesioginės žinutės serverių sąrašo viršuje išdėstytos po vieną eilutėje ir kiekvieną galima atidaryti.
+- Nauja programa: Enter nebegali netyčia išsiųsti juodraščio.
+- Nauja programa: išsiuntus žinutę, paskutinis jos žodis nebesujungiamas su kitos žinutės pirmuoju žodžiu.
+- Nauja programa: skambučio trukmė nebepertraukia kalbos.
+- Nauja programa: nustatymuose pasirinkta akutė pranešama kaip pažymėta, o reikšmės skaitomos vieną kartą.
+
+### 1.3.1
+
+#### Naujovės
+
+- Abi programos: NVDA+alt+f išvardija rašybos klaidas žinutės lauke.
+- Nauja programa: rašant klaidingi žodžiai pažymimi garsu, o klavišas Applications siūlo pataisymus.
+- Nauja programa: senesnės žinutės įkeliamos, kai pasiekiate kanalo viršų.
+
+#### Pataisymai
+
+- Nauja programa: žinutės lauke klavišas Applications atveria žodžio ties žymekliu meniu.
+- Nauja programa: žinutės lauko tekstas perskaitomas tik vieną kartą.
+
+### 1.3.0
+
+#### Naujovės
+
+- Naujos Discord programos (Phoenix) palaikymas: naršymo režimas, kaip tinklalapyje, su greitosios naršymo klavišais, antraštėmis ir sritimis, puslapyje, kuris pats seka Discord.
+- Nauja programa: Enter ant serverio ar tiesioginės žinutės ją atidaro.
+- Nauja programa: mikrofonas ir garsas yra jungikliai; Ctrl+Shift+M ir Ctrl+Shift+D pasako, kas pasikeitė.
+- Nauja programa: klavišas Applications atveria elemento, kuriame esate, meniu.
+
+### 1.2.1
+
+#### Pataisymai
+
+- Klausimas apie naujinimą nebeužstrigdo NVDA ir perskaitomas prieš mygtukus.
+
+### 1.2.0
+
+#### Pataisymai
+
+- Priedas veikia kartu su priedu Discord Message Hotkeys.
+
+### 1.1.0
+
+#### Naujovės
+
+- Priedas kartą per dieną tikrina naujinimus; galite įdiegti iškart arba pasirinkti, kad būtų paklausta rytoj ar po 7 dienų.
+
+### 1.0.0
+
+Pirmoji vieša versija, skirta senesnei programai.
+
+#### Naujovės
+
+- Kontekstiniai meniu perskaitomi visiškai; ant naudotojo garsumo slankiklio aukštyn ir žemyn judama per meniu.
+- Serverių sąrašas pats persijungia į fokuso režimą.
+- Kameros, ekrano bendrinimo ir veiklos mygtukai pasako, ką daro.
+- Priedas kalba 30 Discord kalbų ir tikrina naujinimus GitHub.

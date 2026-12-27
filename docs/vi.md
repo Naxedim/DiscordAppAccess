@@ -54,7 +54,7 @@ Trong cài đặt NVDA, danh mục Discord App Access có ba tùy chọn:
 
 - Menu ngữ cảnh được đọc đầy đủ; trên thanh trượt âm lượng người dùng, trái và phải đổi âm lượng, lên và xuống di chuyển trong menu.
 - Danh sách máy chủ tự chuyển sang chế độ tập trung.
-- Khi bạn đổi kênh, tiêu điểm chuyển đến ô nhập tin nhắn, không phải danh sách thành viên.
+- Khi bạn đổi kênh, tiêu điểm chuyển đến ô nhập tin nhắn, không phải danh sách thành viên, và chế độ duyệt vẫn bật: nhấn Enter để viết.
 
 ## Cập nhật
 
@@ -69,3 +69,123 @@ Mọi câu hỏi, ý tưởng và góp ý đều được hoan nghênh trong [th
 ## Giấy phép
 
 GNU General Public License version 2. Tác giả: Naxedim.
+
+## Ghi chú phát hành
+
+Phiên bản mới nhất nằm trên cùng. Các thay đổi của những bản phát hành trước từ 1.3.2 đến 1.3.8 nằm trong mục 1.4.0.
+
+### 1.4.2 (bản phát hành trước)
+
+#### Tính năng mới
+
+- Ứng dụng mới: các ô tìm kiếm (tìm trong máy chủ, Ctrl+K, emoji) là ô soạn thảo; phím E đi đến chúng.
+- Ứng dụng cũ: khi bạn đổi kênh, chế độ duyệt vẫn bật trong ô tin nhắn; nhấn Enter để viết.
+- Hướng dẫn này có ghi chú phát hành.
+
+#### Đã sửa
+
+- Ứng dụng cũ: khi bạn đổi kênh, tiêu điểm không còn chuyển đến ô tìm kiếm máy chủ và không còn nằm lại ở danh sách thành viên.
+
+### 1.4.1 (bản phát hành trước)
+
+#### Tính năng mới
+
+- Ứng dụng mới: đọc nhanh hơn; tin nhắn mới hoặc biểu cảm chỉ làm mới phần cửa sổ nơi nó xảy ra.
+- Ứng dụng mới: NVDA+alt+p đọc độ trễ ping ngay; nhấn hai lần để đọc cả mức trung bình và tỷ lệ mất gói.
+- Ứng dụng mới: phím D đến được mọi vùng của Discord, và kênh đang mở được thông báo là trang hiện tại.
+- Ứng dụng mới: tùy chọn menu mở ra các tùy chọn khác được thông báo là menu con.
+- Ứng dụng cũ: khi bạn đổi kênh, tiêu điểm chuyển đến ô nhập tin nhắn thay vì danh sách thành viên.
+- Cả hai ứng dụng: ở nơi bạn không thể viết, con trỏ chuyển đến tin nhắn cuối cùng và NVDA đọc tin đó.
+- Cả hai ứng dụng: báo cáo không giữ lại gì của văn bản, kể cả độ dài của từ.
+
+#### Đã sửa
+
+- Ứng dụng mới: khi bạn đổi kênh, tiêu điểm chuyển đến ô nhập tin nhắn ổn định hơn.
+- Ứng dụng mới: Ctrl+End trong danh sách tin nhắn luôn đi đến tin nhắn cuối cùng, và nhanh hơn nhiều.
+- Ứng dụng mới: không còn từ nào của tin nhắn bị mất hoặc bị cắt.
+- Ứng dụng mới: tin nhắn trong hộp thư đến được đọc kèm thời gian, và tên không còn bị đọc hai lần.
+- Ứng dụng mới: khi phần tử dưới con trỏ biến mất, con trỏ ở lại gần vị trí cũ.
+- Ứng dụng mới: phím Applications mở menu của đúng phần tử ngay cả khi nó nằm ngoài màn hình, rồi quay lại đúng chỗ cũ.
+- Ứng dụng mới: hoạt động, thẻ máy chủ và thẻ liên kết được đọc đầy đủ.
+
+### 1.4.0
+
+#### Tính năng mới
+
+- Cả hai ứng dụng: NVDA+alt+n chuyển qua lại giữa chế độ duyệt của add-on và khả năng truy cập bằng bàn phím của chính Discord.
+- Cả hai ứng dụng: danh mục Discord App Access trong cài đặt NVDA.
+- Cả hai ứng dụng: hướng dẫn này, bằng 30 ngôn ngữ của Discord.
+- Cả hai ứng dụng: báo cáo ẩn danh.
+- Ứng dụng mới: khi bạn đổi máy chủ hoặc kênh, tiêu điểm chuyển đến ô nhập tin nhắn.
+- Ứng dụng mới: sau khi cuộn lên, một nút sau danh sách tin nhắn đưa bạn về các tin nhắn gần đây; Ctrl+End cũng làm điều tương tự.
+- Ứng dụng mới: dấu phẩy và Shift+dấu phẩy nhảy đến cuối hoặc đầu của danh sách hoặc tin nhắn.
+- Ứng dụng mới: Ctrl+6 mở máy chủ thứ 6 trên các bàn phím mà phím này cho ra "-".
+- Ứng dụng mới: Enter thu gọn hoặc mở rộng danh mục kênh và mở các nút có menu.
+- Ứng dụng mới: Escape đóng hộp thư đến, cài đặt và các hộp thoại khác; trong ô tin nhắn, phím này quay lại chế độ duyệt.
+- Ứng dụng mới: có thể tiếp cận các nút chỉ hiện khi rê chuột, như "Chuyển đến".
+- Ứng dụng mới: NVDA+alt+p đọc độ trễ ping trong kênh thoại.
+- Ứng dụng mới: nếu Discord bị treo, NVDA sẽ báo cho bạn thay vì treo theo.
+
+#### Đã sửa
+
+- Ứng dụng mới: gõ trong ô tin nhắn không còn bị trễ.
+- Ứng dụng mới: tin nhắn nhiều dòng được đọc đầy đủ, từng dòng một.
+- Ứng dụng mới: tin nhắn tiếp theo tin khác của cùng một người đọc thời gian của nó.
+- Ứng dụng mới: nội dung của tin nhắn đã chỉnh sửa không còn bị đọc như tiêu đề.
+- Ứng dụng mới: tin nhắn cũ và các danh sách dài (bạn bè, thành viên) được tải đầy đủ khi bạn đọc.
+- Ứng dụng mới: tin nhắn trực tiếp chưa đọc ở đầu danh sách máy chủ nằm mỗi tin một dòng, và tin nào cũng mở được.
+- Ứng dụng mới: Enter không còn có thể vô tình gửi bản nháp.
+- Ứng dụng mới: sau khi gửi tin nhắn, từ cuối cùng của nó không còn bị dính vào từ đầu tiên của tin tiếp theo.
+- Ứng dụng mới: thời lượng cuộc gọi không còn ngắt lời đọc.
+- Ứng dụng mới: trong cài đặt, nút chọn một đang được chọn được thông báo là đã chọn và các giá trị chỉ được đọc một lần.
+
+### 1.3.1
+
+#### Tính năng mới
+
+- Cả hai ứng dụng: NVDA+alt+f liệt kê các lỗi chính tả của ô tin nhắn.
+- Ứng dụng mới: từ sai chính tả phát âm thanh khi bạn gõ, và phím Applications đưa ra gợi ý sửa.
+- Ứng dụng mới: tin nhắn cũ hơn được tải khi bạn lên đầu kênh.
+
+#### Đã sửa
+
+- Ứng dụng mới: trong ô tin nhắn, phím Applications mở menu của từ tại con trỏ.
+- Ứng dụng mới: văn bản của ô tin nhắn chỉ được đọc một lần.
+
+### 1.3.0
+
+#### Tính năng mới
+
+- Hỗ trợ ứng dụng Discord mới (Phoenix): chế độ duyệt như trên trang web, với phím điều hướng nhanh, tiêu đề và vùng, trên một trang tự theo dõi Discord.
+- Ứng dụng mới: Enter trên một máy chủ hoặc tin nhắn trực tiếp sẽ mở nó.
+- Ứng dụng mới: micrô và âm thanh là các công tắc; Ctrl+Shift+M và Ctrl+Shift+D cho biết điều gì đã thay đổi.
+- Ứng dụng mới: phím Applications mở menu của phần tử bạn đang ở.
+
+### 1.2.1
+
+#### Đã sửa
+
+- Câu hỏi cập nhật không còn làm NVDA bị treo, và được đọc trước các nút của nó.
+
+### 1.2.0
+
+#### Đã sửa
+
+- Add-on hoạt động cùng với add-on Discord Message Hotkeys.
+
+### 1.1.0
+
+#### Tính năng mới
+
+- Add-on kiểm tra bản cập nhật mỗi ngày một lần; bạn có thể cài ngay, hoặc được hỏi lại vào ngày mai hoặc sau 7 ngày.
+
+### 1.0.0
+
+Phiên bản công khai đầu tiên, cho ứng dụng cũ.
+
+#### Tính năng mới
+
+- Menu ngữ cảnh được đọc đầy đủ; trên thanh trượt âm lượng người dùng, lên và xuống di chuyển trong menu.
+- Danh sách máy chủ tự chuyển sang chế độ tập trung.
+- Các nút camera, chia sẻ màn hình và hoạt động cho biết chức năng của chúng.
+- Add-on nói được 30 ngôn ngữ của Discord và kiểm tra bản cập nhật trên GitHub.

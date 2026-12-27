@@ -54,7 +54,7 @@ Nas configurações do NVDA, a categoria Discord App Access tem três opções:
 
 - Os menus de contexto são lidos por inteiro; no controle deslizante de volume do usuário, esquerda e direita alteram o volume, e para cima e para baixo percorrem o menu.
 - A lista de servidores muda sozinha para o modo de foco.
-- Ao mudar de canal, o foco vai para o campo de mensagem, não para a lista de membros.
+- Ao mudar de canal, o foco vai para o campo de mensagem, não para a lista de membros, e o modo de navegação continua ativado: pressione Enter para escrever.
 
 ## Atualizações
 
@@ -69,3 +69,123 @@ Perguntas, ideias e comentários são bem-vindos nas [discussões](https://githu
 ## Licença
 
 GNU General Public License version 2. Autor: Naxedim.
+
+## Notas de versão
+
+A versão mais recente vem primeiro. As mudanças das versões de pré-lançamento 1.3.2 a 1.3.8 estão em 1.4.0.
+
+### 1.4.2 (pré-lançamento)
+
+#### Novidades
+
+- Novo aplicativo: os campos de pesquisa (pesquisa no servidor, Ctrl+K, emoji) são campos de edição; a tecla E leva até eles.
+- Aplicativo antigo: ao mudar de canal, o modo de navegação continua ativado no campo de mensagem; pressione Enter para escrever.
+- Este guia tem notas de versão.
+
+#### Correções
+
+- Aplicativo antigo: ao mudar de canal, o foco não vai mais para o campo de pesquisa do servidor nem fica mais na lista de membros.
+
+### 1.4.1 (pré-lançamento)
+
+#### Novidades
+
+- Novo aplicativo: leitura mais rápida; uma nova mensagem ou uma reação atualiza apenas a parte da janela em que acontece.
+- Novo aplicativo: NVDA+alt+p diz o ping na hora; pressionado duas vezes, também a média e a perda de pacotes.
+- Novo aplicativo: a tecla D alcança todas as regiões do Discord, e o canal aberto é anunciado como a página atual.
+- Novo aplicativo: uma opção de menu que abre outras opções é anunciada como submenu.
+- Aplicativo antigo: ao mudar de canal, o foco vai para o campo de mensagem em vez da lista de membros.
+- Os dois aplicativos: onde não se pode escrever, o cursor vai para a última mensagem e o NVDA a lê.
+- Os dois aplicativos: os relatórios não guardam nada dos textos, nem mesmo o tamanho das palavras.
+
+#### Correções
+
+- Novo aplicativo: ao mudar de canal, o foco vai para o campo de mensagem de forma mais confiável.
+- Novo aplicativo: Ctrl+End na lista de mensagens sempre vai para a última mensagem, e muito mais rápido.
+- Novo aplicativo: nenhuma palavra de uma mensagem é mais perdida ou cortada.
+- Novo aplicativo: as mensagens da caixa de entrada são lidas com o horário, e o nome não é mais lido duas vezes.
+- Novo aplicativo: quando o elemento sob o cursor desaparece, o cursor fica perto do mesmo lugar.
+- Novo aplicativo: a tecla Applications abre o menu do elemento certo mesmo quando ele está fora da tela e depois volta ao mesmo lugar.
+- Novo aplicativo: atividades, tags de servidor e cartões de links são lidos por inteiro.
+
+### 1.4.0
+
+#### Novidades
+
+- Os dois aplicativos: NVDA+alt+n alterna entre o modo de navegação do complemento e o acesso por teclado do próprio Discord.
+- Os dois aplicativos: categoria Discord App Access nas configurações do NVDA.
+- Os dois aplicativos: este guia, nos 30 idiomas do Discord.
+- Os dois aplicativos: os relatórios são anônimos.
+- Novo aplicativo: ao mudar de servidor ou de canal, o foco vai para o campo de mensagem.
+- Novo aplicativo: depois de rolar para cima, um botão após a lista de mensagens volta às mensagens recentes; Ctrl+End faz o mesmo.
+- Novo aplicativo: vírgula e Shift+vírgula saltam para o fim ou o início de uma lista ou mensagem.
+- Novo aplicativo: Ctrl+6 abre o 6º servidor em teclados em que essa tecla dá "-".
+- Novo aplicativo: Enter recolhe ou expande uma categoria de canais e abre botões que têm um menu.
+- Novo aplicativo: Escape fecha a caixa de entrada, as configurações e outras caixas de diálogo; no campo de mensagem, volta ao modo de navegação.
+- Novo aplicativo: os botões que só aparecem sob o mouse, como “Ir para”, podem ser alcançados.
+- Novo aplicativo: NVDA+alt+p diz o ping em um canal de voz.
+- Novo aplicativo: se o Discord travar, o NVDA avisa em vez de travar junto com ele.
+
+#### Correções
+
+- Novo aplicativo: a digitação no campo de mensagem não atrasa mais.
+- Novo aplicativo: mensagens com várias linhas são lidas por inteiro, linha por linha.
+- Novo aplicativo: uma mensagem que vem depois de outra da mesma pessoa diz o seu horário.
+- Novo aplicativo: o texto de uma mensagem editada não é mais lido como um título.
+- Novo aplicativo: mensagens mais antigas e listas longas (amigos, membros) são carregadas por completo conforme você as lê.
+- Novo aplicativo: as mensagens diretas não lidas no topo da lista de servidores ficam uma por linha, e cada uma pode ser aberta.
+- Novo aplicativo: Enter não pode mais enviar um rascunho por engano.
+- Novo aplicativo: depois de enviar uma mensagem, a última palavra dela não é mais unida à primeira palavra da seguinte.
+- Novo aplicativo: a duração da chamada não interrompe mais a fala.
+- Novo aplicativo: nas configurações, o botão de opção escolhido é anunciado como marcado e os valores são lidos uma vez.
+
+### 1.3.1
+
+#### Novidades
+
+- Os dois aplicativos: NVDA+alt+f lista os erros de ortografia do campo de mensagem.
+- Novo aplicativo: palavras com erro ortográfico tocam um som enquanto você digita, e a tecla Applications oferece correções.
+- Novo aplicativo: as mensagens mais antigas são carregadas quando você chega ao topo de um canal.
+
+#### Correções
+
+- Novo aplicativo: no campo de mensagem, a tecla Applications abre o menu da palavra no cursor.
+- Novo aplicativo: o texto do campo de mensagem é lido apenas uma vez.
+
+### 1.3.0
+
+#### Novidades
+
+- Suporte ao novo aplicativo do Discord (Phoenix): modo de navegação como em uma página da web, com teclas de navegação rápida, títulos e regiões, em uma página que acompanha o Discord sozinha.
+- Novo aplicativo: Enter em um servidor ou em uma mensagem direta abre-o.
+- Novo aplicativo: microfone e som são interruptores; Ctrl+Shift+M e Ctrl+Shift+D dizem o que mudou.
+- Novo aplicativo: a tecla Applications abre o menu do elemento em que você está.
+
+### 1.2.1
+
+#### Correções
+
+- A pergunta sobre a atualização não trava mais o NVDA e é lida antes dos botões.
+
+### 1.2.0
+
+#### Correções
+
+- O complemento funciona junto com o complemento Discord Message Hotkeys.
+
+### 1.1.0
+
+#### Novidades
+
+- O complemento verifica atualizações uma vez por dia; você pode instalar na hora ou ser perguntado novamente amanhã ou em 7 dias.
+
+### 1.0.0
+
+Primeira versão pública, para o aplicativo antigo.
+
+#### Novidades
+
+- Os menus de contexto são lidos por inteiro; no controle deslizante de volume do usuário, para cima e para baixo percorrem o menu.
+- A lista de servidores muda sozinha para o modo de foco.
+- Os botões de câmera, compartilhamento de tela e atividade dizem o que fazem.
+- O complemento fala os 30 idiomas do Discord e verifica atualizações no GitHub.

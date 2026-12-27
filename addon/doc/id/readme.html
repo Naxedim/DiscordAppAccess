@@ -21,7 +21,7 @@
 <h2>Aplikasi baru</h2>
 <ul><li>Akses keyboard bawaan Discord berfungsi: F6 berpindah antar areanya, Tab antar elemen. Add-on menambahkan mode penelusuran di atasnya, seperti pada aplikasi lama.</li><li>Di jendela Discord (pesan yang disematkan, kotak masuk), pesan di bawah kursor NVDA diarahkan mouse-nya, sehingga tombol yang hanya muncul di bawah mouse, seperti &quot;Lompat&quot;, dapat dijangkau. Discord harus berada di latar depan.</li><li>Mode penelusuran bekerja seperti di halaman web: tombol panah, tombol navigasi cepat (H untuk pesan, D untuk wilayah, B untuk tombol, K untuk tautan, E untuk kolom edit, I untuk item daftar), Enter untuk mengaktifkan.</li><li>Halaman mengikuti Discord dengan sendirinya: pesan baru, pergantian saluran.</li><li>Saat Anda berganti saluran, fokus pindah ke kolom pesan; di tempat Anda tidak dapat menulis, kursor pindah ke pesan terakhir.</li><li>Pesan lama dimuat saat Anda mencapai bagian atas saluran; daftar panjang (teman, anggota) dimuat saat Anda mencapai ujungnya.</li><li>Enter pada server atau pesan langsung akan membukanya; pada kategori saluran, melipat atau membukanya.</li><li>Kata yang salah eja memainkan suara kesalahan NVDA saat Anda mengetik.</li><li>Mikrofon dan suara adalah sakelar: tekan X untuk menjangkaunya.</li><li>Koma dan Shift+koma melompat ke akhir atau awal daftar atau pesan.</li><li>Jika Discord macet, NVDA memberitahukannya alih-alih ikut macet.</li></ul>
 <h2>Aplikasi lama</h2>
-<ul><li>Menu konteks dibaca seluruhnya; pada penggeser volume pengguna, kiri dan kanan mengubah volume, atas dan bawah berpindah di dalam menu.</li><li>Daftar server beralih ke mode fokus dengan sendirinya.</li><li>Saat Anda berganti saluran, fokus pindah ke kolom pesan, bukan ke daftar anggota.</li></ul>
+<ul><li>Menu konteks dibaca seluruhnya; pada penggeser volume pengguna, kiri dan kanan mengubah volume, atas dan bawah berpindah di dalam menu.</li><li>Daftar server beralih ke mode fokus dengan sendirinya.</li><li>Saat Anda berganti saluran, fokus pindah ke kolom pesan, bukan ke daftar anggota, dan mode penelusuran tetap aktif: tekan Enter untuk menulis.</li></ul>
 <h2>Pembaruan</h2>
 <p>Sekali sehari, add-on memeriksa GitHub untuk versi baru dan bertanya sebelum memasangnya. Jika “Tawarkan juga versi pra-rilis” dicentang, add-on juga menawarkan versi uji coba dan menyebutkannya dalam pertanyaannya. Versi pra-rilis kurang teruji dan mungkin memiliki lebih banyak bug daripada versi stabil. Tidak ada pemeriksaan jika dipasang dari Add-on Store: Store yang memperbaruinya.</p>
 <h2>Melaporkan masalah</h2>
@@ -29,5 +29,43 @@
 <p>Pertanyaan, ide, dan masukan dipersilakan di <a href="https://github.com/Naxedim/DiscordAppAccess/discussions">diskusi</a>.</p>
 <h2>Lisensi</h2>
 <p>GNU General Public License version 2. Pembuat: Naxedim.</p>
+<h2>Catatan rilis</h2>
+<p>Versi terbaru ada di urutan pertama. Perubahan pada pra-rilis 1.3.2 sampai 1.3.8 tercantum di bawah 1.4.0.</p>
+<h3>1.4.2 (pra-rilis)</h3>
+<h4>Baru</h4>
+<ul><li>Aplikasi baru: kolom pencarian (pencarian server, Ctrl+K, emoji) adalah kolom edit; tombol E menuju ke kolom tersebut.</li><li>Aplikasi lama: saat Anda berganti saluran, mode penelusuran tetap aktif di kolom pesan; tekan Enter untuk menulis.</li><li>Panduan ini memiliki catatan rilis.</li></ul>
+<h4>Diperbaiki</h4>
+<ul><li>Aplikasi lama: saat Anda berganti saluran, fokus tidak lagi pindah ke kolom pencarian server dan tidak lagi tertinggal di daftar anggota.</li></ul>
+<h3>1.4.1 (pra-rilis)</h3>
+<h4>Baru</h4>
+<ul><li>Aplikasi baru: pembacaan lebih cepat; pesan atau reaksi baru hanya menyegarkan bagian jendela tempat hal itu terjadi.</li><li>Aplikasi baru: NVDA+alt+p langsung mengucapkan ping; ditekan dua kali, juga rata-rata dan kehilangan paket.</li><li>Aplikasi baru: tombol D menjangkau setiap wilayah Discord, dan saluran yang terbuka diumumkan sebagai halaman saat ini.</li><li>Aplikasi baru: opsi menu yang membuka opsi lain diumumkan sebagai submenu.</li><li>Aplikasi lama: saat Anda berganti saluran, fokus pindah ke kolom pesan, bukan ke daftar anggota.</li><li>Kedua aplikasi: di tempat Anda tidak dapat menulis, kursor pindah ke pesan terakhir dan NVDA membacanya.</li><li>Kedua aplikasi: laporan tidak menyimpan apa pun dari teks, bahkan panjang kata sekalipun.</li></ul>
+<h4>Diperbaiki</h4>
+<ul><li>Aplikasi baru: saat Anda berganti saluran, fokus pindah ke kolom pesan dengan lebih andal.</li><li>Aplikasi baru: Ctrl+End di daftar pesan selalu menuju pesan terakhir, dan jauh lebih cepat.</li><li>Aplikasi baru: tidak ada lagi kata dalam pesan yang hilang atau terpotong.</li><li>Aplikasi baru: pesan di kotak masuk dibaca beserta waktunya, dan nama tidak lagi dibaca dua kali.</li><li>Aplikasi baru: saat elemen di bawah kursor menghilang, kursor tetap berada di dekat tempatnya.</li><li>Aplikasi baru: tombol Applications membuka menu elemen yang tepat meskipun berada di luar layar, lalu kembali ke tempat yang sama.</li><li>Aplikasi baru: aktivitas, tag server, dan kartu tautan dibaca seluruhnya.</li></ul>
+<h3>1.4.0</h3>
+<h4>Baru</h4>
+<ul><li>Kedua aplikasi: NVDA+alt+n beralih antara mode penelusuran add-on dan akses keyboard bawaan Discord.</li><li>Kedua aplikasi: kategori Discord App Access di pengaturan NVDA.</li><li>Kedua aplikasi: panduan ini, dalam 30 bahasa Discord.</li><li>Kedua aplikasi: laporan bersifat anonim.</li><li>Aplikasi baru: saat Anda berganti server atau saluran, fokus pindah ke kolom pesan.</li><li>Aplikasi baru: setelah menggulir ke atas, tombol setelah daftar pesan membawa kembali ke pesan terbaru; Ctrl+End melakukan hal yang sama.</li><li>Aplikasi baru: koma dan Shift+koma melompat ke akhir atau awal daftar atau pesan.</li><li>Aplikasi baru: Ctrl+6 membuka server ke-6 pada keyboard yang tombol ini menghasilkan &quot;-&quot;.</li><li>Aplikasi baru: Enter melipat atau membuka kategori saluran dan membuka tombol yang memiliki menu.</li><li>Aplikasi baru: Escape menutup kotak masuk, pengaturan, dan dialog lain; di kolom pesan, kembali ke mode penelusuran.</li><li>Aplikasi baru: tombol yang hanya muncul di bawah mouse, seperti &quot;Lompat&quot;, dapat dijangkau.</li><li>Aplikasi baru: NVDA+alt+p mengucapkan ping di saluran suara.</li><li>Aplikasi baru: jika Discord macet, NVDA memberitahukannya alih-alih ikut macet.</li></ul>
+<h4>Diperbaiki</h4>
+<ul><li>Aplikasi baru: mengetik di kolom pesan tidak lagi tersendat.</li><li>Aplikasi baru: pesan dengan beberapa baris dibaca seluruhnya, baris demi baris.</li><li>Aplikasi baru: pesan yang menyusul pesan lain dari orang yang sama menyebutkan waktunya.</li><li>Aplikasi baru: teks pesan yang diedit tidak lagi dibaca sebagai judul.</li><li>Aplikasi baru: pesan lama dan daftar panjang (teman, anggota) dimuat sepenuhnya saat Anda membacanya.</li><li>Aplikasi baru: pesan langsung belum dibaca di bagian atas daftar server ditampilkan satu per baris, dan masing-masing dapat dibuka.</li><li>Aplikasi baru: Enter tidak lagi dapat mengirim draf secara tidak sengaja.</li><li>Aplikasi baru: setelah mengirim pesan, kata terakhirnya tidak lagi menyambung dengan kata pertama pesan berikutnya.</li><li>Aplikasi baru: durasi panggilan tidak lagi menyela ucapan.</li><li>Aplikasi baru: di pengaturan, tombol radio yang dipilih diumumkan sebagai dicentang dan nilai hanya dibaca sekali.</li></ul>
+<h3>1.3.1</h3>
+<h4>Baru</h4>
+<ul><li>Kedua aplikasi: NVDA+alt+f mendaftar kesalahan ejaan di kolom pesan.</li><li>Aplikasi baru: kata yang salah eja memainkan suara saat Anda mengetik, dan tombol Applications menawarkan koreksi.</li><li>Aplikasi baru: pesan lama dimuat saat Anda mencapai bagian atas saluran.</li></ul>
+<h4>Diperbaiki</h4>
+<ul><li>Aplikasi baru: di kolom pesan, tombol Applications membuka menu kata pada posisi kursor.</li><li>Aplikasi baru: teks kolom pesan hanya dibaca sekali.</li></ul>
+<h3>1.3.0</h3>
+<h4>Baru</h4>
+<ul><li>Dukungan untuk aplikasi Discord baru (Phoenix): mode penelusuran seperti pada halaman web, dengan tombol navigasi cepat, judul, dan wilayah, pada halaman yang mengikuti Discord dengan sendirinya.</li><li>Aplikasi baru: Enter pada server atau pesan langsung akan membukanya.</li><li>Aplikasi baru: mikrofon dan suara adalah sakelar; Ctrl+Shift+M dan Ctrl+Shift+D menyebutkan apa yang berubah.</li><li>Aplikasi baru: tombol Applications membuka menu elemen yang sedang aktif.</li></ul>
+<h3>1.2.1</h3>
+<h4>Diperbaiki</h4>
+<ul><li>Pertanyaan pembaruan tidak lagi membuat NVDA macet, dan dibaca sebelum tombol-tombolnya.</li></ul>
+<h3>1.2.0</h3>
+<h4>Diperbaiki</h4>
+<ul><li>Add-on berfungsi bersama add-on Discord Message Hotkeys.</li></ul>
+<h3>1.1.0</h3>
+<h4>Baru</h4>
+<ul><li>Add-on memeriksa pembaruan sekali sehari; Anda dapat langsung memasang, atau minta ditanya lagi besok atau dalam 7 hari.</li></ul>
+<h3>1.0.0</h3>
+<p>Versi publik pertama, untuk aplikasi lama.</p>
+<h4>Baru</h4>
+<ul><li>Menu konteks dibaca seluruhnya; pada penggeser volume pengguna, atas dan bawah berpindah di dalam menu.</li><li>Daftar server beralih ke mode fokus dengan sendirinya.</li><li>Tombol kamera, berbagi layar, dan aktivitas menyebutkan fungsinya.</li><li>Add-on berbicara dalam 30 bahasa Discord dan memeriksa pembaruan di GitHub.</li></ul>
 </body>
 </html>

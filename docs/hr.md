@@ -54,7 +54,7 @@ U NVDA postavkama kategorija Discord App Access ima tri opcije:
 
 - Kontekstni izbornici čitaju se u cijelosti; na klizaču glasnoće korisnika, lijevo i desno mijenjaju glasnoću, gore i dolje kreću se kroz izbornik.
 - Popis poslužitelja sam prelazi u način fokusa.
-- Kad promijenite kanal, fokus ide u polje za poruku, a ne na popis članova.
+- Kad promijenite kanal, fokus ide u polje za poruku, a ne na popis članova, a način pregledavanja ostaje uključen: pritisnite Enter za pisanje.
 
 ## Ažuriranja
 
@@ -69,3 +69,123 @@ Pitanja, ideje i povratne informacije dobrodošli su u [raspravama](https://gith
 ## Licenca
 
 GNU General Public License version 2. Autor: Naxedim.
+
+## Bilješke o izdanjima
+
+Najnovija verzija je prva. Promjene probnih verzija od 1.3.2 do 1.3.8 navedene su pod 1.4.0.
+
+### 1.4.2 (probna verzija)
+
+#### Novo
+
+- Nova aplikacija: polja za pretraživanje (pretraživanje poslužitelja, Ctrl+K, emoji) sada su polja za uređivanje; tipka E vodi do njih.
+- Starija aplikacija: kad promijenite kanal, način pregledavanja ostaje uključen u polju za poruku; pritisnite Enter za pisanje.
+- Ovaj vodič sadrži bilješke o izdanjima.
+
+#### Ispravljeno
+
+- Starija aplikacija: kad promijenite kanal, fokus više ne ide u polje za pretraživanje poslužitelja i ne ostaje na popisu članova.
+
+### 1.4.1 (probna verzija)
+
+#### Novo
+
+- Nova aplikacija: brže čitanje; nova poruka ili reakcija osvježava samo dio prozora u kojem se pojavila.
+- Nova aplikacija: NVDA+alt+p odmah izgovara ping; dvaput pritisnuto, i prosjek i gubitak paketa.
+- Nova aplikacija: tipka D dolazi do svake regije Discorda, a otvoreni kanal najavljuje se kao trenutna stranica.
+- Nova aplikacija: opcija izbornika koja otvara druge opcije najavljuje se kao podizbornik.
+- Starija aplikacija: kad promijenite kanal, fokus ide u polje za poruku umjesto na popis članova.
+- Obje aplikacije: gdje ne možete pisati, kursor ide na posljednju poruku i NVDA je pročita.
+- Obje aplikacije: izvješća ne čuvaju ništa od tekstova, čak ni duljinu riječi.
+
+#### Ispravljeno
+
+- Nova aplikacija: kad promijenite kanal, fokus pouzdanije ide u polje za poruku.
+- Nova aplikacija: Ctrl+End u popisu poruka uvijek ide na posljednju poruku, i to mnogo brže.
+- Nova aplikacija: nijedna riječ poruke više se ne gubi niti odsijeca.
+- Nova aplikacija: poruke u pristigloj pošti čitaju se s vremenom, a ime se više ne čita dvaput.
+- Nova aplikacija: kad element pod kursorom nestane, kursor ostaje blizu njegova mjesta.
+- Nova aplikacija: tipka Applications otvara izbornik pravog elementa čak i kad je izvan zaslona, a zatim se vraća na isto mjesto.
+- Nova aplikacija: aktivnosti, oznake poslužitelja i kartice poveznica čitaju se u cijelosti.
+
+### 1.4.0
+
+#### Novo
+
+- Obje aplikacije: NVDA+alt+n prebacuje između načina pregledavanja dodatka i Discordovog vlastitog pristupa tipkovnicom.
+- Obje aplikacije: kategorija Discord App Access u NVDA postavkama.
+- Obje aplikacije: ovaj vodič, na 30 jezika Discorda.
+- Obje aplikacije: izvješća su anonimna.
+- Nova aplikacija: kad promijenite poslužitelj ili kanal, fokus ide u polje za poruku.
+- Nova aplikacija: nakon pomicanja prema gore, gumb iza popisa poruka vraća na nedavne poruke; Ctrl+End radi isto.
+- Nova aplikacija: zarez i Shift+zarez skaču na kraj ili početak popisa ili poruke.
+- Nova aplikacija: Ctrl+6 otvara 6. poslužitelj na tipkovnicama na kojima ta tipka daje "-".
+- Nova aplikacija: Enter sažima ili proširuje kategoriju kanala i otvara gumbe koji imaju izbornik.
+- Nova aplikacija: Escape zatvara pristiglu poštu, postavke i druge dijaloge; u polju za poruku vraća u način pregledavanja.
+- Nova aplikacija: mogu se dosegnuti gumbi koji se pojavljuju samo pod mišem, poput „Idi“.
+- Nova aplikacija: NVDA+alt+p izgovara ping u glasovnom kanalu.
+- Nova aplikacija: ako se Discord zamrzne, NVDA to kaže umjesto da se zamrzne s njim.
+
+#### Ispravljeno
+
+- Nova aplikacija: tipkanje u polju za poruku više ne kasni.
+- Nova aplikacija: poruke od više redaka čitaju se u cijelosti, redak po redak.
+- Nova aplikacija: poruka koja slijedi drugu poruku iste osobe kaže svoje vrijeme.
+- Nova aplikacija: tekst uređene poruke više se ne čita kao naslov.
+- Nova aplikacija: starije poruke i dugi popisi (prijatelji, članovi) potpuno se učitavaju dok ih čitate.
+- Nova aplikacija: nepročitane izravne poruke na vrhu popisa poslužitelja nalaze se svaka u svom retku i svaka se može otvoriti.
+- Nova aplikacija: Enter više ne može greškom poslati skicu.
+- Nova aplikacija: nakon slanja poruke njezina se zadnja riječ više ne spaja s prvom riječi sljedeće.
+- Nova aplikacija: trajanje poziva više ne prekida govor.
+- Nova aplikacija: u postavkama se odabrani izborni gumb najavljuje kao potvrđen, a vrijednosti se čitaju jednom.
+
+### 1.3.1
+
+#### Novo
+
+- Obje aplikacije: NVDA+alt+f daje popis pravopisnih pogrešaka u polju za poruku.
+- Nova aplikacija: pogrešno napisane riječi sviraju zvuk dok tipkate, a tipka Applications nudi ispravke.
+- Nova aplikacija: starije poruke učitavaju se kad dođete na vrh kanala.
+
+#### Ispravljeno
+
+- Nova aplikacija: u polju za poruku tipka Applications otvara izbornik riječi kod kursora.
+- Nova aplikacija: tekst polja za poruku čita se samo jednom.
+
+### 1.3.0
+
+#### Novo
+
+- Podrška za novu Discord aplikaciju (Phoenix): način pregledavanja kao na web-stranici, s tipkama za brzu navigaciju, naslovima i regijama, na stranici koja sama prati Discord.
+- Nova aplikacija: Enter na poslužitelju ili izravnoj poruci otvara ga.
+- Nova aplikacija: mikrofon i zvuk su prekidači; Ctrl+Shift+M i Ctrl+Shift+D kažu što se promijenilo.
+- Nova aplikacija: tipka Applications otvara izbornik elementa na kojem se nalazite.
+
+### 1.2.1
+
+#### Ispravljeno
+
+- Pitanje o ažuriranju više ne zamrzava NVDA i čita se prije svojih gumba.
+
+### 1.2.0
+
+#### Ispravljeno
+
+- Dodatak radi zajedno s dodatkom Discord Message Hotkeys.
+
+### 1.1.0
+
+#### Novo
+
+- Dodatak jednom dnevno provjerava ažuriranja; možete odmah instalirati ili tražiti da vas ponovno pita sutra ili za 7 dana.
+
+### 1.0.0
+
+Prva javna verzija, za stariju aplikaciju.
+
+#### Novo
+
+- Kontekstni izbornici čitaju se u cijelosti; na klizaču glasnoće korisnika, gore i dolje kreću se kroz izbornik.
+- Popis poslužitelja sam prelazi u način fokusa.
+- Gumbi za kameru, dijeljenje zaslona i aktivnosti kažu što rade.
+- Dodatak govori 30 jezika Discorda i provjerava ažuriranja na GitHubu.

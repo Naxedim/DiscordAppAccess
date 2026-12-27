@@ -54,7 +54,7 @@ NVDA ayarlarında Discord App Access kategorisinin üç seçeneği vardır:
 
 - Bağlam menüleri tamamen okunur; kullanıcı ses düzeyi kaydırıcısında sol ve sağ ses düzeyini değiştirir, yukarı ve aşağı menüde gezdirir.
 - Sunucu listesi kendiliğinden odak kipine geçer.
-- Kanal değiştirdiğinizde odak üye listesine değil, mesaj alanına gider.
+- Kanal değiştirdiğinizde odak üye listesine değil, mesaj alanına gider ve göz atma kipi açık kalır: yazmak için Enter tuşuna basın.
 
 ## Güncellemeler
 
@@ -69,3 +69,123 @@ Sorular, fikirler ve geri bildirimler [tartışmalarda](https://github.com/Naxed
 ## Lisans
 
 GNU General Public License version 2. Yazar: Naxedim.
+
+## Sürüm notları
+
+En yeni sürüm en üsttedir. 1.3.2 ile 1.3.8 arasındaki ön sürümlerin değişiklikleri 1.4.0 altındadır.
+
+### 1.4.2 (ön sürüm)
+
+#### Yenilikler
+
+- Yeni uygulama: arama alanları (sunucu araması, Ctrl+K, emoji) düzenleme alanıdır; E tuşu bunlara gider.
+- Eski uygulama: kanal değiştirdiğinizde mesaj alanında göz atma kipi açık kalır; yazmak için Enter tuşuna basın.
+- Bu kılavuzda sürüm notları var.
+
+#### Düzeltmeler
+
+- Eski uygulama: kanal değiştirdiğinizde odak artık sunucu arama alanına gitmiyor ve üye listesinde kalmıyor.
+
+### 1.4.1 (ön sürüm)
+
+#### Yenilikler
+
+- Yeni uygulama: daha hızlı okuma; yeni bir mesaj veya tepki, pencerenin yalnızca gerçekleştiği bölümünü yeniler.
+- Yeni uygulama: NVDA+alt+p ping değerini hemen söyler; iki kez basılırsa ortalamayı ve paket kaybını da söyler.
+- Yeni uygulama: D tuşu Discord'un her bölgesine ulaşır ve açık kanal geçerli sayfa olarak duyurulur.
+- Yeni uygulama: başka seçenekler açan bir menü seçeneği alt menü olarak duyurulur.
+- Eski uygulama: kanal değiştirdiğinizde odak üye listesi yerine mesaj alanına gider.
+- Her iki uygulama: yazamadığınız yerde imleç son mesaja gider ve NVDA onu okur.
+- Her iki uygulama: raporlar metinlerden hiçbir şey saklamaz, kelimelerin uzunluğunu bile.
+
+#### Düzeltmeler
+
+- Yeni uygulama: kanal değiştirdiğinizde odak mesaj alanına daha güvenilir biçimde gider.
+- Yeni uygulama: mesaj listesinde Ctrl+End her zaman son mesaja gider, üstelik çok daha hızlı.
+- Yeni uygulama: bir mesajın hiçbir kelimesi artık kaybolmuyor veya kesilmiyor.
+- Yeni uygulama: gelen kutusundaki mesajlar saatleriyle birlikte okunur ve ad artık iki kez okunmaz.
+- Yeni uygulama: imlecin altındaki öğe kaybolduğunda imleç yerinin yakınında kalır.
+- Yeni uygulama: Applications tuşu, öğe ekran dışında olsa bile doğru öğenin menüsünü açar, ardından aynı yere döner.
+- Yeni uygulama: etkinlikler, sunucu etiketleri ve bağlantı kartları tamamen okunur.
+
+### 1.4.0
+
+#### Yenilikler
+
+- Her iki uygulama: NVDA+alt+n, eklentinin göz atma kipi ile Discord'un kendi klavye erişimi arasında geçiş yapar.
+- Her iki uygulama: NVDA ayarlarında Discord App Access kategorisi.
+- Her iki uygulama: Discord'un 30 dilinde bu kılavuz.
+- Her iki uygulama: raporlar anonimdir.
+- Yeni uygulama: sunucu veya kanal değiştirdiğinizde odak mesaj alanına gider.
+- Yeni uygulama: yukarı kaydırdıktan sonra mesaj listesinin ardındaki bir düğme son mesajlara döndürür; Ctrl+End de aynısını yapar.
+- Yeni uygulama: virgül ve Shift+virgül, bir listenin veya iletinin sonuna ya da başına atlar.
+- Yeni uygulama: bu tuşun "-" verdiği klavyelerde Ctrl+6, 6. sunucuyu açar.
+- Yeni uygulama: Enter bir kanal kategorisini daraltır veya genişletir ve menüsü olan düğmeleri açar.
+- Yeni uygulama: Escape gelen kutusunu, ayarları ve diğer iletişim kutularını kapatır; mesaj alanında göz atma kipine döner.
+- Yeni uygulama: yalnızca fare üzerindeyken görünen düğmelere, örneğin “Git” düğmesine, ulaşılabilir.
+- Yeni uygulama: NVDA+alt+p bir ses kanalında ping değerini söyler.
+- Yeni uygulama: Discord donarsa NVDA onunla birlikte donmak yerine bunu söyler.
+
+#### Düzeltmeler
+
+- Yeni uygulama: mesaj alanında yazarken artık gecikme olmuyor.
+- Yeni uygulama: birden çok satırlı mesajlar satır satır, tamamen okunur.
+- Yeni uygulama: aynı kişinin bir mesajını izleyen mesaj kendi saatini söyler.
+- Yeni uygulama: düzenlenen bir mesajın metni artık başlık olarak okunmuyor.
+- Yeni uygulama: eski mesajlar ve uzun listeler (arkadaşlar, üyeler) siz okudukça eksiksiz yüklenir.
+- Yeni uygulama: sunucu listesinin en üstündeki okunmamış doğrudan mesajlar her satırda bir tanedir ve her biri açılabilir.
+- Yeni uygulama: Enter artık yanlışlıkla bir taslak gönderemez.
+- Yeni uygulama: bir mesaj gönderdikten sonra son kelimesi artık sonraki mesajın ilk kelimesine yapışmıyor.
+- Yeni uygulama: arama süresi artık konuşmayı kesmiyor.
+- Yeni uygulama: ayarlarda, seçili radyo düğmesi işaretli olarak duyurulur ve değerler bir kez okunur.
+
+### 1.3.1
+
+#### Yenilikler
+
+- Her iki uygulama: NVDA+alt+f mesaj alanındaki yazım hatalarını listeler.
+- Yeni uygulama: yanlış yazılmış kelimeler siz yazarken bir ses çalar ve Applications tuşu düzeltmeler sunar.
+- Yeni uygulama: bir kanalın en üstüne ulaştığınızda eski mesajlar yüklenir.
+
+#### Düzeltmeler
+
+- Yeni uygulama: mesaj alanında Applications tuşu, imlecin bulunduğu kelimenin menüsünü açar.
+- Yeni uygulama: mesaj alanının metni yalnızca bir kez okunur.
+
+### 1.3.0
+
+#### Yenilikler
+
+- Yeni Discord uygulaması (Phoenix) desteği: Discord'u kendiliğinden izleyen bir sayfada, hızlı gezinme tuşları, başlıklar ve bölgelerle, bir web sayfasındaki gibi göz atma kipi.
+- Yeni uygulama: bir sunucu veya doğrudan mesaj üzerinde Enter onu açar.
+- Yeni uygulama: mikrofon ve ses birer anahtardır; Ctrl+Shift+M ve Ctrl+Shift+D neyin değiştiğini söyler.
+- Yeni uygulama: Applications tuşu, üzerinde bulunduğunuz öğenin menüsünü açar.
+
+### 1.2.1
+
+#### Düzeltmeler
+
+- Güncelleme sorusu artık NVDA'yı dondurmuyor ve düğmelerinden önce okunuyor.
+
+### 1.2.0
+
+#### Düzeltmeler
+
+- Eklenti, Discord Message Hotkeys eklentisiyle birlikte çalışır.
+
+### 1.1.0
+
+#### Yenilikler
+
+- Eklenti günde bir kez güncellemeleri denetler; hemen yükleyebilir veya yarın ya da 7 gün sonra yeniden sorulmasını seçebilirsiniz.
+
+### 1.0.0
+
+Eski uygulama için ilk genel sürüm.
+
+#### Yenilikler
+
+- Bağlam menüleri tamamen okunur; kullanıcı ses düzeyi kaydırıcısında yukarı ve aşağı menüde gezdirir.
+- Sunucu listesi kendiliğinden odak kipine geçer.
+- Kamera, ekran paylaşımı ve etkinlik düğmeleri ne yaptıklarını söyler.
+- Eklenti Discord'un 30 dilini konuşur ve güncellemeleri GitHub'da denetler.

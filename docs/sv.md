@@ -54,7 +54,7 @@ I NVDA:s inställningar har kategorin Discord App Access tre alternativ:
 
 - Snabbmenyer läses upp i sin helhet; på reglaget för användarvolym ändrar vänster och höger volymen, upp och ner flyttar genom menyn.
 - Serverlistan växlar automatiskt till fokusläge.
-- När du byter kanal går fokus till meddelandefältet, inte till medlemslistan.
+- När du byter kanal går fokus till meddelandefältet, inte till medlemslistan, och läsläget förblir på: tryck på Enter för att skriva.
 
 ## Uppdateringar
 
@@ -69,3 +69,123 @@ Frågor, idéer och synpunkter är välkomna i [diskussionerna](https://github.c
 ## Licens
 
 GNU General Public License version 2. Upphovsman: Naxedim.
+
+## Versionsinformation
+
+Den senaste versionen kommer först. Ändringarna i förhandsversionerna 1.3.2 till 1.3.8 finns under 1.4.0.
+
+### 1.4.2 (förhandsversion)
+
+#### Nytt
+
+- Nya appen: sökfälten (serversökning, Ctrl+K, emoji) är redigeringsfält; tangenten E går till dem.
+- Äldre appen: när du byter kanal förblir läsläget på i meddelandefältet; tryck på Enter för att skriva.
+- Den här guiden har versionsinformation.
+
+#### Rättat
+
+- Äldre appen: när du byter kanal går fokus inte längre till serverns sökfält och stannar inte längre i medlemslistan.
+
+### 1.4.1 (förhandsversion)
+
+#### Nytt
+
+- Nya appen: snabbare läsning; ett nytt meddelande eller en reaktion uppdaterar bara den del av fönstret där det händer.
+- Nya appen: NVDA+alt+p säger pingen direkt; vid två tryck även genomsnittet och paketförlusten.
+- Nya appen: tangenten D når alla regioner i Discord, och den öppna kanalen annonseras som aktuell sida.
+- Nya appen: ett menyalternativ som öppnar andra alternativ annonseras som undermeny.
+- Äldre appen: när du byter kanal går fokus till meddelandefältet i stället för till medlemslistan.
+- Båda apparna: där du inte kan skriva går markören till det senaste meddelandet och NVDA läser upp det.
+- Båda apparna: rapporterna behåller ingenting av texterna, inte ens ordens längd.
+
+#### Rättat
+
+- Nya appen: när du byter kanal går fokus mer tillförlitligt till meddelandefältet.
+- Nya appen: Ctrl+End i meddelandelistan går alltid till det senaste meddelandet, och mycket snabbare.
+- Nya appen: inga ord i ett meddelande försvinner eller klipps av längre.
+- Nya appen: meddelanden i inkorgen läses med sin tid, och namnet läses inte längre två gånger.
+- Nya appen: när elementet under markören försvinner stannar markören nära sin plats.
+- Nya appen: tangenten Applications öppnar rätt elements meny även när elementet är utanför skärmen, och går sedan tillbaka till samma plats.
+- Nya appen: aktiviteter, servertaggar och länkkort läses i sin helhet.
+
+### 1.4.0
+
+#### Nytt
+
+- Båda apparna: NVDA+alt+n växlar mellan tilläggets läsläge och Discords egen tangentbordsåtkomst.
+- Båda apparna: kategorin Discord App Access i NVDA:s inställningar.
+- Båda apparna: den här guiden, på Discords 30 språk.
+- Båda apparna: rapporterna är anonyma.
+- Nya appen: när du byter server eller kanal går fokus till meddelandefältet.
+- Nya appen: efter att du rullat uppåt går en knapp efter meddelandelistan tillbaka till de senaste meddelandena; Ctrl+End gör detsamma.
+- Nya appen: komma och Skift+komma hoppar till slutet eller början av en lista eller ett meddelande.
+- Nya appen: Ctrl+6 öppnar den sjätte servern på tangentbord där den här tangenten ger "-".
+- Nya appen: Enter fäller ihop eller ut en kanalkategori och öppnar knappar som har en meny.
+- Nya appen: Escape stänger inkorgen, inställningarna och andra dialogrutor; i meddelandefältet går den tillbaka till läsläge.
+- Nya appen: knappar som bara visas under musen, som ”Hoppa”, kan nås.
+- Nya appen: NVDA+alt+p säger pingen i en röstkanal.
+- Nya appen: om Discord hänger sig säger NVDA det i stället för att hänga sig med.
+
+#### Rättat
+
+- Nya appen: det blir ingen fördröjning längre när du skriver i meddelandefältet.
+- Nya appen: meddelanden med flera rader läses i sin helhet, rad för rad.
+- Nya appen: ett meddelande som följer på ett annat från samma person säger sin tid.
+- Nya appen: texten i ett redigerat meddelande läses inte längre som en rubrik.
+- Nya appen: äldre meddelanden och långa listor (vänner, medlemmar) läses in helt medan du läser dem.
+- Nya appen: olästa direktmeddelanden överst i serverlistan står ett per rad, och vart och ett kan öppnas.
+- Nya appen: Enter kan inte längre skicka ett utkast av misstag.
+- Nya appen: när du har skickat ett meddelande slås dess sista ord inte längre ihop med nästa meddelandes första ord.
+- Nya appen: samtalets längd avbryter inte längre talet.
+- Nya appen: i inställningarna annonseras den valda alternativknappen som markerad och värdena läses en gång.
+
+### 1.3.1
+
+#### Nytt
+
+- Båda apparna: NVDA+alt+f listar stavfelen i meddelandefältet.
+- Nya appen: felstavade ord spelar upp ett ljud medan du skriver, och tangenten Applications föreslår rättelser.
+- Nya appen: äldre meddelanden läses in när du når toppen av en kanal.
+
+#### Rättat
+
+- Nya appen: i meddelandefältet öppnar tangenten Applications menyn för ordet vid markören.
+- Nya appen: texten i meddelandefältet läses bara en gång.
+
+### 1.3.0
+
+#### Nytt
+
+- Stöd för den nya Discord-appen (Phoenix): läsläge som på en webbsida, med snabbnavigeringstangenter, rubriker och regioner, på en sida som följer Discord automatiskt.
+- Nya appen: Enter på en server eller ett direktmeddelande öppnar det.
+- Nya appen: mikrofon och ljud är omkopplare; Ctrl+Skift+M och Ctrl+Skift+D säger vad som ändrades.
+- Nya appen: tangenten Applications öppnar menyn för elementet du står på.
+
+### 1.2.1
+
+#### Rättat
+
+- Uppdateringsfrågan får inte längre NVDA att hänga sig, och den läses före sina knappar.
+
+### 1.2.0
+
+#### Rättat
+
+- Tillägget fungerar tillsammans med tillägget Discord Message Hotkeys.
+
+### 1.1.0
+
+#### Nytt
+
+- Tillägget letar efter uppdateringar en gång om dagen; du kan installera direkt eller bli tillfrågad igen i morgon eller om 7 dagar.
+
+### 1.0.0
+
+Första offentliga versionen, för den äldre appen.
+
+#### Nytt
+
+- Snabbmenyer läses upp i sin helhet; på reglaget för användarvolym flyttar upp och ner genom menyn.
+- Serverlistan växlar automatiskt till fokusläge.
+- Knapparna för kamera, skärmdelning och aktiviteter säger vad de gör.
+- Tillägget talar Discords 30 språk och letar efter uppdateringar på GitHub.

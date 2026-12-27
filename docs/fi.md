@@ -54,7 +54,7 @@ NVDA:n asetuksissa Discord App Access -luokassa on kolme vaihtoehtoa:
 
 - Kontekstivalikot luetaan kokonaan; käyttäjän äänenvoimakkuuden liukusäätimellä vasen ja oikea muuttavat äänenvoimakkuutta, ylös ja alas liikkuvat valikossa.
 - Palvelinluettelo siirtyy itse kohdistustilaan.
-- Kun vaihdat kanavaa, kohdistus siirtyy viestikenttään eikä jäsenluetteloon.
+- Kun vaihdat kanavaa, kohdistus siirtyy viestikenttään eikä jäsenluetteloon, ja selaustila pysyy päällä: kirjoita painamalla Enter.
 
 ## Päivitykset
 
@@ -69,3 +69,123 @@ Kysymykset, ideat ja palaute ovat tervetulleita [keskusteluihin](https://github.
 ## Lisenssi
 
 GNU General Public License version 2. Tekijä: Naxedim.
+
+## Julkaisutiedot
+
+Uusin versio on ensimmäisenä. Esiversioiden 1.3.2–1.3.8 muutokset ovat kohdassa 1.4.0.
+
+### 1.4.2 (esiversio)
+
+#### Uutta
+
+- Uusi sovellus: hakukentät (palvelinhaku, Ctrl+K, emojit) ovat muokkauskenttiä; E-näppäin siirtyy niihin.
+- Vanhempi sovellus: kun vaihdat kanavaa, selaustila pysyy päällä viestikentässä; kirjoita painamalla Enter.
+- Tässä oppaassa on julkaisutiedot.
+
+#### Korjattu
+
+- Vanhempi sovellus: kun vaihdat kanavaa, kohdistus ei enää siirry palvelimen hakukenttään eikä jää jäsenluetteloon.
+
+### 1.4.1 (esiversio)
+
+#### Uutta
+
+- Uusi sovellus: nopeampi lukeminen; uusi viesti tai reaktio päivittää vain sen ikkunan osan, jossa se tapahtuu.
+- Uusi sovellus: NVDA+alt+p kertoo pingin heti; kahdesti painettuna myös keskiarvon ja pakettihävikin.
+- Uusi sovellus: D-näppäin tavoittaa kaikki Discordin alueet, ja avoin kanava ilmoitetaan nykyisenä sivuna.
+- Uusi sovellus: valikon vaihtoehto, joka avaa muita vaihtoehtoja, ilmoitetaan alivalikkona.
+- Vanhempi sovellus: kun vaihdat kanavaa, kohdistus siirtyy viestikenttään eikä jäsenluetteloon.
+- Molemmat sovellukset: jos kanavalle ei voi kirjoittaa, kohdistin siirtyy viimeisimpään viestiin ja NVDA lukee sen.
+- Molemmat sovellukset: raportit eivät säilytä teksteistä mitään, eivät edes sanojen pituutta.
+
+#### Korjattu
+
+- Uusi sovellus: kun vaihdat kanavaa, kohdistus siirtyy viestikenttään luotettavammin.
+- Uusi sovellus: Ctrl+End viestiluettelossa siirtyy aina viimeisimpään viestiin, ja paljon nopeammin.
+- Uusi sovellus: viestistä ei enää katoa tai katkea yhtään sanaa.
+- Uusi sovellus: saapuneiden viestit luetaan kellonaikoineen, eikä nimeä enää lueta kahdesti.
+- Uusi sovellus: kun kohdistimen alla oleva elementti katoaa, kohdistin pysyy lähellä sen paikkaa.
+- Uusi sovellus: Sovellus-näppäin avaa oikean kohteen valikon, vaikka kohde olisi näytön ulkopuolella, ja palaa sitten samaan paikkaan.
+- Uusi sovellus: aktiviteetit, palvelintunnisteet ja linkkikortit luetaan kokonaan.
+
+### 1.4.0
+
+#### Uutta
+
+- Molemmat sovellukset: NVDA+alt+n vaihtaa lisäosan selaustilan ja Discordin oman näppäimistökäytön välillä.
+- Molemmat sovellukset: Discord App Access -luokka NVDA:n asetuksissa.
+- Molemmat sovellukset: tämä opas Discordin 30 kielellä.
+- Molemmat sovellukset: raportit ovat anonyymejä.
+- Uusi sovellus: kun vaihdat palvelinta tai kanavaa, kohdistus siirtyy viestikenttään.
+- Uusi sovellus: kun olet vierittänyt ylöspäin, viestiluettelon jälkeinen painike palauttaa uusimpiin viesteihin; Ctrl+End tekee saman.
+- Uusi sovellus: pilkku ja Shift+pilkku hyppäävät luettelon tai viestin loppuun tai alkuun.
+- Uusi sovellus: Ctrl+6 avaa 6. palvelimen näppäimistöillä, joilla tämä näppäin antaa "-".
+- Uusi sovellus: Enter sulkee tai avaa kanavaluokan ja avaa painikkeet, joissa on valikko.
+- Uusi sovellus: Escape sulkee saapuneet, asetukset ja muut valintaikkunat; viestikentässä se palaa selaustilaan.
+- Uusi sovellus: painikkeet, jotka näkyvät vain hiiren alla, kuten ”Siirry”, ovat tavoitettavissa.
+- Uusi sovellus: NVDA+alt+p kertoo pingin äänikanavalla.
+- Uusi sovellus: jos Discord jäätyy, NVDA kertoo siitä sen sijaan, että jäätyisi mukana.
+
+#### Korjattu
+
+- Uusi sovellus: kirjoittaminen viestikentässä ei enää viivästy.
+- Uusi sovellus: monirivisiset viestit luetaan kokonaan, rivi riviltä.
+- Uusi sovellus: saman henkilön toista viestiä seuraava viesti kertoo kellonaikansa.
+- Uusi sovellus: muokatun viestin tekstiä ei enää lueta otsikkona.
+- Uusi sovellus: vanhemmat viestit ja pitkät luettelot (kaverit, jäsenet) latautuvat kokonaan, kun luet niitä.
+- Uusi sovellus: lukemattomat yksityisviestit palvelinluettelon alussa ovat kukin omalla rivillään, ja jokaisen voi avata.
+- Uusi sovellus: Enter ei voi enää lähettää luonnosta vahingossa.
+- Uusi sovellus: viestin lähettämisen jälkeen sen viimeinen sana ei enää yhdisty seuraavan ensimmäiseen sanaan.
+- Uusi sovellus: puhelun kesto ei enää keskeytä puhetta.
+- Uusi sovellus: asetuksissa valittu valintanappi ilmoitetaan valittuna ja arvot luetaan vain kerran.
+
+### 1.3.1
+
+#### Uutta
+
+- Molemmat sovellukset: NVDA+alt+f luettelee viestikentän oikeinkirjoitusvirheet.
+- Uusi sovellus: väärin kirjoitetut sanat toistavat äänen kirjoittaessasi, ja Sovellus-näppäin tarjoaa korjauksia.
+- Uusi sovellus: vanhemmat viestit latautuvat, kun saavut kanavan alkuun.
+
+#### Korjattu
+
+- Uusi sovellus: viestikentässä Sovellus-näppäin avaa kohdistimen kohdalla olevan sanan valikon.
+- Uusi sovellus: viestikentän teksti luetaan vain kerran.
+
+### 1.3.0
+
+#### Uutta
+
+- Tuki uudelle Discord-sovellukselle (Phoenix): selaustila kuten verkkosivulla, pikanavigointinäppäimineen, otsikoineen ja alueineen, sivulla, joka seuraa Discordia itse.
+- Uusi sovellus: Enter palvelimella tai yksityisviestillä avaa sen.
+- Uusi sovellus: mikrofoni ja ääni ovat kytkimiä; Ctrl+Vaihto+M ja Ctrl+Vaihto+D kertovat, mikä muuttui.
+- Uusi sovellus: Sovellus-näppäin avaa sen kohteen valikon, jonka kohdalla olet.
+
+### 1.2.1
+
+#### Korjattu
+
+- Päivityskysymys ei enää jäädytä NVDA:ta, ja se luetaan ennen painikkeitaan.
+
+### 1.2.0
+
+#### Korjattu
+
+- Lisäosa toimii yhdessä Discord Message Hotkeys -lisäosan kanssa.
+
+### 1.1.0
+
+#### Uutta
+
+- Lisäosa tarkistaa päivitykset kerran päivässä; voit asentaa heti tai pyytää kysymään uudelleen huomenna tai 7 päivän kuluttua.
+
+### 1.0.0
+
+Ensimmäinen julkinen versio, vanhemmalle sovellukselle.
+
+#### Uutta
+
+- Kontekstivalikot luetaan kokonaan; käyttäjän äänenvoimakkuuden liukusäätimellä ylös ja alas liikkuvat valikossa.
+- Palvelinluettelo siirtyy itse kohdistustilaan.
+- Kameran, näytön jakamisen ja aktiviteettien painikkeet kertovat, mitä ne tekevät.
+- Lisäosa puhuu Discordin 30 kieltä ja tarkistaa päivitykset GitHubista.

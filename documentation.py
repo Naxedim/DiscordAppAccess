@@ -8,7 +8,7 @@ Usage :
   python documentation.py              écrit les pages HTML de toutes les langues
   python documentation.py --verifier   vérifie chaque guide contre l'anglais (structure, touches, liens)
 
-Les guides sont en Markdown simple : titres #, ##, ###, paragraphes, listes - et 1., tableaux, **gras**,
+Les guides sont en Markdown simple : titres # à ####, paragraphes, listes - et 1., tableaux, **gras**,
 `code` et [liens](adresse). Rien d'autre n'est reconnu : le guide reste lisible tel quel.
 """
 
@@ -38,7 +38,7 @@ def lire(langue):
 
 
 def blocs(texte):
-	"""Le guide en blocs : (genre, contenu). genre : h1, h2, h3, p, ul, ol (liste de points), table (lignes)."""
+	"""Le guide en blocs : (genre, contenu). genre : h1 à h4, p, ul, ol (liste de points), table (lignes)."""
 	sortie, paragraphe, liste, genreListe, tableau = [], [], [], None, []
 
 	def fermer():
@@ -53,7 +53,7 @@ def blocs(texte):
 
 	for ligne in texte.splitlines():
 		brute = ligne.strip()
-		titre = re.match(r"(#{1,3}) (.*)", brute)
+		titre = re.match(r"(#{1,4}) (.*)", brute)
 		point = re.match(r"(-|\d+\.) (.*)", brute)
 		if not brute:
 			fermer()
@@ -106,7 +106,7 @@ def versHTML(langue, texte):
 		if genre == "h1":
 			titre = valeur
 			contenu.append("<h1>%s</h1>" % enLigne(valeur))
-		elif genre in ("h2", "h3"):
+		elif genre in ("h2", "h3", "h4"):
 			contenu.append("<%s>%s</%s>" % (genre, enLigne(valeur), genre))
 		elif genre == "p":
 			contenu.append("<p>%s</p>" % enLigne(valeur))
@@ -139,9 +139,21 @@ def liens(texte):
 	return re.findall(r"\]\(([^)]+)\)", texte)
 
 
+def versions(texte):
+	"""Les versions des notes de version, dans l'ordre du guide."""
+	return [titre.group() for genre, valeur in blocs(texte) if genre == "h3" for titre in [re.match(r"\d+\.\d+\.\d+", valeur)] if titre]
+
+
+def versionDuManifeste():
+	with open(os.path.join(ICI, "addon", "manifest.ini"), encoding="utf-8") as f:
+		return re.search(r"^version\s*=\s*(\S+)", f.read(), re.M).group(1)
+
+
 def verifier():
 	erreurs = []
 	modele = lire("en")
+	if versions(modele)[:1] != [versionDuManifeste()]:
+		erreurs.append("en : pas de notes pour la version %s en tête des notes de version" % versionDuManifeste())
 	attendues = set(__import__("traductions").DESCRIPTIONS)
 	presentes = set(langues())
 	if presentes != attendues:
@@ -150,6 +162,8 @@ def verifier():
 		texte = lire(langue)
 		if forme(texte) != forme(modele):
 			erreurs.append("%s : la structure n'est pas celle de l'anglais (titres, paragraphes, points, lignes)" % langue)
+		if versions(texte) != versions(modele):
+			erreurs.append("%s : les versions des notes ne sont pas celles de l'anglais" % langue)
 		if liens(texte) != liens(modele):
 			erreurs.append("%s : les liens ne sont pas ceux de l'anglais" % langue)
 		for repere in REPERES:

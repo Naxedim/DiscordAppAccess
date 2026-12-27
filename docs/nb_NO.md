@@ -54,7 +54,7 @@ I NVDA-innstillingene har kategorien Discord App Access tre alternativer:
 
 - Kontekstmenyer leses i sin helhet; på glidebryteren for brukervolum endrer venstre og høyre volumet, opp og ned flytter gjennom menyen.
 - Serverlisten bytter til fokusmodus av seg selv.
-- Når du bytter kanal, går fokus til meldingsfeltet, ikke til medlemslisten.
+- Når du bytter kanal, går fokus til meldingsfeltet, ikke til medlemslisten, og bla-modus forblir på: trykk Enter for å skrive.
 
 ## Oppdateringer
 
@@ -69,3 +69,123 @@ Spørsmål, ideer og tilbakemeldinger er velkomne i [diskusjonene](https://githu
 ## Lisens
 
 GNU General Public License version 2. Forfatter: Naxedim.
+
+## Versjonsmerknader
+
+Den nyeste versjonen står først. Endringene i forhåndsversjonene 1.3.2 til 1.3.8 står under 1.4.0.
+
+### 1.4.2 (forhåndsversjon)
+
+#### Nytt
+
+- Nytt program: søkefeltene (serversøk, Ctrl+K, emoji) er redigeringsfelt; E-tasten går til dem.
+- Eldre program: når du bytter kanal, forblir bla-modus på i meldingsfeltet; trykk Enter for å skrive.
+- Denne veiledningen har versjonsmerknader.
+
+#### Rettet
+
+- Eldre program: når du bytter kanal, går fokus ikke lenger til serverens søkefelt og blir ikke lenger værende på medlemslisten.
+
+### 1.4.1 (forhåndsversjon)
+
+#### Nytt
+
+- Nytt program: raskere lesing; en ny melding eller en reaksjon oppdaterer bare den delen av vinduet der den skjer.
+- Nytt program: NVDA+alt+p sier pingen med en gang; ved to trykk også gjennomsnittet og pakketapet.
+- Nytt program: D-tasten når alle områdene i Discord, og den åpne kanalen annonseres som gjeldende side.
+- Nytt program: et menyvalg som åpner andre valg, annonseres som en undermeny.
+- Eldre program: når du bytter kanal, går fokus til meldingsfeltet i stedet for medlemslisten.
+- Begge programmene: der du ikke kan skrive, går markøren til den siste meldingen, og NVDA leser den.
+- Begge programmene: rapportene beholder ingenting av tekstene, ikke engang lengden på ordene.
+
+#### Rettet
+
+- Nytt program: når du bytter kanal, går fokus mer pålitelig til meldingsfeltet.
+- Nytt program: Ctrl+End i meldingslisten går alltid til den siste meldingen, og mye raskere.
+- Nytt program: ingen ord i en melding forsvinner eller kuttes lenger.
+- Nytt program: meldinger i innboksen leses med klokkeslett, og navnet leses ikke lenger to ganger.
+- Nytt program: når elementet under markøren forsvinner, blir markøren værende nær det samme stedet.
+- Nytt program: Applications-tasten åpner menyen til riktig element selv når det er utenfor skjermen, og går så tilbake til samme sted.
+- Nytt program: aktiviteter, serveretiketter og lenkekort leses i sin helhet.
+
+### 1.4.0
+
+#### Nytt
+
+- Begge programmene: NVDA+alt+n bytter mellom tilleggets bla-modus og Discords egen tastaturtilgang.
+- Begge programmene: kategorien Discord App Access i NVDA-innstillingene.
+- Begge programmene: denne veiledningen, på Discords 30 språk.
+- Begge programmene: rapportene er anonyme.
+- Nytt program: når du bytter server eller kanal, går fokus til meldingsfeltet.
+- Nytt program: etter at du har rullet opp, går en knapp etter meldingslisten tilbake til de nyeste meldingene; Ctrl+End gjør det samme.
+- Nytt program: komma og Shift+komma hopper til slutten eller starten av en liste eller en melding.
+- Nytt program: Ctrl+6 åpner den sjette serveren på tastaturer der denne tasten gir «-».
+- Nytt program: Enter slår sammen eller folder ut en kanalkategori og åpner knapper som har en meny.
+- Nytt program: Escape lukker innboksen, innstillingene og andre dialoger; i meldingsfeltet går den tilbake til bla-modus.
+- Nytt program: knapper som bare vises under musen, som «Hopp», kan nås.
+- Nytt program: NVDA+alt+p sier pingen i en talekanal.
+- Nytt program: hvis Discord fryser, sier NVDA fra om det i stedet for å fryse sammen med det.
+
+#### Rettet
+
+- Nytt program: skriving i meldingsfeltet henger ikke lenger.
+- Nytt program: meldinger med flere linjer leses i sin helhet, linje for linje.
+- Nytt program: en melding som følger en annen fra samme person, sier klokkeslettet sitt.
+- Nytt program: teksten i en redigert melding leses ikke lenger som en overskrift.
+- Nytt program: eldre meldinger og lange lister (venner, medlemmer) lastes helt inn mens du leser dem.
+- Nytt program: uleste direktemeldinger øverst i serverlisten står én per linje, og hver av dem kan åpnes.
+- Nytt program: Enter kan ikke lenger sende et utkast ved en feil.
+- Nytt program: etter at en melding er sendt, settes ikke det siste ordet lenger sammen med det første ordet i den neste.
+- Nytt program: samtalens varighet avbryter ikke lenger talen.
+- Nytt program: i innstillingene annonseres den valgte radioknappen som merket, og verdier leses én gang.
+
+### 1.3.1
+
+#### Nytt
+
+- Begge programmene: NVDA+alt+f lister opp stavefeilene i meldingsfeltet.
+- Nytt program: feilstavede ord spiller en lyd mens du skriver, og Applications-tasten foreslår rettelser.
+- Nytt program: eldre meldinger lastes når du kommer til toppen av en kanal.
+
+#### Rettet
+
+- Nytt program: i meldingsfeltet åpner Applications-tasten menyen til ordet ved markøren.
+- Nytt program: teksten i meldingsfeltet leses bare én gang.
+
+### 1.3.0
+
+#### Nytt
+
+- Støtte for det nye Discord-programmet (Phoenix): bla-modus som på en nettside, med hurtignavigasjonstaster, overskrifter og regioner, på en side som følger Discord av seg selv.
+- Nytt program: Enter på en server eller en direktemelding åpner den.
+- Nytt program: mikrofon og lyd er brytere; Ctrl+Shift+M og Ctrl+Shift+D sier hva som er endret.
+- Nytt program: Applications-tasten åpner menyen til elementet du står på.
+
+### 1.2.1
+
+#### Rettet
+
+- Spørsmålet om oppdatering fryser ikke lenger NVDA, og det leses før knappene sine.
+
+### 1.2.0
+
+#### Rettet
+
+- Tillegget fungerer sammen med tillegget Discord Message Hotkeys.
+
+### 1.1.0
+
+#### Nytt
+
+- Tillegget ser etter oppdateringer én gang om dagen; du kan installere med en gang, eller bli spurt igjen i morgen eller om 7 dager.
+
+### 1.0.0
+
+Første offentlige versjon, for det eldre programmet.
+
+#### Nytt
+
+- Kontekstmenyer leses i sin helhet; på glidebryteren for brukervolum flytter opp og ned gjennom menyen.
+- Serverlisten bytter til fokusmodus av seg selv.
+- Knappene for kamera, skjermdeling og aktivitet sier hva de gjør.
+- Tillegget snakker Discords 30 språk og ser etter oppdateringer på GitHub.

@@ -54,7 +54,7 @@ Dans les paramètres de NVDA, la catégorie Discord App Access a trois options :
 
 - Les menus contextuels sont lus en entier ; sur le volume d'un utilisateur, gauche et droite règlent le volume, haut et bas changent d'option.
 - La liste des serveurs passe d'elle-même en mode formulaire.
-- Au changement de salon, le focus va dans le champ pour écrire, plus sur la liste des membres.
+- Au changement de salon, le focus va dans le champ pour écrire, plus sur la liste des membres, et le mode navigation reste actif : Entrée pour écrire.
 
 ## Mises à jour
 
@@ -69,3 +69,123 @@ Questions, idées et avis sont les bienvenus dans les [discussions](https://gith
 ## Licence
 
 GNU General Public License version 2. Auteur : Naxedim.
+
+## Notes de version
+
+La version la plus récente est en premier. Les changements des préversions 1.3.2 à 1.3.8 sont dans la 1.4.0.
+
+### 1.4.2 (préversion)
+
+#### Nouveautés
+
+- Nouvelle application : les champs de recherche (serveur, Ctrl+K, émojis) sont des zones d'édition ; la touche E y va.
+- Ancienne application : au changement de salon, le mode navigation reste actif dans le champ pour écrire ; Entrée pour écrire.
+- Ce guide a des notes de version.
+
+#### Correctifs
+
+- Ancienne application : au changement de salon, le focus ne va plus dans la recherche du serveur et ne reste plus sur la liste des membres.
+
+### 1.4.1 (préversion)
+
+#### Nouveautés
+
+- Nouvelle application : lecture plus rapide ; un nouveau message ou une réaction ne fait relire que la partie de la fenêtre où il arrive.
+- Nouvelle application : NVDA+alt+p dit le ping tout de suite ; deux appuis : aussi la moyenne et la perte de paquets.
+- Nouvelle application : la touche D va à toutes les régions de Discord, et le salon ouvert est annoncé comme page courante.
+- Nouvelle application : une option de menu qui en ouvre d'autres est annoncée comme un sous-menu.
+- Ancienne application : au changement de salon, le focus va dans le champ pour écrire, plus sur la liste des membres.
+- Les deux applications : là où l'on ne peut pas écrire, le curseur va sur le dernier message et NVDA le lit.
+- Les deux applications : les rapports ne gardent rien des textes, pas même la longueur des mots.
+
+#### Correctifs
+
+- Nouvelle application : au changement de salon, le focus va plus sûrement dans le champ pour écrire.
+- Nouvelle application : Ctrl+Fin dans la liste des messages va toujours au dernier message, et bien plus vite.
+- Nouvelle application : plus aucun mot d'un message n'est perdu ni coupé.
+- Nouvelle application : les messages de la boîte de réception sont lus avec leur heure, et le nom n'est plus lu deux fois.
+- Nouvelle application : quand l'élément sous le curseur disparaît, le curseur reste près de sa place.
+- Nouvelle application : la touche Applications ouvre le menu du bon élément même s'il est hors de l'écran, puis on revient à la même place.
+- Nouvelle application : les activités, les tags de serveur et les cartes de lien sont lus en entier.
+
+### 1.4.0
+
+#### Nouveautés
+
+- Les deux applications : NVDA+alt+n passe du mode navigation de l'extension à l'accessibilité propre à Discord, et inversement.
+- Les deux applications : catégorie Discord App Access dans les paramètres de NVDA.
+- Les deux applications : ce guide, dans les 30 langues de Discord.
+- Les deux applications : les rapports sont anonymes.
+- Nouvelle application : au changement de serveur ou de salon, le focus va dans le champ pour écrire.
+- Nouvelle application : une fois remonté, un bouton après la liste des messages ramène aux messages récents ; Ctrl+Fin fait la même chose.
+- Nouvelle application : virgule et Maj+virgule vont à la fin ou au début d'une liste ou d'un message.
+- Nouvelle application : Ctrl+6 ouvre le 6e serveur sur les claviers où cette touche donne « - ».
+- Nouvelle application : Entrée replie ou déplie une catégorie de salons et ouvre les boutons qui ont un menu.
+- Nouvelle application : Échap ferme la boîte de réception, les paramètres et les autres fenêtres ; dans le champ pour écrire, il revient au mode navigation.
+- Nouvelle application : les boutons qui n'apparaissent que sous la souris, comme « Y aller », sont accessibles.
+- Nouvelle application : NVDA+alt+p dit le ping dans un salon vocal.
+- Nouvelle application : si Discord se fige, NVDA le dit au lieu de se figer avec lui.
+
+#### Correctifs
+
+- Nouvelle application : plus de retard en écrivant dans le champ pour écrire.
+- Nouvelle application : les messages de plusieurs lignes sont lus en entier, ligne par ligne.
+- Nouvelle application : un message qui en suit un autre de la même personne dit son heure.
+- Nouvelle application : le texte d'un message modifié n'est plus lu comme un titre.
+- Nouvelle application : les anciens messages et les longues listes (amis, membres) se chargent en entier au fil de la lecture.
+- Nouvelle application : les messages privés non lus en haut de la liste des serveurs sont un par ligne, et chacun peut être ouvert.
+- Nouvelle application : Entrée ne peut plus envoyer un brouillon par erreur.
+- Nouvelle application : après l'envoi d'un message, son dernier mot n'est plus collé au premier mot du suivant.
+- Nouvelle application : la durée d'appel ne coupe plus la parole.
+- Nouvelle application : dans les paramètres, le bouton radio choisi est annoncé coché et les valeurs sont lues une seule fois.
+
+### 1.3.1
+
+#### Nouveautés
+
+- Les deux applications : NVDA+alt+f énumère les fautes d'orthographe du champ pour écrire.
+- Nouvelle application : les mots mal écrits font jouer un son pendant la frappe, et la touche Applications propose des corrections.
+- Nouvelle application : les anciens messages se chargent quand on arrive en haut d'un salon.
+
+#### Correctifs
+
+- Nouvelle application : dans le champ pour écrire, la touche Applications ouvre le menu du mot sous le curseur.
+- Nouvelle application : le texte du champ pour écrire n'est lu qu'une fois.
+
+### 1.3.0
+
+#### Nouveautés
+
+- La nouvelle application Discord (Phoenix) est prise en charge : mode navigation comme sur une page web, avec les touches de navigation rapide, les titres et les régions, sur une page qui suit Discord toute seule.
+- Nouvelle application : Entrée sur un serveur ou un message privé l'ouvre.
+- Nouvelle application : le micro et le son sont des interrupteurs ; Ctrl+Maj+M et Ctrl+Maj+D disent ce qui a changé.
+- Nouvelle application : la touche Applications ouvre le menu de l'élément où l'on est.
+
+### 1.2.1
+
+#### Correctifs
+
+- La question de mise à jour ne fige plus NVDA, et elle est lue avant ses boutons.
+
+### 1.2.0
+
+#### Correctifs
+
+- L'extension fonctionne avec l'extension Discord Message Hotkeys.
+
+### 1.1.0
+
+#### Nouveautés
+
+- L'extension cherche une mise à jour une fois par jour ; on peut l'installer tout de suite, ou revoir la question le lendemain ou dans 7 jours.
+
+### 1.0.0
+
+Première version publique, pour l'ancienne application.
+
+#### Nouveautés
+
+- Les menus contextuels sont lus en entier ; sur le volume d'un utilisateur, haut et bas changent d'option.
+- La liste des serveurs passe d'elle-même en mode formulaire.
+- Les boutons caméra, partage d'écran et activité disent ce qu'ils font.
+- L'extension parle les 30 langues de Discord et cherche les mises à jour sur GitHub.

@@ -54,7 +54,7 @@ Aceste taste funcționează doar în Discord. Pot fi schimbate în Gesturi de in
 
 - Meniurile contextuale sunt citite integral; pe glisorul de volum al utilizatorului, stânga și dreapta schimbă volumul, iar sus și jos se deplasează prin meniu.
 - Lista de servere trece singură în modul de focalizare.
-- Când schimbați canalul, focalizarea trece în câmpul de mesaj, nu în lista de membri.
+- Când schimbați canalul, focalizarea trece în câmpul de mesaj, nu în lista de membri, iar modul de navigare rămâne activat: apăsați Enter pentru a scrie.
 
 ## Actualizări
 
@@ -69,3 +69,123 @@ Apăsați NVDA+alt+r pe elementul la care apare problema. Raportul este salvat �
 ## Licență
 
 GNU General Public License version 2. Autor: Naxedim.
+
+## Note de versiune
+
+Cea mai recentă versiune este prima. Modificările versiunilor preliminare de la 1.3.2 la 1.3.8 se află la 1.4.0.
+
+### 1.4.2 (versiune preliminară)
+
+#### Noutăți
+
+- Aplicația nouă: câmpurile de căutare (căutarea pe server, Ctrl+K, emoji) sunt câmpuri de editare; tasta E duce la ele.
+- Aplicația veche: când schimbați canalul, modul de navigare rămâne activat în câmpul de mesaj; apăsați Enter pentru a scrie.
+- Acest ghid are note de versiune.
+
+#### Corecturi
+
+- Aplicația veche: când schimbați canalul, focalizarea nu mai trece în câmpul de căutare al serverului și nu mai rămâne pe lista de membri.
+
+### 1.4.1 (versiune preliminară)
+
+#### Noutăți
+
+- Aplicația nouă: citire mai rapidă; un mesaj nou sau o reacție reîmprospătează doar partea din fereastră în care apare.
+- Aplicația nouă: NVDA+alt+p spune imediat ping-ul; la două apăsări, și media și pierderea de pachete.
+- Aplicația nouă: tasta D ajunge la fiecare regiune din Discord, iar canalul deschis este anunțat ca pagina curentă.
+- Aplicația nouă: o opțiune de meniu care deschide alte opțiuni este anunțată ca submeniu.
+- Aplicația veche: când schimbați canalul, focalizarea trece în câmpul de mesaj, nu în lista de membri.
+- Ambele aplicații: unde nu puteți scrie, cursorul trece la ultimul mesaj, iar NVDA îl citește.
+- Ambele aplicații: rapoartele nu păstrează nimic din texte, nici măcar lungimea cuvintelor.
+
+#### Corecturi
+
+- Aplicația nouă: când schimbați canalul, focalizarea trece mai sigur în câmpul de mesaj.
+- Aplicația nouă: Ctrl+End în lista de mesaje merge întotdeauna la ultimul mesaj, și mult mai repede.
+- Aplicația nouă: niciun cuvânt dintr-un mesaj nu se mai pierde sau nu mai este tăiat.
+- Aplicația nouă: mesajele primite sunt citite împreună cu ora lor, iar numele nu mai este citit de două ori.
+- Aplicația nouă: când elementul de sub cursor dispare, cursorul rămâne aproape de locul său.
+- Aplicația nouă: tasta Applications deschide meniul elementului corect chiar și când acesta este în afara ecranului, apoi revine în același loc.
+- Aplicația nouă: activitățile, etichetele de server și cardurile de linkuri sunt citite integral.
+
+### 1.4.0
+
+#### Noutăți
+
+- Ambele aplicații: NVDA+alt+n trece de la modul de navigare al suplimentului la accesul propriu de la tastatură al Discord și invers.
+- Ambele aplicații: categoria Discord App Access în setările NVDA.
+- Ambele aplicații: acest ghid, în cele 30 de limbi ale Discord.
+- Ambele aplicații: rapoartele sunt anonime.
+- Aplicația nouă: când schimbați serverul sau canalul, focalizarea trece în câmpul de mesaj.
+- Aplicația nouă: după derularea în sus, un buton aflat după lista de mesaje duce înapoi la mesajele recente; Ctrl+End face același lucru.
+- Aplicația nouă: virgula și Shift+virgulă sar la sfârșitul sau la începutul unei liste sau al unui mesaj.
+- Aplicația nouă: Ctrl+6 deschide al 6-lea server pe tastaturile la care această tastă dă „-”.
+- Aplicația nouă: Enter restrânge sau extinde o categorie de canale și deschide butoanele care au un meniu.
+- Aplicația nouă: Escape închide mesajele primite, setările și alte dialoguri; în câmpul de mesaj, revine la modul de navigare.
+- Aplicația nouă: butoanele care apar doar sub mouse, precum „Sari”, pot fi atinse.
+- Aplicația nouă: NVDA+alt+p spune ping-ul pe un canal vocal.
+- Aplicația nouă: dacă Discord îngheață, NVDA spune acest lucru, în loc să înghețe împreună cu el.
+
+#### Corecturi
+
+- Aplicația nouă: tastarea în câmpul de mesaj nu mai are întârzieri.
+- Aplicația nouă: mesajele pe mai multe rânduri sunt citite integral, rând cu rând.
+- Aplicația nouă: un mesaj care urmează după altul de la aceeași persoană își spune ora.
+- Aplicația nouă: textul unui mesaj editat nu mai este citit ca titlu.
+- Aplicația nouă: mesajele mai vechi și listele lungi (prieteni, membri) se încarcă complet pe măsură ce le citiți.
+- Aplicația nouă: mesajele directe necitite din partea de sus a listei de servere sunt câte unul pe rând și fiecare poate fi deschis.
+- Aplicația nouă: Enter nu mai poate trimite din greșeală o ciornă.
+- Aplicația nouă: după trimiterea unui mesaj, ultimul său cuvânt nu mai este lipit de primul cuvânt al următorului.
+- Aplicația nouă: durata apelului nu mai întrerupe vorbirea.
+- Aplicația nouă: în setări, butonul radio ales este anunțat ca bifat, iar valorile sunt citite o singură dată.
+
+### 1.3.1
+
+#### Noutăți
+
+- Ambele aplicații: NVDA+alt+f listează greșelile de ortografie din câmpul de mesaj.
+- Aplicația nouă: cuvintele scrise greșit redau un sunet pe măsură ce tastați, iar tasta Applications oferă corecturi.
+- Aplicația nouă: mesajele mai vechi se încarcă atunci când ajungeți la începutul unui canal.
+
+#### Corecturi
+
+- Aplicația nouă: în câmpul de mesaj, tasta Applications deschide meniul cuvântului de la cursor.
+- Aplicația nouă: textul din câmpul de mesaj este citit o singură dată.
+
+### 1.3.0
+
+#### Noutăți
+
+- Suport pentru noua aplicație Discord (Phoenix): mod de navigare ca pe o pagină web, cu taste de navigare rapidă, titluri și regiuni, pe o pagină care urmărește singură Discord.
+- Aplicația nouă: Enter pe un server sau pe un mesaj direct îl deschide.
+- Aplicația nouă: microfonul și sunetul sunt comutatoare; Ctrl+Shift+M și Ctrl+Shift+D spun ce s-a schimbat.
+- Aplicația nouă: tasta Applications deschide meniul elementului pe care vă aflați.
+
+### 1.2.1
+
+#### Corecturi
+
+- Întrebarea despre actualizare nu mai blochează NVDA și este citită înaintea butoanelor ei.
+
+### 1.2.0
+
+#### Corecturi
+
+- Suplimentul funcționează împreună cu suplimentul Discord Message Hotkeys.
+
+### 1.1.0
+
+#### Noutăți
+
+- Suplimentul caută actualizări o dată pe zi; puteți instala imediat sau puteți fi întrebat din nou mâine ori peste 7 zile.
+
+### 1.0.0
+
+Prima versiune publică, pentru aplicația veche.
+
+#### Noutăți
+
+- Meniurile contextuale sunt citite integral; pe glisorul de volum al utilizatorului, sus și jos se deplasează prin meniu.
+- Lista de servere trece singură în modul de focalizare.
+- Butoanele pentru cameră, partajarea ecranului și activitate spun ce fac.
+- Suplimentul vorbește cele 30 de limbi ale Discord și caută actualizări pe GitHub.

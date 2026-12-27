@@ -54,7 +54,7 @@ Di pengaturan NVDA, kategori Discord App Access memiliki tiga opsi:
 
 - Menu konteks dibaca seluruhnya; pada penggeser volume pengguna, kiri dan kanan mengubah volume, atas dan bawah berpindah di dalam menu.
 - Daftar server beralih ke mode fokus dengan sendirinya.
-- Saat Anda berganti saluran, fokus pindah ke kolom pesan, bukan ke daftar anggota.
+- Saat Anda berganti saluran, fokus pindah ke kolom pesan, bukan ke daftar anggota, dan mode penelusuran tetap aktif: tekan Enter untuk menulis.
 
 ## Pembaruan
 
@@ -69,3 +69,123 @@ Pertanyaan, ide, dan masukan dipersilakan di [diskusi](https://github.com/Naxedi
 ## Lisensi
 
 GNU General Public License version 2. Pembuat: Naxedim.
+
+## Catatan rilis
+
+Versi terbaru ada di urutan pertama. Perubahan pada pra-rilis 1.3.2 sampai 1.3.8 tercantum di bawah 1.4.0.
+
+### 1.4.2 (pra-rilis)
+
+#### Baru
+
+- Aplikasi baru: kolom pencarian (pencarian server, Ctrl+K, emoji) adalah kolom edit; tombol E menuju ke kolom tersebut.
+- Aplikasi lama: saat Anda berganti saluran, mode penelusuran tetap aktif di kolom pesan; tekan Enter untuk menulis.
+- Panduan ini memiliki catatan rilis.
+
+#### Diperbaiki
+
+- Aplikasi lama: saat Anda berganti saluran, fokus tidak lagi pindah ke kolom pencarian server dan tidak lagi tertinggal di daftar anggota.
+
+### 1.4.1 (pra-rilis)
+
+#### Baru
+
+- Aplikasi baru: pembacaan lebih cepat; pesan atau reaksi baru hanya menyegarkan bagian jendela tempat hal itu terjadi.
+- Aplikasi baru: NVDA+alt+p langsung mengucapkan ping; ditekan dua kali, juga rata-rata dan kehilangan paket.
+- Aplikasi baru: tombol D menjangkau setiap wilayah Discord, dan saluran yang terbuka diumumkan sebagai halaman saat ini.
+- Aplikasi baru: opsi menu yang membuka opsi lain diumumkan sebagai submenu.
+- Aplikasi lama: saat Anda berganti saluran, fokus pindah ke kolom pesan, bukan ke daftar anggota.
+- Kedua aplikasi: di tempat Anda tidak dapat menulis, kursor pindah ke pesan terakhir dan NVDA membacanya.
+- Kedua aplikasi: laporan tidak menyimpan apa pun dari teks, bahkan panjang kata sekalipun.
+
+#### Diperbaiki
+
+- Aplikasi baru: saat Anda berganti saluran, fokus pindah ke kolom pesan dengan lebih andal.
+- Aplikasi baru: Ctrl+End di daftar pesan selalu menuju pesan terakhir, dan jauh lebih cepat.
+- Aplikasi baru: tidak ada lagi kata dalam pesan yang hilang atau terpotong.
+- Aplikasi baru: pesan di kotak masuk dibaca beserta waktunya, dan nama tidak lagi dibaca dua kali.
+- Aplikasi baru: saat elemen di bawah kursor menghilang, kursor tetap berada di dekat tempatnya.
+- Aplikasi baru: tombol Applications membuka menu elemen yang tepat meskipun berada di luar layar, lalu kembali ke tempat yang sama.
+- Aplikasi baru: aktivitas, tag server, dan kartu tautan dibaca seluruhnya.
+
+### 1.4.0
+
+#### Baru
+
+- Kedua aplikasi: NVDA+alt+n beralih antara mode penelusuran add-on dan akses keyboard bawaan Discord.
+- Kedua aplikasi: kategori Discord App Access di pengaturan NVDA.
+- Kedua aplikasi: panduan ini, dalam 30 bahasa Discord.
+- Kedua aplikasi: laporan bersifat anonim.
+- Aplikasi baru: saat Anda berganti server atau saluran, fokus pindah ke kolom pesan.
+- Aplikasi baru: setelah menggulir ke atas, tombol setelah daftar pesan membawa kembali ke pesan terbaru; Ctrl+End melakukan hal yang sama.
+- Aplikasi baru: koma dan Shift+koma melompat ke akhir atau awal daftar atau pesan.
+- Aplikasi baru: Ctrl+6 membuka server ke-6 pada keyboard yang tombol ini menghasilkan "-".
+- Aplikasi baru: Enter melipat atau membuka kategori saluran dan membuka tombol yang memiliki menu.
+- Aplikasi baru: Escape menutup kotak masuk, pengaturan, dan dialog lain; di kolom pesan, kembali ke mode penelusuran.
+- Aplikasi baru: tombol yang hanya muncul di bawah mouse, seperti "Lompat", dapat dijangkau.
+- Aplikasi baru: NVDA+alt+p mengucapkan ping di saluran suara.
+- Aplikasi baru: jika Discord macet, NVDA memberitahukannya alih-alih ikut macet.
+
+#### Diperbaiki
+
+- Aplikasi baru: mengetik di kolom pesan tidak lagi tersendat.
+- Aplikasi baru: pesan dengan beberapa baris dibaca seluruhnya, baris demi baris.
+- Aplikasi baru: pesan yang menyusul pesan lain dari orang yang sama menyebutkan waktunya.
+- Aplikasi baru: teks pesan yang diedit tidak lagi dibaca sebagai judul.
+- Aplikasi baru: pesan lama dan daftar panjang (teman, anggota) dimuat sepenuhnya saat Anda membacanya.
+- Aplikasi baru: pesan langsung belum dibaca di bagian atas daftar server ditampilkan satu per baris, dan masing-masing dapat dibuka.
+- Aplikasi baru: Enter tidak lagi dapat mengirim draf secara tidak sengaja.
+- Aplikasi baru: setelah mengirim pesan, kata terakhirnya tidak lagi menyambung dengan kata pertama pesan berikutnya.
+- Aplikasi baru: durasi panggilan tidak lagi menyela ucapan.
+- Aplikasi baru: di pengaturan, tombol radio yang dipilih diumumkan sebagai dicentang dan nilai hanya dibaca sekali.
+
+### 1.3.1
+
+#### Baru
+
+- Kedua aplikasi: NVDA+alt+f mendaftar kesalahan ejaan di kolom pesan.
+- Aplikasi baru: kata yang salah eja memainkan suara saat Anda mengetik, dan tombol Applications menawarkan koreksi.
+- Aplikasi baru: pesan lama dimuat saat Anda mencapai bagian atas saluran.
+
+#### Diperbaiki
+
+- Aplikasi baru: di kolom pesan, tombol Applications membuka menu kata pada posisi kursor.
+- Aplikasi baru: teks kolom pesan hanya dibaca sekali.
+
+### 1.3.0
+
+#### Baru
+
+- Dukungan untuk aplikasi Discord baru (Phoenix): mode penelusuran seperti pada halaman web, dengan tombol navigasi cepat, judul, dan wilayah, pada halaman yang mengikuti Discord dengan sendirinya.
+- Aplikasi baru: Enter pada server atau pesan langsung akan membukanya.
+- Aplikasi baru: mikrofon dan suara adalah sakelar; Ctrl+Shift+M dan Ctrl+Shift+D menyebutkan apa yang berubah.
+- Aplikasi baru: tombol Applications membuka menu elemen yang sedang aktif.
+
+### 1.2.1
+
+#### Diperbaiki
+
+- Pertanyaan pembaruan tidak lagi membuat NVDA macet, dan dibaca sebelum tombol-tombolnya.
+
+### 1.2.0
+
+#### Diperbaiki
+
+- Add-on berfungsi bersama add-on Discord Message Hotkeys.
+
+### 1.1.0
+
+#### Baru
+
+- Add-on memeriksa pembaruan sekali sehari; Anda dapat langsung memasang, atau minta ditanya lagi besok atau dalam 7 hari.
+
+### 1.0.0
+
+Versi publik pertama, untuk aplikasi lama.
+
+#### Baru
+
+- Menu konteks dibaca seluruhnya; pada penggeser volume pengguna, atas dan bawah berpindah di dalam menu.
+- Daftar server beralih ke mode fokus dengan sendirinya.
+- Tombol kamera, berbagi layar, dan aktivitas menyebutkan fungsinya.
+- Add-on berbicara dalam 30 bahasa Discord dan memeriksa pembaruan di GitHub.

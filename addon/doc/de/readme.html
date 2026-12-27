@@ -21,7 +21,7 @@
 <h2>Neue App</h2>
 <ul><li>Der eigene Tastaturzugriff von Discord funktioniert: F6 wechselt zwischen den Bereichen, Tab zwischen den Elementen. Das Add-on ergänzt den Navigationsmodus, wie bei der älteren App.</li><li>In den Fenstern von Discord (angeheftete Nachrichten, Posteingang) wird die Nachricht unter dem NVDA-Cursor mit der Maus überfahren, sodass Schaltflächen erreichbar sind, die nur unter der Maus erscheinen, etwa „Springen“. Discord muss im Vordergrund sein.</li><li>Der Navigationsmodus funktioniert wie auf einer Webseite: Pfeiltasten, Tasten zur schnellen Navigation (H für Nachrichten, D für Bereiche, B für Schaltflächen, K für Links, E für Eingabefelder, I für Listeneinträge), Eingabetaste zum Aktivieren.</li><li>Die Seite folgt Discord von selbst: neue Nachrichten, Kanalwechsel.</li><li>Beim Kanalwechsel geht der Fokus in das Nachrichtenfeld; wo man nicht schreiben kann, geht der Cursor zur letzten Nachricht.</li><li>Ältere Nachrichten werden geladen, wenn Sie den Anfang eines Kanals erreichen; lange Listen (Freunde, Mitglieder) werden geladen, wenn Sie ihr Ende erreichen.</li><li>Die Eingabetaste auf einem Server oder einer Direktnachricht öffnet sie; auf einer Kanalkategorie klappt sie ein oder aus.</li><li>Falsch geschriebene Wörter spielen beim Tippen NVDAs Fehlerton ab.</li><li>Mikrofon und Ton sind Schalter: Drücken Sie X, um sie zu erreichen.</li><li>Komma und Umschalt+Komma springen zum Ende oder zum Anfang einer Liste oder Nachricht.</li><li>Wenn Discord hängt, sagt NVDA es, statt selbst mit zu hängen.</li></ul>
 <h2>Ältere App</h2>
-<ul><li>Kontextmenüs werden vollständig vorgelesen; auf dem Lautstärkeregler des Benutzers ändern Links und Rechts die Lautstärke, Hoch und Runter bewegen sich durch das Menü.</li><li>Die Serverliste wechselt von selbst in den Fokusmodus.</li><li>Beim Kanalwechsel geht der Fokus in das Nachrichtenfeld, nicht in die Mitgliederliste.</li></ul>
+<ul><li>Kontextmenüs werden vollständig vorgelesen; auf dem Lautstärkeregler des Benutzers ändern Links und Rechts die Lautstärke, Hoch und Runter bewegen sich durch das Menü.</li><li>Die Serverliste wechselt von selbst in den Fokusmodus.</li><li>Beim Kanalwechsel geht der Fokus in das Nachrichtenfeld, nicht in die Mitgliederliste, und der Navigationsmodus bleibt eingeschaltet: Drücken Sie die Eingabetaste, um zu schreiben.</li></ul>
 <h2>Updates</h2>
 <p>Einmal am Tag prüft das Add-on auf GitHub, ob es eine neue Version gibt, und fragt vor der Installation nach. Ist „Auch Vorabversionen anbieten“ aktiviert, bietet es auch Testversionen an und sagt das in seiner Frage. Vorabversionen sind weniger getestet und können mehr Fehler enthalten als stabile Versionen. Es gibt keine Prüfung, wenn es über den Add-on-Store installiert wurde: Der Store aktualisiert es.</p>
 <h2>Ein Problem melden</h2>
@@ -29,5 +29,43 @@
 <p>Fragen, Ideen und Rückmeldungen sind in den <a href="https://github.com/Naxedim/DiscordAppAccess/discussions">Diskussionen</a> willkommen.</p>
 <h2>Lizenz</h2>
 <p>GNU General Public License version 2. Autor: Naxedim.</p>
+<h2>Versionshinweise</h2>
+<p>Die neueste Version steht zuerst. Die Änderungen der Vorabversionen 1.3.2 bis 1.3.8 stehen unter 1.4.0.</p>
+<h3>1.4.2 (Vorabversion)</h3>
+<h4>Neu</h4>
+<ul><li>Neue App: Die Suchfelder (Serversuche, Strg+K, Emojis) sind Eingabefelder; die Taste E springt zu ihnen.</li><li>Ältere App: Beim Kanalwechsel bleibt der Navigationsmodus im Nachrichtenfeld eingeschaltet; drücken Sie die Eingabetaste, um zu schreiben.</li><li>Diese Anleitung enthält Versionshinweise.</li></ul>
+<h4>Behoben</h4>
+<ul><li>Ältere App: Beim Kanalwechsel geht der Fokus nicht mehr in das Suchfeld des Servers und bleibt nicht mehr in der Mitgliederliste.</li></ul>
+<h3>1.4.1 (Vorabversion)</h3>
+<h4>Neu</h4>
+<ul><li>Neue App: schnelleres Lesen; eine neue Nachricht oder eine Reaktion aktualisiert nur den Teil des Fensters, in dem sie passiert.</li><li>Neue App: NVDA+alt+p sagt den Ping sofort an; zweimal gedrückt auch den Durchschnitt und den Paketverlust.</li><li>Neue App: Die Taste D erreicht jeden Bereich von Discord, und der geöffnete Kanal wird als aktuelle Seite angesagt.</li><li>Neue App: Eine Menüoption, die weitere Optionen öffnet, wird als Untermenü angesagt.</li><li>Ältere App: Beim Kanalwechsel geht der Fokus in das Nachrichtenfeld statt in die Mitgliederliste.</li><li>Beide Apps: Wo man nicht schreiben kann, geht der Cursor zur letzten Nachricht, und NVDA liest sie vor.</li><li>Beide Apps: Berichte behalten nichts von den Texten, nicht einmal die Länge der Wörter.</li></ul>
+<h4>Behoben</h4>
+<ul><li>Neue App: Beim Kanalwechsel geht der Fokus zuverlässiger in das Nachrichtenfeld.</li><li>Neue App: Strg+Ende in der Nachrichtenliste geht immer zur letzten Nachricht, und viel schneller.</li><li>Neue App: Kein Wort einer Nachricht geht mehr verloren oder wird abgeschnitten.</li><li>Neue App: Nachrichten im Posteingang werden mit ihrer Uhrzeit vorgelesen, und der Name wird nicht mehr doppelt gelesen.</li><li>Neue App: Wenn das Element unter dem Cursor verschwindet, bleibt der Cursor in der Nähe seiner Stelle.</li><li>Neue App: Die Anwendungstaste öffnet das Menü des richtigen Elements, auch wenn es außerhalb des Bildschirms liegt, und kehrt dann an dieselbe Stelle zurück.</li><li>Neue App: Aktivitäten, Server-Tags und Linkkarten werden vollständig vorgelesen.</li></ul>
+<h3>1.4.0</h3>
+<h4>Neu</h4>
+<ul><li>Beide Apps: NVDA+alt+n wechselt zwischen dem Navigationsmodus des Add-ons und Discords eigener Tastaturbedienung.</li><li>Beide Apps: die Kategorie Discord App Access in den NVDA-Einstellungen.</li><li>Beide Apps: diese Anleitung in den 30 Sprachen von Discord.</li><li>Beide Apps: Berichte sind anonym.</li><li>Neue App: Beim Wechsel des Servers oder Kanals geht der Fokus in das Nachrichtenfeld.</li><li>Neue App: Nach dem Hochscrollen führt eine Schaltfläche nach der Nachrichtenliste zurück zu den neuesten Nachrichten; Strg+Ende bewirkt dasselbe.</li><li>Neue App: Komma und Umschalt+Komma springen zum Ende oder zum Anfang einer Liste oder Nachricht.</li><li>Neue App: Strg+6 öffnet den 6. Server auf Tastaturen, bei denen diese Taste &quot;-&quot; ergibt.</li><li>Neue App: Die Eingabetaste klappt eine Kanalkategorie ein oder aus und öffnet Schaltflächen, die ein Menü haben.</li><li>Neue App: Esc schließt den Posteingang, die Einstellungen und andere Dialoge; im Nachrichtenfeld geht es zurück in den Navigationsmodus.</li><li>Neue App: Schaltflächen, die nur unter der Maus erscheinen, etwa „Springen“, sind erreichbar.</li><li>Neue App: NVDA+alt+p sagt den Ping in einem Sprachkanal an.</li><li>Neue App: Wenn Discord hängt, sagt NVDA es, statt selbst mit zu hängen.</li></ul>
+<h4>Behoben</h4>
+<ul><li>Neue App: Das Tippen im Nachrichtenfeld verzögert sich nicht mehr.</li><li>Neue App: Mehrzeilige Nachrichten werden vollständig gelesen, Zeile für Zeile.</li><li>Neue App: Eine Nachricht, die auf eine andere derselben Person folgt, sagt ihre Uhrzeit an.</li><li>Neue App: Der Text einer bearbeiteten Nachricht wird nicht mehr als Überschrift gelesen.</li><li>Neue App: Ältere Nachrichten und lange Listen (Freunde, Mitglieder) werden beim Lesen vollständig geladen.</li><li>Neue App: Ungelesene Direktnachrichten oben in der Serverliste stehen jeweils in einer eigenen Zeile, und jede kann geöffnet werden.</li><li>Neue App: Die Eingabetaste kann nicht mehr versehentlich einen Entwurf senden.</li><li>Neue App: Nach dem Senden einer Nachricht wird ihr letztes Wort nicht mehr mit dem ersten Wort der nächsten verbunden.</li><li>Neue App: Die Anrufdauer unterbricht die Sprachausgabe nicht mehr.</li><li>Neue App: In den Einstellungen wird der gewählte Auswahlschalter als aktiviert angesagt, und Werte werden nur einmal gelesen.</li></ul>
+<h3>1.3.1</h3>
+<h4>Neu</h4>
+<ul><li>Beide Apps: NVDA+alt+f listet die Rechtschreibfehler des Nachrichtenfelds auf.</li><li>Neue App: Falsch geschriebene Wörter spielen beim Tippen einen Ton ab, und die Anwendungstaste bietet Korrekturen an.</li><li>Neue App: Ältere Nachrichten werden geladen, wenn Sie den Anfang eines Kanals erreichen.</li></ul>
+<h4>Behoben</h4>
+<ul><li>Neue App: Im Nachrichtenfeld öffnet die Anwendungstaste das Menü des Wortes am Cursor.</li><li>Neue App: Der Text des Nachrichtenfelds wird nur einmal gelesen.</li></ul>
+<h3>1.3.0</h3>
+<h4>Neu</h4>
+<ul><li>Unterstützung der neuen Discord-App (Phoenix): Navigationsmodus wie auf einer Webseite, mit Tasten zur schnellen Navigation, Überschriften und Bereichen, auf einer Seite, die Discord von selbst folgt.</li><li>Neue App: Die Eingabetaste auf einem Server oder einer Direktnachricht öffnet sie.</li><li>Neue App: Mikrofon und Ton sind Schalter; Strg+Umschalt+M und Strg+Umschalt+D sagen, was sich geändert hat.</li><li>Neue App: Die Anwendungstaste öffnet das Menü des Elements, auf dem Sie sich befinden.</li></ul>
+<h3>1.2.1</h3>
+<h4>Behoben</h4>
+<ul><li>Die Update-Abfrage lässt NVDA nicht mehr einfrieren, und sie wird vor ihren Schaltflächen vorgelesen.</li></ul>
+<h3>1.2.0</h3>
+<h4>Behoben</h4>
+<ul><li>Das Add-on arbeitet mit dem Add-on Discord Message Hotkeys zusammen.</li></ul>
+<h3>1.1.0</h3>
+<h4>Neu</h4>
+<ul><li>Das Add-on sucht einmal täglich nach Updates; Sie können sofort installieren oder sich morgen oder in 7 Tagen erneut fragen lassen.</li></ul>
+<h3>1.0.0</h3>
+<p>Erste öffentliche Version, für die ältere App.</p>
+<h4>Neu</h4>
+<ul><li>Kontextmenüs werden vollständig vorgelesen; auf dem Lautstärkeregler des Benutzers bewegen sich Hoch und Runter durch das Menü.</li><li>Die Serverliste wechselt von selbst in den Fokusmodus.</li><li>Die Schaltflächen für Kamera, Bildschirmfreigabe und Aktivitäten sagen, was sie tun.</li><li>Das Add-on spricht die 30 Sprachen von Discord und sucht auf GitHub nach Updates.</li></ul>
 </body>
 </html>

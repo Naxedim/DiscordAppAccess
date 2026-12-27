@@ -21,7 +21,7 @@
 <h2>Nytt program</h2>
 <ul><li>Discords egen tastaturtilgang fungerer: F6 flytter mellom områdene, Tab mellom elementene. Tillegget legger bla-modus oppå, som i det eldre programmet.</li><li>I Discords vinduer (festede meldinger, innboks) holdes musen over meldingen under NVDA-markøren, slik at knapper som bare vises under musen, som «Hopp», kan nås. Discord må være i forgrunnen.</li><li>Bla-modus fungerer som på en nettside: piltaster, hurtignavigasjonstaster (H for meldinger, D for regioner, B for knapper, K for lenker, E for redigeringsfelt, I for listeelementer), Enter for å aktivere.</li><li>Siden følger Discord av seg selv: nye meldinger, kanalbytter.</li><li>Når du bytter kanal, går fokus til meldingsfeltet; der du ikke kan skrive, går markøren til den siste meldingen.</li><li>Eldre meldinger lastes når du kommer til toppen av en kanal; lange lister (venner, medlemmer) lastes når du kommer til slutten av dem.</li><li>Enter på en server eller en direktemelding åpner den; på en kanalkategori, slår den sammen eller folder den ut.</li><li>Feilstavede ord spiller NVDAs feillyd mens du skriver.</li><li>Mikrofon og lyd er brytere: trykk X for å komme til dem.</li><li>Komma og Shift+komma hopper til slutten eller starten av en liste eller en melding.</li><li>Hvis Discord fryser, sier NVDA fra om det i stedet for å fryse sammen med det.</li></ul>
 <h2>Eldre program</h2>
-<ul><li>Kontekstmenyer leses i sin helhet; på glidebryteren for brukervolum endrer venstre og høyre volumet, opp og ned flytter gjennom menyen.</li><li>Serverlisten bytter til fokusmodus av seg selv.</li><li>Når du bytter kanal, går fokus til meldingsfeltet, ikke til medlemslisten.</li></ul>
+<ul><li>Kontekstmenyer leses i sin helhet; på glidebryteren for brukervolum endrer venstre og høyre volumet, opp og ned flytter gjennom menyen.</li><li>Serverlisten bytter til fokusmodus av seg selv.</li><li>Når du bytter kanal, går fokus til meldingsfeltet, ikke til medlemslisten, og bla-modus forblir på: trykk Enter for å skrive.</li></ul>
 <h2>Oppdateringer</h2>
 <p>En gang om dagen sjekker tillegget GitHub etter en ny versjon og spør før den installeres. Når «Tilby også forhåndsversjoner» er avmerket, tilbyr den også testversjoner og sier det i spørsmålet sitt. Forhåndsversjoner er mindre testet og kan ha flere feil enn stabile versjoner. Det er ingen sjekk når det er installert fra Tilleggsbutikken: butikken oppdaterer det.</p>
 <h2>Rapportere et problem</h2>
@@ -29,5 +29,43 @@
 <p>Spørsmål, ideer og tilbakemeldinger er velkomne i <a href="https://github.com/Naxedim/DiscordAppAccess/discussions">diskusjonene</a>.</p>
 <h2>Lisens</h2>
 <p>GNU General Public License version 2. Forfatter: Naxedim.</p>
+<h2>Versjonsmerknader</h2>
+<p>Den nyeste versjonen står først. Endringene i forhåndsversjonene 1.3.2 til 1.3.8 står under 1.4.0.</p>
+<h3>1.4.2 (forhåndsversjon)</h3>
+<h4>Nytt</h4>
+<ul><li>Nytt program: søkefeltene (serversøk, Ctrl+K, emoji) er redigeringsfelt; E-tasten går til dem.</li><li>Eldre program: når du bytter kanal, forblir bla-modus på i meldingsfeltet; trykk Enter for å skrive.</li><li>Denne veiledningen har versjonsmerknader.</li></ul>
+<h4>Rettet</h4>
+<ul><li>Eldre program: når du bytter kanal, går fokus ikke lenger til serverens søkefelt og blir ikke lenger værende på medlemslisten.</li></ul>
+<h3>1.4.1 (forhåndsversjon)</h3>
+<h4>Nytt</h4>
+<ul><li>Nytt program: raskere lesing; en ny melding eller en reaksjon oppdaterer bare den delen av vinduet der den skjer.</li><li>Nytt program: NVDA+alt+p sier pingen med en gang; ved to trykk også gjennomsnittet og pakketapet.</li><li>Nytt program: D-tasten når alle områdene i Discord, og den åpne kanalen annonseres som gjeldende side.</li><li>Nytt program: et menyvalg som åpner andre valg, annonseres som en undermeny.</li><li>Eldre program: når du bytter kanal, går fokus til meldingsfeltet i stedet for medlemslisten.</li><li>Begge programmene: der du ikke kan skrive, går markøren til den siste meldingen, og NVDA leser den.</li><li>Begge programmene: rapportene beholder ingenting av tekstene, ikke engang lengden på ordene.</li></ul>
+<h4>Rettet</h4>
+<ul><li>Nytt program: når du bytter kanal, går fokus mer pålitelig til meldingsfeltet.</li><li>Nytt program: Ctrl+End i meldingslisten går alltid til den siste meldingen, og mye raskere.</li><li>Nytt program: ingen ord i en melding forsvinner eller kuttes lenger.</li><li>Nytt program: meldinger i innboksen leses med klokkeslett, og navnet leses ikke lenger to ganger.</li><li>Nytt program: når elementet under markøren forsvinner, blir markøren værende nær det samme stedet.</li><li>Nytt program: Applications-tasten åpner menyen til riktig element selv når det er utenfor skjermen, og går så tilbake til samme sted.</li><li>Nytt program: aktiviteter, serveretiketter og lenkekort leses i sin helhet.</li></ul>
+<h3>1.4.0</h3>
+<h4>Nytt</h4>
+<ul><li>Begge programmene: NVDA+alt+n bytter mellom tilleggets bla-modus og Discords egen tastaturtilgang.</li><li>Begge programmene: kategorien Discord App Access i NVDA-innstillingene.</li><li>Begge programmene: denne veiledningen, på Discords 30 språk.</li><li>Begge programmene: rapportene er anonyme.</li><li>Nytt program: når du bytter server eller kanal, går fokus til meldingsfeltet.</li><li>Nytt program: etter at du har rullet opp, går en knapp etter meldingslisten tilbake til de nyeste meldingene; Ctrl+End gjør det samme.</li><li>Nytt program: komma og Shift+komma hopper til slutten eller starten av en liste eller en melding.</li><li>Nytt program: Ctrl+6 åpner den sjette serveren på tastaturer der denne tasten gir «-».</li><li>Nytt program: Enter slår sammen eller folder ut en kanalkategori og åpner knapper som har en meny.</li><li>Nytt program: Escape lukker innboksen, innstillingene og andre dialoger; i meldingsfeltet går den tilbake til bla-modus.</li><li>Nytt program: knapper som bare vises under musen, som «Hopp», kan nås.</li><li>Nytt program: NVDA+alt+p sier pingen i en talekanal.</li><li>Nytt program: hvis Discord fryser, sier NVDA fra om det i stedet for å fryse sammen med det.</li></ul>
+<h4>Rettet</h4>
+<ul><li>Nytt program: skriving i meldingsfeltet henger ikke lenger.</li><li>Nytt program: meldinger med flere linjer leses i sin helhet, linje for linje.</li><li>Nytt program: en melding som følger en annen fra samme person, sier klokkeslettet sitt.</li><li>Nytt program: teksten i en redigert melding leses ikke lenger som en overskrift.</li><li>Nytt program: eldre meldinger og lange lister (venner, medlemmer) lastes helt inn mens du leser dem.</li><li>Nytt program: uleste direktemeldinger øverst i serverlisten står én per linje, og hver av dem kan åpnes.</li><li>Nytt program: Enter kan ikke lenger sende et utkast ved en feil.</li><li>Nytt program: etter at en melding er sendt, settes ikke det siste ordet lenger sammen med det første ordet i den neste.</li><li>Nytt program: samtalens varighet avbryter ikke lenger talen.</li><li>Nytt program: i innstillingene annonseres den valgte radioknappen som merket, og verdier leses én gang.</li></ul>
+<h3>1.3.1</h3>
+<h4>Nytt</h4>
+<ul><li>Begge programmene: NVDA+alt+f lister opp stavefeilene i meldingsfeltet.</li><li>Nytt program: feilstavede ord spiller en lyd mens du skriver, og Applications-tasten foreslår rettelser.</li><li>Nytt program: eldre meldinger lastes når du kommer til toppen av en kanal.</li></ul>
+<h4>Rettet</h4>
+<ul><li>Nytt program: i meldingsfeltet åpner Applications-tasten menyen til ordet ved markøren.</li><li>Nytt program: teksten i meldingsfeltet leses bare én gang.</li></ul>
+<h3>1.3.0</h3>
+<h4>Nytt</h4>
+<ul><li>Støtte for det nye Discord-programmet (Phoenix): bla-modus som på en nettside, med hurtignavigasjonstaster, overskrifter og regioner, på en side som følger Discord av seg selv.</li><li>Nytt program: Enter på en server eller en direktemelding åpner den.</li><li>Nytt program: mikrofon og lyd er brytere; Ctrl+Shift+M og Ctrl+Shift+D sier hva som er endret.</li><li>Nytt program: Applications-tasten åpner menyen til elementet du står på.</li></ul>
+<h3>1.2.1</h3>
+<h4>Rettet</h4>
+<ul><li>Spørsmålet om oppdatering fryser ikke lenger NVDA, og det leses før knappene sine.</li></ul>
+<h3>1.2.0</h3>
+<h4>Rettet</h4>
+<ul><li>Tillegget fungerer sammen med tillegget Discord Message Hotkeys.</li></ul>
+<h3>1.1.0</h3>
+<h4>Nytt</h4>
+<ul><li>Tillegget ser etter oppdateringer én gang om dagen; du kan installere med en gang, eller bli spurt igjen i morgen eller om 7 dager.</li></ul>
+<h3>1.0.0</h3>
+<p>Første offentlige versjon, for det eldre programmet.</p>
+<h4>Nytt</h4>
+<ul><li>Kontekstmenyer leses i sin helhet; på glidebryteren for brukervolum flytter opp og ned gjennom menyen.</li><li>Serverlisten bytter til fokusmodus av seg selv.</li><li>Knappene for kamera, skjermdeling og aktivitet sier hva de gjør.</li><li>Tillegget snakker Discords 30 språk og ser etter oppdateringer på GitHub.</li></ul>
 </body>
 </html>

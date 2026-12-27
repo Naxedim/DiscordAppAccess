@@ -21,7 +21,7 @@
 <h2>Aplicația nouă</h2>
 <ul><li>Accesul propriu de la tastatură al Discord funcționează: F6 se mută între zonele sale, Tab între elemente. Suplimentul adaugă deasupra modul de navigare, ca la aplicația veche.</li><li>În ferestrele Discord (mesaje fixate, mesaje primite), mesajul de sub cursorul NVDA este survolat cu mouse-ul, astfel încât butoanele care apar doar sub mouse, precum „Sari”, pot fi atinse. Discord trebuie să fie în prim-plan.</li><li>Modul de navigare funcționează ca pe o pagină web: săgeți, taste de navigare rapidă (H pentru mesaje, D pentru regiuni, B pentru butoane, K pentru linkuri, E pentru câmpuri de editare, I pentru elemente de listă), Enter pentru activare.</li><li>Pagina urmărește singură Discord: mesaje noi, schimbări de canal.</li><li>Când schimbați canalul, focalizarea trece în câmpul de mesaj; unde nu puteți scrie, cursorul trece la ultimul mesaj.</li><li>Mesajele mai vechi se încarcă atunci când ajungeți la începutul unui canal; listele lungi (prieteni, membri) se încarcă atunci când ajungeți la sfârșitul lor.</li><li>Enter pe un server sau pe un mesaj direct îl deschide; pe o categorie de canale, o restrânge sau o extinde.</li><li>Cuvintele scrise greșit redau sunetul de eroare al NVDA pe măsură ce tastați.</li><li>Microfonul și sunetul sunt comutatoare: apăsați X pentru a ajunge la ele.</li><li>Virgula și Shift+virgulă sar la sfârșitul sau la începutul unei liste sau al unui mesaj.</li><li>Dacă Discord îngheață, NVDA spune acest lucru, în loc să înghețe împreună cu el.</li></ul>
 <h2>Aplicația veche</h2>
-<ul><li>Meniurile contextuale sunt citite integral; pe glisorul de volum al utilizatorului, stânga și dreapta schimbă volumul, iar sus și jos se deplasează prin meniu.</li><li>Lista de servere trece singură în modul de focalizare.</li><li>Când schimbați canalul, focalizarea trece în câmpul de mesaj, nu în lista de membri.</li></ul>
+<ul><li>Meniurile contextuale sunt citite integral; pe glisorul de volum al utilizatorului, stânga și dreapta schimbă volumul, iar sus și jos se deplasează prin meniu.</li><li>Lista de servere trece singură în modul de focalizare.</li><li>Când schimbați canalul, focalizarea trece în câmpul de mesaj, nu în lista de membri, iar modul de navigare rămâne activat: apăsați Enter pentru a scrie.</li></ul>
 <h2>Actualizări</h2>
 <p>O dată pe zi, suplimentul verifică pe GitHub dacă există o versiune nouă și întreabă înainte de a o instala. Cu „Oferă și versiunile preliminare” bifat, oferă și versiuni de test și spune acest lucru în întrebarea sa. Versiunile preliminare sunt mai puțin testate și pot avea mai multe erori decât versiunile stabile. Nu se face nicio verificare dacă a fost instalat din Magazinul de suplimente (Add-on Store): îl actualizează magazinul.</p>
 <h2>Raportarea unei probleme</h2>
@@ -29,5 +29,43 @@
 <p>Întrebările, ideile și părerile sunt binevenite în <a href="https://github.com/Naxedim/DiscordAppAccess/discussions">discuții</a>.</p>
 <h2>Licență</h2>
 <p>GNU General Public License version 2. Autor: Naxedim.</p>
+<h2>Note de versiune</h2>
+<p>Cea mai recentă versiune este prima. Modificările versiunilor preliminare de la 1.3.2 la 1.3.8 se află la 1.4.0.</p>
+<h3>1.4.2 (versiune preliminară)</h3>
+<h4>Noutăți</h4>
+<ul><li>Aplicația nouă: câmpurile de căutare (căutarea pe server, Ctrl+K, emoji) sunt câmpuri de editare; tasta E duce la ele.</li><li>Aplicația veche: când schimbați canalul, modul de navigare rămâne activat în câmpul de mesaj; apăsați Enter pentru a scrie.</li><li>Acest ghid are note de versiune.</li></ul>
+<h4>Corecturi</h4>
+<ul><li>Aplicația veche: când schimbați canalul, focalizarea nu mai trece în câmpul de căutare al serverului și nu mai rămâne pe lista de membri.</li></ul>
+<h3>1.4.1 (versiune preliminară)</h3>
+<h4>Noutăți</h4>
+<ul><li>Aplicația nouă: citire mai rapidă; un mesaj nou sau o reacție reîmprospătează doar partea din fereastră în care apare.</li><li>Aplicația nouă: NVDA+alt+p spune imediat ping-ul; la două apăsări, și media și pierderea de pachete.</li><li>Aplicația nouă: tasta D ajunge la fiecare regiune din Discord, iar canalul deschis este anunțat ca pagina curentă.</li><li>Aplicația nouă: o opțiune de meniu care deschide alte opțiuni este anunțată ca submeniu.</li><li>Aplicația veche: când schimbați canalul, focalizarea trece în câmpul de mesaj, nu în lista de membri.</li><li>Ambele aplicații: unde nu puteți scrie, cursorul trece la ultimul mesaj, iar NVDA îl citește.</li><li>Ambele aplicații: rapoartele nu păstrează nimic din texte, nici măcar lungimea cuvintelor.</li></ul>
+<h4>Corecturi</h4>
+<ul><li>Aplicația nouă: când schimbați canalul, focalizarea trece mai sigur în câmpul de mesaj.</li><li>Aplicația nouă: Ctrl+End în lista de mesaje merge întotdeauna la ultimul mesaj, și mult mai repede.</li><li>Aplicația nouă: niciun cuvânt dintr-un mesaj nu se mai pierde sau nu mai este tăiat.</li><li>Aplicația nouă: mesajele primite sunt citite împreună cu ora lor, iar numele nu mai este citit de două ori.</li><li>Aplicația nouă: când elementul de sub cursor dispare, cursorul rămâne aproape de locul său.</li><li>Aplicația nouă: tasta Applications deschide meniul elementului corect chiar și când acesta este în afara ecranului, apoi revine în același loc.</li><li>Aplicația nouă: activitățile, etichetele de server și cardurile de linkuri sunt citite integral.</li></ul>
+<h3>1.4.0</h3>
+<h4>Noutăți</h4>
+<ul><li>Ambele aplicații: NVDA+alt+n trece de la modul de navigare al suplimentului la accesul propriu de la tastatură al Discord și invers.</li><li>Ambele aplicații: categoria Discord App Access în setările NVDA.</li><li>Ambele aplicații: acest ghid, în cele 30 de limbi ale Discord.</li><li>Ambele aplicații: rapoartele sunt anonime.</li><li>Aplicația nouă: când schimbați serverul sau canalul, focalizarea trece în câmpul de mesaj.</li><li>Aplicația nouă: după derularea în sus, un buton aflat după lista de mesaje duce înapoi la mesajele recente; Ctrl+End face același lucru.</li><li>Aplicația nouă: virgula și Shift+virgulă sar la sfârșitul sau la începutul unei liste sau al unui mesaj.</li><li>Aplicația nouă: Ctrl+6 deschide al 6-lea server pe tastaturile la care această tastă dă „-”.</li><li>Aplicația nouă: Enter restrânge sau extinde o categorie de canale și deschide butoanele care au un meniu.</li><li>Aplicația nouă: Escape închide mesajele primite, setările și alte dialoguri; în câmpul de mesaj, revine la modul de navigare.</li><li>Aplicația nouă: butoanele care apar doar sub mouse, precum „Sari”, pot fi atinse.</li><li>Aplicația nouă: NVDA+alt+p spune ping-ul pe un canal vocal.</li><li>Aplicația nouă: dacă Discord îngheață, NVDA spune acest lucru, în loc să înghețe împreună cu el.</li></ul>
+<h4>Corecturi</h4>
+<ul><li>Aplicația nouă: tastarea în câmpul de mesaj nu mai are întârzieri.</li><li>Aplicația nouă: mesajele pe mai multe rânduri sunt citite integral, rând cu rând.</li><li>Aplicația nouă: un mesaj care urmează după altul de la aceeași persoană își spune ora.</li><li>Aplicația nouă: textul unui mesaj editat nu mai este citit ca titlu.</li><li>Aplicația nouă: mesajele mai vechi și listele lungi (prieteni, membri) se încarcă complet pe măsură ce le citiți.</li><li>Aplicația nouă: mesajele directe necitite din partea de sus a listei de servere sunt câte unul pe rând și fiecare poate fi deschis.</li><li>Aplicația nouă: Enter nu mai poate trimite din greșeală o ciornă.</li><li>Aplicația nouă: după trimiterea unui mesaj, ultimul său cuvânt nu mai este lipit de primul cuvânt al următorului.</li><li>Aplicația nouă: durata apelului nu mai întrerupe vorbirea.</li><li>Aplicația nouă: în setări, butonul radio ales este anunțat ca bifat, iar valorile sunt citite o singură dată.</li></ul>
+<h3>1.3.1</h3>
+<h4>Noutăți</h4>
+<ul><li>Ambele aplicații: NVDA+alt+f listează greșelile de ortografie din câmpul de mesaj.</li><li>Aplicația nouă: cuvintele scrise greșit redau un sunet pe măsură ce tastați, iar tasta Applications oferă corecturi.</li><li>Aplicația nouă: mesajele mai vechi se încarcă atunci când ajungeți la începutul unui canal.</li></ul>
+<h4>Corecturi</h4>
+<ul><li>Aplicația nouă: în câmpul de mesaj, tasta Applications deschide meniul cuvântului de la cursor.</li><li>Aplicația nouă: textul din câmpul de mesaj este citit o singură dată.</li></ul>
+<h3>1.3.0</h3>
+<h4>Noutăți</h4>
+<ul><li>Suport pentru noua aplicație Discord (Phoenix): mod de navigare ca pe o pagină web, cu taste de navigare rapidă, titluri și regiuni, pe o pagină care urmărește singură Discord.</li><li>Aplicația nouă: Enter pe un server sau pe un mesaj direct îl deschide.</li><li>Aplicația nouă: microfonul și sunetul sunt comutatoare; Ctrl+Shift+M și Ctrl+Shift+D spun ce s-a schimbat.</li><li>Aplicația nouă: tasta Applications deschide meniul elementului pe care vă aflați.</li></ul>
+<h3>1.2.1</h3>
+<h4>Corecturi</h4>
+<ul><li>Întrebarea despre actualizare nu mai blochează NVDA și este citită înaintea butoanelor ei.</li></ul>
+<h3>1.2.0</h3>
+<h4>Corecturi</h4>
+<ul><li>Suplimentul funcționează împreună cu suplimentul Discord Message Hotkeys.</li></ul>
+<h3>1.1.0</h3>
+<h4>Noutăți</h4>
+<ul><li>Suplimentul caută actualizări o dată pe zi; puteți instala imediat sau puteți fi întrebat din nou mâine ori peste 7 zile.</li></ul>
+<h3>1.0.0</h3>
+<p>Prima versiune publică, pentru aplicația veche.</p>
+<h4>Noutăți</h4>
+<ul><li>Meniurile contextuale sunt citite integral; pe glisorul de volum al utilizatorului, sus și jos se deplasează prin meniu.</li><li>Lista de servere trece singură în modul de focalizare.</li><li>Butoanele pentru cameră, partajarea ecranului și activitate spun ce fac.</li><li>Suplimentul vorbește cele 30 de limbi ale Discord și caută actualizări pe GitHub.</li></ul>
 </body>
 </html>

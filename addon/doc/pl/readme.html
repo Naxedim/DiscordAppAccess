@@ -21,7 +21,7 @@
 <h2>Nowa aplikacja</h2>
 <ul><li>Własny dostęp z klawiatury w Discordzie działa: F6 przechodzi między jego obszarami, Tab między elementami. Dodatek dokłada na wierzchu tryb przeglądania, tak jak w starszej aplikacji.</li><li>W oknach Discorda (przypięte wiadomości, skrzynka odbiorcza) wiadomość pod kursorem NVDA jest wskazywana myszą, dzięki czemu można dotrzeć do przycisków pojawiających się tylko pod myszą, takich jak „Przejdź”. Discord musi być na pierwszym planie.</li><li>Tryb przeglądania działa jak na stronie internetowej: strzałki, klawisze szybkiej nawigacji (H dla wiadomości, D dla regionów, B dla przycisków, K dla odnośników, E dla pól edycji, I dla elementów listy), Enter aktywuje.</li><li>Strona sama podąża za Discordem: nowe wiadomości, zmiany kanału.</li><li>Po zmianie kanału fokus przechodzi do pola wiadomości; tam, gdzie nie można pisać, kursor przechodzi do ostatniej wiadomości.</li><li>Starsze wiadomości są wczytywane, gdy dojdziesz do początku kanału; długie listy (znajomi, członkowie) są wczytywane, gdy dojdziesz do ich końca.</li><li>Enter na serwerze lub wiadomości prywatnej otwiera ją; na kategorii kanałów zwija ją lub rozwija.</li><li>Błędnie napisane słowa odtwarzają dźwięk błędu NVDA podczas pisania.</li><li>Mikrofon i dźwięk to przełączniki: naciśnij X, aby do nich przejść.</li><li>Przecinek i Shift+przecinek przechodzą na koniec lub początek listy albo wiadomości.</li><li>Jeśli Discord się zawiesi, NVDA to zgłosi, zamiast zawiesić się razem z nim.</li></ul>
 <h2>Starsza aplikacja</h2>
-<ul><li>Menu kontekstowe są odczytywane w całości; na suwaku głośności użytkownika strzałki w lewo i w prawo zmieniają głośność, a w górę i w dół przechodzą po menu.</li><li>Lista serwerów sama przełącza się w tryb fokusa.</li><li>Po zmianie kanału fokus przechodzi do pola wiadomości, a nie na listę członków.</li></ul>
+<ul><li>Menu kontekstowe są odczytywane w całości; na suwaku głośności użytkownika strzałki w lewo i w prawo zmieniają głośność, a w górę i w dół przechodzą po menu.</li><li>Lista serwerów sama przełącza się w tryb fokusa.</li><li>Po zmianie kanału fokus przechodzi do pola wiadomości, a nie na listę członków, i tryb przeglądania pozostaje włączony: naciśnij Enter, aby pisać.</li></ul>
 <h2>Aktualizacje</h2>
 <p>Raz dziennie dodatek sprawdza w serwisie GitHub, czy jest nowa wersja, i pyta przed jej zainstalowaniem. Gdy zaznaczono „Oferuj także wersje wstępne”, oferuje też wersje testowe i mówi o tym w swoim pytaniu. Wersje wstępne są mniej przetestowane i mogą zawierać więcej błędów niż wersje stabilne. Nie ma sprawdzania, gdy został zainstalowany ze Sklepu z dodatkami: aktualizuje go Sklep.</p>
 <h2>Zgłaszanie problemu</h2>
@@ -29,5 +29,43 @@
 <p>Pytania, pomysły i opinie są mile widziane w <a href="https://github.com/Naxedim/DiscordAppAccess/discussions">dyskusjach</a>.</p>
 <h2>Licencja</h2>
 <p>GNU General Public License version 2. Autor: Naxedim.</p>
+<h2>Informacje o wersjach</h2>
+<p>Najnowsza wersja jest na początku. Zmiany z wersji wstępnych od 1.3.2 do 1.3.8 są opisane pod 1.4.0.</p>
+<h3>1.4.2 (wersja wstępna)</h3>
+<h4>Nowości</h4>
+<ul><li>Nowa aplikacja: pola wyszukiwania (wyszukiwanie na serwerze, Ctrl+K, emoji) to pola edycji; klawisz E przechodzi do nich.</li><li>Starsza aplikacja: po zmianie kanału tryb przeglądania pozostaje włączony w polu wiadomości; naciśnij Enter, aby pisać.</li><li>Ten przewodnik zawiera informacje o wersjach.</li></ul>
+<h4>Poprawki</h4>
+<ul><li>Starsza aplikacja: po zmianie kanału fokus nie przechodzi już do pola wyszukiwania serwera i nie zostaje na liście członków.</li></ul>
+<h3>1.4.1 (wersja wstępna)</h3>
+<h4>Nowości</h4>
+<ul><li>Nowa aplikacja: szybsze czytanie; nowa wiadomość lub reakcja odświeża tylko tę część okna, w której się pojawia.</li><li>Nowa aplikacja: NVDA+alt+p od razu wypowiada ping; po dwukrotnym naciśnięciu także średnią i utratę pakietów.</li><li>Nowa aplikacja: klawisz D dociera do każdego regionu Discorda, a otwarty kanał jest zgłaszany jako bieżąca strona.</li><li>Nowa aplikacja: opcja menu, która otwiera inne opcje, jest zgłaszana jako podmenu.</li><li>Starsza aplikacja: po zmianie kanału fokus przechodzi do pola wiadomości zamiast na listę członków.</li><li>Obie aplikacje: tam, gdzie nie można pisać, kursor przechodzi do ostatniej wiadomości, a NVDA ją czyta.</li><li>Obie aplikacje: raporty nie zachowują niczego z tekstów, nawet długości słów.</li></ul>
+<h4>Poprawki</h4>
+<ul><li>Nowa aplikacja: po zmianie kanału fokus bardziej niezawodnie przechodzi do pola wiadomości.</li><li>Nowa aplikacja: Ctrl+End na liście wiadomości zawsze przechodzi do ostatniej wiadomości, i to znacznie szybciej.</li><li>Nowa aplikacja: żadne słowo wiadomości nie ginie już ani nie jest ucinane.</li><li>Nowa aplikacja: wiadomości w skrzynce odbiorczej są czytane z godziną, a nazwa nie jest już czytana dwa razy.</li><li>Nowa aplikacja: gdy element pod kursorem znika, kursor pozostaje blisko tego miejsca.</li><li>Nowa aplikacja: klawisz Applications otwiera menu właściwego elementu, nawet gdy jest poza ekranem, a potem wraca w to samo miejsce.</li><li>Nowa aplikacja: aktywności, tagi serwerów i karty odnośników są czytane w całości.</li></ul>
+<h3>1.4.0</h3>
+<h4>Nowości</h4>
+<ul><li>Obie aplikacje: NVDA+alt+n przełącza między trybem przeglądania dodatku a własnym dostępem z klawiatury w Discordzie.</li><li>Obie aplikacje: kategoria Discord App Access w ustawieniach NVDA.</li><li>Obie aplikacje: ten przewodnik w 30 językach Discorda.</li><li>Obie aplikacje: raporty są anonimowe.</li><li>Nowa aplikacja: po zmianie serwera lub kanału fokus przechodzi do pola wiadomości.</li><li>Nowa aplikacja: po przewinięciu w górę przycisk za listą wiadomości wraca do najnowszych wiadomości; Ctrl+End robi to samo.</li><li>Nowa aplikacja: przecinek i Shift+przecinek przechodzą na koniec lub początek listy albo wiadomości.</li><li>Nowa aplikacja: Ctrl+6 otwiera 6. serwer na klawiaturach, na których ten klawisz daje „-”.</li><li>Nowa aplikacja: Enter zwija lub rozwija kategorię kanałów i otwiera przyciski, które mają menu.</li><li>Nowa aplikacja: Escape zamyka skrzynkę odbiorczą, ustawienia i inne okna dialogowe; w polu wiadomości wraca do trybu przeglądania.</li><li>Nowa aplikacja: można dotrzeć do przycisków pojawiających się tylko pod myszą, takich jak „Przejdź”.</li><li>Nowa aplikacja: NVDA+alt+p wypowiada ping na kanale głosowym.</li><li>Nowa aplikacja: jeśli Discord się zawiesi, NVDA to zgłosi, zamiast zawiesić się razem z nim.</li></ul>
+<h4>Poprawki</h4>
+<ul><li>Nowa aplikacja: pisanie w polu wiadomości już się nie opóźnia.</li><li>Nowa aplikacja: wiadomości o kilku wierszach są czytane w całości, wiersz po wierszu.</li><li>Nowa aplikacja: wiadomość następująca po innej od tej samej osoby podaje swoją godzinę.</li><li>Nowa aplikacja: tekst edytowanej wiadomości nie jest już czytany jako nagłówek.</li><li>Nowa aplikacja: starsze wiadomości i długie listy (znajomi, członkowie) wczytują się w całości podczas czytania.</li><li>Nowa aplikacja: nieprzeczytane wiadomości prywatne na górze listy serwerów są po jednej w wierszu i każdą można otworzyć.</li><li>Nowa aplikacja: Enter nie może już przez pomyłkę wysłać wersji roboczej.</li><li>Nowa aplikacja: po wysłaniu wiadomości jej ostatnie słowo nie łączy się już z pierwszym słowem następnej.</li><li>Nowa aplikacja: czas trwania połączenia nie przerywa już mowy.</li><li>Nowa aplikacja: w ustawieniach wybrany przycisk opcji jest zgłaszany jako zaznaczony, a wartości są czytane raz.</li></ul>
+<h3>1.3.1</h3>
+<h4>Nowości</h4>
+<ul><li>Obie aplikacje: NVDA+alt+f wyświetla listę błędów pisowni w polu wiadomości.</li><li>Nowa aplikacja: błędnie napisane słowa odtwarzają dźwięk podczas pisania, a klawisz Applications proponuje poprawki.</li><li>Nowa aplikacja: starsze wiadomości są wczytywane, gdy dojdziesz do początku kanału.</li></ul>
+<h4>Poprawki</h4>
+<ul><li>Nowa aplikacja: w polu wiadomości klawisz Applications otwiera menu słowa przy kursorze.</li><li>Nowa aplikacja: tekst pola wiadomości jest czytany tylko raz.</li></ul>
+<h3>1.3.0</h3>
+<h4>Nowości</h4>
+<ul><li>Obsługa nowej aplikacji Discord (Phoenix): tryb przeglądania jak na stronie internetowej, z klawiszami szybkiej nawigacji, nagłówkami i regionami, na stronie, która sama podąża za Discordem.</li><li>Nowa aplikacja: Enter na serwerze lub wiadomości prywatnej otwiera ją.</li><li>Nowa aplikacja: mikrofon i dźwięk to przełączniki; Ctrl+Shift+M i Ctrl+Shift+D mówią, co się zmieniło.</li><li>Nowa aplikacja: klawisz Applications otwiera menu elementu, na którym jesteś.</li></ul>
+<h3>1.2.1</h3>
+<h4>Poprawki</h4>
+<ul><li>Pytanie o aktualizację nie zawiesza już NVDA i jest czytane przed przyciskami.</li></ul>
+<h3>1.2.0</h3>
+<h4>Poprawki</h4>
+<ul><li>Dodatek działa razem z dodatkiem Discord Message Hotkeys.</li></ul>
+<h3>1.1.0</h3>
+<h4>Nowości</h4>
+<ul><li>Dodatek raz dziennie sprawdza aktualizacje; możesz zainstalować od razu albo poprosić, aby zapytał ponownie jutro lub za 7 dni.</li></ul>
+<h3>1.0.0</h3>
+<p>Pierwsza wersja publiczna, dla starszej aplikacji.</p>
+<h4>Nowości</h4>
+<ul><li>Menu kontekstowe są odczytywane w całości; na suwaku głośności użytkownika strzałki w górę i w dół przechodzą po menu.</li><li>Lista serwerów sama przełącza się w tryb fokusa.</li><li>Przyciski kamery, udostępniania ekranu i aktywności mówią, do czego służą.</li><li>Dodatek mówi w 30 językach Discorda i sprawdza aktualizacje w serwisie GitHub.</li></ul>
 </body>
 </html>

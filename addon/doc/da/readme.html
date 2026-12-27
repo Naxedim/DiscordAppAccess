@@ -21,7 +21,7 @@
 <h2>Nyt program</h2>
 <ul><li>Discords egen tastaturadgang virker: F6 skifter mellem områderne, Tab mellem elementerne. Tilføjelsen lægger gennemsynstilstand oveni, som i det ældre program.</li><li>I Discords vinduer (fastgjorte beskeder, indbakke) holdes musen over beskeden under NVDA-markøren, så knapper, der kun vises under musen, som „Gå til“, kan nås. Discord skal være i forgrunden.</li><li>Gennemsynstilstand virker som på en webside: piletaster, hurtignavigationstaster (H for beskeder, D for områder, B for knapper, K for links, E for redigeringsfelter, I for listeelementer), Enter for at aktivere.</li><li>Siden følger Discord af sig selv: nye beskeder, kanalskift.</li><li>Når du skifter kanal, går fokus til beskedfeltet; hvor du ikke kan skrive, går markøren til den seneste besked.</li><li>Ældre beskeder indlæses, når du når toppen af en kanal; lange lister (venner, medlemmer) indlæses, når du når deres slutning.</li><li>Enter på en server eller en direkte besked åbner den; på en kanalkategori folder den sammen eller ud.</li><li>Forkert stavede ord afspiller NVDA&#x27;s fejllyd, mens du skriver.</li><li>Mikrofon og lyd er kontakter: tryk på X for at komme til dem.</li><li>Komma og Shift+komma springer til slutningen eller starten af en liste eller en besked.</li><li>Hvis Discord fryser, siger NVDA det i stedet for at fryse med.</li></ul>
 <h2>Ældre program</h2>
-<ul><li>Kontekstmenuer læses i deres helhed; på brugerens lydstyrkeskyder ændrer venstre og højre lydstyrken, op og ned flytter rundt i menuen.</li><li>Serverlisten skifter af sig selv til fokustilstand.</li><li>Når du skifter kanal, går fokus til beskedfeltet, ikke til medlemslisten.</li></ul>
+<ul><li>Kontekstmenuer læses i deres helhed; på brugerens lydstyrkeskyder ændrer venstre og højre lydstyrken, op og ned flytter rundt i menuen.</li><li>Serverlisten skifter af sig selv til fokustilstand.</li><li>Når du skifter kanal, går fokus til beskedfeltet, ikke til medlemslisten, og gennemsynstilstand forbliver slået til: tryk på Enter for at skrive.</li></ul>
 <h2>Opdateringer</h2>
 <p>Én gang om dagen søger tilføjelsen på GitHub efter en ny version og spørger, før den installeres. Når „Tilbyd også forhåndsversioner“ er markeret, tilbyder den også testversioner og siger det i sit spørgsmål. Forhåndsversioner er mindre testet og kan have flere fejl end stabile versioner. Der søges ikke, når den er installeret fra Add-on Store: det er Store, der opdaterer den.</p>
 <h2>Rapportering af et problem</h2>
@@ -29,5 +29,43 @@
 <p>Spørgsmål, idéer og kommentarer er velkomne i <a href="https://github.com/Naxedim/DiscordAppAccess/discussions">diskussionerne</a>.</p>
 <h2>Licens</h2>
 <p>GNU General Public License version 2. Forfatter: Naxedim.</p>
+<h2>Udgivelsesnoter</h2>
+<p>Den nyeste version står først. Ændringerne fra forhåndsversionerne 1.3.2 til 1.3.8 står under 1.4.0.</p>
+<h3>1.4.2 (forhåndsversion)</h3>
+<h4>Nyt</h4>
+<ul><li>Nyt program: søgefelterne (søgning på serveren, Ctrl+K, emoji) er redigeringsfelter; E-tasten går til dem.</li><li>Ældre program: når du skifter kanal, forbliver gennemsynstilstand slået til i beskedfeltet; tryk på Enter for at skrive.</li><li>Denne vejledning har udgivelsesnoter.</li></ul>
+<h4>Rettet</h4>
+<ul><li>Ældre program: når du skifter kanal, går fokus ikke længere til serverens søgefelt og bliver ikke længere på medlemslisten.</li></ul>
+<h3>1.4.1 (forhåndsversion)</h3>
+<h4>Nyt</h4>
+<ul><li>Nyt program: hurtigere oplæsning; en ny besked eller en reaktion opdaterer kun den del af vinduet, hvor den sker.</li><li>Nyt program: NVDA+alt+p siger pinget med det samme; ved to tryk også gennemsnittet og pakketabet.</li><li>Nyt program: D-tasten når alle områder i Discord, og den åbne kanal oplyses som aktuel side.</li><li>Nyt program: en menuindstilling, der åbner andre indstillinger, oplyses som en undermenu.</li><li>Ældre program: når du skifter kanal, går fokus til beskedfeltet i stedet for medlemslisten.</li><li>Begge programmer: hvor du ikke kan skrive, går markøren til den seneste besked, og NVDA læser den.</li><li>Begge programmer: rapporterne beholder intet af teksterne, ikke engang ordenes længde.</li></ul>
+<h4>Rettet</h4>
+<ul><li>Nyt program: når du skifter kanal, går fokus mere pålideligt til beskedfeltet.</li><li>Nyt program: Ctrl+End i beskedlisten går altid til den seneste besked, og meget hurtigere.</li><li>Nyt program: intet ord i en besked går længere tabt eller bliver skåret af.</li><li>Nyt program: beskeder i indbakken læses med deres tidspunkt, og navnet læses ikke længere to gange.</li><li>Nyt program: når elementet under markøren forsvinder, bliver markøren nær dets plads.</li><li>Nyt program: Applikationer-tasten åbner menuen for det rigtige element, selv når det er uden for skærmen, og går derefter tilbage til samme sted.</li><li>Nyt program: aktiviteter, servertags og linkkort læses i deres helhed.</li></ul>
+<h3>1.4.0</h3>
+<h4>Nyt</h4>
+<ul><li>Begge programmer: NVDA+alt+n skifter mellem tilføjelsens gennemsynstilstand og Discords egen tastaturadgang.</li><li>Begge programmer: kategorien Discord App Access i NVDA&#x27;s indstillinger.</li><li>Begge programmer: denne vejledning på Discords 30 sprog.</li><li>Begge programmer: rapporterne er anonyme.</li><li>Nyt program: når du skifter server eller kanal, går fokus til beskedfeltet.</li><li>Nyt program: når du har rullet op, fører en knap efter beskedlisten tilbage til de nyeste beskeder; Ctrl+End gør det samme.</li><li>Nyt program: komma og Shift+komma springer til slutningen eller starten af en liste eller en besked.</li><li>Nyt program: Ctrl+6 åbner den 6. server på tastaturer, hvor denne tast giver &quot;-&quot;.</li><li>Nyt program: Enter folder en kanalkategori sammen eller ud og åbner knapper, der har en menu.</li><li>Nyt program: Escape lukker indbakken, indstillingerne og andre dialoger; i beskedfeltet går den tilbage til gennemsynstilstand.</li><li>Nyt program: knapper, der kun vises under musen, som „Gå til“, kan nås.</li><li>Nyt program: NVDA+alt+p siger pinget i en talekanal.</li><li>Nyt program: hvis Discord fryser, siger NVDA det i stedet for at fryse med.</li></ul>
+<h4>Rettet</h4>
+<ul><li>Nyt program: der er ikke længere forsinkelse, når du skriver i beskedfeltet.</li><li>Nyt program: beskeder på flere linjer læses i deres helhed, linje for linje.</li><li>Nyt program: en besked, der følger efter en anden fra samme person, siger sit tidspunkt.</li><li>Nyt program: teksten i en redigeret besked læses ikke længere som en overskrift.</li><li>Nyt program: ældre beskeder og lange lister (venner, medlemmer) indlæses fuldstændigt, mens du læser dem.</li><li>Nyt program: ulæste direkte beskeder øverst på serverlisten står én pr. linje, og hver enkelt kan åbnes.</li><li>Nyt program: Enter kan ikke længere sende en kladde ved en fejl.</li><li>Nyt program: når du har sendt en besked, sættes dens sidste ord ikke længere sammen med det første ord i den næste.</li><li>Nyt program: opkaldets varighed afbryder ikke længere talen.</li><li>Nyt program: i indstillingerne oplyses den valgte radioknap som markeret, og værdier læses kun én gang.</li></ul>
+<h3>1.3.1</h3>
+<h4>Nyt</h4>
+<ul><li>Begge programmer: NVDA+alt+f viser stavefejlene i beskedfeltet.</li><li>Nyt program: forkert stavede ord afspiller en lyd, mens du skriver, og Applikationer-tasten foreslår rettelser.</li><li>Nyt program: ældre beskeder indlæses, når du når toppen af en kanal.</li></ul>
+<h4>Rettet</h4>
+<ul><li>Nyt program: i beskedfeltet åbner Applikationer-tasten menuen for ordet ved markøren.</li><li>Nyt program: teksten i beskedfeltet læses kun én gang.</li></ul>
+<h3>1.3.0</h3>
+<h4>Nyt</h4>
+<ul><li>Understøttelse af det nye Discord-program (Phoenix): gennemsynstilstand som på en webside, med hurtignavigationstaster, overskrifter og områder, på en side, der følger Discord af sig selv.</li><li>Nyt program: Enter på en server eller en direkte besked åbner den.</li><li>Nyt program: mikrofon og lyd er kontakter; Ctrl+Skift+M og Ctrl+Skift+D siger, hvad der er ændret.</li><li>Nyt program: Applikationer-tasten åbner menuen for det element, du er på.</li></ul>
+<h3>1.2.1</h3>
+<h4>Rettet</h4>
+<ul><li>Spørgsmålet om opdatering får ikke længere NVDA til at fryse, og det læses før knapperne.</li></ul>
+<h3>1.2.0</h3>
+<h4>Rettet</h4>
+<ul><li>Tilføjelsen virker sammen med tilføjelsen Discord Message Hotkeys.</li></ul>
+<h3>1.1.0</h3>
+<h4>Nyt</h4>
+<ul><li>Tilføjelsen søger efter opdateringer én gang om dagen; du kan installere med det samme eller blive spurgt igen i morgen eller om 7 dage.</li></ul>
+<h3>1.0.0</h3>
+<p>Første offentlige version, til det ældre program.</p>
+<h4>Nyt</h4>
+<ul><li>Kontekstmenuer læses i deres helhed; på brugerens lydstyrkeskyder flytter op og ned rundt i menuen.</li><li>Serverlisten skifter af sig selv til fokustilstand.</li><li>Knapperne til kamera, skærmdeling og aktiviteter siger, hvad de gør.</li><li>Tilføjelsen taler Discords 30 sprog og søger efter opdateringer på GitHub.</li></ul>
 </body>
 </html>

@@ -54,7 +54,7 @@ In de NVDA-instellingen heeft de categorie Discord App Access drie opties:
 
 - Contextmenu's worden volledig voorgelezen; op de volumeschuifregelaar van de gebruiker wijzigen links en rechts het volume, omhoog en omlaag gaan door het menu.
 - De serverlijst schakelt vanzelf over naar de focusmodus.
-- Als je van kanaal wisselt, gaat de focus naar het berichtveld, niet naar de ledenlijst.
+- Als je van kanaal wisselt, gaat de focus naar het berichtveld, niet naar de ledenlijst, en blijft de bladermodus aan: druk op Enter om te schrijven.
 
 ## Updates
 
@@ -69,3 +69,123 @@ Vragen, ideeën en feedback zijn welkom in de [discussies](https://github.com/Na
 ## Licentie
 
 GNU General Public License version 2. Auteur: Naxedim.
+
+## Release-opmerkingen
+
+De nieuwste versie staat bovenaan. De wijzigingen van de pre-releases 1.3.2 tot en met 1.3.8 staan onder 1.4.0.
+
+### 1.4.2 (pre-release)
+
+#### Nieuw
+
+- Nieuwe app: de zoekvelden (zoeken in de server, Ctrl+K, emoji) zijn invoervelden; met de toets E gaat u ernaartoe.
+- Oudere app: als u van kanaal wisselt, blijft de bladermodus aan in het berichtveld; druk op Enter om te schrijven.
+- Deze handleiding heeft release-opmerkingen.
+
+#### Opgelost
+
+- Oudere app: als u van kanaal wisselt, gaat de focus niet meer naar het zoekveld van de server en blijft hij niet meer op de ledenlijst staan.
+
+### 1.4.1 (pre-release)
+
+#### Nieuw
+
+- Nieuwe app: sneller lezen; een nieuw bericht of een reactie ververst alleen het deel van het venster waar het gebeurt.
+- Nieuwe app: NVDA+alt+p spreekt de ping meteen uit; tweemaal gedrukt ook het gemiddelde en het pakketverlies.
+- Nieuwe app: met de toets D bereikt u elk gebied van Discord, en het geopende kanaal wordt gemeld als de huidige pagina.
+- Nieuwe app: een menuoptie die andere opties opent, wordt gemeld als een submenu.
+- Oudere app: als u van kanaal wisselt, gaat de focus naar het berichtveld in plaats van de ledenlijst.
+- Beide apps: waar u niet kunt schrijven, gaat de cursor naar het laatste bericht en leest NVDA het voor.
+- Beide apps: rapporten bewaren niets van de teksten, zelfs niet de lengte van de woorden.
+
+#### Opgelost
+
+- Nieuwe app: als u van kanaal wisselt, gaat de focus betrouwbaarder naar het berichtveld.
+- Nieuwe app: Ctrl+End in de berichtenlijst gaat altijd naar het laatste bericht, en veel sneller.
+- Nieuwe app: er gaat geen woord van een bericht meer verloren of wordt afgekapt.
+- Nieuwe app: berichten in de inbox worden met hun tijd voorgelezen, en de naam wordt niet meer tweemaal gelezen.
+- Nieuwe app: als het element onder de cursor verdwijnt, blijft de cursor in de buurt van die plek.
+- Nieuwe app: de Applications-toets opent het menu van het juiste element, ook als het buiten beeld is, en gaat daarna terug naar dezelfde plek.
+- Nieuwe app: activiteiten, servertags en linkkaarten worden volledig voorgelezen.
+
+### 1.4.0
+
+#### Nieuw
+
+- Beide apps: NVDA+alt+n wisselt tussen de bladermodus van de add-on en de eigen toetsenbordtoegang van Discord.
+- Beide apps: categorie Discord App Access in de NVDA-instellingen.
+- Beide apps: deze handleiding, in de 30 talen van Discord.
+- Beide apps: rapporten zijn anoniem.
+- Nieuwe app: als u van server of kanaal wisselt, gaat de focus naar het berichtveld.
+- Nieuwe app: na omhoog scrollen brengt een knop na de berichtenlijst u terug naar de recente berichten; Ctrl+End doet hetzelfde.
+- Nieuwe app: komma en Shift+komma springen naar het einde of het begin van een lijst of bericht.
+- Nieuwe app: Ctrl+6 opent de 6e server op toetsenborden waarop deze toets "-" geeft.
+- Nieuwe app: Enter klapt een kanaalcategorie in of uit en opent knoppen die een menu hebben.
+- Nieuwe app: Escape sluit de inbox, de instellingen en andere dialoogvensters; in het berichtveld gaat het terug naar de bladermodus.
+- Nieuwe app: knoppen die alleen onder de muis verschijnen, zoals „Springen”, zijn bereikbaar.
+- Nieuwe app: NVDA+alt+p spreekt de ping in een spraakkanaal uit.
+- Nieuwe app: als Discord vastloopt, meldt NVDA dat in plaats van mee vast te lopen.
+
+#### Opgelost
+
+- Nieuwe app: typen in het berichtveld hapert niet meer.
+- Nieuwe app: berichten met meerdere regels worden volledig voorgelezen, regel voor regel.
+- Nieuwe app: een bericht dat volgt op een ander van dezelfde persoon, zegt zijn tijd.
+- Nieuwe app: de tekst van een bewerkt bericht wordt niet meer als kop gelezen.
+- Nieuwe app: oudere berichten en lange lijsten (vrienden, leden) worden volledig geladen terwijl u ze leest.
+- Nieuwe app: ongelezen privéberichten bovenaan de serverlijst staan elk op een eigen regel, en elk kan worden geopend.
+- Nieuwe app: Enter kan niet meer per ongeluk een concept verzenden.
+- Nieuwe app: na het verzenden van een bericht wordt het laatste woord niet meer aan het eerste woord van het volgende geplakt.
+- Nieuwe app: de gespreksduur onderbreekt de spraak niet meer.
+- Nieuwe app: in de instellingen wordt het gekozen keuzerondje als geselecteerd gemeld en worden waarden één keer gelezen.
+
+### 1.3.1
+
+#### Nieuw
+
+- Beide apps: NVDA+alt+f toont de spelfouten van het berichtveld.
+- Nieuwe app: verkeerd gespelde woorden laten een geluid horen terwijl u typt, en de Applications-toets biedt correcties aan.
+- Nieuwe app: oudere berichten worden geladen wanneer u de bovenkant van een kanaal bereikt.
+
+#### Opgelost
+
+- Nieuwe app: in het berichtveld opent de Applications-toets het menu van het woord bij de cursor.
+- Nieuwe app: de tekst van het berichtveld wordt maar één keer gelezen.
+
+### 1.3.0
+
+#### Nieuw
+
+- Ondersteuning voor de nieuwe Discord-app (Phoenix): bladermodus zoals op een webpagina, met snelnavigatietoetsen, koppen en regio's, op een pagina die Discord vanzelf volgt.
+- Nieuwe app: Enter op een server of een privébericht opent het.
+- Nieuwe app: microfoon en geluid zijn schakelaars; Ctrl+Shift+M en Ctrl+Shift+D zeggen wat er is veranderd.
+- Nieuwe app: de Applications-toets opent het menu van het element waarop u staat.
+
+### 1.2.1
+
+#### Opgelost
+
+- De vraag over de update laat NVDA niet meer vastlopen, en wordt voorgelezen vóór de knoppen.
+
+### 1.2.0
+
+#### Opgelost
+
+- De add-on werkt samen met de add-on Discord Message Hotkeys.
+
+### 1.1.0
+
+#### Nieuw
+
+- De add-on controleert één keer per dag op updates; u kunt meteen installeren, of morgen of over 7 dagen opnieuw worden gevraagd.
+
+### 1.0.0
+
+Eerste openbare versie, voor de oudere app.
+
+#### Nieuw
+
+- Contextmenu's worden volledig voorgelezen; op de volumeschuifregelaar van de gebruiker gaan omhoog en omlaag door het menu.
+- De serverlijst schakelt vanzelf over naar de focusmodus.
+- De knoppen voor camera, scherm delen en activiteit zeggen wat ze doen.
+- De add-on spreekt de 30 talen van Discord en controleert op GitHub op updates.

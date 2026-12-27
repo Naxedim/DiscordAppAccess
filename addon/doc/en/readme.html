@@ -21,7 +21,7 @@
 <h2>New app</h2>
 <ul><li>Discord&#x27;s own keyboard access works: F6 moves between its areas, Tab between elements. The add-on adds browse mode on top, as with the older app.</li><li>In Discord&#x27;s windows (pinned messages, inbox), the message under the NVDA cursor is hovered, so buttons that only appear under the mouse, such as &quot;Jump&quot;, can be reached. Discord must be in the foreground.</li><li>Browse mode works as on a web page: arrows, quick navigation keys (H for messages, D for regions, B for buttons, K for links, E for edit fields, I for list items), Enter to activate.</li><li>The page follows Discord by itself: new messages, channel changes.</li><li>When you change channel, the focus goes to the message field; where you cannot write, the cursor goes to the last message.</li><li>Older messages load when you reach the top of a channel; long lists (friends, members) load as you reach their end.</li><li>Enter on a server or a direct message opens it; on a channel category, folds or unfolds it.</li><li>Misspelled words play NVDA&#x27;s error sound as you type.</li><li>Microphone and sound are switches: press X to reach them.</li><li>Comma and Shift+comma jump to the end or start of a list or message.</li><li>If Discord freezes, NVDA says so instead of freezing with it.</li></ul>
 <h2>Older app</h2>
-<ul><li>Context menus are read in full; on the user volume slider, left and right change the volume, up and down move through the menu.</li><li>The server list switches to focus mode by itself.</li><li>When you change channel, the focus goes to the message field, not to the member list.</li></ul>
+<ul><li>Context menus are read in full; on the user volume slider, left and right change the volume, up and down move through the menu.</li><li>The server list switches to focus mode by itself.</li><li>When you change channel, the focus goes to the message field, not to the member list, and browse mode stays on: press Enter to write.</li></ul>
 <h2>Updates</h2>
 <p>Once a day, the add-on checks GitHub for a new version and asks before installing it. With &quot;Also offer pre-release versions&quot; checked, it offers test versions too, and says so in its question. Pre-releases are less tested and may have more bugs than stable versions. There is no check when it was installed from the Add-on Store: the Store updates it.</p>
 <h2>Reporting a problem</h2>
@@ -29,5 +29,43 @@
 <p>Questions, ideas and feedback are welcome in the <a href="https://github.com/Naxedim/DiscordAppAccess/discussions">discussions</a>.</p>
 <h2>License</h2>
 <p>GNU General Public License version 2. Author: Naxedim.</p>
+<h2>Release notes</h2>
+<p>The most recent version comes first. The changes of pre-releases 1.3.2 to 1.3.8 are under 1.4.0.</p>
+<h3>1.4.2 (pre-release)</h3>
+<h4>New</h4>
+<ul><li>New app: the search fields (server search, Ctrl+K, emoji) are edit fields; the E key goes to them.</li><li>Older app: when you change channel, browse mode stays on in the message field; press Enter to write.</li><li>This guide has release notes.</li></ul>
+<h4>Fixed</h4>
+<ul><li>Older app: when you change channel, the focus no longer goes to the server search field and no longer stays on the member list.</li></ul>
+<h3>1.4.1 (pre-release)</h3>
+<h4>New</h4>
+<ul><li>New app: faster reading; a new message or a reaction only refreshes the part of the window where it happens.</li><li>New app: NVDA+alt+p says the ping at once; pressed twice, also the average and the packet loss.</li><li>New app: the D key reaches every region of Discord, and the open channel is announced as the current page.</li><li>New app: a menu option that opens other options is announced as a submenu.</li><li>Older app: when you change channel, the focus goes to the message field instead of the member list.</li><li>Both apps: where you cannot write, the cursor goes to the last message and NVDA reads it.</li><li>Both apps: reports keep nothing of the texts, not even the length of the words.</li></ul>
+<h4>Fixed</h4>
+<ul><li>New app: when you change channel, the focus goes to the message field more reliably.</li><li>New app: Ctrl+End in the message list always goes to the last message, and much faster.</li><li>New app: no word of a message is lost or cut any more.</li><li>New app: messages in the inbox are read with their time, and the name is no longer read twice.</li><li>New app: when the element under the cursor disappears, the cursor stays near its place.</li><li>New app: the Applications key opens the menu of the right element even when it is off screen, then goes back to the same place.</li><li>New app: activities, server tags and link cards are read in full.</li></ul>
+<h3>1.4.0</h3>
+<h4>New</h4>
+<ul><li>Both apps: NVDA+alt+n switches between the add-on&#x27;s browse mode and Discord&#x27;s own keyboard access.</li><li>Both apps: Discord App Access category in NVDA&#x27;s settings.</li><li>Both apps: this guide, in the 30 languages of Discord.</li><li>Both apps: reports are anonymous.</li><li>New app: when you change server or channel, the focus goes to the message field.</li><li>New app: after scrolling up, a button after the message list goes back to the recent messages; Ctrl+End does the same.</li><li>New app: comma and Shift+comma jump to the end or start of a list or message.</li><li>New app: Ctrl+6 opens the 6th server on keyboards where this key gives &quot;-&quot;.</li><li>New app: Enter folds or unfolds a channel category and opens buttons that have a menu.</li><li>New app: Escape closes the inbox, the settings and other dialogs; in the message field, it goes back to browse mode.</li><li>New app: buttons that only appear under the mouse, such as &quot;Jump&quot;, can be reached.</li><li>New app: NVDA+alt+p says the ping in a voice channel.</li><li>New app: if Discord freezes, NVDA says so instead of freezing with it.</li></ul>
+<h4>Fixed</h4>
+<ul><li>New app: typing in the message field no longer lags.</li><li>New app: messages with several lines are read in full, line by line.</li><li>New app: a message that follows another one from the same person says its time.</li><li>New app: the text of an edited message is no longer read as a heading.</li><li>New app: older messages and long lists (friends, members) load completely as you read them.</li><li>New app: unread direct messages at the top of the server list are one per line, and each one can be opened.</li><li>New app: Enter can no longer send a draft by mistake.</li><li>New app: after sending a message, its last word is no longer joined to the first word of the next one.</li><li>New app: the call duration no longer interrupts speech.</li><li>New app: in the settings, the chosen radio button is announced as checked and values are read once.</li></ul>
+<h3>1.3.1</h3>
+<h4>New</h4>
+<ul><li>Both apps: NVDA+alt+f lists the spelling errors of the message field.</li><li>New app: misspelled words play a sound as you type, and the Applications key offers corrections.</li><li>New app: older messages load when you reach the top of a channel.</li></ul>
+<h4>Fixed</h4>
+<ul><li>New app: in the message field, the Applications key opens the menu of the word at the cursor.</li><li>New app: the text of the message field is read only once.</li></ul>
+<h3>1.3.0</h3>
+<h4>New</h4>
+<ul><li>Support for the new Discord app (Phoenix): browse mode as on a web page, with quick navigation keys, headings and regions, on a page that follows Discord by itself.</li><li>New app: Enter on a server or a direct message opens it.</li><li>New app: microphone and sound are switches; Ctrl+Shift+M and Ctrl+Shift+D say what changed.</li><li>New app: the Applications key opens the menu of the element you are on.</li></ul>
+<h3>1.2.1</h3>
+<h4>Fixed</h4>
+<ul><li>The update question no longer freezes NVDA, and it is read before its buttons.</li></ul>
+<h3>1.2.0</h3>
+<h4>Fixed</h4>
+<ul><li>The add-on works together with the Discord Message Hotkeys add-on.</li></ul>
+<h3>1.1.0</h3>
+<h4>New</h4>
+<ul><li>The add-on checks for updates once a day; you can install at once, or be asked again tomorrow or in 7 days.</li></ul>
+<h3>1.0.0</h3>
+<p>First public version, for the older app.</p>
+<h4>New</h4>
+<ul><li>Context menus are read in full; on the user volume slider, up and down move through the menu.</li><li>The server list switches to focus mode by itself.</li><li>The camera, screen share and activity buttons say what they do.</li><li>The add-on speaks the 30 languages of Discord and checks for updates on GitHub.</li></ul>
 </body>
 </html>
