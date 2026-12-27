@@ -678,6 +678,18 @@ class Essais(unittest.TestCase):
 			f.write("abîmé")
 		self.assertEqual(maj.lireEtat(chemin)["lastCheck"], 0.0)
 
+	def test_date_de_report_impossible(self):
+		# Audit 1.4.2 : horloge fausse ou fichier abîmé, la recherche automatique ne se faisait plus jamais.
+		chemin = os.path.join(tempfile.mkdtemp(prefix="essai-etat-"), maj.FICHIER_ETAT)
+		maintenant = 100 * maj.JOUR
+		for report in ("NaN", "Infinity", "1e400", "1" + "0" * 400, str(maintenant + 400 * maj.JOUR), "true", "[]", '"demain"'):
+			with open(chemin, "w", encoding="utf-8") as f:
+				f.write('{"lastCheck": 0, "postponedUntil": %s}' % report)
+			etat = maj.lireEtat(chemin)
+			self.assertTrue(maj.doitChercher(maintenant, etat["lastCheck"], etat["postponedUntil"]), report)
+		# Un vrai report, le plus long, compte toujours.
+		self.assertFalse(maj.doitChercher(maintenant, 0, maintenant + 7 * maj.JOUR, demarrage=True))
+
 	def test_jamais_de_boite_native_de_windows(self):
 		with open(os.path.join(ICI, "addon", "globalPlugins", "discordAppAccessUpdate.py"), encoding="utf-8") as f:
 			source = f.read()

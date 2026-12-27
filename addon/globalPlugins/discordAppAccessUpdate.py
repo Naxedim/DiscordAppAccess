@@ -7,6 +7,7 @@ de NVDA est mise à jour par le Store : la recherche automatique ne se fait alor
 
 import hashlib
 import json
+import math
 import os
 import re
 import tempfile
@@ -43,6 +44,9 @@ INTERVALLE = 3 * 60 * 60
 # juste avant les 3 heures, et la recherche se faisait toutes les 4 heures (audit 1.4.2).
 MARGE = 5 * 60
 JOUR = 24 * 60 * 60
+# Un report va jusqu'à 7 jours. Plus loin (horloge fausse ce jour-là, fichier abîmé), il est ignoré : la recherche restait
+# bloquée sans rien dire (audit 1.4.2).
+REPORT_MAX = 8 * JOUR
 DELAI_RESEAU = 20
 TAILLE_MAX = 5 * 1024 * 1024
 SECTION = "discordAppAccess"
@@ -60,9 +64,14 @@ config.conf.spec[SECTION].setdefault("preReleases", "boolean(default=False)")
 INSTALLER, DEMAIN, TROIS_JOURS, SEPT_JOURS = "installer", "demain", "troisJours", "septJours"
 
 
+def reportEnCours(reportee, maintenant):
+	"""La fin du report noté, ou 0 s'il est passé ou impossible."""
+	return reportee if maintenant < reportee <= maintenant + REPORT_MAX else 0
+
+
 def doitChercher(maintenant, derniere, reportee, demarrage=False):
 	"""Une recherche automatique à chaque démarrage de NVDA, puis toutes les 3 heures, sauf pendant un report."""
-	return maintenant >= reportee and (demarrage or maintenant - derniere >= INTERVALLE - MARGE or derniere > maintenant)
+	return not reportEnCours(reportee, maintenant) and (demarrage or maintenant - derniere >= INTERVALLE - MARGE or derniere > maintenant)
 
 
 def lireEtat(chemin):
@@ -72,9 +81,9 @@ def lireEtat(chemin):
 		with open(chemin, encoding="utf-8") as f:
 			lu = json.load(f)
 		for cle in etat:
-			if isinstance(lu.get(cle), (int, float)):
+			if isinstance(lu.get(cle), (int, float)) and math.isfinite(lu[cle]):
 				etat[cle] = float(lu[cle])
-	except (OSError, ValueError, AttributeError):
+	except (OSError, ValueError, AttributeError, OverflowError):
 		pass
 	return etat
 
