@@ -246,12 +246,13 @@ class Defilement:
 		return True
 
 	def _joueurAilleurs(self):
-		"""Vrai si le joueur a fait autre chose depuis Ctrl+Fin : une touche, un autre salon, une autre application. La
+		"""Vrai si le joueur a fait autre chose depuis Ctrl+Fin : une touche, un autre salon, une autre application, une lecture
+		continue (sa touche NVDA n'est pas comptée). La
 		molette s'arrête, et le curseur reste où il l'a mis (audit 1.4.2 : il était ramené au dernier message, lu par-dessus
 		ce que le joueur faisait). Ctrl+Fin de nouveau reprend."""
 		return (
 			getattr(self, "_derniereToucheVoulue", 0) != getattr(self, "_toucheDesRecents", 0)
-			or api.getFocusObject() not in self or self._salonChange())
+			or api.getFocusObject() not in self or self._salonChange() or self._lectureContinue())
 
 	def _pasVersLesRecents(self, ridAvant):
 		# Toute sortie sans nouveau défilement remet _versLesRecents à zéro : sinon Ctrl+Fin croyait la chaîne

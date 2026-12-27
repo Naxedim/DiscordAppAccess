@@ -2063,6 +2063,14 @@ class RetourDuMenu(unittest.TestCase):
 		self.document._selection = (0, 0)
 		del self.nvda[:]
 
+	def test_touche_applications_comptee(self):
+		# Relecture du 27/12 : le focus d'un salon tout juste ouvert, ou Ctrl+Fin, pouvait fermer le menu.
+		avant = time.monotonic()
+		self.document._salonOuvertA = avant - 1
+		self.document.menuDemande(self.message)
+		self.assertGreaterEqual(self.document._derniereToucheVoulue, avant)
+		self.assertTrue(self.document._toucheDepuisLOuverture())
+
 	def test_ferme_par_echap(self):
 		# Discord rend le focus au message, à la fenêtre ou à la zone pour écrire.
 		for ouRevient in (self.message, self.document.rootNVDAObject, self.zone):
@@ -3032,11 +3040,18 @@ class EntreeSurUnServeur(unittest.TestCase):
 			def autreSalon():
 				salon[0] = True
 
-			for geste in (touche, autreFenetre, autreSalon):
+			def lectureContinue():
+				lecture.append(1)
+
+			lecture = []
+			document._lectureContinue = lambda: bool(lecture)
+			for geste in (touche, autreFenetre, autreSalon, lectureContinue):
+				lecture.clear()
 				lancer()
 				geste()
 				self.assertEqual((pas(), document._versLesRecents, lus), (0, 0, []), geste.__name__)
 			# Ctrl+Fin pressé de nouveau en chemin : la chaîne reprend.
+			lecture.clear()
 			lancer()
 			touche()
 			document.allerAuxRecents()

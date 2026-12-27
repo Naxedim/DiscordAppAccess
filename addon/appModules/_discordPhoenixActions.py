@@ -315,6 +315,10 @@ class Actions:
 	# Menu de la touche Applications : ouvert depuis le mode navigation, il y ramène en se fermant.
 
 	def menuDemande(self, cible):
+		# Cette touche ne passe pas par getAlternativeScript : notée ici, pour que le focus d'un salon qui vient de s'ouvrir et
+		# Ctrl+Fin s'arrêtent (relecture du 27/12 : ils pouvaient fermer le menu). Pas Ctrl+Maj+M : couper le micro n'empêche
+		# pas le focus d'aller dans le champ.
+		self._derniereTouche = self._derniereToucheVoulue = time.monotonic()
 		self._avantMenu = {
 			"cible": cible, "ancre": self._ancre(), "place": self._selection[0], "demande": time.monotonic(),
 			"ouvert": False, "echap": False,
