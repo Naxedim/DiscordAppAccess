@@ -3368,7 +3368,8 @@ class RelectureParZone(unittest.TestCase):
 				zone.rid for zone in arbre.enfants[0].enfants] != document._zones.ridsDuVolet():
 			document._toutSale = True
 			return True
-		if reperes.signature(reperes.noeudListeDesMessages(arbre)) == document._signatureListe:
+		if document._liste is None or (
+				reperes.signature(reperes.noeudListeDesMessages(arbre)) == document._signatureListe):
 			return False
 		document._zones.zoneDesMessages().marques.add(self.zones.LISTE)
 		return True
@@ -3499,6 +3500,29 @@ class RelectureParZone(unittest.TestCase):
 		self.assertEqual(self.fenetre.lectures, [(20,)])
 		self.assertEqual(self.completes, ["première"])
 		self._comme_une_lecture_complete()
+
+	def test_conversation_vide_puis_premiers_messages(self):
+		# Audit 1.4.2 : salon lu avant l'arrivée de ses messages, chacun était vu avec 10 s de retard.
+		self.fenetre.messages.clear()
+		self.document._relire("vide")
+		self.assertIsNone(self.document._zones.liste)
+		horloge = [time.monotonic()]
+		with unittest.mock.patch.object(self.surveillance.time, "monotonic", lambda: horloge[0]):
+			def attendre(secondes):
+				for _ in range(int(secondes * 2)):
+					horloge[0] += 0.5
+					self.document._relireSiBesoin()
+			self.fenetre.messages.append([1, "premier", None])
+			attendre(2.5)
+			self._comme_une_lecture_complete()
+			self.assertIsNotNone(self.document._zones.liste)
+			# Ensuite, la sonde suit la liste : le message suivant est lu tout de suite, et lui seul.
+			self.fenetre.lectures.clear()
+			self.fenetre.messages.append([2, "deuxième", None])
+			attendre(0.5)
+			self._comme_une_lecture_complete()
+			self.assertEqual(self.fenetre.lectures, [(3, 2)])
+		self.assertEqual(self.completes, ["première", "vide"])
 
 	def test_retour_dans_discord_tout_relu(self):
 		for zone in self.document._zones.zones:

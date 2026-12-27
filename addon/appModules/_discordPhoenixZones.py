@@ -60,6 +60,7 @@ class Zone:
 		self.parent, self.rang = parent, rang
 		# De la zone à la liste des messages, les deux comprises ; vide si la liste n'est pas dans cette zone.
 		self.chemin = chemin
+		# marques : RESTE, LISTE, et des identifiants de messages.
 		self.marques = set()
 		self.lueA = lueA
 		self.indexer()
@@ -113,6 +114,20 @@ class Zones:
 			if suite:
 				return [noeud] + suite
 		return []
+
+	def chercherLaListe(self):
+		"""Une liste de messages est-elle apparue ? Un salon peut être lu avant l'arrivée de ses messages, ou une conversation
+		vide recevoir le premier : sans la liste, chaque message suivant n'était vu qu'au bout de 10 s (audit 1.4.2)."""
+		if self.liste is not None:
+			return False
+		self.liste = reperes.noeudListeDesMessages(self.racine)
+		if self.liste is None:
+			return False
+		for zone in self.zones:
+			zone.chemin = self._cheminVers(zone.noeud)
+			if zone.chemin:
+				zone.indexer()
+		return True
 
 	def ridsDuVolet(self):
 		"""Les zones du grand volet : une de plus ou de moins (liste des membres montrée, cachée) = tout relire."""

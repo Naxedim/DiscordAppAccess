@@ -11,6 +11,7 @@ import time
 import addonHandler
 import api
 import braille
+import controlTypes
 import winUser
 import wx
 from logHandler import log
@@ -49,6 +50,9 @@ DELAI_RETOUR = 50
 AGE_ZONE_DU_CURSEUR = 1.0
 AGE_ZONE = 10.0
 AGE_ZONE_PERIMEE = 25.0
+# Conversation sans aucun message (pas encore arrivés, ou vide) : la sonde n'a pas de liste à suivre ; la zone du champ
+# pour écrire est relue au bout de ce temps (secondes), quelques millisecondes à chaque fois.
+AGE_SANS_LISTE = 2.0
 BUDGET_DES_ZONES = 0.015
 AGE_MAX_COMPLET = 60.0
 AGE_MAX_COMPLET_AVANT_TOUCHE = 30.0
@@ -75,6 +79,9 @@ DELAI_APRES_ECHECS = 10.0
 
 # Champ pour écrire pas encore là une seconde après le changement de salon : encore tant d'essais, un par seconde.
 ESSAIS_ZONE = 3
+
+
+ROLES_DE_CHAMP = {controlTypes.Role.EDITABLETEXT, controlTypes.Role.COMBOBOX}
 
 
 def _etats(page):
@@ -337,6 +344,12 @@ class Surveillance:
 				return zone, place
 		return None, None
 
+	def _zonesDesChamps(self):
+		"""(zone, place) de chaque champ où l'on écrit : celui de la conversation, celui de « Modifier le message »."""
+		places = [self._zones.zoneDe(fiche.noeud.rid) for fiche in self._page.fiches
+			if fiche.noeud.role in ROLES_DE_CHAMP and fiche.noeud.rid is not None]
+		return [(zone, place) for zone, place in places if zone is not None]
+
 	def _relireZones(self, avantTouche=False, seulementMarquees=False):
 		"""Relit les zones marquées, puis celles qui sont trop vieilles. Vrai si la page a changé."""
 		zones = self._zones
@@ -355,6 +368,10 @@ class Surveillance:
 					ici.marques.add(message)
 				if avantTouche and not ici.chemin and debut - ici.lueA > AGE_ZONE_DU_CURSEUR:
 					ici.marques.add(RESTE)
+			if zones.liste is None:
+				for zone, _place in self._zonesDesChamps():
+					if debut - zone.lueA > AGE_SANS_LISTE:
+						zone.marques.add(RESTE)
 		faites, change = 0, False
 		self._zonesEnCours = True
 		try:
@@ -380,6 +397,8 @@ class Surveillance:
 			self._zonesEnCours = False
 		if not faites:
 			return False
+		if change:
+			zones.chercherLaListe()
 		self._derniereLecture = time.monotonic()
 		self._compter("zone", self._derniereLecture - debut)
 		noterSiLente("zone", self._derniereLecture - debut)
