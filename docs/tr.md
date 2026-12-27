@@ -72,7 +72,7 @@ GNU General Public License version 2. Yazar: Naxedim.
 
 ## Sürüm notları
 
-En yeni sürüm en üsttedir. 1.3.2 ile 1.3.8 arasındaki ön sürümlerin değişiklikleri 1.4.0 altındadır.
+En yeni sürüm en üsttedir.
 
 ### 1.4.2 (ön sürüm)
 

@@ -72,7 +72,7 @@ GNU General Public License version 2. Autor: Naxedim.
 
 ## Poznámky k verzím
 
-Nejnovější verze je uvedena jako první. Změny z předběžných verzí 1.3.2 až 1.3.8 jsou uvedeny u verze 1.4.0.
+Nejnovější verze je uvedena jako první.
 
 ### 1.4.2 (předběžná verze)
 

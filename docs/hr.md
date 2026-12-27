@@ -72,7 +72,7 @@ GNU General Public License version 2. Autor: Naxedim.
 
 ## Bilješke o izdanjima
 
-Najnovija verzija je prva. Promjene probnih verzija od 1.3.2 do 1.3.8 navedene su pod 1.4.0.
+Najnovija verzija je prva.
 
 ### 1.4.2 (probna verzija)
 

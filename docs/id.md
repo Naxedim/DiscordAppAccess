@@ -72,7 +72,7 @@ GNU General Public License version 2. Pembuat: Naxedim.
 
 ## Catatan rilis
 
-Versi terbaru ada di urutan pertama. Perubahan pada pra-rilis 1.3.2 sampai 1.3.8 tercantum di bawah 1.4.0.
+Versi terbaru ada di urutan pertama.
 
 ### 1.4.2 (pra-rilis)
 

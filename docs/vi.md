@@ -72,7 +72,7 @@ GNU General Public License version 2. Tác giả: Naxedim.
 
 ## Ghi chú phát hành
 
-Phiên bản mới nhất nằm trên cùng. Các thay đổi của những bản phát hành trước từ 1.3.2 đến 1.3.8 nằm trong mục 1.4.0.
+Phiên bản mới nhất nằm trên cùng.
 
 ### 1.4.2 (bản phát hành trước)
 

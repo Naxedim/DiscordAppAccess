@@ -72,7 +72,7 @@ GNU General Public License version 2. Autor: Naxedim.
 
 ## Notas de versão
 
-A versão mais recente vem primeiro. As mudanças das versões de pré-lançamento 1.3.2 a 1.3.8 estão em 1.4.0.
+A versão mais recente vem primeiro.
 
 ### 1.4.2 (pré-lançamento)
 

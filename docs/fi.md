@@ -72,7 +72,7 @@ GNU General Public License version 2. Tekijä: Naxedim.
 
 ## Julkaisutiedot
 
-Uusin versio on ensimmäisenä. Esiversioiden 1.3.2–1.3.8 muutokset ovat kohdassa 1.4.0.
+Uusin versio on ensimmäisenä.
 
 ### 1.4.2 (esiversio)
 

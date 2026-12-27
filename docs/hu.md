@@ -72,7 +72,7 @@ GNU General Public License version 2. Szerző: Naxedim.
 
 ## Kiadási megjegyzések
 
-A legújabb verzió van elöl. Az 1.3.2–1.3.8 előzetes verziók változásai az 1.4.0 alatt találhatók.
+A legújabb verzió van elöl.
 
 ### 1.4.2 (előzetes verzió)
 

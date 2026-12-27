@@ -72,7 +72,7 @@ GNU General Public License version 2. Autor: Naxedim.
 
 ## Note de versiune
 
-Cea mai recentă versiune este prima. Modificările versiunilor preliminare de la 1.3.2 la 1.3.8 se află la 1.4.0.
+Cea mai recentă versiune este prima.
 
 ### 1.4.2 (versiune preliminară)
 
