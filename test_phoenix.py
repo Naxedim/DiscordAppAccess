@@ -2272,13 +2272,31 @@ def _documentPhoenix():
 		def _activateNVDAObject(self, obj):
 			self.actives.append(obj)
 
+	class ElementDeNVDA:
+		"""TextInfoQuickNavItem de NVDA : ce qui est fait est noté dans document.faits, avec la place de l'élément."""
+
+		def __init__(self, itemType, document, textInfo):
+			self.itemType, self.document, self.textInfo = itemType, document, textInfo
+
+		def isChild(self, parent):
+			return "règle de NVDA"
+
+		def report(self, readUnit=None):
+			self.document.faits.append(("dit", self.textInfo))
+
+		def moveTo(self):
+			self.document.faits.append(("va", self.textInfo))
+
+		def activate(self):
+			self.document.faits.append(("active", self.textInfo))
+
 	offsets = _module("textInfos.offsets", OffsetsTextInfo=type("OffsetsTextInfo", (), {}), Offsets=tuple)
 	champ = type("ControlField", (dict,), {
 		"PRESCAT_CONTAINER": "conteneur", "getPresentationCategory": lambda self, *args, **kwargs: "une ligne"})
 	_module("textInfos", offsets=offsets, FieldCommand=lambda commande, champ: (commande, champ), ControlField=champ,
 		UNIT_CONTROLFIELD="controlField")
 	_module("browseMode", BrowseModeDocumentTreeInterceptor=Interceptor,
-		BrowseModeDocumentTextInfo=type("BrowseModeDocumentTextInfo", (), {}), TextInfoQuickNavItem=object)
+		BrowseModeDocumentTextInfo=type("BrowseModeDocumentTextInfo", (), {}), TextInfoQuickNavItem=ElementDeNVDA)
 	for nom in ("braille", "wx"):
 		_module(nom)
 	# Discord au premier plan, quelle que soit la fenêtre.
@@ -2439,6 +2457,20 @@ class EntreeSurUnServeur(unittest.TestCase):
 			browse.reportPassThrough = ancien
 		self.assertFalse(document.passThrough)
 		self.assertEqual((len(annonces), len(selections)), (1, 1))
+
+	def test_titres_ranges_par_niveau_dans_la_liste_des_elements(self):
+		# Audit 1.4.2 : NVDA+F7 montrait les titres à plat, un titre ne contenant pas le suivant.
+		texte = sys.modules["appModules._discordPhoenixTexte"]
+
+		def titre(niveau, genre="heading"):
+			element = texte.ElementRapide.__new__(texte.ElementRapide)
+			element.itemType = genre
+			element.fiche = types.SimpleNamespace(champ={"role": Role.HEADING, "level": niveau} if niveau else None)
+			return element
+		self.assertEqual([titre(a).isChild(titre(b)) for a, b in ((2, 1), (3, 1), (2, 2), (1, 2), (None, 1), (2, None))],
+			[True, True, False, False, False, False])
+		# Les autres éléments : règle de NVDA (contenu ou non).
+		self.assertEqual(titre(2, "landmark").isChild(titre(1)), "règle de NVDA")
 
 	def test_interrupteur_nomme_dans_la_liste_des_elements(self):
 		# Audit 1.3.4 : NVDA+F7 disait « Sans étiquette ; interrupteur ; activé ; Rendre muet ».

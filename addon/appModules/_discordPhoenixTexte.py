@@ -112,6 +112,14 @@ class ElementRapide(browseMode.TextInfoQuickNavItem):
 		obj = self.document._objetDeFiche(self.fiche)
 		return obj if obj is not None else self.document.rootNVDAObject
 
+	def isChild(self, parent):
+		if self.itemType == "heading":
+			# Les titres se suivent sans se contenir : seul leur niveau les range, comme sur une page web (audit 1.4.2 : liste
+			# plate dans NVDA+F7).
+			niveau, niveauDuParent = ((element.fiche.champ or {}).get("level") for element in (self, parent))
+			return bool(niveau and niveauDuParent and niveau > niveauDuParent)
+		return super().isChild(parent)
+
 	def moveTo(self):
 		if self.document.passThrough and self.document._objetDeFiche(self.fiche) is None:
 			# Bouton ajouté par l'extension, en mode formulaire : NVDA donnerait le focus à la racine (relecture du
