@@ -21,7 +21,7 @@ Bu tuşlar yalnızca Discord'da çalışır. NVDA+alt ile başlayanlar değişti
 - Ctrl+End: mesaj listesinde son mesaja gider.
 - Applications veya Shift+F10: üzerinde bulunduğunuz öğenin menüsü; yanlış yazılmış bir kelimede düzeltmeler.
 - NVDA+alt+f: mesaj alanındaki yazım hatalarını listele.
-- NVDA+alt+p: bir ses kanalında ping değerini söyle; iki kez basılırsa ortalamayı ve paket kaybını da söyler.
+- NVDA+alt+p: bir ses kanalında ping değerini söyle; iki kez basılırsa ortalamayı ve paket kaybını da söyler (yeni uygulama).
 - Ctrl+Shift+M ve Ctrl+Shift+D: Discord'un mikrofon ve ses tuşları; NVDA neyin değiştiğini söyler.
 - Ctrl+6: bu tuşun "-" verdiği klavyelerde (Fransız AZERTY) 6. sunucuyu aç.
 - NVDA+alt+m: son menü seçeneğine dön (eski uygulama).

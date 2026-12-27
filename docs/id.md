@@ -21,7 +21,7 @@ Tombol-tombol ini hanya berfungsi di Discord. Tombol yang diawali NVDA+alt dapat
 - Ctrl+End: di daftar pesan, pergi ke pesan terakhir.
 - Applications atau Shift+F10: menu elemen yang sedang aktif; pada kata yang salah eja, koreksinya.
 - NVDA+alt+f: daftar kesalahan ejaan di kolom pesan.
-- NVDA+alt+p: di saluran suara, ucapkan ping; ditekan dua kali, juga rata-rata dan kehilangan paket.
+- NVDA+alt+p: di saluran suara, ucapkan ping; ditekan dua kali, juga rata-rata dan kehilangan paket (aplikasi baru).
 - Ctrl+Shift+M dan Ctrl+Shift+D: tombol Discord untuk mikrofon dan suara; NVDA menyebutkan apa yang berubah.
 - Ctrl+6: buka server ke-6, pada keyboard yang tombol ini menghasilkan "-" (AZERTY Prancis).
 - NVDA+alt+m: kembali ke opsi menu terakhir (aplikasi lama).

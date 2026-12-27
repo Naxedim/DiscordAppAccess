@@ -134,13 +134,13 @@ msgid "Discord is not in the foreground, menu not opened"
 msgstr "Discord není v popředí, nabídka nebyla otevřena"
 
 msgid "Discord: turn browse mode on or off in Discord"
-msgstr "Discord: zapnout nebo vypnout režim procházení v aplikaci Discord"
+msgstr "Discord: zapnout nebo vypnout režim prohlížení v aplikaci Discord"
 
 msgid "Browse mode on in Discord"
-msgstr "Režim procházení zapnut v aplikaci Discord"
+msgstr "Režim prohlížení zapnut v aplikaci Discord"
 
 msgid "Browse mode off in Discord, Discord keyboard navigation"
-msgstr "Režim procházení vypnut v aplikaci Discord, klávesová navigace aplikace Discord"
+msgstr "Režim prohlížení vypnut v aplikaci Discord, klávesová navigace aplikace Discord"
 
 msgid "Use &browse mode in the new Discord app"
 msgstr "Používat &režim prohlížení v nové aplikaci Discord"
@@ -170,7 +170,7 @@ msgid "Discord App Access {version} is already installed, restart NVDA to use it
 msgstr "Discord App Access {version} je už nainstalován, pro použití restartujte NVDA"
 
 msgid "Discord App Access is updated by the Add-on Store"
-msgstr "Discord App Access aktualizuje Obchod s doplňky"
+msgstr "Discord App Access aktualizuje Katalog doplňků"
 
 msgid "This command is for the new Discord app"
 msgstr "Tento příkaz je pro novou aplikaci Discord"

@@ -134,13 +134,13 @@ msgid "Discord is not in the foreground, menu not opened"
 msgstr "A Discord nincs az előtérben, a menü nem nyílt meg"
 
 msgid "Discord: turn browse mode on or off in Discord"
-msgstr "Discord: böngészési mód be- vagy kikapcsolása a Discordban"
+msgstr "Discord: böngészőmód be- vagy kikapcsolása a Discordban"
 
 msgid "Browse mode on in Discord"
-msgstr "Böngészési mód bekapcsolva a Discordban"
+msgstr "Böngészőmód bekapcsolva a Discordban"
 
 msgid "Browse mode off in Discord, Discord keyboard navigation"
-msgstr "Böngészési mód kikapcsolva a Discordban, a Discord billentyűzetes navigációja"
+msgstr "Böngészőmód kikapcsolva a Discordban, a Discord billentyűzetes navigációja"
 
 msgid "Use &browse mode in the new Discord app"
 msgstr "&Böngészőmód használata az új Discord alkalmazásban"

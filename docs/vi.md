@@ -21,7 +21,7 @@ Các phím này chỉ hoạt động trong Discord. Các phím bắt đầu bằ
 - Ctrl+End: trong danh sách tin nhắn, đi đến tin nhắn cuối cùng.
 - Applications hoặc Shift+F10: menu của phần tử bạn đang ở; trên một từ sai chính tả, các gợi ý sửa.
 - NVDA+alt+f: liệt kê các lỗi chính tả của ô tin nhắn.
-- NVDA+alt+p: trong kênh thoại, đọc độ trễ ping; nhấn hai lần để đọc cả mức trung bình và tỷ lệ mất gói.
+- NVDA+alt+p: trong kênh thoại, đọc độ trễ ping; nhấn hai lần để đọc cả mức trung bình và tỷ lệ mất gói (ứng dụng mới).
 - Ctrl+Shift+M và Ctrl+Shift+D: phím của Discord cho micrô và âm thanh; NVDA cho biết điều gì đã thay đổi.
 - Ctrl+6: mở máy chủ thứ 6, trên các bàn phím mà phím này cho ra "-" (AZERTY của Pháp).
 - NVDA+alt+m: quay lại tùy chọn menu cuối cùng (ứng dụng cũ).

@@ -21,7 +21,7 @@ Estas teclas solo funcionan en Discord. Las que empiezan por NVDA+alt se pueden 
 - Ctrl+Fin: en la lista de mensajes, ir al último mensaje.
 - Aplicaciones o Mayús+F10: menú del elemento en el que estás; en una palabra mal escrita, las correcciones.
 - NVDA+alt+f: enumerar los errores de ortografía del campo de mensaje.
-- NVDA+alt+p: en un canal de voz, decir el ping; con dos pulsaciones, también la media y la pérdida de paquetes.
+- NVDA+alt+p: en un canal de voz, decir el ping; con dos pulsaciones, también la media y la pérdida de paquetes (aplicación nueva).
 - Ctrl+Mayús+M y Ctrl+Mayús+D: teclas de Discord para el micrófono y el sonido; NVDA dice qué ha cambiado.
 - Ctrl+6: abrir el 6.º servidor, en teclados donde esta tecla da "-" (AZERTY francés).
 - NVDA+alt+m: volver a la última opción del menú (aplicación anterior).

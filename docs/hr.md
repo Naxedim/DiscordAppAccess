@@ -6,10 +6,10 @@ Omogućuje korištenje obje Discordove desktop aplikacije s NVDA čitačem: nove
 
 U novoj aplikaciji pritisnite NVDA+alt+n za prebacivanje između njih, u bilo kojem trenutku; NVDA kaže koji je uključen. Odabir se čuva nakon ponovnog pokretanja NVDA.
 
-- Način dodatka (prema zadanim postavkama uključeno): način pregledavanja, kao na web-stranici, sa svim poboljšanjima opisanima u nastavku.
+- Način dodatka (prema zadanim postavkama uključeno): modus pregleda, kao na web-stranici, sa svim poboljšanjima opisanima u nastavku.
 - Discordov vlastiti način: dodatak ne stvara stranicu. Krećete se Discordovim tipkama (Tab, strelice, F6), a sve Discordove tipke stižu do njega, na primjer Q, R ili E na poruci.
 
-Isti se odabir nalazi u NVDA postavkama, kategorija Discord App Access: „Koristi način pregledavanja u novoj aplikaciji Discord“. Starija aplikacija već je web-stranica: uvijek zadržava način pregledavanja, a za Discordove tipke u njoj dovoljno je NVDA+razmaknica.
+Isti se odabir nalazi u NVDA postavkama, kategorija Discord App Access: „Koristi modus pregleda u novoj aplikaciji Discord“. Starija aplikacija već je web-stranica: uvijek zadržava modus pregleda, a za Discordove tipke u njoj dovoljno je NVDA+razmaknica.
 
 ## Tipke
 
@@ -17,31 +17,31 @@ Ove tipke rade samo u Discordu. One koje počinju s NVDA+alt mogu se promijeniti
 
 - NVDA+F5: ponovno pročitaj cijeli prozor (nova aplikacija).
 - NVDA+F7: popis naslova, poveznica, gumba i drugih elemenata (nova aplikacija).
-- Escape: zatvori dijalog u kojem se nalaziš; u polju za poruku, povratak u način pregledavanja.
+- Escape: zatvori dijalog u kojem se nalaziš; u polju za poruku, povratak u modus pregleda.
 - Ctrl+End: u popisu poruka, idi na posljednju poruku.
 - Applications ili Shift+F10: izbornik elementa na kojem se nalaziš; na pogrešno napisanoj riječi, ispravci.
 - NVDA+alt+f: popis pravopisnih pogrešaka u polju za poruku.
-- NVDA+alt+p: u glasovnom kanalu, izgovori ping; dvaput pritisnuto, i prosjek i gubitak paketa.
+- NVDA+alt+p: u glasovnom kanalu, izgovori ping; dvaput pritisnuto, i prosjek i gubitak paketa (nova aplikacija).
 - Ctrl+Shift+M i Ctrl+Shift+D: Discordove tipke za mikrofon i zvuk; NVDA kaže što se promijenilo.
 - Ctrl+6: otvori 6. poslužitelj, na tipkovnicama na kojima ta tipka daje "-" (francuski AZERTY).
 - NVDA+alt+m: povratak na zadnju opciju izbornika (starija aplikacija).
 - NVDA+alt+r: spremi anonimno izvješće o trenutnom elementu.
-- NVDA+alt+n: prebacivanje između načina dodatka i Discordovog vlastitog načina, način pregledavanja uključen ili isključen (nova aplikacija).
+- NVDA+alt+n: prebacivanje između načina dodatka i Discordovog vlastitog načina, modus pregleda uključen ili isključen (nova aplikacija).
 
 ## Postavke
 
 U NVDA postavkama kategorija Discord App Access ima tri opcije i dva gumba:
 
-- Koristi način pregledavanja u novoj aplikaciji Discord (prema zadanim postavkama uključeno). Kada je isključeno, dodatak ne stvara stranicu: koristite Discordov vlastiti pristup tipkovnicom (Tab, strelice, F6), a sve Discordove tipke stižu do njega, na primjer Q, R ili E na poruci. NVDA+alt+n radi isto. Starija aplikacija se ne mijenja.
+- Koristi modus pregleda u novoj aplikaciji Discord (prema zadanim postavkama uključeno). Kada je isključeno, dodatak ne stvara stranicu: koristite Discordov vlastiti pristup tipkovnicom (Tab, strelice, F6), a sve Discordove tipke stižu do njega, na primjer Q, R ili E na poruci. NVDA+alt+n radi isto. Starija aplikacija se ne mijenja.
 - Automatski provjeri ažuriranja na GitHubu (ne prikazuje se kada dodatak dolazi iz trgovine Add-on Store).
 - Nudi i probne verzije (prema zadanim postavkama isključeno; ne prikazuje se kada dodatak dolazi iz trgovine Add-on Store). Probne verzije su testne verzije objavljene na GitHubu prije službene. Manje su testirane i mogu imati više pogrešaka od stabilnih verzija.
 - Potraži stabilnu verziju i Potraži probnu verziju: dva gumba koja odmah traže na GitHubu (ne prikazuju se kada dodatak dolazi iz trgovine Add-on Store).
 
 ## Nova aplikacija
 
-- Discordov vlastiti pristup tipkovnicom radi: F6 se kreće između njegovih područja, Tab između elemenata. Dodatak povrh toga dodaje način pregledavanja, kao kod starije aplikacije.
+- Discordov vlastiti pristup tipkovnicom radi: F6 se kreće između njegovih područja, Tab između elemenata. Dodatak povrh toga dodaje modus pregleda, kao kod starije aplikacije.
 - U Discordovim prozorima (prikvačene poruke, pristigla pošta) poruka pod NVDA kursorom označava se mišem, pa se mogu dosegnuti gumbi koji se pojavljuju samo pod mišem, poput „Idi“. Discord mora biti u prvom planu.
-- Način pregledavanja radi kao na web stranici: strelice, tipke za brzu navigaciju (H za poruke, D za regije, B za gumbe, K za poveznice, E za polja za uređivanje, I za stavke popisa), Enter za aktiviranje.
+- Modus pregleda radi kao na web stranici: strelice, tipke za brzu navigaciju (H za poruke, D za regije, B za gumbe, K za poveznice, E za polja za uređivanje, I za stavke popisa), Enter za aktiviranje.
 - Stranica sama prati Discord: nove poruke, promjene kanala.
 - Kad promijenite kanal, fokus ide u polje za poruku; gdje ne možete pisati, kursor ide na posljednju poruku.
 - Starije poruke učitavaju se kad stigneš na vrh kanala; dugi popisi (prijatelji, članovi) učitavaju se kad stigneš do njihova kraja.
@@ -55,7 +55,7 @@ U NVDA postavkama kategorija Discord App Access ima tri opcije i dva gumba:
 
 - Kontekstni izbornici čitaju se u cijelosti; na klizaču glasnoće korisnika, lijevo i desno mijenjaju glasnoću, gore i dolje kreću se kroz izbornik.
 - Popis poslužitelja sam prelazi u način fokusa.
-- Kad promijenite kanal, fokus ide u polje za poruku, a ne na popis članova, a način pregledavanja ostaje uključen: pritisnite Enter za pisanje.
+- Kad promijenite kanal, fokus ide u polje za poruku, a ne na popis članova, a modus pregleda ostaje uključen: pritisnite Enter za pisanje.
 
 ## Ažuriranja
 
@@ -85,8 +85,8 @@ Najnovija verzija je prva.
 - Nova aplikacija: tipka D dolazi do svake regije Discorda, a otvoreni kanal najavljuje se kao trenutna stranica.
 - Nova aplikacija: opcija izbornika koja otvara druge opcije najavljuje se kao podizbornik.
 - Starija aplikacija: kad promijenite kanal, fokus ide u polje za poruku umjesto na popis članova.
-- Starija aplikacija: kad promijenite kanal, način pregledavanja ostaje uključen u polju za poruku; pritisnite Enter za pisanje.
-- Starija aplikacija: NVDA+alt+n i postavka načina pregledavanja više se ne odnose na nju; uvijek zadržava način pregledavanja.
+- Starija aplikacija: kad promijenite kanal, modus pregleda ostaje uključen u polju za poruku; pritisnite Enter za pisanje.
+- Starija aplikacija: NVDA+alt+n i postavka modusa pregleda više se ne odnose na nju; uvijek zadržava modus pregleda.
 - Obje aplikacije: gdje ne možete pisati, kursor ide na posljednju poruku i NVDA je pročita.
 - Obje aplikacije: dva gumba u postavkama za traženje stabilnog ažuriranja ili probne verzije.
 - Obje aplikacije: ažuriranja se traže pri svakom pokretanju NVDA-a i svaka 3 sata; pitanje se može odgoditi za 1, 3 ili 7 dana, a zatvaranje ga odgađa za jedan dan.
@@ -107,7 +107,7 @@ Najnovija verzija je prva.
 
 #### Novo
 
-- Obje aplikacije: NVDA+alt+n prebacuje između načina pregledavanja dodatka i Discordovog vlastitog pristupa tipkovnicom.
+- Obje aplikacije: NVDA+alt+n prebacuje između modusa pregleda dodatka i Discordovog vlastitog pristupa tipkovnicom.
 - Obje aplikacije: kategorija Discord App Access u NVDA postavkama.
 - Obje aplikacije: ovaj vodič, na 30 jezika Discorda.
 - Obje aplikacije: izvješća su anonimna.
@@ -116,7 +116,7 @@ Najnovija verzija je prva.
 - Nova aplikacija: zarez i Shift+zarez skaču na kraj ili početak popisa ili poruke.
 - Nova aplikacija: Ctrl+6 otvara 6. poslužitelj na tipkovnicama na kojima ta tipka daje "-".
 - Nova aplikacija: Enter sažima ili proširuje kategoriju kanala i otvara gumbe koji imaju izbornik.
-- Nova aplikacija: Escape zatvara pristiglu poštu, postavke i druge dijaloge; u polju za poruku vraća u način pregledavanja.
+- Nova aplikacija: Escape zatvara pristiglu poštu, postavke i druge dijaloge; u polju za poruku vraća u modus pregleda.
 - Nova aplikacija: mogu se dosegnuti gumbi koji se pojavljuju samo pod mišem, poput „Idi“.
 - Nova aplikacija: NVDA+alt+p izgovara ping u glasovnom kanalu.
 - Nova aplikacija: ako se Discord zamrzne, NVDA to kaže umjesto da se zamrzne s njim.
@@ -151,7 +151,7 @@ Najnovija verzija je prva.
 
 #### Novo
 
-- Podrška za novu Discord aplikaciju (Phoenix): način pregledavanja kao na web-stranici, s tipkama za brzu navigaciju, naslovima i regijama, na stranici koja sama prati Discord.
+- Podrška za novu Discord aplikaciju (Phoenix): modus pregleda kao na web-stranici, s tipkama za brzu navigaciju, naslovima i regijama, na stranici koja sama prati Discord.
 - Nova aplikacija: Enter na poslužitelju ili izravnoj poruci otvara ga.
 - Nova aplikacija: mikrofon i zvuk su prekidači; Ctrl+Shift+M i Ctrl+Shift+D kažu što se promijenilo.
 - Nova aplikacija: tipka Applications otvara izbornik elementa na kojem se nalazite.

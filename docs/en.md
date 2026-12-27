@@ -21,7 +21,7 @@ These keys work only in Discord. Those that start with NVDA+alt can be changed: 
 - Ctrl+End: in the message list, go to the last message.
 - Applications or Shift+F10: menu of the element you are on; on a misspelled word, the corrections.
 - NVDA+alt+f: list the spelling errors of the message field.
-- NVDA+alt+p: in a voice channel, say the ping; pressed twice, also the average and the packet loss.
+- NVDA+alt+p: in a voice channel, say the ping; pressed twice, also the average and the packet loss (new app).
 - Ctrl+Shift+M and Ctrl+Shift+D: Discord's keys for microphone and sound; NVDA says what changed.
 - Ctrl+6: open the 6th server, on keyboards where this key gives "-" (French AZERTY).
 - NVDA+alt+m: back to the last menu option (older app).

@@ -21,7 +21,7 @@ Tas pats pasirinkimas yra NVDA nustatymuose, kategorijoje Discord App Access: �
 - Ctrl+End: žinučių sąraše eiti į paskutinę žinutę.
 - Applications arba Shift+F10: elemento, kuriame esate, meniu; ties klaidingai parašytu žodžiu – pataisymai.
 - NVDA+alt+f: išvardyti rašybos klaidas žinutės lauke.
-- NVDA+alt+p: balso kanale pasakyti ryšio vėlinimą (ping); paspaudus du kartus – ir vidurkį bei paketų praradimą.
+- NVDA+alt+p: balso kanale pasakyti ryšio vėlinimą (ping); paspaudus du kartus – ir vidurkį bei paketų praradimą (nauja programa).
 - Ctrl+Shift+M ir Ctrl+Shift+D: Discord klavišai mikrofonui ir garsui; NVDA pasako, kas pasikeitė.
 - Ctrl+6: atidaryti 6-ą serverį klaviatūrose, kuriose šis klavišas rašo „-“ (prancūziška AZERTY).
 - NVDA+alt+m: grįžti prie paskutinio meniu punkto (senesnė programa).

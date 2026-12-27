@@ -134,13 +134,13 @@ msgid "Discord is not in the foreground, menu not opened"
 msgstr "Discord가 맨 앞에 있지 않아 메뉴를 열지 않았습니다"
 
 msgid "Discord: turn browse mode on or off in Discord"
-msgstr "Discord: Discord에서 탐색 모드 켜기 또는 끄기"
+msgstr "Discord: Discord에서 브라우즈 모드 켜기 또는 끄기"
 
 msgid "Browse mode on in Discord"
-msgstr "Discord 탐색 모드 켜짐"
+msgstr "Discord 브라우즈 모드 켜짐"
 
 msgid "Browse mode off in Discord, Discord keyboard navigation"
-msgstr "Discord 탐색 모드 꺼짐, Discord 키보드 탐색"
+msgstr "Discord 브라우즈 모드 꺼짐, Discord 키보드 탐색"
 
 msgid "Use &browse mode in the new Discord app"
 msgstr "새 Discord 앱에서 브라우즈 모드 사용(&B)"
@@ -170,7 +170,7 @@ msgid "Discord App Access {version} is already installed, restart NVDA to use it
 msgstr "Discord App Access {version}이(가) 이미 설치되어 있습니다. 사용하려면 NVDA를 다시 시작하세요"
 
 msgid "Discord App Access is updated by the Add-on Store"
-msgstr "Discord App Access는 애드온 스토어에서 업데이트됩니다"
+msgstr "Discord App Access는 추가기능 스토어에서 업데이트됩니다"
 
 msgid "This command is for the new Discord app"
 msgstr "이 명령은 새 Discord 앱용입니다"

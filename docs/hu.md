@@ -21,7 +21,7 @@ Ezek a billentyűk csak a Discordban működnek. Az NVDA+alt kezdetűek módosí
 - Ctrl+End: az üzenetlistában ugrás az utolsó üzenetre.
 - Applications vagy Shift+F10: az éppen kijelölt elem menüje; hibásan írt szónál a javítások.
 - NVDA+alt+f: az üzenetmező helyesírási hibáinak listája.
-- NVDA+alt+p: hangcsatornában a ping bemondása; kétszer megnyomva az átlag és a csomagvesztés is.
+- NVDA+alt+p: hangcsatornában a ping bemondása; kétszer megnyomva az átlag és a csomagvesztés is (új alkalmazás).
 - Ctrl+Shift+M és Ctrl+Shift+D: a Discord billentyűi a mikrofonhoz és a hanghoz; az NVDA bemondja, mi változott.
 - Ctrl+6: megnyitja a 6. szervert azokon a billentyűzeteken, ahol ez a billentyű "-" jelet ad (francia AZERTY).
 - NVDA+alt+m: vissza az utolsó menüponthoz (régebbi alkalmazás).

@@ -21,7 +21,7 @@
 - Ctrl+End：在訊息清單中，移至最後一則訊息。
 - Applications 或 Shift+F10：目前元素的功能表；在拼字錯誤的單字上，顯示更正建議。
 - NVDA+alt+f：列出訊息欄位中的拼字錯誤。
-- NVDA+alt+p：在語音頻道中，報告延遲（ping）；按兩次還會報告平均值和封包遺失率。
+- NVDA+alt+p：在語音頻道中，報告延遲（ping）；按兩次還會報告平均值和封包遺失率（新應用程式）。
 - Ctrl+Shift+M 和 Ctrl+Shift+D：Discord 用於麥克風和聲音的按鍵；NVDA 會說明變更了什麼。
 - Ctrl+6：在此鍵輸入「-」的鍵盤（法文 AZERTY）上，開啟第 6 個伺服器。
 - NVDA+alt+m：回到上一個功能表選項（舊應用程式）。

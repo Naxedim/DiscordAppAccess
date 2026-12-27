@@ -21,7 +21,7 @@ Ces touches ne marchent que dans Discord. Celles qui commencent par NVDA+alt se 
 - Ctrl+Fin : dans la liste des messages, aller au dernier message.
 - Applications ou Maj+F10 : menu de l'élément où l'on est ; sur un mot mal écrit, les corrections.
 - NVDA+alt+f : énumérer les fautes d'orthographe de la zone de message.
-- NVDA+alt+p : dans un salon vocal, dire le ping ; deux appuis : aussi la moyenne et la perte de paquets.
+- NVDA+alt+p : dans un salon vocal, dire le ping ; deux appuis : aussi la moyenne et la perte de paquets (nouvelle application).
 - Ctrl+Maj+M et Ctrl+Maj+D : touches de Discord pour le micro et le son ; NVDA dit ce qui a changé.
 - Ctrl+6 : ouvrir le 6e serveur, sur les claviers où cette touche donne « - » (AZERTY).
 - NVDA+alt+m : revenir à la dernière option du menu (ancienne application).

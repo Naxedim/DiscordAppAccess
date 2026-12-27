@@ -134,16 +134,16 @@ msgid "Discord is not in the foreground, menu not opened"
 msgstr "Discord nije u prvom planu, izbornik nije otvoren"
 
 msgid "Discord: turn browse mode on or off in Discord"
-msgstr "Discord: uključi ili isključi način pregledavanja u aplikaciji Discord"
+msgstr "Discord: uključi ili isključi modus pregleda u aplikaciji Discord"
 
 msgid "Browse mode on in Discord"
-msgstr "Način pregledavanja uključen u aplikaciji Discord"
+msgstr "Modus pregleda uključen u aplikaciji Discord"
 
 msgid "Browse mode off in Discord, Discord keyboard navigation"
-msgstr "Način pregledavanja isključen u aplikaciji Discord, Discordova navigacija tipkovnicom"
+msgstr "Modus pregleda isključen u aplikaciji Discord, Discordova navigacija tipkovnicom"
 
 msgid "Use &browse mode in the new Discord app"
-msgstr "Koristi &način pregledavanja u novoj aplikaciji Discord"
+msgstr "Koristi &modus pregleda u novoj aplikaciji Discord"
 
 msgid "Check for &updates on GitHub automatically"
 msgstr "Automatski provjeri &ažuriranja na GitHubu"

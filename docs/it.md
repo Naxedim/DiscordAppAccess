@@ -21,7 +21,7 @@ Questi tasti funzionano solo in Discord. Quelli che iniziano con NVDA+alt si pos
 - Ctrl+Fine: nell'elenco dei messaggi, va all'ultimo messaggio.
 - Applicazioni o Maiusc+F10: menu dell'elemento su cui ti trovi; su una parola scritta male, le correzioni.
 - NVDA+alt+f: elenca gli errori di ortografia del campo del messaggio.
-- NVDA+alt+p: in un canale vocale, dice il ping; premuto due volte, anche la media e la perdita di pacchetti.
+- NVDA+alt+p: in un canale vocale, dice il ping; premuto due volte, anche la media e la perdita di pacchetti (nuova app).
 - Ctrl+Maiusc+M e Ctrl+Maiusc+D: tasti di Discord per microfono e audio; NVDA dice cosa è cambiato.
 - Ctrl+6: apre il 6° server, sulle tastiere in cui questo tasto dà "-" (AZERTY francese).
 - NVDA+alt+m: torna all'ultima voce del menu (vecchia app).

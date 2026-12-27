@@ -21,7 +21,7 @@ Tyto klávesy fungují pouze v Discordu. Ty, které začínají NVDA+alt, lze zm
 - Ctrl+End: v seznamu zpráv přejde na poslední zprávu.
 - Applications nebo Shift+F10: nabídka prvku, na kterém jste; na slově s chybou nabídne opravy.
 - NVDA+alt+f: vypíše pravopisné chyby v poli zprávy.
-- NVDA+alt+p: v hlasovém kanálu oznámí ping; při dvojím stisku také průměr a ztrátu paketů.
+- NVDA+alt+p: v hlasovém kanálu oznámí ping; při dvojím stisku také průměr a ztrátu paketů (nová aplikace).
 - Ctrl+Shift+M a Ctrl+Shift+D: klávesy Discordu pro mikrofon a zvuk; NVDA řekne, co se změnilo.
 - Ctrl+6: otevře 6. server na klávesnicích, kde tato klávesa dává „-“ (francouzská AZERTY).
 - NVDA+alt+m: zpět na poslední položku nabídky (starší aplikace).
@@ -33,9 +33,9 @@ Tyto klávesy fungují pouze v Discordu. Ty, které začínají NVDA+alt, lze zm
 V nastavení NVDA má kategorie Discord App Access tři volby a dvě tlačítka:
 
 - Používat režim prohlížení v nové aplikaci Discord (ve výchozím stavu zapnuto). Když je vypnuto, doplněk nevytváří žádnou stránku: používáte vlastní přístup Discordu z klávesnice (Tab, šipky, F6) a všechny klávesy Discordu k němu dorazí, například Q, R nebo E na zprávě. NVDA+alt+n dělá totéž. Starší aplikace se nemění.
-- Automaticky hledat aktualizace na GitHubu (nezobrazuje se, když doplněk pochází z Obchodu s doplňky).
-- Nabízet také předběžné verze (ve výchozím stavu vypnuto; nezobrazuje se, když doplněk pochází z Obchodu s doplňky). Předběžné verze jsou testovací verze zveřejněné na GitHubu před oficiální verzí. Jsou méně otestované a mohou mít více chyb než stabilní verze.
-- Vyhledat stabilní verzi a Vyhledat předběžnou verzi: dvě tlačítka, která hned prohledají GitHub (nezobrazují se, když doplněk pochází z Obchodu s doplňky).
+- Automaticky hledat aktualizace na GitHubu (nezobrazuje se, když doplněk pochází z Katalogu doplňků).
+- Nabízet také předběžné verze (ve výchozím stavu vypnuto; nezobrazuje se, když doplněk pochází z Katalogu doplňků). Předběžné verze jsou testovací verze zveřejněné na GitHubu před oficiální verzí. Jsou méně otestované a mohou mít více chyb než stabilní verze.
+- Vyhledat stabilní verzi a Vyhledat předběžnou verzi: dvě tlačítka, která hned prohledají GitHub (nezobrazují se, když doplněk pochází z Katalogu doplňků).
 
 ## Nová aplikace
 
@@ -59,7 +59,7 @@ V nastavení NVDA má kategorie Discord App Access tři volby a dvě tlačítka:
 
 ## Aktualizace
 
-Při každém spuštění NVDA a pak každé 3 hodiny doplněk zkontroluje na GitHubu novou verzi a před instalací se zeptá: nyní, zítra, za 3 dny nebo za 7 dní. Zavření otázky ji odloží o jeden den. Je-li zaškrtnuto „Nabízet také předběžné verze“, nabízí i testovací verze a v otázce to uvede. Předběžné verze jsou méně otestované a mohou mít více chyb než stabilní verze. Pokud byl nainstalován z Obchodu s doplňky, kontrola neprobíhá: aktualizuje ho Obchod.
+Při každém spuštění NVDA a pak každé 3 hodiny doplněk zkontroluje na GitHubu novou verzi a před instalací se zeptá: nyní, zítra, za 3 dny nebo za 7 dní. Zavření otázky ji odloží o jeden den. Je-li zaškrtnuto „Nabízet také předběžné verze“, nabízí i testovací verze a v otázce to uvede. Předběžné verze jsou méně otestované a mohou mít více chyb než stabilní verze. Pokud byl nainstalován z Katalogu doplňků, kontrola neprobíhá: aktualizuje ho Obchod.
 
 ## Hlášení problému
 

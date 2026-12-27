@@ -21,7 +21,7 @@ Te klawisze działają tylko w Discordzie. Te, które zaczynają się od NVDA+al
 - Ctrl+End: na liście wiadomości przejdź do ostatniej wiadomości.
 - Applications lub Shift+F10: menu elementu, na którym jesteś; na błędnie napisanym słowie poprawki.
 - NVDA+alt+f: wyświetl listę błędów pisowni w polu wiadomości.
-- NVDA+alt+p: na kanale głosowym wypowiedz ping; po dwukrotnym naciśnięciu także średnią i utratę pakietów.
+- NVDA+alt+p: na kanale głosowym wypowiedz ping; po dwukrotnym naciśnięciu także średnią i utratę pakietów (nowa aplikacja).
 - Ctrl+Shift+M i Ctrl+Shift+D: klawisze Discorda dla mikrofonu i dźwięku; NVDA mówi, co się zmieniło.
 - Ctrl+6: otwórz 6. serwer na klawiaturach, na których ten klawisz daje „-” (francuski AZERTY).
 - NVDA+alt+m: powrót do ostatniej opcji menu (starsza aplikacja).
@@ -33,9 +33,9 @@ Te klawisze działają tylko w Discordzie. Te, które zaczynają się od NVDA+al
 W ustawieniach NVDA kategoria Discord App Access ma trzy opcje i dwa przyciski:
 
 - Używaj trybu przeglądania w nowej aplikacji Discord (domyślnie włączone). Gdy jest wyłączone, dodatek nie tworzy strony: korzystasz z własnego dostępu z klawiatury w Discordzie (Tab, strzałki, F6), a wszystkie klawisze Discorda trafiają do niego, na przykład Q, R lub E na wiadomości. NVDA+alt+n robi to samo. Starsza aplikacja się nie zmienia.
-- Automatycznie sprawdzaj aktualizacje na GitHub (nie jest pokazywane, gdy dodatek pochodzi ze Sklepu z dodatkami).
-- Oferuj także wersje wstępne (domyślnie wyłączone; nie jest pokazywane, gdy dodatek pochodzi ze Sklepu z dodatkami). Wersje wstępne to wersje testowe publikowane w serwisie GitHub przed oficjalną. Są mniej przetestowane i mogą zawierać więcej błędów niż wersje stabilne.
-- Szukaj stabilnej wersji i Szukaj wersji wstępnej: dwa przyciski, które od razu sprawdzają GitHub (nie są pokazywane, gdy dodatek pochodzi ze Sklepu z dodatkami).
+- Automatycznie sprawdzaj aktualizacje na GitHub (nie jest pokazywane, gdy dodatek pochodzi z Add-on Store).
+- Oferuj także wersje wstępne (domyślnie wyłączone; nie jest pokazywane, gdy dodatek pochodzi z Add-on Store). Wersje wstępne to wersje testowe publikowane w serwisie GitHub przed oficjalną. Są mniej przetestowane i mogą zawierać więcej błędów niż wersje stabilne.
+- Szukaj stabilnej wersji i Szukaj wersji wstępnej: dwa przyciski, które od razu sprawdzają GitHub (nie są pokazywane, gdy dodatek pochodzi z Add-on Store).
 
 ## Nowa aplikacja
 
@@ -59,7 +59,7 @@ W ustawieniach NVDA kategoria Discord App Access ma trzy opcje i dwa przyciski:
 
 ## Aktualizacje
 
-Przy każdym uruchomieniu NVDA, a potem co 3 godziny, dodatek sprawdza w serwisie GitHub, czy jest nowa wersja, i pyta przed jej zainstalowaniem: teraz, jutro, za 3 dni lub za 7 dni. Zamknięcie pytania odkłada je o jeden dzień. Gdy zaznaczono „Oferuj także wersje wstępne”, oferuje też wersje testowe i mówi o tym w swoim pytaniu. Wersje wstępne są mniej przetestowane i mogą zawierać więcej błędów niż wersje stabilne. Nie ma sprawdzania, gdy został zainstalowany ze Sklepu z dodatkami: aktualizuje go Sklep.
+Przy każdym uruchomieniu NVDA, a potem co 3 godziny, dodatek sprawdza w serwisie GitHub, czy jest nowa wersja, i pyta przed jej zainstalowaniem: teraz, jutro, za 3 dni lub za 7 dni. Zamknięcie pytania odkłada je o jeden dzień. Gdy zaznaczono „Oferuj także wersje wstępne”, oferuje też wersje testowe i mówi o tym w swoim pytaniu. Wersje wstępne są mniej przetestowane i mogą zawierać więcej błędów niż wersje stabilne. Nie ma sprawdzania, gdy został zainstalowany z Add-on Store: aktualizuje go Sklep.
 
 ## Zgłaszanie problemu
 

@@ -21,7 +21,7 @@ Dessa tangenter fungerar bara i Discord. De som börjar med NVDA+alt kan ändras
 - Ctrl+End: i meddelandelistan, gå till det senaste meddelandet.
 - Applications eller Skift+F10: meny för elementet du står på; på ett felstavat ord, rättelserna.
 - NVDA+alt+f: lista stavfelen i meddelandefältet.
-- NVDA+alt+p: i en röstkanal, säg pingen; vid två tryck även genomsnittet och paketförlusten.
+- NVDA+alt+p: i en röstkanal, säg pingen; vid två tryck även genomsnittet och paketförlusten (nya appen).
 - Ctrl+Skift+M och Ctrl+Skift+D: Discords tangenter för mikrofon och ljud; NVDA säger vad som ändrades.
 - Ctrl+6: öppna den sjätte servern, på tangentbord där den här tangenten ger "-" (franskt AZERTY).
 - NVDA+alt+m: tillbaka till det sista menyalternativet (äldre appen).

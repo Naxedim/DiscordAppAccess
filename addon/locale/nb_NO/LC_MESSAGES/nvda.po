@@ -134,13 +134,13 @@ msgid "Discord is not in the foreground, menu not opened"
 msgstr "Discord er ikke i forgrunnen, menyen ble ikke åpnet"
 
 msgid "Discord: turn browse mode on or off in Discord"
-msgstr "Discord: slå lesemodus på eller av i Discord"
+msgstr "Discord: slå nettmodus på eller av i Discord"
 
 msgid "Browse mode on in Discord"
-msgstr "Lesemodus på i Discord"
+msgstr "Nettmodus på i Discord"
 
 msgid "Browse mode off in Discord, Discord keyboard navigation"
-msgstr "Lesemodus av i Discord, tastaturnavigasjon i Discord"
+msgstr "Nettmodus av i Discord, tastaturnavigasjon i Discord"
 
 msgid "Use &browse mode in the new Discord app"
 msgstr "Bruk &nettmodus i den nye Discord-appen"

@@ -21,7 +21,7 @@ Disse tastene fungerer bare i Discord. De som begynner med NVDA+alt, kan endres:
 - Ctrl+End: i meldingslisten, gå til den siste meldingen.
 - Applications eller Shift+F10: menyen til elementet du står på; på et feilstavet ord, rettelsene.
 - NVDA+alt+f: list opp stavefeilene i meldingsfeltet.
-- NVDA+alt+p: i en talekanal, si pingen; ved to trykk også gjennomsnittet og pakketapet.
+- NVDA+alt+p: i en talekanal, si pingen; ved to trykk også gjennomsnittet og pakketapet (nytt program).
 - Ctrl+Shift+M og Ctrl+Shift+D: Discords taster for mikrofon og lyd; NVDA sier hva som er endret.
 - Ctrl+6: åpne den sjette serveren, på tastaturer der denne tasten gir «-» (fransk AZERTY).
 - NVDA+alt+m: tilbake til det siste menyvalget (eldre program).

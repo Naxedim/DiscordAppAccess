@@ -21,7 +21,7 @@ Deze toetsen werken alleen in Discord. De toetsen die met NVDA+alt beginnen, kun
 - Ctrl+End: in de berichtenlijst naar het laatste bericht gaan.
 - Applications of Shift+F10: menu van het element waarop u staat; bij een verkeerd gespeld woord de correcties.
 - NVDA+alt+f: toon de spelfouten van het berichtveld.
-- NVDA+alt+p: in een spraakkanaal de ping uitspreken; tweemaal gedrukt ook het gemiddelde en het pakketverlies.
+- NVDA+alt+p: in een spraakkanaal de ping uitspreken; tweemaal gedrukt ook het gemiddelde en het pakketverlies (nieuwe app).
 - Ctrl+Shift+M en Ctrl+Shift+D: de toetsen van Discord voor microfoon en geluid; NVDA zegt wat er is veranderd.
 - Ctrl+6: open de 6e server, op toetsenborden waarop deze toets "-" geeft (Frans AZERTY).
 - NVDA+alt+m: terug naar de laatste menuoptie (oudere app).

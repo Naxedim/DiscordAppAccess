@@ -21,7 +21,7 @@
 - Ctrl+End：在消息列表中，转到最后一条消息。
 - Applications 或 Shift+F10：当前元素的菜单；在拼写错误的单词上，显示更正建议。
 - NVDA+alt+f：列出消息输入框中的拼写错误。
-- NVDA+alt+p：在语音频道中，报告延迟（ping）；按两次还会报告平均值和丢包率。
+- NVDA+alt+p：在语音频道中，报告延迟（ping）；按两次还会报告平均值和丢包率（新应用）。
 - Ctrl+Shift+M 和 Ctrl+Shift+D：Discord 用于麦克风和声音的按键；NVDA 会说明发生了什么变化。
 - Ctrl+6：在此键输入“-”的键盘（法语 AZERTY）上，打开第 6 个服务器。
 - NVDA+alt+m：返回上一个菜单选项（旧应用）。

@@ -21,7 +21,7 @@ Nämä näppäimet toimivat vain Discordissa. NVDA+alt-alkuisia voi muuttaa: ava
 - Ctrl+End: viestiluettelossa siirtyy viimeisimpään viestiin.
 - Sovellus tai Vaihto+F10: kohteen valikko, jonka kohdalla olet; väärin kirjoitetulla sanalla korjausehdotukset.
 - NVDA+alt+f: luettelee viestikentän oikeinkirjoitusvirheet.
-- NVDA+alt+p: äänikanavalla kertoo pingin; kahdesti painettuna myös keskiarvon ja pakettihävikin.
+- NVDA+alt+p: äänikanavalla kertoo pingin; kahdesti painettuna myös keskiarvon ja pakettihävikin (uusi sovellus).
 - Ctrl+Vaihto+M ja Ctrl+Vaihto+D: Discordin näppäimet mikrofonille ja äänelle; NVDA kertoo, mikä muuttui.
 - Ctrl+6: avaa 6. palvelimen näppäimistöillä, joilla tämä näppäin antaa "-" (ranskalainen AZERTY).
 - NVDA+alt+m: takaisin viimeiseen valikon vaihtoehtoon (vanhempi sovellus).

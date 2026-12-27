@@ -21,7 +21,7 @@ Diese Tasten funktionieren nur in Discord. Die Tasten, die mit NVDA+alt beginnen
 - Strg+Ende: in der Nachrichtenliste zur letzten Nachricht gehen.
 - Anwendungstaste oder Umschalt+F10: Menü des Elements, auf dem Sie sich befinden; bei einem falsch geschriebenen Wort die Korrekturen.
 - NVDA+alt+f: die Rechtschreibfehler des Nachrichtenfelds auflisten.
-- NVDA+alt+p: in einem Sprachkanal den Ping ansagen; zweimal gedrückt auch den Durchschnitt und den Paketverlust.
+- NVDA+alt+p: in einem Sprachkanal den Ping ansagen; zweimal gedrückt auch den Durchschnitt und den Paketverlust (neue App).
 - Strg+Umschalt+M und Strg+Umschalt+D: Discords Tasten für Mikrofon und Ton; NVDA sagt, was sich geändert hat.
 - Strg+6: den 6. Server öffnen, auf Tastaturen, bei denen diese Taste "-" ergibt (französisches AZERTY).
 - NVDA+alt+m: zurück zur letzten Menüoption (ältere App).

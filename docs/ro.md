@@ -21,7 +21,7 @@ Aceste taste funcționează doar în Discord. Cele care încep cu NVDA+alt pot f
 - Ctrl+End: în lista de mesaje, mergi la ultimul mesaj.
 - Applications sau Shift+F10: meniul elementului pe care vă aflați; pe un cuvânt scris greșit, corecturile.
 - NVDA+alt+f: listează greșelile de ortografie din câmpul de mesaj.
-- NVDA+alt+p: pe un canal vocal, spune ping-ul; la două apăsări, și media și pierderea de pachete.
+- NVDA+alt+p: pe un canal vocal, spune ping-ul; la două apăsări, și media și pierderea de pachete (aplicația nouă).
 - Ctrl+Shift+M și Ctrl+Shift+D: tastele Discord pentru microfon și sunet; NVDA spune ce s-a schimbat.
 - Ctrl+6: deschide al 6-lea server, pe tastaturile la care această tastă dă „-” (AZERTY franțuzesc).
 - NVDA+alt+m: înapoi la ultima opțiune din meniu (aplicația veche).
