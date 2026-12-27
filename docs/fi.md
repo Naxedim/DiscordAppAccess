@@ -75,31 +75,22 @@ GNU General Public License version 2. Tekijä: Naxedim.
 
 Uusin versio on ensimmäisenä.
 
-### 1.4.2 (esiversio)
-
-#### Uutta
-
-- Uusi sovellus: hakukentät (palvelinhaku, Ctrl+K, emojit) ovat muokkauskenttiä; E-näppäin siirtyy niihin.
-- Vanhempi sovellus: kun vaihdat kanavaa, selaustila pysyy päällä viestikentässä; kirjoita painamalla Enter.
-- Vanhempi sovellus: NVDA+alt+n ja selaustilan asetus eivät enää koske sitä; siinä selaustila pysyy aina käytössä.
-- Molemmat sovellukset: asetuksissa kaksi painiketta, joilla voi etsiä vakaan päivityksen tai esiversion.
-- Tässä oppaassa on julkaisutiedot.
-
-#### Korjattu
-
-- Vanhempi sovellus: kun vaihdat kanavaa, kohdistus ei enää siirry palvelimen hakukenttään eikä jää jäsenluetteloon.
-
-### 1.4.1 (esiversio)
+### 1.5.0
 
 #### Uutta
 
 - Uusi sovellus: nopeampi lukeminen; uusi viesti tai reaktio päivittää vain sen ikkunan osan, jossa se tapahtuu.
+- Uusi sovellus: hakukentät (palvelinhaku, Ctrl+K, emojit) ovat muokkauskenttiä; E-näppäin siirtyy niihin.
 - Uusi sovellus: NVDA+alt+p kertoo pingin heti; kahdesti painettuna myös keskiarvon ja pakettihävikin.
 - Uusi sovellus: D-näppäin tavoittaa kaikki Discordin alueet, ja avoin kanava ilmoitetaan nykyisenä sivuna.
 - Uusi sovellus: valikon vaihtoehto, joka avaa muita vaihtoehtoja, ilmoitetaan alivalikkona.
 - Vanhempi sovellus: kun vaihdat kanavaa, kohdistus siirtyy viestikenttään eikä jäsenluetteloon.
+- Vanhempi sovellus: kun vaihdat kanavaa, selaustila pysyy päällä viestikentässä; kirjoita painamalla Enter.
+- Vanhempi sovellus: NVDA+alt+n ja selaustilan asetus eivät enää koske sitä; siinä selaustila pysyy aina käytössä.
 - Molemmat sovellukset: jos kanavalle ei voi kirjoittaa, kohdistin siirtyy viimeisimpään viestiin ja NVDA lukee sen.
+- Molemmat sovellukset: asetuksissa kaksi painiketta, joilla voi etsiä vakaan päivityksen tai esiversion.
 - Molemmat sovellukset: raportit eivät säilytä teksteistä mitään, eivät edes sanojen pituutta.
+- Tässä oppaassa on julkaisutiedot.
 
 #### Korjattu
 

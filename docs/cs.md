@@ -75,31 +75,22 @@ GNU General Public License version 2. Autor: Naxedim.
 
 Nejnovější verze je uvedena jako první.
 
-### 1.4.2 (předběžná verze)
-
-#### Novinky
-
-- Nová aplikace: vyhledávací pole (hledání na serveru, Ctrl+K, emoji) jsou editační pole; klávesa E na ně přejde.
-- Starší aplikace: při změně kanálu zůstane v poli pro zprávu zapnutý režim prohlížení; psát začnete stisknutím Enter.
-- Starší aplikace: NVDA+alt+n a nastavení režimu prohlížení se jí už netýkají; režim prohlížení v ní zůstává vždy zapnutý.
-- Obě aplikace: dvě tlačítka v nastavení pro vyhledání stabilní aktualizace nebo předběžné verze.
-- Tento průvodce obsahuje poznámky k verzím.
-
-#### Opravy
-
-- Starší aplikace: při změně kanálu už fokus nepřejde do pole pro hledání na serveru a nezůstane na seznamu členů.
-
-### 1.4.1 (předběžná verze)
+### 1.5.0
 
 #### Novinky
 
 - Nová aplikace: rychlejší čtení; nová zpráva nebo reakce obnoví jen tu část okna, kde se objeví.
+- Nová aplikace: vyhledávací pole (hledání na serveru, Ctrl+K, emoji) jsou editační pole; klávesa E na ně přejde.
 - Nová aplikace: NVDA+alt+p oznámí ping ihned; při dvojím stisku také průměr a ztrátu paketů.
 - Nová aplikace: klávesa D dosáhne na všechny oblasti Discordu a otevřený kanál se ohlašuje jako aktuální stránka.
 - Nová aplikace: položka nabídky, která otevírá další položky, se ohlašuje jako podnabídka.
 - Starší aplikace: při změně kanálu přejde fokus do pole pro zprávu místo na seznam členů.
+- Starší aplikace: při změně kanálu zůstane v poli pro zprávu zapnutý režim prohlížení; psát začnete stisknutím Enter.
+- Starší aplikace: NVDA+alt+n a nastavení režimu prohlížení se jí už netýkají; režim prohlížení v ní zůstává vždy zapnutý.
 - Obě aplikace: tam, kde nemůžete psát, přejde kurzor na poslední zprávu a NVDA ji přečte.
+- Obě aplikace: dvě tlačítka v nastavení pro vyhledání stabilní aktualizace nebo předběžné verze.
 - Obě aplikace: hlášení nezachovávají z textů nic, ani délku slov.
+- Tento průvodce obsahuje poznámky k verzím.
 
 #### Opravy
 

@@ -75,31 +75,22 @@ GNU General Public License version 2. Autorius: Naxedim.
 
 Naujausia versija pateikiama pirma.
 
-### 1.4.2 (išankstinė versija)
-
-#### Naujovės
-
-- Nauja programa: paieškos laukai (serverio paieška, Ctrl+K, jaustukai) yra redagavimo laukai; į juos pereinama klavišu E.
-- Senesnė programa: pakeitus kanalą, žinutės lauke lieka įjungta naršymo veiksena; norėdami rašyti, paspauskite Enter.
-- Senesnė programa: NVDA+alt+n ir naršymo veiksenos nustatymas jai nebetaikomi; joje naršymo veiksena visada lieka.
-- Abi programos: du mygtukai nustatymuose stabiliai arba išankstinei versijai ieškoti.
-- Šiame vadove yra versijų pastabos.
-
-#### Pataisymai
-
-- Senesnė programa: pakeitus kanalą, fokusas nebepereina į serverio paieškos lauką ir nebelieka narių sąraše.
-
-### 1.4.1 (išankstinė versija)
+### 1.5.0
 
 #### Naujovės
 
 - Nauja programa: greitesnis skaitymas; nauja žinutė ar reakcija atnaujina tik tą lango dalį, kurioje ji atsiranda.
+- Nauja programa: paieškos laukai (serverio paieška, Ctrl+K, jaustukai) yra redagavimo laukai; į juos pereinama klavišu E.
 - Nauja programa: NVDA+alt+p iškart pasako ryšio vėlinimą (ping); paspaudus du kartus – ir vidurkį bei paketų praradimą.
 - Nauja programa: klavišu D pasiekiama kiekviena Discord sritis, o atidarytas kanalas pranešamas kaip dabartinis puslapis.
 - Nauja programa: meniu punktas, atveriantis kitus punktus, pranešamas kaip submeniu.
 - Senesnė programa: pakeitus kanalą, fokusas pereina į žinutės lauką, o ne į narių sąrašą.
+- Senesnė programa: pakeitus kanalą, žinutės lauke lieka įjungta naršymo veiksena; norėdami rašyti, paspauskite Enter.
+- Senesnė programa: NVDA+alt+n ir naršymo veiksenos nustatymas jai nebetaikomi; joje naršymo veiksena visada lieka.
 - Abi programos: kur rašyti negalima, žymeklis pereina prie paskutinės žinutės ir NVDA ją perskaito.
+- Abi programos: du mygtukai nustatymuose stabiliai arba išankstinei versijai ieškoti.
 - Abi programos: ataskaitose iš tekstų nelieka nieko, net žodžių ilgio.
+- Šiame vadove yra versijų pastabos.
 
 #### Pataisymai
 

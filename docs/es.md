@@ -75,31 +75,22 @@ GNU General Public License version 2. Autor: Naxedim.
 
 La versión más reciente aparece primero.
 
-### 1.4.2 (versión preliminar)
-
-#### Novedades
-
-- Aplicación nueva: los campos de búsqueda (búsqueda en el servidor, Ctrl+K, emojis) son campos de edición; la tecla E va a ellos.
-- Aplicación anterior: al cambiar de canal, el modo exploración sigue activado en el campo de mensaje; pulse Intro para escribir.
-- Aplicación anterior: NVDA+alt+n y la opción del modo exploración ya no le afectan; siempre conserva el modo exploración.
-- Ambas aplicaciones: dos botones en las opciones, para buscar una actualización estable o una preversión.
-- Esta guía tiene notas de la versión.
-
-#### Correcciones
-
-- Aplicación anterior: al cambiar de canal, el foco ya no va al campo de búsqueda del servidor ni se queda en la lista de miembros.
-
-### 1.4.1 (versión preliminar)
+### 1.5.0
 
 #### Novedades
 
 - Aplicación nueva: lectura más rápida; un mensaje nuevo o una reacción solo actualiza la parte de la ventana donde ocurre.
+- Aplicación nueva: los campos de búsqueda (búsqueda en el servidor, Ctrl+K, emojis) son campos de edición; la tecla E va a ellos.
 - Aplicación nueva: NVDA+alt+p dice el ping al instante; con dos pulsaciones, también la media y la pérdida de paquetes.
 - Aplicación nueva: la tecla D llega a todas las regiones de Discord, y el canal abierto se anuncia como página actual.
 - Aplicación nueva: una opción de menú que abre otras opciones se anuncia como submenú.
 - Aplicación anterior: al cambiar de canal, el foco va al campo de mensaje en lugar de a la lista de miembros.
+- Aplicación anterior: al cambiar de canal, el modo exploración sigue activado en el campo de mensaje; pulse Intro para escribir.
+- Aplicación anterior: NVDA+alt+n y la opción del modo exploración ya no le afectan; siempre conserva el modo exploración.
 - Ambas aplicaciones: donde no se puede escribir, el cursor va al último mensaje y NVDA lo lee.
+- Ambas aplicaciones: dos botones en las opciones, para buscar una actualización estable o una preversión.
 - Ambas aplicaciones: los informes no conservan nada de los textos, ni siquiera la longitud de las palabras.
+- Esta guía tiene notas de la versión.
 
 #### Correcciones
 

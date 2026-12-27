@@ -75,31 +75,22 @@ GNU General Public License version 2. Auteur: Naxedim.
 
 De nieuwste versie staat bovenaan.
 
-### 1.4.2 (pre-release)
-
-#### Nieuw
-
-- Nieuwe app: de zoekvelden (zoeken in de server, Ctrl+K, emoji) zijn invoervelden; met de toets E gaat u ernaartoe.
-- Oudere app: als u van kanaal wisselt, blijft de bladermodus aan in het berichtveld; druk op Enter om te schrijven.
-- Oudere app: NVDA+alt+n en de instelling voor de bladermodus gelden er niet meer voor; die houdt altijd de bladermodus.
-- Beide apps: twee knoppen in de instellingen om naar een stabiele versie of een pre-release te zoeken.
-- Deze handleiding heeft release-opmerkingen.
-
-#### Opgelost
-
-- Oudere app: als u van kanaal wisselt, gaat de focus niet meer naar het zoekveld van de server en blijft hij niet meer op de ledenlijst staan.
-
-### 1.4.1 (pre-release)
+### 1.5.0
 
 #### Nieuw
 
 - Nieuwe app: sneller lezen; een nieuw bericht of een reactie ververst alleen het deel van het venster waar het gebeurt.
+- Nieuwe app: de zoekvelden (zoeken in de server, Ctrl+K, emoji) zijn invoervelden; met de toets E gaat u ernaartoe.
 - Nieuwe app: NVDA+alt+p spreekt de ping meteen uit; tweemaal gedrukt ook het gemiddelde en het pakketverlies.
 - Nieuwe app: met de toets D bereikt u elk gebied van Discord, en het geopende kanaal wordt gemeld als de huidige pagina.
 - Nieuwe app: een menuoptie die andere opties opent, wordt gemeld als een submenu.
 - Oudere app: als u van kanaal wisselt, gaat de focus naar het berichtveld in plaats van de ledenlijst.
+- Oudere app: als u van kanaal wisselt, blijft de bladermodus aan in het berichtveld; druk op Enter om te schrijven.
+- Oudere app: NVDA+alt+n en de instelling voor de bladermodus gelden er niet meer voor; die houdt altijd de bladermodus.
 - Beide apps: waar u niet kunt schrijven, gaat de cursor naar het laatste bericht en leest NVDA het voor.
+- Beide apps: twee knoppen in de instellingen om naar een stabiele versie of een pre-release te zoeken.
 - Beide apps: rapporten bewaren niets van de teksten, zelfs niet de lengte van de woorden.
+- Deze handleiding heeft release-opmerkingen.
 
 #### Opgelost
 

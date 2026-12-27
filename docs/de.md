@@ -75,31 +75,22 @@ GNU General Public License version 2. Autor: Naxedim.
 
 Die neueste Version steht zuerst.
 
-### 1.4.2 (Vorabversion)
-
-#### Neu
-
-- Neue App: Die Suchfelder (Serversuche, Strg+K, Emojis) sind Eingabefelder; die Taste E springt zu ihnen.
-- Ältere App: Beim Kanalwechsel bleibt der Lesemodus im Nachrichtenfeld eingeschaltet; drücken Sie die Eingabetaste, um zu schreiben.
-- Ältere App: NVDA+alt+n und die Einstellung für den Lesemodus gelten für sie nicht mehr; sie behält immer den Lesemodus.
-- Beide Apps: zwei Schaltflächen in den Einstellungen, um nach einem stabilen Update oder einer Vorabversion zu suchen.
-- Diese Anleitung enthält Versionshinweise.
-
-#### Behoben
-
-- Ältere App: Beim Kanalwechsel geht der Fokus nicht mehr in das Suchfeld des Servers und bleibt nicht mehr in der Mitgliederliste.
-
-### 1.4.1 (Vorabversion)
+### 1.5.0
 
 #### Neu
 
 - Neue App: schnelleres Lesen; eine neue Nachricht oder eine Reaktion aktualisiert nur den Teil des Fensters, in dem sie passiert.
+- Neue App: Die Suchfelder (Serversuche, Strg+K, Emojis) sind Eingabefelder; die Taste E springt zu ihnen.
 - Neue App: NVDA+alt+p sagt den Ping sofort an; zweimal gedrückt auch den Durchschnitt und den Paketverlust.
 - Neue App: Die Taste D erreicht jeden Bereich von Discord, und der geöffnete Kanal wird als aktuelle Seite angesagt.
 - Neue App: Eine Menüoption, die weitere Optionen öffnet, wird als Untermenü angesagt.
 - Ältere App: Beim Kanalwechsel geht der Fokus in das Nachrichtenfeld statt in die Mitgliederliste.
+- Ältere App: Beim Kanalwechsel bleibt der Lesemodus im Nachrichtenfeld eingeschaltet; drücken Sie die Eingabetaste, um zu schreiben.
+- Ältere App: NVDA+alt+n und die Einstellung für den Lesemodus gelten für sie nicht mehr; sie behält immer den Lesemodus.
 - Beide Apps: Wo man nicht schreiben kann, geht der Cursor zur letzten Nachricht, und NVDA liest sie vor.
+- Beide Apps: zwei Schaltflächen in den Einstellungen, um nach einem stabilen Update oder einer Vorabversion zu suchen.
 - Beide Apps: Berichte behalten nichts von den Texten, nicht einmal die Länge der Wörter.
+- Diese Anleitung enthält Versionshinweise.
 
 #### Behoben
 

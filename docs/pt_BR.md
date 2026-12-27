@@ -75,31 +75,22 @@ GNU General Public License version 2. Autor: Naxedim.
 
 A versão mais recente vem primeiro.
 
-### 1.4.2 (pré-lançamento)
-
-#### Novidades
-
-- Novo aplicativo: os campos de pesquisa (pesquisa no servidor, Ctrl+K, emoji) são campos de edição; a tecla E leva até eles.
-- Aplicativo antigo: ao mudar de canal, o modo de navegação continua ativado no campo de mensagem; pressione Enter para escrever.
-- Aplicativo antigo: NVDA+alt+n e a configuração do modo de navegação não se aplicam mais a ele; ele sempre mantém o modo de navegação.
-- Os dois aplicativos: dois botões nas configurações, para procurar uma versão estável ou um pré-lançamento.
-- Este guia tem notas de versão.
-
-#### Correções
-
-- Aplicativo antigo: ao mudar de canal, o foco não vai mais para o campo de pesquisa do servidor nem fica mais na lista de membros.
-
-### 1.4.1 (pré-lançamento)
+### 1.5.0
 
 #### Novidades
 
 - Novo aplicativo: leitura mais rápida; uma nova mensagem ou uma reação atualiza apenas a parte da janela em que acontece.
+- Novo aplicativo: os campos de pesquisa (pesquisa no servidor, Ctrl+K, emoji) são campos de edição; a tecla E leva até eles.
 - Novo aplicativo: NVDA+alt+p diz o ping na hora; pressionado duas vezes, também a média e a perda de pacotes.
 - Novo aplicativo: a tecla D alcança todas as regiões do Discord, e o canal aberto é anunciado como a página atual.
 - Novo aplicativo: uma opção de menu que abre outras opções é anunciada como submenu.
 - Aplicativo antigo: ao mudar de canal, o foco vai para o campo de mensagem em vez da lista de membros.
+- Aplicativo antigo: ao mudar de canal, o modo de navegação continua ativado no campo de mensagem; pressione Enter para escrever.
+- Aplicativo antigo: NVDA+alt+n e a configuração do modo de navegação não se aplicam mais a ele; ele sempre mantém o modo de navegação.
 - Os dois aplicativos: onde não se pode escrever, o cursor vai para a última mensagem e o NVDA a lê.
+- Os dois aplicativos: dois botões nas configurações, para procurar uma versão estável ou um pré-lançamento.
 - Os dois aplicativos: os relatórios não guardam nada dos textos, nem mesmo o tamanho das palavras.
+- Este guia tem notas de versão.
 
 #### Correções
 

@@ -75,31 +75,22 @@ GNU General Public License version 2. Autor: Naxedim.
 
 Cea mai recentă versiune este prima.
 
-### 1.4.2 (versiune preliminară)
-
-#### Noutăți
-
-- Aplicația nouă: câmpurile de căutare (căutarea pe server, Ctrl+K, emoji) sunt câmpuri de editare; tasta E duce la ele.
-- Aplicația veche: când schimbați canalul, modul de navigare rămâne activat în câmpul de mesaj; apăsați Enter pentru a scrie.
-- Aplicația veche: NVDA+alt+n și setarea modului de navigare nu se mai aplică; ea păstrează mereu modul de navigare.
-- Ambele aplicații: două butoane în setări, pentru a căuta o versiune stabilă sau o versiune preliminară.
-- Acest ghid are note de versiune.
-
-#### Corecturi
-
-- Aplicația veche: când schimbați canalul, focalizarea nu mai trece în câmpul de căutare al serverului și nu mai rămâne pe lista de membri.
-
-### 1.4.1 (versiune preliminară)
+### 1.5.0
 
 #### Noutăți
 
 - Aplicația nouă: citire mai rapidă; un mesaj nou sau o reacție reîmprospătează doar partea din fereastră în care apare.
+- Aplicația nouă: câmpurile de căutare (căutarea pe server, Ctrl+K, emoji) sunt câmpuri de editare; tasta E duce la ele.
 - Aplicația nouă: NVDA+alt+p spune imediat ping-ul; la două apăsări, și media și pierderea de pachete.
 - Aplicația nouă: tasta D ajunge la fiecare regiune din Discord, iar canalul deschis este anunțat ca pagina curentă.
 - Aplicația nouă: o opțiune de meniu care deschide alte opțiuni este anunțată ca submeniu.
 - Aplicația veche: când schimbați canalul, focalizarea trece în câmpul de mesaj, nu în lista de membri.
+- Aplicația veche: când schimbați canalul, modul de navigare rămâne activat în câmpul de mesaj; apăsați Enter pentru a scrie.
+- Aplicația veche: NVDA+alt+n și setarea modului de navigare nu se mai aplică; ea păstrează mereu modul de navigare.
 - Ambele aplicații: unde nu puteți scrie, cursorul trece la ultimul mesaj, iar NVDA îl citește.
+- Ambele aplicații: două butoane în setări, pentru a căuta o versiune stabilă sau o versiune preliminară.
 - Ambele aplicații: rapoartele nu păstrează nimic din texte, nici măcar lungimea cuvintelor.
+- Acest ghid are note de versiune.
 
 #### Corecturi
 

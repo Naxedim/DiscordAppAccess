@@ -75,31 +75,22 @@ GNU General Public License version 2. Upphovsman: Naxedim.
 
 Den senaste versionen kommer först.
 
-### 1.4.2 (förhandsversion)
-
-#### Nytt
-
-- Nya appen: sökfälten (serversökning, Ctrl+K, emoji) är redigeringsfält; tangenten E går till dem.
-- Äldre appen: när du byter kanal förblir läsläget på i meddelandefältet; tryck på Enter för att skriva.
-- Äldre appen: NVDA+alt+n och inställningen för läsläge gäller inte längre för den; den behåller alltid läsläget.
-- Båda apparna: två knappar i inställningarna för att söka efter en stabil uppdatering eller en förhandsversion.
-- Den här guiden har versionsinformation.
-
-#### Rättat
-
-- Äldre appen: när du byter kanal går fokus inte längre till serverns sökfält och stannar inte längre i medlemslistan.
-
-### 1.4.1 (förhandsversion)
+### 1.5.0
 
 #### Nytt
 
 - Nya appen: snabbare läsning; ett nytt meddelande eller en reaktion uppdaterar bara den del av fönstret där det händer.
+- Nya appen: sökfälten (serversökning, Ctrl+K, emoji) är redigeringsfält; tangenten E går till dem.
 - Nya appen: NVDA+alt+p säger pingen direkt; vid två tryck även genomsnittet och paketförlusten.
 - Nya appen: tangenten D når alla regioner i Discord, och den öppna kanalen annonseras som aktuell sida.
 - Nya appen: ett menyalternativ som öppnar andra alternativ annonseras som undermeny.
 - Äldre appen: när du byter kanal går fokus till meddelandefältet i stället för till medlemslistan.
+- Äldre appen: när du byter kanal förblir läsläget på i meddelandefältet; tryck på Enter för att skriva.
+- Äldre appen: NVDA+alt+n och inställningen för läsläge gäller inte längre för den; den behåller alltid läsläget.
 - Båda apparna: där du inte kan skriva går markören till det senaste meddelandet och NVDA läser upp det.
+- Båda apparna: två knappar i inställningarna för att söka efter en stabil uppdatering eller en förhandsversion.
 - Båda apparna: rapporterna behåller ingenting av texterna, inte ens ordens längd.
+- Den här guiden har versionsinformation.
 
 #### Rättat
 

@@ -75,31 +75,22 @@ GNU General Public License version 2. Pembuat: Naxedim.
 
 Versi terbaru ada di urutan pertama.
 
-### 1.4.2 (pra-rilis)
-
-#### Baru
-
-- Aplikasi baru: kolom pencarian (pencarian server, Ctrl+K, emoji) adalah kolom edit; tombol E menuju ke kolom tersebut.
-- Aplikasi lama: saat Anda berganti saluran, mode jelajah tetap aktif di kolom pesan; tekan Enter untuk menulis.
-- Aplikasi lama: NVDA+alt+n dan pengaturan mode jelajah tidak lagi berlaku untuknya; mode jelajah selalu dipertahankan.
-- Kedua aplikasi: dua tombol di pengaturan, untuk memeriksa pembaruan stabil atau prarilis.
-- Panduan ini memiliki catatan rilis.
-
-#### Diperbaiki
-
-- Aplikasi lama: saat Anda berganti saluran, fokus tidak lagi pindah ke kolom pencarian server dan tidak lagi tertinggal di daftar anggota.
-
-### 1.4.1 (pra-rilis)
+### 1.5.0
 
 #### Baru
 
 - Aplikasi baru: pembacaan lebih cepat; pesan atau reaksi baru hanya menyegarkan bagian jendela tempat hal itu terjadi.
+- Aplikasi baru: kolom pencarian (pencarian server, Ctrl+K, emoji) adalah kolom edit; tombol E menuju ke kolom tersebut.
 - Aplikasi baru: NVDA+alt+p langsung mengucapkan ping; ditekan dua kali, juga rata-rata dan kehilangan paket.
 - Aplikasi baru: tombol D menjangkau setiap wilayah Discord, dan saluran yang terbuka diumumkan sebagai halaman saat ini.
 - Aplikasi baru: opsi menu yang membuka opsi lain diumumkan sebagai submenu.
 - Aplikasi lama: saat Anda berganti saluran, fokus pindah ke kolom pesan, bukan ke daftar anggota.
+- Aplikasi lama: saat Anda berganti saluran, mode jelajah tetap aktif di kolom pesan; tekan Enter untuk menulis.
+- Aplikasi lama: NVDA+alt+n dan pengaturan mode jelajah tidak lagi berlaku untuknya; mode jelajah selalu dipertahankan.
 - Kedua aplikasi: di tempat Anda tidak dapat menulis, kursor pindah ke pesan terakhir dan NVDA membacanya.
+- Kedua aplikasi: dua tombol di pengaturan, untuk memeriksa pembaruan stabil atau prarilis.
 - Kedua aplikasi: laporan tidak menyimpan apa pun dari teks, bahkan panjang kata sekalipun.
+- Panduan ini memiliki catatan rilis.
 
 #### Diperbaiki
 

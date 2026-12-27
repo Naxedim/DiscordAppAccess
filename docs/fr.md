@@ -75,31 +75,22 @@ GNU General Public License version 2. Auteur : Naxedim.
 
 La version la plus récente est en premier.
 
-### 1.4.2 (préversion)
-
-#### Nouveautés
-
-- Nouvelle application : les champs de recherche (serveur, Ctrl+K, émojis) sont des zones d'édition ; la touche E y va.
-- Ancienne application : au changement de salon, le mode navigation reste actif dans le champ pour écrire ; Entrée pour écrire.
-- Ancienne application : NVDA+alt+n et le réglage du mode navigation ne la concernent plus ; elle garde toujours le mode navigation.
-- Les deux applications : deux boutons dans les paramètres, pour chercher une mise à jour stable ou une préversion.
-- Ce guide a des notes de version.
-
-#### Correctifs
-
-- Ancienne application : au changement de salon, le focus ne va plus dans la recherche du serveur et ne reste plus sur la liste des membres.
-
-### 1.4.1 (préversion)
+### 1.5.0
 
 #### Nouveautés
 
 - Nouvelle application : lecture plus rapide ; un nouveau message ou une réaction ne fait relire que la partie de la fenêtre où il arrive.
+- Nouvelle application : les champs de recherche (serveur, Ctrl+K, émojis) sont des zones d'édition ; la touche E y va.
 - Nouvelle application : NVDA+alt+p dit le ping tout de suite ; deux appuis : aussi la moyenne et la perte de paquets.
 - Nouvelle application : la touche D va à toutes les régions de Discord, et le salon ouvert est annoncé comme page courante.
 - Nouvelle application : une option de menu qui en ouvre d'autres est annoncée comme un sous-menu.
 - Ancienne application : au changement de salon, le focus va dans le champ pour écrire, plus sur la liste des membres.
+- Ancienne application : au changement de salon, le mode navigation reste actif dans le champ pour écrire ; Entrée pour écrire.
+- Ancienne application : NVDA+alt+n et le réglage du mode navigation ne la concernent plus ; elle garde toujours le mode navigation.
 - Les deux applications : là où l'on ne peut pas écrire, le curseur va sur le dernier message et NVDA le lit.
+- Les deux applications : deux boutons dans les paramètres, pour chercher une mise à jour stable ou une préversion.
 - Les deux applications : les rapports ne gardent rien des textes, pas même la longueur des mots.
+- Ce guide a des notes de version.
 
 #### Correctifs
 

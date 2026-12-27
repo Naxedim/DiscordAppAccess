@@ -75,31 +75,22 @@ GNU General Public License version 2. Yazar: Naxedim.
 
 En yeni sürüm en üsttedir.
 
-### 1.4.2 (ön sürüm)
-
-#### Yenilikler
-
-- Yeni uygulama: arama alanları (sunucu araması, Ctrl+K, emoji) düzenleme alanıdır; E tuşu bunlara gider.
-- Eski uygulama: kanal değiştirdiğinizde mesaj alanında tarama kipi açık kalır; yazmak için Enter tuşuna basın.
-- Eski uygulama: NVDA+alt+n ve tarama kipi ayarı artık onu etkilemiyor; tarama kipi her zaman açık kalır.
-- Her iki uygulama: ayarlarda, kararlı bir güncellemeyi veya bir ön sürümü denetlemek için iki düğme.
-- Bu kılavuzda sürüm notları var.
-
-#### Düzeltmeler
-
-- Eski uygulama: kanal değiştirdiğinizde odak artık sunucu arama alanına gitmiyor ve üye listesinde kalmıyor.
-
-### 1.4.1 (ön sürüm)
+### 1.5.0
 
 #### Yenilikler
 
 - Yeni uygulama: daha hızlı okuma; yeni bir mesaj veya tepki, pencerenin yalnızca gerçekleştiği bölümünü yeniler.
+- Yeni uygulama: arama alanları (sunucu araması, Ctrl+K, emoji) düzenleme alanıdır; E tuşu bunlara gider.
 - Yeni uygulama: NVDA+alt+p ping değerini hemen söyler; iki kez basılırsa ortalamayı ve paket kaybını da söyler.
 - Yeni uygulama: D tuşu Discord'un her bölgesine ulaşır ve açık kanal geçerli sayfa olarak duyurulur.
 - Yeni uygulama: başka seçenekler açan bir menü seçeneği alt menü olarak duyurulur.
 - Eski uygulama: kanal değiştirdiğinizde odak üye listesi yerine mesaj alanına gider.
+- Eski uygulama: kanal değiştirdiğinizde mesaj alanında tarama kipi açık kalır; yazmak için Enter tuşuna basın.
+- Eski uygulama: NVDA+alt+n ve tarama kipi ayarı artık onu etkilemiyor; tarama kipi her zaman açık kalır.
 - Her iki uygulama: yazamadığınız yerde imleç son mesaja gider ve NVDA onu okur.
+- Her iki uygulama: ayarlarda, kararlı bir güncellemeyi veya bir ön sürümü denetlemek için iki düğme.
 - Her iki uygulama: raporlar metinlerden hiçbir şey saklamaz, kelimelerin uzunluğunu bile.
+- Bu kılavuzda sürüm notları var.
 
 #### Düzeltmeler
 

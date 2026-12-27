@@ -75,31 +75,22 @@ GNU General Public License version 2. Author: Naxedim.
 
 The most recent version comes first.
 
-### 1.4.2 (pre-release)
-
-#### New
-
-- New app: the search fields (server search, Ctrl+K, emoji) are edit fields; the E key goes to them.
-- Older app: when you change channel, browse mode stays on in the message field; press Enter to write.
-- Older app: NVDA+alt+n and the browse mode setting no longer apply to it; it always keeps browse mode.
-- Both apps: two buttons in the settings, to check for a stable update or a pre-release.
-- This guide has release notes.
-
-#### Fixed
-
-- Older app: when you change channel, the focus no longer goes to the server search field and no longer stays on the member list.
-
-### 1.4.1 (pre-release)
+### 1.5.0
 
 #### New
 
 - New app: faster reading; a new message or a reaction only refreshes the part of the window where it happens.
+- New app: the search fields (server search, Ctrl+K, emoji) are edit fields; the E key goes to them.
 - New app: NVDA+alt+p says the ping at once; pressed twice, also the average and the packet loss.
 - New app: the D key reaches every region of Discord, and the open channel is announced as the current page.
 - New app: a menu option that opens other options is announced as a submenu.
 - Older app: when you change channel, the focus goes to the message field instead of the member list.
+- Older app: when you change channel, browse mode stays on in the message field; press Enter to write.
+- Older app: NVDA+alt+n and the browse mode setting no longer apply to it; it always keeps browse mode.
 - Both apps: where you cannot write, the cursor goes to the last message and NVDA reads it.
+- Both apps: two buttons in the settings, to check for a stable update or a pre-release.
 - Both apps: reports keep nothing of the texts, not even the length of the words.
+- This guide has release notes.
 
 #### Fixed
 

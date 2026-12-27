@@ -75,31 +75,22 @@ GNU General Public License version 2. Forfatter: Naxedim.
 
 Den nyeste versjonen står først.
 
-### 1.4.2 (forhåndsversjon)
-
-#### Nytt
-
-- Nytt program: søkefeltene (serversøk, Ctrl+K, emoji) er redigeringsfelt; E-tasten går til dem.
-- Eldre program: når du bytter kanal, forblir nettmodus på i meldingsfeltet; trykk Enter for å skrive.
-- Eldre program: NVDA+alt+n og innstillingen for nettmodus gjelder ikke lenger for det; det har alltid nettmodus.
-- Begge programmene: to knapper i innstillingene for å se etter en stabil versjon eller en forhåndsversjon.
-- Denne veiledningen har versjonsmerknader.
-
-#### Rettet
-
-- Eldre program: når du bytter kanal, går fokus ikke lenger til serverens søkefelt og blir ikke lenger værende på medlemslisten.
-
-### 1.4.1 (forhåndsversjon)
+### 1.5.0
 
 #### Nytt
 
 - Nytt program: raskere lesing; en ny melding eller en reaksjon oppdaterer bare den delen av vinduet der den skjer.
+- Nytt program: søkefeltene (serversøk, Ctrl+K, emoji) er redigeringsfelt; E-tasten går til dem.
 - Nytt program: NVDA+alt+p sier pingen med en gang; ved to trykk også gjennomsnittet og pakketapet.
 - Nytt program: D-tasten når alle områdene i Discord, og den åpne kanalen annonseres som gjeldende side.
 - Nytt program: et menyvalg som åpner andre valg, annonseres som en undermeny.
 - Eldre program: når du bytter kanal, går fokus til meldingsfeltet i stedet for medlemslisten.
+- Eldre program: når du bytter kanal, forblir nettmodus på i meldingsfeltet; trykk Enter for å skrive.
+- Eldre program: NVDA+alt+n og innstillingen for nettmodus gjelder ikke lenger for det; det har alltid nettmodus.
 - Begge programmene: der du ikke kan skrive, går markøren til den siste meldingen, og NVDA leser den.
+- Begge programmene: to knapper i innstillingene for å se etter en stabil versjon eller en forhåndsversjon.
 - Begge programmene: rapportene beholder ingenting av tekstene, ikke engang lengden på ordene.
+- Denne veiledningen har versjonsmerknader.
 
 #### Rettet
 

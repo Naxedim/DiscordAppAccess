@@ -75,31 +75,22 @@ GNU General Public License version 2. Forfatter: Naxedim.
 
 Den nyeste version står først.
 
-### 1.4.2 (forhåndsversion)
-
-#### Nyt
-
-- Nyt program: søgefelterne (søgning på serveren, Ctrl+K, emoji) er redigeringsfelter; E-tasten går til dem.
-- Ældre program: når du skifter kanal, forbliver gennemsynstilstand slået til i beskedfeltet; tryk på Enter for at skrive.
-- Ældre program: NVDA+alt+n og indstillingen for gennemsynstilstand gælder ikke længere for det; det beholder altid gennemsynstilstand.
-- Begge programmer: to knapper i indstillingerne til at søge efter en stabil opdatering eller en prøveversion.
-- Denne vejledning har udgivelsesnoter.
-
-#### Rettet
-
-- Ældre program: når du skifter kanal, går fokus ikke længere til serverens søgefelt og bliver ikke længere på medlemslisten.
-
-### 1.4.1 (forhåndsversion)
+### 1.5.0
 
 #### Nyt
 
 - Nyt program: hurtigere oplæsning; en ny besked eller en reaktion opdaterer kun den del af vinduet, hvor den sker.
+- Nyt program: søgefelterne (søgning på serveren, Ctrl+K, emoji) er redigeringsfelter; E-tasten går til dem.
 - Nyt program: NVDA+alt+p siger pinget med det samme; ved to tryk også gennemsnittet og pakketabet.
 - Nyt program: D-tasten når alle områder i Discord, og den åbne kanal oplyses som aktuel side.
 - Nyt program: en menuindstilling, der åbner andre indstillinger, oplyses som en undermenu.
 - Ældre program: når du skifter kanal, går fokus til beskedfeltet i stedet for medlemslisten.
+- Ældre program: når du skifter kanal, forbliver gennemsynstilstand slået til i beskedfeltet; tryk på Enter for at skrive.
+- Ældre program: NVDA+alt+n og indstillingen for gennemsynstilstand gælder ikke længere for det; det beholder altid gennemsynstilstand.
 - Begge programmer: hvor du ikke kan skrive, går markøren til den seneste besked, og NVDA læser den.
+- Begge programmer: to knapper i indstillingerne til at søge efter en stabil opdatering eller en prøveversion.
 - Begge programmer: rapporterne beholder intet af teksterne, ikke engang ordenes længde.
+- Denne vejledning har udgivelsesnoter.
 
 #### Rettet
 

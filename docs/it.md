@@ -75,31 +75,22 @@ GNU General Public License version 2. Autore: Naxedim.
 
 La versione più recente è la prima.
 
-### 1.4.2 (versione preliminare)
-
-#### Novità
-
-- Nuova app: i campi di ricerca (ricerca nel server, Ctrl+K, emoji) sono campi di testo; il tasto E li raggiunge.
-- Vecchia app: quando si cambia canale, la modalità navigazione resta attiva nel campo del messaggio; premi Invio per scrivere.
-- Vecchia app: NVDA+alt+n e l'impostazione della modalità navigazione non la riguardano più; mantiene sempre la modalità navigazione.
-- Entrambe le app: due pulsanti nelle impostazioni, per cercare un aggiornamento stabile o una versione preliminare.
-- Questa guida ha le note di versione.
-
-#### Correzioni
-
-- Vecchia app: quando si cambia canale, il focus non va più nel campo di ricerca del server e non resta più sull'elenco dei membri.
-
-### 1.4.1 (versione preliminare)
+### 1.5.0
 
 #### Novità
 
 - Nuova app: lettura più veloce; un nuovo messaggio o una reazione aggiorna solo la parte della finestra in cui avviene.
+- Nuova app: i campi di ricerca (ricerca nel server, Ctrl+K, emoji) sono campi di testo; il tasto E li raggiunge.
 - Nuova app: NVDA+alt+p dice subito il ping; premuto due volte, anche la media e la perdita di pacchetti.
 - Nuova app: il tasto D raggiunge tutte le regioni di Discord, e il canale aperto viene annunciato come pagina corrente.
 - Nuova app: una voce di menu che apre altre voci viene annunciata come sottomenu.
 - Vecchia app: quando si cambia canale, il focus va nel campo del messaggio invece che nell'elenco dei membri.
+- Vecchia app: quando si cambia canale, la modalità navigazione resta attiva nel campo del messaggio; premi Invio per scrivere.
+- Vecchia app: NVDA+alt+n e l'impostazione della modalità navigazione non la riguardano più; mantiene sempre la modalità navigazione.
 - Entrambe le app: dove non si può scrivere, il cursore va sull'ultimo messaggio e NVDA lo legge.
+- Entrambe le app: due pulsanti nelle impostazioni, per cercare un aggiornamento stabile o una versione preliminare.
 - Entrambe le app: i rapporti non conservano nulla dei testi, nemmeno la lunghezza delle parole.
+- Questa guida ha le note di versione.
 
 #### Correzioni
 

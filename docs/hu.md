@@ -75,31 +75,22 @@ GNU General Public License version 2. Szerző: Naxedim.
 
 A legújabb verzió van elöl.
 
-### 1.4.2 (előzetes verzió)
-
-#### Újdonságok
-
-- Új alkalmazás: a keresőmezők (szerverkeresés, Ctrl+K, emoji) szerkesztőmezők; az E billentyű rájuk ugrik.
-- Régebbi alkalmazás: csatornaváltáskor a böngészőmód bekapcsolva marad az üzenetmezőben; az íráshoz nyomja meg az Entert.
-- Régebbi alkalmazás: az NVDA+alt+n és a böngészőmód beállítása már nem vonatkozik rá; mindig megtartja a böngészőmódot.
-- Mindkét alkalmazás: két gomb a beállításokban stabil frissítés vagy előzetes verzió kereséséhez.
-- Ez az útmutató tartalmazza a kiadási megjegyzéseket.
-
-#### Javítások
-
-- Régebbi alkalmazás: csatornaváltáskor a fókusz már nem kerül a szerver keresőmezőjébe, és nem marad a taglistán.
-
-### 1.4.1 (előzetes verzió)
+### 1.5.0
 
 #### Újdonságok
 
 - Új alkalmazás: gyorsabb olvasás; egy új üzenet vagy reakció csak az ablak érintett részét frissíti.
+- Új alkalmazás: a keresőmezők (szerverkeresés, Ctrl+K, emoji) szerkesztőmezők; az E billentyű rájuk ugrik.
 - Új alkalmazás: az NVDA+alt+p azonnal bemondja a pinget; kétszer megnyomva az átlagot és a csomagvesztést is.
 - Új alkalmazás: a D billentyű a Discord minden régióját eléri, a megnyitott csatorna pedig aktuális oldalként hangzik el.
 - Új alkalmazás: a további lehetőségeket megnyitó menüpont almenüként hangzik el.
 - Régebbi alkalmazás: csatornaváltáskor a fókusz a taglista helyett az üzenetmezőbe kerül.
+- Régebbi alkalmazás: csatornaváltáskor a böngészőmód bekapcsolva marad az üzenetmezőben; az íráshoz nyomja meg az Entert.
+- Régebbi alkalmazás: az NVDA+alt+n és a böngészőmód beállítása már nem vonatkozik rá; mindig megtartja a böngészőmódot.
 - Mindkét alkalmazás: ahol nem lehet írni, ott a kurzor az utolsó üzenetre kerül, és az NVDA felolvassa.
+- Mindkét alkalmazás: két gomb a beállításokban stabil frissítés vagy előzetes verzió kereséséhez.
 - Mindkét alkalmazás: a jelentések semmit sem őriznek meg a szövegekből, még a szavak hosszát sem.
+- Ez az útmutató tartalmazza a kiadási megjegyzéseket.
 
 #### Javítások
 

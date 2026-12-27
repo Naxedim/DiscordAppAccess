@@ -75,31 +75,22 @@ GNU General Public License version 2. Autor: Naxedim.
 
 Najnowsza wersja jest na początku.
 
-### 1.4.2 (wersja wstępna)
-
-#### Nowości
-
-- Nowa aplikacja: pola wyszukiwania (wyszukiwanie na serwerze, Ctrl+K, emoji) to pola edycji; klawisz E przechodzi do nich.
-- Starsza aplikacja: po zmianie kanału tryb przeglądania pozostaje włączony w polu wiadomości; naciśnij Enter, aby pisać.
-- Starsza aplikacja: NVDA+alt+n i ustawienie trybu przeglądania już jej nie dotyczą; zawsze zachowuje tryb przeglądania.
-- Obie aplikacje: dwa przyciski w ustawieniach do szukania stabilnej wersji lub wersji wstępnej.
-- Ten przewodnik zawiera informacje o wersjach.
-
-#### Poprawki
-
-- Starsza aplikacja: po zmianie kanału fokus nie przechodzi już do pola wyszukiwania serwera i nie zostaje na liście członków.
-
-### 1.4.1 (wersja wstępna)
+### 1.5.0
 
 #### Nowości
 
 - Nowa aplikacja: szybsze czytanie; nowa wiadomość lub reakcja odświeża tylko tę część okna, w której się pojawia.
+- Nowa aplikacja: pola wyszukiwania (wyszukiwanie na serwerze, Ctrl+K, emoji) to pola edycji; klawisz E przechodzi do nich.
 - Nowa aplikacja: NVDA+alt+p od razu wypowiada ping; po dwukrotnym naciśnięciu także średnią i utratę pakietów.
 - Nowa aplikacja: klawisz D dociera do każdego regionu Discorda, a otwarty kanał jest zgłaszany jako bieżąca strona.
 - Nowa aplikacja: opcja menu, która otwiera inne opcje, jest zgłaszana jako podmenu.
 - Starsza aplikacja: po zmianie kanału fokus przechodzi do pola wiadomości zamiast na listę członków.
+- Starsza aplikacja: po zmianie kanału tryb przeglądania pozostaje włączony w polu wiadomości; naciśnij Enter, aby pisać.
+- Starsza aplikacja: NVDA+alt+n i ustawienie trybu przeglądania już jej nie dotyczą; zawsze zachowuje tryb przeglądania.
 - Obie aplikacje: tam, gdzie nie można pisać, kursor przechodzi do ostatniej wiadomości, a NVDA ją czyta.
+- Obie aplikacje: dwa przyciski w ustawieniach do szukania stabilnej wersji lub wersji wstępnej.
 - Obie aplikacje: raporty nie zachowują niczego z tekstów, nawet długości słów.
+- Ten przewodnik zawiera informacje o wersjach.
 
 #### Poprawki
 

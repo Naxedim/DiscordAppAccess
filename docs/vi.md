@@ -75,31 +75,22 @@ GNU General Public License version 2. Tác giả: Naxedim.
 
 Phiên bản mới nhất nằm trên cùng.
 
-### 1.4.2 (bản phát hành trước)
-
-#### Tính năng mới
-
-- Ứng dụng mới: các ô tìm kiếm (tìm trong máy chủ, Ctrl+K, emoji) là ô soạn thảo; phím E đi đến chúng.
-- Ứng dụng cũ: khi bạn đổi kênh, chế độ duyệt vẫn bật trong ô tin nhắn; nhấn Enter để viết.
-- Ứng dụng cũ: NVDA+alt+n và cài đặt chế độ duyệt không còn áp dụng cho nó; nó luôn giữ chế độ duyệt.
-- Cả hai ứng dụng: hai nút trong cài đặt, để kiểm tra bản cập nhật ổn định hoặc bản phát hành trước.
-- Hướng dẫn này có ghi chú phát hành.
-
-#### Đã sửa
-
-- Ứng dụng cũ: khi bạn đổi kênh, tiêu điểm không còn chuyển đến ô tìm kiếm máy chủ và không còn nằm lại ở danh sách thành viên.
-
-### 1.4.1 (bản phát hành trước)
+### 1.5.0
 
 #### Tính năng mới
 
 - Ứng dụng mới: đọc nhanh hơn; tin nhắn mới hoặc biểu cảm chỉ làm mới phần cửa sổ nơi nó xảy ra.
+- Ứng dụng mới: các ô tìm kiếm (tìm trong máy chủ, Ctrl+K, emoji) là ô soạn thảo; phím E đi đến chúng.
 - Ứng dụng mới: NVDA+alt+p đọc độ trễ ping ngay; nhấn hai lần để đọc cả mức trung bình và tỷ lệ mất gói.
 - Ứng dụng mới: phím D đến được mọi vùng của Discord, và kênh đang mở được thông báo là trang hiện tại.
 - Ứng dụng mới: tùy chọn menu mở ra các tùy chọn khác được thông báo là menu con.
 - Ứng dụng cũ: khi bạn đổi kênh, tiêu điểm chuyển đến ô nhập tin nhắn thay vì danh sách thành viên.
+- Ứng dụng cũ: khi bạn đổi kênh, chế độ duyệt vẫn bật trong ô tin nhắn; nhấn Enter để viết.
+- Ứng dụng cũ: NVDA+alt+n và cài đặt chế độ duyệt không còn áp dụng cho nó; nó luôn giữ chế độ duyệt.
 - Cả hai ứng dụng: ở nơi bạn không thể viết, con trỏ chuyển đến tin nhắn cuối cùng và NVDA đọc tin đó.
+- Cả hai ứng dụng: hai nút trong cài đặt, để kiểm tra bản cập nhật ổn định hoặc bản phát hành trước.
 - Cả hai ứng dụng: báo cáo không giữ lại gì của văn bản, kể cả độ dài của từ.
+- Hướng dẫn này có ghi chú phát hành.
 
 #### Đã sửa
 

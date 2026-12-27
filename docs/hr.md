@@ -75,31 +75,22 @@ GNU General Public License version 2. Autor: Naxedim.
 
 Najnovija verzija je prva.
 
-### 1.4.2 (probna verzija)
-
-#### Novo
-
-- Nova aplikacija: polja za pretraživanje (pretraživanje poslužitelja, Ctrl+K, emoji) sada su polja za uređivanje; tipka E vodi do njih.
-- Starija aplikacija: kad promijenite kanal, način pregledavanja ostaje uključen u polju za poruku; pritisnite Enter za pisanje.
-- Starija aplikacija: NVDA+alt+n i postavka načina pregledavanja više se ne odnose na nju; uvijek zadržava način pregledavanja.
-- Obje aplikacije: dva gumba u postavkama za traženje stabilnog ažuriranja ili probne verzije.
-- Ovaj vodič sadrži bilješke o izdanjima.
-
-#### Ispravljeno
-
-- Starija aplikacija: kad promijenite kanal, fokus više ne ide u polje za pretraživanje poslužitelja i ne ostaje na popisu članova.
-
-### 1.4.1 (probna verzija)
+### 1.5.0
 
 #### Novo
 
 - Nova aplikacija: brže čitanje; nova poruka ili reakcija osvježava samo dio prozora u kojem se pojavila.
+- Nova aplikacija: polja za pretraživanje (pretraživanje poslužitelja, Ctrl+K, emoji) sada su polja za uređivanje; tipka E vodi do njih.
 - Nova aplikacija: NVDA+alt+p odmah izgovara ping; dvaput pritisnuto, i prosjek i gubitak paketa.
 - Nova aplikacija: tipka D dolazi do svake regije Discorda, a otvoreni kanal najavljuje se kao trenutna stranica.
 - Nova aplikacija: opcija izbornika koja otvara druge opcije najavljuje se kao podizbornik.
 - Starija aplikacija: kad promijenite kanal, fokus ide u polje za poruku umjesto na popis članova.
+- Starija aplikacija: kad promijenite kanal, način pregledavanja ostaje uključen u polju za poruku; pritisnite Enter za pisanje.
+- Starija aplikacija: NVDA+alt+n i postavka načina pregledavanja više se ne odnose na nju; uvijek zadržava način pregledavanja.
 - Obje aplikacije: gdje ne možete pisati, kursor ide na posljednju poruku i NVDA je pročita.
+- Obje aplikacije: dva gumba u postavkama za traženje stabilnog ažuriranja ili probne verzije.
 - Obje aplikacije: izvješća ne čuvaju ništa od tekstova, čak ni duljinu riječi.
+- Ovaj vodič sadrži bilješke o izdanjima.
 
 #### Ispravljeno
 
