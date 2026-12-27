@@ -169,6 +169,9 @@ msgstr "요소가 더 이상 페이지에 없습니다"
 msgid "Discord App Access {version} is already installed, restart NVDA to use it"
 msgstr "Discord App Access {version}이(가) 이미 설치되어 있습니다. 사용하려면 NVDA를 다시 시작하세요"
 
+msgid "Discord App Access is updated by the Add-on Store"
+msgstr "Discord App Access는 애드온 스토어에서 업데이트됩니다"
+
 msgid "&Install now"
 msgstr "지금 설치(&I)"
 

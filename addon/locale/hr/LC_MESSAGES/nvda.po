@@ -169,6 +169,9 @@ msgstr "Element više nije na stranici"
 msgid "Discord App Access {version} is already installed, restart NVDA to use it"
 msgstr "Discord App Access {version} već je instaliran, ponovno pokrenite NVDA za korištenje"
 
+msgid "Discord App Access is updated by the Add-on Store"
+msgstr "Discord App Access ažurira trgovina Add-on Store"
+
 msgid "&Install now"
 msgstr "&Instaliraj sada"
 

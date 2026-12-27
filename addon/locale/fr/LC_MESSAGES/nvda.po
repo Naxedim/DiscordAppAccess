@@ -169,6 +169,9 @@ msgstr "Cet élément n'est plus dans la page"
 msgid "Discord App Access {version} is already installed, restart NVDA to use it"
 msgstr "Discord App Access {version} est déjà installée, relance NVDA pour l'utiliser"
 
+msgid "Discord App Access is updated by the Add-on Store"
+msgstr "Discord App Access est mis à jour par l'Add-on Store"
+
 msgid "&Install now"
 msgstr "&Installer maintenant"
 

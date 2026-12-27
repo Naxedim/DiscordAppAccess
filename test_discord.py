@@ -1015,6 +1015,17 @@ class RechercheDepuisLesParametres(unittest.TestCase):
 		self.assertEqual([p[0] for p in self.proposees], ["v1.4.1"])
 		self.assertIsNone(maj.versionInstallee("autreExtension"))
 
+	def test_installee_par_le_store_jamais_github(self):
+		# Audit 1.4.2 : avec une touche donnée à la recherche, l'extension du Store se mettait à jour par GitHub.
+		addons = os.path.join(sys.modules["globalVars"].appArgs.configPath, "addons")
+		os.makedirs(addons, exist_ok=True)
+		marque = os.path.join(addons, "discordAppAccess.json")
+		open(marque, "w").close()
+		self.addCleanup(os.remove, marque)
+		self.module.script_chercherMiseAJour(None)
+		self.module.chercher(False)
+		self.assertEqual((self.lues, dits), ([], ["Discord App Access est mis à jour par l'Add-on Store"]))
+
 	def test_deux_boutons_coup_sur_coup(self):
 		# Le second pendant la première recherche : les deux ont leur réponse.
 		self.pendant = lambda: self.module.chercherMaintenant(True)

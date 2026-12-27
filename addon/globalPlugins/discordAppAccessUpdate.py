@@ -542,6 +542,11 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 
 	def chercherMaintenant(self, preversions=None):
 		"""Recherche demandée par l'utilisateur : touche, ou boutons du panneau (joueur, 27/12)."""
+		extension = _extension()
+		if extension is not None and installeeParLeStore(extension.name):
+			# Translators: the user asked for an update check, but the add-on was installed from NVDA's Add-on Store.
+			ui.message(_("Discord App Access is updated by the Add-on Store"))
+			return
 		# Translators: announced when the user starts an update check.
 		ui.message(_("Checking for updates"))
 		self.chercher(True, preversions)
@@ -550,7 +555,9 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 		"""demande : l'utilisateur a lancé la recherche lui-même (il entend toujours une réponse).
 		preversions : vrai ou faux pour cette recherche seulement ; None, comme la case du panneau."""
 		extension = _extension()
-		if self._termine or extension is None:
+		if self._termine or extension is None or installeeParLeStore(extension.name):
+			# Règle du Store : une extension qui en vient n'est mise à jour que par lui, même si l'on donne une touche à la
+			# recherche (audit 1.4.2).
 			return
 		if self._enCours:
 			if demande:

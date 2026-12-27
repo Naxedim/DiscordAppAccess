@@ -169,6 +169,9 @@ msgstr "Elementti ei ole enää sivulla"
 msgid "Discord App Access {version} is already installed, restart NVDA to use it"
 msgstr "Discord App Access {version} on jo asennettu, ota se käyttöön käynnistämällä NVDA uudelleen"
 
+msgid "Discord App Access is updated by the Add-on Store"
+msgstr "Discord App Access päivitetään Lisäosakaupasta"
+
 msgid "&Install now"
 msgstr "&Asenna nyt"
 

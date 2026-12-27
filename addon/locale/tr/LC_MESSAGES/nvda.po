@@ -169,6 +169,9 @@ msgstr "Öğe artık sayfada değil"
 msgid "Discord App Access {version} is already installed, restart NVDA to use it"
 msgstr "Discord App Access {version} zaten yüklü, kullanmak için NVDA'yı yeniden başlatın"
 
+msgid "Discord App Access is updated by the Add-on Store"
+msgstr "Discord App Access, Add-on Store tarafından güncellenir"
+
 msgid "&Install now"
 msgstr "Şimdi y&ükle"
 

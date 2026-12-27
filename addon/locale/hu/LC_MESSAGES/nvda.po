@@ -169,6 +169,9 @@ msgstr "Az elem már nincs az oldalon"
 msgid "Discord App Access {version} is already installed, restart NVDA to use it"
 msgstr "A Discord App Access {version} már telepítve van, a használatához indítsa újra az NVDA-t"
 
+msgid "Discord App Access is updated by the Add-on Store"
+msgstr "A Discord App Accesst az Add-on Store frissíti"
+
 msgid "&Install now"
 msgstr "&Telepítés most"
 

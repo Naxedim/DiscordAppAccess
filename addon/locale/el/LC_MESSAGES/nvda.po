@@ -169,6 +169,9 @@ msgstr "Το στοιχείο δεν υπάρχει πλέον στη σελίδ
 msgid "Discord App Access {version} is already installed, restart NVDA to use it"
 msgstr "Το Discord App Access {version} είναι ήδη εγκατεστημένο, επανεκκινήστε το NVDA για να το χρησιμοποιήσετε"
 
+msgid "Discord App Access is updated by the Add-on Store"
+msgstr "Το Discord App Access ενημερώνεται από το Add-on Store"
+
 msgid "&Install now"
 msgstr "&Εγκατάσταση τώρα"
 

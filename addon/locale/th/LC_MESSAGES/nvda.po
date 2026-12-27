@@ -169,6 +169,9 @@ msgstr "องค์ประกอบนี้ไม่อยู่ในหน
 msgid "Discord App Access {version} is already installed, restart NVDA to use it"
 msgstr "ติดตั้ง Discord App Access {version} แล้ว เริ่ม NVDA ใหม่เพื่อใช้งาน"
 
+msgid "Discord App Access is updated by the Add-on Store"
+msgstr "Discord App Access อัปเดตผ่าน Add-on Store"
+
 msgid "&Install now"
 msgstr "ติดตั้งทันที(&I)"
 

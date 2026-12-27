@@ -169,6 +169,9 @@ msgstr "यह तत्व अब पृष्ठ में नहीं है
 msgid "Discord App Access {version} is already installed, restart NVDA to use it"
 msgstr "Discord App Access {version} पहले से इंस्टॉल है, इसका उपयोग करने के लिए NVDA को पुनः आरंभ करें"
 
+msgid "Discord App Access is updated by the Add-on Store"
+msgstr "Discord App Access को Add-on Store अपडेट करता है"
+
 msgid "&Install now"
 msgstr "अभी स्थापित करें(&I)"
 

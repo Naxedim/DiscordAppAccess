@@ -169,6 +169,9 @@ msgstr "Elemento puslapyje nebėra"
 msgid "Discord App Access {version} is already installed, restart NVDA to use it"
 msgstr "Discord App Access {version} jau įdiegtas, kad juo naudotumėtės, paleiskite NVDA iš naujo"
 
+msgid "Discord App Access is updated by the Add-on Store"
+msgstr "Discord App Access atnaujina priedų parduotuvė Add-on Store"
+
 msgid "&Install now"
 msgstr "Į&diegti dabar"
 
