@@ -775,6 +775,18 @@ class Essais(unittest.TestCase):
 		extension.event_gainFocus(bouton, lambda: None)
 		self.assertEqual(len(dits), avant + 3)
 
+	def test_nouvel_essai_inutile_si_une_recherche_a_reussi(self):
+		extension, cherches = maj.GlobalPlugin(), []
+		extension._chercherSiVoulu = cherches.append
+		for derniere, attendu in ((-60, [True]), (60, [])):
+			del cherches[:]
+			extension._minuteurEssai, extension._essaisFaits = None, 0
+			with unittest.mock.patch.object(maj.core, "callLater", lambda delai, fonction: object()):
+				extension._programmerUnEssai()
+			with unittest.mock.patch.object(maj, "lireEtat", lambda chemin: {"lastCheck": extension._echecLe + derniere}):
+				extension._nouvelEssai()
+			self.assertEqual(cherches, attendu)
+
 	def test_terminate_arrete_le_nouvel_essai(self):
 		extension = maj.GlobalPlugin()
 		arrets = []

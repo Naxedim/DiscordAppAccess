@@ -512,17 +512,20 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 
 	_minuteurEssai = None
 	_essaisFaits = 0
+	_echecLe = 0
 
 	def _programmerUnEssai(self):
 		"""La recherche automatique n'a pas pu joindre GitHub."""
 		if self._termine or self._minuteurEssai is not None or self._essaisFaits >= NOUVEAUX_ESSAIS:
 			return
 		self._essaisFaits += 1
+		self._echecLe = time.time()
 		self._minuteurEssai = core.callLater(DELAI_NOUVEL_ESSAI, self._nouvelEssai)
 
 	def _nouvelEssai(self):
 		self._minuteurEssai = None
-		if not self._termine:
+		if not self._termine and lireEtat(self._chemin)["lastCheck"] <= self._echecLe:
+			# Une recherche a réussi entre-temps (demandée par l'utilisateur) : la question ne revient pas (relecture du 27/12).
 			self._chercherSiVoulu(True)
 
 	# La recherche note sa date depuis son fil, la réponse son report depuis celui de NVDA.
