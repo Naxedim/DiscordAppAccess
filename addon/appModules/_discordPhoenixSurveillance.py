@@ -230,6 +230,12 @@ class Surveillance:
 		# Une seule relecture, qui sert aussi à trouver la zone pour écrire (deux de suite jusqu'au 26/12).
 		aEcrire, self._focusAEcrire = getattr(self, "_focusAEcrire", False), False
 		try:
+			if aEcrire and self.isAlive and api.getFocusObject() in self and not self._discordRepond():
+				# Discord se fige souvent en ouvrant un gros salon : le focus attend qu'il réponde (relecture du 27/12 : il
+				# n'allait alors jamais dans le champ).
+				self._focusAEcrire = True
+				self._programmerApresChangement()
+				return
 			if self.isAlive and api.getFocusObject() in self and self._salonChange() and self._discordRepond():
 				# Encore un autre salon, que le minuteur n'a pas encore vu : c'est lui qui compte.
 				self._relireApresChangement()

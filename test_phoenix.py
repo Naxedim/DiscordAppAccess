@@ -4029,6 +4029,22 @@ class RelectureLegere(unittest.TestCase):
 			document._relireSiVivant()
 		self.assertEqual((len(self.relectures), len(self.mis)), (4, 1))
 
+	def test_discord_fige_a_l_ouverture_le_focus_attend(self):
+		# Relecture du 27/12 : figé au moment de la relecture différée, le focus n'allait jamais dans le champ.
+		document, reponses = self._salonOuvert(2), [False] * 4
+		document._discordRepond = lambda: reponses.pop() if reponses else True
+		while self.programmes:
+			self.programmes.pop()
+			document._relireSiVivant()
+		self.assertEqual((len(self.relectures), len(self.mis), reponses), (2, 1, []))
+		# Parti dans une autre application pendant ce temps : rien n'est reprogrammé.
+		self.relectures.clear()
+		document = self._salonOuvert(2)
+		self.programmes.clear()
+		self.focus, document._discordRepond = "autre fenêtre", lambda: False
+		document._relireSiVivant()
+		self.assertEqual((self.programmes, self.mis), ([], []))
+
 	def test_champ_jamais_la_on_s_arrete(self):
 		document = self._salonOuvert(None)
 		while self.programmes:
