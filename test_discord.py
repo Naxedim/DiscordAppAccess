@@ -653,12 +653,16 @@ class Essais(unittest.TestCase):
 				maj.boiteDeNVDA("titre", "question", reponses.append)
 				boutons[rang][2](None)
 			# Question venue d'elle-même : Entrée ne doit rien installer (audit 1.4.2). Demandée : « Installer » d'abord.
-			parDefaut = [b[1] for b in boutons if b[4]]
+			parDefaut, tous = [b[1] for b in boutons if b[4]], [b[1] for b in boutons]
 			del boutons[:]
 			maj.boiteDeNVDA("titre", "question", reponses.append, True)
 			self.assertEqual((parDefaut, [b[1] for b in boutons if b[4]]), (["&Demain"], ["&Installer maintenant"]))
 		finally:
 			del sys.modules["gui.message"], sys.modules["gui"]
+		# Pas de lettre sur « Installer » quand la question vient d'elle-même : un « i » tapé à ce moment l'activerait.
+		self.assertEqual(tous, ["Installer maintenant", "&Demain", "Me le rappeler dans &3 jours", "Me le rappeler dans &7 jours"])
+		with unittest.mock.patch.object(maj, "_", lambda texte: "今すぐインストール (&I)", create=True):
+			self.assertEqual(maj.libelleInstaller(False), "今すぐインストール")
 		self.assertEqual([b[1] for b in boutons],
 			["&Installer maintenant", "&Demain", "Me le rappeler dans &3 jours", "Me le rappeler dans &7 jours"])
 		self.assertEqual(reponses, [maj.INSTALLER, maj.DEMAIN, maj.TROIS_JOURS, maj.SEPT_JOURS])

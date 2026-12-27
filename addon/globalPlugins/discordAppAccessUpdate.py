@@ -264,6 +264,14 @@ def _priorite():
 _priorite()
 
 
+def libelleInstaller(demande):
+	"""Le bouton « Installer maintenant ». Dans une boîte, Windows prend une lettre seule pour le bouton qui la souligne : pas de
+	lettre si la question vient d'elle-même, un « i » tapé dans un message lançait le téléchargement (relecture du 27/12)."""
+	# Translators: button of the update dialog.
+	texte = _("&Install now")
+	return texte if demande else re.sub(r"\s*\(&\w\)|&", "", texte)
+
+
 def boiteDeNVDA(titre, question, auChoix, demande=False):
 	"""La boîte de message de NVDA lui-même (gui.message.MessageDialog, NVDA 2025.1 et plus), non modale.
 
@@ -286,8 +294,7 @@ def boiteDeNVDA(titre, question, auChoix, demande=False):
 		auChoix(reponse)
 
 	boite = MessageDialog(gui.mainFrame, question, titre, DialogType.STANDARD, buttons=None)
-	# Translators: button of the update dialog.
-	boite.addButton(ReturnCode.CUSTOM_1, _("&Install now"), callback=lambda p: choisir(INSTALLER), defaultFocus=demande)
+	boite.addButton(ReturnCode.CUSTOM_1, libelleInstaller(demande), callback=lambda p: choisir(INSTALLER), defaultFocus=demande)
 	# Translators: button of the update dialog (also Escape): ask again tomorrow.
 	boite.addButton(ReturnCode.CUSTOM_2, _("&Tomorrow"), callback=lambda p: choisir(DEMAIN), fallbackAction=True,
 		defaultFocus=not demande)
@@ -328,8 +335,7 @@ class BoiteFaiteMain:
 		ligne = wx.BoxSizer(wx.HORIZONTAL)
 		self.boutons = []
 		for reponse, texte in (
-			# Translators: button of the update dialog.
-			(INSTALLER, _("&Install now")),
+			(INSTALLER, libelleInstaller(demande)),
 			# Translators: button of the update dialog (also Escape): ask again tomorrow.
 			(DEMAIN, _("&Tomorrow")),
 			# Translators: button of the update dialog: ask again in 3 days.
