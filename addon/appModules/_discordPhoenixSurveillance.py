@@ -50,9 +50,11 @@ DELAI_RETOUR = 50
 AGE_ZONE_DU_CURSEUR = 1.0
 AGE_ZONE = 10.0
 AGE_ZONE_PERIMEE = 25.0
-# Conversation sans aucun message (pas encore arrivés, ou vide) : la sonde n'a pas de liste à suivre ; la zone du champ
-# pour écrire est relue au bout de ce temps (secondes), quelques millisecondes à chaque fois.
+# Salon qui vient de s'ouvrir, sans aucun message (pas encore arrivés, ou vide) : la sonde n'a pas de liste à suivre ; la
+# conversation est relue au bout de AGE_SANS_LISTE secondes, pendant DUREE_SANS_LISTE secondes au plus. Ensuite, comme les
+# autres zones. Relecture du 27/12 : Paramètres, Amis, recherche, sans messages eux non plus, étaient relus sans fin.
 AGE_SANS_LISTE = 2.0
+DUREE_SANS_LISTE = 15.0
 BUDGET_DES_ZONES = 0.015
 AGE_MAX_COMPLET = 60.0
 AGE_MAX_COMPLET_AVANT_TOUCHE = 30.0
@@ -382,9 +384,9 @@ class Surveillance:
 					ici.marques.add(message)
 				if avantTouche and not ici.chemin and debut - ici.lueA > AGE_ZONE_DU_CURSEUR:
 					ici.marques.add(RESTE)
-			if zones.liste is None:
-				for zone, _place in self._zonesDesChamps():
-					if debut - zone.lueA > AGE_SANS_LISTE:
+			if zones.liste is None and debut - getattr(self, "_salonOuvertA", 0) < DUREE_SANS_LISTE:
+				for zone in zones.zones:
+					if zone.noeud.roleWeb == "main" and debut - zone.lueA > AGE_SANS_LISTE:
 						zone.marques.add(RESTE)
 		if self._champChange and not getattr(self, "passThrough", False):
 			self._champChange = False

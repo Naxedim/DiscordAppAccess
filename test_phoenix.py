@@ -3960,6 +3960,7 @@ class RelectureParZone(unittest.TestCase):
 		self.document._relire("vide")
 		self.assertIsNone(self.document._zones.liste)
 		horloge = [time.monotonic()]
+		self.document._salonOuvertA = horloge[0]
 		with unittest.mock.patch.object(self.surveillance.time, "monotonic", lambda: horloge[0]):
 			def attendre(secondes):
 				for _ in range(int(secondes * 2)):
@@ -3976,6 +3977,29 @@ class RelectureParZone(unittest.TestCase):
 			self._comme_une_lecture_complete()
 			self.assertEqual(self.fenetre.lectures, [(3, 2)])
 		self.assertEqual(self.completes, ["première", "vide"])
+
+	def test_sans_messages_pas_relu_sans_fin(self):
+		# Relecture du 27/12 : une page sans liste de messages (Paramètres, Amis) était relue toutes les 2 s, sans fin.
+		self.fenetre.messages.clear()
+		self.document._relire("vide")
+		debut = time.monotonic()
+		horloge = [debut]
+		with unittest.mock.patch.object(self.surveillance.time, "monotonic", lambda: horloge[0]):
+			def lectures(secondes):
+				self.fenetre.lectures.clear()
+				for _ in range(int(secondes * 2)):
+					horloge[0] += 0.5
+					self.document._relireSiBesoin()
+				return self.fenetre.lectures.count((13,))
+			# Page ouverte depuis longtemps : comme les autres zones.
+			self.document._salonOuvertA = debut - 60
+			self.assertLessEqual(lectures(20), 2)
+			# Salon tout juste ouvert : relu souvent, un moment seulement, et la conversation seule.
+			self.document._relire("vide")
+			self.document._salonOuvertA = horloge[0]
+			self.assertGreaterEqual(lectures(15), 5)
+			self.assertLessEqual(self.fenetre.lectures.count((10,)), 2)
+			self.assertLessEqual(lectures(20), 2)
 
 	def test_retour_dans_discord_tout_relu(self):
 		for zone in self.document._zones.zones:
