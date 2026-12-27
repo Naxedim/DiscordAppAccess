@@ -2766,6 +2766,20 @@ class EntreeSurUnServeur(unittest.TestCase):
 		self.document._mesurerChargement(self.document._page)
 		self.assertEqual(self.document._messagesAuDefilement, 1)
 
+	def test_lecture_continue_ne_fait_pas_defiler(self):
+		# Audit 1.4.2 : commencée en haut des messages, elle faisait charger les anciens et relire la page sous elle.
+		defiles, enCours = [], [True]
+		self.document._page = pagePhoenix.construirePage(_fenetre())
+		self.document._objetDeFiche = lambda fiche: fiche.noeud.nom
+		self.document._defiler = lambda liste, sens: defiles.append(sens)
+		self.document._lectureContinue = lambda: enCours[0]
+		article = [f for f in self.document._page.fiches if f.champ and f.champ.get("role") == Role.ARTICLE][0]
+		self.document._curseurPose(article.debut)
+		self.assertEqual(defiles, [])
+		enCours[0] = False
+		self.document._curseurPose(article.debut)
+		self.assertEqual(defiles, [1])
+
 	def test_haut_du_salon_sans_defilements_sans_fin(self):
 		"""Journal du 16/12 : 13 défilements en 25 s sans rien charger, puis Discord a planté. La page est relue
 		avant un nouveau défilement. Premier message visible : arrêt après 3 défilements sans changement (début

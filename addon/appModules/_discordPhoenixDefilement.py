@@ -62,6 +62,10 @@ class Defilement:
 
 	def _curseurPose(self, decalage):
 		try:
+			if self._lectureContinue():
+				# La lecture continue place le curseur à chaque ligne : la page changerait sous elle, et la voix sauterait dans
+				# les messages chargés (audit 1.4.2). La liste défile au déplacement qui suit.
+				return
 			if time.monotonic() - getattr(self, "_dernierDefilement", 0) < INTERVALLE_DEFILEMENT:
 				return
 			if not self._discordRepond():
