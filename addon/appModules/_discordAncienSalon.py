@@ -52,11 +52,16 @@ def _objetDe(element):
 
 
 def champPourEcrire(tampon):
-	"""Le champ pour écrire un message : la première zone d'édition de plusieurs lignes (la recherche n'en a qu'une)."""
+	"""Le champ pour écrire un message : la première zone d'édition de plusieurs lignes.
+
+	La recherche du serveur, placée avant, a aussi plusieurs lignes, mais c'est une liste déroulante modifiable (relevé
+	du 27/12) : NVDA la range parmi les zones d'édition, son rôle seul la distingue.
+	"""
 	for element in itertools.islice(tampon._iterNodesByType("edit"), CHAMPS_MAX):
 		obj = _objetDe(element)
 		etats = {getattr(etat, "name", "") for etat in _lire(obj, "states") or ()}
-		if "MULTILINE" in etats and not etats & {"READONLY", "UNAVAILABLE"}:
+		role = getattr(_lire(obj, "role"), "name", "")
+		if role == "EDITABLETEXT" and "MULTILINE" in etats and not etats & {"READONLY", "UNAVAILABLE"}:
 			return obj
 	return None
 

@@ -90,7 +90,9 @@ class SalonDeLAncien(unittest.TestCase):
 		self.attente, self.fait, self.titre = [], [], "#salon-1 | Serveur"
 		nom = collections.namedtuple("Nom", "name")
 		self.nom = nom
-		self.recherche = types.SimpleNamespace(role=nom("EDITABLETEXT"), states={nom("FOCUSABLE")})
+		# Comme dans le vrai Discord : la recherche du serveur, avant le champ, a aussi plusieurs lignes (joueur, 27/12).
+		self.recherche = types.SimpleNamespace(role=nom("COMBOBOX"), states={nom("FOCUSABLE"), nom("MULTILINE")},
+			setFocus=lambda: self.fait.append("recherche"))
 		self.champ = types.SimpleNamespace(role=nom("EDITABLETEXT"), states={nom("MULTILINE")},
 			setFocus=lambda: self.fait.append("champ"))
 		self.edits = [self.recherche, self.champ]
