@@ -751,6 +751,17 @@ class Essais(unittest.TestCase):
 		extension.event_gainFocus(bouton, lambda: None)
 		self.assertEqual(len(dits), avant + 3)
 
+	def test_terminate_arrete_le_nouvel_essai(self):
+		extension = maj.GlobalPlugin()
+		arrets = []
+		extension._minuteurEssai = types.SimpleNamespace(Stop=lambda: arrets.append(1))
+		extension.terminate()
+		self.assertEqual((arrets, extension._minuteurEssai), ([1], None))
+		extension._chercherSiVoulu = lambda demarrage: self.fail("essai après terminate")
+		extension._nouvelEssai()
+		extension._programmerUnEssai()
+		self.assertIsNone(extension._minuteurEssai)
+
 	def test_terminate_arrete_tout(self):
 		# Audit 1.3.4 : après NVDA+ctrl+F3, l'ancienne instance cherchait encore chaque heure.
 		extension = maj.GlobalPlugin()
@@ -941,6 +952,47 @@ class RechercheDepuisLesParametres(unittest.TestCase):
 		del self.reponses[maj.API], dits[:]
 		self.module.chercherMaintenant(False)
 		self.assertEqual(dits[1:], ["Discord App Access : impossible de chercher une mise à jour"])
+
+	def test_sans_reseau_deux_nouveaux_essais(self):
+		# Audit 1.4.2 : Wi-Fi pas prêt au démarrage de NVDA, une heure d'attente.
+		import urllib.error
+		appels, attentes = [], []
+		erreurs = [urllib.error.URLError("pas de réseau")]
+
+		def lire(adresse):
+			appels.append(adresse)
+			raise erreurs[0]
+		maj._lireAdresse = lire
+		self.module._chemin = os.path.join(tempfile.mkdtemp(prefix="essai-etat-"), maj.FICHIER_ETAT)
+		self.config.conf["discordAppAccess"]["autoCheck"] = True
+
+		def plusTard(delai, fonction, *arguments):
+			if not delai:
+				return fonction(*arguments)
+			attentes.append((delai, fonction))
+			return types.SimpleNamespace(Stop=lambda: None)
+
+		def essais():
+			nombre = 0
+			while any(delai == maj.DELAI_NOUVEL_ESSAI for delai, _f in attentes):
+				attentes.pop(next(n for n, a in enumerate(attentes) if a[0] == maj.DELAI_NOUVEL_ESSAI))[1]()
+				nombre += 1
+			return nombre
+		avant, maj.core.callLater = maj.core.callLater, plusTard
+		try:
+			self.module._reveil()
+			self.assertEqual((essais(), len(appels)), (2, 3))
+			# Au réveil suivant, tout recommence.
+			self.module._reveil()
+			self.assertEqual((essais(), len(appels)), (2, 6))
+			# GitHub refuse (trop de demandes) : pas d'insistance. Recherche demandée : la réponse est dite, sans suite.
+			erreurs[0] = urllib.error.HTTPError("adresse", 403, "limite", None, None)
+			self.module._reveil()
+			erreurs[0] = urllib.error.URLError("pas de réseau")
+			self.module.chercherMaintenant(False)
+			self.assertEqual((essais(), len(appels)), (0, 8))
+		finally:
+			maj.core.callLater = avant
 
 	def test_deux_boutons_coup_sur_coup(self):
 		# Le second pendant la première recherche : les deux ont leur réponse.

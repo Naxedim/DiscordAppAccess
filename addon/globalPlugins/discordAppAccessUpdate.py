@@ -13,6 +13,7 @@ import re
 import tempfile
 import threading
 import time
+import urllib.error
 import urllib.request
 
 import addonHandler
@@ -48,6 +49,10 @@ JOUR = 24 * 60 * 60
 # bloquée sans rien dire (audit 1.4.2).
 REPORT_MAX = 8 * JOUR
 DELAI_RESEAU = 20
+# Recherche automatique sans réseau (Wi-Fi pas encore prêt au démarrage) : nouvel essai après ce délai (ms), autant de fois
+# au plus, puis au réveil suivant (audit 1.4.2 : une heure d'attente).
+DELAI_NOUVEL_ESSAI = 5 * 60 * 1000
+NOUVEAUX_ESSAIS = 2
 TAILLE_MAX = 5 * 1024 * 1024
 SECTION = "discordAppAccess"
 # État de la recherche, dans un fichier à nous : nvda.ini n'est écrit qu'à la sortie de NVDA (et pas après un gel).
@@ -452,12 +457,13 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 			except Exception:
 				log.debugWarning("discordAppAccess : panneau des réglages non retiré", exc_info=True)
 			self._panneau = None
-		try:
-			if self._minuteur is not None:
-				self._minuteur.Stop()
-		except Exception:
-			log.debugWarning("discordAppAccess : minuteur de mise à jour non arrêté", exc_info=True)
-		self._minuteur = None
+		for minuteur in (self._minuteur, self._minuteurEssai):
+			try:
+				if minuteur is not None:
+					minuteur.Stop()
+			except Exception:
+				log.debugWarning("discordAppAccess : minuteur de mise à jour non arrêté", exc_info=True)
+		self._minuteur = self._minuteurEssai = None
 		boite = self._boite
 		if boite is not None:
 			try:
@@ -474,6 +480,11 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 		if self._termine:
 			return
 		demarrage, self._demarrage = self._demarrage, False
+		self._essaisFaits = 0
+		self._chercherSiVoulu(demarrage)
+		self._minuteur = core.callLater(DELAI_REVEIL, self._reveil)
+
+	def _chercherSiVoulu(self, demarrage):
 		try:
 			etat = lireEtat(self._chemin)
 			if not config.conf[SECTION]["autoCheck"]:
@@ -482,7 +493,21 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 				self.chercher(False)
 		except Exception:
 			log.error("discordAppAccess : réveil de la recherche impossible", exc_info=True)
-		self._minuteur = core.callLater(DELAI_REVEIL, self._reveil)
+
+	_minuteurEssai = None
+	_essaisFaits = 0
+
+	def _programmerUnEssai(self):
+		"""La recherche automatique n'a pas pu joindre GitHub."""
+		if self._termine or self._minuteurEssai is not None or self._essaisFaits >= NOUVEAUX_ESSAIS:
+			return
+		self._essaisFaits += 1
+		self._minuteurEssai = core.callLater(DELAI_NOUVEL_ESSAI, self._nouvelEssai)
+
+	def _nouvelEssai(self):
+		self._minuteurEssai = None
+		if not self._termine:
+			self._chercherSiVoulu(True)
 
 	# La recherche note sa date depuis son fil, la réponse son report depuis celui de NVDA.
 	_verrou = threading.Lock()
@@ -549,8 +574,11 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 				if demande:
 					# Translators: the add-on is already the latest version; {version} is its version.
 					core.callLater(0, ui.message, _("Discord App Access is up to date ({version})").format(version=locale))
-		except Exception:
+		except Exception as erreur:
 			log.warning("discordAppAccess : recherche de mise à jour impossible", exc_info=True)
+			if not demande and isinstance(erreur, OSError) and not isinstance(erreur, urllib.error.HTTPError):
+				# Pas de réseau. GitHub qui répond par une erreur (trop de demandes) : attendre le réveil.
+				core.callLater(0, self._programmerUnEssai)
 			if demande:
 				# Translators: the update check failed (no network, GitHub unreachable...).
 				core.callLater(0, ui.message, _("Discord App Access: could not check for updates"))
