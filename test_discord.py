@@ -827,6 +827,47 @@ class Essais(unittest.TestCase):
 			sys.modules.pop("gui", None)
 			sys.modules.pop("gui.addonGui", None)
 
+	def _telecharger(self, donnees, empreinte):
+		"""Télécharge ce fichier, annoncé avec cette empreinte. Rend le contenu installé (ou None) et ce qui est dit."""
+		extension, installes = maj.GlobalPlugin(), []
+		extension._empreintes = {"adresse": empreinte}
+		extension._installer = installes.append
+		del dits[:]
+		with unittest.mock.patch.object(maj, "_lireAdresse", lambda adresse: donnees), \
+				unittest.mock.patch.dict(sys.modules, wx=types.SimpleNamespace(CallAfter=lambda f, *a: f(*a))):
+			extension._telecharger("v1.5.0", "adresse")
+		if not installes:
+			return None, dits[:]
+		self.assertEqual(os.path.basename(installes[0]), "discordAppAccess-v1.5.0.nvda-addon")
+		self.addCleanup(shutil.rmtree, os.path.dirname(installes[0]))
+		with open(installes[0], "rb") as f:
+			return f.read(), dits[:]
+
+	def test_telechargement_installe_seulement_s_il_est_intact(self):
+		import hashlib
+		empreinte = hashlib.sha256(b"paquet").hexdigest()
+		self.assertEqual(self._telecharger(b"paquet", empreinte), (b"paquet", []))
+		self.assertEqual(self._telecharger(b"paquet remplace", empreinte),
+			(None, ["Discord App Access : échec du téléchargement"]))
+
+	def test_fichier_trop_gros_refuse(self):
+		class Reponse:
+			def __enter__(self):
+				return self
+
+			def __exit__(self, *erreur):
+				return False
+
+			def read(self, taille):
+				return b"x" * min(taille, self.longueur)
+		reponse = Reponse()
+		with unittest.mock.patch.object(maj.urllib.request, "urlopen", lambda requete, timeout: reponse):
+			reponse.longueur = 10
+			self.assertEqual(maj._lireAdresse("https://exemple.org"), b"x" * 10)
+			reponse.longueur = maj.TAILLE_MAX + 1
+			with self.assertRaises(ValueError):
+				maj._lireAdresse("https://exemple.org")
+
 	def test_boutons_traduits_en_francais(self):
 		self.assertEqual(FRANCAIS["Remind me in &7 days"], "Me le rappeler dans &7 jours")
 

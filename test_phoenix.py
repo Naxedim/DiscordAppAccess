@@ -3258,6 +3258,55 @@ class PlaceDuFocus(unittest.TestCase):
 		self.assertEqual(self._texte(self._objet((3,), self.volet)), "Serveur")
 
 
+class TexteDeLaPage(unittest.TestCase):
+	"""TextePhoenix : la page telle que NVDA la demande (audit 1.4.2 : presque pas essayé)."""
+
+	def setUp(self):
+		_documentPhoenix()
+		self.module = sys.modules["appModules._discordPhoenixTexte"]
+		serveurs = Noeud(Role.TREEVIEW, "Serveurs", enfants=[
+			Noeud(Role.TREEVIEWITEM, "Serveur %d" % n, focalisable=True, rid=(1, n)) for n in (1, 2)])
+		salon = Noeud(Role.GROUPING, "Salon", enfants=[_texte("bonjour"), Noeud(Role.BUTTON, "Aide", focalisable=True, rid=(2,))])
+		self.page = pagePhoenix.construirePage(Noeud(Role.WINDOW, "Discord", enfants=[serveurs, salon]))
+		self.poses = []
+		document = types.SimpleNamespace(_page=self.page, _selection=(0, 0),
+			_curseurPose=lambda place: self.poses.append(("défile", place)), _survoler=lambda place: self.poses.append(("survole", place)))
+		self.texte = self.module.TextePhoenix.__new__(self.module.TextePhoenix)
+		self.texte.obj = document
+
+	def _champs(self, debut, fin):
+		self.texte._startOffset, self.texte._endOffset = debut, fin
+		return self.texte.getTextWithFields()
+
+	def test_texte_et_champs(self):
+		champs = self._champs(0, len(self.page.texte))
+		self.assertEqual("".join(c for c in champs if isinstance(c, str)), self.page.texte)
+		ouverts = 0
+		for champ in champs:
+			if not isinstance(champ, str):
+				ouverts += 1 if champ[0] == "controlStart" else -1
+				self.assertGreaterEqual(ouverts, 0)
+		self.assertEqual(ouverts, 0)
+		self.assertEqual(self._champs(3, 3), [])
+		self.assertEqual(self.texte._getStoryText(), self.page.texte)
+		self.assertEqual(self.texte._getStoryLength(), len(self.page.texte))
+		self.assertEqual(self.texte._getTextRange(0, 9), self.page.texte[:9])
+
+	def test_lignes_et_elements(self):
+		place = self.page.texte.index("Aide")
+		self.assertEqual(self.texte._getLineOffsets(place), self.page.ligneDe(place))
+		self.assertEqual(self.texte._getParagraphOffsets(place), self.page.ligneDe(place))
+		self.assertEqual(self.texte._getUnitOffsets("controlField", place), (place, place + 4))
+		self.assertFalse(self.texte.allowMoveToUnitOffsetPastEnd("line"))
+
+	def test_curseur_pose(self):
+		self.texte._setCaretOffset(4)
+		self.assertEqual((self.texte._getCaretOffset(), self.texte._getSelectionOffsets()), (4, (4, 4)))
+		self.texte._setSelectionOffsets(2, 7)
+		self.assertEqual(self.texte._getSelectionOffsets(), (2, 7))
+		self.assertEqual(self.poses, [("défile", 4), ("survole", 4), ("défile", 2), ("survole", 2)])
+
+
 class JournauxDeNVDA(unittest.TestCase):
 	"""comparer_blocages.py : les journaux de NVDA n'ont que l'heure."""
 
@@ -3325,6 +3374,30 @@ class Ping(unittest.TestCase):
 		self.assertEqual(self._lire(), (["13 ms"], []))
 
 	DETAILS = ["Ping moyen : 14 ms", "Dernier ping : 13 ms", "Perte de paquets : 0.0%"]
+
+	def test_lignes_de_la_fenetre_des_details(self):
+		uia = sys.modules["UIAHandler"]
+		uia.TreeScope_Descendants, uia.TreeScope_Children, uia.UIA_ControlTypePropertyId = 4, 2, 30003
+		client = uia.handler.clientObject
+		client.CreatePropertyCondition = lambda propriete, valeur: valeur
+		client.CreateTrueCondition = lambda: True
+
+		def element(nom, avecLien=False):
+			return types.SimpleNamespace(CurrentName=nom, FindFirst=lambda portee, condition: avecLien)
+		textes = [element("serveur-de-voix-1234"), element("Ping moyen : 14\xa0ms"), element("Chiffré de bout en bout"),
+			element("Perte de paquets : 0.0%"), element("Au-dessus de 250 ms, lire ce conseil", avecLien=True), element(None)]
+		fenetre = types.SimpleNamespace(FindAll=lambda portee, condition: types.SimpleNamespace(
+			Length=len(textes), GetElement=textes.__getitem__))
+		self.assertEqual(self.module.lignesDuPing(None, fenetre), ["Ping moyen : 14 ms", "Perte de paquets : 0.0%"])
+		self.assertEqual(self.module.lignesDuPing(None, types.SimpleNamespace(FindAll=lambda *a: None)), [])
+
+	def test_unite_du_ping(self):
+		dit = self.module.ditLePing
+		for lignes, ping, attendu in (
+			(["Ping : 14 ms"], "13 ms", True), (["14 msgs"], "13 ms", False), (["Пинг: 14 мс"], "13 мс", True),
+			(["14ミリ秒"], "13ミリ秒", True), (["14 h 30"], "13 ms", False), (["Perte : 0.0%"], None, True), ([], "13 ms", False),
+		):
+			self.assertEqual(dit(lignes, ping), attendu, (lignes, ping))
 
 	def _deuxAppuis(self, fenetres, ouvre=True, erreur=False):
 		"""Deux appuis avec ces fenêtres (numéro -> lignes) déjà ouvertes. Rend (fenêtres à la fin, dit, nombre d'Invoke)."""
