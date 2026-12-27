@@ -154,6 +154,12 @@ msgstr "Η προ-έκδοση {new} του Discord App Access είναι δια
 msgid "Also offer &pre-release versions (test versions)"
 msgstr "Προσφορά και &προ-εκδόσεων (δοκιμαστικές εκδόσεις)"
 
+msgid "Check for a &stable update"
+msgstr "Αναζήτηση &σταθερής έκδοσης"
+
+msgid "Check for a pre-&release"
+msgstr "&Αναζήτηση προ-έκδοσης"
+
 msgid "No menu for this element"
 msgstr "Δεν υπάρχει μενού για αυτό το στοιχείο"
 

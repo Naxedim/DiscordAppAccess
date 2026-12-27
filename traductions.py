@@ -64,6 +64,8 @@ PHRASES = [
 	"Check for &updates on GitHub once a day",
 	"Discord App Access pre-release {new} is available (installed: {old}).\nPre-releases are less tested and may have more bugs than stable versions.\nDownload and install it now?",
 	"Also offer &pre-release versions (test versions)",
+	"Check for a &stable update",
+	"Check for a pre-&release",
 	"No menu for this element",
 ]
 
@@ -119,6 +121,8 @@ TRADUCTIONS = {
 		"Chercher une mise à jour sur &GitHub une fois par jour",
 		"La préversion {new} de Discord App Access est disponible (installée : {old}).\nLes préversions sont moins testées et peuvent avoir plus de bugs que les versions stables.\nLa télécharger et l'installer maintenant ?",
 		"Proposer aussi les &préversions (versions d'essai)",
+		"Chercher une mise à jour &stable",
+		"&Chercher une préversion",
 		"Pas de menu pour cet élément",
 	],
 	"de": [
@@ -171,6 +175,8 @@ TRADUCTIONS = {
 		"Einmal täglich auf &Updates auf GitHub prüfen",
 		"Discord App Access Vorabversion {new} ist verfügbar (installiert: {old}).\nVorabversionen sind weniger getestet und können mehr Fehler enthalten als stabile Versionen.\nJetzt herunterladen und installieren?",
 		"Auch &Vorabversionen (Testversionen) anbieten",
+		"Nach &stabiler Version suchen",
+		"&Nach Vorabversion suchen",
 		"Kein Menü für dieses Element",
 	],
 	"es": [
@@ -223,6 +229,8 @@ TRADUCTIONS = {
 		"Buscar &actualizaciones en GitHub una vez al día",
 		"La preversión {new} de Discord App Access está disponible (instalada: {old}).\nLas preversiones están menos probadas y pueden tener más errores que las versiones estables.\n¿Descargarla e instalarla ahora?",
 		"Ofrecer también &preversiones (versiones de prueba)",
+		"&Buscar una versión estable",
+		"Buscar una p&reversión",
 		"Este elemento no tiene menú",
 	],
 	"pt_BR": [
@@ -275,6 +283,8 @@ TRADUCTIONS = {
 		"Procurar &atualizações no GitHub uma vez por dia",
 		"O pré-lançamento {new} do Discord App Access está disponível (instalado: {old}).\nOs pré-lançamentos são menos testados e podem ter mais erros do que as versões estáveis.\nBaixar e instalar agora?",
 		"Oferecer também &pré-lançamentos (versões de teste)",
+		"Procurar uma versão &estável",
+		"Procurar um pré-&lançamento",
 		"Nenhum menu para este elemento",
 	],
 	"it": [
@@ -327,6 +337,8 @@ TRADUCTIONS = {
 		"Cerca &aggiornamenti su GitHub una volta al giorno",
 		"L'anteprima {new} di Discord App Access è disponibile (installata: {old}).\nLe anteprime sono meno testate e possono avere più errori delle versioni stabili.\nScaricarla e installarla ora?",
 		"Proponi anche le &versioni in anteprima (versioni di prova)",
+		"Cerca una versione &stabile",
+		"&Cerca una versione in anteprima",
 		"Nessun menu per questo elemento",
 	],
 	"nl": [
@@ -379,6 +391,8 @@ TRADUCTIONS = {
 		"Eén keer per dag op &updates controleren op GitHub",
 		"Discord App Access pre-release {new} is beschikbaar (geïnstalleerd: {old}).\nPre-releases zijn minder getest en kunnen meer bugs bevatten dan stabiele versies.\nNu downloaden en installeren?",
 		"Ook &pre-releases aanbieden (testversies)",
+		"&Stabiele versie zoeken",
+		"Pre-&release zoeken",
 		"Geen menu voor dit element",
 	],
 	"pl": [
@@ -431,6 +445,8 @@ TRADUCTIONS = {
 		"Raz dziennie sprawdzaj &aktualizacje na GitHub",
 		"Dostępna jest wersja wstępna {new} Discord App Access (zainstalowana: {old}).\nWersje wstępne są mniej przetestowane i mogą mieć więcej błędów niż wersje stabilne.\nPobrać i zainstalować teraz?",
 		"Oferuj także &wersje wstępne (wersje testowe)",
+		"Szukaj &stabilnej wersji",
+		"Szukaj wersji ws&tępnej",
 		"Brak menu dla tego elementu",
 	],
 	"ru": [
@@ -483,6 +499,8 @@ TRADUCTIONS = {
 		"Проверять &обновления на GitHub раз в день",
 		"Доступна предварительная версия {new} Discord App Access (установлена: {old}).\nПредварительные версии менее протестированы и могут содержать больше ошибок, чем стабильные.\nЗагрузить и установить сейчас?",
 		"Предлагать также &предварительные версии (тестовые версии)",
+		"Найти &стабильную версию",
+		"Найти предварительную &версию",
 		"Для этого элемента нет меню",
 	],
 	"uk": [
@@ -535,6 +553,8 @@ TRADUCTIONS = {
 		"Перевіряти &оновлення на GitHub раз на день",
 		"Доступна попередня версія {new} Discord App Access (встановлено: {old}).\nПопередні версії менш протестовані й можуть містити більше помилок, ніж стабільні.\nЗавантажити й встановити зараз?",
 		"Пропонувати також &попередні версії (тестові версії)",
+		"Знайти &стабільну версію",
+		"Знайти попередню &версію",
 		"Для цього елемента немає меню",
 	],
 	"tr": [
@@ -587,6 +607,8 @@ TRADUCTIONS = {
 		"Günde bir kez GitHub'da &güncellemeleri denetle",
 		"Discord App Access {new} ön sürümü mevcut (yüklü: {old}).\nÖn sürümler daha az test edilmiştir ve kararlı sürümlerden daha fazla hata içerebilir.\nŞimdi indirilip yüklensin mi?",
 		"Ön &sürümleri de sun (deneme sürümleri)",
+		"&Kararlı sürümü denetle",
+		"Ö&n sürümü denetle",
 		"Bu öğe için menü yok",
 	],
 	"cs": [
@@ -639,6 +661,8 @@ TRADUCTIONS = {
 		"Jednou denně hledat &aktualizace na GitHub",
 		"Je k dispozici předběžná verze {new} Discord App Access (nainstalována: {old}).\nPředběžné verze jsou méně otestované a mohou mít více chyb než stabilní verze.\nStáhnout a nainstalovat nyní?",
 		"Nabízet také &předběžné verze (testovací verze)",
+		"Vyhledat &stabilní verzi",
+		"&Vyhledat předběžnou verzi",
 		"Tento prvek nemá žádnou nabídku",
 	],
 	"hu": [
@@ -691,6 +715,8 @@ TRADUCTIONS = {
 		"Naponta egyszer &frissítések keresése a GitHubon",
 		"Elérhető a Discord App Access {new} előzetes verziója (telepítve: {old}).\nAz előzetes verziók kevésbé teszteltek, és több hibát tartalmazhatnak a stabil verzióknál.\nLetölti és telepíti most?",
 		"&Előzetes verziók (tesztverziók) felkínálása is",
+		"&Stabil verzió keresése",
+		"Előzetes &verzió keresése",
 		"Ehhez az elemhez nincs menü",
 	],
 	"ro": [
@@ -743,6 +769,8 @@ TRADUCTIONS = {
 		"Caută &actualizări pe GitHub o dată pe zi",
 		"Versiunea preliminară {new} a Discord App Access este disponibilă (instalată: {old}).\nVersiunile preliminare sunt mai puțin testate și pot avea mai multe erori decât cele stabile.\nO descărcați și o instalați acum?",
 		"Oferă și &versiuni preliminare (versiuni de test)",
+		"Caută o versiune &stabilă",
+		"&Caută o versiune preliminară",
 		"Niciun meniu pentru acest element",
 	],
 	"fi": [
@@ -795,6 +823,8 @@ TRADUCTIONS = {
 		"Tarkista &päivitykset GitHubista kerran päivässä",
 		"Discord App Access -esiversio {new} on saatavilla (asennettu: {old}).\nEsiversioita on testattu vähemmän, ja niissä voi olla enemmän virheitä kuin vakaissa versioissa.\nLadataanko ja asennetaanko se nyt?",
 		"Tarjoa myös &esiversiot (testiversiot)",
+		"Etsi &vakaa versio",
+		"E&tsi esiversio",
 		"Tällä elementillä ei ole valikkoa",
 	],
 	"sv": [
@@ -847,6 +877,8 @@ TRADUCTIONS = {
 		"Sök efter &uppdateringar på GitHub en gång om dagen",
 		"Discord App Access förhandsversion {new} finns (installerad: {old}).\nFörhandsversioner är mindre testade och kan ha fler fel än stabila versioner.\nLadda ner och installera nu?",
 		"Erbjud även &förhandsversioner (testversioner)",
+		"Sök efter en &stabil version",
+		"Sök &efter en förhandsversion",
 		"Ingen meny för det här elementet",
 	],
 	"da": [
@@ -899,6 +931,8 @@ TRADUCTIONS = {
 		"Søg efter &opdateringer på GitHub én gang om dagen",
 		"Discord App Access prøveversion {new} er tilgængelig (installeret: {old}).\nPrøveversioner er mindre testede og kan have flere fejl end stabile versioner.\nHent og installer nu?",
 		"Tilbyd også &prøveversioner (testversioner)",
+		"Søg efter en &stabil version",
+		"Søg &efter en prøveversion",
 		"Ingen menu til dette element",
 	],
 	"nb_NO": [
@@ -951,6 +985,8 @@ TRADUCTIONS = {
 		"Se etter &oppdateringer på GitHub én gang om dagen",
 		"Discord App Access forhåndsversjon {new} er tilgjengelig (installert: {old}).\nForhåndsversjoner er mindre testet og kan ha flere feil enn stabile versjoner.\nLaste ned og installere nå?",
 		"Tilby også &forhåndsversjoner (testversjoner)",
+		"Se etter en &stabil versjon",
+		"Se &etter en forhåndsversjon",
 		"Ingen meny for dette elementet",
 	],
 	"hr": [
@@ -1003,6 +1039,8 @@ TRADUCTIONS = {
 		"Jednom dnevno provjeri &ažuriranja na GitHubu",
 		"Dostupna je probna verzija {new} dodatka Discord App Access (instalirana: {old}).\nProbne verzije manje su testirane i mogu imati više grešaka od stabilnih verzija.\nPreuzeti i instalirati sada?",
 		"Nudi i &probne verzije (testne verzije)",
+		"Potraži &stabilnu verziju",
+		"Potraži probnu &verziju",
 		"Nema izbornika za ovaj element",
 	],
 	"lt": [
@@ -1055,6 +1093,8 @@ TRADUCTIONS = {
 		"Kartą per dieną &tikrinti naujinimus GitHub",
 		"Yra Discord App Access išankstinė {new} versija (įdiegta: {old}).\nIšankstinės versijos yra mažiau išbandytos ir gali turėti daugiau klaidų nei stabilios versijos.\nAtsisiųsti ir įdiegti dabar?",
 		"Siūlyti ir &išankstines versijas (bandomąsias versijas)",
+		"Ieškoti &stabilios versijos",
+		"Ieškoti išankstinės &versijos",
 		"Šiam elementui meniu nėra",
 	],
 	"el": [
@@ -1107,6 +1147,8 @@ TRADUCTIONS = {
 		"Έλεγχος για &ενημερώσεις στο GitHub μία φορά την ημέρα",
 		"Η προ-έκδοση {new} του Discord App Access είναι διαθέσιμη (εγκατεστημένη: {old}).\nΟι προ-εκδόσεις έχουν δοκιμαστεί λιγότερο και μπορεί να έχουν περισσότερα σφάλματα από τις σταθερές εκδόσεις.\nΛήψη και εγκατάσταση τώρα;",
 		"Προσφορά και &προ-εκδόσεων (δοκιμαστικές εκδόσεις)",
+		"Αναζήτηση &σταθερής έκδοσης",
+		"&Αναζήτηση προ-έκδοσης",
 		"Δεν υπάρχει μενού για αυτό το στοιχείο",
 	],
 	"bg": [
@@ -1159,6 +1201,8 @@ TRADUCTIONS = {
 		"Проверка за &актуализации в GitHub веднъж дневно",
 		"Налична е предварителна версия {new} на Discord App Access (инсталирана: {old}).\nПредварителните версии са по-малко тествани и може да имат повече грешки от стабилните.\nДа се изтегли и инсталира ли сега?",
 		"Предлагане и на &предварителни версии (тестови версии)",
+		"Търсене на &стабилна версия",
+		"Търсене на предварителна &версия",
 		"Няма меню за този елемент",
 	],
 	"ja": [
@@ -1211,6 +1255,8 @@ TRADUCTIONS = {
 		"1 日に 1 回 GitHub でアップデートを確認する(&U)",
 		"Discord App Access のプレリリース版 {new} が利用可能です (インストール済み: {old})。\nプレリリース版は十分にテストされておらず、安定版よりも不具合が多い可能性があります。\n今すぐダウンロードしてインストールしますか?",
 		"プレリリース版 (テスト版) も提案する(&P)",
+		"安定版を確認する(&S)",
+		"プレリリース版を確認する(&R)",
 		"この要素にはメニューがありません",
 	],
 	"ko": [
@@ -1263,6 +1309,8 @@ TRADUCTIONS = {
 		"하루에 한 번 GitHub에서 업데이트 확인(&U)",
 		"Discord App Access {new} 시험판을 사용할 수 있습니다 (설치됨: {old}).\n시험판은 충분히 테스트되지 않아 안정 버전보다 오류가 더 많을 수 있습니다.\n지금 다운로드하여 설치할까요?",
 		"시험판(테스트 버전)도 제공(&P)",
+		"안정 버전 확인(&S)",
+		"시험판 확인(&R)",
 		"이 요소에는 메뉴가 없습니다",
 	],
 	"zh_CN": [
@@ -1315,6 +1363,8 @@ TRADUCTIONS = {
 		"每天在 GitHub 上检查一次更新(&U)",
 		"Discord App Access {new} 预发布版本可用（已安装：{old}）。\n预发布版本测试不够充分，可能比稳定版本有更多错误。\n现在下载并安装吗？",
 		"同时提供预发布版本（测试版）(&P)",
+		"检查稳定版本(&S)",
+		"检查预发布版本(&R)",
 		"此元素没有菜单",
 	],
 	"zh_TW": [
@@ -1367,6 +1417,8 @@ TRADUCTIONS = {
 		"每天在 GitHub 上檢查一次更新(&U)",
 		"Discord App Access {new} 預先發行版本可用（已安裝：{old}）。\n預先發行版本測試不夠充分，可能比穩定版本有更多錯誤。\n現在下載並安裝嗎？",
 		"同時提供預先發行版本（測試版）(&P)",
+		"檢查穩定版本(&S)",
+		"檢查預先發行版本(&R)",
 		"此元素沒有選單",
 	],
 	"vi": [
@@ -1419,6 +1471,8 @@ TRADUCTIONS = {
 		"Kiểm tra &cập nhật trên GitHub mỗi ngày một lần",
 		"Đã có bản phát hành trước {new} của Discord App Access (đã cài: {old}).\nBản phát hành trước ít được kiểm thử hơn và có thể có nhiều lỗi hơn bản ổn định.\nTải xuống và cài đặt ngay?",
 		"Đề xuất cả &bản phát hành trước (bản thử nghiệm)",
+		"&Kiểm tra bản ổn định",
+		"Kiểm tra bản phát hành &trước",
 		"Không có menu cho phần tử này",
 	],
 	"th": [
@@ -1471,6 +1525,8 @@ TRADUCTIONS = {
 		"ตรวจสอบการอัปเดตบน GitHub วันละครั้ง(&U)",
 		"Discord App Access รุ่นก่อนวางจำหน่าย {new} พร้อมใช้งาน (ติดตั้งอยู่: {old})\nรุ่นก่อนวางจำหน่ายผ่านการทดสอบน้อยกว่า และอาจมีข้อบกพร่องมากกว่ารุ่นเสถียร\nดาวน์โหลดและติดตั้งตอนนี้หรือไม่?",
 		"เสนอรุ่นก่อนวางจำหน่าย (รุ่นทดสอบ) ด้วย(&P)",
+		"ตรวจหารุ่นเสถียร(&S)",
+		"ตรวจหารุ่นก่อนวางจำหน่าย(&R)",
 		"ไม่มีเมนูสำหรับองค์ประกอบนี้",
 	],
 	"hi": [
@@ -1523,6 +1579,8 @@ TRADUCTIONS = {
 		"दिन में एक बार GitHub पर अपडेट जाँचें(&U)",
 		"Discord App Access का प्री-रिलीज़ संस्करण {new} उपलब्ध है (स्थापित: {old})।\nप्री-रिलीज़ संस्करणों का परीक्षण कम हुआ होता है और उनमें स्थिर संस्करणों से अधिक बग हो सकते हैं।\nक्या अभी डाउनलोड करके स्थापित करें?",
 		"प्री-रिलीज़ संस्करण (परीक्षण संस्करण) भी प्रस्तावित करें(&P)",
+		"स्थिर संस्करण जाँचें(&S)",
+		"प्री-रिलीज़ संस्करण जाँचें(&R)",
 		"इस तत्व के लिए कोई मेनू नहीं है",
 	],
 	"id": [
@@ -1575,6 +1633,8 @@ TRADUCTIONS = {
 		"Periksa &pembaruan di GitHub sekali sehari",
 		"Discord App Access versi prarilis {new} tersedia (terpasang: {old}).\nVersi prarilis kurang teruji dan mungkin memiliki lebih banyak bug daripada versi stabil.\nUnduh dan pasang sekarang?",
 		"Tawarkan juga &versi prarilis (versi uji coba)",
+		"Periksa versi &stabil",
+		"Pe&riksa versi prarilis",
 		"Tidak ada menu untuk elemen ini",
 	],
 }
@@ -2169,13 +2229,13 @@ def verifier():
 		lettresMenu = [t[t.index("&") + 1].lower() for t in menu if "&" in t]
 		if len(set(lettresMenu)) != len(lettresMenu):
 			erreurs.append("%s : deux choix du menu des corrections ont la même lettre" % langue)
-		# Les trois cases du panneau des paramètres : une lettre de raccourci chacune.
+		# Les cases et les boutons du panneau des paramètres : une lettre de raccourci chacune.
 		cases = [textes[PHRASES.index(p)] for p in (
 			"Use &browse mode in the new Discord app", "Check for &updates on GitHub once a day",
-			"Also offer &pre-release versions (test versions)")]
+			"Also offer &pre-release versions (test versions)", "Check for a &stable update", "Check for a pre-&release")]
 		lettresCases = [t[t.index("&") + 1].lower() for t in cases if "&" in t]
 		if len(set(lettresCases)) != len(lettresCases):
-			erreurs.append("%s : deux cases des paramètres ont la même lettre" % langue)
+			erreurs.append("%s : deux cases ou boutons des paramètres ont la même lettre" % langue)
 		lettres = [t[t.index("&") + 1].lower() for t in BOUTONS[langue]]
 		if len(set(lettres)) != len(lettres):
 			erreurs.append("%s : deux boutons ont la même lettre de raccourci" % langue)

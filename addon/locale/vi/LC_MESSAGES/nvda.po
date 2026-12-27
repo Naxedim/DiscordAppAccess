@@ -154,6 +154,12 @@ msgstr "Đã có bản phát hành trước {new} của Discord App Access (đã
 msgid "Also offer &pre-release versions (test versions)"
 msgstr "Đề xuất cả &bản phát hành trước (bản thử nghiệm)"
 
+msgid "Check for a &stable update"
+msgstr "&Kiểm tra bản ổn định"
+
+msgid "Check for a pre-&release"
+msgstr "Kiểm tra bản phát hành &trước"
+
 msgid "No menu for this element"
 msgstr "Không có menu cho phần tử này"
 

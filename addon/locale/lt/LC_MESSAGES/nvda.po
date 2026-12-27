@@ -154,6 +154,12 @@ msgstr "Yra Discord App Access išankstinė {new} versija (įdiegta: {old}).\nI�
 msgid "Also offer &pre-release versions (test versions)"
 msgstr "Siūlyti ir &išankstines versijas (bandomąsias versijas)"
 
+msgid "Check for a &stable update"
+msgstr "Ieškoti &stabilios versijos"
+
+msgid "Check for a pre-&release"
+msgstr "Ieškoti išankstinės &versijos"
+
 msgid "No menu for this element"
 msgstr "Šiam elementui meniu nėra"
 

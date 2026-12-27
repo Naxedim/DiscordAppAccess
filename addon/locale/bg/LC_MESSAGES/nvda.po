@@ -154,6 +154,12 @@ msgstr "Налична е предварителна версия {new} на Dis
 msgid "Also offer &pre-release versions (test versions)"
 msgstr "Предлагане и на &предварителни версии (тестови версии)"
 
+msgid "Check for a &stable update"
+msgstr "Търсене на &стабилна версия"
+
+msgid "Check for a pre-&release"
+msgstr "Търсене на предварителна &версия"
+
 msgid "No menu for this element"
 msgstr "Няма меню за този елемент"
 

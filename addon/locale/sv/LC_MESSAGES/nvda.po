@@ -154,6 +154,12 @@ msgstr "Discord App Access förhandsversion {new} finns (installerad: {old}).\nF
 msgid "Also offer &pre-release versions (test versions)"
 msgstr "Erbjud även &förhandsversioner (testversioner)"
 
+msgid "Check for a &stable update"
+msgstr "Sök efter en &stabil version"
+
+msgid "Check for a pre-&release"
+msgstr "Sök &efter en förhandsversion"
+
 msgid "No menu for this element"
 msgstr "Ingen meny för det här elementet"
 

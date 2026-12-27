@@ -154,6 +154,12 @@ msgstr "Discord App Access Vorabversion {new} ist verfügbar (installiert: {old}
 msgid "Also offer &pre-release versions (test versions)"
 msgstr "Auch &Vorabversionen (Testversionen) anbieten"
 
+msgid "Check for a &stable update"
+msgstr "Nach &stabiler Version suchen"
+
+msgid "Check for a pre-&release"
+msgstr "&Nach Vorabversion suchen"
+
 msgid "No menu for this element"
 msgstr "Kein Menü für dieses Element"
 

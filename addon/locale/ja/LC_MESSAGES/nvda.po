@@ -154,6 +154,12 @@ msgstr "Discord App Access のプレリリース版 {new} が利用可能です 
 msgid "Also offer &pre-release versions (test versions)"
 msgstr "プレリリース版 (テスト版) も提案する(&P)"
 
+msgid "Check for a &stable update"
+msgstr "安定版を確認する(&S)"
+
+msgid "Check for a pre-&release"
+msgstr "プレリリース版を確認する(&R)"
+
 msgid "No menu for this element"
 msgstr "この要素にはメニューがありません"
 

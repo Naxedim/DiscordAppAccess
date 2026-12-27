@@ -154,6 +154,12 @@ msgstr "Je k dispozici předběžná verze {new} Discord App Access (nainstalov�
 msgid "Also offer &pre-release versions (test versions)"
 msgstr "Nabízet také &předběžné verze (testovací verze)"
 
+msgid "Check for a &stable update"
+msgstr "Vyhledat &stabilní verzi"
+
+msgid "Check for a pre-&release"
+msgstr "&Vyhledat předběžnou verzi"
+
 msgid "No menu for this element"
 msgstr "Tento prvek nemá žádnou nabídku"
 

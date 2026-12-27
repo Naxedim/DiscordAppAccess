@@ -154,6 +154,12 @@ msgstr "Discord App Access -esiversio {new} on saatavilla (asennettu: {old}).\nE
 msgid "Also offer &pre-release versions (test versions)"
 msgstr "Tarjoa myös &esiversiot (testiversiot)"
 
+msgid "Check for a &stable update"
+msgstr "Etsi &vakaa versio"
+
+msgid "Check for a pre-&release"
+msgstr "E&tsi esiversio"
+
 msgid "No menu for this element"
 msgstr "Tällä elementillä ei ole valikkoa"
 

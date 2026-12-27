@@ -334,10 +334,10 @@ class BoiteFaiteMain:
 		self._auChoix(reponse)
 
 
-def panneauDesReglages(parStore):
+def panneauDesReglages(parStore, chercher):
 	"""Le panneau « Discord App Access » des paramètres de NVDA (demande du joueur, 16/12). Fait à la demande :
-	gui et wx ne sont pas là dans les essais. parStore : la case de la mise à jour automatique est cachée, le
-	Store s'en charge."""
+	gui et wx ne sont pas là dans les essais. parStore : les cases et les boutons des mises à jour sont cachés, le
+	Store s'en charge. chercher(preversions) : lancée par les deux boutons (joueur, 27/12)."""
 	import wx
 	from gui import guiHelper, settingsDialogs
 
@@ -360,6 +360,12 @@ def panneauDesReglages(parStore):
 					# Translators: checkbox in the Discord App Access settings panel (GitHub test versions).
 					self, label=_("Also offer &pre-release versions (test versions)")))
 				self.casePreversions.SetValue(config.conf[SECTION]["preReleases"])
+				# Translators: button in the Discord App Access settings panel: looks for a new stable version now.
+				stable = aide.addItem(wx.Button(self, label=_("Check for a &stable update")))
+				stable.Bind(wx.EVT_BUTTON, lambda evt: chercher(False))
+				# Translators: button in the Discord App Access settings panel: looks for a new test version now.
+				preversion = aide.addItem(wx.Button(self, label=_("Check for a pre-&release")))
+				preversion.Bind(wx.EVT_BUTTON, lambda evt: chercher(True))
 
 		casePreversions = None
 
@@ -392,7 +398,8 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 		if not globalVars.appArgs.secure:
 			try:
 				from gui import settingsDialogs
-				self._panneau = panneauDesReglages(extension is not None and installeeParLeStore(extension.name))
+				self._panneau = panneauDesReglages(
+					extension is not None and installeeParLeStore(extension.name), self.chercherMaintenant)
 				settingsDialogs.NVDASettingsDialog.categoryClasses.append(self._panneau)
 			except Exception:
 				log.error("discordAppAccess : panneau des réglages non ajouté", exc_info=True)
@@ -461,17 +468,39 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 		except Exception:
 			log.error("discordAppAccess : état de la recherche non enregistré", exc_info=True)
 
-	def chercher(self, demande):
-		"""demande : l'utilisateur a lancé la recherche lui-même (il entend toujours une réponse)."""
+	# Recherche demandée pendant une autre : (preversions,), lancée juste après, pour que chacune ait sa réponse.
+	_enAttente = None
+
+	def chercherMaintenant(self, preversions=None):
+		"""Recherche demandée par l'utilisateur : touche, ou boutons du panneau (joueur, 27/12)."""
+		# Translators: announced when the user starts an update check.
+		ui.message(_("Checking for updates"))
+		self.chercher(True, preversions)
+
+	def chercher(self, demande, preversions=None):
+		"""demande : l'utilisateur a lancé la recherche lui-même (il entend toujours une réponse).
+		preversions : vrai ou faux pour cette recherche seulement ; None, comme la case du panneau."""
 		extension = _extension()
-		if self._enCours or extension is None:
+		if self._termine or extension is None:
+			return
+		if self._enCours:
+			if demande:
+				self._enAttente = (preversions,)
 			return
 		self._enCours = True
-		threading.Thread(target=self._chercher, args=(extension, demande), daemon=True).start()
+		threading.Thread(target=self._chercher, args=(extension, demande, preversions), daemon=True).start()
 
-	def _chercher(self, extension, demande):
+	def _suivante(self):
+		attente, self._enAttente = self._enAttente, None
+		if attente is not None:
+			self.chercher(True, *attente)
+
+	def _chercher(self, extension, demande, preversions=None):
 		try:
-			if config.conf[SECTION]["preReleases"]:
+			selonLaCase = bool(config.conf[SECTION]["preReleases"])
+			if preversions is None:
+				preversions = selonLaCase
+			if preversions:
 				publication = meilleurePublication(json.loads(_lireAdresse(API_TOUTES).decode("utf-8")), True) or {}
 			else:
 				publication = json.loads(_lireAdresse(API).decode("utf-8"))
@@ -480,11 +509,13 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 			adresse = fichierDeLaVersion(publication)
 			self._empreintes[adresse] = empreinteDuFichier(publication, adresse)
 			locale = extension.version
-			self._noter("lastCheck", time.time())
+			if preversions or not selonLaCase:
+				# Une recherche de version stable seule ne remplace pas celle du jour, préversions comprises.
+				self._noter("lastCheck", time.time())
 			if adresse and plusRecente(version, locale):
 				log.info("discordAppAccess : version %s disponible (installée : %s, préversion : %s)" % (
 					version, locale, preversion))
-				core.callLater(0, self._proposer, version, locale, adresse, preversion)
+				core.callLater(0, self._proposer, version, locale, adresse, preversion, demande)
 			else:
 				log.info("discordAppAccess : à jour (%s, dernière publiée : %s)" % (locale, version))
 				if demande:
@@ -497,9 +528,16 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 				core.callLater(0, ui.message, _("Discord App Access: could not check for updates"))
 		finally:
 			self._enCours = False
+			core.callLater(0, self._suivante)
 
-	def _proposer(self, version, locale, adresse, preversion=False):
-		if self._boite is not None or self._termine:
+	def _proposer(self, version, locale, adresse, preversion=False, demande=False):
+		if self._termine:
+			return
+		if self._boite is not None:
+			# Une question est déjà ouverte, peut-être derrière les paramètres : elle revient devant, mais jamais
+			# pour la recherche du jour, qui prendrait le focus sans qu'on ait rien demandé.
+			if demande:
+				self._remettreDevant()
 			return
 		if preversion:
 			# Translators: asks to install a new test version. {new} and {old} are version numbers.
@@ -533,6 +571,14 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 			self._hwndBoite = self._boite.GetHandle()
 			log.info("discordAppAccess : boîte de mise à jour de NVDA ouverte")
 		core.callLater(SECOURS_ANNONCE, self._annonceDeSecours, titre)
+
+	def _remettreDevant(self):
+		try:
+			boite = self._boite
+			(boite.fenetre if isinstance(boite, BoiteFaiteMain) else boite).Raise()
+			log.info("discordAppAccess : boîte de mise à jour déjà ouverte, remise devant")
+		except Exception:
+			log.debugWarning("discordAppAccess : boîte de mise à jour non remise devant", exc_info=True)
 
 	# Constaté le 13/12/2026 : NVDA lit le titre de la boîte puis le bouton, jamais son texte (ni la version).
 	# On dit donc la question nous-mêmes au moment où le focus entre dans la boîte : titre, question, bouton.
@@ -628,6 +674,4 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 		category="Discord",
 	)
 	def script_chercherMiseAJour(self, gesture):
-		# Translators: announced when the user starts an update check.
-		ui.message(_("Checking for updates"))
-		self.chercher(True)
+		self.chercherMaintenant()

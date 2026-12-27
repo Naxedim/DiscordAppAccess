@@ -154,6 +154,12 @@ msgstr "Discord App Access {new} 預先發行版本可用（已安裝：{old}）
 msgid "Also offer &pre-release versions (test versions)"
 msgstr "同時提供預先發行版本（測試版）(&P)"
 
+msgid "Check for a &stable update"
+msgstr "檢查穩定版本(&S)"
+
+msgid "Check for a pre-&release"
+msgstr "檢查預先發行版本(&R)"
+
 msgid "No menu for this element"
 msgstr "此元素沒有選單"
 

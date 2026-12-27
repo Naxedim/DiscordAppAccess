@@ -4,6 +4,7 @@
 import builtins
 import collections
 import enum
+import json
 import importlib.util
 import os
 import re
@@ -750,6 +751,125 @@ class Essais(unittest.TestCase):
 	def test_arbre_limite(self):
 		menu = Faux(Role.MENU, children=[Faux(Role.MENUITEM, "x") for _ in range(1000)])
 		self.assertLessEqual(len(ancien.arbre(menu)), ancien.ELEMENTS_MAX)
+
+
+class RechercheDepuisLesParametres(unittest.TestCase):
+	"""Les boutons « Chercher une mise à jour stable » et « Chercher une préversion » du panneau (joueur, 27/12)."""
+
+	def setUp(self):
+		def publication(tag, preversion=False):
+			adresse = "https://github.com/Naxedim/DiscordAppAccess/releases/download/%s/discordAppAccess.nvda-addon" % tag
+			return {"tag_name": tag, "prerelease": preversion, "assets": [{"browser_download_url": adresse}]}
+
+		stable, preversion = publication("v1.4.0"), publication("v1.4.1", True)
+		self.reponses = {maj.API: stable, maj.API_TOUTES: [preversion, stable]}
+		self.config = sys.modules["config"]
+		self.conf, self.config.conf = self.config.conf, {"discordAppAccess": {"preReleases": False}}
+		self.gardes = {nom: getattr(maj, nom) for nom in ("_extension", "_lireAdresse", "threading")}
+		self.version = "1.3.1"
+		self.lues, self.proposees, self.notes = [], [], []
+		maj._extension = lambda: types.SimpleNamespace(version=self.version, name="discordAppAccess")
+		maj._lireAdresse = self._lire
+		maj.threading = types.SimpleNamespace(Thread=lambda target, args, daemon: types.SimpleNamespace(
+			start=lambda: target(*args)))
+		self.module = maj.GlobalPlugin.__new__(maj.GlobalPlugin)
+		self.module._enCours, self.module._boite = False, None
+		self.module._proposer = lambda version, locale, adresse, preversion, demande: self.proposees.append(
+			(version, preversion, demande))
+		self.module._noter = lambda cle, valeur: self.notes.append(cle)
+		self.pendant = None
+		del dits[:]
+
+	def tearDown(self):
+		self.config.conf = self.conf
+		for nom, valeur in self.gardes.items():
+			setattr(maj, nom, valeur)
+
+	def _lire(self, adresse):
+		self.lues.append(adresse)
+		pendant, self.pendant = self.pendant, None
+		if pendant is not None:
+			pendant()
+		return json.dumps(self.reponses[adresse]).encode("utf-8")
+
+	def test_stable_ou_preversion_quelle_que_soit_la_case(self):
+		for case in (False, True):
+			self.config.conf["discordAppAccess"]["preReleases"] = case
+			del self.lues[:], self.proposees[:]
+			self.module.chercherMaintenant(False)
+			self.module.chercherMaintenant(True)
+			self.assertEqual(self.lues, [maj.API, maj.API_TOUTES])
+			self.assertEqual(self.proposees, [("v1.4.0", False, True), ("v1.4.1", True, True)])
+
+	def test_touche_selon_la_case(self):
+		self.module.script_chercherMiseAJour(None)
+		self.config.conf["discordAppAccess"]["preReleases"] = True
+		self.module.script_chercherMiseAJour(None)
+		self.assertEqual(self.lues, [maj.API, maj.API_TOUTES])
+
+	def test_toujours_une_reponse(self):
+		self.version = "1.4.1"
+		self.module.chercherMaintenant(True)
+		self.assertEqual(dits, ["Recherche d'une mise à jour", "Discord App Access est à jour (1.4.1)"])
+		del self.reponses[maj.API], dits[:]
+		self.module.chercherMaintenant(False)
+		self.assertEqual(dits[1:], ["Discord App Access : impossible de chercher une mise à jour"])
+
+	def test_deux_boutons_coup_sur_coup(self):
+		# Le second pendant la première recherche : les deux ont leur réponse.
+		self.pendant = lambda: self.module.chercherMaintenant(True)
+		self.module.chercherMaintenant(False)
+		self.assertEqual([p[0] for p in self.proposees], ["v1.4.0", "v1.4.1"])
+
+	def test_stable_seule_ne_remplace_pas_la_recherche_du_jour(self):
+		self.config.conf["discordAppAccess"]["preReleases"] = True
+		self.module.chercherMaintenant(False)
+		self.assertEqual(self.notes, [])
+		self.module.chercherMaintenant(True)
+		self.assertEqual(self.notes, ["lastCheck"])
+
+	def test_question_deja_ouverte_remise_devant_seulement_si_demande(self):
+		del self.module._proposer
+		devant = []
+		self.module._boite = types.SimpleNamespace(Raise=lambda: devant.append(1))
+		self.module.chercher(False)
+		self.assertEqual(devant, [])
+		self.module.chercherMaintenant()
+		self.assertEqual(devant, [1])
+
+	def _panneau(self, parStore):
+		class Element:
+			def __init__(self, parent=None, label=""):
+				self.label = label
+
+			def SetValue(self, valeur):
+				pass
+
+			def Bind(self, evenement, fonction):
+				self.cliquer = lambda: fonction(None)
+
+		self.config.conf["discordAppAccess"].update(browseMode=True, autoCheck=True)
+		elements = []
+		aide = types.SimpleNamespace(addItem=lambda element: elements.append(element) or element)
+		_module("wx", CheckBox=Element, Button=type("Button", (Element,), {}), EVT_BUTTON=1)
+		_module("gui", guiHelper=types.SimpleNamespace(BoxSizerHelper=lambda *a, **k: aide),
+			settingsDialogs=types.SimpleNamespace(SettingsPanel=object))
+		try:
+			demandes = []
+			maj.panneauDesReglages(parStore, demandes.append)().makeSettings(None)
+		finally:
+			del sys.modules["wx"], sys.modules["gui"]
+		boutons = [e for e in elements if hasattr(e, "cliquer")]
+		for bouton in boutons:
+			bouton.cliquer()
+		return len(elements), [b.label for b in boutons], demandes
+
+	def test_boutons_du_panneau(self):
+		self.assertEqual(self._panneau(False),
+			(5, ["Chercher une mise à jour &stable", "&Chercher une préversion"], [False, True]))
+
+	def test_pas_de_boutons_si_le_store_met_a_jour(self):
+		self.assertEqual(self._panneau(True), (1, [], []))
 
 
 class EssaisModeNavigation(unittest.TestCase):
