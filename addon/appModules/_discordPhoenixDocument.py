@@ -232,6 +232,12 @@ class DocumentPhoenix(Surveillance, Defilement, Survol, Actions, browseMode.Brow
 			raise LookupError
 		return fiche.debut, fiche.fin
 
+	def curseurSurLeFocus(self, obj):
+		"""Page faite en cours de route (NVDA+alt+n) : le curseur sur cet élément, s'il est dans la page. Rien n'est lu."""
+		fiche = self._ficheDe(obj)
+		if fiche is not None:
+			self._selection = (fiche.debut, fiche.debut)
+
 	def _relireUtilePour(self, obj):
 		"""Faux si relire toute la page (0,1 à 0,3 s) ne sert à rien pour cet élément absent : un volet, dont NVDA ne
 		dit que le nom, ou un élément qu'une relecture vient de ne pas trouver. NVDA demande plusieurs fois la place

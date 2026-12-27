@@ -56,13 +56,35 @@ def appliquer():
 	if not estPhoenix(focus):
 		return
 	if actif:
-		for obj in list(api.getFocusAncestors()) + [focus]:
+		famille, page = list(api.getFocusAncestors()) + [focus], None
+		for obj in famille:
 			try:
-				if treeInterceptorHandler.update(obj):
+				page = treeInterceptorHandler.update(obj)
+				if page:
 					break
 			except Exception:
 				log.debugWarning("discordAppAccess : page du mode navigation non créée", exc_info=True)
+		if page:
+			try:
+				_donnerLaPage(page, famille, focus)
+			except Exception:
+				log.debugWarning("discordAppAccess : page du mode navigation non donnée au focus", exc_info=True)
 	log.info("discordAppAccess : mode navigation %s" % ("activé" if actif else "désactivé"))
+
+
+def _donnerLaPage(page, famille, focus):
+	"""Le focus et ses ancêtres gardent en mémoire « pas de page » : sans cela, NVDA disait « activé » et les touches
+	allaient encore à Discord jusqu'au changement de focus (audit 1.4.2). NVDA+espace fait de même dans NVDA. Le curseur va
+	sur le focus, sans rien dire."""
+	for obj in famille:
+		if obj in page:
+			obj.treeInterceptor = page
+	placer = getattr(page, "curseurSurLeFocus", None)
+	if placer is not None:
+		placer(focus)
+	if getattr(page, "isReady", False):
+		import braille
+		braille.handler.handleGainFocus(page)
 
 
 declarer()

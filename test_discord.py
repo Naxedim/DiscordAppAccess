@@ -1007,6 +1007,37 @@ class EssaisModeNavigation(unittest.TestCase):
 			del sys.modules["treeInterceptorHandler"]
 		self.assertEqual(fermees, [nouvelle])
 
+	def test_reactiver_rend_la_page_au_focus(self):
+		# Audit 1.4.2 : NVDA disait « activé », mais le focus gardait « pas de page » et les touches allaient à Discord.
+		class Page(list):
+			isReady, places = True, []
+
+			def curseurSurLeFocus(self, obj):
+				self.places.append(obj)
+
+		class Objet(types.SimpleNamespace):
+			__hash__ = object.__hash__
+
+		bureau, racine = (Objet(windowClassName=nom, treeInterceptor=None) for nom in ("#32769", "Zed::Window"))
+		self.focus = Objet(windowClassName="Zed::Window", treeInterceptor=None)
+		page, brailles = Page([racine, self.focus]), []
+		sys.modules["api"].getFocusAncestors = lambda: [bureau, racine]
+		_module("treeInterceptorHandler", runningTable=[], update=lambda obj: page if obj is racine else None)
+		braille = sys.modules.get("braille")
+		_module("braille", handler=types.SimpleNamespace(handleGainFocus=brailles.append))
+		try:
+			self.appliquer()
+		finally:
+			del sys.modules["treeInterceptorHandler"], sys.modules["api"].getFocusAncestors
+			if braille is not None:
+				sys.modules["braille"] = braille
+			else:
+				del sys.modules["braille"]
+		self.assertIs(self.focus.treeInterceptor, page)
+		self.assertIs(racine.treeInterceptor, page)
+		self.assertIsNone(bureau.treeInterceptor)
+		self.assertEqual((page.places, brailles), ([self.focus], [page]))
+
 	def test_touches_de_l_extension_modifiables(self):
 		# Joueur, 27/12 : NVDA ne montre dans les Gestes de commandes que les commandes qui ont une description.
 		touches = {}
