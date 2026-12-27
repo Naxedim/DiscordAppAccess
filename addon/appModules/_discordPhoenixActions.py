@@ -406,6 +406,8 @@ class Actions:
 						return
 					position = decalages[0]
 			fiche = reperes.ficheAFocaliserPourEchap(self._page, position)
+			if fiche is not None and not self._repondOuLeDit():
+				return
 			cible = self._objetDeFiche(fiche) if fiche is not None else None
 		except Exception:
 			log.debugWarning("discordAppAccess : boîte de dialogue introuvable pour Échap", exc_info=True)
@@ -459,6 +461,8 @@ class Actions:
 		fenetre = getattr(getattr(self, "rootNVDAObject", None), "windowHandle", None)
 		if not repond(fenetre):
 			log.info("discordAppAccess : Discord ne répond pas, touche non envoyée")
+			import ui
+			ui.message(_("Discord is not responding"))
 			return
 		devant = auPremierPlan(fenetre)
 		zone = autreZoneDEcritureFocalisee(cible) if devant else None

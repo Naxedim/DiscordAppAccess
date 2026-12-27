@@ -2693,6 +2693,28 @@ class EntreeSurUnServeur(unittest.TestCase):
 		self.assertFalse(self.document._focusParasite(objet))
 		self.document.passThrough = False
 
+	def test_discord_fige_echap_et_fleches_n_attendent_pas(self):
+		# Relecture du 27/12 : Échap cherchait l'élément dans Discord figé, et chaque flèche lui demandait ses états.
+		document, dits, places = self.document, [], []
+		document._page, document._selection, document.passThrough = object(), (0, 0), False
+		document._objetDeFiche = lambda fiche: self.fail("lecture de Discord figé")
+		document._discordRepond = lambda: False
+		gestionnaire = types.SimpleNamespace(_set_selection=lambda document, info: places.append(info))
+		with unittest.mock.patch.object(self.module.reperes, "ficheAFocaliserPourEchap", lambda page, position: "fiche"), \
+				unittest.mock.patch.dict(sys.modules, ui=types.SimpleNamespace(message=dits.append),
+					cursorManager=types.SimpleNamespace(CursorManager=gestionnaire)), \
+				unittest.mock.patch.object(self.module.browseMode.BrowseModeDocumentTreeInterceptor, "_set_selection",
+					lambda document, info, reason=None: self.fail("NVDA lit Discord figé"), create=True):
+			document.script_echap(types.SimpleNamespace(send=lambda: self.fail("Échap envoyé")))
+			document._set_selection("ligne 2")
+		self.assertEqual((len(dits), places), (1, ["ligne 2"]))
+		# Discord répond : ce que fait NVDA, raison comprise.
+		document._discordRepond = lambda: True
+		with unittest.mock.patch.object(self.module.browseMode.BrowseModeDocumentTreeInterceptor, "_set_selection",
+				lambda document, info, reason=None: places.append((info, reason)), create=True):
+			document._set_selection("ligne 3", reason="touche rapide")
+		self.assertEqual(places[-1], ("ligne 3", "touche rapide"))
+
 	def test_echap_met_le_focus_dans_la_boite_puis_part(self):
 		ordre = []
 		cible = types.SimpleNamespace(setFocus=lambda: ordre.append("focus"))
@@ -3365,6 +3387,29 @@ class TexteDeLaPage(unittest.TestCase):
 		self.texte._setSelectionOffsets(2, 7)
 		self.assertEqual(self.texte._getSelectionOffsets(), (2, 7))
 		self.assertEqual(self.poses, [("défile", 4), ("survole", 4), ("défile", 2), ("survole", 2)])
+
+
+class FenetreFigee(unittest.TestCase):
+	"""repond : une fenêtre figée n'est interrogée qu'une fois pour toute une touche."""
+
+	@unittest.skipUnless(sys.platform == "win32", "fenêtres de Windows")
+	def test_reponse_gardee_un_instant(self):
+		_documentPhoenix()
+		commun, envois, horloge, repond = sys.modules["appModules._discordCommun"], [], [100.0], [0]
+
+		def envoyer(*args):
+			envois.append(1)
+			return repond[0]
+		with unittest.mock.patch("ctypes.WinDLL", lambda nom: types.SimpleNamespace(SendMessageTimeoutW=envoyer)), \
+				unittest.mock.patch.object(commun.time, "monotonic", lambda: horloge[0]):
+			self.assertEqual([commun.repond(77) for _ in range(4)], [False] * 4)
+			self.assertEqual(len(envois), 1)
+			# Une autre fenêtre n'est pas concernée ; un instant après, la même est interrogée de nouveau.
+			repond[0] = 1
+			self.assertTrue(commun.repond(78))
+			horloge[0] += commun.DUREE_FIGE + 0.01
+			self.assertEqual([commun.repond(77) for _ in range(2)], [True] * 2)
+			self.assertEqual(len(envois), 4)
 
 
 class JournauxDeNVDA(unittest.TestCase):

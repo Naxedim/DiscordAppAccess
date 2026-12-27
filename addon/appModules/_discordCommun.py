@@ -137,6 +137,10 @@ SMTO_BLOCK = 0x0001
 SMTO_ABORTIFHUNG = 0x0002
 # Attente maximale de la réponse de Discord avant de le croire figé (millisecondes).
 DELAI_REPONSE = 150
+# Fenêtre figée : la réponse sert aussi aux tests des 300 ms qui suivent. Une seule flèche en fait trois ou quatre, NVDA
+# attendait à chacun (relecture du 27/12).
+DUREE_FIGE = 0.3
+_figes = {}
 
 
 def repond(fenetre, delai=DELAI_REPONSE):
@@ -148,6 +152,9 @@ def repond(fenetre, delai=DELAI_REPONSE):
 	erreur) ; une fenêtre fermée : faux (rien à lire)."""
 	if not fenetre:
 		return True
+	vu = _figes.get(fenetre)
+	if vu is not None and time.monotonic() - vu < DUREE_FIGE:
+		return False
 	try:
 		import ctypes
 		from ctypes import wintypes
@@ -156,9 +163,14 @@ def repond(fenetre, delai=DELAI_REPONSE):
 			wintypes.UINT, ctypes.POINTER(ctypes.c_size_t))
 		envoyer.restype = ctypes.c_size_t
 		resultat = ctypes.c_size_t()
-		return bool(envoyer(fenetre, WM_NULL, 0, 0, SMTO_BLOCK | SMTO_ABORTIFHUNG, delai, ctypes.byref(resultat)))
+		ok = bool(envoyer(fenetre, WM_NULL, 0, 0, SMTO_BLOCK | SMTO_ABORTIFHUNG, delai, ctypes.byref(resultat)))
 	except Exception:
 		return True
+	if ok:
+		_figes.pop(fenetre, None)
+	else:
+		_figes[fenetre] = time.monotonic()
+	return ok
 
 
 def auPremierPlan(fenetre):

@@ -124,6 +124,15 @@ class DocumentPhoenix(Surveillance, Defilement, Survol, Actions, browseMode.Brow
 				log.debugWarning("discordAppAccess : mot tapé non effacé", exc_info=True)
 		super()._set_passThrough(state)
 
+	def _set_selection(self, info, reason=controlTypes.OutputReason.CARET):
+		"""À chaque flèche, NVDA demande à Discord si l'élément du curseur prend le focus. Discord figé : seule la place
+		change, la ligne est lue dans la page (relecture du 27/12 : NVDA attendait avec lui)."""
+		if self._discordRepond():
+			super()._set_selection(info, reason=reason)
+		else:
+			import cursorManager
+			cursorManager.CursorManager._set_selection(self, info)
+
 	def getAlternativeScript(self, gesture, script):
 		self._derniereTouche = time.monotonic()
 		if not sansEffetDansDiscord(gesture):
