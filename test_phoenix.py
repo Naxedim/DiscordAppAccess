@@ -3299,6 +3299,62 @@ class Ping(unittest.TestCase):
 	def test_lu_sans_rien_ouvrir(self):
 		self.assertEqual(self._lire(), (["13 ms"], []))
 
+	DETAILS = ["Ping moyen : 14 ms", "Dernier ping : 13 ms", "Perte de paquets : 0.0%"]
+
+	def _deuxAppuis(self, fenetres, ouvre=True, erreur=False):
+		"""Deux appuis avec ces fenêtres (numéro -> lignes) déjà ouvertes. Rend (fenêtres à la fin, dit, nombre d'Invoke)."""
+		details, invocations = "détails", []
+
+		def invoquer():
+			invocations.append(1)
+			if details in fenetres:
+				del fenetres[details]
+			elif ouvre:
+				fenetres[details] = self.DETAILS
+		motif = types.SimpleNamespace(QueryInterface=lambda interface: types.SimpleNamespace(Invoke=invoquer))
+		self.bouton.GetCurrentPattern = lambda numero: motif
+
+		def lignes(marcheur, fenetre):
+			if erreur and fenetre.cle == details:
+				raise OSError("illisible")
+			return fenetres[fenetre.cle]
+		suites = []
+		uia = sys.modules["UIAHandler"]
+		uia.UIA_InvokePatternId = uia.IUIAutomationInvokePattern = 0
+		with unittest.mock.patch.object(self.module, "_fenetresUIA", lambda marcheur, racine: [
+				types.SimpleNamespace(cle=cle, GetRuntimeId=lambda cle=cle: (cle,)) for cle in fenetres]), \
+				unittest.mock.patch.object(self.module, "lignesDuPing", lignes), \
+				unittest.mock.patch.object(self.module, "_enfantsUIA", lambda marcheur, element: []), \
+				unittest.mock.patch.object(self.module, "repond", lambda fenetre: True), \
+				unittest.mock.patch.object(self.module.core, "callLater", lambda delai, f, *args: suites.append((f, args))):
+			self.module.lirePing(1, details=True)
+			while suites:
+				f, args = suites.pop(0)
+				f(*args)
+		return list(fenetres), self.dits, len(invocations)
+
+	def test_details_ouverts_lus_refermes(self):
+		self.assertEqual(self._deuxAppuis({}), ([], [", ".join(self.DETAILS)], 2))
+
+	def test_details_avec_une_autre_fenetre_ouverte(self):
+		# Audit 1.4.2 : les heures des messages épinglés étaient lues comme le ping.
+		epingles = {"épinglés": ["Réunion à 14 h 30", "13 msgs, 50% de promo"]}
+		self.assertEqual(self._deuxAppuis(epingles), (["épinglés"], [", ".join(self.DETAILS)], 2))
+
+	def test_details_deja_ouverts_restent_ouverts(self):
+		ouvertes = {"épinglés": ["Réunion à 14 h 30"], "détails": self.DETAILS}
+		self.assertEqual(self._deuxAppuis(ouvertes), (["épinglés", "détails"], [", ".join(self.DETAILS)], 0))
+		# Sans infobulle, donc sans connaître l'unité : la perte de paquets.
+		self.dits.clear()
+		self._infobulle("")
+		self.assertEqual(self._deuxAppuis(ouvertes), (["épinglés", "détails"], [", ".join(self.DETAILS)], 0))
+
+	def test_details_qui_ne_s_ouvrent_pas_ou_illisibles(self):
+		epingles = {"épinglés": ["Réunion à 14 h 30"]}
+		self.assertEqual(self._deuxAppuis(epingles, ouvre=False), (["épinglés"], ["Ping unavailable"], 1))
+		self.dits.clear()
+		self.assertEqual(self._deuxAppuis(epingles, erreur=True), (["épinglés"], ["Ping unavailable"], 2))
+
 	def test_deux_appuis_ouvrent_les_details(self):
 		self.assertEqual(self._lire(details=True), ([], [1]))
 

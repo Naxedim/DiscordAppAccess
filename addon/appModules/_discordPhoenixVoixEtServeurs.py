@@ -5,6 +5,8 @@ NVDA+alt+p lit le ping (deux appuis : ouvre « Détails de la voix », lit tout 
 marche pas dans Phoenix avec un clavier où 6 donne « - »). Par UIAutomation, sans la page du mode navigation.
 """
 
+import re
+
 import addonHandler
 import core
 import ui
@@ -95,6 +97,20 @@ def pingAffiche(marcheur, bouton):
 	return texte if suivant.CurrentClassName in CLASSES_IGNOREES and any(c.isdigit() for c in texte) else None
 
 
+def _identifiant(element):
+	try:
+		return tuple(element.GetRuntimeId())
+	except Exception:
+		return None
+
+
+def ditLePing(lignes, ping):
+	"""Vrai si ces lignes sont celles des détails de la voix : un nombre suivi de l'unité du ping (« ms » de l'infobulle, dans
+	la langue de Discord), ou à défaut d'un pourcentage (perte de paquets)."""
+	unite = re.sub(r"[\d\s.,]+", "", ping or "") or "%"
+	return any(re.search(r"\d\s*%s(?!\w)" % re.escape(unite), ligne) for ligne in lignes)
+
+
 def lirePing(fenetre, details=False):
 	"""NVDA+alt+p : le ping, lu directement (demande du joueur, 26/12 : comme dans l'ancien Discord, sans rien ouvrir).
 	details (deux appuis), ou si l'infobulle n'est pas là : toutes les lignes de la fenêtre « Détails de la voix », ouverte
@@ -108,17 +124,25 @@ def lirePing(fenetre, details=False):
 		# Translators: the ping command was used while not connected to a voice channel.
 		ui.message(_("Not connected to a voice channel"))
 		return
-	ping = None if details else pingAffiche(marcheur, bouton)
-	if ping:
+	ping = pingAffiche(marcheur, bouton)
+	if ping and not details:
 		ui.message(ping)
 		return
-	avant = len(_fenetresUIA(marcheur, racine))
+	avant = _fenetresUIA(marcheur, racine)
 	log.debug("discordAppAccess : ping, racine %r, bouton %r, fenêtres avant %d" % (
-		racine.CurrentName, bouton.CurrentName, avant))
+		racine.CurrentName, bouton.CurrentName, len(avant)))
+	# Une fenêtre est déjà ouverte : celle des détails se lit et reste ouverte ; une autre (messages épinglés, boîte de
+	# réception) n'a rien à dire du ping (audit 1.4.2 : ses lignes chiffrées étaient lues à la place).
+	for ouverte in reversed(avant):
+		lignes = lignesDuPing(marcheur, ouverte)
+		if ditLePing(lignes, ping):
+			ui.message(", ".join(lignes))
+			return
+	connues = [_identifiant(ouverte) for ouverte in avant]
+	nouvelles = lambda: [e for e in _fenetresUIA(marcheur, racine) if _identifiant(e) not in connues]
 	invoquer = lambda: bouton.GetCurrentPattern(UIAHandler.UIA_InvokePatternId).QueryInterface(
 		UIAHandler.IUIAutomationInvokePattern).Invoke()
-	if avant == 0:
-		invoquer()
+	invoquer()
 
 	def lire(essai=0):
 		if not repond(fenetre):
@@ -128,7 +152,7 @@ def lirePing(fenetre, details=False):
 			ui.message(_("Discord is not responding"))
 			return
 		try:
-			fenetres = _fenetresUIA(marcheur, racine)
+			fenetres = nouvelles()
 			lignes = lignesDuPing(marcheur, fenetres[-1]) if fenetres else []
 			# Journal (joueur, 15/12 : « Ping unavailable » alors que la fenêtre s'ouvre) : ce qui est vu.
 			log.debug("discordAppAccess : ping, essai %d, %d fenêtre(s), enfants %r, lignes %r" % (
@@ -142,19 +166,18 @@ def lirePing(fenetre, details=False):
 				ui.message(", ".join(lignes))
 			else:
 				ui.message(_("Ping unavailable"))
-			if avant == 0 and fenetres:
+			if fenetres:
 				invoquer()
 		except Exception:
 			log.warning("discordAppAccess : ping illisible", exc_info=True)
 			ui.message(_("Ping unavailable"))
-			if avant == 0:
-				# Fenêtre ouverte par l'extension : refermée aussi en cas d'erreur (audit 1.3.4).
-				# Seulement si elle est encore là : Invoke l'ouvrirait sinon.
-				try:
-					if len(_fenetresUIA(marcheur, racine)) > avant:
-						invoquer()
-				except Exception:
-					log.debugWarning("discordAppAccess : fenêtre du ping non refermée", exc_info=True)
+			# Fenêtre ouverte par l'extension : refermée aussi en cas d'erreur (audit 1.3.4).
+			# Seulement si elle est encore là : Invoke l'ouvrirait sinon.
+			try:
+				if nouvelles():
+					invoquer()
+			except Exception:
+				log.debugWarning("discordAppAccess : fenêtre du ping non refermée", exc_info=True)
 
 	core.callLater(DELAI_PING, lire)
 
