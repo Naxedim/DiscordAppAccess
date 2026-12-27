@@ -586,6 +586,16 @@ class Essais(unittest.TestCase):
 		# Horloge reculée : on ne reste pas bloqué.
 		self.assertTrue(maj.doitChercher(10 * jour, 20 * jour, 0))
 
+	def test_toutes_les_trois_heures_avec_un_reveil_par_heure(self):
+		# Audit 1.4.2 : l'heure notée quelques secondes après le réveil faisait attendre le 4e.
+		debut, cherches, derniere = 100 * maj.JOUR, [], 0
+		for rang in range(13):
+			reveil = debut + rang * (maj.DELAI_REVEIL / 1000 + 0.1)
+			if maj.doitChercher(reveil, derniere, 0):
+				cherches.append(rang)
+				derniere = reveil + 20
+		self.assertEqual(cherches, [0, 3, 6, 9, 12])
+
 	def test_reports_d_un_trois_et_sept_jours(self):
 		maintenant = 100 * maj.JOUR
 		for reponse, jours in ((maj.DEMAIN, 1), (maj.TROIS_JOURS, 3), (maj.SEPT_JOURS, 7)):

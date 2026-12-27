@@ -39,6 +39,9 @@ SECOURS_ANNONCE = 1500
 # avant, une recherche par jour). GitHub accepte 60 demandes par heure et par adresse.
 DELAI_REVEIL = 60 * 60 * 1000
 INTERVALLE = 3 * 60 * 60
+# L'heure de la recherche est notée à sa fin, quelques secondes après le réveil : sans cette marge, le 3e réveil arrivait
+# juste avant les 3 heures, et la recherche se faisait toutes les 4 heures (audit 1.4.2).
+MARGE = 5 * 60
 JOUR = 24 * 60 * 60
 DELAI_RESEAU = 20
 TAILLE_MAX = 5 * 1024 * 1024
@@ -59,7 +62,7 @@ INSTALLER, DEMAIN, TROIS_JOURS, SEPT_JOURS = "installer", "demain", "troisJours"
 
 def doitChercher(maintenant, derniere, reportee, demarrage=False):
 	"""Une recherche automatique à chaque démarrage de NVDA, puis toutes les 3 heures, sauf pendant un report."""
-	return maintenant >= reportee and (demarrage or maintenant - derniere >= INTERVALLE or derniere > maintenant)
+	return maintenant >= reportee and (demarrage or maintenant - derniere >= INTERVALLE - MARGE or derniere > maintenant)
 
 
 def lireEtat(chemin):
