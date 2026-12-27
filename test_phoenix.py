@@ -2429,6 +2429,16 @@ class EntreeSurUnServeur(unittest.TestCase):
 			self.assertEqual((document._echecsLecture, document._toutSale), (0, False))
 			self.assertFalse(document._lectureEnEchec())
 
+	def test_page_remise_par_nvda_alt_n_deja_entree(self):
+		# Relecture du 27/12 : _hadFirstGainFocus restait faux, NVDA croyait la page jamais entrée.
+		racine = _fenetre()
+		self.document._page, self.document._selection = pagePhoenix.construirePage(racine), (0, 0)
+		for rid, _place in ((None, 0), (next(iter(self.document._page.parRid), None), 0)):
+			self.document._hadFirstGainFocus = False
+			with unittest.mock.patch.object(self.module, "ridDe", lambda obj: rid):
+				self.document.curseurSurLeFocus(object())
+			self.assertTrue(self.document._hadFirstGainFocus)
+
 	def test_rapport_sans_aucune_lecture(self):
 		# Audit 1.4.2 : NVDA+alt+r échouait si la toute première lecture de la page avait échoué.
 		self.document._relire = lambda raison="autre": False

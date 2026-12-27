@@ -251,7 +251,11 @@ class DocumentPhoenix(Surveillance, Defilement, Survol, Actions, browseMode.Brow
 		return fiche.debut, fiche.fin
 
 	def curseurSurLeFocus(self, obj):
-		"""Page faite en cours de route (NVDA+alt+n) : le curseur sur cet élément, s'il est dans la page. Rien n'est lu."""
+		"""Page faite en cours de route (NVDA+alt+n) : le curseur sur cet élément, s'il est dans la page. Rien n'est lu.
+		NVDA n'annonce l'entrée dans une page qu'en y arrivant ; ici on y est déjà. Sans cette marque, la page restait « jamais
+		entrée » : la touche Applications relisait tout le message avant le menu, et un retour par Alt+Tab lançait une lecture
+		continue (relecture du 27/12)."""
+		self._hadFirstGainFocus = True
 		fiche = self._ficheDe(obj)
 		if fiche is not None:
 			self._selection = (fiche.debut, fiche.debut)
