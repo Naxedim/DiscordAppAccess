@@ -106,7 +106,7 @@ class DocumentPhoenix(Surveillance, Defilement, Survol, Actions, browseMode.Brow
 
 	def terminate(self):
 		self._termine = True
-		for nom in ("_minuteur", "_minuteurNom", "_minuteurChangement"):
+		for nom in ("_minuteur", "_minuteurNom", "_minuteurChangement", "_minuteurSurvol"):
 			minuteur = getattr(self, nom, None)
 			if minuteur is not None:
 				minuteur.Stop()

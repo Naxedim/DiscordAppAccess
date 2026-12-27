@@ -11,14 +11,13 @@ visé ; Discord derrière une autre fenêtre, rien. Sur un message du salon, le 
 seulement dans les fenêtres, donc.
 """
 
-import time
-
 import controlTypes
 import wx
 from logHandler import log
 
 from . import _discordPhoenixReperes as reperes
 from ._discordCommun import messageDeSurvol, milieuVisible, posterMessages, rectangle, repond
+from ._discordPhoenixZones import RESTE
 
 Role = controlTypes.Role
 
@@ -38,6 +37,8 @@ class Survol:
 	"""Pièce du document : survol du message sous le curseur, dans les fenêtres de Discord."""
 
 	_ridSurvole = None
+	# Une seule relecture en attente : dix messages parcourus vite faisaient dix lectures complètes (audit 1.4.2).
+	_minuteurSurvol = None
 
 	def _survoler(self, decalage):
 		try:
@@ -64,16 +65,22 @@ class Survol:
 				return
 			if posterMessages(fenetre, [messageDeSurvol(fenetre, *point)]):
 				self._ridSurvole = article.noeud.rid
-				self._dernierSurvol = time.monotonic()
-				wx.CallLater(DELAI_APRES_SURVOL, self._relireApresSurvol)
+				if self._minuteurSurvol is not None:
+					self._minuteurSurvol.Stop()
+				self._minuteurSurvol = wx.CallLater(DELAI_APRES_SURVOL, self._relireApresSurvol)
 		except Exception:
 			log.debugWarning("discordAppAccess : survol impossible", exc_info=True)
 
 	def _relireApresSurvol(self):
+		"""Seulement la fenêtre du message survolé : le reste n'a pas changé."""
+		self._minuteurSurvol = None
 		try:
-			if getattr(self, "_termine", False) or not self.isAlive or not self._discordRepond():
+			if getattr(self, "_termine", False) or self._ridSurvole is None or not self.isAlive or not self._discordRepond():
 				return
-			if self._relire("survol"):
+			zone, place = self._zones.zoneDe(self._ridSurvole) if self._zones is not None else (None, None)
+			if zone is not None:
+				zone.marques.add(place if zone.chemin else RESTE)
+			if self._relire("survol") if zone is None else self._relireZones(seulementMarquees=True):
 				import braille
 				braille.handler.handleUpdate(self)
 		except Exception:

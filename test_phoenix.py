@@ -1517,14 +1517,19 @@ class Survol(unittest.TestCase):
 				Noeud(Role.LIST, "Messages épinglés", element=element(0, 0, 400, 500),
 					enfants=[message(1), message(2)])])])
 		document = types.SimpleNamespace(_page=pagePhoenix.construirePage(racine), _ridSurvole=None,
-			rootNVDAObject=types.SimpleNamespace(windowHandle=7))
+			rootNVDAObject=types.SimpleNamespace(windowHandle=7), _minuteurSurvol=None, _relireApresSurvol=None)
 		postes = []
 		anciens = (self.survol.posterMessages, self.survol.messageDeSurvol, self.survol.repond, self.survol.wx,
 			sys.modules.get("winUser"))
 		self.survol.posterMessages = lambda fenetre, messages: postes.extend(messages) or len(messages)
 		self.survol.messageDeSurvol = lambda fenetre, x, y: (x, y)
 		self.survol.repond = lambda fenetre: True
-		self.survol.wx = types.SimpleNamespace(CallLater=lambda *a: None)
+		minuteurs, arretes = [], []
+
+		def plusTard(delai, fonction):
+			minuteurs.append(types.SimpleNamespace(Stop=lambda numero=len(minuteurs): arretes.append(numero)))
+			return minuteurs[-1]
+		self.survol.wx = types.SimpleNamespace(CallLater=plusTard)
 		devant = [7]
 		sys.modules["winUser"] = types.SimpleNamespace(getForegroundWindow=lambda: devant[0])
 		survoler = lambda decalage: self.survol.Survol._survoler(document, decalage)
@@ -1543,6 +1548,8 @@ class Survol(unittest.TestCase):
 			devant[0] = 7
 			survoler(texte.index("épinglé 1"))
 			self.assertEqual(postes[-1], (100, 145))
+			# Deux messages survolés de suite : une seule relecture en attente.
+			self.assertEqual((len(minuteurs), arretes), (2, [0]))
 		finally:
 			(self.survol.posterMessages, self.survol.messageDeSurvol, self.survol.repond, self.survol.wx,
 				winUser) = anciens
@@ -1550,6 +1557,29 @@ class Survol(unittest.TestCase):
 				sys.modules.pop("winUser", None)
 			else:
 				sys.modules["winUser"] = winUser
+
+
+class RelectureApresSurvol(unittest.TestCase):
+	"""Après un survol, seule la fenêtre du message est relue (audit 1.4.2 : toute la page, à chaque message)."""
+
+	def test_seule_la_zone_du_message(self):
+		_documentPhoenix()
+		survol = importlib.import_module("appModules._discordPhoenixSurvol")
+		zones = importlib.import_module("appModules._discordPhoenixZones")
+		zone, lectures = types.SimpleNamespace(chemin=[], marques=set()), []
+
+		class Document(survol.Survol):
+			isAlive, _minuteurSurvol = True, object()
+			_zones = types.SimpleNamespace(zoneDe=lambda rid: (zone, "place") if rid == (5, 1) else (None, None))
+			_discordRepond = lambda self: True
+			_relire = lambda self, raison: lectures.append(raison)
+			_relireZones = lambda self, seulementMarquees: lectures.append((seulementMarquees, set(zone.marques)))
+		document = Document()
+		for rid, attendu in (((5, 1), [(True, {zones.RESTE})]), ((5, 2), ["survol"]), (None, [])):
+			lectures.clear()
+			document._ridSurvole = rid
+			document._relireApresSurvol()
+			self.assertEqual((lectures, document._minuteurSurvol), (attendu, None))
 
 
 class Fenetres(unittest.TestCase):
