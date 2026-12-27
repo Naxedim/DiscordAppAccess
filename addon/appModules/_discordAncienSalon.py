@@ -93,9 +93,11 @@ class ChangementDeSalon:
 	_numeroDuFocus = 0
 
 	def suivreLeSalon(self, obj):
-		if estPhoenix(obj) or not _lire(obj, "treeInterceptor"):
+		tampon = _lire(obj, "treeInterceptor")
+		if estPhoenix(obj) or not tampon:
 			return
 		self._numeroDuFocus += 1
+		self._reprendreLeTitre(tampon)
 		if self._titreNote is None:
 			self._titreNote = titreDuSalon(obj)
 		elif getattr(_lire(obj, "role"), "name", "") in ROLES_CONTENEUR:
@@ -103,8 +105,17 @@ class ChangementDeSalon:
 			return
 		core.callLater(DELAI_NOTER, self._noterLeTitre, obj, self._numeroDuFocus)
 
+	def _reprendreLeTitre(self, tampon):
+		"""Retient le titre d'avant la dernière touche, s'il n'a pas encore servi ; vrai si c'est fait. Le titre lu plus tard
+		peut déjà être celui du salon que cette touche ouvre : le changement n'était pas vu et le focus restait sur les
+		membres (journal du 27/12, Ctrl+7 une seconde après le salon d'avant)."""
+		titre, tampon.titreALaTouche = getattr(tampon, "titreALaTouche", None), None
+		self._titreNote = titre or self._titreNote
+		return bool(titre)
+
 	def _noterLeTitre(self, obj, numero):
-		if numero == self._numeroDuFocus:
+		tampon = _lire(obj, "treeInterceptor")
+		if numero == self._numeroDuFocus and tampon and not self._reprendreLeTitre(tampon):
 			self._titreNote = titreDuSalon(obj) or self._titreNote
 
 	def _versLeChamp(self, obj, numero, debut, essais):

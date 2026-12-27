@@ -21,7 +21,7 @@ from logHandler import log
 from NVDAObjects import NVDAObject
 from scriptHandler import script
 
-from appModules._discordAncienSalon import ChangementDeSalon
+from appModules._discordAncienSalon import ChangementDeSalon, titreDuSalon
 from appModules._discordCommun import _lire, masquer, masquerIA2, tracer
 from appModules._discordReglages import modeNavigation
 
@@ -244,11 +244,18 @@ def completerTampon(base, texte):
 		TextInfo = texte
 		dansLesServeurs = None
 		derniereTouche = 0
+		titreALaTouche = None
 
 		def getAlternativeScript(self, gesture, script):
-			# Appelé par NVDA à chaque touche : son heure seulement (voir _discordAncienSalon).
-			self.derniereTouche = time.monotonic()
+			# Appelé par NVDA à chaque touche, avant que Discord la reçoive.
+			self.noterLaTouche()
 			return super().getAlternativeScript(gesture, script)
+
+		def noterLaTouche(self):
+			"""L'heure de la touche et le titre du salon d'avant (voir _discordAncienSalon) : Windows donne le titre sans
+			rien demander à Discord, la touche n'attend pas."""
+			self.derniereTouche = time.monotonic()
+			self.titreALaTouche = titreDuSalon(self.rootNVDAObject)
 
 		def shouldPassThrough(self, obj, reason=None):
 			if reason == controlTypes.OutputReason.FOCUS and listeServeurs(obj) is not None:

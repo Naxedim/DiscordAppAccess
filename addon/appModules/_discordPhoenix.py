@@ -290,6 +290,10 @@ class PartiePhoenix(appModuleHandler.AppModule):
 		touche = caractereDeLaTouche(0x36)
 		if not estPhoenix(focus) or touche != "-":
 			log.info("discordAppAccess : Ctrl+6 laissé à Discord (Phoenix %s, touche %r)" % (estPhoenix(focus), touche))
+			noter = getattr(_lire(focus, "treeInterceptor"), "noterLaTouche", None)
+			if noter is not None:
+				# Ancien Discord : cette touche ne passe pas par son document (voir _discordAncienSalon).
+				noter()
 			gesture.send()
 			return
 		if not _discordRepondOuLeDit(focus):

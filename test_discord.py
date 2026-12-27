@@ -159,6 +159,25 @@ class SalonDeLAncien(unittest.TestCase):
 		self._attendre()
 		self.assertEqual(self.fait, [])
 
+	def test_salon_change_juste_avant_que_le_titre_soit_retenu(self):
+		# Journal du 27/12 : Ctrl+7 une seconde après le salon d'avant. Le titre, retenu en retard, était déjà le nouveau :
+		# le focus restait sur les membres.
+		self._focus("EDITABLETEXT")
+		self.tampon.titreALaTouche, self.titre = self.titre, "#salon-2 | Serveur"
+		self._attendre()
+		self._focus("SECTION")
+		self._attendre()
+		self.assertEqual(self.fait, ["champ"])
+
+	def test_aller_aux_membres_apres_une_touche_dans_le_nouveau_salon(self):
+		# Salon ouvert par Discord dans le champ, puis F6 vers les membres avant la fin de la seconde : rien à reprendre.
+		self.titre = "#salon-2 | Serveur"
+		self._focus("EDITABLETEXT")
+		self.tampon.titreALaTouche = self.titre
+		self._focus("SECTION")
+		self._attendre()
+		self.assertEqual(self.fait, [])
+
 	def test_nouvelle_application_laissee(self):
 		commun = sys.modules["appModules._discordCommun"]
 		self.titre = "#salon-2 | Serveur"
@@ -374,6 +393,14 @@ class Essais(unittest.TestCase):
 				self._selection = info
 
 		return ancien.completerTampon(Base, object)()
+
+	def test_touche_notee_avec_le_titre_d_avant(self):
+		tampon = self._tampon()
+		tampon.rootNVDAObject = object()
+		with unittest.mock.patch.object(ancien, "titreDuSalon", lambda obj: "#salon-1"):
+			tampon.noterLaTouche()
+		self.assertEqual(tampon.titreALaTouche, "#salon-1")
+		self.assertGreater(tampon.derniereTouche, 0)
 
 	def test_mode_formulaire_tant_que_le_focus_est_dans_les_serveurs(self):
 		liste, serveur, _ = self._serveurs()
