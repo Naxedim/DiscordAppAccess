@@ -739,6 +739,23 @@ class Page(unittest.TestCase):
 		self.assertEqual(reperes.fichesDuType(self.page, "unvisitedLink", "next", None),
 			reperes.fichesDuType(self.page, "link", "next", None))
 
+	def test_touche_rapide_sur_l_element_pas_sur_l_espace(self):
+		# Audit 1.4.2 : au milieu d'une ligne, K, B et F mettaient le curseur sur l'espace d'avant.
+		message = Noeud(Role.GROUPING, "", roleWeb="paragraph", enfants=[Noeud(Role.STATICTEXT, "Voir "),
+			Noeud(Role.LINK, "le site", focalisable=True, rid=(4, 1)), Noeud(Role.STATICTEXT, " et "),
+			Noeud(Role.LINK, "la page", focalisable=True, rid=(4, 2)), Noeud(Role.STATICTEXT, ".")])
+		page = pagePhoenix.construirePage(Noeud(Role.WINDOW, "Discord", enfants=[
+			Noeud(Role.LIST, "Messages", enfants=[Noeud(Role.LISTITEM, "", enfants=[Noeud(Role.GROUPING, "Auteur , message",
+				focalisable=True, roleWeb="article", enfants=[message])])])]))
+		self.assertIn("Voir le site et la page", page.texte)
+		self.assertNotIn("  ", page.texte)
+		liens = reperes.fichesDuType(page, "link", "next", None)
+		self.assertEqual([page.texte[f.debut:f.fin] for f in liens], ["le site", "la page"])
+		# Le lien ne contient pas l'espace : NVDA ne le dit pas avant d'y être.
+		champs = page.champsEntre(*page.ligneDe(liens[0].debut))
+		rang = next(n for n, e in enumerate(champs) if isinstance(e, tuple) and e[1].get("role") == Role.LINK)
+		self.assertEqual((champs[rang - 1][-1], champs[rang + 1]), (" ", "le site"))
+
 	def test_conteneur_autour_du_curseur(self):
 		# Audit 1.3.4 : virgule et Maj+virgule ne connaissaient que les régions.
 		decalage = self.page.texte.index("bonjour")

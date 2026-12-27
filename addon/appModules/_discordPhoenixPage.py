@@ -509,6 +509,8 @@ class _Ecrivain:
 		# Dans le titre d'une section qui se replie (Soundboard), « réduit » reste dit.
 		self.garderEtats = False
 		self.enTeteMessage = False
+		# Position juste après l'espace que separer() vient d'écrire : le texte suivant n'en ajoute pas un second.
+		self.separeA = None
 
 	def _ecrire(self, texte, pile):
 		self.page.morceaux.append((self.pos, self.pos + len(texte), tuple(pile)))
@@ -521,9 +523,15 @@ class _Ecrivain:
 			self.page.debutsDeLigne.append(self.pos)
 			self.ligneOuverte = False
 
-	def segment(self, texte, numeroChamp=None, colle=False):
-		if self.ligneOuverte and not colle:
+	def separer(self, colle=False):
+		"""L'espace entre deux éléments d'une ligne. À écrire avant d'ouvrir l'élément : dedans, K, B et F y mettaient le
+		curseur, un caractère avant l'élément (audit 1.4.2)."""
+		if self.ligneOuverte and not colle and self.separeA != self.pos:
 			self._ecrire(" ", self.pile)
+			self.separeA = self.pos
+
+	def segment(self, texte, numeroChamp=None, colle=False):
+		self.separer(colle)
 		pile = self.pile + [numeroChamp] if numeroChamp is not None else self.pile
 		# Texte sur plusieurs lignes (brouillon écrit avec Maj+Entrée, nom de bouton) : chaque ligne est une ligne de
 		# la page. Le « \n » écrit tel quel n'était pas compté et NVDA lisait deux lignes comme une (audit 1.3.4).
@@ -578,6 +586,7 @@ def _feuille(ecrivain, noeud, etiquette, profondeur, enLigne):
 		champ = None
 	else:
 		champ = champDeFeuille(noeud, libelle, enLigne and not ecrivain.garderEtats)
+	ecrivain.separer(noeud.colle)
 	numero = ecrivain.ouvrir(noeud, champ, profondeur)
 	# Une zone d'édition montre son contenu ; son nom est dit par NVDA (alwaysReportName), pas écrit deux fois.
 	texte = (noeud.valeur or "") if noeud.role in ROLES_NOM_A_DIRE else libelle
