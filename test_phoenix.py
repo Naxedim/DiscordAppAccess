@@ -3276,7 +3276,9 @@ class TexteDeLaPage(unittest.TestCase):
 
 	def _champs(self, debut, fin):
 		self.texte._startOffset, self.texte._endOffset = debut, fin
-		return self.texte.getTextWithFields()
+		# D'autres essais posent leur propre FieldCommand.
+		with unittest.mock.patch.object(self.module.textInfos, "FieldCommand", lambda commande, champ: (commande, champ)):
+			return self.texte.getTextWithFields()
 
 	def test_texte_et_champs(self):
 		champs = self._champs(0, len(self.page.texte))
