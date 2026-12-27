@@ -1,5 +1,6 @@
-# Fins de ligne : LF dans le dépôt, quelle que soit la machine (audit 1.3.4).
-* text=auto
+# Fins de ligne : LF dans le dépôt et dans la copie de travail, donc dans le paquet, quelle que soit la machine (audits 1.3.4 et
+# 1.4.2 : core.autocrlf remettait des CRLF).
+* text=auto eol=lf
 *.bat text eol=crlf
 *.cmd text eol=crlf
 *.mo binary
