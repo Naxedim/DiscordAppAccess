@@ -490,6 +490,29 @@ class Essais(unittest.TestCase):
 
 		return ancien.completerTampon(Base, object)()
 
+	def test_touche_d_une_autre_extension_notee(self):
+		# Audit 1.4.2 : une commande de Discord Message Hotkeys, juste après un changement de salon, n'arrêtait pas le focus.
+		suivis = []
+		decideur = types.SimpleNamespace(register=suivis.append, unregister=suivis.remove)
+		with unittest.mock.patch.dict(sys.modules, inputCore=types.SimpleNamespace(decide_executeGesture=decideur)):
+			module = discord.AppModule()
+			self.assertEqual(len(suivis), 1)
+			notees = []
+			tampon = types.SimpleNamespace(noterLaTouche=lambda: notees.append(1))
+			for focus, attendu in (
+				(types.SimpleNamespace(appModule=module, treeInterceptor=tampon), 1),
+				# Une autre application, la nouvelle, aucun focus : rien, et la touche passe toujours.
+				(types.SimpleNamespace(appModule=object(), treeInterceptor=tampon), 0),
+				(types.SimpleNamespace(appModule=module, treeInterceptor=types.SimpleNamespace()), 0),
+				(types.SimpleNamespace(appModule=module, treeInterceptor=None), 0), (None, 0),
+			):
+				del notees[:]
+				with unittest.mock.patch.object(ancien.api, "getFocusObject", lambda: focus, create=True):
+					self.assertIs(suivis[0](gesture=None), True)
+				self.assertEqual(len(notees), attendu)
+			module.terminate()
+			self.assertEqual(suivis, [])
+
 	def test_touche_notee_avec_le_titre_d_avant(self):
 		tampon = self._tampon()
 		tampon.rootNVDAObject = object()

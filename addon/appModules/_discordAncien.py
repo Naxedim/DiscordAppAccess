@@ -426,6 +426,35 @@ class PartieAncienne(ChangementDeSalon, appModuleHandler.AppModule):
 	"""Ce que l'extension fait dans l'ancienne application. Comme avant la nouvelle, elle s'applique à tous les
 	éléments de Discord : ainsi rien ne change pour ceux qui ont essayé la nouvelle avec les deux extensions."""
 
+	def __init__(self, *args, **kwargs):
+		super().__init__(*args, **kwargs)
+		try:
+			import inputCore
+			inputCore.decide_executeGesture.register(self._toucheExecutee)
+		except Exception:
+			log.debugWarning("discordAppAccess : touches des autres extensions non suivies", exc_info=True)
+
+	def terminate(self):
+		try:
+			import inputCore
+			inputCore.decide_executeGesture.unregister(self._toucheExecutee)
+		except Exception:
+			log.debugWarning("discordAppAccess : suivi des touches non arrêté", exc_info=True)
+		super().terminate()
+
+	def _toucheExecutee(self, gesture=None, **autres):
+		"""Toute touche tapée dans l'ancien Discord, commandes des autres extensions comprises (Discord Message Hotkeys) : NVDA ne
+		les passe pas à getAlternativeScript, et le focus partait au champ juste après, en coupant leur lecture (audit 1.4.2).
+		Rend toujours vrai : NVDA exécute la touche."""
+		try:
+			focus = api.getFocusObject()
+			noter = getattr(_lire(focus, "treeInterceptor"), "noterLaTouche", None)
+			if noter is not None and _lire(focus, "appModule") is self:
+				noter()
+		except Exception:
+			log.debugWarning("discordAppAccess : touche non notée", exc_info=True)
+		return True
+
 	def chooseNVDAObjectOverlayClasses(self, obj, clsList):
 		suite = getattr(super(), "chooseNVDAObjectOverlayClasses", None)
 		if suite is not None:
