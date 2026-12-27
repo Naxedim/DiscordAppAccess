@@ -2458,12 +2458,20 @@ class EntreeSurUnServeur(unittest.TestCase):
 					pass
 			return len(essais)
 		with unittest.mock.patch.object(surveillance.time, "monotonic", lambda: horloge[0]):
-			self.assertEqual(reveils(20), surveillance.ECHECS_SONDE_MAX)
-			self.assertEqual(reveils(20), surveillance.ECHECS_SONDE_MAX + 1)
-			# Un salon s'ouvre pendant ce temps : pas relu non plus à chaque réveil.
+			# Trois essais de suite, puis 1, 2, 5 et 10 s après le précédent, toutes les 10 s ensuite.
+			self.assertEqual(reveils(70), surveillance.ECHECS_SONDE_MAX + 5)
+			ecarts = [b - a for a, b in zip(essais, essais[1:])]
+			self.assertEqual(ecarts, [0.5, 0.5, 1.0, 2.0, 5.0, 10.0, 10.0])
+			# Un salon s'ouvre pendant ce temps : essayé tout de suite, mais une fois, pas à chaque réveil.
+			reveils(1)
 			document._programmerApresChangement = lambda: self.fail("salon suivi sans être lu")
-			document._relireApresChangement()
-			self.assertEqual(len(essais), surveillance.ECHECS_SONDE_MAX + 1)
+			for titre, attendus in (("salon-1", 1), ("salon-1", 1), ("salon-2", 2), ("salon-2", 2)):
+				document._titreDeFenetre = lambda: titre
+				try:
+					document._relireApresChangement()
+				except OSError:
+					pass
+				self.assertEqual(len(essais), surveillance.ECHECS_SONDE_MAX + 5 + attendus)
 			# Discord va mieux : tout repart au premier succès.
 			reussit.append(1)
 			reveils(21)

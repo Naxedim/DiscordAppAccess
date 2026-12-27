@@ -75,8 +75,9 @@ AGE_DEJA_LU = 0.5
 DELAI_DISCORD_FIGE = 2000
 # Sonde en échec : relecture complète les ECHECS_SONDE_MAX premières fois, puis seulement le filet.
 ECHECS_SONDE_MAX = 3
-# Lecture complète en échec autant de fois de suite : la suivante après ce délai (secondes), pas au prochain réveil.
-DELAI_APRES_ECHECS = 10.0
+# Lecture complète en échec autant de fois de suite : la suivante après 1 s, puis 2, 5, et toutes les 10 s ; pas au prochain
+# réveil. 10 s tout de suite faisaient attendre pour rien quand Discord allait mieux aussitôt (relecture du 27/12).
+DELAIS_APRES_ECHECS = (1.0, 2.0, 5.0, 10.0)
 
 
 # Champ pour écrire pas encore là une seconde après le changement de salon : encore tant d'essais, un par seconde.
@@ -131,6 +132,8 @@ class Surveillance:
 	# de la page) prenait le nouveau titre, le changement n'était plus vu et le focus n'allait pas dans le champ.
 	_titre = None
 	_titreLu = None
+	# Le dernier salon dont la lecture a été essayée à l'ouverture.
+	_titreEssaye = None
 
 	def _titreDeFenetre(self):
 		try:
@@ -147,9 +150,11 @@ class Surveillance:
 	def _relireApresChangement(self):
 		"""Changement de salon : relire tout de suite (la touche lit déjà le nouveau salon), puis une fois un peu
 		après, Phoenix remplissant les messages après le titre."""
-		if self._lectureEnEchec():
-			# Le changement sera vu de nouveau au réveil qui suit le délai.
+		titre = self._titreDeFenetre()
+		if self._lectureEnEchec() and titre == self._titreEssaye:
+			# Le changement sera vu de nouveau au réveil qui suit le délai. Un autre salon est toujours essayé une fois.
 			return
+		self._titreEssaye = titre
 		self._remonte = False
 		debut = time.monotonic()
 		dejaLu = self._titreLu is not None and self._titreLu == self._titreDeFenetre()
@@ -319,8 +324,9 @@ class Surveillance:
 	def _lectureEnEchec(self):
 		"""Vrai tant qu'il vaut mieux ne rien demander à Discord : la lecture complète vient d'échouer plusieurs fois de suite.
 		Audit 1.4.2 : elle était retentée toutes les 500 ms, sans fin, sur un Discord déjà en difficulté."""
-		return self._echecsLecture >= ECHECS_SONDE_MAX and (
-			time.monotonic() - getattr(self, "_derniereLectureComplete", 0) < DELAI_APRES_ECHECS)
+		rang = self._echecsLecture - ECHECS_SONDE_MAX
+		return rang >= 0 and time.monotonic() - getattr(self, "_derniereLectureComplete", 0) < DELAIS_APRES_ECHECS[
+			min(rang, len(DELAIS_APRES_ECHECS) - 1)]
 
 	# Relecture légère : sonde, puis relecture complète seulement si besoin.
 
