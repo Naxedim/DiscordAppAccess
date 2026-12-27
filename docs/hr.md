@@ -4,16 +4,16 @@ Omogućuje korištenje obje Discordove desktop aplikacije s NVDA čitačem: nove
 
 ## Dva načina korištenja Discorda
 
-Pritisnite NVDA+alt+n u Discordu za prebacivanje između njih, u bilo kojem trenutku; NVDA kaže koji je uključen. Odabir se čuva nakon ponovnog pokretanja NVDA.
+U novoj aplikaciji pritisnite NVDA+alt+n za prebacivanje između njih, u bilo kojem trenutku; NVDA kaže koji je uključen. Odabir se čuva nakon ponovnog pokretanja NVDA.
 
 - Način dodatka (prema zadanim postavkama uključeno): način pregledavanja, kao na web-stranici, sa svim poboljšanjima opisanima u nastavku.
 - Discordov vlastiti način: dodatak ne stvara stranicu. Krećete se Discordovim tipkama (Tab, strelice, F6), a sve Discordove tipke stižu do njega, na primjer Q, R ili E na poruci.
 
-Isti se odabir nalazi u NVDA postavkama, kategorija Discord App Access: „Koristi način pregledavanja u Discordu“.
+Isti se odabir nalazi u NVDA postavkama, kategorija Discord App Access: „Koristi način pregledavanja u novoj aplikaciji Discord“. Starija aplikacija već je web-stranica: uvijek zadržava način pregledavanja, a za Discordove tipke u njoj dovoljno je NVDA+razmaknica.
 
 ## Tipke
 
-Ove tipke rade samo u Discordu. Mogu se promijeniti u NVDA-inim Input gestures, u kategoriji Discord.
+Ove tipke rade samo u Discordu. One koje počinju s NVDA+alt mogu se promijeniti: dok ste u Discordu, otvorite NVDA izbornik, Opcije, Ulazne geste, kategorija Discord.
 
 - NVDA+F5: ponovno pročitaj cijeli prozor (nova aplikacija).
 - NVDA+F7: popis naslova, poveznica, gumba i drugih elemenata (nova aplikacija).
@@ -26,15 +26,16 @@ Ove tipke rade samo u Discordu. Mogu se promijeniti u NVDA-inim Input gestures, 
 - Ctrl+6: otvori 6. poslužitelj, na tipkovnicama na kojima ta tipka daje "-" (francuski AZERTY).
 - NVDA+alt+m: povratak na zadnju opciju izbornika (starija aplikacija).
 - NVDA+alt+r: spremi anonimno izvješće o trenutnom elementu.
-- NVDA+alt+n: prebacivanje između načina dodatka i Discordovog vlastitog načina (način pregledavanja uključen ili isključen).
+- NVDA+alt+n: prebacivanje između načina dodatka i Discordovog vlastitog načina, način pregledavanja uključen ili isključen (nova aplikacija).
 
 ## Postavke
 
-U NVDA postavkama kategorija Discord App Access ima tri opcije:
+U NVDA postavkama kategorija Discord App Access ima tri opcije i dva gumba:
 
-- Koristi način pregledavanja u Discordu (prema zadanim postavkama uključeno). Kada je isključeno, dodatak ne stvara stranicu: koristite Discordov vlastiti pristup tipkovnicom (Tab, strelice, F6), a sve Discordove tipke stižu do njega, na primjer Q, R ili E na poruci. NVDA+alt+n radi isto.
+- Koristi način pregledavanja u novoj aplikaciji Discord (prema zadanim postavkama uključeno). Kada je isključeno, dodatak ne stvara stranicu: koristite Discordov vlastiti pristup tipkovnicom (Tab, strelice, F6), a sve Discordove tipke stižu do njega, na primjer Q, R ili E na poruci. NVDA+alt+n radi isto. Starija aplikacija se ne mijenja.
 - Provjeri ažuriranja na GitHubu jednom dnevno (ne prikazuje se kada dodatak dolazi iz trgovine Add-on Store).
 - Nudi i probne verzije (prema zadanim postavkama isključeno; ne prikazuje se kada dodatak dolazi iz trgovine Add-on Store). Probne verzije su testne verzije objavljene na GitHubu prije službene. Manje su testirane i mogu imati više pogrešaka od stabilnih verzija.
+- Potraži stabilnu verziju i Potraži probnu verziju: dva gumba koja odmah traže na GitHubu (ne prikazuju se kada dodatak dolazi iz trgovine Add-on Store).
 
 ## Nova aplikacija
 
@@ -80,6 +81,8 @@ Najnovija verzija je prva.
 
 - Nova aplikacija: polja za pretraživanje (pretraživanje poslužitelja, Ctrl+K, emoji) sada su polja za uređivanje; tipka E vodi do njih.
 - Starija aplikacija: kad promijenite kanal, način pregledavanja ostaje uključen u polju za poruku; pritisnite Enter za pisanje.
+- Starija aplikacija: NVDA+alt+n i postavka načina pregledavanja više se ne odnose na nju; uvijek zadržava način pregledavanja.
+- Obje aplikacije: dva gumba u postavkama za traženje stabilnog ažuriranja ili probne verzije.
 - Ovaj vodič sadrži bilješke o izdanjima.
 
 #### Ispravljeno

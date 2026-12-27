@@ -4,16 +4,16 @@ Gör båda Discords skrivbordsappar användbara med NVDA: den nya appen (Phoenix
 
 ## Två sätt att använda Discord
 
-Tryck på NVDA+alt+n i Discord för att växla mellan de två, när som helst; NVDA säger vilket som är på. Valet behålls när NVDA startas om.
+I den nya appen trycker du på NVDA+alt+n för att växla mellan de två, när som helst; NVDA säger vilket som är på. Valet behålls när NVDA startas om.
 
 - Tilläggets sätt (på som standard): läsläge, som på en webbsida, med alla förbättringar som beskrivs nedan.
 - Discords eget sätt: tillägget skapar ingen sida. Du rör dig med Discords egna tangenter (Tab, piltangenter, F6), och alla Discords tangenter når Discord, till exempel Q, R eller E på ett meddelande.
 
-Samma val finns i NVDA:s inställningar, kategorin Discord App Access: ”Använd läsläge i Discord”.
+Samma val finns i NVDA:s inställningar, kategorin Discord App Access: ”Använd läsläge i den nya Discord-appen”. Den äldre appen är redan en webbsida: den behåller alltid läsläget, och där räcker NVDA+blanksteg för att använda Discords egna tangenter.
 
 ## Tangenter
 
-Dessa tangenter fungerar bara i Discord. De kan ändras i NVDA:s Inmatningsgester, kategorin Discord.
+Dessa tangenter fungerar bara i Discord. De som börjar med NVDA+alt kan ändras: öppna NVDA-menyn när du är i Discord, välj Inställningar, Inmatningsgester, kategorin Discord.
 
 - NVDA+F5: läs hela fönstret igen (nya appen).
 - NVDA+F7: lista över rubriker, länkar, knappar och andra element (nya appen).
@@ -26,15 +26,16 @@ Dessa tangenter fungerar bara i Discord. De kan ändras i NVDA:s Inmatningsgeste
 - Ctrl+6: öppna den sjätte servern, på tangentbord där den här tangenten ger "-" (franskt AZERTY).
 - NVDA+alt+m: tillbaka till det sista menyalternativet (äldre appen).
 - NVDA+alt+r: spara en anonym rapport om det aktuella elementet.
-- NVDA+alt+n: växla mellan tilläggets sätt och Discords eget sätt (läsläge på eller av).
+- NVDA+alt+n: växla mellan tilläggets sätt och Discords eget sätt, läsläge på eller av (nya appen).
 
 ## Inställningar
 
-I NVDA:s inställningar har kategorin Discord App Access tre alternativ:
+I NVDA:s inställningar har kategorin Discord App Access tre alternativ och två knappar:
 
-- Använd läsläge i Discord (på som standard). När det är av skapar tillägget ingen sida: du använder Discords egen tangentbordsåtkomst (Tab, piltangenter, F6), och alla Discords tangenter når Discord, till exempel Q, R eller E på ett meddelande. NVDA+alt+n gör detsamma.
+- Använd läsläge i den nya Discord-appen (på som standard). När det är av skapar tillägget ingen sida: du använder Discords egen tangentbordsåtkomst (Tab, piltangenter, F6), och alla Discords tangenter når Discord, till exempel Q, R eller E på ett meddelande. NVDA+alt+n gör detsamma. Den äldre appen ändras inte.
 - Sök efter uppdateringar på GitHub en gång om dagen (visas inte när tillägget kommer från tilläggsbutiken Add-on Store).
 - Erbjud även förhandsversioner (av som standard; visas inte när tillägget kommer från tilläggsbutiken Add-on Store). Förhandsversioner är testversioner som publiceras på GitHub före den officiella versionen. De är mindre testade och kan ha fler fel än stabila versioner.
+- Sök efter en stabil version och Sök efter en förhandsversion: två knappar som söker på GitHub direkt (visas inte när tillägget kommer från tilläggsbutiken Add-on Store).
 
 ## Nya appen
 
@@ -80,6 +81,8 @@ Den senaste versionen kommer först.
 
 - Nya appen: sökfälten (serversökning, Ctrl+K, emoji) är redigeringsfält; tangenten E går till dem.
 - Äldre appen: när du byter kanal förblir läsläget på i meddelandefältet; tryck på Enter för att skriva.
+- Äldre appen: NVDA+alt+n och inställningen för läsläge gäller inte längre för den; den behåller alltid läsläget.
+- Båda apparna: två knappar i inställningarna för att söka efter en stabil uppdatering eller en förhandsversion.
 - Den här guiden har versionsinformation.
 
 #### Rättat

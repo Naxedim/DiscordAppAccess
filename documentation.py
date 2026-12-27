@@ -149,6 +149,14 @@ def versionDuManifeste():
 		return re.search(r"^version\s*=\s*(\S+)", f.read(), re.M).group(1)
 
 
+def libelles(langue):
+	"""La case et les deux boutons du panneau, comme NVDA les dit dans cette langue (sans la lettre de raccourci)."""
+	import traductions
+	return [re.sub(r"\(&\w\)$", "", texte).replace("&", "") for source, texte in (
+		(p, p if langue == "en" else traductions.TRADUCTIONS[langue][traductions.PHRASES.index(p)]) for p in (
+			"Use &browse mode in the new Discord app", "Check for a &stable update", "Check for a pre-&release"))]
+
+
 def verifier():
 	erreurs = []
 	modele = lire("en")
@@ -169,6 +177,9 @@ def verifier():
 		for repere in REPERES:
 			if repere.lower() not in texte.lower():
 				erreurs.append("%s : %r manque" % (langue, repere))
+		for libelle in libelles(langue):
+			if libelle not in texte:
+				erreurs.append("%s : %r manque (nom exact dans les paramètres de NVDA)" % (langue, libelle))
 		if texte.count("`") != modele.count("`"):
 			erreurs.append("%s : nombre de ` différent (code)" % langue)
 	return erreurs
@@ -185,6 +196,8 @@ def ecrire():
 
 if __name__ == "__main__":
 	sys.path.insert(0, ICI)
+	# Une erreur citée en cyrillique ou en hindi ne doit pas arrêter le contrôle dans une console cp1252.
+	sys.stdout.reconfigure(errors="backslashreplace")
 	if "--verifier" in sys.argv:
 		erreurs = verifier()
 		print("\n".join(erreurs) or "Guides complets : %d langues." % len(langues()))

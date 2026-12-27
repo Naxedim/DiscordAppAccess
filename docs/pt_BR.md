@@ -4,16 +4,16 @@ Torna os dois aplicativos de desktop do Discord utilizáveis com o NVDA: o novo 
 
 ## Duas formas de usar o Discord
 
-Pressione NVDA+alt+n no Discord para alternar entre as duas, a qualquer momento; o NVDA diz qual está ativa. A escolha é mantida depois que o NVDA é reiniciado.
+No novo aplicativo, pressione NVDA+alt+n para alternar entre as duas, a qualquer momento; o NVDA diz qual está ativa. A escolha é mantida depois que o NVDA é reiniciado.
 
 - A forma do complemento (ativada por padrão): modo de navegação, como em uma página da web, com todas as melhorias descritas abaixo.
 - A forma própria do Discord: o complemento não cria nenhuma página. Você se move com as teclas do próprio Discord (Tab, setas, F6), e todas as teclas do Discord chegam a ele, como Q, R ou E em uma mensagem.
 
-A mesma escolha está nas configurações do NVDA, categoria Discord App Access: “Usar o modo de navegação no Discord”.
+A mesma escolha está nas configurações do NVDA, categoria Discord App Access: “Usar o modo de navegação no novo aplicativo do Discord”. O aplicativo antigo já é uma página da web: ele sempre mantém o modo de navegação, e nele basta NVDA+espaço para usar as teclas do próprio Discord.
 
 ## Teclas
 
-Estas teclas funcionam somente no Discord. Elas podem ser alteradas em Comandos de entrada do NVDA, categoria Discord.
+Estas teclas funcionam somente no Discord. As que começam com NVDA+alt podem ser alteradas: estando no Discord, abra o menu do NVDA, Preferências, Definir comandos, categoria Discord.
 
 - NVDA+F5: ler novamente a janela inteira (novo aplicativo).
 - NVDA+F7: lista de títulos, links, botões e outros elementos (novo aplicativo).
@@ -26,15 +26,16 @@ Estas teclas funcionam somente no Discord. Elas podem ser alteradas em Comandos 
 - Ctrl+6: abrir o 6º servidor, em teclados em que essa tecla dá "-" (AZERTY francês).
 - NVDA+alt+m: voltar à última opção do menu (aplicativo antigo).
 - NVDA+alt+r: salvar um relatório anônimo sobre o elemento atual.
-- NVDA+alt+n: alternar entre a forma do complemento e a forma própria do Discord (modo de navegação ativado ou desativado).
+- NVDA+alt+n: alternar entre a forma do complemento e a forma própria do Discord, modo de navegação ativado ou desativado (novo aplicativo).
 
 ## Configurações
 
-Nas configurações do NVDA, a categoria Discord App Access tem três opções:
+Nas configurações do NVDA, a categoria Discord App Access tem três opções e dois botões:
 
-- Usar o modo de navegação no Discord (ativada por padrão). Quando está desativada, o complemento não cria nenhuma página: você usa o acesso por teclado do próprio Discord (Tab, setas, F6), e todas as teclas do Discord chegam a ele, como Q, R ou E em uma mensagem. NVDA+alt+n faz o mesmo.
+- Usar o modo de navegação no novo aplicativo do Discord (ativada por padrão). Quando está desativada, o complemento não cria nenhuma página: você usa o acesso por teclado do próprio Discord (Tab, setas, F6), e todas as teclas do Discord chegam a ele, como Q, R ou E em uma mensagem. NVDA+alt+n faz o mesmo. O aplicativo antigo não muda.
 - Verificar atualizações no GitHub uma vez por dia (não é mostrada quando o complemento vem da Add-on Store).
 - Oferecer também versões de pré-lançamento (desativada por padrão; não é mostrada quando o complemento vem da Add-on Store). As versões de pré-lançamento são versões de teste publicadas no GitHub antes da oficial. Elas são menos testadas e podem ter mais erros do que as versões estáveis.
+- Procurar uma versão estável e Procurar um pré-lançamento: dois botões que consultam o GitHub na hora (não são mostrados quando o complemento vem da Add-on Store).
 
 ## Novo aplicativo
 
@@ -80,6 +81,8 @@ A versão mais recente vem primeiro.
 
 - Novo aplicativo: os campos de pesquisa (pesquisa no servidor, Ctrl+K, emoji) são campos de edição; a tecla E leva até eles.
 - Aplicativo antigo: ao mudar de canal, o modo de navegação continua ativado no campo de mensagem; pressione Enter para escrever.
+- Aplicativo antigo: NVDA+alt+n e a configuração do modo de navegação não se aplicam mais a ele; ele sempre mantém o modo de navegação.
+- Os dois aplicativos: dois botões nas configurações, para procurar uma versão estável ou um pré-lançamento.
 - Este guia tem notas de versão.
 
 #### Correções

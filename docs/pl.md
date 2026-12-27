@@ -4,16 +4,16 @@ Umożliwia korzystanie z obu aplikacji Discord na komputer za pomocą NVDA: nowe
 
 ## Dwa sposoby korzystania z Discorda
 
-Naciśnij NVDA+alt+n w Discordzie, aby w dowolnej chwili przełączać się między nimi; NVDA mówi, który jest włączony. Wybór jest zachowywany po ponownym uruchomieniu NVDA.
+W nowej aplikacji naciśnij NVDA+alt+n, aby w dowolnej chwili przełączać się między nimi; NVDA mówi, który jest włączony. Wybór jest zachowywany po ponownym uruchomieniu NVDA.
 
 - Sposób dodatku (domyślnie włączony): tryb przeglądania, jak na stronie internetowej, ze wszystkimi opisanymi niżej ulepszeniami.
 - Własny sposób Discorda: dodatek nie tworzy strony. Poruszasz się klawiszami samego Discorda (Tab, strzałki, F6), a wszystkie klawisze Discorda trafiają do niego, na przykład Q, R lub E na wiadomości.
 
-Ten sam wybór jest w ustawieniach NVDA, w kategorii Discord App Access: „Używaj trybu przeglądania w Discordzie”.
+Ten sam wybór jest w ustawieniach NVDA, w kategorii Discord App Access: „Używaj trybu przeglądania w nowej aplikacji Discord”. Starsza aplikacja już jest stroną internetową: zawsze zachowuje tryb przeglądania, a do korzystania w niej z klawiszy samego Discorda wystarczy NVDA+spacja.
 
 ## Klawisze
 
-Te klawisze działają tylko w Discordzie. Można je zmienić w oknie Zdarzenia wejścia NVDA, w kategorii Discord.
+Te klawisze działają tylko w Discordzie. Te, które zaczynają się od NVDA+alt, można zmienić: będąc w Discordzie, otwórz menu NVDA, Opcje, Zdarzenia wejścia, kategoria Discord.
 
 - NVDA+F5: ponownie odczytaj całe okno (nowa aplikacja).
 - NVDA+F7: lista nagłówków, odnośników, przycisków i innych elementów (nowa aplikacja).
@@ -26,15 +26,16 @@ Te klawisze działają tylko w Discordzie. Można je zmienić w oknie Zdarzenia 
 - Ctrl+6: otwórz 6. serwer na klawiaturach, na których ten klawisz daje „-” (francuski AZERTY).
 - NVDA+alt+m: powrót do ostatniej opcji menu (starsza aplikacja).
 - NVDA+alt+r: zapisz anonimowy raport o bieżącym elemencie.
-- NVDA+alt+n: przełącz między sposobem dodatku a własnym sposobem Discorda (tryb przeglądania włączony lub wyłączony).
+- NVDA+alt+n: przełącz między sposobem dodatku a własnym sposobem Discorda, tryb przeglądania włączony lub wyłączony (nowa aplikacja).
 
 ## Ustawienia
 
-W ustawieniach NVDA kategoria Discord App Access ma trzy opcje:
+W ustawieniach NVDA kategoria Discord App Access ma trzy opcje i dwa przyciski:
 
-- Używaj trybu przeglądania w Discordzie (domyślnie włączone). Gdy jest wyłączone, dodatek nie tworzy strony: korzystasz z własnego dostępu z klawiatury w Discordzie (Tab, strzałki, F6), a wszystkie klawisze Discorda trafiają do niego, na przykład Q, R lub E na wiadomości. NVDA+alt+n robi to samo.
+- Używaj trybu przeglądania w nowej aplikacji Discord (domyślnie włączone). Gdy jest wyłączone, dodatek nie tworzy strony: korzystasz z własnego dostępu z klawiatury w Discordzie (Tab, strzałki, F6), a wszystkie klawisze Discorda trafiają do niego, na przykład Q, R lub E na wiadomości. NVDA+alt+n robi to samo. Starsza aplikacja się nie zmienia.
 - Sprawdzaj aktualizacje w serwisie GitHub raz dziennie (nie jest pokazywane, gdy dodatek pochodzi ze Sklepu z dodatkami).
 - Oferuj także wersje wstępne (domyślnie wyłączone; nie jest pokazywane, gdy dodatek pochodzi ze Sklepu z dodatkami). Wersje wstępne to wersje testowe publikowane w serwisie GitHub przed oficjalną. Są mniej przetestowane i mogą zawierać więcej błędów niż wersje stabilne.
+- Szukaj stabilnej wersji i Szukaj wersji wstępnej: dwa przyciski, które od razu sprawdzają GitHub (nie są pokazywane, gdy dodatek pochodzi ze Sklepu z dodatkami).
 
 ## Nowa aplikacja
 
@@ -80,6 +81,8 @@ Najnowsza wersja jest na początku.
 
 - Nowa aplikacja: pola wyszukiwania (wyszukiwanie na serwerze, Ctrl+K, emoji) to pola edycji; klawisz E przechodzi do nich.
 - Starsza aplikacja: po zmianie kanału tryb przeglądania pozostaje włączony w polu wiadomości; naciśnij Enter, aby pisać.
+- Starsza aplikacja: NVDA+alt+n i ustawienie trybu przeglądania już jej nie dotyczą; zawsze zachowuje tryb przeglądania.
+- Obie aplikacje: dwa przyciski w ustawieniach do szukania stabilnej wersji lub wersji wstępnej.
 - Ten przewodnik zawiera informacje o wersjach.
 
 #### Poprawki

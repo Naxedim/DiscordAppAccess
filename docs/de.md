@@ -4,20 +4,20 @@ Macht beide Desktop-Apps von Discord mit NVDA nutzbar: die neue App (Phoenix) un
 
 ## Zwei Arten, Discord zu benutzen
 
-Drücken Sie in Discord NVDA+alt+n, um jederzeit zwischen den beiden zu wechseln; NVDA sagt, welche gerade aktiv ist. Die Wahl bleibt nach einem Neustart von NVDA erhalten.
+Drücken Sie in der neuen App NVDA+alt+n, um jederzeit zwischen den beiden zu wechseln; NVDA sagt, welche gerade aktiv ist. Die Wahl bleibt nach einem Neustart von NVDA erhalten.
 
-- Die Art des Add-ons (standardmäßig eingeschaltet): Navigationsmodus wie auf einer Webseite, mit allen unten beschriebenen Verbesserungen.
+- Die Art des Add-ons (standardmäßig eingeschaltet): Lesemodus wie auf einer Webseite, mit allen unten beschriebenen Verbesserungen.
 - Discords eigene Art: Das Add-on erstellt keine Seite. Sie bewegen sich mit Discords eigenen Tasten (Tab, Pfeiltasten, F6), und alle Tasten von Discord kommen bei Discord an, zum Beispiel Q, R oder E bei einer Nachricht.
 
-Dieselbe Auswahl finden Sie in den NVDA-Einstellungen, Kategorie Discord App Access: „Navigationsmodus in Discord verwenden“.
+Dieselbe Auswahl finden Sie in den NVDA-Einstellungen, Kategorie Discord App Access: „Lesemodus in der neuen Discord-App verwenden“. Die ältere App ist bereits eine Webseite: Sie behält immer den Lesemodus, und dort genügt NVDA+Leertaste, um Discords eigene Tasten zu benutzen.
 
 ## Tasten
 
-Diese Tasten funktionieren nur in Discord. Sie können in NVDAs Eingabegesten geändert werden, Kategorie Discord.
+Diese Tasten funktionieren nur in Discord. Die Tasten, die mit NVDA+alt beginnen, lassen sich ändern: Öffnen Sie, während Sie in Discord sind, das NVDA-Menü, Optionen, Tastenbefehle, Kategorie Discord.
 
 - NVDA+F5: das ganze Fenster erneut vorlesen (neue App).
 - NVDA+F7: Liste der Überschriften, Links, Schaltflächen und anderer Elemente (neue App).
-- Esc: den Dialog schließen, in dem Sie sich befinden; im Nachrichtenfeld zurück in den Navigationsmodus.
+- Esc: den Dialog schließen, in dem Sie sich befinden; im Nachrichtenfeld zurück in den Lesemodus.
 - Strg+Ende: in der Nachrichtenliste zur letzten Nachricht gehen.
 - Anwendungstaste oder Umschalt+F10: Menü des Elements, auf dem Sie sich befinden; bei einem falsch geschriebenen Wort die Korrekturen.
 - NVDA+alt+f: die Rechtschreibfehler des Nachrichtenfelds auflisten.
@@ -26,21 +26,22 @@ Diese Tasten funktionieren nur in Discord. Sie können in NVDAs Eingabegesten ge
 - Strg+6: den 6. Server öffnen, auf Tastaturen, bei denen diese Taste "-" ergibt (französisches AZERTY).
 - NVDA+alt+m: zurück zur letzten Menüoption (ältere App).
 - NVDA+alt+r: einen anonymen Bericht über das aktuelle Element speichern.
-- NVDA+alt+n: zwischen der Art des Add-ons und Discords eigener Art wechseln (Navigationsmodus ein- oder ausgeschaltet).
+- NVDA+alt+n: zwischen der Art des Add-ons und Discords eigener Art wechseln, Lesemodus ein- oder ausgeschaltet (neue App).
 
 ## Einstellungen
 
-In den NVDA-Einstellungen hat die Kategorie Discord App Access drei Optionen:
+In den NVDA-Einstellungen hat die Kategorie Discord App Access drei Optionen und zwei Schaltflächen:
 
-- Navigationsmodus in Discord verwenden (standardmäßig eingeschaltet). Wenn er ausgeschaltet ist, erstellt das Add-on keine Seite: Sie verwenden Discords eigene Tastaturbedienung (Tab, Pfeiltasten, F6), und alle Tasten von Discord kommen bei Discord an, zum Beispiel Q, R oder E bei einer Nachricht. NVDA+alt+n bewirkt dasselbe.
+- Lesemodus in der neuen Discord-App verwenden (standardmäßig eingeschaltet). Wenn er ausgeschaltet ist, erstellt das Add-on keine Seite: Sie verwenden Discords eigene Tastaturbedienung (Tab, Pfeiltasten, F6), und alle Tasten von Discord kommen bei Discord an, zum Beispiel Q, R oder E bei einer Nachricht. NVDA+alt+n bewirkt dasselbe. Die ältere App ändert sich nicht.
 - Einmal täglich auf GitHub nach Updates suchen (wird nicht angezeigt, wenn das Add-on aus dem Add-on-Store stammt).
 - Auch Vorabversionen anbieten (standardmäßig ausgeschaltet; wird nicht angezeigt, wenn das Add-on aus dem Add-on-Store stammt). Vorabversionen sind Testversionen, die vor der offiziellen Version auf GitHub veröffentlicht werden. Sie sind weniger getestet und können mehr Fehler enthalten als stabile Versionen.
+- Nach stabiler Version suchen und Nach Vorabversion suchen: zwei Schaltflächen, die sofort auf GitHub suchen (werden nicht angezeigt, wenn das Add-on aus dem Add-on-Store stammt).
 
 ## Neue App
 
-- Der eigene Tastaturzugriff von Discord funktioniert: F6 wechselt zwischen den Bereichen, Tab zwischen den Elementen. Das Add-on ergänzt den Navigationsmodus, wie bei der älteren App.
+- Der eigene Tastaturzugriff von Discord funktioniert: F6 wechselt zwischen den Bereichen, Tab zwischen den Elementen. Das Add-on ergänzt den Lesemodus, wie bei der älteren App.
 - In den Fenstern von Discord (angeheftete Nachrichten, Posteingang) wird die Nachricht unter dem NVDA-Cursor mit der Maus überfahren, sodass Schaltflächen erreichbar sind, die nur unter der Maus erscheinen, etwa „Springen“. Discord muss im Vordergrund sein.
-- Der Navigationsmodus funktioniert wie auf einer Webseite: Pfeiltasten, Tasten zur schnellen Navigation (H für Nachrichten, D für Bereiche, B für Schaltflächen, K für Links, E für Eingabefelder, I für Listeneinträge), Eingabetaste zum Aktivieren.
+- Der Lesemodus funktioniert wie auf einer Webseite: Pfeiltasten, Tasten zur schnellen Navigation (H für Nachrichten, D für Bereiche, B für Schaltflächen, K für Links, E für Eingabefelder, I für Listeneinträge), Eingabetaste zum Aktivieren.
 - Die Seite folgt Discord von selbst: neue Nachrichten, Kanalwechsel.
 - Beim Kanalwechsel geht der Fokus in das Nachrichtenfeld; wo man nicht schreiben kann, geht der Cursor zur letzten Nachricht.
 - Ältere Nachrichten werden geladen, wenn Sie den Anfang eines Kanals erreichen; lange Listen (Freunde, Mitglieder) werden geladen, wenn Sie ihr Ende erreichen.
@@ -54,7 +55,7 @@ In den NVDA-Einstellungen hat die Kategorie Discord App Access drei Optionen:
 
 - Kontextmenüs werden vollständig vorgelesen; auf dem Lautstärkeregler des Benutzers ändern Links und Rechts die Lautstärke, Hoch und Runter bewegen sich durch das Menü.
 - Die Serverliste wechselt von selbst in den Fokusmodus.
-- Beim Kanalwechsel geht der Fokus in das Nachrichtenfeld, nicht in die Mitgliederliste, und der Navigationsmodus bleibt eingeschaltet: Drücken Sie die Eingabetaste, um zu schreiben.
+- Beim Kanalwechsel geht der Fokus in das Nachrichtenfeld, nicht in die Mitgliederliste, und der Lesemodus bleibt eingeschaltet: Drücken Sie die Eingabetaste, um zu schreiben.
 
 ## Updates
 
@@ -79,7 +80,9 @@ Die neueste Version steht zuerst.
 #### Neu
 
 - Neue App: Die Suchfelder (Serversuche, Strg+K, Emojis) sind Eingabefelder; die Taste E springt zu ihnen.
-- Ältere App: Beim Kanalwechsel bleibt der Navigationsmodus im Nachrichtenfeld eingeschaltet; drücken Sie die Eingabetaste, um zu schreiben.
+- Ältere App: Beim Kanalwechsel bleibt der Lesemodus im Nachrichtenfeld eingeschaltet; drücken Sie die Eingabetaste, um zu schreiben.
+- Ältere App: NVDA+alt+n und die Einstellung für den Lesemodus gelten für sie nicht mehr; sie behält immer den Lesemodus.
+- Beide Apps: zwei Schaltflächen in den Einstellungen, um nach einem stabilen Update oder einer Vorabversion zu suchen.
 - Diese Anleitung enthält Versionshinweise.
 
 #### Behoben
@@ -112,7 +115,7 @@ Die neueste Version steht zuerst.
 
 #### Neu
 
-- Beide Apps: NVDA+alt+n wechselt zwischen dem Navigationsmodus des Add-ons und Discords eigener Tastaturbedienung.
+- Beide Apps: NVDA+alt+n wechselt zwischen dem Lesemodus des Add-ons und Discords eigener Tastaturbedienung.
 - Beide Apps: die Kategorie Discord App Access in den NVDA-Einstellungen.
 - Beide Apps: diese Anleitung in den 30 Sprachen von Discord.
 - Beide Apps: Berichte sind anonym.
@@ -121,7 +124,7 @@ Die neueste Version steht zuerst.
 - Neue App: Komma und Umschalt+Komma springen zum Ende oder zum Anfang einer Liste oder Nachricht.
 - Neue App: Strg+6 öffnet den 6. Server auf Tastaturen, bei denen diese Taste "-" ergibt.
 - Neue App: Die Eingabetaste klappt eine Kanalkategorie ein oder aus und öffnet Schaltflächen, die ein Menü haben.
-- Neue App: Esc schließt den Posteingang, die Einstellungen und andere Dialoge; im Nachrichtenfeld geht es zurück in den Navigationsmodus.
+- Neue App: Esc schließt den Posteingang, die Einstellungen und andere Dialoge; im Nachrichtenfeld geht es zurück in den Lesemodus.
 - Neue App: Schaltflächen, die nur unter der Maus erscheinen, etwa „Springen“, sind erreichbar.
 - Neue App: NVDA+alt+p sagt den Ping in einem Sprachkanal an.
 - Neue App: Wenn Discord hängt, sagt NVDA es, statt selbst mit zu hängen.
@@ -156,7 +159,7 @@ Die neueste Version steht zuerst.
 
 #### Neu
 
-- Unterstützung der neuen Discord-App (Phoenix): Navigationsmodus wie auf einer Webseite, mit Tasten zur schnellen Navigation, Überschriften und Bereichen, auf einer Seite, die Discord von selbst folgt.
+- Unterstützung der neuen Discord-App (Phoenix): Lesemodus wie auf einer Webseite, mit Tasten zur schnellen Navigation, Überschriften und Bereichen, auf einer Seite, die Discord von selbst folgt.
 - Neue App: Die Eingabetaste auf einem Server oder einer Direktnachricht öffnet sie.
 - Neue App: Mikrofon und Ton sind Schalter; Strg+Umschalt+M und Strg+Umschalt+D sagen, was sich geändert hat.
 - Neue App: Die Anwendungstaste öffnet das Menü des Elements, auf dem Sie sich befinden.

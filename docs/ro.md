@@ -4,16 +4,16 @@ Face utilizabile cu NVDA ambele aplicații Discord pentru desktop: aplicația no
 
 ## Două moduri de a folosi Discord
 
-Apăsați NVDA+alt+n în Discord pentru a trece de la unul la altul, oricând; NVDA spune care este activ. Alegerea se păstrează după repornirea NVDA.
+În aplicația nouă, apăsați NVDA+alt+n pentru a trece de la unul la altul, oricând; NVDA spune care este activ. Alegerea se păstrează după repornirea NVDA.
 
 - Modul suplimentului (activat implicit): modul de navigare, ca pe o pagină web, cu toate îmbunătățirile descrise mai jos.
 - Modul propriu al Discord: suplimentul nu creează nicio pagină. Vă deplasați cu tastele Discord (Tab, săgeți, F6), iar toate tastele Discord ajung la Discord, de exemplu Q, R sau E pe un mesaj.
 
-Aceeași alegere se găsește în setările NVDA, categoria Discord App Access: „Folosește modul de navigare în Discord”.
+Aceeași alegere se găsește în setările NVDA, categoria Discord App Access: „Folosește modul de navigare în noua aplicație Discord”. Aplicația veche este deja o pagină web: păstrează mereu modul de navigare, iar acolo NVDA+spațiu este de ajuns pentru a folosi tastele proprii ale Discord.
 
 ## Taste
 
-Aceste taste funcționează doar în Discord. Pot fi schimbate în Gesturi de intrare din NVDA, categoria Discord.
+Aceste taste funcționează doar în Discord. Cele care încep cu NVDA+alt pot fi schimbate: aflându-vă în Discord, deschideți meniul NVDA, Preferințe, Gesturi de intrare, categoria Discord.
 
 - NVDA+F5: citește din nou întreaga fereastră (aplicația nouă).
 - NVDA+F7: lista de titluri, linkuri, butoane și alte elemente (aplicația nouă).
@@ -26,15 +26,16 @@ Aceste taste funcționează doar în Discord. Pot fi schimbate în Gesturi de in
 - Ctrl+6: deschide al 6-lea server, pe tastaturile la care această tastă dă „-” (AZERTY franțuzesc).
 - NVDA+alt+m: înapoi la ultima opțiune din meniu (aplicația veche).
 - NVDA+alt+r: salvează un raport anonim despre elementul curent.
-- NVDA+alt+n: trece de la modul suplimentului la modul propriu al Discord și invers (modul de navigare activat sau dezactivat).
+- NVDA+alt+n: trece de la modul suplimentului la modul propriu al Discord și invers, cu modul de navigare activat sau dezactivat (aplicația nouă).
 
 ## Setări
 
-În setările NVDA, categoria Discord App Access are trei opțiuni:
+În setările NVDA, categoria Discord App Access are trei opțiuni și două butoane:
 
-- Folosește modul de navigare în Discord (activată implicit). Când este dezactivată, suplimentul nu creează nicio pagină: folosiți accesul propriu de la tastatură al Discord (Tab, săgeți, F6), iar toate tastele Discord ajung la Discord, de exemplu Q, R sau E pe un mesaj. NVDA+alt+n face același lucru.
+- Folosește modul de navigare în noua aplicație Discord (activată implicit). Când este dezactivată, suplimentul nu creează nicio pagină: folosiți accesul propriu de la tastatură al Discord (Tab, săgeți, F6), iar toate tastele Discord ajung la Discord, de exemplu Q, R sau E pe un mesaj. NVDA+alt+n face același lucru. Aplicația veche nu se schimbă.
 - Caută actualizări pe GitHub o dată pe zi (nu este afișată când suplimentul provine din Add-on Store).
 - Oferă și versiunile preliminare (dezactivată implicit; nu este afișată când suplimentul provine din Add-on Store). Versiunile preliminare sunt versiuni de test publicate pe GitHub înaintea celei oficiale. Sunt mai puțin testate și pot avea mai multe erori decât versiunile stabile.
+- Caută o versiune stabilă și Caută o versiune preliminară: două butoane care verifică imediat pe GitHub (nu sunt afișate când suplimentul provine din Add-on Store).
 
 ## Aplicația nouă
 
@@ -80,6 +81,8 @@ Cea mai recentă versiune este prima.
 
 - Aplicația nouă: câmpurile de căutare (căutarea pe server, Ctrl+K, emoji) sunt câmpuri de editare; tasta E duce la ele.
 - Aplicația veche: când schimbați canalul, modul de navigare rămâne activat în câmpul de mesaj; apăsați Enter pentru a scrie.
+- Aplicația veche: NVDA+alt+n și setarea modului de navigare nu se mai aplică; ea păstrează mereu modul de navigare.
+- Ambele aplicații: două butoane în setări, pentru a căuta o versiune stabilă sau o versiune preliminară.
 - Acest ghid are note de versiune.
 
 #### Corecturi

@@ -4,20 +4,20 @@ Membuat kedua aplikasi desktop Discord dapat digunakan dengan NVDA: aplikasi bar
 
 ## Dua cara menggunakan Discord
 
-Tekan NVDA+alt+n di Discord untuk berpindah di antara keduanya kapan saja; NVDA menyebutkan mana yang aktif. Pilihan ini tetap tersimpan setelah NVDA dimulai ulang.
+Di aplikasi baru, tekan NVDA+alt+n untuk berpindah di antara keduanya kapan saja; NVDA menyebutkan mana yang aktif. Pilihan ini tetap tersimpan setelah NVDA dimulai ulang.
 
-- Cara add-on (aktif secara default): mode penelusuran, seperti pada halaman web, dengan semua peningkatan di bawah ini.
+- Cara add-on (aktif secara default): mode jelajah, seperti pada halaman web, dengan semua peningkatan di bawah ini.
 - Cara bawaan Discord: add-on tidak membuat halaman. Anda bergerak dengan tombol Discord sendiri (Tab, tombol panah, F6), dan semua tombol Discord diteruskan ke Discord, seperti Q, R atau E pada sebuah pesan.
 
-Pilihan yang sama ada di pengaturan NVDA, kategori Discord App Access: “Gunakan mode penelusuran di Discord”.
+Pilihan yang sama ada di pengaturan NVDA, kategori Discord App Access: “Gunakan mode jelajah di aplikasi Discord baru”. Aplikasi lama sudah berupa halaman web: mode jelajah selalu dipertahankan, dan NVDA+spasi sudah cukup untuk memakai tombol Discord sendiri di sana.
 
 ## Tombol
 
-Tombol-tombol ini hanya berfungsi di Discord. Tombol dapat diubah di Input gestures NVDA, kategori Discord.
+Tombol-tombol ini hanya berfungsi di Discord. Tombol yang diawali NVDA+alt dapat diubah: saat berada di Discord, buka menu NVDA, Pilihan, Input gestures, kategori Discord.
 
 - NVDA+F5: baca ulang seluruh jendela (aplikasi baru).
 - NVDA+F7: daftar judul, tautan, tombol, dan elemen lain (aplikasi baru).
-- Escape: tutup dialog yang sedang dibuka; di kolom pesan, kembali ke mode penelusuran.
+- Escape: tutup dialog yang sedang dibuka; di kolom pesan, kembali ke mode jelajah.
 - Ctrl+End: di daftar pesan, pergi ke pesan terakhir.
 - Applications atau Shift+F10: menu elemen yang sedang aktif; pada kata yang salah eja, koreksinya.
 - NVDA+alt+f: daftar kesalahan ejaan di kolom pesan.
@@ -26,21 +26,22 @@ Tombol-tombol ini hanya berfungsi di Discord. Tombol dapat diubah di Input gestu
 - Ctrl+6: buka server ke-6, pada keyboard yang tombol ini menghasilkan "-" (AZERTY Prancis).
 - NVDA+alt+m: kembali ke opsi menu terakhir (aplikasi lama).
 - NVDA+alt+r: simpan laporan anonim tentang elemen saat ini.
-- NVDA+alt+n: beralih antara cara add-on dan cara bawaan Discord (mode penelusuran aktif atau nonaktif).
+- NVDA+alt+n: beralih antara cara add-on dan cara bawaan Discord, mode jelajah aktif atau nonaktif (aplikasi baru).
 
 ## Pengaturan
 
-Di pengaturan NVDA, kategori Discord App Access memiliki tiga opsi:
+Di pengaturan NVDA, kategori Discord App Access memiliki tiga opsi dan dua tombol:
 
-- Gunakan mode penelusuran di Discord (aktif secara default). Saat nonaktif, add-on tidak membuat halaman: Anda memakai akses keyboard bawaan Discord (Tab, tombol panah, F6), dan semua tombol Discord diteruskan ke Discord, seperti Q, R atau E pada sebuah pesan. NVDA+alt+n melakukan hal yang sama.
+- Gunakan mode jelajah di aplikasi Discord baru (aktif secara default). Saat nonaktif, add-on tidak membuat halaman: Anda memakai akses keyboard bawaan Discord (Tab, tombol panah, F6), dan semua tombol Discord diteruskan ke Discord, seperti Q, R atau E pada sebuah pesan. NVDA+alt+n melakukan hal yang sama. Aplikasi lama tidak berubah.
 - Periksa pembaruan di GitHub sekali sehari (tidak ditampilkan jika add-on berasal dari Add-on Store).
 - Tawarkan juga versi pra-rilis (nonaktif secara default; tidak ditampilkan jika add-on berasal dari Add-on Store). Versi pra-rilis adalah versi uji coba yang diterbitkan di GitHub sebelum versi resmi. Versi ini kurang teruji dan mungkin memiliki lebih banyak bug daripada versi stabil.
+- Periksa versi stabil, dan Periksa versi prarilis: dua tombol yang langsung mencari di GitHub (tidak ditampilkan jika add-on berasal dari Add-on Store).
 
 ## Aplikasi baru
 
-- Akses keyboard bawaan Discord berfungsi: F6 berpindah antar areanya, Tab antar elemen. Add-on menambahkan mode penelusuran di atasnya, seperti pada aplikasi lama.
+- Akses keyboard bawaan Discord berfungsi: F6 berpindah antar areanya, Tab antar elemen. Add-on menambahkan mode jelajah di atasnya, seperti pada aplikasi lama.
 - Di jendela Discord (pesan yang disematkan, kotak masuk), pesan di bawah kursor NVDA diarahkan mouse-nya, sehingga tombol yang hanya muncul di bawah mouse, seperti "Lompat", dapat dijangkau. Discord harus berada di latar depan.
-- Mode penelusuran bekerja seperti di halaman web: tombol panah, tombol navigasi cepat (H untuk pesan, D untuk wilayah, B untuk tombol, K untuk tautan, E untuk kolom edit, I untuk item daftar), Enter untuk mengaktifkan.
+- Mode jelajah bekerja seperti di halaman web: tombol panah, tombol navigasi cepat (H untuk pesan, D untuk wilayah, B untuk tombol, K untuk tautan, E untuk kolom edit, I untuk item daftar), Enter untuk mengaktifkan.
 - Halaman mengikuti Discord dengan sendirinya: pesan baru, pergantian saluran.
 - Saat Anda berganti saluran, fokus pindah ke kolom pesan; di tempat Anda tidak dapat menulis, kursor pindah ke pesan terakhir.
 - Pesan lama dimuat saat Anda mencapai bagian atas saluran; daftar panjang (teman, anggota) dimuat saat Anda mencapai ujungnya.
@@ -54,7 +55,7 @@ Di pengaturan NVDA, kategori Discord App Access memiliki tiga opsi:
 
 - Menu konteks dibaca seluruhnya; pada penggeser volume pengguna, kiri dan kanan mengubah volume, atas dan bawah berpindah di dalam menu.
 - Daftar server beralih ke mode fokus dengan sendirinya.
-- Saat Anda berganti saluran, fokus pindah ke kolom pesan, bukan ke daftar anggota, dan mode penelusuran tetap aktif: tekan Enter untuk menulis.
+- Saat Anda berganti saluran, fokus pindah ke kolom pesan, bukan ke daftar anggota, dan mode jelajah tetap aktif: tekan Enter untuk menulis.
 
 ## Pembaruan
 
@@ -79,7 +80,9 @@ Versi terbaru ada di urutan pertama.
 #### Baru
 
 - Aplikasi baru: kolom pencarian (pencarian server, Ctrl+K, emoji) adalah kolom edit; tombol E menuju ke kolom tersebut.
-- Aplikasi lama: saat Anda berganti saluran, mode penelusuran tetap aktif di kolom pesan; tekan Enter untuk menulis.
+- Aplikasi lama: saat Anda berganti saluran, mode jelajah tetap aktif di kolom pesan; tekan Enter untuk menulis.
+- Aplikasi lama: NVDA+alt+n dan pengaturan mode jelajah tidak lagi berlaku untuknya; mode jelajah selalu dipertahankan.
+- Kedua aplikasi: dua tombol di pengaturan, untuk memeriksa pembaruan stabil atau prarilis.
 - Panduan ini memiliki catatan rilis.
 
 #### Diperbaiki
@@ -112,7 +115,7 @@ Versi terbaru ada di urutan pertama.
 
 #### Baru
 
-- Kedua aplikasi: NVDA+alt+n beralih antara mode penelusuran add-on dan akses keyboard bawaan Discord.
+- Kedua aplikasi: NVDA+alt+n beralih antara mode jelajah add-on dan akses keyboard bawaan Discord.
 - Kedua aplikasi: kategori Discord App Access di pengaturan NVDA.
 - Kedua aplikasi: panduan ini, dalam 30 bahasa Discord.
 - Kedua aplikasi: laporan bersifat anonim.
@@ -121,7 +124,7 @@ Versi terbaru ada di urutan pertama.
 - Aplikasi baru: koma dan Shift+koma melompat ke akhir atau awal daftar atau pesan.
 - Aplikasi baru: Ctrl+6 membuka server ke-6 pada keyboard yang tombol ini menghasilkan "-".
 - Aplikasi baru: Enter melipat atau membuka kategori saluran dan membuka tombol yang memiliki menu.
-- Aplikasi baru: Escape menutup kotak masuk, pengaturan, dan dialog lain; di kolom pesan, kembali ke mode penelusuran.
+- Aplikasi baru: Escape menutup kotak masuk, pengaturan, dan dialog lain; di kolom pesan, kembali ke mode jelajah.
 - Aplikasi baru: tombol yang hanya muncul di bawah mouse, seperti "Lompat", dapat dijangkau.
 - Aplikasi baru: NVDA+alt+p mengucapkan ping di saluran suara.
 - Aplikasi baru: jika Discord macet, NVDA memberitahukannya alih-alih ikut macet.
@@ -156,7 +159,7 @@ Versi terbaru ada di urutan pertama.
 
 #### Baru
 
-- Dukungan untuk aplikasi Discord baru (Phoenix): mode penelusuran seperti pada halaman web, dengan tombol navigasi cepat, judul, dan wilayah, pada halaman yang mengikuti Discord dengan sendirinya.
+- Dukungan untuk aplikasi Discord baru (Phoenix): mode jelajah seperti pada halaman web, dengan tombol navigasi cepat, judul, dan wilayah, pada halaman yang mengikuti Discord dengan sendirinya.
 - Aplikasi baru: Enter pada server atau pesan langsung akan membukanya.
 - Aplikasi baru: mikrofon dan suara adalah sakelar; Ctrl+Shift+M dan Ctrl+Shift+D menyebutkan apa yang berubah.
 - Aplikasi baru: tombol Applications membuka menu elemen yang sedang aktif.

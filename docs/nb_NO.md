@@ -4,20 +4,20 @@ Gjør begge Discords skrivebordsprogrammer brukbare med NVDA: det nye programmet
 
 ## To måter å bruke Discord på
 
-Trykk NVDA+alt+n i Discord for å bytte mellom de to, når som helst; NVDA sier hvilken som er på. Valget beholdes etter at NVDA er startet på nytt.
+I det nye programmet trykker du NVDA+alt+n for å bytte mellom de to, når som helst; NVDA sier hvilken som er på. Valget beholdes etter at NVDA er startet på nytt.
 
-- Tilleggets måte (på som standard): bla-modus, som på en nettside, med alle forbedringene beskrevet nedenfor.
+- Tilleggets måte (på som standard): nettmodus, som på en nettside, med alle forbedringene beskrevet nedenfor.
 - Discords egen måte: tillegget lager ingen side. Du bruker Discords egne taster (Tab, piltaster, F6), og alle Discords taster når fram til Discord, for eksempel Q, R eller E på en melding.
 
-Samme valg finnes i NVDA-innstillingene, kategorien Discord App Access: «Bruk bla-modus i Discord».
+Samme valg finnes i NVDA-innstillingene, kategorien Discord App Access: «Bruk nettmodus i den nye Discord-appen». Det eldre programmet er allerede en nettside: det har alltid nettmodus, og der er NVDA+mellomrom nok for å bruke Discords egne taster.
 
 ## Taster
 
-Disse tastene fungerer bare i Discord. De kan endres i NVDAs Inndatagester, kategorien Discord.
+Disse tastene fungerer bare i Discord. De som begynner med NVDA+alt, kan endres: mens du er i Discord, åpne NVDA-menyen, Preferanser, Inndatagester, kategorien Discord.
 
 - NVDA+F5: les hele vinduet på nytt (nytt program).
 - NVDA+F7: liste over overskrifter, lenker, knapper og andre elementer (nytt program).
-- Escape: lukk dialogen du er i; i meldingsfeltet, tilbake til bla-modus.
+- Escape: lukk dialogen du er i; i meldingsfeltet, tilbake til nettmodus.
 - Ctrl+End: i meldingslisten, gå til den siste meldingen.
 - Applications eller Shift+F10: menyen til elementet du står på; på et feilstavet ord, rettelsene.
 - NVDA+alt+f: list opp stavefeilene i meldingsfeltet.
@@ -26,21 +26,22 @@ Disse tastene fungerer bare i Discord. De kan endres i NVDAs Inndatagester, kate
 - Ctrl+6: åpne den sjette serveren, på tastaturer der denne tasten gir «-» (fransk AZERTY).
 - NVDA+alt+m: tilbake til det siste menyvalget (eldre program).
 - NVDA+alt+r: lagre en anonym rapport om gjeldende element.
-- NVDA+alt+n: bytt mellom tilleggets måte og Discords egen måte (bla-modus på eller av).
+- NVDA+alt+n: bytt mellom tilleggets måte og Discords egen måte, nettmodus på eller av (nytt program).
 
 ## Innstillinger
 
-I NVDA-innstillingene har kategorien Discord App Access tre alternativer:
+I NVDA-innstillingene har kategorien Discord App Access tre alternativer og to knapper:
 
-- Bruk bla-modus i Discord (på som standard). Når den er av, lager ikke tillegget noen side: du bruker Discords egen tastaturtilgang (Tab, piltaster, F6), og alle Discords taster når fram til Discord, for eksempel Q, R eller E på en melding. NVDA+alt+n gjør det samme.
+- Bruk nettmodus i den nye Discord-appen (på som standard). Når den er av, lager ikke tillegget noen side: du bruker Discords egen tastaturtilgang (Tab, piltaster, F6), og alle Discords taster når fram til Discord, for eksempel Q, R eller E på en melding. NVDA+alt+n gjør det samme. Det eldre programmet endres ikke.
 - Se etter oppdateringer på GitHub én gang om dagen (vises ikke når tillegget kommer fra Add-on Store).
 - Tilby også forhåndsversjoner (av som standard; vises ikke når tillegget kommer fra Add-on Store). Forhåndsversjoner er testversjoner som utgis på GitHub før den offisielle versjonen. De er mindre testet og kan ha flere feil enn stabile versjoner.
+- Se etter en stabil versjon og Se etter en forhåndsversjon: to knapper som sjekker GitHub med en gang (vises ikke når tillegget kommer fra Add-on Store).
 
 ## Nytt program
 
-- Discords egen tastaturtilgang fungerer: F6 flytter mellom områdene, Tab mellom elementene. Tillegget legger bla-modus oppå, som i det eldre programmet.
+- Discords egen tastaturtilgang fungerer: F6 flytter mellom områdene, Tab mellom elementene. Tillegget legger nettmodus oppå, som i det eldre programmet.
 - I Discords vinduer (festede meldinger, innboks) holdes musen over meldingen under NVDA-markøren, slik at knapper som bare vises under musen, som «Hopp», kan nås. Discord må være i forgrunnen.
-- Bla-modus fungerer som på en nettside: piltaster, hurtignavigasjonstaster (H for meldinger, D for regioner, B for knapper, K for lenker, E for redigeringsfelt, I for listeelementer), Enter for å aktivere.
+- Nettmodus fungerer som på en nettside: piltaster, hurtignavigasjonstaster (H for meldinger, D for regioner, B for knapper, K for lenker, E for redigeringsfelt, I for listeelementer), Enter for å aktivere.
 - Siden følger Discord av seg selv: nye meldinger, kanalbytter.
 - Når du bytter kanal, går fokus til meldingsfeltet; der du ikke kan skrive, går markøren til den siste meldingen.
 - Eldre meldinger lastes når du kommer til toppen av en kanal; lange lister (venner, medlemmer) lastes når du kommer til slutten av dem.
@@ -54,7 +55,7 @@ I NVDA-innstillingene har kategorien Discord App Access tre alternativer:
 
 - Kontekstmenyer leses i sin helhet; på glidebryteren for brukervolum endrer venstre og høyre volumet, opp og ned flytter gjennom menyen.
 - Serverlisten bytter til fokusmodus av seg selv.
-- Når du bytter kanal, går fokus til meldingsfeltet, ikke til medlemslisten, og bla-modus forblir på: trykk Enter for å skrive.
+- Når du bytter kanal, går fokus til meldingsfeltet, ikke til medlemslisten, og nettmodus forblir på: trykk Enter for å skrive.
 
 ## Oppdateringer
 
@@ -79,7 +80,9 @@ Den nyeste versjonen står først.
 #### Nytt
 
 - Nytt program: søkefeltene (serversøk, Ctrl+K, emoji) er redigeringsfelt; E-tasten går til dem.
-- Eldre program: når du bytter kanal, forblir bla-modus på i meldingsfeltet; trykk Enter for å skrive.
+- Eldre program: når du bytter kanal, forblir nettmodus på i meldingsfeltet; trykk Enter for å skrive.
+- Eldre program: NVDA+alt+n og innstillingen for nettmodus gjelder ikke lenger for det; det har alltid nettmodus.
+- Begge programmene: to knapper i innstillingene for å se etter en stabil versjon eller en forhåndsversjon.
 - Denne veiledningen har versjonsmerknader.
 
 #### Rettet
@@ -112,7 +115,7 @@ Den nyeste versjonen står først.
 
 #### Nytt
 
-- Begge programmene: NVDA+alt+n bytter mellom tilleggets bla-modus og Discords egen tastaturtilgang.
+- Begge programmene: NVDA+alt+n bytter mellom tilleggets nettmodus og Discords egen tastaturtilgang.
 - Begge programmene: kategorien Discord App Access i NVDA-innstillingene.
 - Begge programmene: denne veiledningen, på Discords 30 språk.
 - Begge programmene: rapportene er anonyme.
@@ -121,7 +124,7 @@ Den nyeste versjonen står først.
 - Nytt program: komma og Shift+komma hopper til slutten eller starten av en liste eller en melding.
 - Nytt program: Ctrl+6 åpner den sjette serveren på tastaturer der denne tasten gir «-».
 - Nytt program: Enter slår sammen eller folder ut en kanalkategori og åpner knapper som har en meny.
-- Nytt program: Escape lukker innboksen, innstillingene og andre dialoger; i meldingsfeltet går den tilbake til bla-modus.
+- Nytt program: Escape lukker innboksen, innstillingene og andre dialoger; i meldingsfeltet går den tilbake til nettmodus.
 - Nytt program: knapper som bare vises under musen, som «Hopp», kan nås.
 - Nytt program: NVDA+alt+p sier pingen i en talekanal.
 - Nytt program: hvis Discord fryser, sier NVDA fra om det i stedet for å fryse sammen med det.
@@ -156,7 +159,7 @@ Den nyeste versjonen står først.
 
 #### Nytt
 
-- Støtte for det nye Discord-programmet (Phoenix): bla-modus som på en nettside, med hurtignavigasjonstaster, overskrifter og regioner, på en side som følger Discord av seg selv.
+- Støtte for det nye Discord-programmet (Phoenix): nettmodus som på en nettside, med hurtignavigasjonstaster, overskrifter og regioner, på en side som følger Discord av seg selv.
 - Nytt program: Enter på en server eller en direktemelding åpner den.
 - Nytt program: mikrofon og lyd er brytere; Ctrl+Shift+M og Ctrl+Shift+D sier hva som er endret.
 - Nytt program: Applications-tasten åpner menyen til elementet du står på.

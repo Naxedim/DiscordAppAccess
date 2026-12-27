@@ -4,16 +4,16 @@ Giúp cả hai ứng dụng Discord trên máy tính dùng được với NVDA: 
 
 ## Hai cách dùng Discord
 
-Nhấn NVDA+alt+n trong Discord để chuyển qua lại giữa hai cách, bất cứ lúc nào; NVDA cho biết cách nào đang bật. Lựa chọn được giữ lại sau khi khởi động lại NVDA.
+Trong ứng dụng mới, nhấn NVDA+alt+n để chuyển qua lại giữa hai cách, bất cứ lúc nào; NVDA cho biết cách nào đang bật. Lựa chọn được giữ lại sau khi khởi động lại NVDA.
 
 - Cách của add-on (mặc định bật): chế độ duyệt, như trên trang web, với mọi cải tiến mô tả bên dưới.
 - Cách riêng của Discord: add-on không tạo trang. Bạn di chuyển bằng các phím của chính Discord (Tab, phím mũi tên, F6), và mọi phím của Discord đều đến được Discord, chẳng hạn Q, R hoặc E trên một tin nhắn.
 
-Lựa chọn này cũng có trong cài đặt NVDA, danh mục Discord App Access: “Dùng chế độ duyệt trong Discord”.
+Lựa chọn này cũng có trong cài đặt NVDA, danh mục Discord App Access: “Dùng chế độ duyệt trong ứng dụng Discord mới”. Ứng dụng cũ vốn đã là một trang web: nó luôn giữ chế độ duyệt, và ở đó chỉ cần NVDA+phím cách là dùng được các phím riêng của Discord.
 
 ## Phím
 
-Các phím này chỉ hoạt động trong Discord. Có thể thay đổi trong Cử chỉ nhập của NVDA, danh mục Discord.
+Các phím này chỉ hoạt động trong Discord. Các phím bắt đầu bằng NVDA+alt có thể thay đổi: khi đang ở trong Discord, mở menu NVDA, Tùy Chọn, Quản lý thao tác, danh mục Discord.
 
 - NVDA+F5: đọc lại toàn bộ cửa sổ (ứng dụng mới).
 - NVDA+F7: danh sách tiêu đề, liên kết, nút và các phần tử khác (ứng dụng mới).
@@ -26,15 +26,16 @@ Các phím này chỉ hoạt động trong Discord. Có thể thay đổi trong 
 - Ctrl+6: mở máy chủ thứ 6, trên các bàn phím mà phím này cho ra "-" (AZERTY của Pháp).
 - NVDA+alt+m: quay lại tùy chọn menu cuối cùng (ứng dụng cũ).
 - NVDA+alt+r: lưu báo cáo ẩn danh về phần tử hiện tại.
-- NVDA+alt+n: chuyển qua lại giữa cách của add-on và cách riêng của Discord (chế độ duyệt bật hoặc tắt).
+- NVDA+alt+n: chuyển qua lại giữa cách của add-on và cách riêng của Discord, chế độ duyệt bật hoặc tắt (ứng dụng mới).
 
 ## Cài đặt
 
-Trong cài đặt NVDA, danh mục Discord App Access có ba tùy chọn:
+Trong cài đặt NVDA, danh mục Discord App Access có ba tùy chọn và hai nút:
 
-- Dùng chế độ duyệt trong Discord (mặc định bật). Khi tắt, add-on không tạo trang: bạn dùng khả năng truy cập bằng bàn phím của chính Discord (Tab, phím mũi tên, F6), và mọi phím của Discord đều đến được Discord, chẳng hạn Q, R hoặc E trên một tin nhắn. NVDA+alt+n cũng làm điều tương tự.
+- Dùng chế độ duyệt trong ứng dụng Discord mới (mặc định bật). Khi tắt, add-on không tạo trang: bạn dùng khả năng truy cập bằng bàn phím của chính Discord (Tab, phím mũi tên, F6), và mọi phím của Discord đều đến được Discord, chẳng hạn Q, R hoặc E trên một tin nhắn. NVDA+alt+n cũng làm điều tương tự. Ứng dụng cũ không thay đổi.
 - Kiểm tra bản cập nhật trên GitHub mỗi ngày một lần (không hiển thị khi add-on đến từ Add-on Store).
 - Đề xuất cả bản phát hành trước (mặc định tắt; không hiển thị khi add-on đến từ Add-on Store). Bản phát hành trước là các bản thử nghiệm được đăng trên GitHub trước bản chính thức. Chúng ít được kiểm thử hơn và có thể có nhiều lỗi hơn các bản ổn định.
+- Kiểm tra bản ổn định và Kiểm tra bản phát hành trước: hai nút tìm ngay trên GitHub (không hiển thị khi add-on đến từ Add-on Store).
 
 ## Ứng dụng mới
 
@@ -80,6 +81,8 @@ Phiên bản mới nhất nằm trên cùng.
 
 - Ứng dụng mới: các ô tìm kiếm (tìm trong máy chủ, Ctrl+K, emoji) là ô soạn thảo; phím E đi đến chúng.
 - Ứng dụng cũ: khi bạn đổi kênh, chế độ duyệt vẫn bật trong ô tin nhắn; nhấn Enter để viết.
+- Ứng dụng cũ: NVDA+alt+n và cài đặt chế độ duyệt không còn áp dụng cho nó; nó luôn giữ chế độ duyệt.
+- Cả hai ứng dụng: hai nút trong cài đặt, để kiểm tra bản cập nhật ổn định hoặc bản phát hành trước.
 - Hướng dẫn này có ghi chú phát hành.
 
 #### Đã sửa

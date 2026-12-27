@@ -4,20 +4,20 @@ Hace que las dos aplicaciones de escritorio de Discord sean utilizables con NVDA
 
 ## Dos formas de usar Discord
 
-Pulse NVDA+alt+n en Discord para pasar de una a otra, en cualquier momento; NVDA dice cuál está activa. La elección se conserva al reiniciar NVDA.
+En la aplicación nueva, pulse NVDA+alt+n para pasar de una a otra, en cualquier momento; NVDA dice cuál está activa. La elección se conserva al reiniciar NVDA.
 
-- La forma del complemento (activada por defecto): modo de navegación, como en una página web, con todas las mejoras descritas más abajo.
+- La forma del complemento (activada por defecto): modo exploración, como en una página web, con todas las mejoras descritas más abajo.
 - La forma propia de Discord: el complemento no crea ninguna página. Se usan las teclas propias de Discord (Tab, flechas, F6), y todas las teclas de Discord le llegan, como Q, R o E sobre un mensaje.
 
-La misma opción está en las opciones de NVDA, categoría Discord App Access: «Usar el modo de navegación en Discord».
+La misma opción está en las opciones de NVDA, categoría Discord App Access: «Usar el modo exploración en la nueva aplicación de Discord». La aplicación anterior ya es una página web: siempre conserva el modo exploración, y allí basta con NVDA+espacio para usar las teclas propias de Discord.
 
 ## Teclas
 
-Estas teclas solo funcionan en Discord. Se pueden cambiar en los Gestos de entrada de NVDA, categoría Discord.
+Estas teclas solo funcionan en Discord. Las que empiezan por NVDA+alt se pueden cambiar: estando en Discord, abra el menú NVDA, Preferencias, Gestos de entrada, categoría Discord.
 
 - NVDA+F5: leer de nuevo toda la ventana (aplicación nueva).
 - NVDA+F7: lista de encabezados, enlaces, botones y otros elementos (aplicación nueva).
-- Escape: cerrar el diálogo en el que estás; en el campo de mensaje, volver al modo de navegación.
+- Escape: cerrar el diálogo en el que estás; en el campo de mensaje, volver al modo exploración.
 - Ctrl+Fin: en la lista de mensajes, ir al último mensaje.
 - Aplicaciones o Mayús+F10: menú del elemento en el que estás; en una palabra mal escrita, las correcciones.
 - NVDA+alt+f: enumerar los errores de ortografía del campo de mensaje.
@@ -26,27 +26,28 @@ Estas teclas solo funcionan en Discord. Se pueden cambiar en los Gestos de entra
 - Ctrl+6: abrir el 6.º servidor, en teclados donde esta tecla da "-" (AZERTY francés).
 - NVDA+alt+m: volver a la última opción del menú (aplicación anterior).
 - NVDA+alt+r: guardar un informe anónimo sobre el elemento actual.
-- NVDA+alt+n: pasar de la forma del complemento a la forma propia de Discord y viceversa (modo de navegación activado o desactivado).
+- NVDA+alt+n: pasar de la forma del complemento a la forma propia de Discord y viceversa, con el modo exploración activado o desactivado (aplicación nueva).
 
 ## Opciones
 
-En las opciones de NVDA, la categoría Discord App Access tiene tres opciones:
+En las opciones de NVDA, la categoría Discord App Access tiene tres opciones y dos botones:
 
-- Usar el modo de navegación en Discord (activada por defecto). Cuando está desactivada, el complemento no crea ninguna página: se usa el acceso por teclado propio de Discord (Tab, flechas, F6), y todas las teclas de Discord le llegan, como Q, R o E sobre un mensaje. NVDA+alt+n hace lo mismo.
+- Usar el modo exploración en la nueva aplicación de Discord (activada por defecto). Cuando está desactivada, el complemento no crea ninguna página: se usa el acceso por teclado propio de Discord (Tab, flechas, F6), y todas las teclas de Discord le llegan, como Q, R o E sobre un mensaje. NVDA+alt+n hace lo mismo. La aplicación anterior no cambia.
 - Buscar actualizaciones en GitHub una vez al día (no se muestra cuando el complemento procede de la Tienda de complementos).
 - Ofrecer también versiones preliminares (desactivada por defecto; no se muestra cuando el complemento procede de la Tienda de complementos). Las versiones preliminares son versiones de prueba publicadas en GitHub antes de la oficial. Están menos probadas y pueden tener más errores que las versiones estables.
+- Buscar una versión estable y Buscar una preversión: dos botones que buscan en GitHub al momento (no se muestran cuando el complemento procede de la Tienda de complementos).
 
 ## Aplicación nueva
 
-- El acceso por teclado propio de Discord funciona: F6 se mueve entre sus áreas y Tab entre los elementos. El complemento añade el modo de navegación encima, como con la aplicación anterior.
+- El acceso por teclado propio de Discord funciona: F6 se mueve entre sus áreas y Tab entre los elementos. El complemento añade el modo exploración encima, como con la aplicación anterior.
 - En las ventanas de Discord (mensajes fijados, bandeja de entrada), el mensaje bajo el cursor de NVDA se resalta con el ratón, de modo que se puede llegar a los botones que solo aparecen bajo el ratón, como «Ir». Discord debe estar en primer plano.
-- El modo de navegación funciona como en una página web: flechas, teclas de navegación rápida (H para mensajes, D para regiones, B para botones, K para enlaces, E para campos de edición, I para elementos de lista), Intro para activar.
+- El modo exploración funciona como en una página web: flechas, teclas de navegación rápida (H para mensajes, D para regiones, B para botones, K para enlaces, E para campos de edición, I para elementos de lista), Intro para activar.
 - La página sigue a Discord por sí sola: mensajes nuevos, cambios de canal.
 - Al cambiar de canal, el foco va al campo de mensaje; donde no se puede escribir, el cursor va al último mensaje.
 - Los mensajes antiguos se cargan al llegar al principio de un canal; las listas largas (amigos, miembros) se cargan al llegar a su final.
 - Intro en un servidor o en un mensaje directo lo abre; en una categoría de canales, la pliega o la despliega.
 - Las palabras mal escritas reproducen el sonido de error de NVDA mientras escribes.
-- El micrófono y el sonido son interruptores: pulsa X para llegar a ellos.
+- El micrófono y el sonido son interruptores: pulse X para llegar a ellos.
 - La coma y Mayús+coma saltan al final o al principio de una lista o de un mensaje.
 - Si Discord se congela, NVDA lo dice en lugar de congelarse con él.
 
@@ -54,7 +55,7 @@ En las opciones de NVDA, la categoría Discord App Access tiene tres opciones:
 
 - Los menús contextuales se leen enteros; en el control deslizante del volumen del usuario, izquierda y derecha cambian el volumen, arriba y abajo se mueven por el menú.
 - La lista de servidores pasa sola al modo de enfoque.
-- Al cambiar de canal, el foco va al campo de mensaje, no a la lista de miembros, y el modo de navegación sigue activado: pulsa Intro para escribir.
+- Al cambiar de canal, el foco va al campo de mensaje, no a la lista de miembros, y el modo exploración sigue activado: pulse Intro para escribir.
 
 ## Actualizaciones
 
@@ -79,7 +80,9 @@ La versión más reciente aparece primero.
 #### Novedades
 
 - Aplicación nueva: los campos de búsqueda (búsqueda en el servidor, Ctrl+K, emojis) son campos de edición; la tecla E va a ellos.
-- Aplicación anterior: al cambiar de canal, el modo de navegación sigue activado en el campo de mensaje; pulsa Intro para escribir.
+- Aplicación anterior: al cambiar de canal, el modo exploración sigue activado en el campo de mensaje; pulse Intro para escribir.
+- Aplicación anterior: NVDA+alt+n y la opción del modo exploración ya no le afectan; siempre conserva el modo exploración.
+- Ambas aplicaciones: dos botones en las opciones, para buscar una actualización estable o una preversión.
 - Esta guía tiene notas de la versión.
 
 #### Correcciones
@@ -112,7 +115,7 @@ La versión más reciente aparece primero.
 
 #### Novedades
 
-- Ambas aplicaciones: NVDA+alt+n pasa del modo de navegación del complemento al acceso por teclado propio de Discord y viceversa.
+- Ambas aplicaciones: NVDA+alt+n pasa del modo exploración del complemento al acceso por teclado propio de Discord y viceversa.
 - Ambas aplicaciones: categoría Discord App Access en las opciones de NVDA.
 - Ambas aplicaciones: esta guía, en los 30 idiomas de Discord.
 - Ambas aplicaciones: los informes son anónimos.
@@ -121,7 +124,7 @@ La versión más reciente aparece primero.
 - Aplicación nueva: la coma y Mayús+coma saltan al final o al principio de una lista o de un mensaje.
 - Aplicación nueva: Ctrl+6 abre el 6.º servidor en teclados donde esta tecla da "-".
 - Aplicación nueva: Intro pliega o despliega una categoría de canales y abre los botones que tienen un menú.
-- Aplicación nueva: Escape cierra la bandeja de entrada, los ajustes y otros diálogos; en el campo de mensaje, vuelve al modo de navegación.
+- Aplicación nueva: Escape cierra la bandeja de entrada, los ajustes y otros diálogos; en el campo de mensaje, vuelve al modo exploración.
 - Aplicación nueva: se puede llegar a los botones que solo aparecen bajo el ratón, como «Ir».
 - Aplicación nueva: NVDA+alt+p dice el ping en un canal de voz.
 - Aplicación nueva: si Discord se congela, NVDA lo dice en lugar de congelarse con él.
@@ -156,7 +159,7 @@ La versión más reciente aparece primero.
 
 #### Novedades
 
-- Compatibilidad con la nueva aplicación de Discord (Phoenix): modo de navegación como en una página web, con teclas de navegación rápida, encabezados y regiones, en una página que sigue a Discord por sí sola.
+- Compatibilidad con la nueva aplicación de Discord (Phoenix): modo exploración como en una página web, con teclas de navegación rápida, encabezados y regiones, en una página que sigue a Discord por sí sola.
 - Aplicación nueva: Intro en un servidor o en un mensaje directo lo abre.
 - Aplicación nueva: el micrófono y el sonido son interruptores; Ctrl+Mayús+M y Ctrl+Mayús+D dicen qué ha cambiado.
 - Aplicación nueva: la tecla Aplicaciones abre el menú del elemento en el que estás.

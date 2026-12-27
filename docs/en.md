@@ -4,16 +4,16 @@ Makes both Discord desktop apps usable with NVDA: the new app (Phoenix) and the 
 
 ## Two ways to use Discord
 
-Press NVDA+alt+n in Discord to switch between the two, at any time; NVDA says which one is on. The choice is kept after NVDA restarts.
+In the new app, press NVDA+alt+n to switch between the two, at any time; NVDA says which one is on. The choice is kept after NVDA restarts.
 
 - The add-on's way (on by default): browse mode, as on a web page, with all the improvements below.
 - Discord's own way: no page from the add-on. You move with Discord's own keys (Tab, arrows, F6), and all of Discord's shortcuts reach it, such as Q, R or E on a message.
 
-The same choice is in NVDA's settings, Discord App Access category: "Use browse mode in Discord".
+The same choice is in NVDA's settings, Discord App Access category: "Use browse mode in the new Discord app". The older app is already a web page: it always keeps browse mode, and NVDA+space is enough to use Discord's own keys there.
 
 ## Keys
 
-These keys work only in Discord. They can be changed in NVDA's Input gestures, category Discord.
+These keys work only in Discord. Those that start with NVDA+alt can be changed: while in Discord, open the NVDA menu, Preferences, Input gestures, category Discord.
 
 - NVDA+F5: read the whole window again (new app).
 - NVDA+F7: list of headings, links, buttons and other elements (new app).
@@ -26,15 +26,16 @@ These keys work only in Discord. They can be changed in NVDA's Input gestures, c
 - Ctrl+6: open the 6th server, on keyboards where this key gives "-" (French AZERTY).
 - NVDA+alt+m: back to the last menu option (older app).
 - NVDA+alt+r: save an anonymous report about the current element.
-- NVDA+alt+n: switch between the add-on's way and Discord's own way (browse mode on or off).
+- NVDA+alt+n: switch between the add-on's way and Discord's own way, browse mode on or off (new app).
 
 ## Settings
 
-In NVDA's settings, the Discord App Access category has three options:
+In NVDA's settings, the Discord App Access category has three options and two buttons:
 
-- Use browse mode in Discord (on by default). When it is off, the add-on makes no page: you use Discord's own keyboard access (Tab, arrows, F6), and all of Discord's keys reach it, such as Q, R or E on a message. NVDA+alt+n does the same.
+- Use browse mode in the new Discord app (on by default). When it is off, the add-on makes no page: you use Discord's own keyboard access (Tab, arrows, F6), and all of Discord's keys reach it, such as Q, R or E on a message. NVDA+alt+n does the same. The older app does not change.
 - Check for updates on GitHub once a day (not shown when the add-on comes from the Add-on Store).
 - Also offer pre-release versions (off by default; not shown when the add-on comes from the Add-on Store). Pre-releases are test versions published on GitHub before the official one. They are less tested and may have more bugs than stable versions.
+- Check for a stable update, and Check for a pre-release: two buttons that look on GitHub at once (not shown when the add-on comes from the Add-on Store).
 
 ## New app
 
@@ -80,6 +81,8 @@ The most recent version comes first.
 
 - New app: the search fields (server search, Ctrl+K, emoji) are edit fields; the E key goes to them.
 - Older app: when you change channel, browse mode stays on in the message field; press Enter to write.
+- Older app: NVDA+alt+n and the browse mode setting no longer apply to it; it always keeps browse mode.
+- Both apps: two buttons in the settings, to check for a stable update or a pre-release.
 - This guide has release notes.
 
 #### Fixed

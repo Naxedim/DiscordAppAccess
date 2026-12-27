@@ -4,16 +4,16 @@ Rend les deux applications Discord pour ordinateur utilisables avec NVDA : la no
 
 ## Deux façons d'utiliser Discord
 
-Dans Discord, NVDA+alt+n passe de l'une à l'autre, à tout moment ; NVDA dit laquelle est active. Le choix est gardé quand NVDA redémarre.
+Dans la nouvelle application, NVDA+alt+n passe de l'une à l'autre, à tout moment ; NVDA dit laquelle est active. Le choix est gardé quand NVDA redémarre.
 
 - La façon de l'extension (par défaut) : le mode navigation, comme sur une page web, avec toutes les améliorations décrites plus bas.
 - La façon propre à Discord : l'extension ne fait aucune page. On se déplace avec les touches de Discord (Tab, flèches, F6), et tous les raccourcis de Discord lui arrivent, comme Q, R ou E sur un message.
 
-Le même choix se trouve dans les paramètres de NVDA, catégorie Discord App Access : « Utiliser le mode navigation dans Discord ».
+Le même choix se trouve dans les paramètres de NVDA, catégorie Discord App Access : « Utiliser le mode navigation dans la nouvelle application Discord ». L'ancienne application est déjà une page web : elle garde toujours le mode navigation, et NVDA+espace y suffit pour se servir des touches de Discord.
 
 ## Touches
 
-Ces touches ne marchent que dans Discord. Elles se changent dans les Gestes de commandes de NVDA, catégorie Discord.
+Ces touches ne marchent que dans Discord. Celles qui commencent par NVDA+alt se changent : depuis Discord, ouvrir le menu NVDA, Préférences, Gestes de commandes, catégorie Discord.
 
 - NVDA+F5 : relire toute la fenêtre (nouvelle application).
 - NVDA+F7 : liste des titres, liens, boutons et autres éléments (nouvelle application).
@@ -26,15 +26,16 @@ Ces touches ne marchent que dans Discord. Elles se changent dans les Gestes de c
 - Ctrl+6 : ouvrir le 6e serveur, sur les claviers où cette touche donne « - » (AZERTY).
 - NVDA+alt+m : revenir à la dernière option du menu (ancienne application).
 - NVDA+alt+r : enregistrer un rapport anonyme sur l'élément où l'on est.
-- NVDA+alt+n : passer de la façon de l'extension à celle de Discord, et inversement (mode navigation activé ou désactivé).
+- NVDA+alt+n : passer de la façon de l'extension à celle de Discord, et inversement, mode navigation activé ou désactivé (nouvelle application).
 
 ## Paramètres
 
-Dans les paramètres de NVDA, la catégorie Discord App Access a trois options :
+Dans les paramètres de NVDA, la catégorie Discord App Access a trois options et deux boutons :
 
-- Utiliser le mode navigation dans Discord (activé par défaut). Désactivé, l'extension ne fait aucune page : on se sert de l'accessibilité propre à Discord (Tab, flèches, F6), et toutes les touches de Discord lui arrivent, comme Q, R ou E sur un message. NVDA+alt+n fait la même chose.
+- Utiliser le mode navigation dans la nouvelle application Discord (activé par défaut). Désactivé, l'extension ne fait aucune page : on se sert de l'accessibilité propre à Discord (Tab, flèches, F6), et toutes les touches de Discord lui arrivent, comme Q, R ou E sur un message. NVDA+alt+n fait la même chose. L'ancienne application ne change pas.
 - Chercher une mise à jour sur GitHub une fois par jour (absente quand l'extension vient de l'Add-on Store).
 - Proposer aussi les préversions (désactivée par défaut ; absente quand l'extension vient de l'Add-on Store). Les préversions sont des versions d'essai publiées sur GitHub avant la version officielle. Elles sont moins testées et peuvent avoir plus de bugs que les versions stables.
+- Chercher une mise à jour stable, et Chercher une préversion : deux boutons qui cherchent tout de suite sur GitHub (absents quand l'extension vient de l'Add-on Store).
 
 ## Nouvelle application
 
@@ -80,6 +81,8 @@ La version la plus récente est en premier.
 
 - Nouvelle application : les champs de recherche (serveur, Ctrl+K, émojis) sont des zones d'édition ; la touche E y va.
 - Ancienne application : au changement de salon, le mode navigation reste actif dans le champ pour écrire ; Entrée pour écrire.
+- Ancienne application : NVDA+alt+n et le réglage du mode navigation ne la concernent plus ; elle garde toujours le mode navigation.
+- Les deux applications : deux boutons dans les paramètres, pour chercher une mise à jour stable ou une préversion.
 - Ce guide a des notes de version.
 
 #### Correctifs

@@ -4,16 +4,16 @@ Umožňuje používat obě desktopové aplikace Discordu s NVDA: novou aplikaci 
 
 ## Dva způsoby používání Discordu
 
-Stisknutím NVDA+alt+n v Discordu mezi nimi můžete kdykoli přepnout; NVDA řekne, který je zapnutý. Volba se po restartu NVDA zachová.
+V nové aplikaci mezi nimi můžete kdykoli přepnout stisknutím NVDA+alt+n; NVDA řekne, který je zapnutý. Volba se po restartu NVDA zachová.
 
 - Způsob doplňku (ve výchozím stavu zapnuto): režim prohlížení jako na webové stránce se všemi vylepšeními popsanými níže.
 - Vlastní způsob Discordu: doplněk nevytváří žádnou stránku. Pohybujete se vlastními klávesami Discordu (Tab, šipky, F6) a všechny klávesy Discordu k němu dorazí, například Q, R nebo E na zprávě.
 
-Stejná volba je v nastavení NVDA, kategorie Discord App Access: „Používat režim prohlížení v Discordu“.
+Stejná volba je v nastavení NVDA, kategorie Discord App Access: „Používat režim prohlížení v nové aplikaci Discord“. Starší aplikace už sama je webovou stránkou: režim prohlížení v ní zůstává vždy zapnutý a k použití vlastních kláves Discordu tam stačí NVDA+mezerník.
 
 ## Klávesy
 
-Tyto klávesy fungují pouze v Discordu. Lze je změnit v NVDA v dialogu Vstupní gesta, kategorie Discord.
+Tyto klávesy fungují pouze v Discordu. Ty, které začínají NVDA+alt, lze změnit: přímo v Discordu otevřete nabídku NVDA, Možnosti, Klávesové příkazy, kategorie Discord.
 
 - NVDA+F5: znovu přečte celé okno (nová aplikace).
 - NVDA+F7: seznam nadpisů, odkazů, tlačítek a dalších prvků (nová aplikace).
@@ -26,15 +26,16 @@ Tyto klávesy fungují pouze v Discordu. Lze je změnit v NVDA v dialogu Vstupn�
 - Ctrl+6: otevře 6. server na klávesnicích, kde tato klávesa dává „-“ (francouzská AZERTY).
 - NVDA+alt+m: zpět na poslední položku nabídky (starší aplikace).
 - NVDA+alt+r: uloží anonymní hlášení o aktuálním prvku.
-- NVDA+alt+n: přepíná mezi způsobem doplňku a vlastním způsobem Discordu (režim prohlížení zapnutý nebo vypnutý).
+- NVDA+alt+n: přepíná mezi způsobem doplňku a vlastním způsobem Discordu, režim prohlížení zapnutý nebo vypnutý (nová aplikace).
 
 ## Nastavení
 
-V nastavení NVDA má kategorie Discord App Access tři volby:
+V nastavení NVDA má kategorie Discord App Access tři volby a dvě tlačítka:
 
-- Používat režim prohlížení v Discordu (ve výchozím stavu zapnuto). Když je vypnuto, doplněk nevytváří žádnou stránku: používáte vlastní přístup Discordu z klávesnice (Tab, šipky, F6) a všechny klávesy Discordu k němu dorazí, například Q, R nebo E na zprávě. NVDA+alt+n dělá totéž.
+- Používat režim prohlížení v nové aplikaci Discord (ve výchozím stavu zapnuto). Když je vypnuto, doplněk nevytváří žádnou stránku: používáte vlastní přístup Discordu z klávesnice (Tab, šipky, F6) a všechny klávesy Discordu k němu dorazí, například Q, R nebo E na zprávě. NVDA+alt+n dělá totéž. Starší aplikace se nemění.
 - Jednou denně zkontrolovat aktualizace na GitHubu (nezobrazuje se, když doplněk pochází z Obchodu s doplňky).
 - Nabízet také předběžné verze (ve výchozím stavu vypnuto; nezobrazuje se, když doplněk pochází z Obchodu s doplňky). Předběžné verze jsou testovací verze zveřejněné na GitHubu před oficiální verzí. Jsou méně otestované a mohou mít více chyb než stabilní verze.
+- Vyhledat stabilní verzi a Vyhledat předběžnou verzi: dvě tlačítka, která hned prohledají GitHub (nezobrazují se, když doplněk pochází z Obchodu s doplňky).
 
 ## Nová aplikace
 
@@ -80,6 +81,8 @@ Nejnovější verze je uvedena jako první.
 
 - Nová aplikace: vyhledávací pole (hledání na serveru, Ctrl+K, emoji) jsou editační pole; klávesa E na ně přejde.
 - Starší aplikace: při změně kanálu zůstane v poli pro zprávu zapnutý režim prohlížení; psát začnete stisknutím Enter.
+- Starší aplikace: NVDA+alt+n a nastavení režimu prohlížení se jí už netýkají; režim prohlížení v ní zůstává vždy zapnutý.
+- Obě aplikace: dvě tlačítka v nastavení pro vyhledání stabilní aktualizace nebo předběžné verze.
 - Tento průvodce obsahuje poznámky k verzím.
 
 #### Opravy

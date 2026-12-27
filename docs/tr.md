@@ -4,20 +4,20 @@ Discord'un iki masaüstü uygulamasını da NVDA ile kullanılabilir hale getiri
 
 ## Discord'u kullanmanın iki yolu
 
-Discord'da NVDA+alt+n tuşuna basarak istediğiniz zaman ikisi arasında geçiş yapabilirsiniz; NVDA hangisinin açık olduğunu söyler. Seçim NVDA yeniden başlatıldıktan sonra da korunur.
+Yeni uygulamada NVDA+alt+n tuşuna basarak istediğiniz zaman ikisi arasında geçiş yapabilirsiniz; NVDA hangisinin açık olduğunu söyler. Seçim NVDA yeniden başlatıldıktan sonra da korunur.
 
-- Eklentinin yolu (varsayılan olarak açık): bir web sayfasındaki gibi göz atma kipi ve aşağıda anlatılan tüm iyileştirmeler.
+- Eklentinin yolu (varsayılan olarak açık): bir web sayfasındaki gibi tarama kipi ve aşağıda anlatılan tüm iyileştirmeler.
 - Discord'un kendi yolu: eklenti sayfa oluşturmaz. Discord'un kendi tuşlarıyla (Tab, oklar, F6) dolaşırsınız ve Discord'un tüm tuşları ona ulaşır, örneğin bir mesajda Q, R veya E.
 
-Aynı seçim NVDA ayarlarında, Discord App Access kategorisinde de vardır: “Discord'da göz atma kipini kullan”.
+Aynı seçim NVDA ayarlarında, Discord App Access kategorisinde de vardır: “Yeni Discord uygulamasında tarama kipini kullan”. Eski uygulama zaten bir web sayfasıdır: tarama kipi orada her zaman açık kalır ve Discord'un kendi tuşlarını kullanmak için NVDA+boşluk yeterlidir.
 
 ## Tuşlar
 
-Bu tuşlar yalnızca Discord'da çalışır. NVDA'nın Girdi hareketleri bölümünde, Discord kategorisinde değiştirilebilir.
+Bu tuşlar yalnızca Discord'da çalışır. NVDA+alt ile başlayanlar değiştirilebilir: Discord'dayken NVDA menüsünü açın, Tercihler, Girdi Hareketleri, Discord kategorisi.
 
 - NVDA+F5: tüm pencereyi yeniden oku (yeni uygulama).
 - NVDA+F7: başlıkların, bağlantıların, düğmelerin ve diğer öğelerin listesi (yeni uygulama).
-- Escape: içinde olduğunuz iletişim kutusunu kapatır; mesaj alanında göz atma kipine döner.
+- Escape: içinde olduğunuz iletişim kutusunu kapatır; mesaj alanında tarama kipine döner.
 - Ctrl+End: mesaj listesinde son mesaja gider.
 - Applications veya Shift+F10: üzerinde bulunduğunuz öğenin menüsü; yanlış yazılmış bir kelimede düzeltmeler.
 - NVDA+alt+f: mesaj alanındaki yazım hatalarını listele.
@@ -26,21 +26,22 @@ Bu tuşlar yalnızca Discord'da çalışır. NVDA'nın Girdi hareketleri bölüm
 - Ctrl+6: bu tuşun "-" verdiği klavyelerde (Fransız AZERTY) 6. sunucuyu aç.
 - NVDA+alt+m: son menü seçeneğine dön (eski uygulama).
 - NVDA+alt+r: geçerli öğe hakkında anonim bir rapor kaydet.
-- NVDA+alt+n: eklentinin yolu ile Discord'un kendi yolu arasında geçiş yap (göz atma kipi açık veya kapalı).
+- NVDA+alt+n: eklentinin yolu ile Discord'un kendi yolu arasında geçiş yap, tarama kipi açık veya kapalı (yeni uygulama).
 
 ## Ayarlar
 
-NVDA ayarlarında Discord App Access kategorisinin üç seçeneği vardır:
+NVDA ayarlarında Discord App Access kategorisinin üç seçeneği ve iki düğmesi vardır:
 
-- Discord'da göz atma kipini kullan (varsayılan olarak açık). Kapalıyken eklenti sayfa oluşturmaz: Discord'un kendi klavye erişimini (Tab, oklar, F6) kullanırsınız ve Discord'un tüm tuşları ona ulaşır, örneğin bir mesajda Q, R veya E. NVDA+alt+n aynı şeyi yapar.
+- Yeni Discord uygulamasında tarama kipini kullan (varsayılan olarak açık). Kapalıyken eklenti sayfa oluşturmaz: Discord'un kendi klavye erişimini (Tab, oklar, F6) kullanırsınız ve Discord'un tüm tuşları ona ulaşır, örneğin bir mesajda Q, R veya E. NVDA+alt+n aynı şeyi yapar. Eski uygulama değişmez.
 - Güncellemeleri günde bir kez GitHub'da denetle (eklenti Eklenti Mağazası'ndan geldiyse gösterilmez).
 - Ön sürümleri de öner (varsayılan olarak kapalı; eklenti Eklenti Mağazası'ndan geldiyse gösterilmez). Ön sürümler, resmî sürümden önce GitHub'da yayımlanan test sürümleridir. Daha az test edilmiştir ve kararlı sürümlerden daha fazla hata içerebilir.
+- Kararlı sürümü denetle ve Ön sürümü denetle: GitHub'da hemen arama yapan iki düğme (eklenti Eklenti Mağazası'ndan geldiyse gösterilmez).
 
 ## Yeni uygulama
 
-- Discord'un kendi klavye erişimi çalışır: F6 alanları arasında, Tab öğeler arasında gezinir. Eklenti, eski uygulamada olduğu gibi göz atma kipini bunun üzerine ekler.
+- Discord'un kendi klavye erişimi çalışır: F6 alanları arasında, Tab öğeler arasında gezinir. Eklenti, eski uygulamada olduğu gibi tarama kipini bunun üzerine ekler.
 - Discord'un pencerelerinde (sabitlenmiş mesajlar, gelen kutusu) NVDA imlecinin altındaki mesajın üzerine fare getirilir; böylece yalnızca fare üzerindeyken görünen düğmelere, örneğin “Git” düğmesine, ulaşılabilir. Discord ön planda olmalıdır.
-- Göz atma kipi bir web sayfasındaki gibi çalışır: oklar, hızlı gezinme tuşları (mesajlar için H, bölgeler için D, düğmeler için B, bağlantılar için K, düzenleme alanları için E, liste öğeleri için I), etkinleştirmek için Enter.
+- Tarama kipi bir web sayfasındaki gibi çalışır: oklar, hızlı gezinme tuşları (mesajlar için H, bölgeler için D, düğmeler için B, bağlantılar için K, düzenleme alanları için E, liste öğeleri için I), etkinleştirmek için Enter.
 - Sayfa Discord'u kendiliğinden izler: yeni mesajlar, kanal değişiklikleri.
 - Kanal değiştirdiğinizde odak mesaj alanına gider; yazamadığınız yerde imleç son mesaja gider.
 - Bir kanalın en üstüne ulaştığınızda eski mesajlar yüklenir; uzun listeler (arkadaşlar, üyeler) sonuna ulaştığınızda yüklenir.
@@ -54,7 +55,7 @@ NVDA ayarlarında Discord App Access kategorisinin üç seçeneği vardır:
 
 - Bağlam menüleri tamamen okunur; kullanıcı ses düzeyi kaydırıcısında sol ve sağ ses düzeyini değiştirir, yukarı ve aşağı menüde gezdirir.
 - Sunucu listesi kendiliğinden odak kipine geçer.
-- Kanal değiştirdiğinizde odak üye listesine değil, mesaj alanına gider ve göz atma kipi açık kalır: yazmak için Enter tuşuna basın.
+- Kanal değiştirdiğinizde odak üye listesine değil, mesaj alanına gider ve tarama kipi açık kalır: yazmak için Enter tuşuna basın.
 
 ## Güncellemeler
 
@@ -79,7 +80,9 @@ En yeni sürüm en üsttedir.
 #### Yenilikler
 
 - Yeni uygulama: arama alanları (sunucu araması, Ctrl+K, emoji) düzenleme alanıdır; E tuşu bunlara gider.
-- Eski uygulama: kanal değiştirdiğinizde mesaj alanında göz atma kipi açık kalır; yazmak için Enter tuşuna basın.
+- Eski uygulama: kanal değiştirdiğinizde mesaj alanında tarama kipi açık kalır; yazmak için Enter tuşuna basın.
+- Eski uygulama: NVDA+alt+n ve tarama kipi ayarı artık onu etkilemiyor; tarama kipi her zaman açık kalır.
+- Her iki uygulama: ayarlarda, kararlı bir güncellemeyi veya bir ön sürümü denetlemek için iki düğme.
 - Bu kılavuzda sürüm notları var.
 
 #### Düzeltmeler
@@ -112,7 +115,7 @@ En yeni sürüm en üsttedir.
 
 #### Yenilikler
 
-- Her iki uygulama: NVDA+alt+n, eklentinin göz atma kipi ile Discord'un kendi klavye erişimi arasında geçiş yapar.
+- Her iki uygulama: NVDA+alt+n, eklentinin tarama kipi ile Discord'un kendi klavye erişimi arasında geçiş yapar.
 - Her iki uygulama: NVDA ayarlarında Discord App Access kategorisi.
 - Her iki uygulama: Discord'un 30 dilinde bu kılavuz.
 - Her iki uygulama: raporlar anonimdir.
@@ -121,7 +124,7 @@ En yeni sürüm en üsttedir.
 - Yeni uygulama: virgül ve Shift+virgül, bir listenin veya iletinin sonuna ya da başına atlar.
 - Yeni uygulama: bu tuşun "-" verdiği klavyelerde Ctrl+6, 6. sunucuyu açar.
 - Yeni uygulama: Enter bir kanal kategorisini daraltır veya genişletir ve menüsü olan düğmeleri açar.
-- Yeni uygulama: Escape gelen kutusunu, ayarları ve diğer iletişim kutularını kapatır; mesaj alanında göz atma kipine döner.
+- Yeni uygulama: Escape gelen kutusunu, ayarları ve diğer iletişim kutularını kapatır; mesaj alanında tarama kipine döner.
 - Yeni uygulama: yalnızca fare üzerindeyken görünen düğmelere, örneğin “Git” düğmesine, ulaşılabilir.
 - Yeni uygulama: NVDA+alt+p bir ses kanalında ping değerini söyler.
 - Yeni uygulama: Discord donarsa NVDA onunla birlikte donmak yerine bunu söyler.
@@ -156,7 +159,7 @@ En yeni sürüm en üsttedir.
 
 #### Yenilikler
 
-- Yeni Discord uygulaması (Phoenix) desteği: Discord'u kendiliğinden izleyen bir sayfada, hızlı gezinme tuşları, başlıklar ve bölgelerle, bir web sayfasındaki gibi göz atma kipi.
+- Yeni Discord uygulaması (Phoenix) desteği: Discord'u kendiliğinden izleyen bir sayfada, hızlı gezinme tuşları, başlıklar ve bölgelerle, bir web sayfasındaki gibi tarama kipi.
 - Yeni uygulama: bir sunucu veya doğrudan mesaj üzerinde Enter onu açar.
 - Yeni uygulama: mikrofon ve ses birer anahtardır; Ctrl+Shift+M ve Ctrl+Shift+D neyin değiştiğini söyler.
 - Yeni uygulama: Applications tuşu, üzerinde bulunduğunuz öğenin menüsünü açar.

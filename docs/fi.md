@@ -4,16 +4,16 @@ Tekee molemmat Discordin työpöytäsovellukset käyttökelpoisiksi NVDA:lla: uu
 
 ## Kaksi tapaa käyttää Discordia
 
-NVDA+alt+n Discordissa vaihtaa tavasta toiseen milloin tahansa; NVDA kertoo, kumpi on käytössä. Valinta säilyy NVDA:n uudelleenkäynnistyksen jälkeen.
+Uudessa sovelluksessa NVDA+alt+n vaihtaa tavasta toiseen milloin tahansa; NVDA kertoo, kumpi on käytössä. Valinta säilyy NVDA:n uudelleenkäynnistyksen jälkeen.
 
 - Lisäosan tapa (oletuksena päällä): selaustila kuten verkkosivulla, kaikkine alla kuvattuine parannuksineen.
 - Discordin oma tapa: lisäosa ei luo sivua. Liikut Discordin omilla näppäimillä (Tab, nuolet, F6), ja kaikki Discordin näppäimet välittyvät sille, kuten Q, R tai E viestin kohdalla.
 
-Sama valinta on NVDA:n asetuksissa, Discord App Access -luokassa: ”Käytä selaustilaa Discordissa”.
+Sama valinta on NVDA:n asetuksissa, Discord App Access -luokassa: ”Käytä selaustilaa uudessa Discord-sovelluksessa”. Vanhempi sovellus on jo verkkosivu: siinä selaustila pysyy aina käytössä, ja NVDA+välilyönti riittää Discordin omien näppäinten käyttämiseen.
 
 ## Näppäimet
 
-Nämä näppäimet toimivat vain Discordissa. Niitä voi muuttaa NVDA:n Näppäinkomennot-valintaikkunassa, luokassa Discord.
+Nämä näppäimet toimivat vain Discordissa. NVDA+alt-alkuisia voi muuttaa: avaa Discordissa ollessasi NVDA-valikko, Mukautukset, Näppäinkomennot, luokka Discord.
 
 - NVDA+F5: lukee koko ikkunan uudelleen (uusi sovellus).
 - NVDA+F7: luettelo otsikoista, linkeistä, painikkeista ja muista kohteista (uusi sovellus).
@@ -26,15 +26,16 @@ Nämä näppäimet toimivat vain Discordissa. Niitä voi muuttaa NVDA:n Näppäi
 - Ctrl+6: avaa 6. palvelimen näppäimistöillä, joilla tämä näppäin antaa "-" (ranskalainen AZERTY).
 - NVDA+alt+m: takaisin viimeiseen valikon vaihtoehtoon (vanhempi sovellus).
 - NVDA+alt+r: tallentaa anonyymin raportin nykyisestä kohteesta.
-- NVDA+alt+n: vaihtaa lisäosan tavan ja Discordin oman tavan välillä (selaustila päällä tai pois).
+- NVDA+alt+n: vaihtaa lisäosan tavan ja Discordin oman tavan välillä, selaustila päällä tai pois (uusi sovellus).
 
 ## Asetukset
 
-NVDA:n asetuksissa Discord App Access -luokassa on kolme vaihtoehtoa:
+NVDA:n asetuksissa Discord App Access -luokassa on kolme vaihtoehtoa ja kaksi painiketta:
 
-- Käytä selaustilaa Discordissa (oletuksena päällä). Kun se on pois päältä, lisäosa ei luo sivua: käytät Discordin omaa näppäimistökäyttöä (Tab, nuolet, F6), ja kaikki Discordin näppäimet välittyvät sille, kuten Q, R tai E viestin kohdalla. NVDA+alt+n tekee saman.
+- Käytä selaustilaa uudessa Discord-sovelluksessa (oletuksena päällä). Kun se on pois päältä, lisäosa ei luo sivua: käytät Discordin omaa näppäimistökäyttöä (Tab, nuolet, F6), ja kaikki Discordin näppäimet välittyvät sille, kuten Q, R tai E viestin kohdalla. NVDA+alt+n tekee saman. Vanhempi sovellus ei muutu.
 - Tarkista päivitykset GitHubista kerran päivässä (ei näy, kun lisäosa on peräisin Lisäosakaupasta).
 - Tarjoa myös esiversioita (oletuksena pois päältä; ei näy, kun lisäosa on peräisin Lisäosakaupasta). Esiversiot ovat testiversioita, jotka julkaistaan GitHubissa ennen virallista versiota. Ne on testattu vähemmän ja niissä voi olla enemmän virheitä kuin vakaissa versioissa.
+- Etsi vakaa versio ja Etsi esiversio: kaksi painiketta, jotka etsivät GitHubista heti (eivät näy, kun lisäosa on peräisin Lisäosakaupasta).
 
 ## Uusi sovellus
 
@@ -80,6 +81,8 @@ Uusin versio on ensimmäisenä.
 
 - Uusi sovellus: hakukentät (palvelinhaku, Ctrl+K, emojit) ovat muokkauskenttiä; E-näppäin siirtyy niihin.
 - Vanhempi sovellus: kun vaihdat kanavaa, selaustila pysyy päällä viestikentässä; kirjoita painamalla Enter.
+- Vanhempi sovellus: NVDA+alt+n ja selaustilan asetus eivät enää koske sitä; siinä selaustila pysyy aina käytössä.
+- Molemmat sovellukset: asetuksissa kaksi painiketta, joilla voi etsiä vakaan päivityksen tai esiversion.
 - Tässä oppaassa on julkaisutiedot.
 
 #### Korjattu

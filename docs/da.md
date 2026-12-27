@@ -4,16 +4,16 @@ Gør begge Discords skrivebordsprogrammer brugbare med NVDA: det nye program (Ph
 
 ## To måder at bruge Discord på
 
-Tryk på NVDA+alt+n i Discord for at skifte mellem de to, når som helst; NVDA siger, hvilken der er slået til. Valget bevares, når NVDA genstarter.
+I det nye program kan du trykke på NVDA+alt+n for at skifte mellem de to, når som helst; NVDA siger, hvilken der er slået til. Valget bevares, når NVDA genstarter.
 
 - Tilføjelsens måde (slået til som standard): gennemsynstilstand som på en webside, med alle forbedringerne nedenfor.
 - Discords egen måde: tilføjelsen laver ingen side. Du bruger Discords egne taster (Tab, piletaster, F6), og alle Discords taster når frem til Discord, for eksempel Q, R eller E på en besked.
 
-Samme valg findes i NVDA's indstillinger, kategorien Discord App Access: „Brug gennemsynstilstand i Discord“.
+Samme valg findes i NVDA's indstillinger, kategorien Discord App Access: „Brug gennemsynstilstand i den nye Discord-app“. Det ældre program er allerede en webside: det beholder altid gennemsynstilstand, og der er NVDA+mellemrum nok til at bruge Discords egne taster.
 
 ## Taster
 
-Disse taster virker kun i Discord. De kan ændres i NVDA's Inputbevægelser, kategorien Discord.
+Disse taster virker kun i Discord. Dem, der begynder med NVDA+alt, kan ændres: mens du er i Discord, skal du åbne NVDA-menuen, Opsætning, Håndter kommandoer, kategorien Discord.
 
 - NVDA+F5: læs hele vinduet igen (nyt program).
 - NVDA+F7: liste over overskrifter, links, knapper og andre elementer (nyt program).
@@ -26,15 +26,16 @@ Disse taster virker kun i Discord. De kan ændres i NVDA's Inputbevægelser, kat
 - Ctrl+6: åbn den 6. server, på tastaturer hvor denne tast giver "-" (fransk AZERTY).
 - NVDA+alt+m: tilbage til den sidste menuindstilling (ældre program).
 - NVDA+alt+r: gem en anonym rapport om det aktuelle element.
-- NVDA+alt+n: skift mellem tilføjelsens måde og Discords egen måde (gennemsynstilstand slået til eller fra).
+- NVDA+alt+n: skift mellem tilføjelsens måde og Discords egen måde, gennemsynstilstand slået til eller fra (nyt program).
 
 ## Indstillinger
 
-I NVDA's indstillinger har kategorien Discord App Access tre valgmuligheder:
+I NVDA's indstillinger har kategorien Discord App Access tre valgmuligheder og to knapper:
 
-- Brug gennemsynstilstand i Discord (slået til som standard). Når den er slået fra, laver tilføjelsen ingen side: du bruger Discords egen tastaturadgang (Tab, piletaster, F6), og alle Discords taster når frem til Discord, for eksempel Q, R eller E på en besked. NVDA+alt+n gør det samme.
+- Brug gennemsynstilstand i den nye Discord-app (slået til som standard). Når den er slået fra, laver tilføjelsen ingen side: du bruger Discords egen tastaturadgang (Tab, piletaster, F6), og alle Discords taster når frem til Discord, for eksempel Q, R eller E på en besked. NVDA+alt+n gør det samme. Det ældre program ændres ikke.
 - Søg efter opdateringer på GitHub én gang om dagen (vises ikke, når tilføjelsen kommer fra Add-on Store).
 - Tilbyd også forhåndsversioner (slået fra som standard; vises ikke, når tilføjelsen kommer fra Add-on Store). Forhåndsversioner er testversioner, der udgives på GitHub før den officielle version. De er mindre testet og kan have flere fejl end stabile versioner.
+- Søg efter en stabil version og Søg efter en prøveversion: to knapper, der straks søger på GitHub (vises ikke, når tilføjelsen kommer fra Add-on Store).
 
 ## Nyt program
 
@@ -80,6 +81,8 @@ Den nyeste version står først.
 
 - Nyt program: søgefelterne (søgning på serveren, Ctrl+K, emoji) er redigeringsfelter; E-tasten går til dem.
 - Ældre program: når du skifter kanal, forbliver gennemsynstilstand slået til i beskedfeltet; tryk på Enter for at skrive.
+- Ældre program: NVDA+alt+n og indstillingen for gennemsynstilstand gælder ikke længere for det; det beholder altid gennemsynstilstand.
+- Begge programmer: to knapper i indstillingerne til at søge efter en stabil opdatering eller en prøveversion.
 - Denne vejledning har udgivelsesnoter.
 
 #### Rettet

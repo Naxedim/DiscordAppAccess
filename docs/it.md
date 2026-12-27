@@ -4,16 +4,16 @@ Rende utilizzabili con NVDA entrambe le app desktop di Discord: la nuova app (Ph
 
 ## Due modi di usare Discord
 
-Premi NVDA+alt+n in Discord per passare dall'uno all'altro, in qualsiasi momento; NVDA dice quale è attivo. La scelta resta dopo il riavvio di NVDA.
+Nella nuova app, premi NVDA+alt+n per passare dall'uno all'altro, in qualsiasi momento; NVDA dice quale è attivo. La scelta resta dopo il riavvio di NVDA.
 
 - Il modo del componente aggiuntivo (attivo per impostazione predefinita): modalità navigazione, come in una pagina web, con tutti i miglioramenti descritti sotto.
 - Il modo proprio di Discord: il componente aggiuntivo non crea alcuna pagina. Ci si muove con i tasti di Discord (Tab, frecce, F6), e tutti i tasti di Discord arrivano a Discord, come Q, R o E su un messaggio.
 
-La stessa scelta si trova nelle impostazioni di NVDA, categoria Discord App Access: «Usa la modalità navigazione in Discord».
+La stessa scelta si trova nelle impostazioni di NVDA, categoria Discord App Access: «Usa la modalità navigazione nella nuova app di Discord». La vecchia app è già una pagina web: mantiene sempre la modalità navigazione, e lì basta NVDA+spazio per usare i tasti di Discord.
 
 ## Tasti
 
-Questi tasti funzionano solo in Discord. Possono essere cambiati nei Gesti di input di NVDA, categoria Discord.
+Questi tasti funzionano solo in Discord. Quelli che iniziano con NVDA+alt si possono cambiare: mentre sei in Discord, apri il menu di NVDA, Preferenze, Gesti e tasti di immissione, categoria Discord.
 
 - NVDA+F5: rilegge l'intera finestra (nuova app).
 - NVDA+F7: elenco di titoli, collegamenti, pulsanti e altri elementi (nuova app).
@@ -26,15 +26,16 @@ Questi tasti funzionano solo in Discord. Possono essere cambiati nei Gesti di in
 - Ctrl+6: apre il 6° server, sulle tastiere in cui questo tasto dà "-" (AZERTY francese).
 - NVDA+alt+m: torna all'ultima voce del menu (vecchia app).
 - NVDA+alt+r: salva un rapporto anonimo sull'elemento corrente.
-- NVDA+alt+n: passa dal modo del componente aggiuntivo al modo proprio di Discord e viceversa (modalità navigazione attiva o disattivata).
+- NVDA+alt+n: passa dal modo del componente aggiuntivo al modo proprio di Discord e viceversa, modalità navigazione attiva o disattivata (nuova app).
 
 ## Impostazioni
 
-Nelle impostazioni di NVDA, la categoria Discord App Access ha tre opzioni:
+Nelle impostazioni di NVDA, la categoria Discord App Access ha tre opzioni e due pulsanti:
 
-- Usa la modalità navigazione in Discord (attiva per impostazione predefinita). Quando è disattivata, il componente aggiuntivo non crea alcuna pagina: si usa l'accesso da tastiera proprio di Discord (Tab, frecce, F6), e tutti i tasti di Discord arrivano a Discord, come Q, R o E su un messaggio. NVDA+alt+n fa lo stesso.
+- Usa la modalità navigazione nella nuova app di Discord (attiva per impostazione predefinita). Quando è disattivata, il componente aggiuntivo non crea alcuna pagina: si usa l'accesso da tastiera proprio di Discord (Tab, frecce, F6), e tutti i tasti di Discord arrivano a Discord, come Q, R o E su un messaggio. NVDA+alt+n fa lo stesso. La vecchia app non cambia.
 - Controlla gli aggiornamenti su GitHub una volta al giorno (non viene mostrata quando il componente aggiuntivo proviene dall'Add-on Store).
 - Proponi anche le versioni preliminari (disattivata per impostazione predefinita; non viene mostrata quando il componente aggiuntivo proviene dall'Add-on Store). Le versioni preliminari sono versioni di prova pubblicate su GitHub prima di quella ufficiale. Sono meno collaudate e possono avere più errori delle versioni stabili.
+- Cerca una versione stabile e Cerca una versione in anteprima: due pulsanti che cercano subito su GitHub (non vengono mostrati quando il componente aggiuntivo proviene dall'Add-on Store).
 
 ## Nuova app
 
@@ -80,6 +81,8 @@ La versione più recente è la prima.
 
 - Nuova app: i campi di ricerca (ricerca nel server, Ctrl+K, emoji) sono campi di testo; il tasto E li raggiunge.
 - Vecchia app: quando si cambia canale, la modalità navigazione resta attiva nel campo del messaggio; premi Invio per scrivere.
+- Vecchia app: NVDA+alt+n e l'impostazione della modalità navigazione non la riguardano più; mantiene sempre la modalità navigazione.
+- Entrambe le app: due pulsanti nelle impostazioni, per cercare un aggiornamento stabile o una versione preliminare.
 - Questa guida ha le note di versione.
 
 #### Correzioni

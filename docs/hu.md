@@ -4,20 +4,20 @@ A Discord mindkét asztali alkalmazását használhatóvá teszi NVDA-val: az ú
 
 ## A Discord használatának két módja
 
-A Discordban az NVDA+alt+n billentyűvel bármikor válthat a kettő között; az NVDA bemondja, melyik van bekapcsolva. A választás az NVDA újraindítása után is megmarad.
+Az új alkalmazásban az NVDA+alt+n billentyűvel bármikor válthat a kettő között; az NVDA bemondja, melyik van bekapcsolva. A választás az NVDA újraindítása után is megmarad.
 
-- A kiegészítő módja (alapértelmezés szerint be van kapcsolva): böngészési mód, mint egy weboldalon, az alább leírt összes fejlesztéssel.
+- A kiegészítő módja (alapértelmezés szerint be van kapcsolva): böngészőmód, mint egy weboldalon, az alább leírt összes fejlesztéssel.
 - A Discord saját módja: a kiegészítő nem hoz létre oldalt. A Discord saját billentyűivel mozog (Tab, nyílbillentyűk, F6), és a Discord összes billentyűje eljut hozzá, például a Q, R vagy E egy üzenetnél.
 
-Ugyanez a választás az NVDA beállításaiban, a Discord App Access kategóriában is megvan: „Böngésző mód használata a Discordban”.
+Ugyanez a választás az NVDA beállításaiban, a Discord App Access kategóriában is megvan: „Böngészőmód használata az új Discord alkalmazásban”. A régebbi alkalmazás eleve weboldal: mindig megtartja a böngészőmódot, és ott az NVDA+szóköz elég ahhoz, hogy a Discord saját billentyűit használja.
 
 ## Billentyűk
 
-Ezek a billentyűk csak a Discordban működnek. Az NVDA Input gestures párbeszédablakában, a Discord kategóriában módosíthatók.
+Ezek a billentyűk csak a Discordban működnek. Az NVDA+alt kezdetűek módosíthatók: a Discordban nyissa meg az NVDA menüt, majd Beállítások, Beviteli parancsok, Discord kategória.
 
 - NVDA+F5: az egész ablak újraolvasása (új alkalmazás).
 - NVDA+F7: a címsorok, hivatkozások, gombok és más elemek listája (új alkalmazás).
-- Escape: bezárja a párbeszédablakot, amelyben vagy; az üzenetmezőben vissza a böngészési módba.
+- Escape: bezárja a párbeszédablakot, amelyben vagy; az üzenetmezőben vissza a böngészőmódba.
 - Ctrl+End: az üzenetlistában ugrás az utolsó üzenetre.
 - Applications vagy Shift+F10: az éppen kijelölt elem menüje; hibásan írt szónál a javítások.
 - NVDA+alt+f: az üzenetmező helyesírási hibáinak listája.
@@ -26,21 +26,22 @@ Ezek a billentyűk csak a Discordban működnek. Az NVDA Input gestures párbesz
 - Ctrl+6: megnyitja a 6. szervert azokon a billentyűzeteken, ahol ez a billentyű "-" jelet ad (francia AZERTY).
 - NVDA+alt+m: vissza az utolsó menüponthoz (régebbi alkalmazás).
 - NVDA+alt+r: névtelen jelentés mentése az aktuális elemről.
-- NVDA+alt+n: váltás a kiegészítő módja és a Discord saját módja között (böngészési mód be- vagy kikapcsolva).
+- NVDA+alt+n: váltás a kiegészítő módja és a Discord saját módja között, böngészőmód be- vagy kikapcsolva (új alkalmazás).
 
 ## Beállítások
 
-Az NVDA beállításaiban a Discord App Access kategóriának három beállítása van:
+Az NVDA beállításaiban a Discord App Access kategóriának három beállítása és két gombja van:
 
-- Böngésző mód használata a Discordban (alapértelmezés szerint be van kapcsolva). Kikapcsolt állapotban a kiegészítő nem hoz létre oldalt: a Discord saját billentyűzetes elérését használja (Tab, nyílbillentyűk, F6), és a Discord összes billentyűje eljut hozzá, például a Q, R vagy E egy üzenetnél. Az NVDA+alt+n ugyanezt teszi.
+- Böngészőmód használata az új Discord alkalmazásban (alapértelmezés szerint be van kapcsolva). Kikapcsolt állapotban a kiegészítő nem hoz létre oldalt: a Discord saját billentyűzetes elérését használja (Tab, nyílbillentyűk, F6), és a Discord összes billentyűje eljut hozzá, például a Q, R vagy E egy üzenetnél. Az NVDA+alt+n ugyanezt teszi. A régebbi alkalmazás nem változik.
 - Frissítések keresése a GitHubon naponta egyszer (nem jelenik meg, ha a kiegészítő a Kiegészítőboltból származik).
 - Előzetes verziók felajánlása is (alapértelmezés szerint ki van kapcsolva; nem jelenik meg, ha a kiegészítő a Kiegészítőboltból származik). Az előzetes verziók tesztverziók, amelyeket a GitHubon tesznek közzé a hivatalos verzió előtt. Kevésbé teszteltek, és több hibát tartalmazhatnak, mint a stabil verziók.
+- Stabil verzió keresése és Előzetes verzió keresése: két gomb, amely azonnal keres a GitHubon (nem jelenik meg, ha a kiegészítő a Kiegészítőboltból származik).
 
 ## Új alkalmazás
 
-- A Discord saját billentyűzetes elérése működik: az F6 a területei között, a Tab az elemek között mozog. A bővítmény ezek fölé hozzáadja a böngészési módot, mint a régebbi alkalmazásnál.
+- A Discord saját billentyűzetes elérése működik: az F6 a területei között, a Tab az elemek között mozog. A bővítmény ezek fölé hozzáadja a böngészőmódot, mint a régebbi alkalmazásnál.
 - A Discord ablakaiban (kitűzött üzenetek, beérkezett üzenetek) az NVDA-kurzor alatti üzenet fölé kerül az egér, így elérhetők azok a gombok, amelyek csak az egér alatt jelennek meg, például az „Ugrás”. A Discordnak előtérben kell lennie.
-- A böngészési mód úgy működik, mint egy weboldalon: nyílbillentyűk, gyorsnavigációs billentyűk (H az üzenetekhez, D a régiókhoz, B a gombokhoz, K a hivatkozásokhoz, E a szerkesztőmezőkhöz, I a listaelemekhez), Enter az aktiváláshoz.
+- A böngészőmód úgy működik, mint egy weboldalon: nyílbillentyűk, gyorsnavigációs billentyűk (H az üzenetekhez, D a régiókhoz, B a gombokhoz, K a hivatkozásokhoz, E a szerkesztőmezőkhöz, I a listaelemekhez), Enter az aktiváláshoz.
 - Az oldal magától követi a Discordot: új üzenetek, csatornaváltások.
 - Csatornaváltáskor a fókusz az üzenetmezőbe kerül; ahol nem lehet írni, ott a kurzor az utolsó üzenetre kerül.
 - A régebbi üzenetek betöltődnek, amikor a csatorna tetejére érsz; a hosszú listák (barátok, tagok) a végükre érve töltődnek be.
@@ -54,7 +55,7 @@ Az NVDA beállításaiban a Discord App Access kategóriának három beállítá
 
 - A helyi menük teljes egészében felolvasásra kerülnek; a felhasználói hangerő csúszkán a balra és jobbra nyíl a hangerőt módosítja, a fel és le nyíl a menüben lépked.
 - A szerverlista magától fókusz módba vált.
-- Csatornaváltáskor a fókusz az üzenetmezőbe kerül, nem a taglistára, és a böngészési mód bekapcsolva marad: az íráshoz nyomja meg az Entert.
+- Csatornaváltáskor a fókusz az üzenetmezőbe kerül, nem a taglistára, és a böngészőmód bekapcsolva marad: az íráshoz nyomja meg az Entert.
 
 ## Frissítések
 
@@ -79,7 +80,9 @@ A legújabb verzió van elöl.
 #### Újdonságok
 
 - Új alkalmazás: a keresőmezők (szerverkeresés, Ctrl+K, emoji) szerkesztőmezők; az E billentyű rájuk ugrik.
-- Régebbi alkalmazás: csatornaváltáskor a böngészési mód bekapcsolva marad az üzenetmezőben; az íráshoz nyomja meg az Entert.
+- Régebbi alkalmazás: csatornaváltáskor a böngészőmód bekapcsolva marad az üzenetmezőben; az íráshoz nyomja meg az Entert.
+- Régebbi alkalmazás: az NVDA+alt+n és a böngészőmód beállítása már nem vonatkozik rá; mindig megtartja a böngészőmódot.
+- Mindkét alkalmazás: két gomb a beállításokban stabil frissítés vagy előzetes verzió kereséséhez.
 - Ez az útmutató tartalmazza a kiadási megjegyzéseket.
 
 #### Javítások
@@ -112,7 +115,7 @@ A legújabb verzió van elöl.
 
 #### Újdonságok
 
-- Mindkét alkalmazás: az NVDA+alt+n vált a kiegészítő böngészési módja és a Discord saját billentyűzetes elérése között.
+- Mindkét alkalmazás: az NVDA+alt+n vált a kiegészítő böngészőmódja és a Discord saját billentyűzetes elérése között.
 - Mindkét alkalmazás: Discord App Access kategória az NVDA beállításaiban.
 - Mindkét alkalmazás: ez az útmutató a Discord 30 nyelvén.
 - Mindkét alkalmazás: a jelentések névtelenek.
@@ -121,7 +124,7 @@ A legújabb verzió van elöl.
 - Új alkalmazás: a vessző és a Shift+vessző a lista vagy az üzenet végére, illetve elejére ugrik.
 - Új alkalmazás: a Ctrl+6 megnyitja a 6. szervert azokon a billentyűzeteken, ahol ez a billentyű "-" jelet ad.
 - Új alkalmazás: az Enter összecsukja vagy kinyitja a csatornakategóriát, és megnyitja a menüvel rendelkező gombokat.
-- Új alkalmazás: az Escape bezárja a beérkezett üzeneteket, a beállításokat és a többi párbeszédablakot; az üzenetmezőben visszatér böngészési módba.
+- Új alkalmazás: az Escape bezárja a beérkezett üzeneteket, a beállításokat és a többi párbeszédablakot; az üzenetmezőben visszatér böngészőmódba.
 - Új alkalmazás: elérhetők azok a gombok, amelyek csak az egér alatt jelennek meg, például az „Ugrás”.
 - Új alkalmazás: az NVDA+alt+p bemondja a pinget hangcsatornában.
 - Új alkalmazás: ha a Discord lefagy, az NVDA ezt közli, ahelyett hogy vele együtt lefagyna.
@@ -156,7 +159,7 @@ A legújabb verzió van elöl.
 
 #### Újdonságok
 
-- Az új Discord alkalmazás (Phoenix) támogatása: böngészési mód, mint egy weboldalon, gyorsnavigációs billentyűkkel, címsorokkal és régiókkal, a Discordot magától követő oldalon.
+- Az új Discord alkalmazás (Phoenix) támogatása: böngészőmód, mint egy weboldalon, gyorsnavigációs billentyűkkel, címsorokkal és régiókkal, a Discordot magától követő oldalon.
 - Új alkalmazás: az Enter egy szerveren vagy közvetlen üzeneten megnyitja azt.
 - Új alkalmazás: a mikrofon és a hang kapcsoló; a Ctrl+Shift+M és a Ctrl+Shift+D bemondja, mi változott.
 - Új alkalmazás: az Applications billentyű megnyitja annak az elemnek a menüjét, amelyen éppen áll.

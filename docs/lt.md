@@ -4,20 +4,20 @@ Leidžia naudotis abiem Discord darbalaukio programomis su NVDA: nauja programa 
 
 ## Du būdai naudoti Discord
 
-Discord programoje paspaudus NVDA+alt+n bet kada galima perjungti tarp jų; NVDA pasako, kuris įjungtas. Pasirinkimas išlieka paleidus NVDA iš naujo.
+Naujoje programoje paspaudus NVDA+alt+n bet kada galima perjungti tarp jų; NVDA pasako, kuris įjungtas. Pasirinkimas išlieka paleidus NVDA iš naujo.
 
-- Priedo būdas (pagal numatytuosius nustatymus įjungta): naršymo režimas, kaip tinklalapyje, su visais toliau aprašytais patobulinimais.
+- Priedo būdas (pagal numatytuosius nustatymus įjungta): naršymo veiksena, kaip tinklalapyje, su visais toliau aprašytais patobulinimais.
 - Paties Discord būdas: priedas nekuria puslapio. Judate paties Discord klavišais (Tab, rodyklės, F6), o visi Discord klavišai pasiekia Discord, pavyzdžiui, Q, R ar E ant žinutės.
 
-Tas pats pasirinkimas yra NVDA nustatymuose, kategorijoje Discord App Access: „Naudoti naršymo režimą Discord programoje“.
+Tas pats pasirinkimas yra NVDA nustatymuose, kategorijoje Discord App Access: „Naudoti naršymo veikseną naujoje Discord programoje“. Senesnė programa jau yra tinklalapis: joje naršymo veiksena visada lieka, o paties Discord klavišams naudoti joje pakanka NVDA+tarpas.
 
 ## Klavišai
 
-Šie klavišai veikia tik Discord programoje. Juos galima pakeisti NVDA įvesties gestų lange, kategorijoje Discord.
+Šie klavišai veikia tik Discord programoje. Galima pakeisti tuos, kurie prasideda NVDA+alt: būdami Discord, atverkite NVDA meniu, Parametrai, Įvesties gestai, kategorija Discord.
 
 - NVDA+F5: dar kartą perskaityti visą langą (nauja programa).
 - NVDA+F7: antraščių, nuorodų, mygtukų ir kitų elementų sąrašas (nauja programa).
-- Escape: uždaryti dialogo langą, kuriame esate; žinutės lauke grįžti į naršymo režimą.
+- Escape: uždaryti dialogo langą, kuriame esate; žinutės lauke grįžti į naršymo veikseną.
 - Ctrl+End: žinučių sąraše eiti į paskutinę žinutę.
 - Applications arba Shift+F10: elemento, kuriame esate, meniu; ties klaidingai parašytu žodžiu – pataisymai.
 - NVDA+alt+f: išvardyti rašybos klaidas žinutės lauke.
@@ -26,21 +26,22 @@ Tas pats pasirinkimas yra NVDA nustatymuose, kategorijoje Discord App Access: �
 - Ctrl+6: atidaryti 6-ą serverį klaviatūrose, kuriose šis klavišas rašo „-“ (prancūziška AZERTY).
 - NVDA+alt+m: grįžti prie paskutinio meniu punkto (senesnė programa).
 - NVDA+alt+r: išsaugoti anoniminę ataskaitą apie esamą elementą.
-- NVDA+alt+n: perjungti tarp priedo būdo ir paties Discord būdo (naršymo režimas įjungtas arba išjungtas).
+- NVDA+alt+n: perjungti tarp priedo būdo ir paties Discord būdo, naršymo veiksena įjungta arba išjungta (nauja programa).
 
 ## Nustatymai
 
-NVDA nustatymuose kategorija Discord App Access turi tris parinktis:
+NVDA nustatymuose kategorija Discord App Access turi tris parinktis ir du mygtukus:
 
-- Naudoti naršymo režimą Discord programoje (pagal numatytuosius nustatymus įjungta). Kai išjungta, priedas nekuria puslapio: naudojatės paties Discord klaviatūros prieiga (Tab, rodyklės, F6), o visi Discord klavišai pasiekia Discord, pavyzdžiui, Q, R ar E ant žinutės. NVDA+alt+n daro tą patį.
+- Naudoti naršymo veikseną naujoje Discord programoje (pagal numatytuosius nustatymus įjungta). Kai išjungta, priedas nekuria puslapio: naudojatės paties Discord klaviatūros prieiga (Tab, rodyklės, F6), o visi Discord klavišai pasiekia Discord, pavyzdžiui, Q, R ar E ant žinutės. NVDA+alt+n daro tą patį. Senesnėje programoje niekas nesikeičia.
 - Kartą per dieną tikrinti naujinimus GitHub (nerodoma, kai priedas gautas iš priedų parduotuvės Add-on Store).
 - Siūlyti ir išankstines versijas (pagal numatytuosius nustatymus išjungta; nerodoma, kai priedas gautas iš priedų parduotuvės Add-on Store). Išankstinės versijos yra bandomosios versijos, skelbiamos GitHub prieš oficialiąją. Jos mažiau išbandytos ir gali turėti daugiau klaidų nei stabilios versijos.
+- Ieškoti stabilios versijos ir Ieškoti išankstinės versijos: du mygtukai, kurie iškart ieško GitHub (nerodomi, kai priedas gautas iš priedų parduotuvės Add-on Store).
 
 ## Nauja programa
 
-- Veikia paties Discord klaviatūros prieiga: F6 perkelia tarp jo sričių, Tab tarp elementų. Priedas papildomai prideda naršymo režimą, kaip senesnėje programoje.
+- Veikia paties Discord klaviatūros prieiga: F6 perkelia tarp jo sričių, Tab tarp elementų. Priedas papildomai prideda naršymo veikseną, kaip senesnėje programoje.
 - Discord languose (prisegtos žinutės, gautieji) pelė užvedama ant žinutės po NVDA žymekliu, todėl galima pasiekti mygtukus, kurie rodomi tik po pele, pavyzdžiui, „Pereiti“. Discord turi būti priekiniame plane.
-- Naršymo režimas veikia kaip tinklalapyje: rodyklės, greitosios naršymo klavišai (H žinutėms, D sritims, B mygtukams, K nuorodoms, E redagavimo laukams, I sąrašo elementams), Enter aktyvuoja.
+- Naršymo veiksena veikia kaip tinklalapyje: rodyklės, greitosios naršymo klavišai (H žinutėms, D sritims, B mygtukams, K nuorodoms, E redagavimo laukams, I sąrašo elementams), Enter aktyvuoja.
 - Puslapis pats seka Discord: naujos žinutės, kanalų pasikeitimai.
 - Pakeitus kanalą, fokusas pereina į žinutės lauką; kur rašyti negalima, žymeklis pereina prie paskutinės žinutės.
 - Senesnės žinutės įkeliamos, kai pasiekiate kanalo viršų; ilgi sąrašai (draugai, nariai) įkeliami, kai pasiekiate jų pabaigą.
@@ -54,7 +55,7 @@ NVDA nustatymuose kategorija Discord App Access turi tris parinktis:
 
 - Kontekstiniai meniu perskaitomi visiškai; ant naudotojo garsumo slankiklio kairė ir dešinė keičia garsumą, aukštyn ir žemyn judama per meniu.
 - Serverių sąrašas pats persijungia į fokuso režimą.
-- Pakeitus kanalą, fokusas pereina į žinutės lauką, o ne į narių sąrašą, ir lieka įjungtas naršymo režimas: norėdami rašyti, paspauskite Enter.
+- Pakeitus kanalą, fokusas pereina į žinutės lauką, o ne į narių sąrašą, ir lieka įjungta naršymo veiksena: norėdami rašyti, paspauskite Enter.
 
 ## Naujinimai
 
@@ -79,7 +80,9 @@ Naujausia versija pateikiama pirma.
 #### Naujovės
 
 - Nauja programa: paieškos laukai (serverio paieška, Ctrl+K, jaustukai) yra redagavimo laukai; į juos pereinama klavišu E.
-- Senesnė programa: pakeitus kanalą, žinutės lauke lieka įjungtas naršymo režimas; norėdami rašyti, paspauskite Enter.
+- Senesnė programa: pakeitus kanalą, žinutės lauke lieka įjungta naršymo veiksena; norėdami rašyti, paspauskite Enter.
+- Senesnė programa: NVDA+alt+n ir naršymo veiksenos nustatymas jai nebetaikomi; joje naršymo veiksena visada lieka.
+- Abi programos: du mygtukai nustatymuose stabiliai arba išankstinei versijai ieškoti.
 - Šiame vadove yra versijų pastabos.
 
 #### Pataisymai
@@ -112,7 +115,7 @@ Naujausia versija pateikiama pirma.
 
 #### Naujovės
 
-- Abi programos: NVDA+alt+n perjungia tarp priedo naršymo režimo ir paties Discord klaviatūros prieigos.
+- Abi programos: NVDA+alt+n perjungia tarp priedo naršymo veiksenos ir paties Discord klaviatūros prieigos.
 - Abi programos: kategorija Discord App Access NVDA nustatymuose.
 - Abi programos: šis vadovas 30 Discord kalbų.
 - Abi programos: ataskaitos yra anoniminės.
@@ -121,7 +124,7 @@ Naujausia versija pateikiama pirma.
 - Nauja programa: kablelis ir Shift+kablelis peršoka į sąrašo ar žinutės pabaigą arba pradžią.
 - Nauja programa: Ctrl+6 atidaro 6-ą serverį klaviatūrose, kuriose šis klavišas rašo „-“.
 - Nauja programa: Enter sutraukia arba išskleidžia kanalų kategoriją ir atveria mygtukus, turinčius meniu.
-- Nauja programa: Escape uždaro gautuosius, nustatymus ir kitus dialogo langus; žinutės lauke grįžta į naršymo režimą.
+- Nauja programa: Escape uždaro gautuosius, nustatymus ir kitus dialogo langus; žinutės lauke grįžta į naršymo veikseną.
 - Nauja programa: galima pasiekti mygtukus, kurie rodomi tik po pele, pavyzdžiui, „Pereiti“.
 - Nauja programa: NVDA+alt+p pasako ryšio vėlinimą (ping) balso kanale.
 - Nauja programa: jei Discord užstringa, NVDA tai pasako, užuot strigęs kartu.
@@ -156,7 +159,7 @@ Naujausia versija pateikiama pirma.
 
 #### Naujovės
 
-- Naujos Discord programos (Phoenix) palaikymas: naršymo režimas, kaip tinklalapyje, su greitosios naršymo klavišais, antraštėmis ir sritimis, puslapyje, kuris pats seka Discord.
+- Naujos Discord programos (Phoenix) palaikymas: naršymo veiksena, kaip tinklalapyje, su greitosios naršymo klavišais, antraštėmis ir sritimis, puslapyje, kuris pats seka Discord.
 - Nauja programa: Enter ant serverio ar tiesioginės žinutės ją atidaro.
 - Nauja programa: mikrofonas ir garsas yra jungikliai; Ctrl+Shift+M ir Ctrl+Shift+D pasako, kas pasikeitė.
 - Nauja programa: klavišas Applications atveria elemento, kuriame esate, meniu.

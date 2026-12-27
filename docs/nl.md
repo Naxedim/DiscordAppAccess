@@ -4,16 +4,16 @@ Maakt beide Discord-bureaubladapps bruikbaar met NVDA: de nieuwe app (Phoenix) e
 
 ## Twee manieren om Discord te gebruiken
 
-Druk in Discord op NVDA+alt+n om op elk moment tussen de twee te wisselen; NVDA zegt welke aan staat. De keuze blijft bewaard na een herstart van NVDA.
+Druk in de nieuwe app op NVDA+alt+n om op elk moment tussen de twee te wisselen; NVDA zegt welke aan staat. De keuze blijft bewaard na een herstart van NVDA.
 
 - De manier van de add-on (standaard ingeschakeld): bladermodus, zoals op een webpagina, met alle verbeteringen hieronder.
 - De eigen manier van Discord: de add-on maakt geen pagina. U beweegt met de eigen toetsen van Discord (Tab, pijltoetsen, F6) en alle toetsen van Discord komen bij Discord aan, zoals Q, R of E op een bericht.
 
-Dezelfde keuze staat in de NVDA-instellingen, categorie Discord App Access: “Bladermodus gebruiken in Discord”.
+Dezelfde keuze staat in de NVDA-instellingen, categorie Discord App Access: “Bladermodus gebruiken in de nieuwe Discord-app”. De oudere app is al een webpagina: die houdt altijd de bladermodus, en NVDA+spatiebalk is daar genoeg om de eigen toetsen van Discord te gebruiken.
 
 ## Toetsen
 
-Deze toetsen werken alleen in Discord. Ze kunnen worden gewijzigd in de Invoerhandelingen van NVDA, categorie Discord.
+Deze toetsen werken alleen in Discord. De toetsen die met NVDA+alt beginnen, kunnen worden gewijzigd: open terwijl u in Discord bent het NVDA-menu, Opties, Invoerhandelingen, categorie Discord.
 
 - NVDA+F5: het hele venster opnieuw lezen (nieuwe app).
 - NVDA+F7: lijst met koppen, koppelingen, knoppen en andere elementen (nieuwe app).
@@ -26,15 +26,16 @@ Deze toetsen werken alleen in Discord. Ze kunnen worden gewijzigd in de Invoerha
 - Ctrl+6: open de 6e server, op toetsenborden waarop deze toets "-" geeft (Frans AZERTY).
 - NVDA+alt+m: terug naar de laatste menuoptie (oudere app).
 - NVDA+alt+r: sla een anoniem rapport over het huidige element op.
-- NVDA+alt+n: wisselen tussen de manier van de add-on en de eigen manier van Discord (bladermodus aan of uit).
+- NVDA+alt+n: wisselen tussen de manier van de add-on en de eigen manier van Discord, bladermodus aan of uit (nieuwe app).
 
 ## Instellingen
 
-In de NVDA-instellingen heeft de categorie Discord App Access drie opties:
+In de NVDA-instellingen heeft de categorie Discord App Access drie opties en twee knoppen:
 
-- Bladermodus gebruiken in Discord (standaard ingeschakeld). Als deze is uitgeschakeld, maakt de add-on geen pagina: u gebruikt de eigen toetsenbordtoegang van Discord (Tab, pijltoetsen, F6) en alle toetsen van Discord komen bij Discord aan, zoals Q, R of E op een bericht. NVDA+alt+n doet hetzelfde.
+- Bladermodus gebruiken in de nieuwe Discord-app (standaard ingeschakeld). Als deze is uitgeschakeld, maakt de add-on geen pagina: u gebruikt de eigen toetsenbordtoegang van Discord (Tab, pijltoetsen, F6) en alle toetsen van Discord komen bij Discord aan, zoals Q, R of E op een bericht. NVDA+alt+n doet hetzelfde. De oudere app verandert niet.
 - Eén keer per dag op GitHub controleren op updates (niet zichtbaar als de add-on uit de Add-on Store komt).
 - Ook pre-releaseversies aanbieden (standaard uitgeschakeld; niet zichtbaar als de add-on uit de Add-on Store komt). Pre-releaseversies zijn testversies die vóór de officiële versie op GitHub worden gepubliceerd. Ze zijn minder getest en kunnen meer bugs bevatten dan stabiele versies.
+- Stabiele versie zoeken en Pre-release zoeken: twee knoppen die meteen op GitHub zoeken (niet zichtbaar als de add-on uit de Add-on Store komt).
 
 ## Nieuwe app
 
@@ -42,7 +43,7 @@ In de NVDA-instellingen heeft de categorie Discord App Access drie opties:
 - In de vensters van Discord (vastgemaakte berichten, inbox) wordt de muis boven het bericht onder de NVDA-cursor gehouden, zodat knoppen die alleen onder de muis verschijnen, zoals „Springen”, bereikbaar zijn. Discord moet op de voorgrond staan.
 - De bladermodus werkt zoals op een webpagina: pijltoetsen, snelnavigatietoetsen (H voor berichten, D voor regio's, B voor knoppen, K voor koppelingen, E voor invoervelden, I voor lijstitems), Enter om te activeren.
 - De pagina volgt Discord vanzelf: nieuwe berichten, kanaalwijzigingen.
-- Als je van kanaal wisselt, gaat de focus naar het berichtveld; waar je niet kunt schrijven, gaat de cursor naar het laatste bericht.
+- Als u van kanaal wisselt, gaat de focus naar het berichtveld; waar u niet kunt schrijven, gaat de cursor naar het laatste bericht.
 - Oudere berichten worden geladen wanneer u de bovenkant van een kanaal bereikt; lange lijsten (vrienden, leden) worden geladen wanneer u het einde bereikt.
 - Enter op een server of een privébericht opent het; op een kanaalcategorie klapt het in of uit.
 - Verkeerd gespelde woorden laten het foutgeluid van NVDA horen terwijl u typt.
@@ -54,7 +55,7 @@ In de NVDA-instellingen heeft de categorie Discord App Access drie opties:
 
 - Contextmenu's worden volledig voorgelezen; op de volumeschuifregelaar van de gebruiker wijzigen links en rechts het volume, omhoog en omlaag gaan door het menu.
 - De serverlijst schakelt vanzelf over naar de focusmodus.
-- Als je van kanaal wisselt, gaat de focus naar het berichtveld, niet naar de ledenlijst, en blijft de bladermodus aan: druk op Enter om te schrijven.
+- Als u van kanaal wisselt, gaat de focus naar het berichtveld, niet naar de ledenlijst, en blijft de bladermodus aan: druk op Enter om te schrijven.
 
 ## Updates
 
@@ -80,6 +81,8 @@ De nieuwste versie staat bovenaan.
 
 - Nieuwe app: de zoekvelden (zoeken in de server, Ctrl+K, emoji) zijn invoervelden; met de toets E gaat u ernaartoe.
 - Oudere app: als u van kanaal wisselt, blijft de bladermodus aan in het berichtveld; druk op Enter om te schrijven.
+- Oudere app: NVDA+alt+n en de instelling voor de bladermodus gelden er niet meer voor; die houdt altijd de bladermodus.
+- Beide apps: twee knoppen in de instellingen om naar een stabiele versie of een pre-release te zoeken.
 - Deze handleiding heeft release-opmerkingen.
 
 #### Opgelost
