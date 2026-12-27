@@ -340,13 +340,16 @@ class Surveillance:
 		faites, change = 0, False
 		self._zonesEnCours = True
 		try:
-			for zone in sorted(zones.zones, key=lambda zone: (not zone.marques, zone.lueA)):
-				if not zone.marques:
-					if seulementMarquees or avantTouche or debut - zone.lueA < AGE_ZONE:
-						continue
-					if time.monotonic() - debut > BUDGET_DES_ZONES:
-						break
+			# La zone du curseur d'abord. Trop vieille, elle est relue en entier même si le message du curseur est déjà
+			# marqué : il l'est à chaque passage, et les autres messages n'étaient relus qu'au bout de 25 s (audit 1.4.2).
+			for zone in sorted(zones.zones, key=lambda zone: (zone is not ici, not zone.marques, zone.lueA)):
+				if (
+					not seulementMarquees and not avantTouche and debut - zone.lueA >= AGE_ZONE
+					and time.monotonic() - debut <= BUDGET_DES_ZONES
+				):
 					zone.marques.update((RESTE, LISTE))
+				if not zone.marques:
+					continue
 				change = zones.relire(zone, self._lireElement, self._enfantsDe) or change
 				faites += 1
 		except Exception:

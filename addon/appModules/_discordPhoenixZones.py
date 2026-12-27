@@ -142,7 +142,7 @@ class Zones:
 			if RESTE in marques:
 				change = self._relireAutourDeLaListe(zone, lire, enfantsDe)
 			messages = marques - {RESTE, LISTE}
-			if LISTE in marques:
+			if LISTE in marques or len(messages) > MESSAGES_UN_PAR_UN:
 				change = self._relireListe(lire, enfantsDe, messages) or change
 			elif messages:
 				change = self._relireMessages(lire, messages) or change

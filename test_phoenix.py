@@ -3414,6 +3414,42 @@ class RelectureParZone(unittest.TestCase):
 		self.assertEqual(self.completes, ["première"])
 		self._comme_une_lecture_complete()
 
+	def test_vieille_zone_des_messages_relue_curseur_dedans(self):
+		# Audit 1.4.2 : le message du curseur, marqué à chaque passage, empêchait la relecture des autres.
+		self._curseurSur(3, 9)
+		self.fenetre.messages[4][2] = "1 réaction"
+		self.document._relireSiBesoin()
+		self.assertNotIn("1 réaction", self.document._page.texte)
+		for zone in self.document._zones.zones:
+			zone.lueA -= self.surveillance.AGE_ZONE + 1
+		self.fenetre.messages[4][1] = "modifié sans signal"
+		self.assertTrue(self.document._relireSiBesoin())
+		self.assertEqual(self.completes, ["première"])
+		self._comme_une_lecture_complete()
+
+	def test_deux_minutes_de_calme_une_lecture_complete(self):
+		# Curseur sur un message, un réveil toutes les 500 ms : le filet de la minute, jamais « retour ».
+		horloge = [time.monotonic()]
+		self._curseurSur(3, 9)
+		with unittest.mock.patch.object(self.surveillance.time, "monotonic", lambda: horloge[0]):
+			for _ in range(240):
+				horloge[0] += 0.5
+				self.document._relireSiBesoin()
+		self.assertEqual(set(self.completes), {"première", "filet"})
+		self.assertLessEqual(len(self.completes), 3)
+
+	def test_rafale_de_signaux_lue_une_fois(self):
+		# Avis de ChatGPT sur la 1.4.2 : cent messages renommés d'un coup. La liste entière coûte alors moins cher.
+		self._curseurSur(3, 9)
+		for message in self.fenetre.messages:
+			message[2] = "1 réaction"
+			for _ in range(5):
+				self._nomChange(30, message[0])
+		self.document._relireSiBesoin()
+		self.assertEqual(self.fenetre.lectures, [(20,)])
+		self.assertEqual(self.completes, ["première"])
+		self._comme_une_lecture_complete()
+
 	def test_retour_dans_discord_tout_relu(self):
 		for zone in self.document._zones.zones:
 			zone.lueA -= self.surveillance.AGE_ZONE_PERIMEE + 1
