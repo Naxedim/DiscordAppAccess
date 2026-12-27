@@ -16,7 +16,7 @@ import core
 from logHandler import log
 from NVDAObjects import NVDAObject
 
-from appModules._discordCommun import CRANS_PAR_MESSAGE, PIXELS_PAR_CRAN, _lire
+from appModules._discordCommun import CRANS_PAR_MESSAGE, PIXELS_PAR_CRAN, _lire, repond
 from appModules._discordPhoenixObjets import estRacinePhoenix
 
 addonHandler.initTranslation()
@@ -250,8 +250,9 @@ class ZoneDEcriturePhoenix(NVDAObject):
 		# taisait (journal du 15/12 : muet après la frappe, lu quand la zone était calme). On attend qu'elle change.
 		global _numeroDeSelection
 		import textInfos
+		# Discord figé (audit 1.4.2) : la touche part, rien n'est lu.
 		try:
-			avant = self.makeTextInfo(textInfos.POSITION_SELECTION)
+			avant = self.makeTextInfo(textInfos.POSITION_SELECTION) if repond(_lire(self, "windowHandle")) else None
 		except Exception:
 			avant = None
 		gesture.send()
@@ -264,6 +265,8 @@ class ZoneDEcriturePhoenix(NVDAObject):
 	def _annoncerSelection(self, avant, essais, numero):
 		if numero != _numeroDeSelection:
 			# Une autre touche de sélection est partie : c'est elle qui annoncera.
+			return
+		if not repond(_lire(self, "windowHandle")):
 			return
 		import textInfos
 		try:

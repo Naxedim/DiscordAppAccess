@@ -241,6 +241,14 @@ class Actions:
 			return False
 		return super().shouldPassThrough(obj, reason=reason)
 
+	def _repondOuLeDit(self):
+		"""Avant une action qui lit Discord : s'il est figé, le dire au lieu d'attendre avec lui (audit 1.4.2)."""
+		if self._discordRepond():
+			return True
+		import ui
+		ui.message(_("Discord is not responding"))
+		return False
+
 	def _activateNVDAObject(self, obj):
 		element = elementAValider(obj)
 		if element is None:

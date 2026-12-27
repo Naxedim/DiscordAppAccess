@@ -322,6 +322,9 @@ class Defilement:
 		if activatePosition and self._surLeBoutonRecents(self._selection[0]):
 			self.allerAuxRecents()
 			return
+		# Discord figé : NVDA chercherait l'élément et son rôle dans Discord, et attendrait avec lui (audit 1.4.2).
+		if not (self._repondOuLeDit() if activatePosition else self._discordRepond()):
+			return
 		return super()._focusLastFocusableObject(activatePosition=activatePosition)
 
 	def _activatePosition(self, *args, **kwargs):
@@ -330,6 +333,8 @@ class Defilement:
 		position = getattr(kwargs.get("info"), "_startOffset", self._selection[0])
 		if self._surLeBoutonRecents(position):
 			self.allerAuxRecents()
+			return
+		if not self._repondOuLeDit():
 			return
 		return super()._activatePosition(*args, **kwargs)
 

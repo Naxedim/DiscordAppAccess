@@ -374,6 +374,8 @@ class PartiePhoenix(appModuleHandler.AppModule):
 			else:
 				gesture.send()
 			return
+		if not _discordRepondOuLeDit(focus):
+			return
 		cible = focus
 		document = documentPhoenixDuFocus()
 		if document is not None and document.passThrough:
@@ -499,6 +501,8 @@ class PartiePhoenix(appModuleHandler.AppModule):
 			return
 		if genre == "discord":
 			_clicDroitDansDiscord(obj, *position)
+			return
+		if not _discordRepondOuLeDit(obj):
 			return
 		module = moduleCorrecteur()
 		lu = texteEtCurseur(obj)

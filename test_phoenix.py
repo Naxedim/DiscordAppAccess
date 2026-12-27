@@ -387,7 +387,8 @@ class Correcteur(unittest.TestCase):
 		try:
 			zone = ZoneDEcriture("un fautte dé", 4)
 			zone.windowHandle = 7
-			phoenix.PartiePhoenix()._appliquerCorrection(zone, FauxVerificateur(), "fautte", ("remplacer", "faute"), None)
+			with unittest.mock.patch.object(phoenix, "repond", lambda fenetre: True):
+				phoenix.PartiePhoenix()._appliquerCorrection(zone, FauxVerificateur(), "fautte", ("remplacer", "faute"), None)
 		finally:
 			phoenix.posterMessages = ancien
 			sys.modules["core"].callLater = lambda delai, fonction, *args: None
@@ -515,6 +516,19 @@ class Correcteur(unittest.TestCase):
 		self.assertEqual(dits, [(14, 10, 14)])
 		self.assertEqual(len(attentes), 3)
 
+	def test_selection_pas_lue_si_discord_est_fige(self):
+		envois, attentes = [], []
+		zone = object.__new__(phoenix.ZoneDEcriturePhoenix)
+		zone.makeTextInfo = lambda position: self.fail("lecture de Discord figé")
+		with unittest.mock.patch.object(ecriture, "repond", lambda fenetre: False), \
+				unittest.mock.patch.dict(sys.modules, speech=types.SimpleNamespace(clearTypedWordBuffer=lambda: None),
+					textInfos=types.SimpleNamespace(POSITION_SELECTION="selection")), \
+				unittest.mock.patch.object(ecriture.core, "callLater", lambda *a: attentes.append(a)):
+			zone.script_selection(types.SimpleNamespace(send=lambda: envois.append(1)))
+			ecriture._numeroDeSelection = 3
+			zone._annoncerSelection(None, 5, 3)
+		self.assertEqual((envois, attentes), ([1], []))
+
 	@unittest.skipUnless(sys.platform == "win32", "correcteur de Windows")
 	def test_vrai_correcteur_de_windows(self):
 		import ctypes
@@ -607,6 +621,26 @@ class Page(unittest.TestCase):
 		# Ce qui sert à comprendre le problème reste.
 		for attendu in ("classe='Zed::Button'", "[heading 3]", "(curseur à la ligne 4)", "Arbre de Phoenix vu par NVDA :"):
 			self.assertIn(attendu, texte)
+
+	def test_rapport_de_discord_fige(self):
+		# Audit 1.4.2 : jusqu'à 400 éléments demandés à Discord figé. Seulement la page déjà lue.
+		rapport = importlib.import_module("appModules._discordPhoenixRapport")
+		focus = types.SimpleNamespace(windowHandle=5)
+		document = types.SimpleNamespace(texteDuRapport=lambda: "page déjà lue\n")
+		repond = [False]
+		with unittest.mock.patch.object(rapport, "repond", lambda fenetre: repond[0]), \
+				unittest.mock.patch.object(rapport, "documentPhoenixDuFocus", lambda: document), \
+				unittest.mock.patch.object(rapport, "decrire", lambda obj: self.fail("lecture de Discord figé")):
+			texte = rapport.texteDuRapport(focus, [focus])
+		self.assertEqual(texte.count("\n"), 3)
+		self.assertIn("page déjà lue", texte)
+		# Figé en route : l'arbre s'arrête au test suivant.
+		lus = []
+		racine = types.SimpleNamespace(children=[types.SimpleNamespace(children=[], n=n) for n in range(100)], n=-1)
+		with unittest.mock.patch.object(rapport, "repond", lambda fenetre: False), \
+				unittest.mock.patch.object(rapport, "decrire", lambda obj: lus.append(1) or "élément"):
+			lignes = rapport.arbre(racine)
+		self.assertEqual((len(lus), len(lignes)), (rapport.ELEMENTS_ENTRE_DEUX_TESTS - 1, rapport.ELEMENTS_ENTRE_DEUX_TESTS))
 
 	def test_texte_sur_plusieurs_lignes(self):
 		# Audit 1.3.4 : un « \n » dans un texte n'était pas compté, NVDA lisait deux lignes comme une.
@@ -1896,6 +1930,26 @@ class ToucheApplications(unittest.TestCase):
 		self.assertEqual(self._touche(self.cible, Objet(Role.EDITABLETEXT, "Écrire")), ([self.cible], [self.cible]))
 		self.assertEqual((self.clics, self.dits), ([(800, 220)], []))
 
+	def test_discord_fige_la_touche_ne_lit_rien(self):
+		# Audit 1.4.2 : l'élément du curseur était cherché dans Discord figé, NVDA attendait avec lui.
+		phoenix.repond = lambda fenetre: False
+
+		class Focus:
+			windowClassName, windowHandle, essai = "Zed::Window", 7, self
+
+			def __getattr__(self, nom):
+				self.essai.fail("lecture de Discord figé : %s" % nom)
+		with unittest.mock.patch.object(sys.modules["api"], "getFocusObject", lambda: Focus()):
+			phoenix.PartiePhoenix().script_menuContextuel(None)
+		self.assertEqual((self.clics, self.dits), ([], ["Discord is not responding"]))
+
+	def test_discord_fige_le_mot_n_est_pas_corrige(self):
+		phoenix.repond = lambda fenetre: False
+		sys.modules["winUser"] = types.SimpleNamespace(getForegroundWindow=lambda: 7)
+		zone = types.SimpleNamespace(windowHandle=7, makeTextInfo=lambda place: self.fail("lecture de Discord figé"))
+		phoenix.PartiePhoenix()._appliquerCorrection(zone, FauxVerificateur(), "fautte", ("remplacer", "faute"), None)
+		self.assertEqual((self.molette, self.dits), ([], ["Discord is not responding"]))
+
 	def test_touche_sur_un_texte_hors_de_tout_element(self):
 		volet = Objet(Role.PANE, "Discord")
 		self.assertEqual(self._touche(volet, Objet(Role.EDITABLETEXT, "Écrire")), ([], []))
@@ -2482,6 +2536,27 @@ class EntreeSurUnServeur(unittest.TestCase):
 		finally:
 			actions.autreZoneDEcritureFocalisee, actions.repond = anciens
 			sys.modules["ui"].message = ancienMessage
+
+	def test_entree_dans_discord_fige(self):
+		# Audit 1.4.2 : NVDA cherchait l'élément et son rôle dans Discord figé.
+		base = self.module.browseMode.BrowseModeDocumentTreeInterceptor
+		faits, dits = [], []
+		self.document._page, self.document._selection = pagePhoenix.Page(), (0, 0)
+		repond = [False]
+		self.document._discordRepond = lambda: repond[0]
+		with unittest.mock.patch.object(base, "_focusLastFocusableObject", lambda *a, **k: faits.append("focus"), create=True), \
+				unittest.mock.patch.object(base, "_activatePosition", lambda *a, **k: faits.append("action"), create=True), \
+				unittest.mock.patch.object(sys.modules["ui"], "message", dits.append):
+			self.document._focusLastFocusableObject(activatePosition=True)
+			self.document._activatePosition()
+			self.assertEqual((faits, dits), ([], ["Discord is not responding"] * 2))
+			# Touche laissée à Discord : le focus n'est pas remis, sans rien dire.
+			self.document._focusLastFocusableObject()
+			self.assertEqual((faits, len(dits)), ([], 2))
+			repond[0] = True
+			self.document._focusLastFocusableObject(activatePosition=True)
+			self.document._activatePosition()
+			self.assertEqual((faits, len(dits)), (["focus", "action"], 2))
 
 	def test_entree_jamais_dans_une_autre_application(self):
 		# Audit 1.4.2 : Alt+Tab pendant l'attente, Entrée ou Échap partait dans l'autre application.
