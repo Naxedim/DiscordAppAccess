@@ -172,6 +172,9 @@ msgstr "Discord App Access {version} 已安装，重新启动 NVDA 即可使用"
 msgid "Discord App Access is updated by the Add-on Store"
 msgstr "Discord App Access 由 Add-on Store 更新"
 
+msgid "This command is for the new Discord app"
+msgstr "此命令用于 Discord 新应用"
+
 msgid "&Install now"
 msgstr "立即安装(&I)"
 

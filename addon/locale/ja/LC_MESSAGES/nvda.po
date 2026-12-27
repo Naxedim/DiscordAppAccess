@@ -172,6 +172,9 @@ msgstr "Discord App Access {version} はすでにインストールされてい�
 msgid "Discord App Access is updated by the Add-on Store"
 msgstr "Discord App Access はアドオンストアで更新されます"
 
+msgid "This command is for the new Discord app"
+msgstr "このコマンドは Discord の新しいアプリ用です"
+
 msgid "&Install now"
 msgstr "今すぐインストール(&I)"
 

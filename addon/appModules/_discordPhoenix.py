@@ -266,7 +266,9 @@ class PartiePhoenix(appModuleHandler.AppModule):
 	def script_ping(self, gesture):
 		focus = api.getFocusObject()
 		if not estPhoenix(focus):
-			gesture.send()
+			# L'ancien Discord montre le ping dans sa page. La touche NVDA ne lui est pas envoyée (audit 1.4.2).
+			# Translators: a command of the new Discord app was used in the older one.
+			ui.message(_("This command is for the new Discord app"))
 			return
 		if not _discordRepondOuLeDit(focus):
 			return

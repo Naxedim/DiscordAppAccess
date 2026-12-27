@@ -172,6 +172,9 @@ msgstr "A Discord App Access {version} már telepítve van, a használatához in
 msgid "Discord App Access is updated by the Add-on Store"
 msgstr "A Discord App Accesst az Add-on Store frissíti"
 
+msgid "This command is for the new Discord app"
+msgstr "Ez a parancs az új Discord alkalmazáshoz való"
+
 msgid "&Install now"
 msgstr "&Telepítés most"
 

@@ -172,6 +172,9 @@ msgstr "Discord App Access {version} вече е инсталиран, рест�
 msgid "Discord App Access is updated by the Add-on Store"
 msgstr "Discord App Access се актуализира от Магазина за добавки"
 
+msgid "This command is for the new Discord app"
+msgstr "Тази команда е за новото приложение Discord"
+
 msgid "&Install now"
 msgstr "&Инсталиране сега"
 

@@ -172,6 +172,9 @@ msgstr "Discord App Access {version} er allerede installeret, genstart NVDA for 
 msgid "Discord App Access is updated by the Add-on Store"
 msgstr "Discord App Access opdateres af Add-on Store"
 
+msgid "This command is for the new Discord app"
+msgstr "Denne kommando er til den nye Discord-app"
+
 msgid "&Install now"
 msgstr "&Installer nu"
 

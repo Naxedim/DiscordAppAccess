@@ -172,6 +172,9 @@ msgstr "Discord App Access {version} zaten yüklü, kullanmak için NVDA'yı yen
 msgid "Discord App Access is updated by the Add-on Store"
 msgstr "Discord App Access, Add-on Store tarafından güncellenir"
 
+msgid "This command is for the new Discord app"
+msgstr "Bu komut yeni Discord uygulaması içindir"
+
 msgid "&Install now"
 msgstr "Şimdi y&ükle"
 

@@ -172,6 +172,9 @@ msgstr "Discord App Access {version} već je instaliran, ponovno pokrenite NVDA 
 msgid "Discord App Access is updated by the Add-on Store"
 msgstr "Discord App Access ažurira trgovina Add-on Store"
 
+msgid "This command is for the new Discord app"
+msgstr "Ova je naredba za novu aplikaciju Discord"
+
 msgid "&Install now"
 msgstr "&Instaliraj sada"
 

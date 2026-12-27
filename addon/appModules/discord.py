@@ -96,7 +96,9 @@ class AppModule(ancien.PartieAncienne, phoenix.PartiePhoenix, _baseDuModule()):
 		# Demande du joueur (16/12) : sans mode navigation, toutes les touches de Discord lui arrivent (q, r, e...).
 		# Nouvelle application seulement (joueur, 27/12) : l'ancienne est déjà une page web, NVDA+espace y suffit.
 		if not estPhoenix(api.getFocusObject()):
-			gesture.send()
+			# Dite, pas envoyée à Discord : la touche NVDA partait avec, et Verr. Maj peut en être une (audit 1.4.2).
+			# Translators: a command of the new Discord app was used in the older one.
+			ui.message(_("This command is for the new Discord app"))
 			return
 		actif = not reglages.modeNavigation()
 		if actif:

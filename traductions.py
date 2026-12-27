@@ -70,6 +70,7 @@ PHRASES = [
 	"Element no longer in the page",
 	"Discord App Access {version} is already installed, restart NVDA to use it",
 	"Discord App Access is updated by the Add-on Store",
+	"This command is for the new Discord app",
 ]
 
 # Dans l'ordre de PHRASES.
@@ -130,6 +131,7 @@ TRADUCTIONS = {
 		"Cet élément n'est plus dans la page",
 		"Discord App Access {version} est déjà installée, relance NVDA pour l'utiliser",
 		"Discord App Access est mis à jour par l'Add-on Store",
+		"Cette commande est pour la nouvelle application Discord",
 	],
 	"de": [
 		"Menü, Pfeiltaste erneut drücken",
@@ -187,6 +189,7 @@ TRADUCTIONS = {
 		"Element nicht mehr auf der Seite",
 		"Discord App Access {version} ist bereits installiert, NVDA neu starten, um es zu verwenden",
 		"Discord App Access wird über den Add-on-Store aktualisiert",
+		"Dieser Befehl ist für die neue Discord-App",
 	],
 	"es": [
 		"Menú, pulsa la flecha otra vez",
@@ -244,6 +247,7 @@ TRADUCTIONS = {
 		"El elemento ya no está en la página",
 		"Discord App Access {version} ya está instalado, reinicia NVDA para usarlo",
 		"Discord App Access se actualiza desde la Tienda de complementos",
+		"Esta orden es para la nueva aplicación de Discord",
 	],
 	"pt_BR": [
 		"Menu, pressione a seta novamente",
@@ -301,6 +305,7 @@ TRADUCTIONS = {
 		"O elemento não está mais na página",
 		"Discord App Access {version} já está instalado, reinicie o NVDA para usá-lo",
 		"Discord App Access é atualizado pela Add-on Store",
+		"Este comando é para o novo aplicativo do Discord",
 	],
 	"it": [
 		"Menu, premi di nuovo la freccia",
@@ -358,6 +363,7 @@ TRADUCTIONS = {
 		"L'elemento non è più nella pagina",
 		"Discord App Access {version} è già installato, riavvia NVDA per usarlo",
 		"Discord App Access viene aggiornato dall'Add-on Store",
+		"Questo comando è per la nuova app di Discord",
 	],
 	"nl": [
 		"Menu, druk opnieuw op de pijl",
@@ -415,6 +421,7 @@ TRADUCTIONS = {
 		"Element staat niet meer op de pagina",
 		"Discord App Access {version} is al geïnstalleerd, start NVDA opnieuw om het te gebruiken",
 		"Discord App Access wordt bijgewerkt door de Add-on Store",
+		"Deze opdracht is voor de nieuwe Discord-app",
 	],
 	"pl": [
 		"Menu, naciśnij strzałkę ponownie",
@@ -472,6 +479,7 @@ TRADUCTIONS = {
 		"Elementu nie ma już na stronie",
 		"Discord App Access {version} jest już zainstalowany, uruchom NVDA ponownie, aby go używać",
 		"Discord App Access jest aktualizowany przez Sklep z dodatkami",
+		"To polecenie jest dla nowej aplikacji Discord",
 	],
 	"ru": [
 		"Меню, нажмите стрелку ещё раз",
@@ -529,6 +537,7 @@ TRADUCTIONS = {
 		"Элемента больше нет на странице",
 		"Discord App Access {version} уже установлен, перезапустите NVDA, чтобы его использовать",
 		"Discord App Access обновляется через Магазин дополнений",
+		"Эта команда предназначена для нового приложения Discord",
 	],
 	"uk": [
 		"Меню, натисніть стрілку ще раз",
@@ -586,6 +595,7 @@ TRADUCTIONS = {
 		"Елемента більше немає на сторінці",
 		"Discord App Access {version} уже встановлено, перезапустіть NVDA, щоб його використовувати",
 		"Discord App Access оновлюється через Add-on Store",
+		"Ця команда призначена для нової програми Discord",
 	],
 	"tr": [
 		"Menü, ok tuşuna yeniden basın",
@@ -643,6 +653,7 @@ TRADUCTIONS = {
 		"Öğe artık sayfada değil",
 		"Discord App Access {version} zaten yüklü, kullanmak için NVDA'yı yeniden başlatın",
 		"Discord App Access, Add-on Store tarafından güncellenir",
+		"Bu komut yeni Discord uygulaması içindir",
 	],
 	"cs": [
 		"Nabídka, stiskněte šipku znovu",
@@ -700,6 +711,7 @@ TRADUCTIONS = {
 		"Prvek už na stránce není",
 		"Discord App Access {version} je už nainstalován, pro použití restartujte NVDA",
 		"Discord App Access aktualizuje Obchod s doplňky",
+		"Tento příkaz je pro novou aplikaci Discord",
 	],
 	"hu": [
 		"Menü, nyomja meg újra a nyilat",
@@ -757,6 +769,7 @@ TRADUCTIONS = {
 		"Az elem már nincs az oldalon",
 		"A Discord App Access {version} már telepítve van, a használatához indítsa újra az NVDA-t",
 		"A Discord App Accesst az Add-on Store frissíti",
+		"Ez a parancs az új Discord alkalmazáshoz való",
 	],
 	"ro": [
 		"Meniu, apăsați din nou săgeata",
@@ -814,6 +827,7 @@ TRADUCTIONS = {
 		"Elementul nu mai este în pagină",
 		"Discord App Access {version} este deja instalat, repornește NVDA pentru a-l folosi",
 		"Discord App Access este actualizat de Add-on Store",
+		"Această comandă este pentru noua aplicație Discord",
 	],
 	"fi": [
 		"Valikko, paina nuolta uudelleen",
@@ -871,6 +885,7 @@ TRADUCTIONS = {
 		"Elementti ei ole enää sivulla",
 		"Discord App Access {version} on jo asennettu, ota se käyttöön käynnistämällä NVDA uudelleen",
 		"Discord App Access päivitetään Lisäosakaupasta",
+		"Tämä komento on uutta Discord-sovellusta varten",
 	],
 	"sv": [
 		"Meny, tryck på pilen igen",
@@ -928,6 +943,7 @@ TRADUCTIONS = {
 		"Elementet finns inte längre på sidan",
 		"Discord App Access {version} är redan installerat, starta om NVDA för att använda det",
 		"Discord App Access uppdateras av tilläggsbutiken Add-on Store",
+		"Det här kommandot är för den nya Discord-appen",
 	],
 	"da": [
 		"Menu, tryk på pilen igen",
@@ -985,6 +1001,7 @@ TRADUCTIONS = {
 		"Elementet er ikke længere på siden",
 		"Discord App Access {version} er allerede installeret, genstart NVDA for at bruge det",
 		"Discord App Access opdateres af Add-on Store",
+		"Denne kommando er til den nye Discord-app",
 	],
 	"nb_NO": [
 		"Meny, trykk på pilen igjen",
@@ -1042,6 +1059,7 @@ TRADUCTIONS = {
 		"Elementet er ikke lenger på siden",
 		"Discord App Access {version} er allerede installert, start NVDA på nytt for å bruke det",
 		"Discord App Access oppdateres av Add-on Store",
+		"Denne kommandoen er for den nye Discord-appen",
 	],
 	"hr": [
 		"Izbornik, ponovno pritisnite strelicu",
@@ -1099,6 +1117,7 @@ TRADUCTIONS = {
 		"Element više nije na stranici",
 		"Discord App Access {version} već je instaliran, ponovno pokrenite NVDA za korištenje",
 		"Discord App Access ažurira trgovina Add-on Store",
+		"Ova je naredba za novu aplikaciju Discord",
 	],
 	"lt": [
 		"Meniu, dar kartą paspauskite rodyklę",
@@ -1156,6 +1175,7 @@ TRADUCTIONS = {
 		"Elemento puslapyje nebėra",
 		"Discord App Access {version} jau įdiegtas, kad juo naudotumėtės, paleiskite NVDA iš naujo",
 		"Discord App Access atnaujina priedų parduotuvė Add-on Store",
+		"Ši komanda skirta naujajai Discord programai",
 	],
 	"el": [
 		"Μενού, πατήστε ξανά το βέλος",
@@ -1213,6 +1233,7 @@ TRADUCTIONS = {
 		"Το στοιχείο δεν υπάρχει πλέον στη σελίδα",
 		"Το Discord App Access {version} είναι ήδη εγκατεστημένο, επανεκκινήστε το NVDA για να το χρησιμοποιήσετε",
 		"Το Discord App Access ενημερώνεται από το Add-on Store",
+		"Αυτή η εντολή είναι για τη νέα εφαρμογή Discord",
 	],
 	"bg": [
 		"Меню, натиснете стрелката отново",
@@ -1270,6 +1291,7 @@ TRADUCTIONS = {
 		"Елементът вече не е на страницата",
 		"Discord App Access {version} вече е инсталиран, рестартирайте NVDA, за да го използвате",
 		"Discord App Access се актуализира от Магазина за добавки",
+		"Тази команда е за новото приложение Discord",
 	],
 	"ja": [
 		"メニュー、矢印キーをもう一度押してください",
@@ -1327,6 +1349,7 @@ TRADUCTIONS = {
 		"この要素はもうページにありません",
 		"Discord App Access {version} はすでにインストールされています。使うには NVDA を再起動してください",
 		"Discord App Access はアドオンストアで更新されます",
+		"このコマンドは Discord の新しいアプリ用です",
 	],
 	"ko": [
 		"메뉴, 화살표를 다시 누르세요",
@@ -1384,6 +1407,7 @@ TRADUCTIONS = {
 		"요소가 더 이상 페이지에 없습니다",
 		"Discord App Access {version}이(가) 이미 설치되어 있습니다. 사용하려면 NVDA를 다시 시작하세요",
 		"Discord App Access는 애드온 스토어에서 업데이트됩니다",
+		"이 명령은 새 Discord 앱용입니다",
 	],
 	"zh_CN": [
 		"菜单，请再按一次方向键",
@@ -1441,6 +1465,7 @@ TRADUCTIONS = {
 		"该元素已不在页面中",
 		"Discord App Access {version} 已安装，重新启动 NVDA 即可使用",
 		"Discord App Access 由 Add-on Store 更新",
+		"此命令用于 Discord 新应用",
 	],
 	"zh_TW": [
 		"選單，請再按一次方向鍵",
@@ -1498,6 +1523,7 @@ TRADUCTIONS = {
 		"該元素已不在頁面中",
 		"Discord App Access {version} 已安裝，重新啟動 NVDA 即可使用",
 		"Discord App Access 由 Add-on Store 更新",
+		"此指令用於 Discord 新應用程式",
 	],
 	"vi": [
 		"Menu, hãy nhấn lại phím mũi tên",
@@ -1555,6 +1581,7 @@ TRADUCTIONS = {
 		"Phần tử không còn trong trang",
 		"Discord App Access {version} đã được cài đặt, hãy khởi động lại NVDA để dùng",
 		"Discord App Access được Add-on Store cập nhật",
+		"Lệnh này dành cho ứng dụng Discord mới",
 	],
 	"th": [
 		"เมนู กดลูกศรอีกครั้ง",
@@ -1612,6 +1639,7 @@ TRADUCTIONS = {
 		"องค์ประกอบนี้ไม่อยู่ในหน้าแล้ว",
 		"ติดตั้ง Discord App Access {version} แล้ว เริ่ม NVDA ใหม่เพื่อใช้งาน",
 		"Discord App Access อัปเดตผ่าน Add-on Store",
+		"คำสั่งนี้ใช้กับแอป Discord ใหม่",
 	],
 	"hi": [
 		"मेनू, तीर कुंजी फिर से दबाएँ",
@@ -1669,6 +1697,7 @@ TRADUCTIONS = {
 		"यह तत्व अब पृष्ठ में नहीं है",
 		"Discord App Access {version} पहले से इंस्टॉल है, इसका उपयोग करने के लिए NVDA को पुनः आरंभ करें",
 		"Discord App Access को Add-on Store अपडेट करता है",
+		"यह आदेश Discord के नए ऐप के लिए है",
 	],
 	"id": [
 		"Menu, tekan panah lagi",
@@ -1726,6 +1755,7 @@ TRADUCTIONS = {
 		"Elemen sudah tidak ada di halaman",
 		"Discord App Access {version} sudah terpasang, mulai ulang NVDA untuk menggunakannya",
 		"Discord App Access diperbarui oleh Add-on Store",
+		"Perintah ini untuk aplikasi Discord baru",
 	],
 }
 

@@ -172,6 +172,9 @@ msgstr "Discord App Access {version} уже установлен, перезап
 msgid "Discord App Access is updated by the Add-on Store"
 msgstr "Discord App Access обновляется через Магазин дополнений"
 
+msgid "This command is for the new Discord app"
+msgstr "Эта команда предназначена для нового приложения Discord"
+
 msgid "&Install now"
 msgstr "&Установить сейчас"
 

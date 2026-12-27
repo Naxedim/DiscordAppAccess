@@ -172,6 +172,9 @@ msgstr "ติดตั้ง Discord App Access {version} แล้ว เร�
 msgid "Discord App Access is updated by the Add-on Store"
 msgstr "Discord App Access อัปเดตผ่าน Add-on Store"
 
+msgid "This command is for the new Discord app"
+msgstr "คำสั่งนี้ใช้กับแอป Discord ใหม่"
+
 msgid "&Install now"
 msgstr "ติดตั้งทันที(&I)"
 

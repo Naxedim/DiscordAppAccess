@@ -172,6 +172,9 @@ msgstr "Discord App Access {version} đã được cài đặt, hãy khởi đ�
 msgid "Discord App Access is updated by the Add-on Store"
 msgstr "Discord App Access được Add-on Store cập nhật"
 
+msgid "This command is for the new Discord app"
+msgstr "Lệnh này dành cho ứng dụng Discord mới"
+
 msgid "&Install now"
 msgstr "&Cài đặt ngay"
 

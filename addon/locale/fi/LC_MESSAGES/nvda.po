@@ -172,6 +172,9 @@ msgstr "Discord App Access {version} on jo asennettu, ota se käyttöön käynni
 msgid "Discord App Access is updated by the Add-on Store"
 msgstr "Discord App Access päivitetään Lisäosakaupasta"
 
+msgid "This command is for the new Discord app"
+msgstr "Tämä komento on uutta Discord-sovellusta varten"
+
 msgid "&Install now"
 msgstr "&Asenna nyt"
 

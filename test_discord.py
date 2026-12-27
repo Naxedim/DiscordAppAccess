@@ -1116,12 +1116,16 @@ class EssaisModeNavigation(unittest.TestCase):
 		self.assertEqual(dits[-1], "Mode navigation activé dans Discord")
 		self.assertEqual(self.appliques, [1, 1])
 
-	def test_touche_laissee_a_l_ancien_discord(self):
-		# Joueur, 27/12 : l'ancien Discord est déjà une page web, la touche n'y change rien.
+	def test_commandes_de_la_nouvelle_application_dans_l_ancienne(self):
+		# Joueur, 27/12 : l'ancien Discord est déjà une page web, NVDA+alt+n n'y change rien. Audit 1.4.2 : NVDA+alt+n et
+		# NVDA+alt+p y envoyaient aussi la touche NVDA ; Verr. Maj pouvait basculer.
 		self.focus = types.SimpleNamespace(windowClassName="Chrome_WidgetWin_1")
-		envois = []
-		discord.AppModule().script_modeNavigation(types.SimpleNamespace(send=lambda: envois.append(1)))
-		self.assertEqual((envois, self.appliques, dits), ([1], [], []))
+		envois, touche = [], types.SimpleNamespace(send=lambda: envois.append(1))
+		module = discord.AppModule()
+		for commande in (module.script_modeNavigation, module.script_ping):
+			commande(touche)
+			self.assertEqual((envois, self.appliques, dits.pop(), dits),
+				([], [], "Cette commande est pour la nouvelle application Discord", []))
 		self.assertTrue(self.config.conf["discordAppAccess"]["browseMode"])
 
 	def test_l_ancien_discord_garde_sa_page_si_desactive(self):

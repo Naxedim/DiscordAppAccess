@@ -172,6 +172,9 @@ msgstr "Discord App Access {version} este deja instalat, repornește NVDA pentru
 msgid "Discord App Access is updated by the Add-on Store"
 msgstr "Discord App Access este actualizat de Add-on Store"
 
+msgid "This command is for the new Discord app"
+msgstr "Această comandă este pentru noua aplicație Discord"
+
 msgid "&Install now"
 msgstr "&Instalează acum"
 

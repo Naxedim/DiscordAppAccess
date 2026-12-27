@@ -172,6 +172,9 @@ msgstr "Το Discord App Access {version} είναι ήδη εγκατεστημ
 msgid "Discord App Access is updated by the Add-on Store"
 msgstr "Το Discord App Access ενημερώνεται από το Add-on Store"
 
+msgid "This command is for the new Discord app"
+msgstr "Αυτή η εντολή είναι για τη νέα εφαρμογή Discord"
+
 msgid "&Install now"
 msgstr "&Εγκατάσταση τώρα"
 

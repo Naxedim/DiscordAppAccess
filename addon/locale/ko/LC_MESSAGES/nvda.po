@@ -172,6 +172,9 @@ msgstr "Discord App Access {version}이(가) 이미 설치되어 있습니다. �
 msgid "Discord App Access is updated by the Add-on Store"
 msgstr "Discord App Access는 애드온 스토어에서 업데이트됩니다"
 
+msgid "This command is for the new Discord app"
+msgstr "이 명령은 새 Discord 앱용입니다"
+
 msgid "&Install now"
 msgstr "지금 설치(&I)"
 

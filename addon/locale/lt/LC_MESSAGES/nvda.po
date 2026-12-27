@@ -172,6 +172,9 @@ msgstr "Discord App Access {version} jau įdiegtas, kad juo naudotumėtės, pale
 msgid "Discord App Access is updated by the Add-on Store"
 msgstr "Discord App Access atnaujina priedų parduotuvė Add-on Store"
 
+msgid "This command is for the new Discord app"
+msgstr "Ši komanda skirta naujajai Discord programai"
+
 msgid "&Install now"
 msgstr "Į&diegti dabar"
 
