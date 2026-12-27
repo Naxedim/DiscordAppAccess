@@ -145,8 +145,8 @@ msgstr "Discord में ब्राउज़ मोड बंद, Discord क
 msgid "Use &browse mode in the new Discord app"
 msgstr "Discord के नए ऐप में ब्राउज़ मोड का उपयोग करें(&B)"
 
-msgid "Check for &updates on GitHub once a day"
-msgstr "दिन में एक बार GitHub पर अपडेट जाँचें(&U)"
+msgid "Check for &updates on GitHub automatically"
+msgstr "GitHub पर अपडेट अपने आप जाँचें(&U)"
 
 msgid "Discord App Access pre-release {new} is available (installed: {old}).\nPre-releases are less tested and may have more bugs than stable versions.\nDownload and install it now?"
 msgstr "Discord App Access का प्री-रिलीज़ संस्करण {new} उपलब्ध है (स्थापित: {old})।\nप्री-रिलीज़ संस्करणों का परीक्षण कम हुआ होता है और उनमें स्थिर संस्करणों से अधिक बग हो सकते हैं।\nक्या अभी डाउनलोड करके स्थापित करें?"

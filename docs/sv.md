@@ -33,7 +33,7 @@ Dessa tangenter fungerar bara i Discord. De som börjar med NVDA+alt kan ändras
 I NVDA:s inställningar har kategorin Discord App Access tre alternativ och två knappar:
 
 - Använd läsläge i den nya Discord-appen (på som standard). När det är av skapar tillägget ingen sida: du använder Discords egen tangentbordsåtkomst (Tab, piltangenter, F6), och alla Discords tangenter når Discord, till exempel Q, R eller E på ett meddelande. NVDA+alt+n gör detsamma. Den äldre appen ändras inte.
-- Sök efter uppdateringar på GitHub en gång om dagen (visas inte när tillägget kommer från tilläggsbutiken Add-on Store).
+- Sök efter uppdateringar på GitHub automatiskt (visas inte när tillägget kommer från tilläggsbutiken Add-on Store).
 - Erbjud även förhandsversioner (av som standard; visas inte när tillägget kommer från tilläggsbutiken Add-on Store). Förhandsversioner är testversioner som publiceras på GitHub före den officiella versionen. De är mindre testade och kan ha fler fel än stabila versioner.
 - Sök efter en stabil version och Sök efter en förhandsversion: två knappar som söker på GitHub direkt (visas inte när tillägget kommer från tilläggsbutiken Add-on Store).
 
@@ -59,7 +59,7 @@ I NVDA:s inställningar har kategorin Discord App Access tre alternativ och två
 
 ## Uppdateringar
 
-En gång om dagen letar tillägget efter en ny version på GitHub och frågar innan den installeras. Med ”Erbjud även förhandsversioner” ibockat erbjuder det även testversioner och säger det i sin fråga. Förhandsversioner är mindre testade och kan ha fler fel än stabila versioner. Ingen kontroll sker när det installerades från Add-on Store: Store uppdaterar det.
+Varje gång NVDA startar, och sedan var tredje timme, letar tillägget efter en ny version på GitHub och frågar innan den installeras: nu, i morgon, om 3 dagar eller om 7 dagar. Stängs frågan skjuts den upp en dag. Med ”Erbjud även förhandsversioner” ibockat erbjuder det även testversioner och säger det i sin fråga. Förhandsversioner är mindre testade och kan ha fler fel än stabila versioner. Ingen kontroll sker när det installerades från Add-on Store: Store uppdaterar det.
 
 ## Rapportera ett problem
 
@@ -89,6 +89,7 @@ Den senaste versionen kommer först.
 - Äldre appen: NVDA+alt+n och inställningen för läsläge gäller inte längre för den; den behåller alltid läsläget.
 - Båda apparna: där du inte kan skriva går markören till det senaste meddelandet och NVDA läser upp det.
 - Båda apparna: två knappar i inställningarna för att söka efter en stabil uppdatering eller en förhandsversion.
+- Båda apparna: uppdateringar söks varje gång NVDA startar och var tredje timme; frågan kan skjutas upp 1, 3 eller 7 dagar, och stängs den skjuts den upp en dag.
 - Båda apparna: rapporterna behåller ingenting av texterna, inte ens ordens längd.
 - Den här guiden har versionsinformation.
 

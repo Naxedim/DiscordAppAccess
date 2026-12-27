@@ -33,7 +33,7 @@ Ces touches ne marchent que dans Discord. Celles qui commencent par NVDA+alt se 
 Dans les paramètres de NVDA, la catégorie Discord App Access a trois options et deux boutons :
 
 - Utiliser le mode navigation dans la nouvelle application Discord (activé par défaut). Désactivé, l'extension ne fait aucune page : on se sert de l'accessibilité propre à Discord (Tab, flèches, F6), et toutes les touches de Discord lui arrivent, comme Q, R ou E sur un message. NVDA+alt+n fait la même chose. L'ancienne application ne change pas.
-- Chercher une mise à jour sur GitHub une fois par jour (absente quand l'extension vient de l'Add-on Store).
+- Chercher automatiquement une mise à jour sur GitHub (absente quand l'extension vient de l'Add-on Store).
 - Proposer aussi les préversions (désactivée par défaut ; absente quand l'extension vient de l'Add-on Store). Les préversions sont des versions d'essai publiées sur GitHub avant la version officielle. Elles sont moins testées et peuvent avoir plus de bugs que les versions stables.
 - Chercher une mise à jour stable, et Chercher une préversion : deux boutons qui cherchent tout de suite sur GitHub (absents quand l'extension vient de l'Add-on Store).
 
@@ -59,7 +59,7 @@ Dans les paramètres de NVDA, la catégorie Discord App Access a trois options e
 
 ## Mises à jour
 
-Une fois par jour, l'extension cherche une nouvelle version sur GitHub et demande avant de l'installer. Avec « Proposer aussi les préversions » coché, elle propose aussi les versions d'essai, et le dit dans sa question. Les préversions sont moins testées et peuvent avoir plus de bugs que les versions stables. Aucune recherche si elle a été installée par l'Add-on Store : c'est le Store qui la met à jour.
+À chaque démarrage de NVDA, puis toutes les 3 heures, l'extension cherche une nouvelle version sur GitHub et demande avant de l'installer : maintenant, demain, dans 3 jours ou dans 7 jours. Fermer la question la reporte d'une journée. Avec « Proposer aussi les préversions » coché, elle propose aussi les versions d'essai, et le dit dans sa question. Les préversions sont moins testées et peuvent avoir plus de bugs que les versions stables. Aucune recherche si elle a été installée par l'Add-on Store : c'est le Store qui la met à jour.
 
 ## Signaler un problème
 
@@ -89,6 +89,7 @@ La version la plus récente est en premier.
 - Ancienne application : NVDA+alt+n et le réglage du mode navigation ne la concernent plus ; elle garde toujours le mode navigation.
 - Les deux applications : là où l'on ne peut pas écrire, le curseur va sur le dernier message et NVDA le lit.
 - Les deux applications : deux boutons dans les paramètres, pour chercher une mise à jour stable ou une préversion.
+- Les deux applications : une mise à jour est cherchée à chaque démarrage de NVDA et toutes les 3 heures ; la question peut être reportée de 1, 3 ou 7 jours, et la fermer la reporte d'une journée.
 - Les deux applications : les rapports ne gardent rien des textes, pas même la longueur des mots.
 - Ce guide a des notes de version.
 

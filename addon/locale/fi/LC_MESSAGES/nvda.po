@@ -145,8 +145,8 @@ msgstr "Selaustila pois käytöstä Discordissa, Discordin oma näppäimistösel
 msgid "Use &browse mode in the new Discord app"
 msgstr "Käytä &selaustilaa uudessa Discord-sovelluksessa"
 
-msgid "Check for &updates on GitHub once a day"
-msgstr "Tarkista &päivitykset GitHubista kerran päivässä"
+msgid "Check for &updates on GitHub automatically"
+msgstr "Tarkista &päivitykset GitHubista automaattisesti"
 
 msgid "Discord App Access pre-release {new} is available (installed: {old}).\nPre-releases are less tested and may have more bugs than stable versions.\nDownload and install it now?"
 msgstr "Discord App Access -esiversio {new} on saatavilla (asennettu: {old}).\nEsiversioita on testattu vähemmän, ja niissä voi olla enemmän virheitä kuin vakaissa versioissa.\nLadataanko ja asennetaanko se nyt?"

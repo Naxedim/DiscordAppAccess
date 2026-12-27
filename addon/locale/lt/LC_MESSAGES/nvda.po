@@ -145,8 +145,8 @@ msgstr "Naršymo režimas išjungtas Discord programoje, Discord naršymas klavi
 msgid "Use &browse mode in the new Discord app"
 msgstr "Naudoti &naršymo veikseną naujoje Discord programoje"
 
-msgid "Check for &updates on GitHub once a day"
-msgstr "Kartą per dieną &tikrinti naujinimus GitHub"
+msgid "Check for &updates on GitHub automatically"
+msgstr "Automatiškai &tikrinti naujinimus GitHub"
 
 msgid "Discord App Access pre-release {new} is available (installed: {old}).\nPre-releases are less tested and may have more bugs than stable versions.\nDownload and install it now?"
 msgstr "Yra Discord App Access išankstinė {new} versija (įdiegta: {old}).\nIšankstinės versijos yra mažiau išbandytos ir gali turėti daugiau klaidų nei stabilios versijos.\nAtsisiųsti ir įdiegti dabar?"

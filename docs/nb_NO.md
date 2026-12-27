@@ -33,7 +33,7 @@ Disse tastene fungerer bare i Discord. De som begynner med NVDA+alt, kan endres:
 I NVDA-innstillingene har kategorien Discord App Access tre alternativer og to knapper:
 
 - Bruk nettmodus i den nye Discord-appen (på som standard). Når den er av, lager ikke tillegget noen side: du bruker Discords egen tastaturtilgang (Tab, piltaster, F6), og alle Discords taster når fram til Discord, for eksempel Q, R eller E på en melding. NVDA+alt+n gjør det samme. Det eldre programmet endres ikke.
-- Se etter oppdateringer på GitHub én gang om dagen (vises ikke når tillegget kommer fra Add-on Store).
+- Se etter oppdateringer på GitHub automatisk (vises ikke når tillegget kommer fra Add-on Store).
 - Tilby også forhåndsversjoner (av som standard; vises ikke når tillegget kommer fra Add-on Store). Forhåndsversjoner er testversjoner som utgis på GitHub før den offisielle versjonen. De er mindre testet og kan ha flere feil enn stabile versjoner.
 - Se etter en stabil versjon og Se etter en forhåndsversjon: to knapper som sjekker GitHub med en gang (vises ikke når tillegget kommer fra Add-on Store).
 
@@ -59,7 +59,7 @@ I NVDA-innstillingene har kategorien Discord App Access tre alternativer og to k
 
 ## Oppdateringer
 
-En gang om dagen sjekker tillegget GitHub etter en ny versjon og spør før den installeres. Når «Tilby også forhåndsversjoner» er avmerket, tilbyr den også testversjoner og sier det i spørsmålet sitt. Forhåndsversjoner er mindre testet og kan ha flere feil enn stabile versjoner. Det er ingen sjekk når det er installert fra Tilleggsbutikken: butikken oppdaterer det.
+Hver gang NVDA starter, og deretter hver tredje time, sjekker tillegget GitHub etter en ny versjon og spør før den installeres: nå, i morgen, om 3 dager eller om 7 dager. Lukkes spørsmålet, utsettes det i én dag. Når «Tilby også forhåndsversjoner» er avmerket, tilbyr den også testversjoner og sier det i spørsmålet sitt. Forhåndsversjoner er mindre testet og kan ha flere feil enn stabile versjoner. Det er ingen sjekk når det er installert fra Tilleggsbutikken: butikken oppdaterer det.
 
 ## Rapportere et problem
 
@@ -89,6 +89,7 @@ Den nyeste versjonen står først.
 - Eldre program: NVDA+alt+n og innstillingen for nettmodus gjelder ikke lenger for det; det har alltid nettmodus.
 - Begge programmene: der du ikke kan skrive, går markøren til den siste meldingen, og NVDA leser den.
 - Begge programmene: to knapper i innstillingene for å se etter en stabil versjon eller en forhåndsversjon.
+- Begge programmene: det ses etter oppdateringer hver gang NVDA starter, og hver tredje time; spørsmålet kan utsettes i 1, 3 eller 7 dager, og lukkes det, utsettes det i én dag.
 - Begge programmene: rapportene beholder ingenting av tekstene, ikke engang lengden på ordene.
 - Denne veiledningen har versjonsmerknader.
 

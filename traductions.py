@@ -61,7 +61,7 @@ PHRASES = [
 	"Browse mode on in Discord",
 	"Browse mode off in Discord, Discord keyboard navigation",
 	"Use &browse mode in the new Discord app",
-	"Check for &updates on GitHub once a day",
+	"Check for &updates on GitHub automatically",
 	"Discord App Access pre-release {new} is available (installed: {old}).\nPre-releases are less tested and may have more bugs than stable versions.\nDownload and install it now?",
 	"Also offer &pre-release versions (test versions)",
 	"Check for a &stable update",
@@ -118,7 +118,7 @@ TRADUCTIONS = {
 		"Mode navigation activé dans Discord",
 		"Mode navigation désactivé dans Discord, navigation au clavier de Discord",
 		"Utiliser le mode &navigation dans la nouvelle application Discord",
-		"Chercher une mise à jour sur &GitHub une fois par jour",
+		"Chercher automatiquement une mise à jour sur &GitHub",
 		"La préversion {new} de Discord App Access est disponible (installée : {old}).\nLes préversions sont moins testées et peuvent avoir plus de bugs que les versions stables.\nLa télécharger et l'installer maintenant ?",
 		"Proposer aussi les &préversions (versions d'essai)",
 		"Chercher une mise à jour &stable",
@@ -172,7 +172,7 @@ TRADUCTIONS = {
 		"Browse-Modus in Discord ein",
 		"Browse-Modus in Discord aus, Tastaturnavigation von Discord",
 		"&Lesemodus in der neuen Discord-App verwenden",
-		"Einmal täglich auf &Updates auf GitHub prüfen",
+		"Automatisch auf GitHub nach &Updates suchen",
 		"Discord App Access Vorabversion {new} ist verfügbar (installiert: {old}).\nVorabversionen sind weniger getestet und können mehr Fehler enthalten als stabile Versionen.\nJetzt herunterladen und installieren?",
 		"Auch &Vorabversionen (Testversionen) anbieten",
 		"Nach &stabiler Version suchen",
@@ -226,7 +226,7 @@ TRADUCTIONS = {
 		"Modo exploración activado en Discord",
 		"Modo exploración desactivado en Discord, navegación con teclado de Discord",
 		"Usar el modo &exploración en la nueva aplicación de Discord",
-		"Buscar &actualizaciones en GitHub una vez al día",
+		"Buscar &actualizaciones en GitHub automáticamente",
 		"La preversión {new} de Discord App Access está disponible (instalada: {old}).\nLas preversiones están menos probadas y pueden tener más errores que las versiones estables.\n¿Descargarla e instalarla ahora?",
 		"Ofrecer también &preversiones (versiones de prueba)",
 		"&Buscar una versión estable",
@@ -280,7 +280,7 @@ TRADUCTIONS = {
 		"Modo de navegação ativado no Discord",
 		"Modo de navegação desativado no Discord, navegação pelo teclado do Discord",
 		"Usar o modo de &navegação no novo aplicativo do Discord",
-		"Procurar &atualizações no GitHub uma vez por dia",
+		"Procurar &atualizações no GitHub automaticamente",
 		"O pré-lançamento {new} do Discord App Access está disponível (instalado: {old}).\nOs pré-lançamentos são menos testados e podem ter mais erros do que as versões estáveis.\nBaixar e instalar agora?",
 		"Oferecer também &pré-lançamentos (versões de teste)",
 		"Procurar uma versão &estável",
@@ -334,7 +334,7 @@ TRADUCTIONS = {
 		"Modalità navigazione attiva in Discord",
 		"Modalità navigazione disattivata in Discord, navigazione da tastiera di Discord",
 		"Usa la modalità &navigazione nella nuova app di Discord",
-		"Cerca &aggiornamenti su GitHub una volta al giorno",
+		"Cerca automaticamente &aggiornamenti su GitHub",
 		"L'anteprima {new} di Discord App Access è disponibile (installata: {old}).\nLe anteprime sono meno testate e possono avere più errori delle versioni stabili.\nScaricarla e installarla ora?",
 		"Proponi anche le &versioni in anteprima (versioni di prova)",
 		"Cerca una versione &stabile",
@@ -388,7 +388,7 @@ TRADUCTIONS = {
 		"Bladermodus aan in Discord",
 		"Bladermodus uit in Discord, toetsenbordnavigatie van Discord",
 		"&Bladermodus gebruiken in de nieuwe Discord-app",
-		"Eén keer per dag op &updates controleren op GitHub",
+		"Automatisch op &updates controleren op GitHub",
 		"Discord App Access pre-release {new} is beschikbaar (geïnstalleerd: {old}).\nPre-releases zijn minder getest en kunnen meer bugs bevatten dan stabiele versies.\nNu downloaden en installeren?",
 		"Ook &pre-releases aanbieden (testversies)",
 		"&Stabiele versie zoeken",
@@ -442,7 +442,7 @@ TRADUCTIONS = {
 		"Tryb przeglądania włączony w aplikacji Discord",
 		"Tryb przeglądania wyłączony w aplikacji Discord, nawigacja klawiaturą aplikacji Discord",
 		"Używaj trybu &przeglądania w nowej aplikacji Discord",
-		"Raz dziennie sprawdzaj &aktualizacje na GitHub",
+		"Automatycznie sprawdzaj &aktualizacje na GitHub",
 		"Dostępna jest wersja wstępna {new} Discord App Access (zainstalowana: {old}).\nWersje wstępne są mniej przetestowane i mogą mieć więcej błędów niż wersje stabilne.\nPobrać i zainstalować teraz?",
 		"Oferuj także &wersje wstępne (wersje testowe)",
 		"Szukaj &stabilnej wersji",
@@ -496,7 +496,7 @@ TRADUCTIONS = {
 		"Режим просмотра включён в Discord",
 		"Режим просмотра выключён в Discord, навигация с клавиатуры Discord",
 		"Использовать &режим обзора в новом приложении Discord",
-		"Проверять &обновления на GitHub раз в день",
+		"Автоматически проверять &обновления на GitHub",
 		"Доступна предварительная версия {new} Discord App Access (установлена: {old}).\nПредварительные версии менее протестированы и могут содержать больше ошибок, чем стабильные.\nЗагрузить и установить сейчас?",
 		"Предлагать также &предварительные версии (тестовые версии)",
 		"Найти &стабильную версию",
@@ -550,7 +550,7 @@ TRADUCTIONS = {
 		"Режим перегляду ввімкнено в Discord",
 		"Режим перегляду вимкнено в Discord, навігація клавіатурою Discord",
 		"Використовувати &режим огляду в новій програмі Discord",
-		"Перевіряти &оновлення на GitHub раз на день",
+		"Автоматично перевіряти &оновлення на GitHub",
 		"Доступна попередня версія {new} Discord App Access (встановлено: {old}).\nПопередні версії менш протестовані й можуть містити більше помилок, ніж стабільні.\nЗавантажити й встановити зараз?",
 		"Пропонувати також &попередні версії (тестові версії)",
 		"Знайти &стабільну версію",
@@ -604,7 +604,7 @@ TRADUCTIONS = {
 		"Discord'da tarama kipi açık",
 		"Discord'da tarama kipi kapalı, Discord klavye gezinmesi",
 		"Yeni Discord uygulamasında &tarama kipini kullan",
-		"Günde bir kez GitHub'da &güncellemeleri denetle",
+		"GitHub'da &güncellemeleri otomatik denetle",
 		"Discord App Access {new} ön sürümü mevcut (yüklü: {old}).\nÖn sürümler daha az test edilmiştir ve kararlı sürümlerden daha fazla hata içerebilir.\nŞimdi indirilip yüklensin mi?",
 		"Ön &sürümleri de sun (deneme sürümleri)",
 		"&Kararlı sürümü denetle",
@@ -658,7 +658,7 @@ TRADUCTIONS = {
 		"Režim procházení zapnut v aplikaci Discord",
 		"Režim procházení vypnut v aplikaci Discord, klávesová navigace aplikace Discord",
 		"Používat &režim prohlížení v nové aplikaci Discord",
-		"Jednou denně hledat &aktualizace na GitHub",
+		"Automaticky hledat &aktualizace na GitHubu",
 		"Je k dispozici předběžná verze {new} Discord App Access (nainstalována: {old}).\nPředběžné verze jsou méně otestované a mohou mít více chyb než stabilní verze.\nStáhnout a nainstalovat nyní?",
 		"Nabízet také &předběžné verze (testovací verze)",
 		"Vyhledat &stabilní verzi",
@@ -712,7 +712,7 @@ TRADUCTIONS = {
 		"Böngészési mód bekapcsolva a Discordban",
 		"Böngészési mód kikapcsolva a Discordban, a Discord billentyűzetes navigációja",
 		"&Böngészőmód használata az új Discord alkalmazásban",
-		"Naponta egyszer &frissítések keresése a GitHubon",
+		"&Frissítések automatikus keresése a GitHubon",
 		"Elérhető a Discord App Access {new} előzetes verziója (telepítve: {old}).\nAz előzetes verziók kevésbé teszteltek, és több hibát tartalmazhatnak a stabil verzióknál.\nLetölti és telepíti most?",
 		"&Előzetes verziók (tesztverziók) felkínálása is",
 		"&Stabil verzió keresése",
@@ -766,7 +766,7 @@ TRADUCTIONS = {
 		"Mod de navigare activat în Discord",
 		"Mod de navigare dezactivat în Discord, navigarea de la tastatură din Discord",
 		"Folosește modul de &navigare în noua aplicație Discord",
-		"Caută &actualizări pe GitHub o dată pe zi",
+		"Caută automat &actualizări pe GitHub",
 		"Versiunea preliminară {new} a Discord App Access este disponibilă (instalată: {old}).\nVersiunile preliminare sunt mai puțin testate și pot avea mai multe erori decât cele stabile.\nO descărcați și o instalați acum?",
 		"Oferă și &versiuni preliminare (versiuni de test)",
 		"Caută o versiune &stabilă",
@@ -820,7 +820,7 @@ TRADUCTIONS = {
 		"Selaustila käytössä Discordissa",
 		"Selaustila pois käytöstä Discordissa, Discordin oma näppäimistöselaus",
 		"Käytä &selaustilaa uudessa Discord-sovelluksessa",
-		"Tarkista &päivitykset GitHubista kerran päivässä",
+		"Tarkista &päivitykset GitHubista automaattisesti",
 		"Discord App Access -esiversio {new} on saatavilla (asennettu: {old}).\nEsiversioita on testattu vähemmän, ja niissä voi olla enemmän virheitä kuin vakaissa versioissa.\nLadataanko ja asennetaanko se nyt?",
 		"Tarjoa myös &esiversiot (testiversiot)",
 		"Etsi &vakaa versio",
@@ -874,7 +874,7 @@ TRADUCTIONS = {
 		"Bläddringsläge på i Discord",
 		"Bläddringsläge av i Discord, Discords tangentbordsnavigering",
 		"Använd &läsläge i den nya Discord-appen",
-		"Sök efter &uppdateringar på GitHub en gång om dagen",
+		"Sök efter &uppdateringar på GitHub automatiskt",
 		"Discord App Access förhandsversion {new} finns (installerad: {old}).\nFörhandsversioner är mindre testade och kan ha fler fel än stabila versioner.\nLadda ner och installera nu?",
 		"Erbjud även &förhandsversioner (testversioner)",
 		"Sök efter en &stabil version",
@@ -928,7 +928,7 @@ TRADUCTIONS = {
 		"Gennemsynstilstand til i Discord",
 		"Gennemsynstilstand fra i Discord, Discords tastaturnavigation",
 		"Brug &gennemsynstilstand i den nye Discord-app",
-		"Søg efter &opdateringer på GitHub én gang om dagen",
+		"Søg automatisk efter &opdateringer på GitHub",
 		"Discord App Access prøveversion {new} er tilgængelig (installeret: {old}).\nPrøveversioner er mindre testede og kan have flere fejl end stabile versioner.\nHent og installer nu?",
 		"Tilbyd også &prøveversioner (testversioner)",
 		"Søg efter en &stabil version",
@@ -982,7 +982,7 @@ TRADUCTIONS = {
 		"Lesemodus på i Discord",
 		"Lesemodus av i Discord, tastaturnavigasjon i Discord",
 		"Bruk &nettmodus i den nye Discord-appen",
-		"Se etter &oppdateringer på GitHub én gang om dagen",
+		"Se etter &oppdateringer på GitHub automatisk",
 		"Discord App Access forhåndsversjon {new} er tilgjengelig (installert: {old}).\nForhåndsversjoner er mindre testet og kan ha flere feil enn stabile versjoner.\nLaste ned og installere nå?",
 		"Tilby også &forhåndsversjoner (testversjoner)",
 		"Se etter en &stabil versjon",
@@ -1036,7 +1036,7 @@ TRADUCTIONS = {
 		"Način pregledavanja uključen u aplikaciji Discord",
 		"Način pregledavanja isključen u aplikaciji Discord, Discordova navigacija tipkovnicom",
 		"Koristi &način pregledavanja u novoj aplikaciji Discord",
-		"Jednom dnevno provjeri &ažuriranja na GitHubu",
+		"Automatski provjeri &ažuriranja na GitHubu",
 		"Dostupna je probna verzija {new} dodatka Discord App Access (instalirana: {old}).\nProbne verzije manje su testirane i mogu imati više grešaka od stabilnih verzija.\nPreuzeti i instalirati sada?",
 		"Nudi i &probne verzije (testne verzije)",
 		"Potraži &stabilnu verziju",
@@ -1090,7 +1090,7 @@ TRADUCTIONS = {
 		"Naršymo režimas įjungtas Discord programoje",
 		"Naršymo režimas išjungtas Discord programoje, Discord naršymas klaviatūra",
 		"Naudoti &naršymo veikseną naujoje Discord programoje",
-		"Kartą per dieną &tikrinti naujinimus GitHub",
+		"Automatiškai &tikrinti naujinimus GitHub",
 		"Yra Discord App Access išankstinė {new} versija (įdiegta: {old}).\nIšankstinės versijos yra mažiau išbandytos ir gali turėti daugiau klaidų nei stabilios versijos.\nAtsisiųsti ir įdiegti dabar?",
 		"Siūlyti ir &išankstines versijas (bandomąsias versijas)",
 		"Ieškoti &stabilios versijos",
@@ -1144,7 +1144,7 @@ TRADUCTIONS = {
 		"Λειτουργία περιήγησης ενεργή στο Discord",
 		"Λειτουργία περιήγησης ανενεργή στο Discord, πλοήγηση με πληκτρολόγιο του Discord",
 		"Χρήση &λειτουργίας περιήγησης στη νέα εφαρμογή Discord",
-		"Έλεγχος για &ενημερώσεις στο GitHub μία φορά την ημέρα",
+		"Αυτόματος έλεγχος για &ενημερώσεις στο GitHub",
 		"Η προ-έκδοση {new} του Discord App Access είναι διαθέσιμη (εγκατεστημένη: {old}).\nΟι προ-εκδόσεις έχουν δοκιμαστεί λιγότερο και μπορεί να έχουν περισσότερα σφάλματα από τις σταθερές εκδόσεις.\nΛήψη και εγκατάσταση τώρα;",
 		"Προσφορά και &προ-εκδόσεων (δοκιμαστικές εκδόσεις)",
 		"Αναζήτηση &σταθερής έκδοσης",
@@ -1198,7 +1198,7 @@ TRADUCTIONS = {
 		"Режим на преглед включен в Discord",
 		"Режим на преглед изключен в Discord, навигация с клавиатурата на Discord",
 		"Използване на &режима на разглеждане в новото приложение Discord",
-		"Проверка за &актуализации в GitHub веднъж дневно",
+		"Автоматична проверка за &актуализации в GitHub",
 		"Налична е предварителна версия {new} на Discord App Access (инсталирана: {old}).\nПредварителните версии са по-малко тествани и може да имат повече грешки от стабилните.\nДа се изтегли и инсталира ли сега?",
 		"Предлагане и на &предварителни версии (тестови версии)",
 		"Търсене на &стабилна версия",
@@ -1252,7 +1252,7 @@ TRADUCTIONS = {
 		"Discord のブラウズモードオン",
 		"Discord のブラウズモードオフ、Discord のキーボード操作",
 		"Discord の新しいアプリでブラウズモードを使う(&B)",
-		"1 日に 1 回 GitHub でアップデートを確認する(&U)",
+		"GitHub でアップデートを自動的に確認する(&U)",
 		"Discord App Access のプレリリース版 {new} が利用可能です (インストール済み: {old})。\nプレリリース版は十分にテストされておらず、安定版よりも不具合が多い可能性があります。\n今すぐダウンロードしてインストールしますか?",
 		"プレリリース版 (テスト版) も提案する(&P)",
 		"安定版を確認する(&S)",
@@ -1306,7 +1306,7 @@ TRADUCTIONS = {
 		"Discord 탐색 모드 켜짐",
 		"Discord 탐색 모드 꺼짐, Discord 키보드 탐색",
 		"새 Discord 앱에서 브라우즈 모드 사용(&B)",
-		"하루에 한 번 GitHub에서 업데이트 확인(&U)",
+		"GitHub에서 업데이트 자동 확인(&U)",
 		"Discord App Access {new} 시험판을 사용할 수 있습니다 (설치됨: {old}).\n시험판은 충분히 테스트되지 않아 안정 버전보다 오류가 더 많을 수 있습니다.\n지금 다운로드하여 설치할까요?",
 		"시험판(테스트 버전)도 제공(&P)",
 		"안정 버전 확인(&S)",
@@ -1360,7 +1360,7 @@ TRADUCTIONS = {
 		"Discord 中的浏览模式已开启",
 		"Discord 中的浏览模式已关闭，使用 Discord 键盘导航",
 		"在 Discord 新应用中使用浏览模式(&B)",
-		"每天在 GitHub 上检查一次更新(&U)",
+		"自动在 GitHub 上检查更新(&U)",
 		"Discord App Access {new} 预发布版本可用（已安装：{old}）。\n预发布版本测试不够充分，可能比稳定版本有更多错误。\n现在下载并安装吗？",
 		"同时提供预发布版本（测试版）(&P)",
 		"检查稳定版本(&S)",
@@ -1414,7 +1414,7 @@ TRADUCTIONS = {
 		"Discord 中的瀏覽模式已開啟",
 		"Discord 中的瀏覽模式已關閉，使用 Discord 鍵盤導覽",
 		"在 Discord 新應用程式中使用瀏覽模式(&B)",
-		"每天在 GitHub 上檢查一次更新(&U)",
+		"自動在 GitHub 上檢查更新(&U)",
 		"Discord App Access {new} 預先發行版本可用（已安裝：{old}）。\n預先發行版本測試不夠充分，可能比穩定版本有更多錯誤。\n現在下載並安裝嗎？",
 		"同時提供預先發行版本（測試版）(&P)",
 		"檢查穩定版本(&S)",
@@ -1468,7 +1468,7 @@ TRADUCTIONS = {
 		"Chế độ duyệt đã bật trong Discord",
 		"Chế độ duyệt đã tắt trong Discord, điều hướng bằng bàn phím của Discord",
 		"Dùng chế độ &duyệt trong ứng dụng Discord mới",
-		"Kiểm tra &cập nhật trên GitHub mỗi ngày một lần",
+		"Tự động kiểm tra &cập nhật trên GitHub",
 		"Đã có bản phát hành trước {new} của Discord App Access (đã cài: {old}).\nBản phát hành trước ít được kiểm thử hơn và có thể có nhiều lỗi hơn bản ổn định.\nTải xuống và cài đặt ngay?",
 		"Đề xuất cả &bản phát hành trước (bản thử nghiệm)",
 		"&Kiểm tra bản ổn định",
@@ -1522,7 +1522,7 @@ TRADUCTIONS = {
 		"โหมดการเรียกดูเปิดอยู่ใน Discord",
 		"โหมดการเรียกดูปิดอยู่ใน Discord ใช้การนำทางด้วยแป้นพิมพ์ของ Discord",
 		"ใช้โหมดการเรียกดูในแอป Discord ใหม่(&B)",
-		"ตรวจสอบการอัปเดตบน GitHub วันละครั้ง(&U)",
+		"ตรวจสอบการอัปเดตบน GitHub โดยอัตโนมัติ(&U)",
 		"Discord App Access รุ่นก่อนวางจำหน่าย {new} พร้อมใช้งาน (ติดตั้งอยู่: {old})\nรุ่นก่อนวางจำหน่ายผ่านการทดสอบน้อยกว่า และอาจมีข้อบกพร่องมากกว่ารุ่นเสถียร\nดาวน์โหลดและติดตั้งตอนนี้หรือไม่?",
 		"เสนอรุ่นก่อนวางจำหน่าย (รุ่นทดสอบ) ด้วย(&P)",
 		"ตรวจหารุ่นเสถียร(&S)",
@@ -1576,7 +1576,7 @@ TRADUCTIONS = {
 		"Discord में ब्राउज़ मोड चालू",
 		"Discord में ब्राउज़ मोड बंद, Discord का कीबोर्ड नेविगेशन",
 		"Discord के नए ऐप में ब्राउज़ मोड का उपयोग करें(&B)",
-		"दिन में एक बार GitHub पर अपडेट जाँचें(&U)",
+		"GitHub पर अपडेट अपने आप जाँचें(&U)",
 		"Discord App Access का प्री-रिलीज़ संस्करण {new} उपलब्ध है (स्थापित: {old})।\nप्री-रिलीज़ संस्करणों का परीक्षण कम हुआ होता है और उनमें स्थिर संस्करणों से अधिक बग हो सकते हैं।\nक्या अभी डाउनलोड करके स्थापित करें?",
 		"प्री-रिलीज़ संस्करण (परीक्षण संस्करण) भी प्रस्तावित करें(&P)",
 		"स्थिर संस्करण जाँचें(&S)",
@@ -1630,7 +1630,7 @@ TRADUCTIONS = {
 		"Mode jelajah aktif di Discord",
 		"Mode jelajah nonaktif di Discord, navigasi keyboard Discord",
 		"Gunakan mode &jelajah di aplikasi Discord baru",
-		"Periksa &pembaruan di GitHub sekali sehari",
+		"Periksa &pembaruan di GitHub secara otomatis",
 		"Discord App Access versi prarilis {new} tersedia (terpasang: {old}).\nVersi prarilis kurang teruji dan mungkin memiliki lebih banyak bug daripada versi stabil.\nUnduh dan pasang sekarang?",
 		"Tawarkan juga &versi prarilis (versi uji coba)",
 		"Periksa versi &stabil",
@@ -1655,7 +1655,7 @@ DESCRIPTIONS = {
 - Both apps: the camera, screen share and activity buttons say what they do.
 - New app, NVDA+alt+n: switches at any time between the add-on's browse mode and Discord's own keyboard navigation, where all of Discord's shortcuts reach it.
 - NVDA+alt+r: writes an anonymous report on the current element, to help fix a problem.
-- Once a day, looks for a new version on GitHub and asks: install now, tomorrow or in 7 days (not when installed from the Add-on Store).
+- Each time NVDA starts and every 3 hours, looks for a new version on GitHub and asks: install now, tomorrow, in 3 days or in 7 days (not when installed from the Add-on Store).
 - Works alongside the Discord Message Hotkeys add-on.""",
 	"fr": """Rend les deux applications Discord pour ordinateur plus faciles à utiliser avec NVDA, dans toutes les langues de Discord : la nouvelle, écrite en Rust (Phoenix), et l'ancienne.
 - Nouvelle application (Phoenix) : mode navigation, comme sur une page web et dans l'ancienne application : les flèches lisent la fenêtre, les touches de navigation rapide marchent (H pour chaque message, D pour les régions, B, K, E, F...), NVDA+F7 liste les éléments, Entrée active, Maj avec les flèches sélectionne du texte.
@@ -1670,7 +1670,7 @@ DESCRIPTIONS = {
 - Les deux applications : les boutons caméra, partage d'écran et activité disent ce qu'ils font.
 - Nouvelle application, NVDA+alt+n : passe à tout moment du mode navigation de l'extension à la navigation au clavier propre à Discord, où tous les raccourcis de Discord lui arrivent.
 - NVDA+alt+r : écrit un rapport anonyme sur l'élément en cours, pour aider à corriger un problème.
-- Une fois par jour, cherche une nouvelle version sur GitHub et demande : installer maintenant, demain ou dans 7 jours (pas si l'extension vient de l'Add-on Store).
+- À chaque démarrage de NVDA et toutes les 3 heures, cherche une nouvelle version sur GitHub et demande : installer maintenant, demain, dans 3 jours ou dans 7 jours (pas si l'extension vient de l'Add-on Store).
 - Fonctionne avec l'extension Discord Message Hotkeys.""",
 	"de": """Macht beide Discord-Desktop-Apps mit NVDA leichter bedienbar, in jeder Sprache von Discord: die neue, in Rust geschriebene App (Phoenix) und die ältere App.
 - Neue App (Phoenix): Lesemodus, wie auf einer Webseite und in der älteren App: die Pfeiltasten lesen das Fenster, die Schnellnavigationstasten funktionieren (H für jede Nachricht, D für Bereiche, B, K, E, F ...), NVDA+F7 listet die Elemente auf, Eingabe aktiviert, Umschalt mit den Pfeiltasten markiert Text.
@@ -1685,7 +1685,7 @@ DESCRIPTIONS = {
 - Beide Apps: Die Schaltflächen für Kamera, Bildschirmübertragung und Aktivität sagen, was sie tun.
 - Neue App, NVDA+Alt+N: wechselt jederzeit zwischen dem Browse-Modus der Erweiterung und der eigenen Tastaturnavigation von Discord, bei der alle Tastenkürzel von Discord dort ankommen.
 - NVDA+Alt+R: schreibt einen anonymen Bericht über das aktuelle Element, um ein Problem beheben zu helfen.
-- Sucht einmal am Tag auf GitHub nach einer neuen Version und fragt: jetzt installieren, morgen oder in 7 Tagen (nicht bei Installation aus dem Add-on-Store).
+- Sucht bei jedem Start von NVDA und alle 3 Stunden auf GitHub nach einer neuen Version und fragt: jetzt installieren, morgen, in 3 Tagen oder in 7 Tagen (nicht bei Installation aus dem Add-on-Store).
 - Funktioniert zusammen mit der Erweiterung Discord Message Hotkeys.""",
 	"es": """Hace que las dos aplicaciones de escritorio de Discord sean más fáciles de usar con NVDA, en todos los idiomas de Discord: la nueva, escrita en Rust (Phoenix), y la antigua.
 - Aplicación nueva (Phoenix): modo exploración, como en una página web y en la aplicación antigua: las flechas leen la ventana, funcionan las teclas de navegación rápida (H para cada mensaje, D para las regiones, B, K, E, F...), NVDA+F7 enumera los elementos, Intro activa, Mayús con las flechas selecciona texto.
@@ -1700,7 +1700,7 @@ DESCRIPTIONS = {
 - Las dos aplicaciones: los botones de cámara, compartir pantalla y actividad dicen lo que hacen.
 - Aplicación nueva, NVDA+alt+n: cambia en cualquier momento entre el modo exploración del complemento y la navegación con teclado propia de Discord, donde le llegan todos los atajos de Discord.
 - NVDA+alt+r: escribe un informe anónimo sobre el elemento actual, para ayudar a corregir un problema.
-- Una vez al día, busca una nueva versión en GitHub y pregunta: instalar ahora, mañana o en 7 días (no si se instaló desde la Tienda de complementos).
+- Cada vez que se inicia NVDA y cada 3 horas, busca una nueva versión en GitHub y pregunta: instalar ahora, mañana, en 3 días o en 7 días (no si se instaló desde la Tienda de complementos).
 - Funciona junto con el complemento Discord Message Hotkeys.""",
 	"pt_BR": """Torna os dois aplicativos de desktop do Discord mais fáceis de usar com o NVDA, em todos os idiomas do Discord: o novo, escrito em Rust (Phoenix), e o antigo.
 - Aplicativo novo (Phoenix): modo de navegação, como em uma página da web e no aplicativo antigo: as setas leem a janela, as teclas de navegação rápida funcionam (H para cada mensagem, D para as regiões, B, K, E, F...), NVDA+F7 lista os elementos, Enter ativa, Shift com as setas seleciona texto.
@@ -1715,7 +1715,7 @@ DESCRIPTIONS = {
 - Os dois aplicativos: os botões de câmera, compartilhamento de tela e atividade dizem o que fazem.
 - Aplicativo novo, NVDA+alt+n: alterna a qualquer momento entre o modo de navegação do complemento e a navegação pelo teclado própria do Discord, onde todos os atalhos do Discord chegam a ele.
 - NVDA+alt+r: grava um relatório anônimo sobre o elemento atual, para ajudar a corrigir um problema.
-- Uma vez por dia, procura uma nova versão no GitHub e pergunta: instalar agora, amanhã ou em 7 dias (não quando instalado pela Loja de complementos).
+- Sempre que o NVDA inicia e a cada 3 horas, procura uma nova versão no GitHub e pergunta: instalar agora, amanhã, em 3 dias ou em 7 dias (não quando instalado pela Loja de complementos).
 - Funciona junto com o complemento Discord Message Hotkeys.""",
 	"it": """Rende entrambe le app desktop di Discord più facili da usare con NVDA, in tutte le lingue di Discord: la nuova, scritta in Rust (Phoenix), e quella vecchia.
 - App nuova (Phoenix): modalità navigazione, come in una pagina web e nell'app vecchia: le frecce leggono la finestra, i tasti di navigazione rapida funzionano (H per ogni messaggio, D per le regioni, B, K, E, F...), NVDA+F7 elenca gli elementi, Invio attiva, Maiusc con le frecce seleziona il testo.
@@ -1730,7 +1730,7 @@ DESCRIPTIONS = {
 - Entrambe le app: I pulsanti fotocamera, condivisione schermo e attività dicono cosa fanno.
 - App nuova, NVDA+alt+n: passa in qualsiasi momento dalla modalità navigazione del componente aggiuntivo alla navigazione da tastiera propria di Discord, dove gli arrivano tutte le scorciatoie di Discord.
 - NVDA+alt+r: scrive un rapporto anonimo sull'elemento corrente, per aiutare a correggere un problema.
-- Una volta al giorno cerca una nuova versione su GitHub e chiede: installa ora, domani o tra 7 giorni (non se installato dallo Store dei componenti aggiuntivi).
+- A ogni avvio di NVDA e ogni 3 ore cerca una nuova versione su GitHub e chiede: installa ora, domani, tra 3 giorni o tra 7 giorni (non se installato dallo Store dei componenti aggiuntivi).
 - Funziona insieme al componente aggiuntivo Discord Message Hotkeys.""",
 	"nl": """Maakt beide Discord-desktopapps gemakkelijker te gebruiken met NVDA, in elke taal van Discord: de nieuwe app, geschreven in Rust (Phoenix), en de oudere app.
 - Nieuwe app (Phoenix): browsemodus, zoals op een webpagina en in de oudere app: de pijltjestoetsen lezen het venster, de snelnavigatietoetsen werken (H voor elk bericht, D voor regio's, B, K, E, F...), NVDA+F7 toont de elementen in een lijst, Enter activeert, Shift met de pijltjestoetsen selecteert tekst.
@@ -1745,7 +1745,7 @@ DESCRIPTIONS = {
 - Beide apps: de knoppen voor camera, scherm delen en activiteit zeggen wat ze doen.
 - Nieuwe app, NVDA+alt+n: schakelt op elk moment tussen de bladermodus van de add-on en de eigen toetsenbordnavigatie van Discord, waarbij alle sneltoetsen van Discord Discord bereiken.
 - NVDA+alt+r: schrijft een anoniem rapport over het huidige element, om een probleem te helpen oplossen.
-- Zoekt eenmaal per dag op GitHub naar een nieuwe versie en vraagt: nu installeren, morgen of over 7 dagen (niet bij installatie via de Add-on Store).
+- Zoekt telkens als NVDA start en om de 3 uur op GitHub naar een nieuwe versie en vraagt: nu installeren, morgen, over 3 dagen of over 7 dagen (niet bij installatie via de Add-on Store).
 - Werkt samen met de add-on Discord Message Hotkeys.""",
 	"pl": """Ułatwia korzystanie z obu aplikacji Discord na komputerze z NVDA, w każdym języku Discorda: nowej, napisanej w Rust (Phoenix), i starszej.
 - Nowa aplikacja (Phoenix): tryb przeglądania, jak na stronie internetowej i w starszej aplikacji: strzałki czytają okno, działają klawisze szybkiej nawigacji (H dla każdej wiadomości, D dla regionów, B, K, E, F...), NVDA+F7 wyświetla listę elementów, Enter aktywuje, Shift ze strzałkami zaznacza tekst.
@@ -1760,7 +1760,7 @@ DESCRIPTIONS = {
 - Obie aplikacje: przyciski kamery, udostępniania ekranu i aktywności mówią, co robią.
 - Nowa aplikacja, NVDA+alt+n: w dowolnym momencie przełącza między trybem przeglądania dodatku a własną nawigacją klawiaturą aplikacji Discord, w której docierają do niej wszystkie skróty Discorda.
 - NVDA+alt+r: zapisuje anonimowy raport o bieżącym elemencie, aby pomóc naprawić problem.
-- Raz dziennie sprawdza nową wersję na GitHub i pyta: zainstaluj teraz, jutro lub za 7 dni (nie gdy zainstalowano ze Sklepu z dodatkami).
+- Przy każdym uruchomieniu NVDA i co 3 godziny sprawdza nową wersję na GitHub i pyta: zainstaluj teraz, jutro, za 3 dni lub za 7 dni (nie gdy zainstalowano ze Sklepu z dodatkami).
 - Działa razem z dodatkiem Discord Message Hotkeys.""",
 	"ru": """Упрощает работу с обоими настольными приложениями Discord в NVDA, на любом языке Discord: новым, написанным на Rust (Phoenix), и старым.
 - Новое приложение (Phoenix): режим просмотра, как на веб-странице и в старом приложении: стрелки читают окно, работают клавиши быстрой навигации (H для каждого сообщения, D для областей, B, K, E, F...), NVDA+F7 выводит список элементов, Enter активирует, Shift со стрелками выделяет текст.
@@ -1775,7 +1775,7 @@ DESCRIPTIONS = {
 - Оба приложения: кнопки камеры, демонстрации экрана и активности говорят, что они делают.
 - Новое приложение, NVDA+alt+n: в любой момент переключает между режимом просмотра дополнения и собственной навигацией с клавиатуры Discord, при которой до Discord доходят все его сочетания клавиш.
 - NVDA+alt+r: записывает анонимный отчёт о текущем элементе, чтобы помочь исправить проблему.
-- Раз в день ищет новую версию на GitHub и спрашивает: установить сейчас, завтра или через 7 дней (не при установке из магазина дополнений).
+- При каждом запуске NVDA и каждые 3 часа ищет новую версию на GitHub и спрашивает: установить сейчас, завтра, через 3 дня или через 7 дней (не при установке из магазина дополнений).
 - Работает вместе с дополнением Discord Message Hotkeys.""",
 	"uk": """Полегшує роботу з обома настільними програмами Discord у NVDA, будь-якою мовою Discord: новою, написаною на Rust (Phoenix), і старою.
 - Нова програма (Phoenix): режим перегляду, як на вебсторінці та в старій програмі: стрілки читають вікно, працюють клавіші швидкої навігації (H для кожного повідомлення, D для областей, B, K, E, F...), NVDA+F7 показує список елементів, Enter активує, Shift зі стрілками виділяє текст.
@@ -1790,7 +1790,7 @@ DESCRIPTIONS = {
 - Обидві програми: кнопки камери, демонстрації екрана й активності кажуть, що вони роблять.
 - Нова програма, NVDA+alt+n: у будь-який момент перемикає між режимом перегляду додатка та власною навігацією клавіатурою Discord, за якої до Discord доходять усі його комбінації клавіш.
 - NVDA+alt+r: записує анонімний звіт про поточний елемент, щоб допомогти виправити проблему.
-- Раз на день шукає нову версію на GitHub і питає: встановити зараз, завтра чи через 7 днів (не при встановленні з крамниці додатків).
+- Під час кожного запуску NVDA і кожні 3 години шукає нову версію на GitHub і питає: встановити зараз, завтра, через 3 дні чи через 7 днів (не при встановленні з крамниці додатків).
 - Працює разом із додатком Discord Message Hotkeys.""",
 	"tr": """Her iki Discord masaüstü uygulamasını NVDA ile, Discord'un tüm dillerinde daha kolay kullanılır hale getirir: Rust ile yazılmış yeni uygulama (Phoenix) ve eski uygulama.
 - Yeni uygulama (Phoenix): bir web sayfasında ve eski uygulamada olduğu gibi tarama kipi: oklar pencereyi okur, hızlı gezinme tuşları çalışır (her mesaj için H, bölgeler için D, B, K, E, F...), NVDA+F7 öğeleri listeler, Enter etkinleştirir, Shift ile oklar metni seçer.
@@ -1805,7 +1805,7 @@ DESCRIPTIONS = {
 - Her iki uygulama: kamera, ekran paylaşımı ve etkinlik düğmeleri ne yaptıklarını söyler.
 - Yeni uygulama, NVDA+alt+n: istediğiniz an eklentinin tarama kipi ile Discord'un kendi klavye gezinmesi arasında geçiş yapar; bu gezinmede Discord'un tüm kısayolları ona ulaşır.
 - NVDA+alt+r: bir sorunu düzeltmeye yardım etmek için geçerli öğe hakkında anonim rapor yazar.
-- Günde bir kez GitHub'da yeni sürüm arar ve sorar: şimdi yükle, yarın veya 7 gün sonra (Eklenti Mağazası'ndan yüklendiğinde değil).
+- NVDA her başladığında ve 3 saatte bir GitHub'da yeni sürüm arar ve sorar: şimdi yükle, yarın, 3 gün sonra veya 7 gün sonra (Eklenti Mağazası'ndan yüklendiğinde değil).
 - Discord Message Hotkeys eklentisiyle birlikte çalışır.""",
 	"cs": """Usnadňuje používání obou desktopových aplikací Discord s NVDA, ve všech jazycích Discordu: nové, napsané v Rustu (Phoenix), i staré.
 - Nová aplikace (Phoenix): režim prohlížení, jako na webové stránce a ve staré aplikaci: šipky čtou okno, fungují klávesy rychlé navigace (H pro každou zprávu, D pro oblasti, B, K, E, F...), NVDA+F7 vypíše prvky, Enter aktivuje, Shift se šipkami vybírá text.
@@ -1820,7 +1820,7 @@ DESCRIPTIONS = {
 - Obě aplikace: tlačítka kamery, sdílení obrazovky a aktivity říkají, co dělají.
 - Nová aplikace, NVDA+alt+n: kdykoli přepíná mezi režimem procházení doplňku a vlastní klávesovou navigací aplikace Discord, kde k ní dorazí všechny klávesové zkratky Discordu.
 - NVDA+alt+r: zapíše anonymní zprávu o aktuálním prvku, aby pomohla opravit problém.
-- Jednou denně hledá novou verzi na GitHubu a zeptá se: instalovat nyní, zítra nebo za 7 dní (ne při instalaci z Obchodu s doplňky).
+- Při každém spuštění NVDA a každé 3 hodiny hledá novou verzi na GitHubu a zeptá se: instalovat nyní, zítra, za 3 dny nebo za 7 dní (ne při instalaci z Obchodu s doplňky).
 - Funguje společně s doplňkem Discord Message Hotkeys.""",
 	"hu": """Megkönnyíti mindkét Discord asztali alkalmazás használatát NVDA-val, a Discord minden nyelvén: az új, Rustban írt alkalmazásét (Phoenix) és a régiét.
 - Új alkalmazás (Phoenix): böngészési mód, mint egy weboldalon és a régi alkalmazásban: a nyilak olvassák az ablakot, a gyorsnavigációs billentyűk működnek (H minden üzenethez, D a régiókhoz, B, K, E, F...), az NVDA+F7 listázza az elemeket, az Enter aktivál, a Shift a nyilakkal szöveget jelöl ki.
@@ -1835,7 +1835,7 @@ DESCRIPTIONS = {
 - Mindkét alkalmazás: A kamera, képernyőmegosztás és tevékenység gombok megmondják, mit csinálnak.
 - Új alkalmazás, NVDA+alt+n: bármikor vált a bővítmény böngészési módja és a Discord saját billentyűzetes navigációja között, ahol a Discord összes billentyűparancsa eljut hozzá.
 - NVDA+alt+r: névtelen jelentést ír az aktuális elemről, hogy segítsen egy hiba javításában.
-- Naponta egyszer új verziót keres a GitHubon, és megkérdezi: telepítés most, holnap vagy 7 nap múlva (nem, ha a Kiegészítőboltból lett telepítve).
+- Az NVDA minden indításakor és 3 óránként új verziót keres a GitHubon, és megkérdezi: telepítés most, holnap, 3 nap múlva vagy 7 nap múlva (nem, ha a Kiegészítőboltból lett telepítve).
 - Együttműködik a Discord Message Hotkeys kiegészítővel.""",
 	"ro": """Face ambele aplicații desktop Discord mai ușor de folosit cu NVDA, în toate limbile Discord: cea nouă, scrisă în Rust (Phoenix), și cea veche.
 - Aplicația nouă (Phoenix): modul de navigare, ca pe o pagină web și în aplicația veche: săgețile citesc fereastra, tastele de navigare rapidă funcționează (H pentru fiecare mesaj, D pentru regiuni, B, K, E, F...), NVDA+F7 listează elementele, Enter activează, Shift cu săgețile selectează textul.
@@ -1850,7 +1850,7 @@ DESCRIPTIONS = {
 - Ambele aplicații: butoanele de cameră, partajare ecran și activitate spun ce fac.
 - Aplicația nouă, NVDA+alt+n: comută oricând între modul de navigare al extensiei și navigarea de la tastatură proprie Discord, unde ajung la Discord toate comenzile rapide ale acestuia.
 - NVDA+alt+r: scrie un raport anonim despre elementul curent, pentru a ajuta la corectarea unei probleme.
-- O dată pe zi caută o versiune nouă pe GitHub și întreabă: instalează acum, mâine sau peste 7 zile (nu când a fost instalat din Magazinul de suplimente).
+- La fiecare pornire a NVDA și la fiecare 3 ore caută o versiune nouă pe GitHub și întreabă: instalează acum, mâine, peste 3 zile sau peste 7 zile (nu când a fost instalat din Magazinul de suplimente).
 - Funcționează împreună cu suplimentul Discord Message Hotkeys.""",
 	"fi": """Helpottaa kummankin Discordin työpöytäsovelluksen käyttöä NVDA:lla, kaikilla Discordin kielillä: uuden, Rustilla kirjoitetun sovelluksen (Phoenix) ja vanhan.
 - Uusi sovellus (Phoenix): selaustila, kuten verkkosivulla ja vanhassa sovelluksessa: nuolet lukevat ikkunaa, pikanavigointinäppäimet toimivat (H jokaiselle viestille, D alueille, B, K, E, F...), NVDA+F7 luettelee elementit, Enter aktivoi, Vaihto nuolten kanssa valitsee tekstiä.
@@ -1865,7 +1865,7 @@ DESCRIPTIONS = {
 - Molemmat sovellukset: kameran, näytön jaon ja aktiviteetin painikkeet kertovat, mitä ne tekevät.
 - Uusi sovellus, NVDA+alt+n: vaihtaa milloin tahansa lisäosan selaustilan ja Discordin oman näppäimistöselauksen välillä, jossa kaikki Discordin pikanäppäimet pääsevät Discordille.
 - NVDA+alt+r: kirjoittaa anonyymin raportin nykyisestä elementistä ongelman korjaamisen avuksi.
-- Etsii kerran päivässä uutta versiota GitHubista ja kysyy: asenna nyt, huomenna vai 7 päivän päästä (ei, jos asennettu lisäosakaupasta).
+- Etsii uutta versiota GitHubista aina kun NVDA käynnistyy ja 3 tunnin välein ja kysyy: asenna nyt, huomenna, 3 päivän päästä vai 7 päivän päästä (ei, jos asennettu lisäosakaupasta).
 - Toimii yhdessä Discord Message Hotkeys -lisäosan kanssa.""",
 	"sv": """Gör båda Discords skrivbordsappar lättare att använda med NVDA, på alla Discords språk: den nya, skriven i Rust (Phoenix), och den äldre.
 - Nya appen (Phoenix): bläddringsläge, som på en webbsida och i den äldre appen: pilarna läser fönstret, snabbnavigeringstangenterna fungerar (H för varje meddelande, D för regioner, B, K, E, F...), NVDA+F7 listar elementen, Retur aktiverar, Skift med pilarna markerar text.
@@ -1880,7 +1880,7 @@ DESCRIPTIONS = {
 - Båda apparna: knapparna för kamera, skärmdelning och aktivitet säger vad de gör.
 - Nya appen, NVDA+alt+n: växlar när som helst mellan tilläggets bläddringsläge och Discords egen tangentbordsnavigering, där alla Discords kortkommandon når Discord.
 - NVDA+alt+r: skriver en anonym rapport om det aktuella elementet, för att hjälpa till att rätta ett problem.
-- Söker en gång om dagen efter en ny version på GitHub och frågar: installera nu, i morgon eller om 7 dagar (inte när tillägget installerats från tilläggsbutiken).
+- Söker varje gång NVDA startar och var tredje timme efter en ny version på GitHub och frågar: installera nu, i morgon, om 3 dagar eller om 7 dagar (inte när tillägget installerats från tilläggsbutiken).
 - Fungerar tillsammans med tillägget Discord Message Hotkeys.""",
 	"da": """Gør begge Discords skrivebordsapps lettere at bruge med NVDA, på alle Discords sprog: den nye, skrevet i Rust (Phoenix), og den ældre.
 - Ny app (Phoenix): gennemsynstilstand, som på en webside og i den ældre app: pilene læser vinduet, de hurtige navigationstaster virker (H for hver besked, D for områder, B, K, E, F...), NVDA+F7 viser elementerne på en liste, Enter aktiverer, Skift med pilene markerer tekst.
@@ -1895,7 +1895,7 @@ DESCRIPTIONS = {
 - Begge apps: knapperne til kamera, skærmdeling og aktivitet siger, hvad de gør.
 - Ny app, NVDA+alt+n: skifter når som helst mellem tilføjelsens gennemsynstilstand og Discords egen tastaturnavigation, hvor alle Discords genvejstaster når frem til Discord.
 - NVDA+alt+r: skriver en anonym rapport om det aktuelle element for at hjælpe med at rette et problem.
-- Søger en gang om dagen efter en ny version på GitHub og spørger: installer nu, i morgen eller om 7 dage (ikke når tilføjelsen er installeret fra tilføjelsesbutikken).
+- Søger, hver gang NVDA starter, og hver tredje time efter en ny version på GitHub og spørger: installer nu, i morgen, om 3 dage eller om 7 dage (ikke når tilføjelsen er installeret fra tilføjelsesbutikken).
 - Virker sammen med tilføjelsen Discord Message Hotkeys.""",
 	"nb_NO": """Gjør begge Discords skrivebordsapper enklere å bruke med NVDA, på alle Discords språk: den nye, skrevet i Rust (Phoenix), og den eldre.
 - Ny app (Phoenix): lesemodus, som på en nettside og i den eldre appen: pilene leser vinduet, hurtignavigasjonstastene fungerer (H for hver melding, D for områder, B, K, E, F...), NVDA+F7 viser elementene i en liste, Enter aktiverer, Skift med pilene merker tekst.
@@ -1910,7 +1910,7 @@ DESCRIPTIONS = {
 - Begge appene: knappene for kamera, skjermdeling og aktivitet sier hva de gjør.
 - Ny app, NVDA+alt+n: bytter når som helst mellom tilleggets lesemodus og Discords egen tastaturnavigasjon, der alle Discords hurtigtaster når fram til Discord.
 - NVDA+alt+r: skriver en anonym rapport om gjeldende element, for å hjelpe til med å rette et problem.
-- Ser én gang om dagen etter en ny versjon på GitHub og spør: installer nå, i morgen eller om 7 dager (ikke når tillegget er installert fra tilleggsbutikken).
+- Ser hver gang NVDA starter, og hver tredje time, etter en ny versjon på GitHub og spør: installer nå, i morgen, om 3 dager eller om 7 dager (ikke når tillegget er installert fra tilleggsbutikken).
 - Fungerer sammen med tillegget Discord Message Hotkeys.""",
 	"hr": """Olakšava korištenje obiju Discordovih aplikacija za računalo uz NVDA, na svim jezicima Discorda: nove, napisane u Rustu (Phoenix), i starije.
 - Nova aplikacija (Phoenix): način pregledavanja, kao na web-stranici i u starijoj aplikaciji: strelice čitaju prozor, tipke za brzu navigaciju rade (H za svaku poruku, D za regije, B, K, E, F...), NVDA+F7 navodi elemente, Enter aktivira, Shift sa strelicama označava tekst.
@@ -1925,7 +1925,7 @@ DESCRIPTIONS = {
 - Obje aplikacije: gumbi za kameru, dijeljenje zaslona i aktivnost govore što rade.
 - Nova aplikacija, NVDA+alt+n: u bilo kojem trenutku prebacuje između načina pregledavanja dodatka i Discordove vlastite navigacije tipkovnicom, u kojoj do Discorda dolaze sve njegove tipkovne prečace.
 - NVDA+alt+r: zapisuje anoniman izvještaj o trenutnom elementu, kako bi pomogao ispraviti problem.
-- Jednom dnevno traži novu verziju na GitHubu i pita: instaliraj sada, sutra ili za 7 dana (ne kada je instaliran iz Trgovine dodataka).
+- Pri svakom pokretanju NVDA-a i svaka 3 sata traži novu verziju na GitHubu i pita: instaliraj sada, sutra, za 3 dana ili za 7 dana (ne kada je instaliran iz Trgovine dodataka).
 - Radi zajedno s dodatkom Discord Message Hotkeys.""",
 	"lt": """Palengvina abiejų Discord kompiuterio programų naudojimą su NVDA, visomis Discord kalbomis: naujos, parašytos Rust (Phoenix), ir senesnės.
 - Nauja programa (Phoenix): naršymo veiksena, kaip tinklalapyje ir senesnėje programoje: rodyklės skaito langą, veikia greitosios naršymo klavišai (H kiekvienai žinutei, D sritims, B, K, E, F...), NVDA+F7 išvardija elementus, Enter suaktyvina, Shift su rodyklėmis pažymi tekstą.
@@ -1940,7 +1940,7 @@ DESCRIPTIONS = {
 - Abi programos: kameros, ekrano bendrinimo ir veiklos mygtukai pasako, ką jie daro.
 - Nauja programa, NVDA+alt+n: bet kuriuo metu perjungia tarp papildinio naršymo režimo ir paties Discord naršymo klaviatūra, kai iki Discord pasiekia visi jo spartieji klavišai.
 - NVDA+alt+r: įrašo anoniminę ataskaitą apie dabartinį elementą, kad padėtų ištaisyti problemą.
-- Kartą per dieną ieško naujos versijos GitHub ir klausia: įdiegti dabar, rytoj ar po 7 dienų (ne, jei įdiegta iš priedų parduotuvės).
+- Kaskart paleidus NVDA ir kas 3 valandas ieško naujos versijos GitHub ir klausia: įdiegti dabar, rytoj, po 3 dienų ar po 7 dienų (ne, jei įdiegta iš priedų parduotuvės).
 - Veikia kartu su priedu Discord Message Hotkeys.""",
 	"el": """Κάνει και τις δύο εφαρμογές υπολογιστή του Discord πιο εύχρηστες με το NVDA, σε όλες τις γλώσσες του Discord: τη νέα, γραμμένη σε Rust (Phoenix), και την παλιά.
 - Νέα εφαρμογή (Phoenix): λειτουργία περιήγησης, όπως σε μια ιστοσελίδα και στην παλιά εφαρμογή: τα βέλη διαβάζουν το παράθυρο, τα πλήκτρα γρήγορης πλοήγησης λειτουργούν (H για κάθε μήνυμα, D για τις περιοχές, B, K, E, F...), το NVDA+F7 απαριθμεί τα στοιχεία, το Enter ενεργοποιεί, το Shift με τα βέλη επιλέγει κείμενο.
@@ -1955,7 +1955,7 @@ DESCRIPTIONS = {
 - Και οι δύο εφαρμογές: τα κουμπιά κάμερας, κοινής χρήσης οθόνης και δραστηριότητας λένε τι κάνουν.
 - Νέα εφαρμογή, NVDA+alt+n: εναλλάσσει ανά πάσα στιγμή μεταξύ της λειτουργίας περιήγησης της προσθήκης και της δικής του πλοήγησης με πληκτρολόγιο του Discord, όπου φτάνουν σε αυτό όλες οι συντομεύσεις του Discord.
 - NVDA+alt+r: γράφει μια ανώνυμη αναφορά για το τρέχον στοιχείο, για να βοηθήσει στη διόρθωση ενός προβλήματος.
-- Μία φορά την ημέρα ψάχνει για νέα έκδοση στο GitHub και ρωτά: εγκατάσταση τώρα, αύριο ή σε 7 ημέρες (όχι όταν εγκαταστάθηκε από το Κατάστημα πρόσθετων).
+- Σε κάθε εκκίνηση του NVDA και κάθε 3 ώρες ψάχνει για νέα έκδοση στο GitHub και ρωτά: εγκατάσταση τώρα, αύριο, σε 3 ημέρες ή σε 7 ημέρες (όχι όταν εγκαταστάθηκε από το Κατάστημα πρόσθετων).
 - Λειτουργεί μαζί με το πρόσθετο Discord Message Hotkeys.""",
 	"bg": """Улеснява използването на двете настолни приложения на Discord с NVDA, на всички езици на Discord: новото, написано на Rust (Phoenix), и старото.
 - Ново приложение (Phoenix): режим на преглед, както в уеб страница и в старото приложение: стрелките четат прозореца, клавишите за бърза навигация работят (H за всяко съобщение, D за регионите, B, K, E, F...), NVDA+F7 изброява елементите, Enter активира, Shift със стрелките избира текст.
@@ -1970,7 +1970,7 @@ DESCRIPTIONS = {
 - И двете приложения: бутоните за камера, споделяне на екрана и активност казват какво правят.
 - Ново приложение, NVDA+alt+n: превключва по всяко време между режима на преглед на добавката и собствената навигация с клавиатурата на Discord, при която до Discord достигат всички негови клавишни комбинации.
 - NVDA+alt+r: записва анонимен отчет за текущия елемент, за да помогне за отстраняване на проблем.
-- Веднъж на ден търси нова версия в GitHub и пита: инсталиране сега, утре или след 7 дни (не и при инсталиране от магазина за добавки).
+- При всяко стартиране на NVDA и на всеки 3 часа търси нова версия в GitHub и пита: инсталиране сега, утре, след 3 дни или след 7 дни (не и при инсталиране от магазина за добавки).
 - Работи заедно с добавката Discord Message Hotkeys.""",
 	"ja": """NVDA で Discord の 2 つのデスクトップアプリを使いやすくします。Discord のすべての言語で動作します。Rust で書かれた新しいアプリ (Phoenix) と、従来のアプリの両方に対応します。
 - 新しいアプリ (Phoenix): Web ページや従来のアプリと同じブラウズモード: 矢印キーでウィンドウを読み、クイックナビゲーションキーが使えます (H でメッセージごと、D でリージョン、B、K、E、F など)。NVDA+F7 で要素を一覧表示し、Enter で実行し、Shift と矢印キーでテキストを選択します。
@@ -1985,7 +1985,7 @@ DESCRIPTIONS = {
 - 両方のアプリ: カメラ、画面共有、アクティビティのボタンが何をするかを読み上げます。
 - 新しいアプリ、NVDA+alt+n: アドオンのブラウズモードと、Discord のすべてのショートカットが Discord に届く Discord 独自のキーボード操作を、いつでも切り替えます。
 - NVDA+alt+r: 問題の修正に役立つよう、現在の要素の匿名レポートを書き込みます。
-- 1 日に 1 回 GitHub で新しいバージョンを確認し、今すぐインストール、明日、7 日後のどれにするかを尋ねます (アドオンストアからインストールした場合は除く)。
+- NVDA の起動時と 3 時間ごとに GitHub で新しいバージョンを確認し、今すぐインストール、明日、3 日後、7 日後のどれにするかを尋ねます (アドオンストアからインストールした場合は除く)。
 - Discord Message Hotkeys アドオンと一緒に動作します。""",
 	"ko": """NVDA로 Discord의 두 데스크톱 앱을 더 쉽게 사용할 수 있게 합니다. Discord의 모든 언어에서 작동하며, Rust로 작성된 새 앱 (Phoenix)과 이전 앱을 모두 지원합니다.
 - 새 앱 (Phoenix): 웹 페이지와 이전 앱처럼 브라우즈 모드: 화살표 키로 창을 읽고, 빠른 탐색 키가 작동합니다 (H는 메시지마다, D는 영역, B, K, E, F 등). NVDA+F7은 요소를 목록으로 보여 주고, Enter는 실행하며, Shift와 화살표 키는 텍스트를 선택합니다.
@@ -2000,7 +2000,7 @@ DESCRIPTIONS = {
 - 두 앱 모두: 카메라, 화면 공유, 활동 버튼이 무슨 일을 하는지 알려 줍니다.
 - 새 앱, NVDA+alt+n: 애드온의 탐색 모드와, Discord의 모든 단축키가 Discord에 전달되는 Discord 자체 키보드 탐색을 언제든지 전환합니다.
 - NVDA+alt+r: 문제 해결에 도움이 되도록 현재 요소에 대한 익명 보고서를 작성합니다.
-- 하루에 한 번 GitHub에서 새 버전을 확인하고 지금 설치, 내일, 7일 후 중에서 묻습니다 (추가 기능 스토어에서 설치한 경우 제외).
+- NVDA를 시작할 때마다 그리고 3시간마다 GitHub에서 새 버전을 확인하고 지금 설치, 내일, 3일 후, 7일 후 중에서 묻습니다 (추가 기능 스토어에서 설치한 경우 제외).
 - Discord Message Hotkeys 추가 기능과 함께 작동합니다.""",
 	"zh_CN": """让 Discord 的两个桌面应用都更易于配合 NVDA 使用，支持 Discord 的所有语言：用 Rust 编写的新应用 (Phoenix) 和旧应用。
 - 新应用 (Phoenix)：浏览模式，与网页和旧应用相同：方向键朗读窗口，快速导航键可用（H 跳到每条消息，D 跳到区域，B、K、E、F 等），NVDA+F7 列出元素，Enter 激活，Shift 加方向键选择文本。
@@ -2015,7 +2015,7 @@ DESCRIPTIONS = {
 - 两个应用：摄像头、屏幕共享和活动按钮会说明自己的作用。
 - 新应用，NVDA+alt+n：随时在插件的浏览模式与 Discord 自带的键盘导航之间切换，后者会把 Discord 的所有快捷键交给 Discord。
 - NVDA+alt+r：写入当前元素的匿名报告，帮助修复问题。
-- 每天在 GitHub 上检查一次新版本并询问：立即安装、明天或 7 天后（从插件商店安装时不检查）。
+- 每次启动 NVDA 时以及每 3 小时在 GitHub 上检查一次新版本并询问：立即安装、明天、3 天后或 7 天后（从插件商店安装时不检查）。
 - 可与 Discord Message Hotkeys 插件同时使用。""",
 	"zh_TW": """讓 Discord 的兩個桌面應用程式都更容易搭配 NVDA 使用，支援 Discord 的所有語言：以 Rust 撰寫的新應用程式 (Phoenix) 和舊應用程式。
 - 新應用程式 (Phoenix)：瀏覽模式，與網頁和舊應用程式相同：方向鍵朗讀視窗，快速導覽鍵可用（H 跳到每則訊息，D 跳到區域，B、K、E、F 等），NVDA+F7 列出元素，Enter 啟動，Shift 加方向鍵選取文字。
@@ -2030,7 +2030,7 @@ DESCRIPTIONS = {
 - 兩個應用程式：攝影機、螢幕分享和活動按鈕會說明自己的作用。
 - 新應用程式，NVDA+alt+n：隨時在附加元件的瀏覽模式與 Discord 本身的鍵盤導覽之間切換，後者會把 Discord 的所有快速鍵交給 Discord。
 - NVDA+alt+r：寫入目前元素的匿名報告，協助修正問題。
-- 每天在 GitHub 上檢查一次新版本並詢問：立即安裝、明天或 7 天後（從附加元件商店安裝時不檢查）。
+- 每次啟動 NVDA 時以及每 3 小時在 GitHub 上檢查一次新版本並詢問：立即安裝、明天、3 天後或 7 天後（從附加元件商店安裝時不檢查）。
 - 可與 Discord Message Hotkeys 附加元件一起使用。""",
 	"vi": """Giúp cả hai ứng dụng Discord trên máy tính dễ dùng hơn với NVDA, ở mọi ngôn ngữ của Discord: ứng dụng mới viết bằng Rust (Phoenix) và ứng dụng cũ.
 - Ứng dụng mới (Phoenix): chế độ duyệt, như trên trang web và trong ứng dụng cũ: các mũi tên đọc cửa sổ, các phím điều hướng nhanh hoạt động (H cho từng tin nhắn, D cho các vùng, B, K, E, F...), NVDA+F7 liệt kê các phần tử, Enter kích hoạt, Shift cùng các mũi tên chọn văn bản.
@@ -2045,7 +2045,7 @@ DESCRIPTIONS = {
 - Cả hai ứng dụng: các nút camera, chia sẻ màn hình và hoạt động cho biết chúng làm gì.
 - Ứng dụng mới, NVDA+alt+n: chuyển bất cứ lúc nào giữa chế độ duyệt của tiện ích và điều hướng bằng bàn phím riêng của Discord, nơi mọi phím tắt của Discord đều đến được Discord.
 - NVDA+alt+r: ghi báo cáo ẩn danh về phần tử hiện tại, để giúp sửa lỗi.
-- Mỗi ngày một lần, tìm phiên bản mới trên GitHub và hỏi: cài ngay, ngày mai hoặc sau 7 ngày (không áp dụng khi cài từ Cửa hàng add-on).
+- Mỗi khi NVDA khởi động và cứ 3 giờ một lần, tìm phiên bản mới trên GitHub và hỏi: cài ngay, ngày mai, sau 3 ngày hoặc sau 7 ngày (không áp dụng khi cài từ Cửa hàng add-on).
 - Hoạt động cùng với add-on Discord Message Hotkeys.""",
 	"th": """ทำให้แอป Discord บนเดสก์ท็อปทั้งสองแอปใช้งานกับ NVDA ได้ง่ายขึ้น ในทุกภาษาของ Discord: แอปใหม่ที่เขียนด้วย Rust (Phoenix) และแอปเก่า
 - แอปใหม่ (Phoenix): โหมดเรียกดู เหมือนในหน้าเว็บและในแอปเก่า: ลูกศรอ่านหน้าต่าง ปุ่มนำทางด่วนใช้งานได้ (H สำหรับแต่ละข้อความ, D สำหรับภูมิภาค, B, K, E, F...) NVDA+F7 แสดงรายการองค์ประกอบ Enter เปิดใช้งาน และ Shift กับลูกศรเลือกข้อความ
@@ -2060,7 +2060,7 @@ DESCRIPTIONS = {
 - ทั้งสองแอป: ปุ่มกล้อง แชร์หน้าจอ และกิจกรรม จะบอกว่าทำอะไร
 - แอปใหม่, NVDA+alt+n: สลับได้ทุกเมื่อระหว่างโหมดการเรียกดูของส่วนเสริมกับการนำทางด้วยแป้นพิมพ์ของ Discord เอง ซึ่งแป้นลัดทั้งหมดของ Discord จะส่งถึง Discord
 - NVDA+alt+r: เขียนรายงานแบบไม่ระบุตัวตนเกี่ยวกับองค์ประกอบปัจจุบัน เพื่อช่วยแก้ปัญหา
-- วันละครั้ง จะตรวจหารุ่นใหม่บน GitHub และถามว่า ติดตั้งทันที พรุ่งนี้ หรืออีก 7 วัน (ยกเว้นเมื่อติดตั้งจากร้านค้าส่วนเสริม)
+- ทุกครั้งที่ NVDA เริ่มทำงานและทุก 3 ชั่วโมง จะตรวจหารุ่นใหม่บน GitHub และถามว่า ติดตั้งทันที พรุ่งนี้ อีก 3 วัน หรืออีก 7 วัน (ยกเว้นเมื่อติดตั้งจากร้านค้าส่วนเสริม)
 - ทำงานร่วมกับส่วนเสริม Discord Message Hotkeys ได้""",
 	"hi": """NVDA के साथ Discord के दोनों डेस्कटॉप ऐप को उपयोग में आसान बनाता है, Discord की हर भाषा में: Rust में लिखा नया ऐप (Phoenix) और पुराना ऐप।
 - नया ऐप (Phoenix): ब्राउज़ मोड, जैसे वेब पेज पर और पुराने ऐप में: तीर विंडो को पढ़ते हैं, त्वरित नेविगेशन कुंजियाँ काम करती हैं (हर संदेश के लिए H, क्षेत्रों के लिए D, B, K, E, F...), NVDA+F7 तत्वों की सूची दिखाता है, Enter सक्रिय करता है, तीरों के साथ Shift पाठ चुनता है।
@@ -2075,7 +2075,7 @@ DESCRIPTIONS = {
 - दोनों ऐप: कैमरा, स्क्रीन साझा करने और गतिविधि के बटन बताते हैं कि वे क्या करते हैं।
 - नया ऐप, NVDA+alt+n: किसी भी समय एक्सटेंशन के ब्राउज़ मोड और Discord के अपने कीबोर्ड नेविगेशन के बीच बदलता है, जहाँ Discord के सभी शॉर्टकट Discord तक पहुँचते हैं।
 - NVDA+alt+r: किसी समस्या को ठीक करने में मदद के लिए वर्तमान तत्व की गुमनाम रिपोर्ट लिखता है।
-- दिन में एक बार GitHub पर नया संस्करण खोजता है और पूछता है: अभी स्थापित करें, कल या 7 दिन बाद (ऐड-ऑन स्टोर से स्थापित होने पर नहीं)।
+- हर बार NVDA शुरू होने पर और हर 3 घंटे में GitHub पर नया संस्करण खोजता है और पूछता है: अभी स्थापित करें, कल, 3 दिन बाद या 7 दिन बाद (ऐड-ऑन स्टोर से स्थापित होने पर नहीं)।
 - Discord Message Hotkeys ऐड-ऑन के साथ काम करता है।""",
 	"id": """Membuat kedua aplikasi desktop Discord lebih mudah digunakan dengan NVDA, dalam semua bahasa Discord: aplikasi baru yang ditulis dengan Rust (Phoenix) dan aplikasi lama.
 - Aplikasi baru (Phoenix): mode penjelajahan, seperti di halaman web dan di aplikasi lama: panah membaca jendela, tombol navigasi cepat berfungsi (H untuk setiap pesan, D untuk wilayah, B, K, E, F...), NVDA+F7 mendaftar elemen, Enter mengaktifkan, Shift dengan panah memilih teks.
@@ -2090,7 +2090,7 @@ DESCRIPTIONS = {
 - Kedua aplikasi: tombol kamera, berbagi layar, dan aktivitas menyebutkan fungsinya.
 - Aplikasi baru, NVDA+alt+n: beralih kapan saja antara mode jelajah pengaya dan navigasi keyboard bawaan Discord, di mana semua pintasan Discord sampai ke Discord.
 - NVDA+alt+r: menulis laporan anonim tentang elemen saat ini, untuk membantu memperbaiki masalah.
-- Sekali sehari mencari versi baru di GitHub dan bertanya: pasang sekarang, besok, atau dalam 7 hari (tidak jika dipasang dari Toko Add-on).
+- Setiap kali NVDA dimulai dan setiap 3 jam mencari versi baru di GitHub dan bertanya: pasang sekarang, besok, dalam 3 hari, atau dalam 7 hari (tidak jika dipasang dari Toko Add-on).
 - Bekerja bersama add-on Discord Message Hotkeys.""",
 }
 
@@ -2231,7 +2231,7 @@ def verifier():
 			erreurs.append("%s : deux choix du menu des corrections ont la même lettre" % langue)
 		# Les cases et les boutons du panneau des paramètres : une lettre de raccourci chacune.
 		cases = [textes[PHRASES.index(p)] for p in (
-			"Use &browse mode in the new Discord app", "Check for &updates on GitHub once a day",
+			"Use &browse mode in the new Discord app", "Check for &updates on GitHub automatically",
 			"Also offer &pre-release versions (test versions)", "Check for a &stable update", "Check for a pre-&release")]
 		lettresCases = [t[t.index("&") + 1].lower() for t in cases if "&" in t]
 		if len(set(lettresCases)) != len(lettresCases):

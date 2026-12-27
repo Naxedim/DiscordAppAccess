@@ -145,8 +145,8 @@ msgstr "Bladermodus uit in Discord, toetsenbordnavigatie van Discord"
 msgid "Use &browse mode in the new Discord app"
 msgstr "&Bladermodus gebruiken in de nieuwe Discord-app"
 
-msgid "Check for &updates on GitHub once a day"
-msgstr "Eén keer per dag op &updates controleren op GitHub"
+msgid "Check for &updates on GitHub automatically"
+msgstr "Automatisch op &updates controleren op GitHub"
 
 msgid "Discord App Access pre-release {new} is available (installed: {old}).\nPre-releases are less tested and may have more bugs than stable versions.\nDownload and install it now?"
 msgstr "Discord App Access pre-release {new} is beschikbaar (geïnstalleerd: {old}).\nPre-releases zijn minder getest en kunnen meer bugs bevatten dan stabiele versies.\nNu downloaden en installeren?"

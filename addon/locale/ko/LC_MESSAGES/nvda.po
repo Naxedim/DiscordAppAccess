@@ -145,8 +145,8 @@ msgstr "Discord 탐색 모드 꺼짐, Discord 키보드 탐색"
 msgid "Use &browse mode in the new Discord app"
 msgstr "새 Discord 앱에서 브라우즈 모드 사용(&B)"
 
-msgid "Check for &updates on GitHub once a day"
-msgstr "하루에 한 번 GitHub에서 업데이트 확인(&U)"
+msgid "Check for &updates on GitHub automatically"
+msgstr "GitHub에서 업데이트 자동 확인(&U)"
 
 msgid "Discord App Access pre-release {new} is available (installed: {old}).\nPre-releases are less tested and may have more bugs than stable versions.\nDownload and install it now?"
 msgstr "Discord App Access {new} 시험판을 사용할 수 있습니다 (설치됨: {old}).\n시험판은 충분히 테스트되지 않아 안정 버전보다 오류가 더 많을 수 있습니다.\n지금 다운로드하여 설치할까요?"

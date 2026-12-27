@@ -33,7 +33,7 @@ Estas teclas solo funcionan en Discord. Las que empiezan por NVDA+alt se pueden 
 En las opciones de NVDA, la categoría Discord App Access tiene tres opciones y dos botones:
 
 - Usar el modo exploración en la nueva aplicación de Discord (activada por defecto). Cuando está desactivada, el complemento no crea ninguna página: se usa el acceso por teclado propio de Discord (Tab, flechas, F6), y todas las teclas de Discord le llegan, como Q, R o E sobre un mensaje. NVDA+alt+n hace lo mismo. La aplicación anterior no cambia.
-- Buscar actualizaciones en GitHub una vez al día (no se muestra cuando el complemento procede de la Tienda de complementos).
+- Buscar actualizaciones en GitHub automáticamente (no se muestra cuando el complemento procede de la Tienda de complementos).
 - Ofrecer también versiones preliminares (desactivada por defecto; no se muestra cuando el complemento procede de la Tienda de complementos). Las versiones preliminares son versiones de prueba publicadas en GitHub antes de la oficial. Están menos probadas y pueden tener más errores que las versiones estables.
 - Buscar una versión estable y Buscar una preversión: dos botones que buscan en GitHub al momento (no se muestran cuando el complemento procede de la Tienda de complementos).
 
@@ -59,7 +59,7 @@ En las opciones de NVDA, la categoría Discord App Access tiene tres opciones y 
 
 ## Actualizaciones
 
-Una vez al día, el complemento busca en GitHub una versión nueva y pregunta antes de instalarla. Con «Ofrecer también versiones preliminares» marcada, ofrece también versiones de prueba y lo dice en su pregunta. Las versiones preliminares están menos probadas y pueden tener más errores que las versiones estables. No hay búsqueda cuando se instaló desde la Tienda de complementos: la Tienda la actualiza.
+Cada vez que se inicia NVDA, y después cada 3 horas, el complemento busca en GitHub una versión nueva y pregunta antes de instalarla: ahora, mañana, en 3 días o en 7 días. Cerrar la pregunta la aplaza un día. Con «Ofrecer también versiones preliminares» marcada, ofrece también versiones de prueba y lo dice en su pregunta. Las versiones preliminares están menos probadas y pueden tener más errores que las versiones estables. No hay búsqueda cuando se instaló desde la Tienda de complementos: la Tienda la actualiza.
 
 ## Informar de un problema
 
@@ -89,6 +89,7 @@ La versión más reciente aparece primero.
 - Aplicación anterior: NVDA+alt+n y la opción del modo exploración ya no le afectan; siempre conserva el modo exploración.
 - Ambas aplicaciones: donde no se puede escribir, el cursor va al último mensaje y NVDA lo lee.
 - Ambas aplicaciones: dos botones en las opciones, para buscar una actualización estable o una preversión.
+- Ambas aplicaciones: las actualizaciones se buscan cada vez que se inicia NVDA y cada 3 horas; la pregunta se puede aplazar 1, 3 o 7 días, y cerrarla la aplaza un día.
 - Ambas aplicaciones: los informes no conservan nada de los textos, ni siquiera la longitud de las palabras.
 - Esta guía tiene notas de la versión.
 

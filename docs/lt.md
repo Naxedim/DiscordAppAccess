@@ -33,7 +33,7 @@ Tas pats pasirinkimas yra NVDA nustatymuose, kategorijoje Discord App Access: �
 NVDA nustatymuose kategorija Discord App Access turi tris parinktis ir du mygtukus:
 
 - Naudoti naršymo veikseną naujoje Discord programoje (pagal numatytuosius nustatymus įjungta). Kai išjungta, priedas nekuria puslapio: naudojatės paties Discord klaviatūros prieiga (Tab, rodyklės, F6), o visi Discord klavišai pasiekia Discord, pavyzdžiui, Q, R ar E ant žinutės. NVDA+alt+n daro tą patį. Senesnėje programoje niekas nesikeičia.
-- Kartą per dieną tikrinti naujinimus GitHub (nerodoma, kai priedas gautas iš priedų parduotuvės Add-on Store).
+- Automatiškai tikrinti naujinimus GitHub (nerodoma, kai priedas gautas iš priedų parduotuvės Add-on Store).
 - Siūlyti ir išankstines versijas (pagal numatytuosius nustatymus išjungta; nerodoma, kai priedas gautas iš priedų parduotuvės Add-on Store). Išankstinės versijos yra bandomosios versijos, skelbiamos GitHub prieš oficialiąją. Jos mažiau išbandytos ir gali turėti daugiau klaidų nei stabilios versijos.
 - Ieškoti stabilios versijos ir Ieškoti išankstinės versijos: du mygtukai, kurie iškart ieško GitHub (nerodomi, kai priedas gautas iš priedų parduotuvės Add-on Store).
 
@@ -59,7 +59,7 @@ NVDA nustatymuose kategorija Discord App Access turi tris parinktis ir du mygtuk
 
 ## Naujinimai
 
-Kartą per dieną priedas patikrina, ar GitHub yra nauja versija, ir paklausia prieš ją įdiegdamas. Pažymėjus „Siūlyti ir išankstines versijas“, jis siūlo ir bandomąsias versijas ir tai pasako savo klausime. Išankstinės versijos mažiau išbandytos ir gali turėti daugiau klaidų nei stabilios versijos. Jei jis įdiegtas iš Priedų parduotuvės, tikrinimo nėra: jį atnaujina parduotuvė.
+Kaskart paleidus NVDA, o vėliau kas 3 valandas priedas patikrina, ar GitHub yra nauja versija, ir paklausia prieš ją įdiegdamas: dabar, rytoj, po 3 dienų ar po 7 dienų. Uždarius klausimą, jis atidedamas vienai dienai. Pažymėjus „Siūlyti ir išankstines versijas“, jis siūlo ir bandomąsias versijas ir tai pasako savo klausime. Išankstinės versijos mažiau išbandytos ir gali turėti daugiau klaidų nei stabilios versijos. Jei jis įdiegtas iš Priedų parduotuvės, tikrinimo nėra: jį atnaujina parduotuvė.
 
 ## Pranešimas apie problemą
 
@@ -89,6 +89,7 @@ Naujausia versija pateikiama pirma.
 - Senesnė programa: NVDA+alt+n ir naršymo veiksenos nustatymas jai nebetaikomi; joje naršymo veiksena visada lieka.
 - Abi programos: kur rašyti negalima, žymeklis pereina prie paskutinės žinutės ir NVDA ją perskaito.
 - Abi programos: du mygtukai nustatymuose stabiliai arba išankstinei versijai ieškoti.
+- Abi programos: naujinimų ieškoma kaskart paleidus NVDA ir kas 3 valandas; klausimą galima atidėti 1, 3 arba 7 dienoms, o uždarius jis atidedamas vienai dienai.
 - Abi programos: ataskaitose iš tekstų nelieka nieko, net žodžių ilgio.
 - Šiame vadove yra versijų pastabos.
 

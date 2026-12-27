@@ -575,11 +575,14 @@ class Essais(unittest.TestCase):
 		self.assertEqual(maj.effacerVieuxTelechargements(temp, 1000), 1)
 		self.assertEqual([os.path.isdir(d) for d in (vieux, recent, autreFichier, autreNom)], [False, True, True, True])
 
-	def test_une_recherche_par_jour(self):
-		jour = maj.JOUR
+	def test_recherche_au_demarrage_puis_toutes_les_trois_heures(self):
+		jour, heure = maj.JOUR, 3600
 		self.assertTrue(maj.doitChercher(10 * jour, 0, 0))
-		self.assertFalse(maj.doitChercher(10 * jour, 10 * jour - 3600, 0))
-		self.assertTrue(maj.doitChercher(10 * jour, 9 * jour, 0))
+		self.assertFalse(maj.doitChercher(10 * jour, 10 * jour - 2 * heure, 0))
+		self.assertTrue(maj.doitChercher(10 * jour, 10 * jour - 3 * heure, 0))
+		# Au démarrage : même juste après une autre recherche, mais jamais pendant un report.
+		self.assertTrue(maj.doitChercher(10 * jour, 10 * jour - 60, 0, demarrage=True))
+		self.assertFalse(maj.doitChercher(10 * jour, 0, 10 * jour + 1, demarrage=True))
 		# Horloge reculée : on ne reste pas bloqué.
 		self.assertTrue(maj.doitChercher(10 * jour, 20 * jour, 0))
 
@@ -624,6 +627,23 @@ class Essais(unittest.TestCase):
 		# Échap et le bouton de fermeture : le choix de repli de NVDA.
 		self.assertEqual([b[1] for b in boutons if b[3]], ["&Demain"])
 
+	def test_reveil_du_demarrage_puis_des_heures(self):
+		extension = maj.GlobalPlugin()
+		cherches, reveils = [], []
+		extension.chercher = cherches.append
+		avant = maj.core.callLater, maj.lireEtat, sys.modules["config"].conf
+		maj.core.callLater = lambda delai, fonction, *arguments: reveils.append(delai)
+		maj.lireEtat = lambda chemin: {"lastCheck": time.time() - 60, "postponedUntil": 0}
+		sys.modules["config"].conf = {"discordAppAccess": {"autoCheck": True}}
+		try:
+			extension._reveil()
+			extension._reveil()
+			maj.lireEtat = lambda chemin: {"lastCheck": time.time() - maj.INTERVALLE, "postponedUntil": 0}
+			extension._reveil()
+		finally:
+			maj.core.callLater, maj.lireEtat, sys.modules["config"].conf = avant
+		self.assertEqual((cherches, reveils), ([False, False], [maj.DELAI_REVEIL] * 3))
+
 	def test_fermeture_notee_dans_l_etat(self):
 		extension = maj.GlobalPlugin()
 		notes = []
@@ -631,6 +651,13 @@ class Essais(unittest.TestCase):
 		extension._repondre(maj.DEMAIN, "9.0.0", "adresse")
 		extension._repondre(maj.TROIS_JOURS, "9.0.0", "adresse")
 		self.assertEqual(notes, [("postponedUntil", 1), ("postponedUntil", 3)])
+		# NVDA s'arrête avec la question ouverte : il ferme la fenêtre lui-même, ce n'est pas une réponse.
+		maj.core._hasShutdownBeenTriggered = True
+		try:
+			extension._repondre(maj.DEMAIN, "9.0.0", "adresse")
+		finally:
+			del maj.core._hasShutdownBeenTriggered
+		self.assertEqual(len(notes), 2)
 
 	def test_etat_garde_dans_un_fichier_a_nous(self):
 		chemin = os.path.join(tempfile.mkdtemp(prefix="essai-etat-"), maj.FICHIER_ETAT)

@@ -145,8 +145,8 @@ msgstr "Режим на преглед изключен в Discord, навига
 msgid "Use &browse mode in the new Discord app"
 msgstr "Използване на &режима на разглеждане в новото приложение Discord"
 
-msgid "Check for &updates on GitHub once a day"
-msgstr "Проверка за &актуализации в GitHub веднъж дневно"
+msgid "Check for &updates on GitHub automatically"
+msgstr "Автоматична проверка за &актуализации в GitHub"
 
 msgid "Discord App Access pre-release {new} is available (installed: {old}).\nPre-releases are less tested and may have more bugs than stable versions.\nDownload and install it now?"
 msgstr "Налична е предварителна версия {new} на Discord App Access (инсталирана: {old}).\nПредварителните версии са по-малко тествани и може да имат повече грешки от стабилните.\nДа се изтегли и инсталира ли сега?"

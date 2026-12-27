@@ -33,7 +33,7 @@ Te klawisze działają tylko w Discordzie. Te, które zaczynają się od NVDA+al
 W ustawieniach NVDA kategoria Discord App Access ma trzy opcje i dwa przyciski:
 
 - Używaj trybu przeglądania w nowej aplikacji Discord (domyślnie włączone). Gdy jest wyłączone, dodatek nie tworzy strony: korzystasz z własnego dostępu z klawiatury w Discordzie (Tab, strzałki, F6), a wszystkie klawisze Discorda trafiają do niego, na przykład Q, R lub E na wiadomości. NVDA+alt+n robi to samo. Starsza aplikacja się nie zmienia.
-- Sprawdzaj aktualizacje w serwisie GitHub raz dziennie (nie jest pokazywane, gdy dodatek pochodzi ze Sklepu z dodatkami).
+- Automatycznie sprawdzaj aktualizacje na GitHub (nie jest pokazywane, gdy dodatek pochodzi ze Sklepu z dodatkami).
 - Oferuj także wersje wstępne (domyślnie wyłączone; nie jest pokazywane, gdy dodatek pochodzi ze Sklepu z dodatkami). Wersje wstępne to wersje testowe publikowane w serwisie GitHub przed oficjalną. Są mniej przetestowane i mogą zawierać więcej błędów niż wersje stabilne.
 - Szukaj stabilnej wersji i Szukaj wersji wstępnej: dwa przyciski, które od razu sprawdzają GitHub (nie są pokazywane, gdy dodatek pochodzi ze Sklepu z dodatkami).
 
@@ -59,7 +59,7 @@ W ustawieniach NVDA kategoria Discord App Access ma trzy opcje i dwa przyciski:
 
 ## Aktualizacje
 
-Raz dziennie dodatek sprawdza w serwisie GitHub, czy jest nowa wersja, i pyta przed jej zainstalowaniem. Gdy zaznaczono „Oferuj także wersje wstępne”, oferuje też wersje testowe i mówi o tym w swoim pytaniu. Wersje wstępne są mniej przetestowane i mogą zawierać więcej błędów niż wersje stabilne. Nie ma sprawdzania, gdy został zainstalowany ze Sklepu z dodatkami: aktualizuje go Sklep.
+Przy każdym uruchomieniu NVDA, a potem co 3 godziny, dodatek sprawdza w serwisie GitHub, czy jest nowa wersja, i pyta przed jej zainstalowaniem: teraz, jutro, za 3 dni lub za 7 dni. Zamknięcie pytania odkłada je o jeden dzień. Gdy zaznaczono „Oferuj także wersje wstępne”, oferuje też wersje testowe i mówi o tym w swoim pytaniu. Wersje wstępne są mniej przetestowane i mogą zawierać więcej błędów niż wersje stabilne. Nie ma sprawdzania, gdy został zainstalowany ze Sklepu z dodatkami: aktualizuje go Sklep.
 
 ## Zgłaszanie problemu
 
@@ -89,6 +89,7 @@ Najnowsza wersja jest na początku.
 - Starsza aplikacja: NVDA+alt+n i ustawienie trybu przeglądania już jej nie dotyczą; zawsze zachowuje tryb przeglądania.
 - Obie aplikacje: tam, gdzie nie można pisać, kursor przechodzi do ostatniej wiadomości, a NVDA ją czyta.
 - Obie aplikacje: dwa przyciski w ustawieniach do szukania stabilnej wersji lub wersji wstępnej.
+- Obie aplikacje: aktualizacje są sprawdzane przy każdym uruchomieniu NVDA i co 3 godziny; pytanie można odłożyć o 1, 3 lub 7 dni, a jego zamknięcie odkłada je o jeden dzień.
 - Obie aplikacje: raporty nie zachowują niczego z tekstów, nawet długości słów.
 - Ten przewodnik zawiera informacje o wersjach.
 

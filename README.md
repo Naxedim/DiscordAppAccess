@@ -65,8 +65,9 @@ The add-on builds one, modelled on Discord in a web browser (same headings, regi
 
 ## Both apps
 
-- Update check: once a day, the add-on looks for a newer release on GitHub and asks before installing it.
-  The dialog offers Install now, Tomorrow (also Escape) or Remind me in 7 days, in the 30 languages of Discord.
+- Update check: each time NVDA starts and every 3 hours, the add-on looks for a newer release on GitHub and asks
+  before installing it. The dialog offers Install now, Tomorrow (also Escape), Remind me in 3 days or in 7 days, in the
+  30 languages of Discord. Two buttons in the settings look for a stable update or a pre-release at once.
   This check is off when the add-on was installed from the NVDA Add-on Store, which handles updates itself.
   In NVDA's settings, "Also offer pre-release versions" (off by default) offers the test versions published on
   GitHub too; the question then says it is a pre-release. Pre-releases are less tested and may have more bugs
@@ -233,8 +234,8 @@ Ancienne application :
 
 Les deux applications :
 - NVDA+alt+r : écrire un rapport sur l'élément en cours.
-- Recherche de mise à jour sur GitHub une fois par jour, avec une question avant toute installation :
-  Installer maintenant, Demain (aussi Échap) ou Me le rappeler dans 7 jours
+- Recherche de mise à jour sur GitHub à chaque démarrage de NVDA et toutes les 3 heures, avec une question avant toute
+  installation : Installer maintenant, Demain (aussi Échap), Me le rappeler dans 3 jours ou dans 7 jours
   (pas quand l'extension vient de l'Add-on Store, qui gère lui-même les mises à jour). Dans les paramètres de
   NVDA, « Proposer aussi les préversions » (désactivée par défaut) propose aussi les versions d'essai publiées
   sur GitHub ; la question dit alors qu'il s'agit d'une préversion. Les préversions sont moins testées et

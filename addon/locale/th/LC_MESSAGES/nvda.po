@@ -145,8 +145,8 @@ msgstr "โหมดการเรียกดูปิดอยู่ใน Di
 msgid "Use &browse mode in the new Discord app"
 msgstr "ใช้โหมดการเรียกดูในแอป Discord ใหม่(&B)"
 
-msgid "Check for &updates on GitHub once a day"
-msgstr "ตรวจสอบการอัปเดตบน GitHub วันละครั้ง(&U)"
+msgid "Check for &updates on GitHub automatically"
+msgstr "ตรวจสอบการอัปเดตบน GitHub โดยอัตโนมัติ(&U)"
 
 msgid "Discord App Access pre-release {new} is available (installed: {old}).\nPre-releases are less tested and may have more bugs than stable versions.\nDownload and install it now?"
 msgstr "Discord App Access รุ่นก่อนวางจำหน่าย {new} พร้อมใช้งาน (ติดตั้งอยู่: {old})\nรุ่นก่อนวางจำหน่ายผ่านการทดสอบน้อยกว่า และอาจมีข้อบกพร่องมากกว่ารุ่นเสถียร\nดาวน์โหลดและติดตั้งตอนนี้หรือไม่?"

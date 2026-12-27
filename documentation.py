@@ -150,11 +150,12 @@ def versionDuManifeste():
 
 
 def libelles(langue):
-	"""La case et les deux boutons du panneau, comme NVDA les dit dans cette langue (sans la lettre de raccourci)."""
+	"""Les deux cases et les deux boutons du panneau, comme NVDA les dit dans cette langue (sans la lettre de raccourci)."""
 	import traductions
 	return [re.sub(r"\(&\w\)$", "", texte).replace("&", "") for source, texte in (
 		(p, p if langue == "en" else traductions.TRADUCTIONS[langue][traductions.PHRASES.index(p)]) for p in (
-			"Use &browse mode in the new Discord app", "Check for a &stable update", "Check for a pre-&release"))]
+			"Use &browse mode in the new Discord app", "Check for &updates on GitHub automatically",
+			"Check for a &stable update", "Check for a pre-&release"))]
 
 
 def verifier():

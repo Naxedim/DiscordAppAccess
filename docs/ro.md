@@ -33,7 +33,7 @@ Aceste taste funcționează doar în Discord. Cele care încep cu NVDA+alt pot f
 În setările NVDA, categoria Discord App Access are trei opțiuni și două butoane:
 
 - Folosește modul de navigare în noua aplicație Discord (activată implicit). Când este dezactivată, suplimentul nu creează nicio pagină: folosiți accesul propriu de la tastatură al Discord (Tab, săgeți, F6), iar toate tastele Discord ajung la Discord, de exemplu Q, R sau E pe un mesaj. NVDA+alt+n face același lucru. Aplicația veche nu se schimbă.
-- Caută actualizări pe GitHub o dată pe zi (nu este afișată când suplimentul provine din Add-on Store).
+- Caută automat actualizări pe GitHub (nu este afișată când suplimentul provine din Add-on Store).
 - Oferă și versiunile preliminare (dezactivată implicit; nu este afișată când suplimentul provine din Add-on Store). Versiunile preliminare sunt versiuni de test publicate pe GitHub înaintea celei oficiale. Sunt mai puțin testate și pot avea mai multe erori decât versiunile stabile.
 - Caută o versiune stabilă și Caută o versiune preliminară: două butoane care verifică imediat pe GitHub (nu sunt afișate când suplimentul provine din Add-on Store).
 
@@ -59,7 +59,7 @@ Aceste taste funcționează doar în Discord. Cele care încep cu NVDA+alt pot f
 
 ## Actualizări
 
-O dată pe zi, suplimentul verifică pe GitHub dacă există o versiune nouă și întreabă înainte de a o instala. Cu „Oferă și versiunile preliminare” bifat, oferă și versiuni de test și spune acest lucru în întrebarea sa. Versiunile preliminare sunt mai puțin testate și pot avea mai multe erori decât versiunile stabile. Nu se face nicio verificare dacă a fost instalat din Magazinul de suplimente (Add-on Store): îl actualizează magazinul.
+La fiecare pornire a NVDA și apoi la fiecare 3 ore, suplimentul verifică pe GitHub dacă există o versiune nouă și întreabă înainte de a o instala: acum, mâine, peste 3 zile sau peste 7 zile. Închiderea întrebării o amână cu o zi. Cu „Oferă și versiunile preliminare” bifat, oferă și versiuni de test și spune acest lucru în întrebarea sa. Versiunile preliminare sunt mai puțin testate și pot avea mai multe erori decât versiunile stabile. Nu se face nicio verificare dacă a fost instalat din Magazinul de suplimente (Add-on Store): îl actualizează magazinul.
 
 ## Raportarea unei probleme
 
@@ -89,6 +89,7 @@ Cea mai recentă versiune este prima.
 - Aplicația veche: NVDA+alt+n și setarea modului de navigare nu se mai aplică; ea păstrează mereu modul de navigare.
 - Ambele aplicații: unde nu puteți scrie, cursorul trece la ultimul mesaj, iar NVDA îl citește.
 - Ambele aplicații: două butoane în setări, pentru a căuta o versiune stabilă sau o versiune preliminară.
+- Ambele aplicații: actualizările sunt căutate la fiecare pornire a NVDA și la fiecare 3 ore; întrebarea poate fi amânată cu 1, 3 sau 7 zile, iar închiderea ei o amână cu o zi.
 - Ambele aplicații: rapoartele nu păstrează nimic din texte, nici măcar lungimea cuvintelor.
 - Acest ghid are note de versiune.
 

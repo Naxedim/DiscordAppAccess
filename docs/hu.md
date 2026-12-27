@@ -33,7 +33,7 @@ Ezek a billentyűk csak a Discordban működnek. Az NVDA+alt kezdetűek módosí
 Az NVDA beállításaiban a Discord App Access kategóriának három beállítása és két gombja van:
 
 - Böngészőmód használata az új Discord alkalmazásban (alapértelmezés szerint be van kapcsolva). Kikapcsolt állapotban a kiegészítő nem hoz létre oldalt: a Discord saját billentyűzetes elérését használja (Tab, nyílbillentyűk, F6), és a Discord összes billentyűje eljut hozzá, például a Q, R vagy E egy üzenetnél. Az NVDA+alt+n ugyanezt teszi. A régebbi alkalmazás nem változik.
-- Frissítések keresése a GitHubon naponta egyszer (nem jelenik meg, ha a kiegészítő a Kiegészítőboltból származik).
+- Frissítések automatikus keresése a GitHubon (nem jelenik meg, ha a kiegészítő a Kiegészítőboltból származik).
 - Előzetes verziók felajánlása is (alapértelmezés szerint ki van kapcsolva; nem jelenik meg, ha a kiegészítő a Kiegészítőboltból származik). Az előzetes verziók tesztverziók, amelyeket a GitHubon tesznek közzé a hivatalos verzió előtt. Kevésbé teszteltek, és több hibát tartalmazhatnak, mint a stabil verziók.
 - Stabil verzió keresése és Előzetes verzió keresése: két gomb, amely azonnal keres a GitHubon (nem jelenik meg, ha a kiegészítő a Kiegészítőboltból származik).
 
@@ -59,7 +59,7 @@ Az NVDA beállításaiban a Discord App Access kategóriának három beállítá
 
 ## Frissítések
 
-Naponta egyszer a bővítmény megnézi a GitHubon, van-e új verzió, és telepítés előtt rákérdez. Ha az „Előzetes verziók felajánlása is” be van jelölve, tesztverziókat is felajánl, és ezt a kérdésében meg is mondja. Az előzetes verziók kevésbé teszteltek, és több hibát tartalmazhatnak, mint a stabil verziók. Ha az Add-on Store-ból telepítették, nincs ellenőrzés: a Store frissíti.
+Az NVDA minden indításakor, majd 3 óránként a bővítmény megnézi a GitHubon, van-e új verzió, és telepítés előtt rákérdez: most, holnap, 3 nap múlva vagy 7 nap múlva. A kérdés bezárása egy nappal elhalasztja azt. Ha az „Előzetes verziók felajánlása is” be van jelölve, tesztverziókat is felajánl, és ezt a kérdésében meg is mondja. Az előzetes verziók kevésbé teszteltek, és több hibát tartalmazhatnak, mint a stabil verziók. Ha az Add-on Store-ból telepítették, nincs ellenőrzés: a Store frissíti.
 
 ## Hiba jelentése
 
@@ -89,6 +89,7 @@ A legújabb verzió van elöl.
 - Régebbi alkalmazás: az NVDA+alt+n és a böngészőmód beállítása már nem vonatkozik rá; mindig megtartja a böngészőmódot.
 - Mindkét alkalmazás: ahol nem lehet írni, ott a kurzor az utolsó üzenetre kerül, és az NVDA felolvassa.
 - Mindkét alkalmazás: két gomb a beállításokban stabil frissítés vagy előzetes verzió kereséséhez.
+- Mindkét alkalmazás: a frissítések keresése az NVDA minden indításakor és 3 óránként történik; a kérdés 1, 3 vagy 7 nappal elhalasztható, a bezárása pedig egy nappal halasztja el.
 - Mindkét alkalmazás: a jelentések semmit sem őriznek meg a szövegekből, még a szavak hosszát sem.
 - Ez az útmutató tartalmazza a kiadási megjegyzéseket.
 

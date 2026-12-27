@@ -33,7 +33,7 @@ Estas teclas funcionam somente no Discord. As que começam com NVDA+alt podem se
 Nas configurações do NVDA, a categoria Discord App Access tem três opções e dois botões:
 
 - Usar o modo de navegação no novo aplicativo do Discord (ativada por padrão). Quando está desativada, o complemento não cria nenhuma página: você usa o acesso por teclado do próprio Discord (Tab, setas, F6), e todas as teclas do Discord chegam a ele, como Q, R ou E em uma mensagem. NVDA+alt+n faz o mesmo. O aplicativo antigo não muda.
-- Verificar atualizações no GitHub uma vez por dia (não é mostrada quando o complemento vem da Add-on Store).
+- Procurar atualizações no GitHub automaticamente (não é mostrada quando o complemento vem da Add-on Store).
 - Oferecer também versões de pré-lançamento (desativada por padrão; não é mostrada quando o complemento vem da Add-on Store). As versões de pré-lançamento são versões de teste publicadas no GitHub antes da oficial. Elas são menos testadas e podem ter mais erros do que as versões estáveis.
 - Procurar uma versão estável e Procurar um pré-lançamento: dois botões que consultam o GitHub na hora (não são mostrados quando o complemento vem da Add-on Store).
 
@@ -59,7 +59,7 @@ Nas configurações do NVDA, a categoria Discord App Access tem três opções e
 
 ## Atualizações
 
-Uma vez por dia, o complemento verifica no GitHub se há uma nova versão e pergunta antes de instalá-la. Com “Oferecer também versões de pré-lançamento” marcada, ele também oferece versões de teste e diz isso na pergunta. As versões de pré-lançamento são menos testadas e podem ter mais erros do que as versões estáveis. Não há verificação quando ele foi instalado pela Add-on Store: a Store o atualiza.
+Sempre que o NVDA inicia e, depois, a cada 3 horas, o complemento verifica no GitHub se há uma nova versão e pergunta antes de instalá-la: agora, amanhã, em 3 dias ou em 7 dias. Fechar a pergunta a adia por um dia. Com “Oferecer também versões de pré-lançamento” marcada, ele também oferece versões de teste e diz isso na pergunta. As versões de pré-lançamento são menos testadas e podem ter mais erros do que as versões estáveis. Não há verificação quando ele foi instalado pela Add-on Store: a Store o atualiza.
 
 ## Relatar um problema
 
@@ -89,6 +89,7 @@ A versão mais recente vem primeiro.
 - Aplicativo antigo: NVDA+alt+n e a configuração do modo de navegação não se aplicam mais a ele; ele sempre mantém o modo de navegação.
 - Os dois aplicativos: onde não se pode escrever, o cursor vai para a última mensagem e o NVDA a lê.
 - Os dois aplicativos: dois botões nas configurações, para procurar uma versão estável ou um pré-lançamento.
+- Os dois aplicativos: as atualizações são procuradas sempre que o NVDA inicia e a cada 3 horas; a pergunta pode ser adiada por 1, 3 ou 7 dias, e fechá-la a adia por um dia.
 - Os dois aplicativos: os relatórios não guardam nada dos textos, nem mesmo o tamanho das palavras.
 - Este guia tem notas de versão.
 

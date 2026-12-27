@@ -33,7 +33,7 @@ Ove tipke rade samo u Discordu. One koje počinju s NVDA+alt mogu se promijeniti
 U NVDA postavkama kategorija Discord App Access ima tri opcije i dva gumba:
 
 - Koristi način pregledavanja u novoj aplikaciji Discord (prema zadanim postavkama uključeno). Kada je isključeno, dodatak ne stvara stranicu: koristite Discordov vlastiti pristup tipkovnicom (Tab, strelice, F6), a sve Discordove tipke stižu do njega, na primjer Q, R ili E na poruci. NVDA+alt+n radi isto. Starija aplikacija se ne mijenja.
-- Provjeri ažuriranja na GitHubu jednom dnevno (ne prikazuje se kada dodatak dolazi iz trgovine Add-on Store).
+- Automatski provjeri ažuriranja na GitHubu (ne prikazuje se kada dodatak dolazi iz trgovine Add-on Store).
 - Nudi i probne verzije (prema zadanim postavkama isključeno; ne prikazuje se kada dodatak dolazi iz trgovine Add-on Store). Probne verzije su testne verzije objavljene na GitHubu prije službene. Manje su testirane i mogu imati više pogrešaka od stabilnih verzija.
 - Potraži stabilnu verziju i Potraži probnu verziju: dva gumba koja odmah traže na GitHubu (ne prikazuju se kada dodatak dolazi iz trgovine Add-on Store).
 
@@ -59,7 +59,7 @@ U NVDA postavkama kategorija Discord App Access ima tri opcije i dva gumba:
 
 ## Ažuriranja
 
-Jednom dnevno dodatak provjerava GitHub za novu verziju i pita prije instalacije. Kad je uključeno „Nudi i probne verzije“, nudi i testne verzije i to kaže u svom pitanju. Probne verzije su manje testirane i mogu imati više pogrešaka od stabilnih verzija. Provjere nema ako je instaliran iz Add-on Storea: Store ga ažurira.
+Pri svakom pokretanju NVDA-a, a zatim svaka 3 sata, dodatak provjerava GitHub za novu verziju i pita prije instalacije: sada, sutra, za 3 dana ili za 7 dana. Zatvaranje pitanja odgađa ga za jedan dan. Kad je uključeno „Nudi i probne verzije“, nudi i testne verzije i to kaže u svom pitanju. Probne verzije su manje testirane i mogu imati više pogrešaka od stabilnih verzija. Provjere nema ako je instaliran iz Add-on Storea: Store ga ažurira.
 
 ## Prijava problema
 
@@ -89,6 +89,7 @@ Najnovija verzija je prva.
 - Starija aplikacija: NVDA+alt+n i postavka načina pregledavanja više se ne odnose na nju; uvijek zadržava način pregledavanja.
 - Obje aplikacije: gdje ne možete pisati, kursor ide na posljednju poruku i NVDA je pročita.
 - Obje aplikacije: dva gumba u postavkama za traženje stabilnog ažuriranja ili probne verzije.
+- Obje aplikacije: ažuriranja se traže pri svakom pokretanju NVDA-a i svaka 3 sata; pitanje se može odgoditi za 1, 3 ili 7 dana, a zatvaranje ga odgađa za jedan dan.
 - Obje aplikacije: izvješća ne čuvaju ništa od tekstova, čak ni duljinu riječi.
 - Ovaj vodič sadrži bilješke o izdanjima.
 

@@ -85,7 +85,7 @@ Dans l'ancienne application : menus contextuels lus en entier, volume d'un utili
 caméra et partage d'écran nommés, liste des serveurs facile à parcourir.
 
 L'extension marche dans toutes les langues de Discord, avec Discord Message Hotkeys, et cherche une mise à jour
-une fois par jour (elle demande toujours avant d'installer).
+à chaque démarrage de NVDA et toutes les 3 heures (elle demande toujours avant d'installer).
 
 Téléchargement : https://github.com/Naxedim/DiscordAppAccess/releases/latest
 Elle a aussi été proposée à l'Add-on Store de NVDA.

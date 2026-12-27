@@ -33,7 +33,7 @@ Diese Tasten funktionieren nur in Discord. Die Tasten, die mit NVDA+alt beginnen
 In den NVDA-Einstellungen hat die Kategorie Discord App Access drei Optionen und zwei Schaltflächen:
 
 - Lesemodus in der neuen Discord-App verwenden (standardmäßig eingeschaltet). Wenn er ausgeschaltet ist, erstellt das Add-on keine Seite: Sie verwenden Discords eigene Tastaturbedienung (Tab, Pfeiltasten, F6), und alle Tasten von Discord kommen bei Discord an, zum Beispiel Q, R oder E bei einer Nachricht. NVDA+alt+n bewirkt dasselbe. Die ältere App ändert sich nicht.
-- Einmal täglich auf GitHub nach Updates suchen (wird nicht angezeigt, wenn das Add-on aus dem Add-on-Store stammt).
+- Automatisch auf GitHub nach Updates suchen (wird nicht angezeigt, wenn das Add-on aus dem Add-on-Store stammt).
 - Auch Vorabversionen anbieten (standardmäßig ausgeschaltet; wird nicht angezeigt, wenn das Add-on aus dem Add-on-Store stammt). Vorabversionen sind Testversionen, die vor der offiziellen Version auf GitHub veröffentlicht werden. Sie sind weniger getestet und können mehr Fehler enthalten als stabile Versionen.
 - Nach stabiler Version suchen und Nach Vorabversion suchen: zwei Schaltflächen, die sofort auf GitHub suchen (werden nicht angezeigt, wenn das Add-on aus dem Add-on-Store stammt).
 
@@ -59,7 +59,7 @@ In den NVDA-Einstellungen hat die Kategorie Discord App Access drei Optionen und
 
 ## Updates
 
-Einmal am Tag prüft das Add-on auf GitHub, ob es eine neue Version gibt, und fragt vor der Installation nach. Ist „Auch Vorabversionen anbieten“ aktiviert, bietet es auch Testversionen an und sagt das in seiner Frage. Vorabversionen sind weniger getestet und können mehr Fehler enthalten als stabile Versionen. Es gibt keine Prüfung, wenn es über den Add-on-Store installiert wurde: Der Store aktualisiert es.
+Bei jedem Start von NVDA und danach alle 3 Stunden prüft das Add-on auf GitHub, ob es eine neue Version gibt, und fragt vor der Installation nach: jetzt, morgen, in 3 Tagen oder in 7 Tagen. Wird die Frage geschlossen, verschiebt sie sich um einen Tag. Ist „Auch Vorabversionen anbieten“ aktiviert, bietet es auch Testversionen an und sagt das in seiner Frage. Vorabversionen sind weniger getestet und können mehr Fehler enthalten als stabile Versionen. Es gibt keine Prüfung, wenn es über den Add-on-Store installiert wurde: Der Store aktualisiert es.
 
 ## Ein Problem melden
 
@@ -89,6 +89,7 @@ Die neueste Version steht zuerst.
 - Ältere App: NVDA+alt+n und die Einstellung für den Lesemodus gelten für sie nicht mehr; sie behält immer den Lesemodus.
 - Beide Apps: Wo man nicht schreiben kann, geht der Cursor zur letzten Nachricht, und NVDA liest sie vor.
 - Beide Apps: zwei Schaltflächen in den Einstellungen, um nach einem stabilen Update oder einer Vorabversion zu suchen.
+- Beide Apps: Updates werden bei jedem Start von NVDA und alle 3 Stunden gesucht; die Frage lässt sich um 1, 3 oder 7 Tage verschieben, und wird sie geschlossen, verschiebt sie sich um einen Tag.
 - Beide Apps: Berichte behalten nichts von den Texten, nicht einmal die Länge der Wörter.
 - Diese Anleitung enthält Versionshinweise.
 

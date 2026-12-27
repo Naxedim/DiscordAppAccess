@@ -145,8 +145,8 @@ msgstr "Mod de navigare dezactivat în Discord, navigarea de la tastatură din D
 msgid "Use &browse mode in the new Discord app"
 msgstr "Folosește modul de &navigare în noua aplicație Discord"
 
-msgid "Check for &updates on GitHub once a day"
-msgstr "Caută &actualizări pe GitHub o dată pe zi"
+msgid "Check for &updates on GitHub automatically"
+msgstr "Caută automat &actualizări pe GitHub"
 
 msgid "Discord App Access pre-release {new} is available (installed: {old}).\nPre-releases are less tested and may have more bugs than stable versions.\nDownload and install it now?"
 msgstr "Versiunea preliminară {new} a Discord App Access este disponibilă (instalată: {old}).\nVersiunile preliminare sunt mai puțin testate și pot avea mai multe erori decât cele stabile.\nO descărcați și o instalați acum?"

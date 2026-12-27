@@ -145,8 +145,8 @@ msgstr "Modalità navigazione disattivata in Discord, navigazione da tastiera di
 msgid "Use &browse mode in the new Discord app"
 msgstr "Usa la modalità &navigazione nella nuova app di Discord"
 
-msgid "Check for &updates on GitHub once a day"
-msgstr "Cerca &aggiornamenti su GitHub una volta al giorno"
+msgid "Check for &updates on GitHub automatically"
+msgstr "Cerca automaticamente &aggiornamenti su GitHub"
 
 msgid "Discord App Access pre-release {new} is available (installed: {old}).\nPre-releases are less tested and may have more bugs than stable versions.\nDownload and install it now?"
 msgstr "L'anteprima {new} di Discord App Access è disponibile (installata: {old}).\nLe anteprime sono meno testate e possono avere più errori delle versioni stabili.\nScaricarla e installarla ora?"

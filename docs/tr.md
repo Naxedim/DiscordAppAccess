@@ -33,7 +33,7 @@ Bu tuşlar yalnızca Discord'da çalışır. NVDA+alt ile başlayanlar değişti
 NVDA ayarlarında Discord App Access kategorisinin üç seçeneği ve iki düğmesi vardır:
 
 - Yeni Discord uygulamasında tarama kipini kullan (varsayılan olarak açık). Kapalıyken eklenti sayfa oluşturmaz: Discord'un kendi klavye erişimini (Tab, oklar, F6) kullanırsınız ve Discord'un tüm tuşları ona ulaşır, örneğin bir mesajda Q, R veya E. NVDA+alt+n aynı şeyi yapar. Eski uygulama değişmez.
-- Güncellemeleri günde bir kez GitHub'da denetle (eklenti Eklenti Mağazası'ndan geldiyse gösterilmez).
+- GitHub'da güncellemeleri otomatik denetle (eklenti Eklenti Mağazası'ndan geldiyse gösterilmez).
 - Ön sürümleri de öner (varsayılan olarak kapalı; eklenti Eklenti Mağazası'ndan geldiyse gösterilmez). Ön sürümler, resmî sürümden önce GitHub'da yayımlanan test sürümleridir. Daha az test edilmiştir ve kararlı sürümlerden daha fazla hata içerebilir.
 - Kararlı sürümü denetle ve Ön sürümü denetle: GitHub'da hemen arama yapan iki düğme (eklenti Eklenti Mağazası'ndan geldiyse gösterilmez).
 
@@ -59,7 +59,7 @@ NVDA ayarlarında Discord App Access kategorisinin üç seçeneği ve iki düğm
 
 ## Güncellemeler
 
-Eklenti günde bir kez GitHub'da yeni sürüm olup olmadığına bakar ve yüklemeden önce sorar. “Ön sürümleri de öner” işaretliyse eklenti test sürümlerini de önerir ve bunu sorusunda belirtir. Ön sürümler daha az test edilmiştir ve kararlı sürümlerden daha fazla hata içerebilir. Eklenti Add-on Store'dan yüklendiyse denetim yapılmaz: güncellemeyi Store yapar.
+NVDA her başladığında ve ardından 3 saatte bir, eklenti GitHub'da yeni sürüm olup olmadığına bakar ve yüklemeden önce sorar: şimdi, yarın, 3 gün sonra veya 7 gün sonra. Soru kapatılırsa bir gün ertelenir. “Ön sürümleri de öner” işaretliyse eklenti test sürümlerini de önerir ve bunu sorusunda belirtir. Ön sürümler daha az test edilmiştir ve kararlı sürümlerden daha fazla hata içerebilir. Eklenti Add-on Store'dan yüklendiyse denetim yapılmaz: güncellemeyi Store yapar.
 
 ## Sorun bildirme
 
@@ -89,6 +89,7 @@ En yeni sürüm en üsttedir.
 - Eski uygulama: NVDA+alt+n ve tarama kipi ayarı artık onu etkilemiyor; tarama kipi her zaman açık kalır.
 - Her iki uygulama: yazamadığınız yerde imleç son mesaja gider ve NVDA onu okur.
 - Her iki uygulama: ayarlarda, kararlı bir güncellemeyi veya bir ön sürümü denetlemek için iki düğme.
+- Her iki uygulama: güncellemeler NVDA her başladığında ve 3 saatte bir denetlenir; soru 1, 3 veya 7 gün ertelenebilir, kapatılırsa bir gün ertelenir.
 - Her iki uygulama: raporlar metinlerden hiçbir şey saklamaz, kelimelerin uzunluğunu bile.
 - Bu kılavuzda sürüm notları var.
 

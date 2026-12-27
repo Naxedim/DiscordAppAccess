@@ -145,8 +145,8 @@ msgstr "Način pregledavanja isključen u aplikaciji Discord, Discordova navigac
 msgid "Use &browse mode in the new Discord app"
 msgstr "Koristi &način pregledavanja u novoj aplikaciji Discord"
 
-msgid "Check for &updates on GitHub once a day"
-msgstr "Jednom dnevno provjeri &ažuriranja na GitHubu"
+msgid "Check for &updates on GitHub automatically"
+msgstr "Automatski provjeri &ažuriranja na GitHubu"
 
 msgid "Discord App Access pre-release {new} is available (installed: {old}).\nPre-releases are less tested and may have more bugs than stable versions.\nDownload and install it now?"
 msgstr "Dostupna je probna verzija {new} dodatka Discord App Access (instalirana: {old}).\nProbne verzije manje su testirane i mogu imati više grešaka od stabilnih verzija.\nPreuzeti i instalirati sada?"

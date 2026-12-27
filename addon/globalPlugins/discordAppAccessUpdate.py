@@ -35,8 +35,10 @@ PREFIXES_SURS = ("https://github.com/%s/releases/download/" % DEPOT,)
 DELAI_DEMARRAGE = 5000
 # Si le focus n'entre pas dans la boîte, on l'annonce quand même après ce délai (ms).
 SECOURS_ANNONCE = 1500
-# Tant que NVDA tourne, on regarde chaque heure si une journée est passée depuis la dernière recherche.
+# Tant que NVDA tourne, on regarde chaque heure si INTERVALLE est passé depuis la dernière recherche (joueur, 27/12 :
+# avant, une recherche par jour). GitHub accepte 60 demandes par heure et par adresse.
 DELAI_REVEIL = 60 * 60 * 1000
+INTERVALLE = 3 * 60 * 60
 JOUR = 24 * 60 * 60
 DELAI_RESEAU = 20
 TAILLE_MAX = 5 * 1024 * 1024
@@ -55,9 +57,9 @@ config.conf.spec[SECTION].setdefault("preReleases", "boolean(default=False)")
 INSTALLER, DEMAIN, TROIS_JOURS, SEPT_JOURS = "installer", "demain", "troisJours", "septJours"
 
 
-def doitChercher(maintenant, derniere, reportee):
-	"""Une recherche automatique par jour, sauf pendant un report."""
-	return maintenant >= reportee and (maintenant - derniere >= JOUR or derniere > maintenant)
+def doitChercher(maintenant, derniere, reportee, demarrage=False):
+	"""Une recherche automatique à chaque démarrage de NVDA, puis toutes les 3 heures, sauf pendant un report."""
+	return maintenant >= reportee and (demarrage or maintenant - derniere >= INTERVALLE or derniere > maintenant)
 
 
 def lireEtat(chemin):
@@ -356,7 +358,7 @@ def panneauDesReglages(parStore, chercher):
 			if not parStore:
 				self.caseMiseAJour = aide.addItem(wx.CheckBox(
 					# Translators: checkbox in the Discord App Access settings panel.
-					self, label=_("Check for &updates on GitHub once a day")))
+					self, label=_("Check for &updates on GitHub automatically")))
 				self.caseMiseAJour.SetValue(config.conf[SECTION]["autoCheck"])
 				self.casePreversions = aide.addItem(wx.CheckBox(
 					# Translators: checkbox in the Discord App Access settings panel (GitHub test versions).
@@ -448,15 +450,18 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 				log.debugWarning("discordAppAccess : boîte de mise à jour non fermée", exc_info=True)
 		super().terminate()
 
+	_demarrage = True
+
 	def _reveil(self):
 		self._minuteur = None
 		if self._termine:
 			return
+		demarrage, self._demarrage = self._demarrage, False
 		try:
 			etat = lireEtat(self._chemin)
 			if not config.conf[SECTION]["autoCheck"]:
 				log.info("discordAppAccess : recherche automatique désactivée")
-			elif doitChercher(time.time(), etat["lastCheck"], etat["postponedUntil"]):
+			elif doitChercher(time.time(), etat["lastCheck"], etat["postponedUntil"], demarrage):
 				self.chercher(False)
 		except Exception:
 			log.error("discordAppAccess : réveil de la recherche impossible", exc_info=True)
@@ -512,7 +517,7 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 			self._empreintes[adresse] = empreinteDuFichier(publication, adresse)
 			locale = extension.version
 			if preversions or not selonLaCase:
-				# Une recherche de version stable seule ne remplace pas celle du jour, préversions comprises.
+				# Une recherche de version stable seule ne remplace pas l'automatique, préversions comprises.
 				self._noter("lastCheck", time.time())
 			if adresse and plusRecente(version, locale):
 				log.info("discordAppAccess : version %s disponible (installée : %s, préversion : %s)" % (
@@ -537,7 +542,7 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 			return
 		if self._boite is not None:
 			# Une question est déjà ouverte, peut-être derrière les paramètres : elle revient devant, mais jamais
-			# pour la recherche du jour, qui prendrait le focus sans qu'on ait rien demandé.
+			# pour la recherche automatique, qui prendrait le focus sans qu'on ait rien demandé.
 			if demande:
 				self._remettreDevant()
 			return
@@ -619,6 +624,11 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 			# Boîte fermée par terminate, pas par le joueur : aucun report noté (relecture du 16/12 : Close()
 			# passait par « Demain » et reportait la question d'un jour).
 			log.info("discordAppAccess : boîte de mise à jour %s fermée avec l'extension" % version)
+			return
+		if reponse != INSTALLER and getattr(core, "_hasShutdownBeenTriggered", False):
+			# NVDA ferme ses fenêtres en s'arrêtant, avant terminate : ce n'est pas une réponse, la question
+			# revient au démarrage suivant.
+			log.info("discordAppAccess : question sur la mise à jour %s fermée par l'arrêt de NVDA" % version)
 			return
 		log.info("discordAppAccess : réponse à la mise à jour %s : %s" % (version, reponse))
 		report = apresLaReponse(reponse, time.time())

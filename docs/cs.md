@@ -33,7 +33,7 @@ Tyto klávesy fungují pouze v Discordu. Ty, které začínají NVDA+alt, lze zm
 V nastavení NVDA má kategorie Discord App Access tři volby a dvě tlačítka:
 
 - Používat režim prohlížení v nové aplikaci Discord (ve výchozím stavu zapnuto). Když je vypnuto, doplněk nevytváří žádnou stránku: používáte vlastní přístup Discordu z klávesnice (Tab, šipky, F6) a všechny klávesy Discordu k němu dorazí, například Q, R nebo E na zprávě. NVDA+alt+n dělá totéž. Starší aplikace se nemění.
-- Jednou denně zkontrolovat aktualizace na GitHubu (nezobrazuje se, když doplněk pochází z Obchodu s doplňky).
+- Automaticky hledat aktualizace na GitHubu (nezobrazuje se, když doplněk pochází z Obchodu s doplňky).
 - Nabízet také předběžné verze (ve výchozím stavu vypnuto; nezobrazuje se, když doplněk pochází z Obchodu s doplňky). Předběžné verze jsou testovací verze zveřejněné na GitHubu před oficiální verzí. Jsou méně otestované a mohou mít více chyb než stabilní verze.
 - Vyhledat stabilní verzi a Vyhledat předběžnou verzi: dvě tlačítka, která hned prohledají GitHub (nezobrazují se, když doplněk pochází z Obchodu s doplňky).
 
@@ -59,7 +59,7 @@ V nastavení NVDA má kategorie Discord App Access tři volby a dvě tlačítka:
 
 ## Aktualizace
 
-Jednou denně doplněk zkontroluje na GitHubu novou verzi a před instalací se zeptá. Je-li zaškrtnuto „Nabízet také předběžné verze“, nabízí i testovací verze a v otázce to uvede. Předběžné verze jsou méně otestované a mohou mít více chyb než stabilní verze. Pokud byl nainstalován z Obchodu s doplňky, kontrola neprobíhá: aktualizuje ho Obchod.
+Při každém spuštění NVDA a pak každé 3 hodiny doplněk zkontroluje na GitHubu novou verzi a před instalací se zeptá: nyní, zítra, za 3 dny nebo za 7 dní. Zavření otázky ji odloží o jeden den. Je-li zaškrtnuto „Nabízet také předběžné verze“, nabízí i testovací verze a v otázce to uvede. Předběžné verze jsou méně otestované a mohou mít více chyb než stabilní verze. Pokud byl nainstalován z Obchodu s doplňky, kontrola neprobíhá: aktualizuje ho Obchod.
 
 ## Hlášení problému
 
@@ -89,6 +89,7 @@ Nejnovější verze je uvedena jako první.
 - Starší aplikace: NVDA+alt+n a nastavení režimu prohlížení se jí už netýkají; režim prohlížení v ní zůstává vždy zapnutý.
 - Obě aplikace: tam, kde nemůžete psát, přejde kurzor na poslední zprávu a NVDA ji přečte.
 - Obě aplikace: dvě tlačítka v nastavení pro vyhledání stabilní aktualizace nebo předběžné verze.
+- Obě aplikace: aktualizace se hledají při každém spuštění NVDA a každé 3 hodiny; otázku lze odložit o 1, 3 nebo 7 dní a její zavření ji odloží o jeden den.
 - Obě aplikace: hlášení nezachovávají z textů nic, ani délku slov.
 - Tento průvodce obsahuje poznámky k verzím.
 

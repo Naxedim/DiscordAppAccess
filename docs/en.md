@@ -33,7 +33,7 @@ These keys work only in Discord. Those that start with NVDA+alt can be changed: 
 In NVDA's settings, the Discord App Access category has three options and two buttons:
 
 - Use browse mode in the new Discord app (on by default). When it is off, the add-on makes no page: you use Discord's own keyboard access (Tab, arrows, F6), and all of Discord's keys reach it, such as Q, R or E on a message. NVDA+alt+n does the same. The older app does not change.
-- Check for updates on GitHub once a day (not shown when the add-on comes from the Add-on Store).
+- Check for updates on GitHub automatically (not shown when the add-on comes from the Add-on Store).
 - Also offer pre-release versions (off by default; not shown when the add-on comes from the Add-on Store). Pre-releases are test versions published on GitHub before the official one. They are less tested and may have more bugs than stable versions.
 - Check for a stable update, and Check for a pre-release: two buttons that look on GitHub at once (not shown when the add-on comes from the Add-on Store).
 
@@ -59,7 +59,7 @@ In NVDA's settings, the Discord App Access category has three options and two bu
 
 ## Updates
 
-Once a day, the add-on checks GitHub for a new version and asks before installing it. With "Also offer pre-release versions" checked, it offers test versions too, and says so in its question. Pre-releases are less tested and may have more bugs than stable versions. There is no check when it was installed from the Add-on Store: the Store updates it.
+Each time NVDA starts, then every 3 hours, the add-on checks GitHub for a new version and asks before installing it: now, tomorrow, in 3 days or in 7 days. Closing the question puts it off for one day. With "Also offer pre-release versions" checked, it offers test versions too, and says so in its question. Pre-releases are less tested and may have more bugs than stable versions. There is no check when it was installed from the Add-on Store: the Store updates it.
 
 ## Reporting a problem
 
@@ -89,6 +89,7 @@ The most recent version comes first.
 - Older app: NVDA+alt+n and the browse mode setting no longer apply to it; it always keeps browse mode.
 - Both apps: where you cannot write, the cursor goes to the last message and NVDA reads it.
 - Both apps: two buttons in the settings, to check for a stable update or a pre-release.
+- Both apps: updates are looked for each time NVDA starts and every 3 hours; the question can be put off for 1, 3 or 7 days, and closing it puts it off for one day.
 - Both apps: reports keep nothing of the texts, not even the length of the words.
 - This guide has release notes.
 

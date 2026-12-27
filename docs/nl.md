@@ -33,7 +33,7 @@ Deze toetsen werken alleen in Discord. De toetsen die met NVDA+alt beginnen, kun
 In de NVDA-instellingen heeft de categorie Discord App Access drie opties en twee knoppen:
 
 - Bladermodus gebruiken in de nieuwe Discord-app (standaard ingeschakeld). Als deze is uitgeschakeld, maakt de add-on geen pagina: u gebruikt de eigen toetsenbordtoegang van Discord (Tab, pijltoetsen, F6) en alle toetsen van Discord komen bij Discord aan, zoals Q, R of E op een bericht. NVDA+alt+n doet hetzelfde. De oudere app verandert niet.
-- Eén keer per dag op GitHub controleren op updates (niet zichtbaar als de add-on uit de Add-on Store komt).
+- Automatisch op updates controleren op GitHub (niet zichtbaar als de add-on uit de Add-on Store komt).
 - Ook pre-releaseversies aanbieden (standaard uitgeschakeld; niet zichtbaar als de add-on uit de Add-on Store komt). Pre-releaseversies zijn testversies die vóór de officiële versie op GitHub worden gepubliceerd. Ze zijn minder getest en kunnen meer bugs bevatten dan stabiele versies.
 - Stabiele versie zoeken en Pre-release zoeken: twee knoppen die meteen op GitHub zoeken (niet zichtbaar als de add-on uit de Add-on Store komt).
 
@@ -59,7 +59,7 @@ In de NVDA-instellingen heeft de categorie Discord App Access drie opties en twe
 
 ## Updates
 
-Eén keer per dag controleert de add-on op GitHub of er een nieuwe versie is en vraagt toestemming voordat die wordt geïnstalleerd. Als “Ook pre-releaseversies aanbieden” is aangevinkt, biedt de add-on ook testversies aan en zegt dat in de vraag. Pre-releaseversies zijn minder getest en kunnen meer bugs bevatten dan stabiele versies. Er is geen controle als de add-on via de Add-on Store is geïnstalleerd: de Store werkt hem bij.
+Telkens als NVDA start, en daarna om de 3 uur, controleert de add-on op GitHub of er een nieuwe versie is en vraagt toestemming voordat die wordt geïnstalleerd: nu, morgen, over 3 dagen of over 7 dagen. Als u de vraag sluit, wordt die één dag uitgesteld. Als “Ook pre-releaseversies aanbieden” is aangevinkt, biedt de add-on ook testversies aan en zegt dat in de vraag. Pre-releaseversies zijn minder getest en kunnen meer bugs bevatten dan stabiele versies. Er is geen controle als de add-on via de Add-on Store is geïnstalleerd: de Store werkt hem bij.
 
 ## Een probleem melden
 
@@ -89,6 +89,7 @@ De nieuwste versie staat bovenaan.
 - Oudere app: NVDA+alt+n en de instelling voor de bladermodus gelden er niet meer voor; die houdt altijd de bladermodus.
 - Beide apps: waar u niet kunt schrijven, gaat de cursor naar het laatste bericht en leest NVDA het voor.
 - Beide apps: twee knoppen in de instellingen om naar een stabiele versie of een pre-release te zoeken.
+- Beide apps: er wordt naar updates gezocht telkens als NVDA start en om de 3 uur; de vraag kan 1, 3 of 7 dagen worden uitgesteld, en als u die sluit, wordt die één dag uitgesteld.
 - Beide apps: rapporten bewaren niets van de teksten, zelfs niet de lengte van de woorden.
 - Deze handleiding heeft release-opmerkingen.
 

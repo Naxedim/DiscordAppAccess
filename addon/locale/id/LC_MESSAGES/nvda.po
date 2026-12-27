@@ -145,8 +145,8 @@ msgstr "Mode jelajah nonaktif di Discord, navigasi keyboard Discord"
 msgid "Use &browse mode in the new Discord app"
 msgstr "Gunakan mode &jelajah di aplikasi Discord baru"
 
-msgid "Check for &updates on GitHub once a day"
-msgstr "Periksa &pembaruan di GitHub sekali sehari"
+msgid "Check for &updates on GitHub automatically"
+msgstr "Periksa &pembaruan di GitHub secara otomatis"
 
 msgid "Discord App Access pre-release {new} is available (installed: {old}).\nPre-releases are less tested and may have more bugs than stable versions.\nDownload and install it now?"
 msgstr "Discord App Access versi prarilis {new} tersedia (terpasang: {old}).\nVersi prarilis kurang teruji dan mungkin memiliki lebih banyak bug daripada versi stabil.\nUnduh dan pasang sekarang?"

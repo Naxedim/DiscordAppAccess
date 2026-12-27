@@ -33,7 +33,7 @@ Tombol-tombol ini hanya berfungsi di Discord. Tombol yang diawali NVDA+alt dapat
 Di pengaturan NVDA, kategori Discord App Access memiliki tiga opsi dan dua tombol:
 
 - Gunakan mode jelajah di aplikasi Discord baru (aktif secara default). Saat nonaktif, add-on tidak membuat halaman: Anda memakai akses keyboard bawaan Discord (Tab, tombol panah, F6), dan semua tombol Discord diteruskan ke Discord, seperti Q, R atau E pada sebuah pesan. NVDA+alt+n melakukan hal yang sama. Aplikasi lama tidak berubah.
-- Periksa pembaruan di GitHub sekali sehari (tidak ditampilkan jika add-on berasal dari Add-on Store).
+- Periksa pembaruan di GitHub secara otomatis (tidak ditampilkan jika add-on berasal dari Add-on Store).
 - Tawarkan juga versi pra-rilis (nonaktif secara default; tidak ditampilkan jika add-on berasal dari Add-on Store). Versi pra-rilis adalah versi uji coba yang diterbitkan di GitHub sebelum versi resmi. Versi ini kurang teruji dan mungkin memiliki lebih banyak bug daripada versi stabil.
 - Periksa versi stabil, dan Periksa versi prarilis: dua tombol yang langsung mencari di GitHub (tidak ditampilkan jika add-on berasal dari Add-on Store).
 
@@ -59,7 +59,7 @@ Di pengaturan NVDA, kategori Discord App Access memiliki tiga opsi dan dua tombo
 
 ## Pembaruan
 
-Sekali sehari, add-on memeriksa GitHub untuk versi baru dan bertanya sebelum memasangnya. Jika “Tawarkan juga versi pra-rilis” dicentang, add-on juga menawarkan versi uji coba dan menyebutkannya dalam pertanyaannya. Versi pra-rilis kurang teruji dan mungkin memiliki lebih banyak bug daripada versi stabil. Tidak ada pemeriksaan jika dipasang dari Add-on Store: Store yang memperbaruinya.
+Setiap kali NVDA dimulai, lalu setiap 3 jam, add-on memeriksa GitHub untuk versi baru dan bertanya sebelum memasangnya: sekarang, besok, dalam 3 hari, atau dalam 7 hari. Menutup pertanyaan menundanya selama satu hari. Jika “Tawarkan juga versi pra-rilis” dicentang, add-on juga menawarkan versi uji coba dan menyebutkannya dalam pertanyaannya. Versi pra-rilis kurang teruji dan mungkin memiliki lebih banyak bug daripada versi stabil. Tidak ada pemeriksaan jika dipasang dari Add-on Store: Store yang memperbaruinya.
 
 ## Melaporkan masalah
 
@@ -89,6 +89,7 @@ Versi terbaru ada di urutan pertama.
 - Aplikasi lama: NVDA+alt+n dan pengaturan mode jelajah tidak lagi berlaku untuknya; mode jelajah selalu dipertahankan.
 - Kedua aplikasi: di tempat Anda tidak dapat menulis, kursor pindah ke pesan terakhir dan NVDA membacanya.
 - Kedua aplikasi: dua tombol di pengaturan, untuk memeriksa pembaruan stabil atau prarilis.
+- Kedua aplikasi: pembaruan dicari setiap kali NVDA dimulai dan setiap 3 jam; pertanyaannya dapat ditunda 1, 3, atau 7 hari, dan menutupnya akan menundanya selama satu hari.
 - Kedua aplikasi: laporan tidak menyimpan apa pun dari teks, bahkan panjang kata sekalipun.
 - Panduan ini memiliki catatan rilis.
 

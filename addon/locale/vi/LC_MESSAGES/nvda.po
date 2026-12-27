@@ -145,8 +145,8 @@ msgstr "Chế độ duyệt đã tắt trong Discord, điều hướng bằng b�
 msgid "Use &browse mode in the new Discord app"
 msgstr "Dùng chế độ &duyệt trong ứng dụng Discord mới"
 
-msgid "Check for &updates on GitHub once a day"
-msgstr "Kiểm tra &cập nhật trên GitHub mỗi ngày một lần"
+msgid "Check for &updates on GitHub automatically"
+msgstr "Tự động kiểm tra &cập nhật trên GitHub"
 
 msgid "Discord App Access pre-release {new} is available (installed: {old}).\nPre-releases are less tested and may have more bugs than stable versions.\nDownload and install it now?"
 msgstr "Đã có bản phát hành trước {new} của Discord App Access (đã cài: {old}).\nBản phát hành trước ít được kiểm thử hơn và có thể có nhiều lỗi hơn bản ổn định.\nTải xuống và cài đặt ngay?"

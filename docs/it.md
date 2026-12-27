@@ -33,7 +33,7 @@ Questi tasti funzionano solo in Discord. Quelli che iniziano con NVDA+alt si pos
 Nelle impostazioni di NVDA, la categoria Discord App Access ha tre opzioni e due pulsanti:
 
 - Usa la modalità navigazione nella nuova app di Discord (attiva per impostazione predefinita). Quando è disattivata, il componente aggiuntivo non crea alcuna pagina: si usa l'accesso da tastiera proprio di Discord (Tab, frecce, F6), e tutti i tasti di Discord arrivano a Discord, come Q, R o E su un messaggio. NVDA+alt+n fa lo stesso. La vecchia app non cambia.
-- Controlla gli aggiornamenti su GitHub una volta al giorno (non viene mostrata quando il componente aggiuntivo proviene dall'Add-on Store).
+- Cerca automaticamente aggiornamenti su GitHub (non viene mostrata quando il componente aggiuntivo proviene dall'Add-on Store).
 - Proponi anche le versioni preliminari (disattivata per impostazione predefinita; non viene mostrata quando il componente aggiuntivo proviene dall'Add-on Store). Le versioni preliminari sono versioni di prova pubblicate su GitHub prima di quella ufficiale. Sono meno collaudate e possono avere più errori delle versioni stabili.
 - Cerca una versione stabile e Cerca una versione in anteprima: due pulsanti che cercano subito su GitHub (non vengono mostrati quando il componente aggiuntivo proviene dall'Add-on Store).
 
@@ -59,7 +59,7 @@ Nelle impostazioni di NVDA, la categoria Discord App Access ha tre opzioni e due
 
 ## Aggiornamenti
 
-Una volta al giorno, il componente aggiuntivo controlla su GitHub se c'è una nuova versione e chiede prima di installarla. Con «Proponi anche le versioni preliminari» selezionata, propone anche le versioni di prova e lo dice nella sua domanda. Le versioni preliminari sono meno collaudate e possono avere più errori delle versioni stabili. Non c'è alcun controllo se è stato installato dall'Add-on Store: lo aggiorna lo Store.
+A ogni avvio di NVDA, e poi ogni 3 ore, il componente aggiuntivo controlla su GitHub se c'è una nuova versione e chiede prima di installarla: ora, domani, tra 3 giorni o tra 7 giorni. Chiudere la domanda la rimanda di un giorno. Con «Proponi anche le versioni preliminari» selezionata, propone anche le versioni di prova e lo dice nella sua domanda. Le versioni preliminari sono meno collaudate e possono avere più errori delle versioni stabili. Non c'è alcun controllo se è stato installato dall'Add-on Store: lo aggiorna lo Store.
 
 ## Segnalare un problema
 
@@ -89,6 +89,7 @@ La versione più recente è la prima.
 - Vecchia app: NVDA+alt+n e l'impostazione della modalità navigazione non la riguardano più; mantiene sempre la modalità navigazione.
 - Entrambe le app: dove non si può scrivere, il cursore va sull'ultimo messaggio e NVDA lo legge.
 - Entrambe le app: due pulsanti nelle impostazioni, per cercare un aggiornamento stabile o una versione preliminare.
+- Entrambe le app: gli aggiornamenti vengono cercati a ogni avvio di NVDA e ogni 3 ore; la domanda si può rimandare di 1, 3 o 7 giorni, e chiuderla la rimanda di un giorno.
 - Entrambe le app: i rapporti non conservano nulla dei testi, nemmeno la lunghezza delle parole.
 - Questa guida ha le note di versione.
 

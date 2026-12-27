@@ -145,8 +145,8 @@ msgstr "Browse-Modus in Discord aus, Tastaturnavigation von Discord"
 msgid "Use &browse mode in the new Discord app"
 msgstr "&Lesemodus in der neuen Discord-App verwenden"
 
-msgid "Check for &updates on GitHub once a day"
-msgstr "Einmal täglich auf &Updates auf GitHub prüfen"
+msgid "Check for &updates on GitHub automatically"
+msgstr "Automatisch auf GitHub nach &Updates suchen"
 
 msgid "Discord App Access pre-release {new} is available (installed: {old}).\nPre-releases are less tested and may have more bugs than stable versions.\nDownload and install it now?"
 msgstr "Discord App Access Vorabversion {new} ist verfügbar (installiert: {old}).\nVorabversionen sind weniger getestet und können mehr Fehler enthalten als stabile Versionen.\nJetzt herunterladen und installieren?"

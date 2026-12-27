@@ -33,7 +33,7 @@ Các phím này chỉ hoạt động trong Discord. Các phím bắt đầu bằ
 Trong cài đặt NVDA, danh mục Discord App Access có ba tùy chọn và hai nút:
 
 - Dùng chế độ duyệt trong ứng dụng Discord mới (mặc định bật). Khi tắt, add-on không tạo trang: bạn dùng khả năng truy cập bằng bàn phím của chính Discord (Tab, phím mũi tên, F6), và mọi phím của Discord đều đến được Discord, chẳng hạn Q, R hoặc E trên một tin nhắn. NVDA+alt+n cũng làm điều tương tự. Ứng dụng cũ không thay đổi.
-- Kiểm tra bản cập nhật trên GitHub mỗi ngày một lần (không hiển thị khi add-on đến từ Add-on Store).
+- Tự động kiểm tra cập nhật trên GitHub (không hiển thị khi add-on đến từ Add-on Store).
 - Đề xuất cả bản phát hành trước (mặc định tắt; không hiển thị khi add-on đến từ Add-on Store). Bản phát hành trước là các bản thử nghiệm được đăng trên GitHub trước bản chính thức. Chúng ít được kiểm thử hơn và có thể có nhiều lỗi hơn các bản ổn định.
 - Kiểm tra bản ổn định và Kiểm tra bản phát hành trước: hai nút tìm ngay trên GitHub (không hiển thị khi add-on đến từ Add-on Store).
 
@@ -59,7 +59,7 @@ Trong cài đặt NVDA, danh mục Discord App Access có ba tùy chọn và hai
 
 ## Cập nhật
 
-Mỗi ngày một lần, add-on kiểm tra GitHub xem có phiên bản mới không và hỏi trước khi cài. Khi đánh dấu “Đề xuất cả bản phát hành trước”, add-on cũng đề xuất các bản thử nghiệm và nói rõ điều đó trong câu hỏi. Bản phát hành trước ít được kiểm thử hơn và có thể có nhiều lỗi hơn các bản ổn định. Sẽ không kiểm tra nếu add-on được cài từ Add-on Store: Store sẽ cập nhật.
+Mỗi khi NVDA khởi động, rồi cứ 3 giờ một lần, add-on kiểm tra GitHub xem có phiên bản mới không và hỏi trước khi cài: ngay, ngày mai, sau 3 ngày hoặc sau 7 ngày. Đóng câu hỏi sẽ hoãn lại một ngày. Khi đánh dấu “Đề xuất cả bản phát hành trước”, add-on cũng đề xuất các bản thử nghiệm và nói rõ điều đó trong câu hỏi. Bản phát hành trước ít được kiểm thử hơn và có thể có nhiều lỗi hơn các bản ổn định. Sẽ không kiểm tra nếu add-on được cài từ Add-on Store: Store sẽ cập nhật.
 
 ## Báo cáo sự cố
 
@@ -89,6 +89,7 @@ Phiên bản mới nhất nằm trên cùng.
 - Ứng dụng cũ: NVDA+alt+n và cài đặt chế độ duyệt không còn áp dụng cho nó; nó luôn giữ chế độ duyệt.
 - Cả hai ứng dụng: ở nơi bạn không thể viết, con trỏ chuyển đến tin nhắn cuối cùng và NVDA đọc tin đó.
 - Cả hai ứng dụng: hai nút trong cài đặt, để kiểm tra bản cập nhật ổn định hoặc bản phát hành trước.
+- Cả hai ứng dụng: bản cập nhật được kiểm tra mỗi khi NVDA khởi động và cứ 3 giờ một lần; có thể hoãn câu hỏi 1, 3 hoặc 7 ngày, và đóng câu hỏi sẽ hoãn lại một ngày.
 - Cả hai ứng dụng: báo cáo không giữ lại gì của văn bản, kể cả độ dài của từ.
 - Hướng dẫn này có ghi chú phát hành.
 
