@@ -27,5 +27,7 @@ def lire():
 
 
 if __name__ == "__main__":
+	if len(sys.argv) != 2:
+		raise SystemExit(__doc__)
 	with open(sys.argv[1], "w", encoding="utf-8") as sortie:
 		json.dump(lire(), sortie, ensure_ascii=False)

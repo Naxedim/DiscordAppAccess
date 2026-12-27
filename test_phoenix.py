@@ -3258,6 +3258,31 @@ class PlaceDuFocus(unittest.TestCase):
 		self.assertEqual(self._texte(self._objet((3,), self.volet)), "Serveur")
 
 
+class JournauxDeNVDA(unittest.TestCase):
+	"""comparer_blocages.py : les journaux de NVDA n'ont que l'heure."""
+
+	def test_journal_de_la_veille_ou_a_cheval_sur_minuit(self):
+		import datetime
+		comparer_blocages = importlib.import_module("comparer_blocages")
+		lignes = lambda *heures: "".join(  # noqa: E731
+			"INFO - source (%s.064) - MainThread (1):\ndiscordAppAccess : lecture lente, sonde, 500 ms\n" % h for h in heures)
+		aujourdhui = datetime.date(2026, 12, 27)
+		with tempfile.TemporaryDirectory() as dossier:
+			chemins = [os.path.join(dossier, nom) for nom in ("nvda-old.log", "nvda.log")]
+			for chemin, contenu, ecrit in (
+				(chemins[0], lignes("21:00:00", "22:00:00"), datetime.datetime(2026, 12, 26, 22, 0)),
+				(chemins[1], lignes("23:00:00", "00:10:00", "10:00:00"), datetime.datetime(2026, 12, 27, 10, 0)),
+			):
+				with open(chemin, "w", encoding="utf-8") as f:
+					f.write(contenu)
+				os.utime(chemin, (ecrit.timestamp(),) * 2)
+			with unittest.mock.patch.object(comparer_blocages, "JOURNAUX_NVDA", chemins):
+				tout = [e for chemin in chemins for e in comparer_blocages.evenementsDuJournal(chemin)]
+				duJour = comparer_blocages.evenementsDeNVDA(aujourdhui)
+		self.assertEqual([e[1].strftime("%d %H:%M") for e in tout], ["26 21:00", "26 22:00", "26 23:00", "27 00:10", "27 10:00"])
+		self.assertEqual([e[1].strftime("%d %H:%M") for e in duJour], ["27 00:10", "27 10:00"])
+
+
 class Ping(unittest.TestCase):
 	"""NVDA+alt+p lit le ping dans l'infobulle du bouton, sans ouvrir la fenêtre des détails (joueur, 26/12)."""
 

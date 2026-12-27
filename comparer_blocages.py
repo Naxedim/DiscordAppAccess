@@ -10,8 +10,8 @@ d'au moins 0,5 s, datée de sa fin), défilements, et les gels de NVDA (watchdog
 Pour chaque blocage de Discord d'au moins --seuil ms (1000 par défaut), l'outil dit ce que l'extension faisait
 entre son début et sa fin (à --marge s près, 1 par défaut). Si les blocages tombent pendant des lectures de
 l'extension, elle les déclenche probablement ; s'ils arrivent sans aucune lecture, ils viennent de Discord.
-Seulement aujourd'hui (les journaux de NVDA n'ont pas de date). NVDA ne garde que sa session en cours et la
-précédente : lancer l'outil avant de redémarrer NVDA deux fois.
+Seulement aujourd'hui : les journaux de NVDA n'ont pas de date, celle de la dernière ligne est la date du fichier. NVDA ne
+garde que sa session en cours et la précédente : lancer l'outil avant de redémarrer NVDA deux fois.
 """
 
 import datetime
@@ -67,41 +67,47 @@ def blocagesDeDiscord(jour, seuil):
 
 
 def evenementsDeNVDA(jour):
-	"""[(heure, texte)] : lectures lentes, défilements, gels et démarrages de NVDA. Les entrées sont datées du jour ;
-	une heure plus petite que la précédente dans un même journal passe au lendemain."""
-	evenements = []
-	for chemin in JOURNAUX_NVDA:
-		if not os.path.exists(chemin):
-			continue
-		heure, precedente, source = None, None, None
-		with open(chemin, encoding="utf-8", errors="replace") as f:
-			for ligne in f:
-				entete = ENTETE_NVDA.match(ligne)
-				if entete:
-					h, m, s = (int(x) for x in entete.group(3, 4, 5))
-					# Fraction gardée en texte : « 064 » est 64 ms, pas 640 (audit 1.3.4).
-					fraction = entete.group(6)
-					heure = datetime.datetime.combine(jour, datetime.time(h, m, s, int(fraction[:6].ljust(6, "0"))))
-					if precedente is not None and heure < precedente - datetime.timedelta(hours=1):
-						heure += datetime.timedelta(days=1)
-					precedente, source = heure, entete.group(2)
-					continue
-				if heure is None:
-					continue
-				ligne = ligne.strip()
-				lente = LECTURE_LENTE.search(ligne)
-				if lente:
-					duree = int(lente.group(2)) / 1000
-					evenements.append((heure - datetime.timedelta(seconds=duree), heure,
-						"lecture %s de l'extension, %.1f s" % (lente.group(1), duree)))
-				elif "défilement vers le" in ligne or "début du salon" in ligne:
-					evenements.append((heure, heure, ligne.replace("discordAppAccess : ", "extension : ")))
-				elif source == "watchdog.waitForFreezeRecovery" and ligne.startswith("Recovered from freeze"):
-					duree = float(re.search(r"after ([\d.]+)", ligne).group(1))
-					evenements.append((heure - datetime.timedelta(seconds=duree), heure, "NVDA gelé %.1f s" % duree))
-				elif ligne.startswith(DEMARRAGE_NVDA):
-					evenements.append((heure, heure, "démarrage de NVDA"))
-	return sorted(evenements)
+	"""[(début, fin, texte)] du jour : lectures lentes, défilements, gels et démarrages de NVDA."""
+	return sorted(e for chemin in JOURNAUX_NVDA if os.path.exists(chemin) for e in evenementsDuJournal(chemin)
+		if e[1].date() == jour)
+
+
+def evenementsDuJournal(chemin):
+	"""Une heure plus petite que la précédente passe au lendemain ; la dernière ligne est du jour où le fichier a été écrit
+	(audit 1.4.2 : nvda-old.log de la veille était daté d'aujourd'hui)."""
+	jour, minuits, evenements = datetime.date.fromtimestamp(os.path.getmtime(chemin)), 0, []
+	heure, precedente, source = None, None, None
+	with open(chemin, encoding="utf-8", errors="replace") as f:
+		for ligne in f:
+			entete = ENTETE_NVDA.match(ligne)
+			if entete:
+				h, m, s = (int(x) for x in entete.group(3, 4, 5))
+				# Fraction gardée en texte : « 064 » est 64 ms, pas 640 (audit 1.3.4).
+				fraction = entete.group(6)
+				heure = datetime.datetime.combine(jour, datetime.time(h, m, s, int(fraction[:6].ljust(6, "0"))))
+				heure += datetime.timedelta(days=minuits)
+				if precedente is not None and heure < precedente - datetime.timedelta(hours=1):
+					heure += datetime.timedelta(days=1)
+					minuits += 1
+				precedente, source = heure, entete.group(2)
+				continue
+			if heure is None:
+				continue
+			ligne = ligne.strip()
+			lente = LECTURE_LENTE.search(ligne)
+			if lente:
+				duree = int(lente.group(2)) / 1000
+				evenements.append((heure - datetime.timedelta(seconds=duree), heure,
+					"lecture %s de l'extension, %.1f s" % (lente.group(1), duree)))
+			elif "défilement vers le" in ligne or "début du salon" in ligne:
+				evenements.append((heure, heure, ligne.replace("discordAppAccess : ", "extension : ")))
+			elif source == "watchdog.waitForFreezeRecovery" and ligne.startswith("Recovered from freeze"):
+				duree = float(re.search(r"after ([\d.]+)", ligne).group(1))
+				evenements.append((heure - datetime.timedelta(seconds=duree), heure, "NVDA gelé %.1f s" % duree))
+			elif ligne.startswith(DEMARRAGE_NVDA):
+				evenements.append((heure, heure, "démarrage de NVDA"))
+	recul = datetime.timedelta(days=minuits)
+	return [(debut - recul, fin - recul, texte) for debut, fin, texte in evenements]
 
 
 def comparer(blocages, evenements, marge):
