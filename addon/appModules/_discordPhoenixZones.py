@@ -178,10 +178,23 @@ class Zones:
 		parent.enfants[rang] = neuf
 		return True
 
+	@staticmethod
+	def _renommer(noeud, vus):
+		"""Le nom d'un élément du chemin, qui n'est jamais relu en entier (« Messages dans ... », nom du salon) : pris dans les
+		enfants de son parent. Vrai s'il a changé (audit 1.4.2 : l'ancien nom restait jusqu'à la lecture complète)."""
+		nom = next((nom for rid, nom, _element in vus if rid == noeud.rid), None)
+		if nom is None or nom == noeud.brut:
+			return False
+		noeud.brut, noeud.nom = nom, nom.strip()
+		return True
+
 	def _relireAutourDeLaListe(self, zone, lire, enfantsDe):
 		change = False
+		if zone.parent.element is not None:
+			change = self._renommer(zone.noeud, enfantsDe(zone.parent.element))
 		for noeud, suivant in zip(zone.chemin, zone.chemin[1:]):
 			vus = enfantsDe(noeud.element)
+			change = self._renommer(suivant, vus) or change
 			if [rid for rid, _nom, _element in vus] != [enfant.rid for enfant in noeud.enfants]:
 				# Un avis, une zone pour écrire de plus : la forme a changé, mais seulement ici.
 				anciens = {enfant.rid: enfant for enfant in noeud.enfants}

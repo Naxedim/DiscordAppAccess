@@ -3285,7 +3285,7 @@ class FenetreSimulee:
 		# numéro, texte, réaction (pas dans le nom du message)
 		self.messages = [[n, "bonjour %d" % n, None] for n in range(20)]
 		self.avis = self.menu = False
-		self.brouillon = ""
+		self.brouillon, self.salon = "", "salon-1"
 		self.volets = True
 		self.lectures = []
 
@@ -3308,12 +3308,12 @@ class FenetreSimulee:
 			return n(Role.LISTITEM, nom, (3, numero), [
 				n(Role.GROUPING, nom, (30, numero), corps, focalisable=True, roleWeb="article")])
 
-		liste = n(Role.LIST, "Messages", (20,), [message(*m) for m in self.messages])
+		liste = n(Role.LIST, "Messages dans " + self.salon, (20,), [message(*m) for m in self.messages])
 		bas = [n(Role.STATUSBAR, "Avis", (23,), [n(Role.STATICTEXT, "Suis ce salon", (24,))])] if self.avis else []
 		zones = [
 			n(Role.GROUPING, "Serveurs", (10,), [n(Role.TREEVIEW, "Serveurs", (11,), [
 				n(Role.TREEVIEWITEM, nom, (12, rang), focalisable=True) for rang, nom in self.serveurs])], roleWeb="navigation"),
-			n(Role.GROUPING, "salon-1", (13,), [
+			n(Role.GROUPING, self.salon, (13,), [
 				n(Role.BUTTON, "Fils", (14,), focalisable=True),
 				n(Role.DOCUMENT, "", (15,), [n(Role.GROUPING, "", (16,), [liste])]),
 				n(Role.EDITABLETEXT, "Écrire", (17,), focalisable=True, valeur=self.brouillon)] + bas, roleWeb="main"),
@@ -3329,7 +3329,7 @@ class FenetreSimulee:
 	def _trouver(self, element):
 		"""L'élément tel qu'il est maintenant ; l'arbre n'est refait que si la fenêtre a changé (essai plus court)."""
 		etat = repr((self.serveurs, self.membres, self.messages, self.avis, self.menu, self.volets,
-			self.brouillon))
+			self.brouillon, self.salon))
 		if etat != getattr(self, "_etat", None):
 			self._etat, self._parRid, pile = etat, {}, [self.arbre()]
 			while pile:
@@ -3543,6 +3543,17 @@ class RelectureParZone(unittest.TestCase):
 		self.fenetre.lectures.clear()
 		document._relireSiBesoin()
 		self.assertEqual(self.fenetre.lectures, [])
+
+	def test_salon_renomme(self):
+		# Audit 1.4.2 : la région et la liste des messages gardaient l'ancien nom jusqu'à la lecture complète.
+		self.fenetre.salon = "salon-2"
+		self._nomChange(14)
+		self._curseurSur(14)
+		self.document._relireSiBesoin()
+		noms = [noeud.nom for noeud in self.document._zones.zoneDesMessages().chemin]
+		self.assertEqual((noms[0], noms[-1]), ("salon-2", "Messages dans salon-2"))
+		self.assertEqual(self.completes, ["première"])
+		self._comme_une_lecture_complete()
 
 	def test_conversation_vide_puis_premiers_messages(self):
 		# Audit 1.4.2 : salon lu avant l'arrivée de ses messages, chacun était vu avec 10 s de retard.
