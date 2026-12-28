@@ -62,6 +62,7 @@ FICHIER_ETAT = "discordAppAccess-update.json"
 config.conf.spec.setdefault(SECTION, {})
 config.conf.spec[SECTION].setdefault("autoCheck", "boolean(default=True)")
 config.conf.spec[SECTION].setdefault("browseMode", "boolean(default=True)")
+config.conf.spec[SECTION].setdefault("readNewMessages", "boolean(default=False)")
 # Proposer aussi les préversions GitHub (demande du joueur, 20/12) ; décochée par défaut.
 config.conf.spec[SECTION].setdefault("preReleases", "boolean(default=False)")
 
@@ -398,6 +399,10 @@ def panneauDesReglages(parStore, chercher):
 			# Translators: checkbox in the Discord App Access settings panel.
 			self.caseNavigation = aide.addItem(wx.CheckBox(self, label=_("Use &browse mode in the new Discord app")))
 			self.caseNavigation.SetValue(config.conf[SECTION]["browseMode"])
+			self.caseNouveaux = aide.addItem(wx.CheckBox(
+				# Translators: checkbox in the Discord App Access settings panel (new Discord app).
+				self, label=_("Read &new messages of the open channel automatically")))
+			self.caseNouveaux.SetValue(config.conf[SECTION]["readNewMessages"])
 			self.caseMiseAJour = None
 			if not parStore:
 				self.caseMiseAJour = aide.addItem(wx.CheckBox(
@@ -420,6 +425,7 @@ def panneauDesReglages(parStore, chercher):
 		def onSave(self):
 			avant = config.conf[SECTION]["browseMode"]
 			config.conf[SECTION]["browseMode"] = self.caseNavigation.IsChecked()
+			config.conf[SECTION]["readNewMessages"] = self.caseNouveaux.IsChecked()
 			if self.caseMiseAJour is not None:
 				config.conf[SECTION]["autoCheck"] = self.caseMiseAJour.IsChecked()
 			if self.casePreversions is not None:

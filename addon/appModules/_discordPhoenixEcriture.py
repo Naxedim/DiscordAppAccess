@@ -230,6 +230,18 @@ def texteAvecFautes(base):
 	return _textesAvecFautes[base]
 
 
+def noterLEnvoi(zone):
+	"""Entrée va envoyer ce message : si les nouveaux messages sont lus d'eux-mêmes, celui-là ne le sera pas."""
+	document = _lire(zone, "treeInterceptor")
+	try:
+		if document is None or not document.litLesNouveaux() or not repond(_lire(zone, "windowHandle")):
+			return
+		import textInfos
+		document.messageEnvoye(zone.makeTextInfo(textInfos.POSITION_ALL).text)
+	except Exception:
+		log.debugWarning("discordAppAccess : message envoyé non noté", exc_info=True)
+
+
 class ZoneDEcriturePhoenix(NVDAObject):
 	"""Zone d'écriture de Phoenix : NVDA y lit les fautes d'orthographe (Phoenix ne les signale pas)."""
 
@@ -241,6 +253,7 @@ class ZoneDEcriturePhoenix(NVDAObject):
 		# envoyé) car Phoenix ne lui signale ni la touche Entrée comme caractère ni le texte vidé ; le mot suivant était
 		# dit « émousséMais » (journal du 15/12). La mémoire est vidée.
 		# Commentaires, pas docstring : NVDA la montrerait dans l'aide de saisie (audit 1.3.4).
+		noterLEnvoi(self)
 		gesture.send()
 		viderMotTape()
 

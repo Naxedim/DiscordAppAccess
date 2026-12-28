@@ -41,6 +41,7 @@ from appModules._discordPhoenixObjets import (
 )
 from appModules._discordPhoenixRapport import texteDuRapport  # noqa: F401 (appelé par discord.py : phoenix.texteDuRapport)
 from appModules._discordPhoenixVoixEtServeurs import caractereDeLaTouche, lirePing, ouvrirServeur
+from appModules._discordReglages import CLE_NOUVEAUX, changerReglage, reglage
 
 addonHandler.initTranslation()
 
@@ -84,6 +85,21 @@ def _discordRepondOuLeDit(obj):
 	# Translators: the new Discord app is frozen; the command could not read it.
 	ui.message(_("Discord is not responding"))
 	return False
+
+
+def _conversationOuLeDit():
+	"""La page qui suit la conversation, pour une commande ; None après avoir dit pourquoi elle n'est pas là."""
+	focus = api.getFocusObject()
+	if not estPhoenix(focus):
+		# Translators: a command of the new Discord app was used in the older one.
+		ui.message(_("This command is for the new Discord app"))
+		return None
+	document = documentPhoenixDuFocus()
+	if document is None:
+		# Translators: announced when browse mode is turned off in Discord: Discord's own keys are used.
+		ui.message(_("Browse mode off in Discord, Discord keyboard navigation"))
+		return None
+	return document if _discordRepondOuLeDit(focus) else None
 
 
 def _reperes():
@@ -279,6 +295,25 @@ class PartiePhoenix(appModuleHandler.AppModule):
 			log.warning("discordAppAccess : ping illisible", exc_info=True)
 			# Translators: the voice connection ping could not be read.
 			ui.message(_("Ping unavailable"))
+
+	@script(
+		# Translators: input help for the command that turns the automatic reading of new messages on or off.
+		description=_("Discord: turn the automatic reading of new messages on or off"),
+		category="Discord",
+		gesture="kb:NVDA+alt+l",
+	)
+	def script_lireLesNouveaux(self, gesture):
+		# Demande du joueur (28/12) : entendre les messages qui arrivent sans quitter le champ pour écrire.
+		if _conversationOuLeDit() is None:
+			return
+		actif = not reglage(CLE_NOUVEAUX)
+		changerReglage(CLE_NOUVEAUX, actif)
+		if actif:
+			# Translators: the new messages of the open channel will be read as they arrive.
+			ui.message(_("New messages are read automatically"))
+		else:
+			# Translators: the new messages of the open channel will not be read any more as they arrive.
+			ui.message(_("New messages are not read automatically"))
 
 	@script(
 		# Translators: input help for Ctrl+6, which opens the sixth server in the new Discord app.

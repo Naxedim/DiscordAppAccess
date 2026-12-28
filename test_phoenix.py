@@ -4103,6 +4103,203 @@ class RelectureParZone(unittest.TestCase):
 		self.assertEqual(set(self.completes), {"première", "sonde"})
 
 
+class NouveauxMessages(unittest.TestCase):
+	"""Les messages qui arrivent dans le salon ouvert, dits d'eux-mêmes (demande du joueur, 28/12)."""
+
+	MIDI = time.struct_time((2026, 12, 28, 12, 0, 0, 0, 362, 0))
+
+	def setUp(self):
+		_documentPhoenix()
+		self.conversation = importlib.import_module("appModules._discordPhoenixConversation")
+		surveillance = importlib.import_module("appModules._discordPhoenixSurveillance")
+		zones = importlib.import_module("appModules._discordPhoenixZones")
+		surveillance.braille.handler = types.SimpleNamespace(handleUpdate=lambda document: None)
+		config = sys.modules["config"]
+		self.addCleanup(setattr, config, "conf", config.conf)
+		self.reglages = {"readNewMessages": True}
+		config.conf = {"discordAppAccess": self.reglages}
+		self.dits = []
+		dire = unittest.mock.patch.object(sys.modules["ui"], "message", self.dits.append)
+		dire.start()
+		self.addCleanup(dire.stop)
+		self.fenetre = fenetre = FenetreSimulee()
+
+		class Document(self.conversation.Conversation, surveillance.Surveillance):
+			pass
+
+		document = self.document = Document()
+		document._page, document._selection = pagePhoenix.Page(), (0, 0)
+		document._mesurerChargement = lambda page: None
+
+		def relire():
+			document._zones = zones.Zones(fenetre.arbre())
+			return document._refairePage()
+		self.relire = relire
+		relire()
+
+	def _reveil(self):
+		self.relire()
+		self.document._direLaConversation()
+		dits = list(self.dits)
+		del self.dits[:]
+		return dits
+
+	def _arrive(self, numero, texte="salut"):
+		self.fenetre.messages.append([numero, texte, None])
+
+	def test_texte_dit(self):
+		dire = self.conversation.texteADire
+		for nom, court, long in (
+			("Auteur , bonjour , 12:00", "Auteur, bonjour", "Auteur, bonjour, 12:00"),
+			("Auteur , un, deux , trois , 28/12/2026 11:07 PM", "Auteur, un, deux , trois", "Auteur, un, deux , trois, 28/12/2026 11:07 PM"),
+			("Auteur , ligne 1\nligne 2 , Hier à 11:37", "Auteur, ligne 1\nligne 2", "Auteur, ligne 1\nligne 2, Hier à 11:37"),
+			("Auteur ,  , 12:00", "Auteur", "Auteur, 12:00"),
+			("Personne a rejoint le salon.", "Personne a rejoint le salon.", "Personne a rejoint le salon."),
+		):
+			self.assertEqual((dire(nom), dire(nom, heure=True)), (court, long))
+
+	def test_messages_arrives_dits_une_fois_dans_l_ordre(self):
+		self.assertEqual(self._reveil(), [])
+		self._arrive(20, "salut")
+		self._arrive(21, "ça va ?")
+		self.assertEqual(self._reveil(), ["Auteur, salut", "Auteur, ça va ?"])
+		self.assertEqual(self._reveil(), [])
+
+	def test_rien_si_ce_n_est_pas_choisi(self):
+		self.reglages["readNewMessages"] = False
+		self._reveil()
+		self._arrive(20)
+		self.assertEqual(self._reveil(), [])
+		# Activé ensuite : ce qui est déjà là n'est pas récité, le prochain est dit.
+		self.reglages["readNewMessages"] = True
+		self.assertEqual(self._reveil(), [])
+		self._arrive(21, "après")
+		self.assertEqual(self._reveil(), ["Auteur, après"])
+		self.reglages.clear()
+		self.assertFalse(self.document.litLesNouveaux())
+
+	def test_activee_sans_que_la_page_soit_refaite(self):
+		# La page n'est refaite que si elle change : le premier message reçu ne doit pas servir de départ.
+		self.document._oublierLesArrivees()
+		self.document._direLaConversation()
+		self._arrive(20)
+		self.assertEqual(self._reveil(), ["Auteur, salut"])
+
+	def test_anciens_messages_charges_en_haut(self):
+		self._reveil()
+		self.fenetre.messages.insert(0, [40, "vieux", None])
+		self.assertEqual(self._reveil(), [])
+
+	def test_message_modifie_supprime_ou_reaction(self):
+		self._reveil()
+		self.fenetre.messages[19][1] = "bonjour corrigé"
+		del self.fenetre.messages[5]
+		self.fenetre.messages[3][2] = "1 réaction"
+		self.assertEqual(self._reveil(), [])
+
+	def test_autre_salon(self):
+		self._reveil()
+		self._arrive(20)
+		self.relire()
+		# Changé avant d'avoir été dit : plus rien de l'ancien salon.
+		self.fenetre.messages = [[n, "ailleurs %d" % n, None] for n in range(100, 120)]
+		self.assertEqual(self._reveil(), [])
+		self._arrive(120, "ici")
+		self.assertEqual(self._reveil(), ["Auteur, ici"])
+
+	def test_salon_qui_se_remplit(self):
+		self.document._salonOuvertA = time.monotonic()
+		self.relire()
+		self._arrive(20)
+		self.assertEqual(self._reveil(), [])
+		self.document._salonOuvertA -= self.conversation.CALME_A_L_OUVERTURE
+		self._arrive(21, "après")
+		self.assertEqual(self._reveil(), ["Auteur, après"])
+
+	def test_retour_dans_discord(self):
+		self._reveil()
+		self._arrive(20)
+		self.relire()
+		self.document._oublierLesArrivees()
+		self._arrive(21)
+		self.assertEqual(self._reveil(), [])
+		self._arrive(22, "revenu")
+		self.assertEqual(self._reveil(), ["Auteur, revenu"])
+
+	def test_beaucoup_de_messages(self):
+		self._reveil()
+		for n in range(20, 28):
+			self._arrive(n, "numéro %d" % n)
+		self.assertEqual(self._reveil(), ["New messages: 8"] + ["Auteur, numéro %d" % n for n in range(23, 28)])
+
+	def test_son_propre_message_n_est_pas_relu(self):
+		self._reveil()
+		self.document.messageEnvoye("Salut **tout** le monde !\n")
+		self._arrive(20, "Salut tout le monde !")
+		self._arrive(21, "Salut tout le monde !")
+		# Un envoi ne tait qu'un message.
+		self.assertEqual(self._reveil(), ["Auteur, Salut tout le monde !"])
+
+	def test_message_d_un_autre_jamais_tu(self):
+		arrivees = self.conversation.Arrivees()
+		arrivees.noter([(1, "Auteur , bonjour , 12:00")])
+		arrivees.envoyer("ok", 0)
+		messages = [(1, "Auteur , bonjour , 12:00"), (2, "Personne , ok pour demain matin , 12:01"), (3, "Auteur , ok , 12:01")]
+		self.assertEqual(arrivees.noter(messages, maintenant=1), ["Personne , ok pour demain matin , 12:01"])
+		# Un envoi trop vieux, ou sans un mot, ne tait rien.
+		arrivees.envoyer("oui", 0)
+		arrivees.envoyer("🙂", 100)
+		self.assertEqual(arrivees.noter(messages + [(4, "Personne , oui , 12:02")], maintenant=100), ["Personne , oui , 12:02"])
+
+	def test_message_envoye_qui_change_d_identifiant(self):
+		# Confirmé par Discord : le même message, un autre élément. Un autre arrive au même moment, avant lui.
+		arrivees = self.conversation.Arrivees()
+		arrivees.noter([(1, "Auteur , bonjour , 12:00"), (2, "Auteur , envoyé , 12:01")])
+		self.assertEqual(arrivees.noter([(1, "Auteur , bonjour , 12:00"), (3, "Personne , salut , 12:01"),
+			(4, "Auteur , envoyé , 12:01")]), ["Personne , salut , 12:01"])
+
+	def test_remonte_dans_les_messages(self):
+		# Redescendu, Phoenix recharge les récents : ils ne viennent pas d'arriver. Un message de maintenant, si.
+		arrivees = self.conversation.Arrivees()
+		base = [(1, "Auteur , bonjour , 09:00")]
+		arrivees.noter(base)
+		with unittest.mock.patch.object(self.conversation.time, "localtime", lambda: self.MIDI):
+			self.assertEqual(arrivees.noter(base + [(2, "Auteur , rechargé , 10:00"), (3, "Auteur , neuf , 12:01")], remonte=True),
+				["Auteur , neuf , 12:01"])
+
+	def test_heure_de_maintenant(self):
+		for fin, attendu in (("12:02", True), ("11:57", True), ("11:56", False), ("12:01 AM", True), ("28/12/2026 11:59", True),
+				("23:59", True), ("18:00", False), ("sans heure", None)):
+			self.assertIs(self.conversation.estDeMaintenant("Auteur , bonjour , " + fin, self.MIDI), attendu, fin)
+
+	def test_envoi_note_seulement_si_la_lecture_est_activee(self):
+		sys.modules["textInfos"].POSITION_ALL = "all"
+		notes, zone = [], ZoneDEcriture("mon message", 0)
+		zone.windowHandle = None
+		zone.treeInterceptor = types.SimpleNamespace(litLesNouveaux=lambda: self.reglages["readNewMessages"], messageEnvoye=notes.append)
+		ecriture.noterLEnvoi(zone)
+		self.reglages["readNewMessages"] = False
+		ecriture.noterLEnvoi(zone)
+		zone.treeInterceptor = None
+		ecriture.noterLEnvoi(zone)
+		self.assertEqual(notes, ["mon message"])
+
+	def test_touche(self):
+		module = phoenix.PartiePhoenix()
+		focus = types.SimpleNamespace(windowClassName="Zed::Window", windowHandle=None, treeInterceptor=None)
+		with unittest.mock.patch.object(sys.modules["api"], "getFocusObject", lambda: focus):
+			# Mode navigation désactivé : aucune page ne suit Discord, la commande dit pourquoi elle ne fait rien.
+			module.script_lireLesNouveaux(None)
+			self.assertTrue(self.reglages["readNewMessages"])
+			focus.treeInterceptor = types.SimpleNamespace(casesACocher=None)
+			module.script_lireLesNouveaux(None)
+			self.assertFalse(self.reglages["readNewMessages"])
+			module.script_lireLesNouveaux(None)
+		self.assertTrue(self.reglages["readNewMessages"])
+		self.assertEqual(self.dits, ["Browse mode off in Discord, Discord keyboard navigation",
+			"New messages are not read automatically", "New messages are read automatically"])
+
+
 class RelectureLegere(unittest.TestCase):
 	"""Sonde légère : tout l'arbre n'est relu que si la fenêtre ou la liste des messages a changé (joueur, 16/12)."""
 

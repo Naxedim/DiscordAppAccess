@@ -595,6 +595,7 @@ class Surveillance:
 			reperes.ajouterBoutonRecents(self._racine, _("Go to recent messages"))
 		page = pagePhoenix.construirePage(self._racine)
 		self._compter("page", time.monotonic() - t3)
+		self._noterLesMessages()
 		change = page.texte != self._page.texte
 		if change:
 			self._mesurerChargement(page)
@@ -618,6 +619,12 @@ class Surveillance:
 			nouvelleFin = self._retrouver(page, ancreFin, fin, fin=True)
 			self._selection = (nouveauDebut, max(nouvelleFin, nouveauDebut))
 		return change
+
+	def _noterLesMessages(self):
+		"""La liste des messages vient d'être relue (voir _discordPhoenixConversation)."""
+
+	def _direLaConversation(self):
+		"""Réveil dans Discord, le clavier calme, la page à jour (voir _discordPhoenixConversation)."""
 
 	def _programmer(self):
 		"""Prochain réveil : toutes les DELAI_RELECTURE ms dans Discord, DELAI_HORS_DISCORD ms ailleurs (rien n'y
@@ -665,6 +672,7 @@ class Surveillance:
 			elif focus in self and calme and not isScriptWaiting() and not self._lectureContinue():
 				if self._relireSiBesoin():
 					braille.handler.handleUpdate(self)
+				self._direLaConversation()
 			if getattr(self, "_lectures", None) is not None:
 				self._lectures.ecrire()
 		except Exception:

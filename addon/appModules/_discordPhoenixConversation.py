@@ -1,0 +1,207 @@
+# -*- coding: utf-8 -*-
+"""Discord App Access, nouvelle application Discord (Phoenix) : suivre la conversation sans quitter sa place.
+
+Conversation (classe mêlée au document) : les messages qui arrivent sont dits d'eux-mêmes, si le joueur l'a choisi
+(demande du 28/12). Phoenix ne signale aucun ajout : ils sont trouvés en comparant la liste des messages d'une relecture
+à l'autre (_discordPhoenixSurveillance), et dits au réveil suivant, jamais entre une touche et ce qu'elle lit.
+Arrivees et les fonctions du haut ne parlent ni à NVDA ni à Discord : elles s'essaient seules.
+"""
+
+import re
+import time
+
+import addonHandler
+import controlTypes
+
+from . import _discordPhoenixPage as pagePhoenix
+from ._discordCommun import avertir
+from ._discordReglages import CLE_NOUVEAUX, reglage
+
+addonHandler.initTranslation()
+
+Role = controlTypes.Role
+
+# Salon qui vient de s'ouvrir : Phoenix montre d'abord les messages qu'il a gardés, puis ajoute les autres. Pendant ce
+# temps (secondes), rien n'est « nouveau ».
+CALME_A_L_OUVERTURE = 3.0
+# Un message qui arrive porte l'heure qu'il est, à tant de minutes près.
+MINUTES_D_ECART = 3
+# Au-delà de tant de messages d'un coup, leur nombre est dit, puis seulement les derniers.
+NOUVEAUX_MAX = 5
+# Message envoyé depuis ce champ : reconnu et tu s'il arrive avant tant de secondes. Part des mots en commun.
+DUREE_D_UN_ENVOI = 30.0
+MOTS_EN_COMMUN = 0.6
+
+
+def _mots(texte):
+	return set(re.findall(r"\w+", (texte or "").lower()))
+
+
+def _corps(nom):
+	"""Le texte d'un message, sans l'auteur ni l'heure : « Auteur , bonjour , 10:07 » -> « bonjour »."""
+	return pagePhoenix.HEURE_EN_FIN.sub("", nom).partition(" , ")[2]
+
+
+def texteADire(nom, heure=False):
+	"""Le nom que Phoenix donne à un message, tel que NVDA le dit : « Auteur, bonjour » ; heure : avec la date et l'heure."""
+	fin = pagePhoenix.HEURE_EN_FIN.search(nom)
+	debut = nom[:fin.start()] if fin is not None else nom
+	texte = debut.replace(" , ", ", ", 1).strip().rstrip(",").rstrip()
+	if heure and fin is not None:
+		texte += ", " + fin.group(0).strip().lstrip(",").strip()
+	return texte
+
+
+def messagesDe(liste):
+	"""Les messages d'une liste (Noeud de l'arbre brut) : [(identifiant, nom)], sans les séparations."""
+	trouves = []
+	for element in liste.enfants if liste is not None else ():
+		message = next((e for e in element.enfants if e.role == Role.GROUPING and e.focalisable and e.nom), None)
+		if message is not None and element.rid is not None:
+			trouves.append((element.rid, message.brut))
+	return trouves
+
+
+def estDeMaintenant(nom, maintenant=None):
+	"""Vrai si l'heure du message est celle qu'il est, à MINUTES_D_ECART près ; None s'il n'en a pas. Sur douze heures :
+	« 11:07 PM » et « 23:07 » se valent."""
+	heure = pagePhoenix.heureDuNom(nom)
+	if heure is None:
+		return None
+	heures, minutes = [int(n) for n in re.findall(r"\d+", heure)[:2]]
+	maintenant = time.localtime() if maintenant is None else maintenant
+	ecart = abs(heures * 60 + minutes - maintenant.tm_hour * 60 - maintenant.tm_min) % 720
+	return min(ecart, 720 - ecart) <= MINUTES_D_ECART
+
+
+class Arrivees:
+	"""Les messages qui arrivent dans le salon ouvert, d'une lecture de la liste à l'autre."""
+
+	def __init__(self):
+		# Identifiant -> nom, à la dernière lecture ; None : la prochaine servira de départ.
+		self.connus = None
+		self._envois = []
+
+	def oublier(self):
+		self.connus = None
+
+	def envoyer(self, texte, maintenant):
+		"""Le joueur envoie ce texte : son propre message ne lui sera pas lu."""
+		mots = _mots(texte)
+		if mots:
+			self._envois.append((mots, maintenant + DUREE_D_UN_ENVOI))
+
+	def _estUnEnvoi(self, nom, maintenant):
+		"""Les mots dans les deux sens, et un envoi ne tait qu'un message : mieux vaut relire au joueur ce qu'il a écrit que
+		taire le message d'un autre."""
+		self._envois = [envoi for envoi in self._envois if envoi[1] > maintenant]
+		mots = _mots(_corps(nom))
+		for envoi in self._envois:
+			if len(envoi[0] & mots) >= MOTS_EN_COMMUN * len(envoi[0] | mots):
+				self._envois.remove(envoi)
+				return True
+		return False
+
+	def noter(self, messages, remonte=False, silence=False, maintenant=None):
+		"""messages : la liste telle qu'elle est, [(identifiant, nom)]. Rend les noms de ceux qui viennent d'arriver.
+
+		Nouveau : inconnu, et après un message connu (avant, ce sont d'anciens messages chargés en haut). Remonté dans les
+		messages, Phoenix recharge aussi des messages en bas : ne comptent alors que ceux qui sont de maintenant.
+		Aucun message connu : autre salon, None. silence : tout est noté, rien n'est rendu."""
+		maintenant = time.monotonic() if maintenant is None else maintenant
+		avant, self.connus = self.connus, dict(messages)
+		if not avant:
+			return []
+		premier = next((rang for rang, (rid, _nom) in enumerate(messages) if rid in avant), None)
+		if premier is None:
+			return None
+		if silence:
+			return []
+		# Un message envoyé change d'identifiant quand Discord le confirme : même nom, l'ancien n'est plus là.
+		partis = [nom for rid, nom in avant.items() if rid not in self.connus]
+		nouveaux = []
+		for rid, nom in messages[premier + 1:]:
+			if rid in avant:
+				continue
+			if nom in partis:
+				partis.remove(nom)
+				continue
+			if remonte and not estDeMaintenant(nom):
+				continue
+			if not self._estUnEnvoi(nom, maintenant):
+				nouveaux.append(nom)
+		return nouveaux
+
+
+class Conversation:
+	"""Dit ce qui arrive dans la conversation ouverte."""
+
+	_arrivees = None
+	# Messages arrivés, pas encore dits.
+	_aDire = ()
+	_remonteAvant = False
+
+	def _suivi(self):
+		if self._arrivees is None:
+			self._arrivees = Arrivees()
+		return self._arrivees
+
+	def litLesNouveaux(self):
+		return bool(reglage(CLE_NOUVEAUX))
+
+	def messageEnvoye(self, texte):
+		self._suivi().envoyer(texte, time.monotonic())
+
+	def _programmer(self):
+		super()._programmer()
+		if getattr(self, "_horsDiscord", False):
+			# Rien n'est lu hors de Discord : au retour, les messages arrivés entre-temps ne sont pas récités.
+			self._oublierLesArrivees()
+
+	def _oublierLesArrivees(self):
+		self._aDire = ()
+		if self._arrivees is not None:
+			self._arrivees.oublier()
+
+	def _noterLesMessages(self):
+		"""À chaque nouvelle page : retient les messages qui viennent d'arriver. Un échec ici ne doit pas empêcher la page."""
+		try:
+			self._comparerLesMessages()
+		except Exception:
+			avertir("discordAppAccess : nouveaux messages non cherchés")
+
+	def _comparerLesMessages(self):
+		if not self.litLesNouveaux():
+			self._oublierLesArrivees()
+			return
+		zones = getattr(self, "_zones", None)
+		if zones is None:
+			return
+		remonte = bool(getattr(self, "_remonte", False))
+		ouverture = time.monotonic() - getattr(self, "_salonOuvertA", -CALME_A_L_OUVERTURE) < CALME_A_L_OUVERTURE
+		nouveaux = self._suivi().noter(messagesDe(zones.liste), remonte or self._remonteAvant, silence=ouverture)
+		self._remonteAvant = remonte
+		# Autre salon : ce qui attendait encore n'est plus dit.
+		self._aDire = () if nouveaux is None else tuple(self._aDire) + tuple(nouveaux)
+
+	def _direLaConversation(self):
+		"""Au réveil, Discord devant et le clavier calme : dit ce qui attend."""
+		try:
+			if self.litLesNouveaux() and self._suivi().connus is None:
+				# Retour dans Discord, ou lecture tout juste activée : la page n'est refaite que si elle change, et ce
+				# changement serait pris pour le départ.
+				self._noterLesMessages()
+			noms, self._aDire = self._aDire, ()
+			if noms:
+				self._direLesNouveaux(noms)
+		except Exception:
+			avertir("discordAppAccess : nouveaux messages non dits")
+
+	@staticmethod
+	def _direLesNouveaux(noms):
+		import ui
+		if len(noms) > NOUVEAUX_MAX:
+			# Translators: many messages arrived at once in the open channel; {count} is their number, the last ones follow.
+			ui.message(_("New messages: {count}").format(count=len(noms)))
+		for nom in noms[-NOUVEAUX_MAX:]:
+			ui.message(texteADire(nom))

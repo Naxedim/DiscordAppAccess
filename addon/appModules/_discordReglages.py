@@ -6,6 +6,9 @@ nouvelle application : on se sert alors de la navigation au clavier de Discord l
 touches sur un message (q, r, e, p...) lui arrivent toutes. L'ancienne application n'est pas concernée (joueur,
 27/12) : c'est une page web de base, et NVDA+espace y laisse déjà passer les touches.
 Il se change dans le panneau « Discord App Access » des paramètres de NVDA ou par NVDA+alt+n dans Discord.
+
+Lecture des nouveaux messages (demande du joueur, 28/12) : désactivée par défaut, un salon actif parlerait sans arrêt.
+Même panneau, ou NVDA+alt+l dans Discord.
 """
 
 import config
@@ -15,28 +18,40 @@ from appModules._discordCommun import estPhoenix
 
 SECTION = "discordAppAccess"
 CLE_NAVIGATION = "browseMode"
+CLE_NOUVEAUX = "readNewMessages"
+DEFAUTS = {CLE_NAVIGATION: True, CLE_NOUVEAUX: False}
 
 
 def declarer():
-	"""Ajoute le réglage à la configuration de NVDA, sans effacer ceux de la mise à jour (même section)."""
+	"""Ajoute les réglages à la configuration de NVDA, sans effacer ceux de la mise à jour (même section)."""
 	try:
 		spec = config.conf.spec.setdefault(SECTION, {})
-		spec.setdefault(CLE_NAVIGATION, "boolean(default=True)")
+		for cle, defaut in DEFAUTS.items():
+			spec.setdefault(cle, "boolean(default=%s)" % defaut)
 	except Exception:
-		log.debugWarning("discordAppAccess : réglage du mode navigation non déclaré", exc_info=True)
+		log.debugWarning("discordAppAccess : réglages non déclarés", exc_info=True)
+
+
+def reglage(cle):
+	"""La valeur d'un réglage de DEFAUTS, sa valeur par défaut s'il est illisible."""
+	try:
+		return bool(config.conf[SECTION][cle])
+	except Exception:
+		return DEFAUTS[cle]
+
+
+def changerReglage(cle, actif):
+	config.conf[SECTION][cle] = bool(actif)
 
 
 def modeNavigation():
-	"""Vrai si l'extension doit faire le mode navigation dans Discord (vrai aussi si le réglage est illisible)."""
-	try:
-		return bool(config.conf[SECTION][CLE_NAVIGATION])
-	except Exception:
-		return True
+	"""Vrai si l'extension doit faire le mode navigation dans Discord."""
+	return reglage(CLE_NAVIGATION)
 
 
 def changerModeNavigation(actif):
 	"""Enregistre le réglage puis l'applique tout de suite à Discord."""
-	config.conf[SECTION][CLE_NAVIGATION] = bool(actif)
+	changerReglage(CLE_NAVIGATION, actif)
 	appliquer()
 
 
