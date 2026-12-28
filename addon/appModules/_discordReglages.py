@@ -8,7 +8,7 @@ touches sur un message (q, r, e, p...) lui arrivent toutes. L'ancienne applicati
 Il se change dans le panneau « Discord App Access » des paramètres de NVDA ou par NVDA+alt+n dans Discord.
 
 Lecture des nouveaux messages (demande du joueur, 28/12) : désactivée par défaut, un salon actif parlerait sans arrêt.
-Même panneau, ou NVDA+alt+l dans Discord.
+Même panneau, ou NVDA+alt+a dans Discord.
 """
 
 import config

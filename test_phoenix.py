@@ -4267,6 +4267,38 @@ class NouveauxMessages(unittest.TestCase):
 			self.assertEqual(arrivees.noter(base + [(2, "Auteur , rechargé , 10:00"), (3, "Auteur , neuf , 12:01")], remonte=True),
 				["Auteur , neuf , 12:01"])
 
+	def _relu(self, plusAncien=True):
+		self.document.relireMessage(plusAncien)
+		return self.dits.pop()
+
+	def test_relire_les_derniers_messages(self):
+		dit = "Auteur, bonjour %d, 10:%02d"
+		self.assertEqual([self._relu(), self._relu(), self._relu()], [dit % (n, n) for n in (19, 18, 17)])
+		self.assertEqual([self._relu(False), self._relu(False), self._relu(False)], [dit % (n, n) for n in (18, 19, 19)])
+		# Un message arrive : celui d'avant reste celui d'avant le dernier relu.
+		self._arrive(20, "neuf")
+		self.relire()
+		self.assertEqual(self._relu(), dit % (18, 18))
+		# Écrit ou navigué depuis, ou longtemps après : le dernier.
+		self.document._derniereToucheVoulue = time.monotonic() + 1
+		self.assertEqual(self._relu(), "Auteur, neuf, 10:20")
+		self.document._derniereToucheVoulue = 0
+		self.assertEqual(self._relu(), dit % (19, 19))
+		self.document._reluA -= self.conversation.DUREE_DE_RELECTURE
+		self.assertEqual(self._relu(False), "Auteur, neuf, 10:20")
+
+	def test_relire_au_bout_ailleurs_et_sans_messages(self):
+		del self.fenetre.messages[2:]
+		self.relire()
+		self.assertEqual([self._relu() for _ in range(4)][1:], ["Auteur, bonjour 0, 10:00"] + ["No older message loaded"] * 2)
+		self.assertEqual(self._relu(False), "Auteur, bonjour 1, 10:01")
+		# Autre salon : son dernier message.
+		self.fenetre.messages = [[n, "ailleurs", None] for n in range(100, 103)]
+		self.relire()
+		self.assertEqual(self._relu(), "Auteur, ailleurs, 10:42")
+		self.document._zones = types.SimpleNamespace(liste=None)
+		self.assertEqual(self._relu(), "No messages here")
+
 	def test_heure_de_maintenant(self):
 		for fin, attendu in (("12:02", True), ("11:57", True), ("11:56", False), ("12:01 AM", True), ("28/12/2026 11:59", True),
 				("23:59", True), ("18:00", False), ("sans heure", None)):

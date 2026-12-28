@@ -1202,7 +1202,8 @@ class EssaisModeNavigation(unittest.TestCase):
 		self.focus = types.SimpleNamespace(windowClassName="Chrome_WidgetWin_1")
 		envois, touche = [], types.SimpleNamespace(send=lambda: envois.append(1))
 		module = discord.AppModule()
-		for commande in (module.script_modeNavigation, module.script_ping, module.script_lireLesNouveaux):
+		for commande in (module.script_modeNavigation, module.script_ping, module.script_lireLesNouveaux,
+				module.script_messagePrecedent, module.script_messageSuivant):
 			commande(touche)
 			self.assertEqual((envois, self.appliques, dits.pop(), dits),
 				([], [], "Cette commande est pour la nouvelle application Discord", []))
@@ -1274,7 +1275,7 @@ class EssaisModeNavigation(unittest.TestCase):
 				reglages = getattr(commande, "reglages", None)
 				if nom.startswith("script_") and reglages and "NVDA+alt+" in reglages.get("gesture", ""):
 					touches[reglages["gesture"]] = bool(reglages.get("description")) and reglages.get("category") == "Discord"
-		self.assertEqual(touches, {"kb:NVDA+alt+%s" % lettre: True for lettre in "nrmfpl"})
+		self.assertEqual(touches, {"kb:NVDA+alt+%s" % lettre: True for lettre in "nrmfpaio"})
 
 	def test_reglage_declare_sans_effacer_la_mise_a_jour(self):
 		self.assertEqual(self.avant.spec["discordAppAccess"], {"autoCheck": "boolean(default=True)",

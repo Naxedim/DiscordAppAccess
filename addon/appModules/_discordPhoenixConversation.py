@@ -1,9 +1,11 @@
 # -*- coding: utf-8 -*-
 """Discord App Access, nouvelle application Discord (Phoenix) : suivre la conversation sans quitter sa place.
 
-Conversation (classe mêlée au document) : les messages qui arrivent sont dits d'eux-mêmes, si le joueur l'a choisi
-(demande du 28/12). Phoenix ne signale aucun ajout : ils sont trouvés en comparant la liste des messages d'une relecture
-à l'autre (_discordPhoenixSurveillance), et dits au réveil suivant, jamais entre une touche et ce qu'elle lit.
+Conversation (classe mêlée au document), demandes du joueur du 28/12 :
+- les messages qui arrivent sont dits d'eux-mêmes, s'il l'a choisi. Phoenix ne signale aucun ajout : ils sont trouvés en
+  comparant la liste des messages d'une relecture à l'autre (_discordPhoenixSurveillance), et dits au réveil suivant,
+  jamais entre une touche et ce qu'elle lit ;
+- les derniers messages se relisent un par un, sans que le focus ni le curseur bougent.
 Arrivees et les fonctions du haut ne parlent ni à NVDA ni à Discord : elles s'essaient seules.
 """
 
@@ -31,6 +33,8 @@ NOUVEAUX_MAX = 5
 # Message envoyé depuis ce champ : reconnu et tu s'il arrive avant tant de secondes. Part des mots en commun.
 DUREE_D_UN_ENVOI = 30.0
 MOTS_EN_COMMUN = 0.6
+# Relire les derniers messages : après tant de secondes sans s'en servir, on repart du dernier.
+DUREE_DE_RELECTURE = 60.0
 
 
 def _mots(texte):
@@ -140,6 +144,9 @@ class Conversation:
 	# Messages arrivés, pas encore dits.
 	_aDire = ()
 	_remonteAvant = False
+	# Dernier message relu par relireMessage, et quand.
+	_messageRelu = None
+	_reluA = 0
 
 	def _suivi(self):
 		if self._arrivees is None:
@@ -196,6 +203,34 @@ class Conversation:
 				self._direLesNouveaux(noms)
 		except Exception:
 			avertir("discordAppAccess : nouveaux messages non dits")
+
+	def relireMessage(self, plusAncien):
+		"""Dit le dernier message, puis celui d'avant, ou le suivant. Repart du dernier si l'on a écrit ou navigué depuis.
+		Remonté dans les messages, « le dernier » est le dernier chargé par Phoenix : son heure, toujours dite, le montre."""
+		import ui
+		maintenant = time.monotonic()
+		zones = getattr(self, "_zones", None)
+		messages = messagesDe(zones.liste) if zones is not None else []
+		if not messages:
+			# Translators: there is no message list in the current Discord page (friends, settings...).
+			ui.message(_("No messages here"))
+			return
+		rangs = {rid: rang for rang, (rid, _nom) in enumerate(messages)}
+		rang = rangs.get(self._messageRelu)
+		suite = (
+			rang is not None and maintenant - self._reluA < DUREE_DE_RELECTURE
+			and getattr(self, "_derniereToucheVoulue", 0) <= self._reluA)
+		self._reluA = maintenant
+		if not suite:
+			rang = len(messages) - 1
+		elif plusAncien and rang == 0:
+			# Translators: the oldest message loaded by Discord was already read.
+			ui.message(_("No older message loaded"))
+			return
+		else:
+			rang = rang - 1 if plusAncien else min(rang + 1, len(messages) - 1)
+		self._messageRelu, nom = messages[rang]
+		ui.message(texteADire(nom, heure=True))
 
 	@staticmethod
 	def _direLesNouveaux(noms):

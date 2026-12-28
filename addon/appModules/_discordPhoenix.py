@@ -300,7 +300,7 @@ class PartiePhoenix(appModuleHandler.AppModule):
 		# Translators: input help for the command that turns the automatic reading of new messages on or off.
 		description=_("Discord: turn the automatic reading of new messages on or off"),
 		category="Discord",
-		gesture="kb:NVDA+alt+l",
+		gesture="kb:NVDA+alt+a",
 	)
 	def script_lireLesNouveaux(self, gesture):
 		# Demande du joueur (28/12) : entendre les messages qui arrivent sans quitter le champ pour écrire.
@@ -314,6 +314,30 @@ class PartiePhoenix(appModuleHandler.AppModule):
 		else:
 			# Translators: the new messages of the open channel will not be read any more as they arrive.
 			ui.message(_("New messages are not read automatically"))
+
+	@script(
+		# Translators: input help for the command that reads the last message, then the ones before it.
+		description=_("Discord: read the last message, then the previous ones, without moving"),
+		category="Discord",
+		gesture="kb:NVDA+alt+i",
+	)
+	def script_messagePrecedent(self, gesture):
+		# Demande du joueur (28/12) : relire les derniers messages sans quitter la phrase en cours. I et O, voisines sur tous
+		# les claviers latins ; NVDA+alt+flèches déplacent la loupe de NVDA, NVDA+alt+l règle son défilement braille.
+		document = _conversationOuLeDit()
+		if document is not None:
+			document.relireMessage(plusAncien=True)
+
+	@script(
+		# Translators: input help for the command that goes back towards the last message.
+		description=_("Discord: read the next message, up to the last one, without moving"),
+		category="Discord",
+		gesture="kb:NVDA+alt+o",
+	)
+	def script_messageSuivant(self, gesture):
+		document = _conversationOuLeDit()
+		if document is not None:
+			document.relireMessage(plusAncien=False)
 
 	@script(
 		# Translators: input help for Ctrl+6, which opens the sixth server in the new Discord app.
