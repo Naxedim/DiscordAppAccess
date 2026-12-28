@@ -4385,6 +4385,30 @@ class NouveauxMessages(unittest.TestCase):
 			self.assertTrue(self.document.annonceDeDiscord(self._annonce("Personne écrit", rid=(26, 0), parent=etat)))
 		self.assertEqual(self.document._annonces, ())
 
+	def test_qui_ecrit_annonce_depuis_un_autre_element(self):
+		ecrit = "Personne est en train d'écrire..."
+		# La zone d'état est déjà remplie : l'extension s'en charge.
+		self._reveil()
+		self.fenetre.etat = [ecrit]
+		self.assertTrue(self.document.annonceDeDiscord(self._annonce(ecrit)))
+		self.assertEqual(self._reveil(), [ecrit])
+		self.assertEqual(self._reveil(), [])
+		# Pas encore remplie, nouveaux messages lus : l'annonce attend, puis se tait.
+		self.fenetre.etat = []
+		self._reveil()
+		autre = "Quelqu'un est en train d'écrire..."
+		self.assertTrue(self.document.annonceDeDiscord(self._annonce(autre)))
+		self.fenetre.etat = [autre]
+		self._attendre()
+		self.assertEqual(self._reveil(), [autre])
+		# Pas encore remplie, nouveaux messages non lus : NVDA le dit, l'extension ne le redit pas.
+		self.reglages["readNewMessages"] = False
+		self.fenetre.etat = []
+		self._reveil()
+		self.assertFalse(self.document.annonceDeDiscord(self._annonce(ecrit)))
+		self.fenetre.etat = [ecrit]
+		self.assertEqual(self._reveil(), [])
+
 	def test_annonce_d_un_message_dit_une_seule_fois(self):
 		self._reveil()
 		self._arrive(20, "ça va ?")

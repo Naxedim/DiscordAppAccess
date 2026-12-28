@@ -258,11 +258,15 @@ class Conversation:
 	def annonceDeDiscord(self, obj):
 		"""NVDA va dire ce que Discord annonce dans obj. Vrai si l'extension s'en charge : qui écrit (dit au réveil, ou tu si le
 		joueur ne le veut pas), et, quand les nouveaux messages sont lus d'eux-mêmes, l'annonce de l'un d'eux."""
-		if self._dansLaZoneDEtat(obj):
+		texte = _lire(obj, "name")
+		if self._dansLaZoneDEtat(obj) or self._estLEtat(texte):
 			self._noterUneAnnonce("qui écrit")
 			return True
-		texte = _lire(obj, "name")
-		if not texte or not self.litLesNouveaux():
+		if not texte:
+			return False
+		if not self.litLesNouveaux():
+			# NVDA le dit : si la zone d'état se remplit ensuite du même texte, il ne sera pas redit.
+			self._etatDit, self._etatDitA = texte, time.monotonic()
 			return False
 		self._noterUneAnnonce("autre texte")
 		self._annonces = tuple(self._annonces)[1 - NOUVEAUX_MAX:] + ((texte, time.monotonic()),)
@@ -273,6 +277,11 @@ class Conversation:
 		if sorte not in self._annoncesVues:
 			self._annoncesVues |= {sorte}
 			log.info("discordAppAccess : annonce de Discord prise par l'extension (%s)" % sorte)
+
+	def _estLEtat(self, texte):
+		"""Vrai si ce texte est celui de la zone d'état : Discord peut l'annoncer depuis un autre élément."""
+		mots = _mots(texte or "")
+		return bool(mots) and mots == _mots(self._quiEcrit() or "")
 
 	def _dansLaZoneDEtat(self, obj):
 		zones = getattr(self, "_zones", None)
@@ -301,7 +310,7 @@ class Conversation:
 		messages = messagesDe(zones.liste)[-MESSAGES_COMPARES:] if zones is not None else []
 		import ui
 		for texte in pretes:
-			if not any(annonceUnMessage(texte, nom) for _rid, nom in messages):
+			if not self._estLEtat(texte) and not any(annonceUnMessage(texte, nom) for _rid, nom in messages):
 				ui.message(texte)
 
 	def _quiEcrit(self):
