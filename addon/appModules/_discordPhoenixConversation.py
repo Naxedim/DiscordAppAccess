@@ -7,7 +7,9 @@ Conversation (classe mêlée au document), demandes du joueur du 28/12 :
   jamais entre une touche et ce qu'elle lit ;
 - les derniers messages se relisent un par un, sans que le focus ni le curseur bougent ;
 - qui est en train d'écrire est dit, comme dans l'ancienne application. Phoenix a la même zone (role status, aria-live
-  polite), mais ne signale pas ses changements : elle est relue à chaque réveil, un seul petit élément.
+  polite), relue à chaque réveil, un seul petit élément.
+Discord annonce aussi certains textes à NVDA (aria-live), qui les dirait une deuxième fois (joueur, 28/12) : annonceDeDiscord
+garde pour l'extension ce qu'elle dit déjà.
 Arrivees et les fonctions du haut ne parlent ni à NVDA ni à Discord : elles s'essaient seules.
 """
 
@@ -16,9 +18,11 @@ import time
 
 import addonHandler
 import controlTypes
+from logHandler import log
 
 from . import _discordPhoenixPage as pagePhoenix
-from ._discordCommun import avertir
+from ._discordCommun import _lire, avertir
+from ._discordPhoenixLecture import ridDe
 from ._discordReglages import CLE_NOUVEAUX, ditQuiEcrit, reglage
 
 addonHandler.initTranslation()
@@ -41,6 +45,13 @@ RANGS_D_UN_ENVOI = 10
 DUREE_DE_RELECTURE = 60.0
 # Qui écrit : le même texte n'est pas redit avant tant de secondes (la personne s'arrête un instant, puis reprend).
 PAS_DEUX_FOIS = 10.0
+# Annonce de Discord pendant la lecture des nouveaux messages : gardée tant de secondes, le temps de voir dans la liste si
+# c'est celle d'un message, comparée aux derniers, avec au plus tant de mots en plus (« Personne a dit : bonjour »).
+ATTENTE_D_UNE_ANNONCE = 1.0
+MESSAGES_COMPARES = 10
+MOTS_EN_PLUS = 5
+# L'élément annoncé est dans la zone d'état : au plus tant de niveaux au-dessus de lui.
+NIVEAUX_DE_L_ETAT = 4
 
 
 def _mots(texte):
@@ -66,6 +77,15 @@ def texteDEtat(noeud):
 	"""Le texte de la zone d'état. Ses morceaux d'abord : son nom n'en a parfois que le début (relevé des paramètres)."""
 	morceaux = " ".join(pagePhoenix._feuilles(noeud)) or noeud.nom or ""
 	return " ".join(morceaux.replace("\ufffc", " ").split())
+
+
+def annonceUnMessage(annonce, nom):
+	"""Vrai si ce que Discord annonce est le message de ce nom : tous les mots du texte, et presque rien d'autre."""
+	mots, corps = _mots(annonce), _mots(_corps(nom))
+	if not corps:
+		# Une image, un émoji : le texte tel quel.
+		return bool(_corps(nom).strip()) and _corps(nom).strip() in annonce
+	return corps <= mots and len(mots - _mots(nom)) <= MOTS_EN_PLUS
 
 
 def messagesDe(liste):
@@ -164,6 +184,9 @@ class Conversation:
 	_etat = None
 	_etatDit = None
 	_etatDitA = 0
+	# Annonces de Discord en attente : (texte, quand).
+	_annonces = ()
+	_annoncesVues = frozenset()
 
 	def _suivi(self):
 		if self._arrivees is None:
@@ -226,6 +249,60 @@ class Conversation:
 			self._direLeChangementDEtat()
 		except Exception:
 			avertir("discordAppAccess : zone d'état illisible")
+
+		try:
+			self._direLesAnnonces()
+		except Exception:
+			avertir("discordAppAccess : annonces de Discord non dites")
+
+	def annonceDeDiscord(self, obj):
+		"""NVDA va dire ce que Discord annonce dans obj. Vrai si l'extension s'en charge : qui écrit (dit au réveil, ou tu si le
+		joueur ne le veut pas), et, quand les nouveaux messages sont lus d'eux-mêmes, l'annonce de l'un d'eux."""
+		if self._dansLaZoneDEtat(obj):
+			self._noterUneAnnonce("qui écrit")
+			return True
+		texte = _lire(obj, "name")
+		if not texte or not self.litLesNouveaux():
+			return False
+		self._noterUneAnnonce("autre texte")
+		self._annonces = tuple(self._annonces)[1 - NOUVEAUX_MAX:] + ((texte, time.monotonic()),)
+		return True
+
+	def _noterUneAnnonce(self, sorte):
+		"""Au journal, une fois par sorte et sans le texte : Discord annonce bien lui-même."""
+		if sorte not in self._annoncesVues:
+			self._annoncesVues |= {sorte}
+			log.info("discordAppAccess : annonce de Discord prise par l'extension (%s)" % sorte)
+
+	def _dansLaZoneDEtat(self, obj):
+		zones = getattr(self, "_zones", None)
+		etat = zones.noeudDEtat() if zones is not None else None
+		if etat is None or etat.rid is None:
+			return False
+		for _niveau in range(NIVEAUX_DE_L_ETAT):
+			if obj is None:
+				return False
+			if ridDe(obj) == etat.rid:
+				return True
+			obj = _lire(obj, "parent")
+		return False
+
+	def _direLesAnnonces(self):
+		"""Dit les annonces de Discord qui ne sont pas celles d'un message : ce message-là vient d'être dit, ou il est du
+		joueur."""
+		if not self._annonces:
+			return
+		maintenant = time.monotonic()
+		pretes = [texte for texte, quand in self._annonces if maintenant - quand >= ATTENTE_D_UNE_ANNONCE]
+		self._annonces = tuple(annonce for annonce in self._annonces if maintenant - annonce[1] < ATTENTE_D_UNE_ANNONCE)
+		if not pretes:
+			return
+		zones = getattr(self, "_zones", None)
+		messages = messagesDe(zones.liste)[-MESSAGES_COMPARES:] if zones is not None else []
+		import ui
+		for texte in pretes:
+			if not any(annonceUnMessage(texte, nom) for _rid, nom in messages):
+				ui.message(texte)
 
 	def _quiEcrit(self):
 		"""Ce que Discord écrit dans la zone d'état, relu maintenant ; None si la page n'a pas de conversation."""

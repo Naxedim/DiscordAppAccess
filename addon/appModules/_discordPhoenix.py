@@ -206,6 +206,21 @@ class PartiePhoenix(appModuleHandler.AppModule):
 		else:
 			nextHandler()
 
+	def event_liveRegionChange(self, obj, nextHandler):
+		"""Discord annonce un texte (aria-live) : NVDA le dirait en plus de l'extension (joueur, 28/12 : lu en double)."""
+		if estPhoenix(obj):
+			prendre = getattr(documentPhoenixDuFocus(), "annonceDeDiscord", None)
+			try:
+				if prendre is not None and prendre(obj):
+					return
+			except Exception:
+				log.debugWarning("discordAppAccess : annonce de Discord laissée à NVDA", exc_info=True)
+		suite = getattr(super(), "event_liveRegionChange", None)
+		if suite is not None:
+			suite(obj, nextHandler)
+		else:
+			nextHandler()
+
 	def event_valueChange(self, obj, nextHandler):
 		if estPhoenix(obj):
 			# Le texte d'un champ a changé (lettre tapée, message envoyé) : la page le relira en mode navigation.

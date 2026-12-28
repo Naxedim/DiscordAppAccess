@@ -4368,6 +4368,65 @@ class NouveauxMessages(unittest.TestCase):
 		self._arrive(20)
 		self.assertEqual(self._reveil(), ["Auteur, salut"])
 
+	def _annonce(self, texte, rid=(90,), parent=None):
+		return types.SimpleNamespace(name=texte, parent=parent, windowClassName="Zed::Window",
+			UIAElement=types.SimpleNamespace(GetRuntimeId=lambda: rid))
+
+	def _attendre(self):
+		self.document._annonces = tuple(
+			(texte, quand - self.conversation.ATTENTE_D_UNE_ANNONCE) for texte, quand in self.document._annonces)
+
+	def test_qui_ecrit_dit_une_seule_fois(self):
+		# Joueur, 28/12 : NVDA disait aussi le texte que Discord lui annonce, en plus de l'extension.
+		etat = self._annonce(None, rid=(25,))
+		for reglage in (True, False):
+			self.reglages["reportTyping"] = reglage
+			self.assertTrue(self.document.annonceDeDiscord(etat))
+			self.assertTrue(self.document.annonceDeDiscord(self._annonce("Personne écrit", rid=(26, 0), parent=etat)))
+		self.assertEqual(self.document._annonces, ())
+
+	def test_annonce_d_un_message_dit_une_seule_fois(self):
+		self._reveil()
+		self._arrive(20, "ça va ?")
+		for annonce in ("Auteur , ça va ? , 10:20", "Auteur a dit : ça va ?", "ça va ?"):
+			self.assertTrue(self.document.annonceDeDiscord(self._annonce(annonce)))
+		self.assertTrue(self.document.annonceDeDiscord(self._annonce("Micro coupé")))
+		self.assertEqual(self._reveil(), ["Auteur, ça va ?"])
+		self._attendre()
+		# Ce que Discord annonce d'autre est toujours dit, une fois.
+		self.assertEqual(self._reveil(), ["Micro coupé"])
+		self.assertEqual(self._reveil(), [])
+
+	def test_annonces_laissees_a_nvda(self):
+		self.reglages["readNewMessages"] = False
+		self.assertFalse(self.document.annonceDeDiscord(self._annonce("Auteur a dit : bonjour")))
+		self.fenetre.etat = None
+		self.relire()
+		self.assertFalse(self.document.annonceDeDiscord(self._annonce("Personne écrit", rid=(26, 0))))
+
+	def test_annonce_comparee_a_un_message(self):
+		dit = self.conversation.annonceUnMessage
+		self.assertTrue(dit("Auteur a envoyé 🙂", "Auteur , 🙂 , 10:00"))
+		self.assertFalse(dit("Micro coupé", "Auteur , 🙂 , 10:00"))
+		self.assertFalse(dit("Auteur", "Auteur ,  , 10:00"))
+		self.assertFalse(dit("ok : votre signalement a bien été reçu et sera traité", "Auteur , ok , 10:00"))
+
+	def test_evenement_d_annonce(self):
+		module, suites = phoenix.PartiePhoenix(), []
+		obj = self._annonce("Micro coupé")
+		focus = types.SimpleNamespace(treeInterceptor=None)
+		with unittest.mock.patch.object(sys.modules["api"], "getFocusObject", lambda: focus):
+			module.event_liveRegionChange(obj, lambda: suites.append("nvda"))
+			reponse = [True]
+			focus.treeInterceptor = types.SimpleNamespace(casesACocher=None, annonceDeDiscord=lambda obj: reponse[0])
+			module.event_liveRegionChange(obj, lambda: suites.append("double"))
+			reponse[0] = False
+			module.event_liveRegionChange(obj, lambda: suites.append("laissée"))
+			obj.windowClassName = "Chrome_WidgetWin_1"
+			reponse[0] = True
+			module.event_liveRegionChange(obj, lambda: suites.append("ancien"))
+		self.assertEqual(suites, ["nvda", "laissée", "ancien"])
+
 	def test_heure_de_maintenant(self):
 		for fin, attendu in (("12:02", True), ("11:57", True), ("11:56", False), ("12:01 AM", True), ("28/12/2026 11:59", True),
 				("23:59", True), ("18:00", False), ("sans heure", None)):
