@@ -4262,7 +4262,11 @@ class NouveauxMessages(unittest.TestCase):
 		arrivees = self.conversation.Arrivees()
 		arrivees.noter([(1, "Auteur , bonjour , 12:00"), (2, "Auteur , envoyé , 12:01")])
 		self.assertEqual(arrivees.noter([(1, "Auteur , bonjour , 12:00"), (3, "Personne , salut , 12:01"),
-			(4, "Auteur , envoyé , 12:01")]), ["Personne , salut , 12:01"])
+			(4, "Auteur , envoyé , 12:02")]), ["Personne , salut , 12:01"])
+		# Un ancien message retiré du haut de la liste ne tait pas le même, dit de nouveau.
+		arrivees.noter([(n, "Auteur , ok , 12:03" if n == 10 else "Auteur , numéro %d , 12:03" % n) for n in range(10, 30)])
+		self.assertEqual(arrivees.noter([(n, "Auteur , numéro %d , 12:03" % n) for n in range(11, 30)] + [(30, "Auteur , ok , 12:04")]),
+			["Auteur , ok , 12:04"])
 
 	def test_remonte_dans_les_messages(self):
 		# Redescendu, Phoenix recharge les récents : ils ne viennent pas d'arriver. Un message de maintenant, si.

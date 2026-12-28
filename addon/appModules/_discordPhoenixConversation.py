@@ -35,6 +35,8 @@ NOUVEAUX_MAX = 5
 # Message envoyé depuis ce champ : reconnu et tu s'il arrive avant tant de secondes. Part des mots en commun.
 DUREE_D_UN_ENVOI = 30.0
 MOTS_EN_COMMUN = 0.6
+# Il change d'identifiant quand Discord le confirme : cherché parmi tant des derniers messages connus.
+RANGS_D_UN_ENVOI = 10
 # Relire les derniers messages : après tant de secondes sans s'en servir, on repart du dernier.
 DUREE_DE_RELECTURE = 60.0
 # Qui écrit : le même texte n'est pas redit avant tant de secondes (la personne s'arrête un instant, puis reprend).
@@ -131,14 +133,15 @@ class Arrivees:
 			return None
 		if silence:
 			return []
-		# Un message envoyé change d'identifiant quand Discord le confirme : même nom, l'ancien n'est plus là.
-		partis = [nom for rid, nom in avant.items() if rid not in self.connus]
+		# Un message envoyé change d'identifiant quand Discord le confirme : même auteur et même texte, l'ancien n'est plus là.
+		# L'heure peut changer d'une minute. Les plus anciens partis, Phoenix les a retirés du haut de la liste.
+		partis = [texteADire(nom) for rid, nom in list(avant.items())[-RANGS_D_UN_ENVOI:] if rid not in self.connus]
 		nouveaux = []
 		for rid, nom in messages[premier + 1:]:
 			if rid in avant:
 				continue
-			if nom in partis:
-				partis.remove(nom)
+			if texteADire(nom) in partis:
+				partis.remove(texteADire(nom))
 				continue
 			if remonte and not estDeMaintenant(nom):
 				continue
