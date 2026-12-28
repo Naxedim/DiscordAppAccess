@@ -80,18 +80,13 @@ GNU General Public License version 2。作者：Naxedim。
 
 最新版本排在最前面。
 
-### 1.4.4
+### 1.5.0
 
 #### 新功能
 
 - 新应用：NVDA 可以在新消息到达时朗读已打开频道的新消息。默认关闭；按 NVDA+alt+a 打开或关闭。
 - 新应用：NVDA+alt+i 和 NVDA+alt+o 可再次朗读最后几条消息，无需离开消息框。
 - 新应用：NVDA 会像在旧应用中一样说出谁正在输入；按 NVDA+alt+e 可随时查询。
-
-### 1.4.3
-
-#### 新功能
-
 - 旧应用：NVDA+alt+n 和 NVDA+alt+p 会提示它们仅用于新应用。
 
 #### 修复

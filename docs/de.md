@@ -80,18 +80,13 @@ GNU General Public License version 2. Autor: Naxedim.
 
 Die neueste Version steht zuerst.
 
-### 1.4.4
+### 1.5.0
 
 #### Neu
 
 - Neue App: NVDA kann neue Nachrichten des geöffneten Kanals beim Eintreffen vorlesen. Standardmäßig aus; NVDA+alt+a schaltet es ein oder aus.
 - Neue App: NVDA+alt+i und NVDA+alt+o lesen die letzten Nachrichten noch einmal vor, ohne das Nachrichtenfeld zu verlassen.
 - Neue App: NVDA sagt, wer gerade schreibt, wie in der älteren App; NVDA+alt+e sagt es auf Abruf.
-
-### 1.4.3
-
-#### Neu
-
 - Ältere App: NVDA+alt+n und NVDA+alt+p sagen, dass sie für die neue App sind.
 
 #### Behoben

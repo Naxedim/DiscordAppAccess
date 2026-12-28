@@ -80,18 +80,13 @@ GNU General Public License version 2. Tác giả: Naxedim.
 
 Phiên bản mới nhất nằm trên cùng.
 
-### 1.4.4
+### 1.5.0
 
 #### Tính năng mới
 
 - Ứng dụng mới: NVDA có thể đọc tin nhắn mới của kênh đang mở ngay khi chúng đến. Mặc định tắt; NVDA+alt+a bật hoặc tắt tính năng này.
 - Ứng dụng mới: NVDA+alt+i và NVDA+alt+o đọc lại các tin nhắn cuối cùng mà không rời ô nhập tin nhắn.
 - Ứng dụng mới: NVDA cho biết ai đang gõ, như trong ứng dụng cũ; NVDA+alt+e cho biết điều đó khi cần.
-
-### 1.4.3
-
-#### Tính năng mới
-
 - Ứng dụng cũ: NVDA+alt+n và NVDA+alt+p thông báo rằng chúng dành cho ứng dụng mới.
 
 #### Đã sửa

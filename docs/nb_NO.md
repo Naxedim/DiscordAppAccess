@@ -80,18 +80,13 @@ GNU General Public License version 2. Forfatter: Naxedim.
 
 Den nyeste versjonen står først.
 
-### 1.4.4
+### 1.5.0
 
 #### Nytt
 
 - Nytt program: NVDA kan lese opp nye meldinger i den åpne kanalen når de kommer. Av som standard; NVDA+alt+a slår det på eller av.
 - Nytt program: NVDA+alt+i og NVDA+alt+o leser opp de siste meldingene på nytt uten å forlate meldingsfeltet.
 - Nytt program: NVDA sier hvem som skriver, som i det eldre programmet; NVDA+alt+e sier det på forespørsel.
-
-### 1.4.3
-
-#### Nytt
-
 - Eldre program: NVDA+alt+n og NVDA+alt+p sier at de gjelder det nye programmet.
 
 #### Rettet

@@ -80,18 +80,13 @@ GNU General Public License version 2. Auteur : Naxedim.
 
 La version la plus récente est en premier.
 
-### 1.4.4
+### 1.5.0
 
 #### Nouveautés
 
 - Nouvelle application : NVDA peut lire les nouveaux messages du salon ouvert dès qu'ils arrivent. Désactivé par défaut ; NVDA+alt+a l'active ou le désactive.
 - Nouvelle application : NVDA+alt+i et NVDA+alt+o relisent les derniers messages sans quitter la zone de message.
 - Nouvelle application : NVDA dit qui est en train d'écrire, comme dans l'ancienne application ; NVDA+alt+e le dit à la demande.
-
-### 1.4.3
-
-#### Nouveautés
-
 - Ancienne application : NVDA+alt+n et NVDA+alt+p disent qu'elles sont pour la nouvelle application.
 
 #### Correctifs

@@ -80,18 +80,13 @@ GNU General Public License version 2. Autor: Naxedim.
 
 Nejnovější verze je uvedena jako první.
 
-### 1.4.4
+### 1.5.0
 
 #### Novinky
 
 - Nová aplikace: NVDA může číst nové zprávy otevřeného kanálu, jakmile přijdou. Ve výchozím stavu vypnuto; NVDA+alt+a to zapne nebo vypne.
 - Nová aplikace: NVDA+alt+i a NVDA+alt+o znovu přečtou poslední zprávy bez opuštění pole zprávy.
 - Nová aplikace: NVDA řekne, kdo píše, jako ve starší aplikaci; NVDA+alt+e to řekne na vyžádání.
-
-### 1.4.3
-
-#### Novinky
-
 - Starší aplikace: NVDA+alt+n a NVDA+alt+p oznámí, že jsou určeny pro novou aplikaci.
 
 #### Opravy

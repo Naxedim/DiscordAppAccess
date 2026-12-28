@@ -80,18 +80,13 @@ GNU General Public License version 2. Autor: Naxedim.
 
 Cea mai recentă versiune este prima.
 
-### 1.4.4
+### 1.5.0
 
 #### Noutăți
 
 - Aplicația nouă: NVDA poate citi mesajele noi din canalul deschis imediat ce sosesc. Dezactivat implicit; NVDA+alt+a activează sau dezactivează acest lucru.
 - Aplicația nouă: NVDA+alt+i și NVDA+alt+o recitesc ultimele mesaje fără să părăsești câmpul de mesaj.
 - Aplicația nouă: NVDA spune cine scrie, ca în aplicația veche; NVDA+alt+e o spune la cerere.
-
-### 1.4.3
-
-#### Noutăți
-
 - Aplicația veche: NVDA+alt+n și NVDA+alt+p spun că sunt pentru aplicația nouă.
 
 #### Corecturi

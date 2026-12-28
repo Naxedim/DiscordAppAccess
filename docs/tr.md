@@ -80,18 +80,13 @@ GNU General Public License version 2. Yazar: Naxedim.
 
 En yeni sürüm en üsttedir.
 
-### 1.4.4
+### 1.5.0
 
 #### Yenilikler
 
 - Yeni uygulama: NVDA, açık kanaldaki yeni mesajları geldikleri anda okuyabilir. Varsayılan olarak kapalıdır; NVDA+alt+a bunu açar veya kapatır.
 - Yeni uygulama: NVDA+alt+i ve NVDA+alt+o, mesaj alanından çıkmadan son mesajları yeniden okur.
 - Yeni uygulama: NVDA, eski uygulamadaki gibi kimin yazdığını söyler; NVDA+alt+e bunu istendiğinde söyler.
-
-### 1.4.3
-
-#### Yenilikler
-
 - Eski uygulama: NVDA+alt+n ve NVDA+alt+p, yeni uygulama için olduklarını söyler.
 
 #### Düzeltmeler

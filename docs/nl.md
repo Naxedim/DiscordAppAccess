@@ -80,18 +80,13 @@ GNU General Public License version 2. Auteur: Naxedim.
 
 De nieuwste versie staat bovenaan.
 
-### 1.4.4
+### 1.5.0
 
 #### Nieuw
 
 - Nieuwe app: NVDA kan nieuwe berichten van het geopende kanaal voorlezen zodra ze binnenkomen. Standaard uit; NVDA+alt+a zet het aan of uit.
 - Nieuwe app: NVDA+alt+i en NVDA+alt+o lezen de laatste berichten opnieuw voor zonder het berichtveld te verlaten.
 - Nieuwe app: NVDA zegt wie er aan het typen is, zoals in de oudere app; NVDA+alt+e zegt het op verzoek.
-
-### 1.4.3
-
-#### Nieuw
-
 - Oudere app: NVDA+alt+n en NVDA+alt+p zeggen dat ze voor de nieuwe app zijn.
 
 #### Opgelost

@@ -80,18 +80,13 @@ GNU General Public License version 2. Autore: Naxedim.
 
 La versione più recente è la prima.
 
-### 1.4.4
+### 1.5.0
 
 #### Novità
 
 - Nuova app: NVDA può leggere i nuovi messaggi del canale aperto appena arrivano. Disattivato per impostazione predefinita; NVDA+alt+a lo attiva o lo disattiva.
 - Nuova app: NVDA+alt+i e NVDA+alt+o rileggono gli ultimi messaggi senza lasciare il campo del messaggio.
 - Nuova app: NVDA dice chi sta scrivendo, come nella vecchia app; NVDA+alt+e lo dice a richiesta.
-
-### 1.4.3
-
-#### Novità
-
 - Vecchia app: NVDA+alt+n e NVDA+alt+p dicono che sono per la nuova app.
 
 #### Correzioni

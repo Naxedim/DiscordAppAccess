@@ -80,18 +80,13 @@ GNU General Public License version 2. Autor: Naxedim.
 
 Najnovija verzija je prva.
 
-### 1.4.4
+### 1.5.0
 
 #### Novo
 
 - Nova aplikacija: NVDA može čitati nove poruke otvorenog kanala čim stignu. Zadano isključeno; NVDA+alt+a to uključuje ili isključuje.
 - Nova aplikacija: NVDA+alt+i i NVDA+alt+o ponovno čitaju zadnje poruke bez napuštanja polja za poruku.
 - Nova aplikacija: NVDA izgovara tko piše, kao u starijoj aplikaciji; NVDA+alt+e to izgovara na zahtjev.
-
-### 1.4.3
-
-#### Novo
-
 - Starija aplikacija: NVDA+alt+n i NVDA+alt+p kažu da su namijenjeni novoj aplikaciji.
 
 #### Ispravljeno

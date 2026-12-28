@@ -80,18 +80,13 @@ GNU General Public License version 2. Szerző: Naxedim.
 
 A legújabb verzió van elöl.
 
-### 1.4.4
+### 1.5.0
 
 #### Újdonságok
 
 - Új alkalmazás: az NVDA fel tudja olvasni a megnyitott csatorna új üzeneteit, amint megérkeznek. Alapértelmezés szerint kikapcsolva; az NVDA+alt+a be- vagy kikapcsolja.
 - Új alkalmazás: az NVDA+alt+i és az NVDA+alt+o újra felolvassa az utolsó üzeneteket az üzenetmező elhagyása nélkül.
 - Új alkalmazás: az NVDA bemondja, hogy ki ír, ahogy a régebbi alkalmazásban; az NVDA+alt+e kérésre mondja be.
-
-### 1.4.3
-
-#### Újdonságok
-
 - Régebbi alkalmazás: az NVDA+alt+n és az NVDA+alt+p bemondja, hogy az új alkalmazáshoz valók.
 
 #### Javítások

@@ -80,18 +80,13 @@ GNU General Public License version 2. Tekijä: Naxedim.
 
 Uusin versio on ensimmäisenä.
 
-### 1.4.4
+### 1.5.0
 
 #### Uutta
 
 - Uusi sovellus: NVDA voi lukea avoimen kanavan uudet viestit heti niiden saapuessa. Oletuksena pois käytöstä; NVDA+alt+a ottaa sen käyttöön tai poistaa käytöstä.
 - Uusi sovellus: NVDA+alt+i ja NVDA+alt+o lukevat viimeiset viestit uudelleen poistumatta viestikentästä.
 - Uusi sovellus: NVDA kertoo, kuka kirjoittaa, kuten vanhemmassa sovelluksessa; NVDA+alt+e kertoo sen pyydettäessä.
-
-### 1.4.3
-
-#### Uutta
-
 - Vanhempi sovellus: NVDA+alt+n ja NVDA+alt+p kertovat, että ne ovat uutta sovellusta varten.
 
 #### Korjattu

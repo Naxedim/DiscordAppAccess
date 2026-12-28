@@ -80,18 +80,13 @@ GNU General Public License version 2. Autorius: Naxedim.
 
 Naujausia versija pateikiama pirma.
 
-### 1.4.4
+### 1.5.0
 
 #### Naujovės
 
 - Nauja programa: NVDA gali skaityti naujas atidaryto kanalo žinutes, vos joms atėjus. Pagal numatymą išjungta; NVDA+alt+a tai įjungia arba išjungia.
 - Nauja programa: NVDA+alt+i ir NVDA+alt+o iš naujo perskaito paskutines žinutes neišeinant iš žinutės lauko.
 - Nauja programa: NVDA pasako, kas rašo, kaip senesnėje programoje; NVDA+alt+e tai pasako paprašius.
-
-### 1.4.3
-
-#### Naujovės
-
 - Senesnė programa: NVDA+alt+n ir NVDA+alt+p pasako, kad jie skirti naujai programai.
 
 #### Pataisymai

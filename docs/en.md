@@ -80,18 +80,13 @@ GNU General Public License version 2. Author: Naxedim.
 
 The most recent version comes first.
 
-### 1.4.4
+### 1.5.0
 
 #### New
 
 - New app: NVDA can read new messages of the open channel as they arrive. Off by default; NVDA+alt+a turns it on or off.
 - New app: NVDA+alt+i and NVDA+alt+o read the last messages again without leaving the message field.
 - New app: NVDA says who is typing, as in the older app; NVDA+alt+e says it on demand.
-
-### 1.4.3
-
-#### New
-
 - Older app: NVDA+alt+n and NVDA+alt+p say that they are for the new app.
 
 #### Fixed

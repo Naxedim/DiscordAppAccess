@@ -80,18 +80,13 @@ GNU General Public License version 2. Pembuat: Naxedim.
 
 Versi terbaru ada di urutan pertama.
 
-### 1.4.4
+### 1.5.0
 
 #### Baru
 
 - Aplikasi baru: NVDA dapat membacakan pesan baru di kanal yang terbuka begitu pesan itu masuk. Nonaktif secara bawaan; NVDA+alt+a mengaktifkan atau menonaktifkannya.
 - Aplikasi baru: NVDA+alt+i dan NVDA+alt+o membacakan lagi pesan-pesan terakhir tanpa meninggalkan kolom pesan.
 - Aplikasi baru: NVDA mengucapkan siapa yang sedang mengetik, seperti di aplikasi lama; NVDA+alt+e mengucapkannya saat diminta.
-
-### 1.4.3
-
-#### Baru
-
 - Aplikasi lama: NVDA+alt+n dan NVDA+alt+p memberi tahu bahwa keduanya untuk aplikasi baru.
 
 #### Diperbaiki
