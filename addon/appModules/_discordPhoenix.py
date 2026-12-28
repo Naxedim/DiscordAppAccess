@@ -340,6 +340,17 @@ class PartiePhoenix(appModuleHandler.AppModule):
 			document.relireMessage(plusAncien=False)
 
 	@script(
+		# Translators: input help for the command that says who is writing a message in the open conversation.
+		description=_("Discord: report who is typing"),
+		category="Discord",
+		gesture="kb:NVDA+alt+e",
+	)
+	def script_quiEcrit(self, gesture):
+		document = _conversationOuLeDit()
+		if document is not None:
+			document.direQuiEcrit()
+
+	@script(
 		# Translators: input help for Ctrl+6, which opens the sixth server in the new Discord app.
 		description=_("Discord: open the sixth server"),
 		category="Discord",

@@ -5,7 +5,9 @@ Conversation (classe mêlée au document), demandes du joueur du 28/12 :
 - les messages qui arrivent sont dits d'eux-mêmes, s'il l'a choisi. Phoenix ne signale aucun ajout : ils sont trouvés en
   comparant la liste des messages d'une relecture à l'autre (_discordPhoenixSurveillance), et dits au réveil suivant,
   jamais entre une touche et ce qu'elle lit ;
-- les derniers messages se relisent un par un, sans que le focus ni le curseur bougent.
+- les derniers messages se relisent un par un, sans que le focus ni le curseur bougent ;
+- qui est en train d'écrire est dit, comme dans l'ancienne application. Phoenix a la même zone (role status, aria-live
+  polite), mais ne signale pas ses changements : elle est relue à chaque réveil, un seul petit élément.
 Arrivees et les fonctions du haut ne parlent ni à NVDA ni à Discord : elles s'essaient seules.
 """
 
@@ -17,7 +19,7 @@ import controlTypes
 
 from . import _discordPhoenixPage as pagePhoenix
 from ._discordCommun import avertir
-from ._discordReglages import CLE_NOUVEAUX, reglage
+from ._discordReglages import CLE_NOUVEAUX, ditQuiEcrit, reglage
 
 addonHandler.initTranslation()
 
@@ -35,6 +37,8 @@ DUREE_D_UN_ENVOI = 30.0
 MOTS_EN_COMMUN = 0.6
 # Relire les derniers messages : après tant de secondes sans s'en servir, on repart du dernier.
 DUREE_DE_RELECTURE = 60.0
+# Qui écrit : le même texte n'est pas redit avant tant de secondes (la personne s'arrête un instant, puis reprend).
+PAS_DEUX_FOIS = 10.0
 
 
 def _mots(texte):
@@ -54,6 +58,12 @@ def texteADire(nom, heure=False):
 	if heure and fin is not None:
 		texte += ", " + fin.group(0).strip().lstrip(",").strip()
 	return texte
+
+
+def texteDEtat(noeud):
+	"""Le texte de la zone d'état. Ses morceaux d'abord : son nom n'en a parfois que le début (relevé des paramètres)."""
+	morceaux = " ".join(pagePhoenix._feuilles(noeud)) or noeud.nom or ""
+	return " ".join(morceaux.replace("\ufffc", " ").split())
 
 
 def messagesDe(liste):
@@ -147,6 +157,10 @@ class Conversation:
 	# Dernier message relu par relireMessage, et quand.
 	_messageRelu = None
 	_reluA = 0
+	# Zone d'état à la dernière lecture (None : pas encore lue, ou page sans conversation) ; dernier texte dit, et quand.
+	_etat = None
+	_etatDit = None
+	_etatDitA = 0
 
 	def _suivi(self):
 		if self._arrivees is None:
@@ -164,9 +178,11 @@ class Conversation:
 		if getattr(self, "_horsDiscord", False):
 			# Rien n'est lu hors de Discord : au retour, les messages arrivés entre-temps ne sont pas récités.
 			self._oublierLesArrivees()
+			self._etat = None
 
 	def _oublierLesArrivees(self):
 		self._aDire = ()
+		self._remonteAvant = False
 		if self._arrivees is not None:
 			self._arrivees.oublier()
 
@@ -203,6 +219,43 @@ class Conversation:
 				self._direLesNouveaux(noms)
 		except Exception:
 			avertir("discordAppAccess : nouveaux messages non dits")
+		try:
+			self._direLeChangementDEtat()
+		except Exception:
+			avertir("discordAppAccess : zone d'état illisible")
+
+	def _quiEcrit(self):
+		"""Ce que Discord écrit dans la zone d'état, relu maintenant ; None si la page n'a pas de conversation."""
+		zones = getattr(self, "_zones", None)
+		noeud = zones.noeudDEtat() if zones is not None else None
+		if noeud is None or noeud.element is None:
+			return None
+		return texteDEtat(self._lireElement(noeud.element))
+
+	def _direLeChangementDEtat(self):
+		if not ditQuiEcrit():
+			self._etat = None
+			return
+		avant, self._etat = self._etat, self._quiEcrit()
+		maintenant = time.monotonic()
+		if not self._etat or avant is None or self._etat == avant:
+			return
+		if self._etat == self._etatDit and maintenant - self._etatDitA < PAS_DEUX_FOIS:
+			return
+		self._etatDit, self._etatDitA = self._etat, maintenant
+		import ui
+		ui.message(self._etat)
+
+	def direQuiEcrit(self):
+		"""À la demande, même si ce n'est pas dit de soi-même."""
+		import ui
+		texte = self._quiEcrit()
+		if texte is None:
+			# Translators: there is no message list in the current Discord page (friends, settings...).
+			ui.message(_("No messages here"))
+		else:
+			# Translators: nobody is writing a message in the open conversation.
+			ui.message(texte or _("Nobody is typing"))
 
 	def relireMessage(self, plusAncien):
 		"""Dit le dernier message, puis celui d'avant, ou le suivant. Repart du dernier si l'on a écrit ou navigué depuis.

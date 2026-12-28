@@ -136,6 +136,12 @@ class Zones:
 		"""Les zones du grand volet : une de plus ou de moins (liste des membres montrée, cachée) = tout relire."""
 		return [enfant.rid for enfant in self.volet.enfants] if self.volet is not None else None
 
+	def noeudDEtat(self):
+		"""L'élément où Discord écrit qui est en train d'écrire, ou None : la barre d'état posée dans le grand volet, après la
+		conversation. Un avis (« Suis ce salon... ») est aussi une barre d'état, mais dans la conversation."""
+		enfants = self.volet.enfants if self.volet is not None else ()
+		return next((enfant for enfant in reversed(enfants) if enfant.role.name == "STATUSBAR"), None)
+
 	def zoneDe(self, rid):
 		"""(zone, place) d'un élément, ou (None, None) s'il n'est pas dans l'arbre lu."""
 		if rid is not None:

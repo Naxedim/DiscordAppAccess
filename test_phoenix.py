@@ -3706,6 +3706,8 @@ class FenetreSimulee:
 		# numéro, texte, réaction (pas dans le nom du message)
 		self.messages = [[n, "bonjour %d" % n, None] for n in range(20)]
 		self.avis = self.menu = False
+		# Qui écrit : morceaux de la zone d'état ; None : page sans conversation.
+		self.etat = []
 		self.brouillon, self.salon = "", "salon-1"
 		self.volets = True
 		self.lectures = []
@@ -3742,6 +3744,9 @@ class FenetreSimulee:
 		if self.volets:
 			zones.append(n(Role.GROUPING, "Membres", (18,), [n(Role.LIST, "Membres", (19,), [
 				n(Role.LISTITEM, nom, (21, rang), focalisable=True) for rang, nom in self.membres])], roleWeb="complementary"))
+		if self.etat is not None:
+			zones.append(n(Role.STATUSBAR, "", (25,), [
+				n(Role.STATICTEXT, texte, (26, rang)) for rang, texte in enumerate(self.etat)]))
 		enfants = [n(Role.PANE, "", (2,), zones)]
 		if self.menu:
 			enfants.append(n(Role.WINDOW, "Menu", (40,), [n(Role.MENUITEM, "Répondre", (41,), focalisable=True)]))
@@ -3750,7 +3755,7 @@ class FenetreSimulee:
 	def _trouver(self, element):
 		"""L'élément tel qu'il est maintenant ; l'arbre n'est refait que si la fenêtre a changé (essai plus court)."""
 		etat = repr((self.serveurs, self.membres, self.messages, self.avis, self.menu, self.volets,
-			self.brouillon, self.salon))
+			self.brouillon, self.salon, self.etat))
 		if etat != getattr(self, "_etat", None):
 			self._etat, self._parRid, pile = etat, {}, [self.arbre()]
 			while pile:
@@ -4130,6 +4135,7 @@ class NouveauxMessages(unittest.TestCase):
 		document = self.document = Document()
 		document._page, document._selection = pagePhoenix.Page(), (0, 0)
 		document._mesurerChargement = lambda page: None
+		document._lireElement = fenetre.lire
 
 		def relire():
 			document._zones = zones.Zones(fenetre.arbre())
@@ -4298,6 +4304,65 @@ class NouveauxMessages(unittest.TestCase):
 		self.assertEqual(self._relu(), "Auteur, ailleurs, 10:42")
 		self.document._zones = types.SimpleNamespace(liste=None)
 		self.assertEqual(self._relu(), "No messages here")
+
+	def _etatDevient(self, *morceaux):
+		"""La page n'est pas refaite : Phoenix ne signale rien, seule la zone d'état est relue."""
+		self.fenetre.etat = list(morceaux)
+		self.document._direLaConversation()
+		dits = list(self.dits)
+		del self.dits[:]
+		return dits
+
+	def test_qui_ecrit(self):
+		self.fenetre.avis = True
+		self.relire()
+		self.assertEqual(self._etatDevient(), [])
+		self.assertEqual(self._etatDevient("Personne", " est en train d'écrire…"), ["Personne est en train d'écrire…"])
+		self.assertEqual(self._etatDevient("Personne", " est en train d'écrire…"), [])
+		self.assertEqual(self._etatDevient("Personne", " et ", "Auteur", " écrivent…"), ["Personne et Auteur écrivent…"])
+		self.assertEqual(self._etatDevient(), [])
+		# Arrêt d'un instant : pas redit ; plus tard, redit.
+		self.assertEqual(self._etatDevient("Personne", " et ", "Auteur", " écrivent…"), [])
+		self._etatDevient()
+		self.document._etatDitA -= self.conversation.PAS_DEUX_FOIS
+		self.assertEqual(self._etatDevient("Personne", " et ", "Auteur", " écrivent…"), ["Personne et Auteur écrivent…"])
+
+	def test_qui_ecrit_seulement_si_voulu(self):
+		config = sys.modules["config"]
+		self._etatDevient()
+		self.reglages["reportTyping"] = False
+		self.assertEqual(self._etatDevient("Personne écrit"), [])
+		self.reglages["reportTyping"] = True
+		# Réactivé, ou de retour dans Discord : ce qui y est déjà sert de départ.
+		self.assertEqual(self._etatDevient("Personne écrit"), [])
+		self.assertEqual(self._etatDevient("Auteur écrit"), ["Auteur écrit"])
+		# NVDA réglé pour taire le contenu dynamique : l'ancienne application se tait aussi.
+		config.conf["presentation"] = {"reportDynamicContentChanges": False}
+		self.assertEqual(self._etatDevient("Personne écrit encore"), [])
+		config.conf["presentation"]["reportDynamicContentChanges"] = True
+		self._etatDevient()
+		self.assertEqual(self._etatDevient("Personne revient"), ["Personne revient"])
+
+	def test_qui_ecrit_a_la_demande(self):
+		self.reglages["reportTyping"] = False
+		for etat, attendu in (([], "Nobody is typing"), (["Personne", " écrit"], "Personne écrit"), (None, "No messages here")):
+			self.fenetre.etat = etat
+			self.relire()
+			self.document.direQuiEcrit()
+			self.assertEqual(self.dits.pop(), attendu)
+
+	def test_texte_de_la_zone_d_etat(self):
+		zone = Noeud(Role.STATUSBAR, "Début: ", enfants=[Noeud(Role.STATICTEXT, "Début:"), Noeud(Role.STATICTEXT, "la suite \ufffc")])
+		self.assertEqual(self.conversation.texteDEtat(zone), "Début: la suite")
+		self.assertEqual(self.conversation.texteDEtat(Noeud(Role.STATUSBAR, "Personne écrit")), "Personne écrit")
+
+	def test_messages_dits_meme_si_la_zone_d_etat_est_illisible(self):
+		def illisible(element):
+			raise OSError("élément disparu")
+		self._reveil()
+		self.document._lireElement = illisible
+		self._arrive(20)
+		self.assertEqual(self._reveil(), ["Auteur, salut"])
 
 	def test_heure_de_maintenant(self):
 		for fin, attendu in (("12:02", True), ("11:57", True), ("11:56", False), ("12:01 AM", True), ("28/12/2026 11:59", True),

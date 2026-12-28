@@ -10,7 +10,7 @@ Phoenix n'a pas de document : l'extension en fabrique un. DocumentPhoenix assemb
 - _discordPhoenixSurveillance : quand relire (minuteur, touches, changement de salon ou de nom) ;
 - _discordPhoenixDefilement : listes qui se chargent en défilant (anciens messages, membres) ;
 - _discordPhoenixActions : Entrée, Échap et focus quand Phoenix ne réagit pas comme une page web ;
-- _discordPhoenixConversation : les messages qui arrivent, dits sans quitter sa place ;
+- _discordPhoenixConversation : messages qui arrivent, derniers messages, qui écrit, sans quitter sa place ;
 - _discordPhoenixTexte : le texte à décalages que NVDA lit (flèches, touches rapides, NVDA+F7).
 Ici : ce qui lie ces pièces à NVDA (vie du document, touches, objets NVDA de la page).
 Les touches de toutes les pièces sont dans __gestures, ici : NVDA ne lit qu'une table par classe.

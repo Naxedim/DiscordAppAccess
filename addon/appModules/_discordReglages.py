@@ -9,6 +9,9 @@ Il se change dans le panneau « Discord App Access » des paramètres de NVDA ou
 
 Lecture des nouveaux messages (demande du joueur, 28/12) : désactivée par défaut, un salon actif parlerait sans arrêt.
 Même panneau, ou NVDA+alt+a dans Discord.
+
+Qui est en train d'écrire (demande du joueur, 28/12) : dit par défaut, comme dans l'ancienne application, où NVDA le lit
+de lui-même. Même panneau.
 """
 
 import config
@@ -19,7 +22,8 @@ from appModules._discordCommun import estPhoenix
 SECTION = "discordAppAccess"
 CLE_NAVIGATION = "browseMode"
 CLE_NOUVEAUX = "readNewMessages"
-DEFAUTS = {CLE_NAVIGATION: True, CLE_NOUVEAUX: False}
+CLE_ECRITURE = "reportTyping"
+DEFAUTS = {CLE_NAVIGATION: True, CLE_NOUVEAUX: False, CLE_ECRITURE: True}
 
 
 def declarer():
@@ -42,6 +46,17 @@ def reglage(cle):
 
 def changerReglage(cle, actif):
 	config.conf[SECTION][cle] = bool(actif)
+
+
+def ditQuiEcrit():
+	"""Qui est en train d'écrire est-il dit de soi-même ? Jamais si NVDA est réglé pour taire ce qui change tout seul
+	(« Annoncer les changements de contenu dynamique », NVDA+5) : l'ancienne application se tait alors aussi."""
+	try:
+		if not config.conf["presentation"]["reportDynamicContentChanges"]:
+			return False
+	except Exception:
+		log.debugWarning("discordAppAccess : réglage du contenu dynamique illisible", exc_info=True)
+	return reglage(CLE_ECRITURE)
 
 
 def modeNavigation():

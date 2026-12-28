@@ -1139,7 +1139,7 @@ class RechercheDepuisLesParametres(unittest.TestCase):
 			def Bind(self, evenement, fonction):
 				self.cliquer = lambda: fonction(None)
 
-		self.config.conf["discordAppAccess"].update(browseMode=True, autoCheck=True, readNewMessages=False)
+		self.config.conf["discordAppAccess"].update(browseMode=True, autoCheck=True, readNewMessages=False, reportTyping=True)
 		elements = []
 		aide = types.SimpleNamespace(addItem=lambda element: elements.append(element) or element)
 		_module("wx", CheckBox=Element, Button=type("Button", (Element,), {}), EVT_BUTTON=1)
@@ -1157,10 +1157,10 @@ class RechercheDepuisLesParametres(unittest.TestCase):
 
 	def test_boutons_du_panneau(self):
 		self.assertEqual(self._panneau(False),
-			(6, ["Chercher une mise à jour &stable", "&Chercher une préversion"], [False, True]))
+			(7, ["Chercher une mise à jour &stable", "&Chercher une préversion"], [False, True]))
 
 	def test_pas_de_boutons_si_le_store_met_a_jour(self):
-		self.assertEqual(self._panneau(True), (2, [], []))
+		self.assertEqual(self._panneau(True), (3, [], []))
 
 
 class EssaisModeNavigation(unittest.TestCase):
@@ -1203,7 +1203,7 @@ class EssaisModeNavigation(unittest.TestCase):
 		envois, touche = [], types.SimpleNamespace(send=lambda: envois.append(1))
 		module = discord.AppModule()
 		for commande in (module.script_modeNavigation, module.script_ping, module.script_lireLesNouveaux,
-				module.script_messagePrecedent, module.script_messageSuivant):
+				module.script_messagePrecedent, module.script_messageSuivant, module.script_quiEcrit):
 			commande(touche)
 			self.assertEqual((envois, self.appliques, dits.pop(), dits),
 				([], [], "Cette commande est pour la nouvelle application Discord", []))
@@ -1275,12 +1275,12 @@ class EssaisModeNavigation(unittest.TestCase):
 				reglages = getattr(commande, "reglages", None)
 				if nom.startswith("script_") and reglages and "NVDA+alt+" in reglages.get("gesture", ""):
 					touches[reglages["gesture"]] = bool(reglages.get("description")) and reglages.get("category") == "Discord"
-		self.assertEqual(touches, {"kb:NVDA+alt+%s" % lettre: True for lettre in "nrmfpaio"})
+		self.assertEqual(touches, {"kb:NVDA+alt+%s" % lettre: True for lettre in "nrmfpaioe"})
 
 	def test_reglage_declare_sans_effacer_la_mise_a_jour(self):
 		self.assertEqual(self.avant.spec["discordAppAccess"], {"autoCheck": "boolean(default=True)",
 			"browseMode": "boolean(default=True)", "preReleases": "boolean(default=False)",
-			"readNewMessages": "boolean(default=False)"})
+			"readNewMessages": "boolean(default=False)", "reportTyping": "boolean(default=True)"})
 
 
 if __name__ == "__main__":

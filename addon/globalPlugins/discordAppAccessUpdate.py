@@ -63,6 +63,7 @@ config.conf.spec.setdefault(SECTION, {})
 config.conf.spec[SECTION].setdefault("autoCheck", "boolean(default=True)")
 config.conf.spec[SECTION].setdefault("browseMode", "boolean(default=True)")
 config.conf.spec[SECTION].setdefault("readNewMessages", "boolean(default=False)")
+config.conf.spec[SECTION].setdefault("reportTyping", "boolean(default=True)")
 # Proposer aussi les préversions GitHub (demande du joueur, 20/12) ; décochée par défaut.
 config.conf.spec[SECTION].setdefault("preReleases", "boolean(default=False)")
 
@@ -403,6 +404,10 @@ def panneauDesReglages(parStore, chercher):
 				# Translators: checkbox in the Discord App Access settings panel (new Discord app).
 				self, label=_("Read &new messages of the open channel automatically")))
 			self.caseNouveaux.SetValue(config.conf[SECTION]["readNewMessages"])
+			self.caseEcriture = aide.addItem(wx.CheckBox(
+				# Translators: checkbox in the Discord App Access settings panel (new Discord app).
+				self, label=_("Report who is &typing in the open conversation")))
+			self.caseEcriture.SetValue(config.conf[SECTION]["reportTyping"])
 			self.caseMiseAJour = None
 			if not parStore:
 				self.caseMiseAJour = aide.addItem(wx.CheckBox(
@@ -426,6 +431,7 @@ def panneauDesReglages(parStore, chercher):
 			avant = config.conf[SECTION]["browseMode"]
 			config.conf[SECTION]["browseMode"] = self.caseNavigation.IsChecked()
 			config.conf[SECTION]["readNewMessages"] = self.caseNouveaux.IsChecked()
+			config.conf[SECTION]["reportTyping"] = self.caseEcriture.IsChecked()
 			if self.caseMiseAJour is not None:
 				config.conf[SECTION]["autoCheck"] = self.caseMiseAJour.IsChecked()
 			if self.casePreversions is not None:
