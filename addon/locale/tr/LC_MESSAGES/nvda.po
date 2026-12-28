@@ -175,6 +175,42 @@ msgstr "Discord App Access, Add-on Store tarafından güncellenir"
 msgid "This command is for the new Discord app"
 msgstr "Bu komut yeni Discord uygulaması içindir"
 
+msgid "New messages: {count}"
+msgstr "Yeni mesajlar: {count}"
+
+msgid "No messages here"
+msgstr "Burada mesaj yok"
+
+msgid "No older message loaded"
+msgstr "Daha eski mesaj yüklenmedi"
+
+msgid "Nobody is typing"
+msgstr "Kimse yazmıyor"
+
+msgid "Discord: turn the automatic reading of new messages on or off"
+msgstr "Discord: yeni mesajların otomatik okunmasını aç veya kapat"
+
+msgid "New messages are read automatically"
+msgstr "Yeni mesajlar otomatik okunuyor"
+
+msgid "New messages are not read automatically"
+msgstr "Yeni mesajlar otomatik okunmuyor"
+
+msgid "Discord: read the last message, then the previous ones, without moving"
+msgstr "Discord: yerinden ayrılmadan son mesajı, sonra öncekileri oku"
+
+msgid "Discord: read the next message, up to the last one, without moving"
+msgstr "Discord: yerinden ayrılmadan sonraki mesajı, sonuncuya kadar oku"
+
+msgid "Discord: report who is typing"
+msgstr "Discord: kimin yazdığını bildir"
+
+msgid "Read &new messages of the open channel automatically"
+msgstr "&Açık kanaldaki yeni mesajları otomatik oku"
+
+msgid "Report who is &typing in the open conversation"
+msgstr "Açık konuşmada kimin &yazdığını bildir"
+
 msgid "&Install now"
 msgstr "Şimdi y&ükle"
 

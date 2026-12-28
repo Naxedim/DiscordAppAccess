@@ -22,6 +22,9 @@ Ezek a billentyűk csak a Discordban működnek. Az NVDA+alt kezdetűek módosí
 - Applications vagy Shift+F10: az éppen kijelölt elem menüje; hibásan írt szónál a javítások.
 - NVDA+alt+f: az üzenetmező helyesírási hibáinak listája.
 - NVDA+alt+p: hangcsatornában a ping bemondása; kétszer megnyomva az átlag és a csomagvesztés is (új alkalmazás).
+- NVDA+alt+i: az utolsó, majd a korábbi üzenetek felolvasása; az NVDA+alt+o visszafelé halad az utolsóhoz. A helyén marad, akár egy mondat közepén is (új alkalmazás).
+- NVDA+alt+a: az új üzenetek automatikus felolvasásának be- vagy kikapcsolása (új alkalmazás).
+- NVDA+alt+e: annak bemondása, hogy ki ír (új alkalmazás).
 - Ctrl+Shift+M és Ctrl+Shift+D: a Discord billentyűi a mikrofonhoz és a hanghoz; az NVDA bemondja, mi változott.
 - Ctrl+6: megnyitja a 6. szervert azokon a billentyűzeteken, ahol ez a billentyű "-" jelet ad (francia AZERTY).
 - NVDA+alt+m: vissza az utolsó menüponthoz (régebbi alkalmazás).
@@ -30,9 +33,11 @@ Ezek a billentyűk csak a Discordban működnek. Az NVDA+alt kezdetűek módosí
 
 ## Beállítások
 
-Az NVDA beállításaiban a Discord App Access kategóriának három beállítása és két gombja van:
+Az NVDA beállításaiban a Discord App Access kategóriának öt beállítása és két gombja van:
 
 - Böngészőmód használata az új Discord alkalmazásban (alapértelmezés szerint be van kapcsolva). Kikapcsolt állapotban a kiegészítő nem hoz létre oldalt: a Discord saját billentyűzetes elérését használja (Tab, nyílbillentyűk, F6), és a Discord összes billentyűje eljut hozzá, például a Q, R vagy E egy üzenetnél. Az NVDA+alt+n ugyanezt teszi. A régebbi alkalmazás nem változik.
+- A megnyitott csatorna új üzeneteinek automatikus felolvasása (alapértelmezés szerint kikapcsolva): az NVDA bemondja minden érkező üzenet szerzőjét és szövegét, miközben az üzenetmezőben marad. Egy nagyon aktív csatornán gyakran beszél. Az NVDA+alt+a ugyanezt teszi.
+- Annak jelzése, hogy ki ír a megnyitott beszélgetésben (alapértelmezés szerint bekapcsolva), ahogy a régebbi alkalmazásban.
 - Frissítések automatikus keresése a GitHubon (nem jelenik meg, ha a kiegészítő a Kiegészítőboltból származik).
 - Előzetes verziók felkínálása is (alapértelmezés szerint ki van kapcsolva; nem jelenik meg, ha a kiegészítő a Kiegészítőboltból származik). Az előzetes verziók tesztverziók, amelyeket a GitHubon tesznek közzé a hivatalos verzió előtt. Kevésbé teszteltek, és több hibát tartalmazhatnak, mint a stabil verziók.
 - Stabil verzió keresése és Előzetes verzió keresése: két gomb, amely azonnal keres a GitHubon (nem jelenik meg, ha a kiegészítő a Kiegészítőboltból származik).
@@ -74,6 +79,14 @@ GNU General Public License version 2. Szerző: Naxedim.
 ## Kiadási megjegyzések
 
 A legújabb verzió van elöl.
+
+### 1.4.4
+
+#### Újdonságok
+
+- Új alkalmazás: az NVDA fel tudja olvasni a megnyitott csatorna új üzeneteit, amint megérkeznek. Alapértelmezés szerint kikapcsolva; az NVDA+alt+a be- vagy kikapcsolja.
+- Új alkalmazás: az NVDA+alt+i és az NVDA+alt+o újra felolvassa az utolsó üzeneteket az üzenetmező elhagyása nélkül.
+- Új alkalmazás: az NVDA bemondja, hogy ki ír, ahogy a régebbi alkalmazásban; az NVDA+alt+e kérésre mondja be.
 
 ### 1.4.3
 

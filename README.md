@@ -52,6 +52,9 @@ The add-on builds one, modelled on Discord in a web browser (same headings, regi
 - Ping: in a voice channel, it is read in the bottom panel, after the "Voice Details" button, and NVDA+alt+p says it
   directly. Press NVDA+alt+p twice for the average and last latency and the packet loss (the add-on opens the voice
   details window, reads it and closes it).
+- Following a conversation from the message field: NVDA says who is typing, as in the older app (NVDA+alt+e on demand);
+  it can read new messages as they arrive (off by default, NVDA+alt+a; your own messages are not read back to you);
+  NVDA+alt+i reads the last message, then the previous ones, and NVDA+alt+o goes back towards the last one.
 
 ## Older app
 
@@ -113,6 +116,9 @@ unchanged. No other application and no other add-on is affected.
 | Applications, Shift+F10 | New app: menu of the element you are on; on a misspelled word, the corrections |
 | NVDA+alt+f | List the spelling errors of the message field |
 | NVDA+alt+p | New app, in a voice channel: say the ping of the connection; pressed twice, also the average and the packet loss |
+| NVDA+alt+i, NVDA+alt+o | New app: read the last message, then the previous ones; go back towards the last one (the focus and the cursor do not move) |
+| NVDA+alt+a | New app: turn the automatic reading of new messages on or off |
+| NVDA+alt+e | New app: say who is typing |
 | Ctrl+End | New app, in the message list: go to the last message, also after scrolling up |
 | Ctrl+6 | New app, keyboards where this key gives « - » (French AZERTY): opens the 6th item of the server list, which the new app does not do itself |
 
@@ -169,7 +175,9 @@ Sources: `addon/appModules/`. Each file has one role; its first lines say what i
   - `_discordPhoenixSurveillance.py`: when to read again (timer, keys, channel or name changes);
   - `_discordPhoenixDefilement.py`: lists that load while scrolling (older messages, members);
   - `_discordPhoenixActions.py`: Enter, Escape and focus where the new app does not behave like a web page;
+  - `_discordPhoenixConversation.py`: new messages, last messages and who is typing, said without moving;
   - `_discordPhoenixTexte.py`: the text NVDA reads (offsets, quick navigation items).
+- `_discordReglages.py`: the settings of the new app (browse mode, new messages, who is typing).
 
 To add a feature, put it in the file of its role, or in a new file named after its role; keys (`@script`,
 `__gestures`) stay in the class NVDA reads them from (`_discordPhoenix.py`, `_discordPhoenixDocument.py`).
@@ -225,6 +233,10 @@ Nouvelle application (Phoenix) :
 - Ping : en vocal, il se lit dans le panneau du bas, après le bouton « Détails de la voix », et NVDA+alt+p le dit
   directement. Deux appuis sur NVDA+alt+p donnent la latence moyenne, la dernière latence et la perte de paquets
   (l'extension ouvre la fenêtre des détails de la voix, la lit et la referme).
+- Suivre une conversation depuis la zone de message : NVDA dit qui est en train d'écrire, comme dans l'ancienne
+  application (NVDA+alt+e à la demande) ; il peut lire les nouveaux messages dès qu'ils arrivent (désactivé par défaut,
+  NVDA+alt+a ; vos propres messages ne vous sont pas relus) ; NVDA+alt+i lit le dernier message, puis les précédents, et
+  NVDA+alt+o revient vers le dernier.
 
 Ancienne application :
 - Menus contextuels (touche Applications sur une personne, un salon, un message) lus en entier.

@@ -22,6 +22,9 @@ Diese Tasten funktionieren nur in Discord. Die Tasten, die mit NVDA+alt beginnen
 - Anwendungstaste oder Umschalt+F10: Menü des Elements, auf dem Sie sich befinden; bei einem falsch geschriebenen Wort die Korrekturen.
 - NVDA+alt+f: die Rechtschreibfehler des Nachrichtenfelds auflisten.
 - NVDA+alt+p: in einem Sprachkanal den Ping ansagen; zweimal gedrückt auch den Durchschnitt und den Paketverlust (neue App).
+- NVDA+alt+i: die letzte Nachricht vorlesen, dann die vorherigen; NVDA+alt+o geht wieder in Richtung der letzten. Man bleibt, wo man ist, auch mitten im Satz (neue App).
+- NVDA+alt+a: neue Nachrichten automatisch vorlesen oder damit aufhören (neue App).
+- NVDA+alt+e: ansagen, wer gerade schreibt (neue App).
 - Strg+Umschalt+M und Strg+Umschalt+D: Discords Tasten für Mikrofon und Ton; NVDA sagt, was sich geändert hat.
 - Strg+6: den 6. Server öffnen, auf Tastaturen, bei denen diese Taste "-" ergibt (französisches AZERTY).
 - NVDA+alt+m: zurück zur letzten Menüoption (ältere App).
@@ -30,9 +33,11 @@ Diese Tasten funktionieren nur in Discord. Die Tasten, die mit NVDA+alt beginnen
 
 ## Einstellungen
 
-In den NVDA-Einstellungen hat die Kategorie Discord App Access drei Optionen und zwei Schaltflächen:
+In den NVDA-Einstellungen hat die Kategorie Discord App Access fünf Optionen und zwei Schaltflächen:
 
 - Lesemodus in der neuen Discord-App verwenden (standardmäßig eingeschaltet). Wenn er ausgeschaltet ist, erstellt das Add-on keine Seite: Sie verwenden Discords eigene Tastaturbedienung (Tab, Pfeiltasten, F6), und alle Tasten von Discord kommen bei Discord an, zum Beispiel Q, R oder E bei einer Nachricht. NVDA+alt+n bewirkt dasselbe. Die ältere App ändert sich nicht.
+- Neue Nachrichten des geöffneten Kanals automatisch vorlesen (standardmäßig aus): NVDA sagt Autor und Text jeder eintreffenden Nachricht an, während man im Nachrichtenfeld bleibt. In einem sehr aktiven Kanal spricht es oft. NVDA+alt+a macht dasselbe.
+- Ansagen, wer in der geöffneten Unterhaltung tippt (standardmäßig an), wie in der älteren App.
 - Automatisch auf GitHub nach Updates suchen (wird nicht angezeigt, wenn das Add-on aus dem Add-on-Store stammt).
 - Auch Vorabversionen anbieten (standardmäßig ausgeschaltet; wird nicht angezeigt, wenn das Add-on aus dem Add-on-Store stammt). Vorabversionen sind Testversionen, die vor der offiziellen Version auf GitHub veröffentlicht werden. Sie sind weniger getestet und können mehr Fehler enthalten als stabile Versionen.
 - Nach stabiler Version suchen und Nach Vorabversion suchen: zwei Schaltflächen, die sofort auf GitHub suchen (werden nicht angezeigt, wenn das Add-on aus dem Add-on-Store stammt).
@@ -74,6 +79,14 @@ GNU General Public License version 2. Autor: Naxedim.
 ## Versionshinweise
 
 Die neueste Version steht zuerst.
+
+### 1.4.4
+
+#### Neu
+
+- Neue App: NVDA kann neue Nachrichten des geöffneten Kanals beim Eintreffen vorlesen. Standardmäßig aus; NVDA+alt+a schaltet es ein oder aus.
+- Neue App: NVDA+alt+i und NVDA+alt+o lesen die letzten Nachrichten noch einmal vor, ohne das Nachrichtenfeld zu verlassen.
+- Neue App: NVDA sagt, wer gerade schreibt, wie in der älteren App; NVDA+alt+e sagt es auf Abruf.
 
 ### 1.4.3
 

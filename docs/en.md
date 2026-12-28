@@ -22,6 +22,9 @@ These keys work only in Discord. Those that start with NVDA+alt can be changed: 
 - Applications or Shift+F10: menu of the element you are on; on a misspelled word, the corrections.
 - NVDA+alt+f: list the spelling errors of the message field.
 - NVDA+alt+p: in a voice channel, say the ping; pressed twice, also the average and the packet loss (new app).
+- NVDA+alt+i: read the last message, then the previous ones; NVDA+alt+o goes back towards the last one. You stay where you are, even in the middle of a sentence (new app).
+- NVDA+alt+a: read new messages automatically, or stop doing so (new app).
+- NVDA+alt+e: say who is typing (new app).
 - Ctrl+Shift+M and Ctrl+Shift+D: Discord's keys for microphone and sound; NVDA says what changed.
 - Ctrl+6: open the 6th server, on keyboards where this key gives "-" (French AZERTY).
 - NVDA+alt+m: back to the last menu option (older app).
@@ -30,9 +33,11 @@ These keys work only in Discord. Those that start with NVDA+alt can be changed: 
 
 ## Settings
 
-In NVDA's settings, the Discord App Access category has three options and two buttons:
+In NVDA's settings, the Discord App Access category has five options and two buttons:
 
 - Use browse mode in the new Discord app (on by default). When it is off, the add-on makes no page: you use Discord's own keyboard access (Tab, arrows, F6), and all of Discord's keys reach it, such as Q, R or E on a message. NVDA+alt+n does the same. The older app does not change.
+- Read new messages of the open channel automatically (off by default): NVDA says the author and the text of each message that arrives, while you stay in the message field. In a very active channel, it speaks often. NVDA+alt+a does the same.
+- Report who is typing in the open conversation (on by default), as in the older app.
 - Check for updates on GitHub automatically (not shown when the add-on comes from the Add-on Store).
 - Also offer pre-release versions (off by default; not shown when the add-on comes from the Add-on Store). Pre-releases are test versions published on GitHub before the official one. They are less tested and may have more bugs than stable versions.
 - Check for a stable update, and Check for a pre-release: two buttons that look on GitHub at once (not shown when the add-on comes from the Add-on Store).
@@ -74,6 +79,14 @@ GNU General Public License version 2. Author: Naxedim.
 ## Release notes
 
 The most recent version comes first.
+
+### 1.4.4
+
+#### New
+
+- New app: NVDA can read new messages of the open channel as they arrive. Off by default; NVDA+alt+a turns it on or off.
+- New app: NVDA+alt+i and NVDA+alt+o read the last messages again without leaving the message field.
+- New app: NVDA says who is typing, as in the older app; NVDA+alt+e says it on demand.
 
 ### 1.4.3
 

@@ -22,6 +22,9 @@ Các phím này chỉ hoạt động trong Discord. Các phím bắt đầu bằ
 - Applications hoặc Shift+F10: menu của phần tử bạn đang ở; trên một từ sai chính tả, các gợi ý sửa.
 - NVDA+alt+f: liệt kê các lỗi chính tả của ô tin nhắn.
 - NVDA+alt+p: trong kênh thoại, đọc độ trễ ping; nhấn hai lần để đọc cả mức trung bình và tỷ lệ mất gói (ứng dụng mới).
+- NVDA+alt+i: đọc tin nhắn cuối cùng, rồi các tin nhắn trước đó; NVDA+alt+o quay lại phía tin cuối cùng. Bạn vẫn ở nguyên vị trí, kể cả khi đang viết dở câu (ứng dụng mới).
+- NVDA+alt+a: tự động đọc tin nhắn mới, hoặc ngừng việc đó (ứng dụng mới).
+- NVDA+alt+e: cho biết ai đang gõ (ứng dụng mới).
 - Ctrl+Shift+M và Ctrl+Shift+D: phím của Discord cho micrô và âm thanh; NVDA cho biết điều gì đã thay đổi.
 - Ctrl+6: mở máy chủ thứ 6, trên các bàn phím mà phím này cho ra "-" (AZERTY của Pháp).
 - NVDA+alt+m: quay lại tùy chọn menu cuối cùng (ứng dụng cũ).
@@ -30,9 +33,11 @@ Các phím này chỉ hoạt động trong Discord. Các phím bắt đầu bằ
 
 ## Cài đặt
 
-Trong cài đặt NVDA, danh mục Discord App Access có ba tùy chọn và hai nút:
+Trong cài đặt NVDA, danh mục Discord App Access có năm tùy chọn và hai nút:
 
 - Dùng chế độ duyệt trong ứng dụng Discord mới (mặc định bật). Khi tắt, add-on không tạo trang: bạn dùng khả năng truy cập bằng bàn phím của chính Discord (Tab, phím mũi tên, F6), và mọi phím của Discord đều đến được Discord, chẳng hạn Q, R hoặc E trên một tin nhắn. NVDA+alt+n cũng làm điều tương tự. Ứng dụng cũ không thay đổi.
+- Tự động đọc tin nhắn mới của kênh đang mở (mặc định tắt): NVDA đọc tên người gửi và nội dung của từng tin nhắn đến trong khi bạn vẫn ở ô nhập tin nhắn. Trong một kênh rất sôi nổi, nó nói thường xuyên. NVDA+alt+a cũng làm việc này.
+- Thông báo ai đang gõ trong cuộc trò chuyện đang mở (mặc định bật), như trong ứng dụng cũ.
 - Tự động kiểm tra cập nhật trên GitHub (không hiển thị khi add-on đến từ Add-on Store).
 - Đề xuất cả bản phát hành trước (mặc định tắt; không hiển thị khi add-on đến từ Add-on Store). Bản phát hành trước là các bản thử nghiệm được đăng trên GitHub trước bản chính thức. Chúng ít được kiểm thử hơn và có thể có nhiều lỗi hơn các bản ổn định.
 - Kiểm tra bản ổn định và Kiểm tra bản phát hành trước: hai nút tìm ngay trên GitHub (không hiển thị khi add-on đến từ Add-on Store).
@@ -74,6 +79,14 @@ GNU General Public License version 2. Tác giả: Naxedim.
 ## Ghi chú phát hành
 
 Phiên bản mới nhất nằm trên cùng.
+
+### 1.4.4
+
+#### Tính năng mới
+
+- Ứng dụng mới: NVDA có thể đọc tin nhắn mới của kênh đang mở ngay khi chúng đến. Mặc định tắt; NVDA+alt+a bật hoặc tắt tính năng này.
+- Ứng dụng mới: NVDA+alt+i và NVDA+alt+o đọc lại các tin nhắn cuối cùng mà không rời ô nhập tin nhắn.
+- Ứng dụng mới: NVDA cho biết ai đang gõ, như trong ứng dụng cũ; NVDA+alt+e cho biết điều đó khi cần.
 
 ### 1.4.3
 

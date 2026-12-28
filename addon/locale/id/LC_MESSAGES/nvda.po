@@ -175,6 +175,42 @@ msgstr "Discord App Access diperbarui oleh Add-on Store"
 msgid "This command is for the new Discord app"
 msgstr "Perintah ini untuk aplikasi Discord baru"
 
+msgid "New messages: {count}"
+msgstr "Pesan baru: {count}"
+
+msgid "No messages here"
+msgstr "Tidak ada pesan di sini"
+
+msgid "No older message loaded"
+msgstr "Tidak ada pesan lebih lama yang dimuat"
+
+msgid "Nobody is typing"
+msgstr "Tidak ada yang sedang mengetik"
+
+msgid "Discord: turn the automatic reading of new messages on or off"
+msgstr "Discord: aktifkan atau nonaktifkan pembacaan otomatis pesan baru"
+
+msgid "New messages are read automatically"
+msgstr "Pesan baru dibacakan secara otomatis"
+
+msgid "New messages are not read automatically"
+msgstr "Pesan baru tidak dibacakan secara otomatis"
+
+msgid "Discord: read the last message, then the previous ones, without moving"
+msgstr "Discord: bacakan pesan terakhir, lalu pesan sebelumnya, tanpa berpindah"
+
+msgid "Discord: read the next message, up to the last one, without moving"
+msgstr "Discord: bacakan pesan berikutnya, sampai yang terakhir, tanpa berpindah"
+
+msgid "Discord: report who is typing"
+msgstr "Discord: umumkan siapa yang sedang mengetik"
+
+msgid "Read &new messages of the open channel automatically"
+msgstr "&Bacakan otomatis pesan baru di kanal yang terbuka"
+
+msgid "Report who is &typing in the open conversation"
+msgstr "&Umumkan siapa yang sedang mengetik di percakapan yang terbuka"
+
 msgid "&Install now"
 msgstr "&Pasang sekarang"
 

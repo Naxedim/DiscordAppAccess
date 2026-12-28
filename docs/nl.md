@@ -22,6 +22,9 @@ Deze toetsen werken alleen in Discord. De toetsen die met NVDA+alt beginnen, kun
 - Applications of Shift+F10: menu van het element waarop u staat; bij een verkeerd gespeld woord de correcties.
 - NVDA+alt+f: toon de spelfouten van het berichtveld.
 - NVDA+alt+p: in een spraakkanaal de ping uitspreken; tweemaal gedrukt ook het gemiddelde en het pakketverlies (nieuwe app).
+- NVDA+alt+i: het laatste bericht voorlezen, daarna de vorige; NVDA+alt+o gaat terug naar het laatste. Je blijft waar je bent, ook midden in een zin (nieuwe app).
+- NVDA+alt+a: nieuwe berichten automatisch voorlezen, of daarmee stoppen (nieuwe app).
+- NVDA+alt+e: zeggen wie er aan het typen is (nieuwe app).
 - Ctrl+Shift+M en Ctrl+Shift+D: de toetsen van Discord voor microfoon en geluid; NVDA zegt wat er is veranderd.
 - Ctrl+6: open de 6e server, op toetsenborden waarop deze toets "-" geeft (Frans AZERTY).
 - NVDA+alt+m: terug naar de laatste menuoptie (oudere app).
@@ -30,9 +33,11 @@ Deze toetsen werken alleen in Discord. De toetsen die met NVDA+alt beginnen, kun
 
 ## Instellingen
 
-In de NVDA-instellingen heeft de categorie Discord App Access drie opties en twee knoppen:
+In de NVDA-instellingen heeft de categorie Discord App Access vijf opties en twee knoppen:
 
 - Bladermodus gebruiken in de nieuwe Discord-app (standaard ingeschakeld). Als deze is uitgeschakeld, maakt de add-on geen pagina: u gebruikt de eigen toetsenbordtoegang van Discord (Tab, pijltoetsen, F6) en alle toetsen van Discord komen bij Discord aan, zoals Q, R of E op een bericht. NVDA+alt+n doet hetzelfde. De oudere app verandert niet.
+- Nieuwe berichten van het geopende kanaal automatisch voorlezen (standaard uit): NVDA zegt de auteur en de tekst van elk bericht dat binnenkomt, terwijl je in het berichtveld blijft. In een heel actief kanaal praat het vaak. NVDA+alt+a doet hetzelfde.
+- Melden wie er aan het typen is in het geopende gesprek (standaard aan), zoals in de oudere app.
 - Automatisch op updates controleren op GitHub (niet zichtbaar als de add-on uit de Add-on Store komt).
 - Ook pre-releases aanbieden (standaard uitgeschakeld; niet zichtbaar als de add-on uit de Add-on Store komt). Pre-releaseversies zijn testversies die vóór de officiële versie op GitHub worden gepubliceerd. Ze zijn minder getest en kunnen meer bugs bevatten dan stabiele versies.
 - Stabiele versie zoeken en Pre-release zoeken: twee knoppen die meteen op GitHub zoeken (niet zichtbaar als de add-on uit de Add-on Store komt).
@@ -74,6 +79,14 @@ GNU General Public License version 2. Auteur: Naxedim.
 ## Release-opmerkingen
 
 De nieuwste versie staat bovenaan.
+
+### 1.4.4
+
+#### Nieuw
+
+- Nieuwe app: NVDA kan nieuwe berichten van het geopende kanaal voorlezen zodra ze binnenkomen. Standaard uit; NVDA+alt+a zet het aan of uit.
+- Nieuwe app: NVDA+alt+i en NVDA+alt+o lezen de laatste berichten opnieuw voor zonder het berichtveld te verlaten.
+- Nieuwe app: NVDA zegt wie er aan het typen is, zoals in de oudere app; NVDA+alt+e zegt het op verzoek.
 
 ### 1.4.3
 

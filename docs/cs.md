@@ -22,6 +22,9 @@ Tyto klávesy fungují pouze v Discordu. Ty, které začínají NVDA+alt, lze zm
 - Applications nebo Shift+F10: nabídka prvku, na kterém jste; na slově s chybou nabídne opravy.
 - NVDA+alt+f: vypíše pravopisné chyby v poli zprávy.
 - NVDA+alt+p: v hlasovém kanálu oznámí ping; při dvojím stisku také průměr a ztrátu paketů (nová aplikace).
+- NVDA+alt+i: přečte poslední zprávu a pak předchozí; NVDA+alt+o se vrací směrem k poslední. Zůstanete tam, kde jste, i uprostřed věty (nová aplikace).
+- NVDA+alt+a: zapne nebo vypne automatické čtení nových zpráv (nová aplikace).
+- NVDA+alt+e: řekne, kdo píše (nová aplikace).
 - Ctrl+Shift+M a Ctrl+Shift+D: klávesy Discordu pro mikrofon a zvuk; NVDA řekne, co se změnilo.
 - Ctrl+6: otevře 6. server na klávesnicích, kde tato klávesa dává „-“ (francouzská AZERTY).
 - NVDA+alt+m: zpět na poslední položku nabídky (starší aplikace).
@@ -30,9 +33,11 @@ Tyto klávesy fungují pouze v Discordu. Ty, které začínají NVDA+alt, lze zm
 
 ## Nastavení
 
-V nastavení NVDA má kategorie Discord App Access tři volby a dvě tlačítka:
+V nastavení NVDA má kategorie Discord App Access pět voleb a dvě tlačítka:
 
 - Používat režim prohlížení v nové aplikaci Discord (ve výchozím stavu zapnuto). Když je vypnuto, doplněk nevytváří žádnou stránku: používáte vlastní přístup Discordu z klávesnice (Tab, šipky, F6) a všechny klávesy Discordu k němu dorazí, například Q, R nebo E na zprávě. NVDA+alt+n dělá totéž. Starší aplikace se nemění.
+- Automaticky číst nové zprávy otevřeného kanálu (ve výchozím stavu vypnuto): NVDA řekne autora a text každé příchozí zprávy, zatímco zůstáváte v poli zprávy. Ve velmi aktivním kanálu mluví často. NVDA+alt+a dělá totéž.
+- Oznamovat, kdo píše v otevřené konverzaci (ve výchozím stavu zapnuto), jako ve starší aplikaci.
 - Automaticky hledat aktualizace na GitHubu (nezobrazuje se, když doplněk pochází z Katalogu doplňků).
 - Nabízet také předběžné verze (ve výchozím stavu vypnuto; nezobrazuje se, když doplněk pochází z Katalogu doplňků). Předběžné verze jsou testovací verze zveřejněné na GitHubu před oficiální verzí. Jsou méně otestované a mohou mít více chyb než stabilní verze.
 - Vyhledat stabilní verzi a Vyhledat předběžnou verzi: dvě tlačítka, která hned prohledají GitHub (nezobrazují se, když doplněk pochází z Katalogu doplňků).
@@ -74,6 +79,14 @@ GNU General Public License version 2. Autor: Naxedim.
 ## Poznámky k verzím
 
 Nejnovější verze je uvedena jako první.
+
+### 1.4.4
+
+#### Novinky
+
+- Nová aplikace: NVDA může číst nové zprávy otevřeného kanálu, jakmile přijdou. Ve výchozím stavu vypnuto; NVDA+alt+a to zapne nebo vypne.
+- Nová aplikace: NVDA+alt+i a NVDA+alt+o znovu přečtou poslední zprávy bez opuštění pole zprávy.
+- Nová aplikace: NVDA řekne, kdo píše, jako ve starší aplikaci; NVDA+alt+e to řekne na vyžádání.
 
 ### 1.4.3
 

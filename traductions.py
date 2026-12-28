@@ -71,6 +71,18 @@ PHRASES = [
 	"Discord App Access {version} is already installed, restart NVDA to use it",
 	"Discord App Access is updated by the Add-on Store",
 	"This command is for the new Discord app",
+	"New messages: {count}",
+	"No messages here",
+	"No older message loaded",
+	"Nobody is typing",
+	"Discord: turn the automatic reading of new messages on or off",
+	"New messages are read automatically",
+	"New messages are not read automatically",
+	"Discord: read the last message, then the previous ones, without moving",
+	"Discord: read the next message, up to the last one, without moving",
+	"Discord: report who is typing",
+	"Read &new messages of the open channel automatically",
+	"Report who is &typing in the open conversation",
 ]
 
 # Dans l'ordre de PHRASES.
@@ -132,6 +144,18 @@ TRADUCTIONS = {
 		"Discord App Access {version} est déjà installée, relance NVDA pour l'utiliser",
 		"Discord App Access est mis à jour par l'Add-on Store",
 		"Cette commande est pour la nouvelle application Discord",
+		"Nouveaux messages : {count}",
+		"Pas de messages ici",
+		"Pas de message plus ancien chargé",
+		"Personne n'écrit",
+		"Discord : activer ou désactiver la lecture automatique des nouveaux messages",
+		"Les nouveaux messages sont lus automatiquement",
+		"Les nouveaux messages ne sont pas lus automatiquement",
+		"Discord : lire le dernier message, puis les précédents, sans bouger",
+		"Discord : lire le message suivant, jusqu'au dernier, sans bouger",
+		"Discord : dire qui est en train d'écrire",
+		"Lire automatiquement les nouveaux &messages du salon ouvert",
+		"&Dire qui est en train d'écrire dans la conversation ouverte",
 	],
 	"de": [
 		"Menü, Pfeiltaste erneut drücken",
@@ -190,6 +214,18 @@ TRADUCTIONS = {
 		"Discord App Access {version} ist bereits installiert, NVDA neu starten, um es zu verwenden",
 		"Discord App Access wird über den Add-on-Store aktualisiert",
 		"Dieser Befehl ist für die neue Discord-App",
+		"Neue Nachrichten: {count}",
+		"Hier gibt es keine Nachrichten",
+		"Keine ältere Nachricht geladen",
+		"Niemand schreibt gerade",
+		"Discord: automatisches Vorlesen neuer Nachrichten ein- oder ausschalten",
+		"Neue Nachrichten werden automatisch vorgelesen",
+		"Neue Nachrichten werden nicht automatisch vorgelesen",
+		"Discord: letzte Nachricht vorlesen, dann die vorherigen, ohne die Position zu ändern",
+		"Discord: nächste Nachricht vorlesen, bis zur letzten, ohne die Position zu ändern",
+		"Discord: ansagen, wer gerade schreibt",
+		"Neue Nachrichten des geöffneten Kanals &automatisch vorlesen",
+		"Ansagen, wer in der geöffneten Unterhaltung &tippt",
 	],
 	"es": [
 		"Menú, pulsa la flecha otra vez",
@@ -248,6 +284,18 @@ TRADUCTIONS = {
 		"Discord App Access {version} ya está instalado, reinicia NVDA para usarlo",
 		"Discord App Access se actualiza desde la Tienda de complementos",
 		"Esta orden es para la nueva aplicación de Discord",
+		"Mensajes nuevos: {count}",
+		"No hay mensajes aquí",
+		"No hay ningún mensaje anterior cargado",
+		"Nadie está escribiendo",
+		"Discord: activar o desactivar la lectura automática de los mensajes nuevos",
+		"Los mensajes nuevos se leen automáticamente",
+		"Los mensajes nuevos no se leen automáticamente",
+		"Discord: leer el último mensaje y luego los anteriores, sin moverse",
+		"Discord: leer el mensaje siguiente, hasta el último, sin moverse",
+		"Discord: decir quién está escribiendo",
+		"&Leer automáticamente los mensajes nuevos del canal abierto",
+		"&Decir quién está escribiendo en la conversación abierta",
 	],
 	"pt_BR": [
 		"Menu, pressione a seta novamente",
@@ -306,6 +354,18 @@ TRADUCTIONS = {
 		"Discord App Access {version} já está instalado, reinicie o NVDA para usá-lo",
 		"Discord App Access é atualizado pela Add-on Store",
 		"Este comando é para o novo aplicativo do Discord",
+		"Mensagens novas: {count}",
+		"Não há mensagens aqui",
+		"Nenhuma mensagem mais antiga carregada",
+		"Ninguém está digitando",
+		"Discord: ativar ou desativar a leitura automática das mensagens novas",
+		"As mensagens novas são lidas automaticamente",
+		"As mensagens novas não são lidas automaticamente",
+		"Discord: ler a última mensagem e depois as anteriores, sem sair do lugar",
+		"Discord: ler a mensagem seguinte, até a última, sem sair do lugar",
+		"Discord: dizer quem está digitando",
+		"Ler automaticamente as &mensagens novas do canal aberto",
+		"&Dizer quem está digitando na conversa aberta",
 	],
 	"it": [
 		"Menu, premi di nuovo la freccia",
@@ -364,6 +424,18 @@ TRADUCTIONS = {
 		"Discord App Access {version} è già installato, riavvia NVDA per usarlo",
 		"Discord App Access viene aggiornato dall'Add-on Store",
 		"Questo comando è per la nuova app di Discord",
+		"Nuovi messaggi: {count}",
+		"Nessun messaggio qui",
+		"Nessun messaggio precedente caricato",
+		"Nessuno sta scrivendo",
+		"Discord: attiva o disattiva la lettura automatica dei nuovi messaggi",
+		"I nuovi messaggi vengono letti automaticamente",
+		"I nuovi messaggi non vengono letti automaticamente",
+		"Discord: leggi l'ultimo messaggio, poi i precedenti, senza spostarti",
+		"Discord: leggi il messaggio successivo, fino all'ultimo, senza spostarti",
+		"Discord: annuncia chi sta scrivendo",
+		"&Leggi automaticamente i nuovi messaggi del canale aperto",
+		"Annuncia chi sta sc&rivendo nella conversazione aperta",
 	],
 	"nl": [
 		"Menu, druk opnieuw op de pijl",
@@ -422,6 +494,18 @@ TRADUCTIONS = {
 		"Discord App Access {version} is al geïnstalleerd, start NVDA opnieuw om het te gebruiken",
 		"Discord App Access wordt bijgewerkt door de Add-on Store",
 		"Deze opdracht is voor de nieuwe Discord-app",
+		"Nieuwe berichten: {count}",
+		"Geen berichten hier",
+		"Geen ouder bericht geladen",
+		"Niemand is aan het typen",
+		"Discord: automatisch voorlezen van nieuwe berichten in- of uitschakelen",
+		"Nieuwe berichten worden automatisch voorgelezen",
+		"Nieuwe berichten worden niet automatisch voorgelezen",
+		"Discord: het laatste bericht voorlezen, daarna de vorige, zonder te verplaatsen",
+		"Discord: het volgende bericht voorlezen, tot het laatste, zonder te verplaatsen",
+		"Discord: melden wie er aan het typen is",
+		"&Nieuwe berichten van het geopende kanaal automatisch voorlezen",
+		"&Melden wie er aan het typen is in het geopende gesprek",
 	],
 	"pl": [
 		"Menu, naciśnij strzałkę ponownie",
@@ -480,6 +564,18 @@ TRADUCTIONS = {
 		"Discord App Access {version} jest już zainstalowany, uruchom NVDA ponownie, aby go używać",
 		"Discord App Access jest aktualizowany przez Add-on Store",
 		"To polecenie jest dla nowej aplikacji Discord",
+		"Nowe wiadomości: {count}",
+		"Brak wiadomości w tym miejscu",
+		"Nie wczytano starszej wiadomości",
+		"Nikt nie pisze",
+		"Discord: włącz lub wyłącz automatyczne czytanie nowych wiadomości",
+		"Nowe wiadomości są czytane automatycznie",
+		"Nowe wiadomości nie są czytane automatycznie",
+		"Discord: przeczytaj ostatnią wiadomość, potem poprzednie, bez zmiany miejsca",
+		"Discord: przeczytaj następną wiadomość, aż do ostatniej, bez zmiany miejsca",
+		"Discord: powiedz, kto pisze",
+		"&Czytaj automatycznie nowe wiadomości z otwartego kanału",
+		"&Mów, kto pisze w otwartej rozmowie",
 	],
 	"ru": [
 		"Меню, нажмите стрелку ещё раз",
@@ -538,6 +634,18 @@ TRADUCTIONS = {
 		"Discord App Access {version} уже установлен, перезапустите NVDA, чтобы его использовать",
 		"Discord App Access обновляется через Магазин дополнений",
 		"Эта команда предназначена для нового приложения Discord",
+		"Новых сообщений: {count}",
+		"Здесь нет сообщений",
+		"Более старые сообщения не загружены",
+		"Никто не печатает",
+		"Discord: включить или выключить автоматическое чтение новых сообщений",
+		"Новые сообщения читаются автоматически",
+		"Новые сообщения не читаются автоматически",
+		"Discord: прочитать последнее сообщение, затем предыдущие, не перемещаясь",
+		"Discord: прочитать следующее сообщение, вплоть до последнего, не перемещаясь",
+		"Discord: сообщить, кто печатает",
+		"&Автоматически читать новые сообщения открытого канала",
+		"Сообщать, &кто печатает в открытой беседе",
 	],
 	"uk": [
 		"Меню, натисніть стрілку ще раз",
@@ -596,6 +704,18 @@ TRADUCTIONS = {
 		"Discord App Access {version} уже встановлено, перезапустіть NVDA, щоб його використовувати",
 		"Discord App Access оновлюється через Add-on Store",
 		"Ця команда призначена для нової програми Discord",
+		"Нових повідомлень: {count}",
+		"Тут немає повідомлень",
+		"Старіших повідомлень не завантажено",
+		"Ніхто не пише",
+		"Discord: увімкнути або вимкнути автоматичне читання нових повідомлень",
+		"Нові повідомлення читаються автоматично",
+		"Нові повідомлення не читаються автоматично",
+		"Discord: прочитати останнє повідомлення, потім попередні, не переміщуючись",
+		"Discord: прочитати наступне повідомлення, аж до останнього, не переміщуючись",
+		"Discord: повідомити, хто пише",
+		"&Автоматично читати нові повідомлення відкритого каналу",
+		"Повідомляти, &хто пише у відкритій розмові",
 	],
 	"tr": [
 		"Menü, ok tuşuna yeniden basın",
@@ -654,6 +774,18 @@ TRADUCTIONS = {
 		"Discord App Access {version} zaten yüklü, kullanmak için NVDA'yı yeniden başlatın",
 		"Discord App Access, Add-on Store tarafından güncellenir",
 		"Bu komut yeni Discord uygulaması içindir",
+		"Yeni mesajlar: {count}",
+		"Burada mesaj yok",
+		"Daha eski mesaj yüklenmedi",
+		"Kimse yazmıyor",
+		"Discord: yeni mesajların otomatik okunmasını aç veya kapat",
+		"Yeni mesajlar otomatik okunuyor",
+		"Yeni mesajlar otomatik okunmuyor",
+		"Discord: yerinden ayrılmadan son mesajı, sonra öncekileri oku",
+		"Discord: yerinden ayrılmadan sonraki mesajı, sonuncuya kadar oku",
+		"Discord: kimin yazdığını bildir",
+		"&Açık kanaldaki yeni mesajları otomatik oku",
+		"Açık konuşmada kimin &yazdığını bildir",
 	],
 	"cs": [
 		"Nabídka, stiskněte šipku znovu",
@@ -712,6 +844,18 @@ TRADUCTIONS = {
 		"Discord App Access {version} je už nainstalován, pro použití restartujte NVDA",
 		"Discord App Access aktualizuje Katalog doplňků",
 		"Tento příkaz je pro novou aplikaci Discord",
+		"Nové zprávy: {count}",
+		"Nejsou tu žádné zprávy",
+		"Žádná starší zpráva není načtena",
+		"Nikdo nepíše",
+		"Discord: zapnout nebo vypnout automatické čtení nových zpráv",
+		"Nové zprávy se čtou automaticky",
+		"Nové zprávy se nečtou automaticky",
+		"Discord: přečíst poslední zprávu a pak předchozí, bez přesunu",
+		"Discord: přečíst další zprávu, až po poslední, bez přesunu",
+		"Discord: oznámit, kdo píše",
+		"Automaticky číst &nové zprávy otevřeného kanálu",
+		"&Oznamovat, kdo píše v otevřené konverzaci",
 	],
 	"hu": [
 		"Menü, nyomja meg újra a nyilat",
@@ -770,6 +914,18 @@ TRADUCTIONS = {
 		"A Discord App Access {version} már telepítve van, a használatához indítsa újra az NVDA-t",
 		"A Discord App Accesst az Add-on Store frissíti",
 		"Ez a parancs az új Discord alkalmazáshoz való",
+		"Új üzenetek: {count}",
+		"Itt nincsenek üzenetek",
+		"Nincs betöltve régebbi üzenet",
+		"Senki sem ír",
+		"Discord: az új üzenetek automatikus felolvasásának be- vagy kikapcsolása",
+		"Az új üzenetek felolvasása automatikus",
+		"Az új üzenetek felolvasása nem automatikus",
+		"Discord: az utolsó, majd a korábbi üzenetek felolvasása helyváltoztatás nélkül",
+		"Discord: a következő üzenet felolvasása az utolsóig, helyváltoztatás nélkül",
+		"Discord: annak bemondása, hogy ki ír",
+		"A megnyitott csatorna új ü&zeneteinek automatikus felolvasása",
+		"Annak &jelzése, hogy ki ír a megnyitott beszélgetésben",
 	],
 	"ro": [
 		"Meniu, apăsați din nou săgeata",
@@ -828,6 +984,18 @@ TRADUCTIONS = {
 		"Discord App Access {version} este deja instalat, repornește NVDA pentru a-l folosi",
 		"Discord App Access este actualizat de Add-on Store",
 		"Această comandă este pentru noua aplicație Discord",
+		"Mesaje noi: {count}",
+		"Nu sunt mesaje aici",
+		"Niciun mesaj mai vechi încărcat",
+		"Nimeni nu scrie",
+		"Discord: activează sau dezactivează citirea automată a mesajelor noi",
+		"Mesajele noi sunt citite automat",
+		"Mesajele noi nu sunt citite automat",
+		"Discord: citește ultimul mesaj, apoi pe cele anterioare, fără să te muți",
+		"Discord: citește mesajul următor, până la ultimul, fără să te muți",
+		"Discord: anunță cine scrie",
+		"Citește automat &mesajele noi din canalul deschis",
+		"Anunță cine sc&rie în conversația deschisă",
 	],
 	"fi": [
 		"Valikko, paina nuolta uudelleen",
@@ -886,6 +1054,18 @@ TRADUCTIONS = {
 		"Discord App Access {version} on jo asennettu, ota se käyttöön käynnistämällä NVDA uudelleen",
 		"Discord App Access päivitetään Lisäosakaupasta",
 		"Tämä komento on uutta Discord-sovellusta varten",
+		"Uusia viestejä: {count}",
+		"Täällä ei ole viestejä",
+		"Vanhempaa viestiä ei ole ladattu",
+		"Kukaan ei kirjoita",
+		"Discord: ota uusien viestien automaattinen lukeminen käyttöön tai poista se käytöstä",
+		"Uudet viestit luetaan automaattisesti",
+		"Uusia viestejä ei lueta automaattisesti",
+		"Discord: lue viimeinen viesti, sitten edelliset, siirtymättä",
+		"Discord: lue seuraava viesti viimeiseen asti, siirtymättä",
+		"Discord: ilmoita, kuka kirjoittaa",
+		"&Lue avoimen kanavan uudet viestit automaattisesti",
+		"&Ilmoita, kuka kirjoittaa avoimessa keskustelussa",
 	],
 	"sv": [
 		"Meny, tryck på pilen igen",
@@ -944,6 +1124,18 @@ TRADUCTIONS = {
 		"Discord App Access {version} är redan installerat, starta om NVDA för att använda det",
 		"Discord App Access uppdateras av tilläggsbutiken Add-on Store",
 		"Det här kommandot är för den nya Discord-appen",
+		"Nya meddelanden: {count}",
+		"Inga meddelanden här",
+		"Inget äldre meddelande inläst",
+		"Ingen skriver",
+		"Discord: slå på eller av automatisk uppläsning av nya meddelanden",
+		"Nya meddelanden läses upp automatiskt",
+		"Nya meddelanden läses inte upp automatiskt",
+		"Discord: läs upp det senaste meddelandet, sedan de tidigare, utan att flytta dig",
+		"Discord: läs upp nästa meddelande, fram till det senaste, utan att flytta dig",
+		"Discord: säg vem som skriver",
+		"Läs upp &nya meddelanden i den öppna kanalen automatiskt",
+		"Säg vem som s&kriver i den öppna konversationen",
 	],
 	"da": [
 		"Menu, tryk på pilen igen",
@@ -1002,6 +1194,18 @@ TRADUCTIONS = {
 		"Discord App Access {version} er allerede installeret, genstart NVDA for at bruge det",
 		"Discord App Access opdateres af Add-on Store",
 		"Denne kommando er til den nye Discord-app",
+		"Nye beskeder: {count}",
+		"Ingen beskeder her",
+		"Ingen ældre besked indlæst",
+		"Ingen skriver",
+		"Discord: slå automatisk oplæsning af nye beskeder til eller fra",
+		"Nye beskeder læses op automatisk",
+		"Nye beskeder læses ikke op automatisk",
+		"Discord: læs den seneste besked op, derefter de forrige, uden at flytte dig",
+		"Discord: læs den næste besked op, frem til den seneste, uden at flytte dig",
+		"Discord: sig, hvem der skriver",
+		"&Læs nye beskeder i den åbne kanal op automatisk",
+		"Sig, hvem der s&kriver i den åbne samtale",
 	],
 	"nb_NO": [
 		"Meny, trykk på pilen igjen",
@@ -1060,6 +1264,18 @@ TRADUCTIONS = {
 		"Discord App Access {version} er allerede installert, start NVDA på nytt for å bruke det",
 		"Discord App Access oppdateres av Add-on Store",
 		"Denne kommandoen er for den nye Discord-appen",
+		"Nye meldinger: {count}",
+		"Ingen meldinger her",
+		"Ingen eldre melding lastet inn",
+		"Ingen skriver",
+		"Discord: slå automatisk opplesing av nye meldinger på eller av",
+		"Nye meldinger leses opp automatisk",
+		"Nye meldinger leses ikke opp automatisk",
+		"Discord: les opp den siste meldingen, deretter de forrige, uten å flytte deg",
+		"Discord: les opp neste melding, frem til den siste, uten å flytte deg",
+		"Discord: si hvem som skriver",
+		"&Les opp nye meldinger i den åpne kanalen automatisk",
+		"Si hvem som s&kriver i den åpne samtalen",
 	],
 	"hr": [
 		"Izbornik, ponovno pritisnite strelicu",
@@ -1118,6 +1334,18 @@ TRADUCTIONS = {
 		"Discord App Access {version} već je instaliran, ponovno pokrenite NVDA za korištenje",
 		"Discord App Access ažurira trgovina Add-on Store",
 		"Ova je naredba za novu aplikaciju Discord",
+		"Nove poruke: {count}",
+		"Ovdje nema poruka",
+		"Nema učitane starije poruke",
+		"Nitko ne piše",
+		"Discord: uključi ili isključi automatsko čitanje novih poruka",
+		"Nove poruke čitaju se automatski",
+		"Nove poruke ne čitaju se automatski",
+		"Discord: pročitaj zadnju poruku, zatim prethodne, bez pomicanja",
+		"Discord: pročitaj sljedeću poruku, do zadnje, bez pomicanja",
+		"Discord: izgovori tko piše",
+		"Automatski čitaj &nove poruke otvorenog kanala",
+		"&Izgovori tko piše u otvorenom razgovoru",
 	],
 	"lt": [
 		"Meniu, dar kartą paspauskite rodyklę",
@@ -1176,6 +1404,18 @@ TRADUCTIONS = {
 		"Discord App Access {version} jau įdiegtas, kad juo naudotumėtės, paleiskite NVDA iš naujo",
 		"Discord App Access atnaujina priedų parduotuvė Add-on Store",
 		"Ši komanda skirta naujajai Discord programai",
+		"Naujų žinučių: {count}",
+		"Čia nėra žinučių",
+		"Senesnių žinučių neįkelta",
+		"Niekas nerašo",
+		"Discord: įjungti arba išjungti automatinį naujų žinučių skaitymą",
+		"Naujos žinutės skaitomos automatiškai",
+		"Naujos žinutės neskaitomos automatiškai",
+		"Discord: perskaityti paskutinę žinutę, paskui ankstesnes, nepajudant iš vietos",
+		"Discord: perskaityti kitą žinutę, iki paskutinės, nepajudant iš vietos",
+		"Discord: pranešti, kas rašo",
+		"&Automatiškai skaityti naujas atidaryto kanalo žinutes",
+		"&Pranešti, kas rašo atidarytame pokalbyje",
 	],
 	"el": [
 		"Μενού, πατήστε ξανά το βέλος",
@@ -1234,6 +1474,18 @@ TRADUCTIONS = {
 		"Το Discord App Access {version} είναι ήδη εγκατεστημένο, επανεκκινήστε το NVDA για να το χρησιμοποιήσετε",
 		"Το Discord App Access ενημερώνεται από το Add-on Store",
 		"Αυτή η εντολή είναι για τη νέα εφαρμογή Discord",
+		"Νέα μηνύματα: {count}",
+		"Δεν υπάρχουν μηνύματα εδώ",
+		"Δεν έχει φορτωθεί παλαιότερο μήνυμα",
+		"Δεν γράφει κανείς",
+		"Discord: ενεργοποίηση ή απενεργοποίηση της αυτόματης ανάγνωσης νέων μηνυμάτων",
+		"Τα νέα μηνύματα διαβάζονται αυτόματα",
+		"Τα νέα μηνύματα δεν διαβάζονται αυτόματα",
+		"Discord: ανάγνωση του τελευταίου μηνύματος και μετά των προηγούμενων, χωρίς μετακίνηση",
+		"Discord: ανάγνωση του επόμενου μηνύματος, μέχρι το τελευταίο, χωρίς μετακίνηση",
+		"Discord: ανακοίνωση του ποιος γράφει",
+		"Αυτόματη ανάγνωση των &νέων μηνυμάτων του ανοιχτού καναλιού",
+		"Ανακοίνωση του ποιος &γράφει στην ανοιχτή συνομιλία",
 	],
 	"bg": [
 		"Меню, натиснете стрелката отново",
@@ -1292,6 +1544,18 @@ TRADUCTIONS = {
 		"Discord App Access {version} вече е инсталиран, рестартирайте NVDA, за да го използвате",
 		"Discord App Access се актуализира от Магазина за добавки",
 		"Тази команда е за новото приложение Discord",
+		"Нови съобщения: {count}",
+		"Тук няма съобщения",
+		"Няма заредено по-старо съобщение",
+		"Никой не пише",
+		"Discord: включва или изключва автоматичното четене на новите съобщения",
+		"Новите съобщения се четат автоматично",
+		"Новите съобщения не се четат автоматично",
+		"Discord: прочита последното съобщение, после предишните, без преместване",
+		"Discord: прочита следващото съобщение, до последното, без преместване",
+		"Discord: съобщава кой пише",
+		"Автоматично &четене на новите съобщения в отворения канал",
+		"Съобщаване &кой пише в отворения разговор",
 	],
 	"ja": [
 		"メニュー、矢印キーをもう一度押してください",
@@ -1350,6 +1614,18 @@ TRADUCTIONS = {
 		"Discord App Access {version} はすでにインストールされています。使うには NVDA を再起動してください",
 		"Discord App Access はアドオンストアで更新されます",
 		"このコマンドは Discord の新しいアプリ用です",
+		"新しいメッセージ: {count}",
+		"ここにはメッセージがありません",
+		"これより古いメッセージは読み込まれていません",
+		"入力中の人はいません",
+		"Discord: 新しいメッセージの自動読み上げのオン/オフを切り替える",
+		"新しいメッセージを自動的に読み上げます",
+		"新しいメッセージを自動的に読み上げません",
+		"Discord: 位置を変えずに、最後のメッセージ、続いてその前のメッセージを読み上げる",
+		"Discord: 位置を変えずに、最後のメッセージまで次のメッセージを読み上げる",
+		"Discord: 入力中の人を知らせる",
+		"開いているチャンネルの新しいメッセージを自動的に読み上げる(&N)",
+		"開いている会話で入力中の人を知らせる(&T)",
 	],
 	"ko": [
 		"메뉴, 화살표를 다시 누르세요",
@@ -1408,6 +1684,18 @@ TRADUCTIONS = {
 		"Discord App Access {version}이(가) 이미 설치되어 있습니다. 사용하려면 NVDA를 다시 시작하세요",
 		"Discord App Access는 추가기능 스토어에서 업데이트됩니다",
 		"이 명령은 새 Discord 앱용입니다",
+		"새 메시지: {count}",
+		"여기에는 메시지가 없음",
+		"더 오래된 메시지가 로드되지 않음",
+		"입력 중인 사람 없음",
+		"Discord: 새 메시지 자동 읽기 켜기 또는 끄기",
+		"새 메시지를 자동으로 읽음",
+		"새 메시지를 자동으로 읽지 않음",
+		"Discord: 위치를 옮기지 않고 마지막 메시지, 그다음 이전 메시지 읽기",
+		"Discord: 위치를 옮기지 않고 마지막 메시지까지 다음 메시지 읽기",
+		"Discord: 입력 중인 사람 알리기",
+		"열린 채널의 새 메시지 자동으로 읽기(&N)",
+		"열린 대화에서 입력 중인 사람 알리기(&T)",
 	],
 	"zh_CN": [
 		"菜单，请再按一次方向键",
@@ -1466,6 +1754,18 @@ TRADUCTIONS = {
 		"Discord App Access {version} 已安装，重新启动 NVDA 即可使用",
 		"Discord App Access 由 Add-on Store 更新",
 		"此命令用于 Discord 新应用",
+		"新消息：{count}",
+		"这里没有消息",
+		"没有加载更早的消息",
+		"没有人正在输入",
+		"Discord：打开或关闭新消息的自动朗读",
+		"自动朗读新消息",
+		"不自动朗读新消息",
+		"Discord：不移动位置，朗读最后一条消息，然后朗读之前的消息",
+		"Discord：不移动位置，朗读下一条消息，直到最后一条",
+		"Discord：报告谁正在输入",
+		"自动朗读已打开频道的新消息(&N)",
+		"报告已打开对话中谁正在输入(&T)",
 	],
 	"zh_TW": [
 		"選單，請再按一次方向鍵",
@@ -1524,6 +1824,18 @@ TRADUCTIONS = {
 		"Discord App Access {version} 已安裝，重新啟動 NVDA 即可使用",
 		"Discord App Access 由 Add-on Store 更新",
 		"此指令用於 Discord 新應用程式",
+		"新訊息：{count}",
+		"這裡沒有訊息",
+		"沒有載入更早的訊息",
+		"沒有人正在輸入",
+		"Discord：開啟或關閉新訊息的自動朗讀",
+		"自動朗讀新訊息",
+		"不自動朗讀新訊息",
+		"Discord：不移動位置，朗讀最後一則訊息，然後朗讀之前的訊息",
+		"Discord：不移動位置，朗讀下一則訊息，直到最後一則",
+		"Discord：報告誰正在輸入",
+		"自動朗讀已開啟頻道的新訊息(&N)",
+		"報告已開啟對話中誰正在輸入(&T)",
 	],
 	"vi": [
 		"Menu, hãy nhấn lại phím mũi tên",
@@ -1582,6 +1894,18 @@ TRADUCTIONS = {
 		"Discord App Access {version} đã được cài đặt, hãy khởi động lại NVDA để dùng",
 		"Discord App Access được Add-on Store cập nhật",
 		"Lệnh này dành cho ứng dụng Discord mới",
+		"Tin nhắn mới: {count}",
+		"Không có tin nhắn ở đây",
+		"Chưa tải tin nhắn cũ hơn",
+		"Không có ai đang gõ",
+		"Discord: bật hoặc tắt tự động đọc tin nhắn mới",
+		"Tin nhắn mới được đọc tự động",
+		"Tin nhắn mới không được đọc tự động",
+		"Discord: đọc tin nhắn cuối cùng, rồi các tin nhắn trước đó, không di chuyển",
+		"Discord: đọc tin nhắn tiếp theo, cho đến tin cuối cùng, không di chuyển",
+		"Discord: thông báo ai đang gõ",
+		"Tự động đọc tin &nhắn mới của kênh đang mở",
+		"Thông báo ai đang &gõ trong cuộc trò chuyện đang mở",
 	],
 	"th": [
 		"เมนู กดลูกศรอีกครั้ง",
@@ -1640,6 +1964,18 @@ TRADUCTIONS = {
 		"ติดตั้ง Discord App Access {version} แล้ว เริ่ม NVDA ใหม่เพื่อใช้งาน",
 		"Discord App Access อัปเดตผ่าน Add-on Store",
 		"คำสั่งนี้ใช้กับแอป Discord ใหม่",
+		"ข้อความใหม่: {count}",
+		"ไม่มีข้อความที่นี่",
+		"ไม่มีข้อความเก่ากว่านี้ที่โหลดไว้",
+		"ไม่มีใครกำลังพิมพ์",
+		"Discord: เปิดหรือปิดการอ่านข้อความใหม่อัตโนมัติ",
+		"อ่านข้อความใหม่โดยอัตโนมัติ",
+		"ไม่อ่านข้อความใหม่โดยอัตโนมัติ",
+		"Discord: อ่านข้อความล่าสุด แล้วอ่านข้อความก่อนหน้า โดยไม่ย้ายตำแหน่ง",
+		"Discord: อ่านข้อความถัดไปจนถึงข้อความล่าสุด โดยไม่ย้ายตำแหน่ง",
+		"Discord: แจ้งว่าใครกำลังพิมพ์",
+		"อ่านข้อความใหม่ของช่องที่เปิดอยู่โดยอัตโนมัติ(&N)",
+		"แจ้งว่าใครกำลังพิมพ์ในการสนทนาที่เปิดอยู่(&T)",
 	],
 	"hi": [
 		"मेनू, तीर कुंजी फिर से दबाएँ",
@@ -1698,6 +2034,18 @@ TRADUCTIONS = {
 		"Discord App Access {version} पहले से इंस्टॉल है, इसका उपयोग करने के लिए NVDA को पुनः आरंभ करें",
 		"Discord App Access को Add-on Store अपडेट करता है",
 		"यह आदेश Discord के नए ऐप के लिए है",
+		"नए संदेश: {count}",
+		"यहाँ कोई संदेश नहीं है",
+		"इससे पुराना कोई संदेश लोड नहीं है",
+		"कोई टाइप नहीं कर रहा है",
+		"Discord: नए संदेशों को अपने आप पढ़ना चालू या बंद करें",
+		"नए संदेश अपने आप पढ़े जाते हैं",
+		"नए संदेश अपने आप नहीं पढ़े जाते",
+		"Discord: अपनी जगह से हटे बिना आखिरी संदेश, फिर उससे पहले के संदेश पढ़ें",
+		"Discord: अपनी जगह से हटे बिना अगला संदेश, आखिरी संदेश तक पढ़ें",
+		"Discord: बताएँ कि कौन टाइप कर रहा है",
+		"खुले चैनल के नए संदेश अपने आप पढ़ें(&N)",
+		"खुली बातचीत में कौन टाइप कर रहा है, यह बताएँ(&T)",
 	],
 	"id": [
 		"Menu, tekan panah lagi",
@@ -1756,6 +2104,18 @@ TRADUCTIONS = {
 		"Discord App Access {version} sudah terpasang, mulai ulang NVDA untuk menggunakannya",
 		"Discord App Access diperbarui oleh Add-on Store",
 		"Perintah ini untuk aplikasi Discord baru",
+		"Pesan baru: {count}",
+		"Tidak ada pesan di sini",
+		"Tidak ada pesan lebih lama yang dimuat",
+		"Tidak ada yang sedang mengetik",
+		"Discord: aktifkan atau nonaktifkan pembacaan otomatis pesan baru",
+		"Pesan baru dibacakan secara otomatis",
+		"Pesan baru tidak dibacakan secara otomatis",
+		"Discord: bacakan pesan terakhir, lalu pesan sebelumnya, tanpa berpindah",
+		"Discord: bacakan pesan berikutnya, sampai yang terakhir, tanpa berpindah",
+		"Discord: umumkan siapa yang sedang mengetik",
+		"&Bacakan otomatis pesan baru di kanal yang terbuka",
+		"&Umumkan siapa yang sedang mengetik di percakapan yang terbuka",
 	],
 }
 
@@ -1764,7 +2124,7 @@ TRADUCTIONS = {
 DESCRIPTIONS = {
 	"en": """Makes both Discord desktop apps easier to use with NVDA, in every Discord language: the new app written in Rust (Phoenix) and the older app.
 - New app (Phoenix): browse mode, as on a web page and in the older app: the arrows read the window, quick navigation keys work (H for each message, D for regions, B, K, E, F...), NVDA+F7 lists the elements, Enter activates, Shift with the arrows selects text.
-- New app: the page follows Discord without delay, when you switch channels and when new messages arrive.
+- New app: the page follows Discord without delay, when you switch channels and when new messages arrive. NVDA says who is typing and, if you wish, reads new messages as they arrive (NVDA+alt+a); NVDA+alt+i reads the last messages again without moving.
 - New app: the inbox, settings, Soundboard and screen share are dialogs with the same headings and regions as Discord in a web browser.
 - New app: microphone and sound are switches (X key), as in the older app; Ctrl+Shift+M and Ctrl+Shift+D say what changed. Applications key: the menu of the element you are on; the arrows no longer get stuck on menu checkboxes.
 - New app: spelling with the Windows spell checker, in your language (this app does not report errors to NVDA): a sound when you type a misspelled word, NVDA+alt+f lists the errors of the field, and the Applications key on a misspelled word offers corrections. In a voice channel, NVDA+alt+p says the ping of the connection.
@@ -1779,7 +2139,7 @@ DESCRIPTIONS = {
 - Works alongside the Discord Message Hotkeys add-on.""",
 	"fr": """Rend les deux applications Discord pour ordinateur plus faciles à utiliser avec NVDA, dans toutes les langues de Discord : la nouvelle, écrite en Rust (Phoenix), et l'ancienne.
 - Nouvelle application (Phoenix) : mode navigation, comme sur une page web et dans l'ancienne application : les flèches lisent la fenêtre, les touches de navigation rapide marchent (H pour chaque message, D pour les régions, B, K, E, F...), NVDA+F7 liste les éléments, Entrée active, Maj avec les flèches sélectionne du texte.
-- Nouvelle application : la page suit Discord sans attendre, au changement de salon et à l'arrivée de nouveaux messages.
+- Nouvelle application : la page suit Discord sans attendre, au changement de salon et à l'arrivée de nouveaux messages. NVDA dit qui est en train d'écrire et, si vous le voulez, lit les nouveaux messages dès qu'ils arrivent (NVDA+alt+a) ; NVDA+alt+i relit les derniers messages sans bouger.
 - Nouvelle application : la boîte de réception, les paramètres, la Soundboard et le partage d'écran sont des boîtes de dialogue avec les mêmes titres et régions que Discord dans un navigateur web.
 - Nouvelle application : micro et son sont des interrupteurs (touche X), comme dans l'ancienne ; Ctrl+Maj+M et Ctrl+Maj+D disent ce qui a changé. Touche Applications : le menu de l'élément où l'on se trouve ; les flèches ne restent plus bloquées sur les cases des menus.
 - Nouvelle application : orthographe avec le correcteur de Windows, dans votre langue (cette application ne signale pas les fautes à NVDA) : un son quand vous tapez un mot faux, NVDA+alt+f énumère les fautes de la zone, et la touche Applications sur un mot faux propose les corrections. En vocal, NVDA+alt+p dit le ping de la connexion.
@@ -1794,7 +2154,7 @@ DESCRIPTIONS = {
 - Fonctionne avec l'extension Discord Message Hotkeys.""",
 	"de": """Macht beide Discord-Desktop-Apps mit NVDA leichter bedienbar, in jeder Sprache von Discord: die neue, in Rust geschriebene App (Phoenix) und die ältere App.
 - Neue App (Phoenix): Lesemodus, wie auf einer Webseite und in der älteren App: die Pfeiltasten lesen das Fenster, die Schnellnavigationstasten funktionieren (H für jede Nachricht, D für Bereiche, B, K, E, F ...), NVDA+F7 listet die Elemente auf, Eingabe aktiviert, Umschalt mit den Pfeiltasten markiert Text.
-- Neue App: Die Seite folgt Discord ohne Verzögerung, beim Wechsel des Kanals und wenn neue Nachrichten eintreffen.
+- Neue App: Die Seite folgt Discord ohne Verzögerung, beim Wechsel des Kanals und wenn neue Nachrichten eintreffen. NVDA sagt, wer gerade schreibt, und liest auf Wunsch neue Nachrichten beim Eintreffen vor (NVDA+alt+a); NVDA+alt+i liest die letzten Nachrichten noch einmal vor, ohne die Position zu ändern.
 - Neue App: Posteingang, Einstellungen, Soundboard und Bildschirmübertragung sind Dialoge mit denselben Überschriften und Bereichen wie Discord in einem Webbrowser.
 - Neue App: Mikrofon und Ton sind Schalter (Taste X), wie in der älteren App; Strg+Umschalt+M und Strg+Umschalt+D sagen, was sich geändert hat. Kontextmenütaste: das Menü des Elements, auf dem man steht; die Pfeiltasten bleiben nicht mehr an Menü-Kontrollkästchen hängen.
 - Neue App: Rechtschreibprüfung mit der Windows-Rechtschreibprüfung, in Ihrer Sprache (diese App meldet Fehler nicht an NVDA): ein Ton, wenn Sie ein falsch geschriebenes Wort tippen, NVDA+alt+f listet die Fehler des Feldes auf, und die Kontextmenütaste auf einem falsch geschriebenen Wort bietet Korrekturen an. In einem Sprachkanal sagt NVDA+alt+p den Ping der Verbindung an.
@@ -1809,7 +2169,7 @@ DESCRIPTIONS = {
 - Funktioniert zusammen mit der Erweiterung Discord Message Hotkeys.""",
 	"es": """Hace que las dos aplicaciones de escritorio de Discord sean más fáciles de usar con NVDA, en todos los idiomas de Discord: la nueva, escrita en Rust (Phoenix), y la antigua.
 - Aplicación nueva (Phoenix): modo exploración, como en una página web y en la aplicación antigua: las flechas leen la ventana, funcionan las teclas de navegación rápida (H para cada mensaje, D para las regiones, B, K, E, F...), NVDA+F7 enumera los elementos, Intro activa, Mayús con las flechas selecciona texto.
-- Aplicación nueva: la página sigue a Discord sin esperar, al cambiar de canal y cuando llegan mensajes nuevos.
+- Aplicación nueva: la página sigue a Discord sin esperar, al cambiar de canal y cuando llegan mensajes nuevos. NVDA dice quién está escribiendo y, si se desea, lee los mensajes nuevos en cuanto llegan (NVDA+alt+a); NVDA+alt+i vuelve a leer los últimos mensajes sin moverse.
 - Aplicación nueva: la bandeja de entrada, los ajustes, la Soundboard y compartir pantalla son cuadros de diálogo con los mismos títulos y regiones que Discord en un navegador web.
 - Aplicación nueva: el micrófono y el sonido son interruptores (tecla X), como en la antigua; Ctrl+Mayús+M y Ctrl+Mayús+D dicen lo que ha cambiado. Tecla Aplicaciones: el menú del elemento en el que estás; las flechas ya no se quedan atascadas en las casillas de los menús.
 - Aplicación nueva: ortografía con el corrector de Windows, en tu idioma (esta aplicación no comunica los errores a NVDA): un sonido cuando escribes una palabra mal escrita, NVDA+alt+f enumera los errores del campo, y la tecla Aplicaciones sobre una palabra mal escrita ofrece correcciones. En un canal de voz, NVDA+alt+p anuncia el ping de la conexión.
@@ -1824,7 +2184,7 @@ DESCRIPTIONS = {
 - Funciona junto con el complemento Discord Message Hotkeys.""",
 	"pt_BR": """Torna os dois aplicativos de desktop do Discord mais fáceis de usar com o NVDA, em todos os idiomas do Discord: o novo, escrito em Rust (Phoenix), e o antigo.
 - Aplicativo novo (Phoenix): modo de navegação, como em uma página da web e no aplicativo antigo: as setas leem a janela, as teclas de navegação rápida funcionam (H para cada mensagem, D para as regiões, B, K, E, F...), NVDA+F7 lista os elementos, Enter ativa, Shift com as setas seleciona texto.
-- Aplicativo novo: a página acompanha o Discord sem demora, ao trocar de canal e quando chegam novas mensagens.
+- Aplicativo novo: a página acompanha o Discord sem demora, ao trocar de canal e quando chegam novas mensagens. O NVDA diz quem está digitando e, se você quiser, lê as mensagens novas assim que chegam (NVDA+alt+a); NVDA+alt+i relê as últimas mensagens sem sair do lugar.
 - Aplicativo novo: a caixa de entrada, as configurações, o Soundboard e o compartilhamento de tela são caixas de diálogo com os mesmos títulos e regiões que o Discord em um navegador da web.
 - Aplicativo novo: o microfone e o som são interruptores (tecla X), como no antigo; Ctrl+Shift+M e Ctrl+Shift+D dizem o que mudou. Tecla Aplicações: o menu do elemento em que você está; as setas não ficam mais presas nas caixas de seleção dos menus.
 - Aplicativo novo: ortografia com o corretor ortográfico do Windows, no seu idioma (este aplicativo não informa os erros ao NVDA): um som quando você digita uma palavra errada, NVDA+alt+f lista os erros do campo, e a tecla Aplicações sobre uma palavra errada oferece correções. Em um canal de voz, NVDA+alt+p informa o ping da conexão.
@@ -1839,7 +2199,7 @@ DESCRIPTIONS = {
 - Funciona junto com o complemento Discord Message Hotkeys.""",
 	"it": """Rende entrambe le app desktop di Discord più facili da usare con NVDA, in tutte le lingue di Discord: la nuova, scritta in Rust (Phoenix), e quella vecchia.
 - App nuova (Phoenix): modalità navigazione, come in una pagina web e nell'app vecchia: le frecce leggono la finestra, i tasti di navigazione rapida funzionano (H per ogni messaggio, D per le regioni, B, K, E, F...), NVDA+F7 elenca gli elementi, Invio attiva, Maiusc con le frecce seleziona il testo.
-- App nuova: la pagina segue Discord senza attese, quando si cambia canale e quando arrivano nuovi messaggi.
+- App nuova: la pagina segue Discord senza attese, quando si cambia canale e quando arrivano nuovi messaggi. NVDA dice chi sta scrivendo e, se vuoi, legge i nuovi messaggi appena arrivano (NVDA+alt+a); NVDA+alt+i rilegge gli ultimi messaggi senza spostarsi.
 - App nuova: la posta in arrivo, le impostazioni, la Soundboard e la condivisione dello schermo sono finestre di dialogo con gli stessi titoli e le stesse regioni di Discord in un browser web.
 - App nuova: microfono e audio sono interruttori (tasto X), come nell'app vecchia; Ctrl+Maiusc+M e Ctrl+Maiusc+D dicono cosa è cambiato. Tasto Applicazioni: il menu dell'elemento su cui ci si trova; le frecce non restano più bloccate sulle caselle dei menu.
 - App nuova: ortografia con il controllo ortografico di Windows, nella tua lingua (questa app non segnala gli errori a NVDA): un suono quando scrivi una parola sbagliata, NVDA+alt+f elenca gli errori del campo, e il tasto Applicazioni su una parola sbagliata propone le correzioni. In un canale vocale, NVDA+alt+p annuncia il ping della connessione.
@@ -1854,7 +2214,7 @@ DESCRIPTIONS = {
 - Funziona insieme al componente aggiuntivo Discord Message Hotkeys.""",
 	"nl": """Maakt beide Discord-desktopapps gemakkelijker te gebruiken met NVDA, in elke taal van Discord: de nieuwe app, geschreven in Rust (Phoenix), en de oudere app.
 - Nieuwe app (Phoenix): browsemodus, zoals op een webpagina en in de oudere app: de pijltjestoetsen lezen het venster, de snelnavigatietoetsen werken (H voor elk bericht, D voor regio's, B, K, E, F...), NVDA+F7 toont de elementen in een lijst, Enter activeert, Shift met de pijltjestoetsen selecteert tekst.
-- Nieuwe app: de pagina volgt Discord zonder vertraging, bij het wisselen van kanaal en wanneer er nieuwe berichten binnenkomen.
+- Nieuwe app: de pagina volgt Discord zonder vertraging, bij het wisselen van kanaal en wanneer er nieuwe berichten binnenkomen. NVDA zegt wie er aan het typen is en leest, als je dat wilt, nieuwe berichten voor zodra ze binnenkomen (NVDA+alt+a); NVDA+alt+i leest de laatste berichten opnieuw voor zonder te verplaatsen.
 - Nieuwe app: het postvak, de instellingen, de Soundboard en scherm delen zijn dialoogvensters met dezelfde koppen en regio's als Discord in een webbrowser.
 - Nieuwe app: microfoon en geluid zijn schakelaars (toets X), zoals in de oudere app; Ctrl+Shift+M en Ctrl+Shift+D zeggen wat er veranderd is. Toepassingstoets: het menu van het element waarop u staat; de pijltjestoetsen blijven niet meer hangen op selectievakjes in menu's.
 - Nieuwe app: spelling met de spellingcontrole van Windows, in uw taal (deze app meldt fouten niet aan NVDA): een geluid wanneer u een verkeerd gespeld woord typt, NVDA+alt+f toont de fouten van het veld in een lijst, en de Toepassingstoets op een verkeerd gespeld woord biedt correcties aan. In een spraakkanaal meldt NVDA+alt+p de ping van de verbinding.
@@ -1869,7 +2229,7 @@ DESCRIPTIONS = {
 - Werkt samen met de add-on Discord Message Hotkeys.""",
 	"pl": """Ułatwia korzystanie z obu aplikacji Discord na komputerze z NVDA, w każdym języku Discorda: nowej, napisanej w Rust (Phoenix), i starszej.
 - Nowa aplikacja (Phoenix): tryb przeglądania, jak na stronie internetowej i w starszej aplikacji: strzałki czytają okno, działają klawisze szybkiej nawigacji (H dla każdej wiadomości, D dla regionów, B, K, E, F...), NVDA+F7 wyświetla listę elementów, Enter aktywuje, Shift ze strzałkami zaznacza tekst.
-- Nowa aplikacja: strona nadąża za Discordem bez opóźnienia, przy zmianie kanału i gdy przychodzą nowe wiadomości.
+- Nowa aplikacja: strona nadąża za Discordem bez opóźnienia, przy zmianie kanału i gdy przychodzą nowe wiadomości. NVDA mówi, kto pisze, i na życzenie czyta nowe wiadomości, gdy tylko nadejdą (NVDA+alt+a); NVDA+alt+i ponownie czyta ostatnie wiadomości bez zmiany miejsca.
 - Nowa aplikacja: skrzynka odbiorcza, ustawienia, Soundboard i udostępnianie ekranu są oknami dialogowymi z tymi samymi nagłówkami i regionami co Discord w przeglądarce internetowej.
 - Nowa aplikacja: mikrofon i dźwięk są przełącznikami (klawisz X), jak w starszej aplikacji; Ctrl+Shift+M i Ctrl+Shift+D mówią, co się zmieniło. Klawisz Aplikacje: menu elementu, na którym jesteś; strzałki nie zacinają się już na polach wyboru w menu.
 - Nowa aplikacja: pisownia z użyciem sprawdzania pisowni systemu Windows, w Twoim języku (ta aplikacja nie zgłasza błędów NVDA): dźwięk, gdy wpisujesz błędnie napisane słowo, NVDA+alt+f wyświetla listę błędów pola, a klawisz Aplikacje na błędnym słowie podpowiada poprawki. Na kanale głosowym NVDA+alt+p odczytuje ping połączenia.
@@ -1884,7 +2244,7 @@ DESCRIPTIONS = {
 - Działa razem z dodatkiem Discord Message Hotkeys.""",
 	"ru": """Упрощает работу с обоими настольными приложениями Discord в NVDA, на любом языке Discord: новым, написанным на Rust (Phoenix), и старым.
 - Новое приложение (Phoenix): режим обзора, как на веб-странице и в старом приложении: стрелки читают окно, работают клавиши быстрой навигации (H для каждого сообщения, D для областей, B, K, E, F...), NVDA+F7 выводит список элементов, Enter активирует, Shift со стрелками выделяет текст.
-- Новое приложение: страница следует за Discord без задержки, при смене канала и при поступлении новых сообщений.
+- Новое приложение: страница следует за Discord без задержки, при смене канала и при поступлении новых сообщений. NVDA сообщает, кто печатает, и при желании читает новые сообщения сразу, как они приходят (NVDA+alt+a); NVDA+alt+i перечитывает последние сообщения, не перемещаясь.
 - Новое приложение: входящие, настройки, Soundboard и демонстрация экрана являются диалогами с теми же заголовками и областями, что и Discord в веб-браузере.
 - Новое приложение: микрофон и звук являются переключателями (клавиша X), как в старом приложении; Ctrl+Shift+M и Ctrl+Shift+D сообщают, что изменилось. Клавиша Приложения: меню элемента, на котором вы находитесь; стрелки больше не застревают на флажках в меню.
 - Новое приложение: проверка орфографии средствами Windows, на вашем языке (это приложение не сообщает об ошибках NVDA): звук при вводе слова с ошибкой, NVDA+alt+f перечисляет ошибки поля, а клавиша Приложения на слове с ошибкой предлагает исправления. В голосовом канале NVDA+alt+p сообщает пинг соединения.
@@ -1899,7 +2259,7 @@ DESCRIPTIONS = {
 - Работает вместе с дополнением Discord Message Hotkeys.""",
 	"uk": """Полегшує роботу з обома настільними програмами Discord у NVDA, будь-якою мовою Discord: новою, написаною на Rust (Phoenix), і старою.
 - Нова програма (Phoenix): режим огляду, як на вебсторінці та в старій програмі: стрілки читають вікно, працюють клавіші швидкої навігації (H для кожного повідомлення, D для областей, B, K, E, F...), NVDA+F7 показує список елементів, Enter активує, Shift зі стрілками виділяє текст.
-- Нова програма: сторінка йде за Discord без затримки, при зміні каналу та коли надходять нові повідомлення.
+- Нова програма: сторінка йде за Discord без затримки, при зміні каналу та коли надходять нові повідомлення. NVDA повідомляє, хто пише, і за бажанням читає нові повідомлення, щойно вони надходять (NVDA+alt+a); NVDA+alt+i перечитує останні повідомлення, не переміщуючись.
 - Нова програма: вхідні, налаштування, Soundboard і демонстрація екрана є діалогами з тими самими заголовками та областями, що й Discord у вебпереглядачі.
 - Нова програма: мікрофон і звук є перемикачами (клавіша X), як у старій програмі; Ctrl+Shift+M і Ctrl+Shift+D повідомляють, що змінилося. Клавіша Програми: меню елемента, на якому ви перебуваєте; стрілки більше не застрягають на прапорцях у меню.
 - Нова програма: перевірка правопису засобами Windows, вашою мовою (ця програма не повідомляє про помилки NVDA): звук, коли ви вводите слово з помилкою, NVDA+alt+f перелічує помилки поля, а клавіша Програми на слові з помилкою пропонує виправлення. У голосовому каналі NVDA+alt+p повідомляє пінг з'єднання.
@@ -1914,7 +2274,7 @@ DESCRIPTIONS = {
 - Працює разом із додатком Discord Message Hotkeys.""",
 	"tr": """Her iki Discord masaüstü uygulamasını NVDA ile, Discord'un tüm dillerinde daha kolay kullanılır hale getirir: Rust ile yazılmış yeni uygulama (Phoenix) ve eski uygulama.
 - Yeni uygulama (Phoenix): bir web sayfasında ve eski uygulamada olduğu gibi tarama kipi: oklar pencereyi okur, hızlı gezinme tuşları çalışır (her mesaj için H, bölgeler için D, B, K, E, F...), NVDA+F7 öğeleri listeler, Enter etkinleştirir, Shift ile oklar metni seçer.
-- Yeni uygulama: sayfa, kanal değiştirdiğinizde ve yeni mesajlar geldiğinde Discord'u gecikmeden izler.
+- Yeni uygulama: sayfa, kanal değiştirdiğinizde ve yeni mesajlar geldiğinde Discord'u gecikmeden izler. NVDA kimin yazdığını söyler ve isterseniz yeni mesajları geldikleri anda okur (NVDA+alt+a); NVDA+alt+i yerinizden ayrılmadan son mesajları yeniden okur.
 - Yeni uygulama: gelen kutusu, ayarlar, Soundboard ve ekran paylaşımı, bir web tarayıcısındaki Discord ile aynı başlıklara ve bölgelere sahip iletişim kutularıdır.
 - Yeni uygulama: mikrofon ve ses, eski uygulamadaki gibi anahtarlardır (X tuşu); Ctrl+Shift+M ve Ctrl+Shift+D neyin değiştiğini söyler. Uygulama tuşu: üzerinde bulunduğunuz öğenin menüsü; oklar artık menülerdeki onay kutularında takılmaz.
 - Yeni uygulama: Windows yazım denetleyicisiyle yazım denetimi, kendi dilinizde (bu uygulama hataları NVDA'ya bildirmez): yanlış yazılmış bir sözcük yazdığınızda bir ses, NVDA+alt+f alandaki hataları listeler ve yanlış yazılmış bir sözcükte Uygulama tuşu düzeltmeler önerir. Bir ses kanalında NVDA+alt+p bağlantının ping değerini söyler.
@@ -1929,7 +2289,7 @@ DESCRIPTIONS = {
 - Discord Message Hotkeys eklentisiyle birlikte çalışır.""",
 	"cs": """Usnadňuje používání obou desktopových aplikací Discord s NVDA, ve všech jazycích Discordu: nové, napsané v Rustu (Phoenix), i staré.
 - Nová aplikace (Phoenix): režim prohlížení, jako na webové stránce a ve staré aplikaci: šipky čtou okno, fungují klávesy rychlé navigace (H pro každou zprávu, D pro oblasti, B, K, E, F...), NVDA+F7 vypíše prvky, Enter aktivuje, Shift se šipkami vybírá text.
-- Nová aplikace: stránka sleduje Discord bez zpoždění, při změně kanálu i při příchodu nových zpráv.
+- Nová aplikace: stránka sleduje Discord bez zpoždění, při změně kanálu i při příchodu nových zpráv. NVDA řekne, kdo píše, a na přání čte nové zprávy, jakmile přijdou (NVDA+alt+a); NVDA+alt+i znovu přečte poslední zprávy bez přesunu.
 - Nová aplikace: doručená pošta, nastavení, Soundboard a sdílení obrazovky jsou dialogová okna se stejnými nadpisy a oblastmi jako Discord ve webovém prohlížeči.
 - Nová aplikace: mikrofon a zvuk jsou přepínače (klávesa X), jako ve staré aplikaci; Ctrl+Shift+M a Ctrl+Shift+D řeknou, co se změnilo. Klávesa Aplikace: nabídka prvku, na kterém jste; šipky už neváznou na zaškrtávacích polích v nabídkách.
 - Nová aplikace: pravopis pomocí kontroly pravopisu systému Windows, ve vašem jazyce (tato aplikace chyby NVDA neohlašuje): zvuk, když napíšete slovo s chybou, NVDA+alt+f vypíše chyby pole a klávesa Aplikace na slově s chybou nabídne opravy. V hlasovém kanálu NVDA+alt+p oznámí ping připojení.
@@ -1944,7 +2304,7 @@ DESCRIPTIONS = {
 - Funguje společně s doplňkem Discord Message Hotkeys.""",
 	"hu": """Megkönnyíti mindkét Discord asztali alkalmazás használatát NVDA-val, a Discord minden nyelvén: az új, Rustban írt alkalmazásét (Phoenix) és a régiét.
 - Új alkalmazás (Phoenix): böngészőmód, mint egy weboldalon és a régi alkalmazásban: a nyilak olvassák az ablakot, a gyorsnavigációs billentyűk működnek (H minden üzenethez, D a régiókhoz, B, K, E, F...), az NVDA+F7 listázza az elemeket, az Enter aktivál, a Shift a nyilakkal szöveget jelöl ki.
-- Új alkalmazás: az oldal késlekedés nélkül követi a Discordot, csatornaváltáskor és új üzenetek érkezésekor.
+- Új alkalmazás: az oldal késlekedés nélkül követi a Discordot, csatornaváltáskor és új üzenetek érkezésekor. Az NVDA bemondja, hogy ki ír, és kívánságra felolvassa az új üzeneteket, amint megérkeznek (NVDA+alt+a); az NVDA+alt+i helyváltoztatás nélkül újra felolvassa az utolsó üzeneteket.
 - Új alkalmazás: a beérkezett üzenetek, a beállítások, a Soundboard és a képernyőmegosztás párbeszédablakok, ugyanazokkal a címsorokkal és régiókkal, mint a Discord egy webböngészőben.
 - Új alkalmazás: a mikrofon és a hang kapcsolók (X billentyű), mint a régi alkalmazásban; a Ctrl+Shift+M és a Ctrl+Shift+D megmondja, mi változott. Alkalmazás billentyű: annak az elemnek a menüje, amelyiken áll; a nyilak már nem akadnak el a menük jelölőnégyzetein.
 - Új alkalmazás: helyesírás-ellenőrzés a Windows helyesírás-ellenőrzőjével, az Ön nyelvén (ez az alkalmazás nem jelzi a hibákat az NVDA-nak): hang, ha hibásan írt szót gépel, az NVDA+alt+f felsorolja a mező hibáit, a hibás szón az Alkalmazás billentyű pedig javításokat kínál. Hangcsatornában az NVDA+alt+p bemondja a kapcsolat pingjét.
@@ -1959,7 +2319,7 @@ DESCRIPTIONS = {
 - Együttműködik a Discord Message Hotkeys kiegészítővel.""",
 	"ro": """Face ambele aplicații desktop Discord mai ușor de folosit cu NVDA, în toate limbile Discord: cea nouă, scrisă în Rust (Phoenix), și cea veche.
 - Aplicația nouă (Phoenix): modul de navigare, ca pe o pagină web și în aplicația veche: săgețile citesc fereastra, tastele de navigare rapidă funcționează (H pentru fiecare mesaj, D pentru regiuni, B, K, E, F...), NVDA+F7 listează elementele, Enter activează, Shift cu săgețile selectează textul.
-- Aplicația nouă: pagina urmărește Discord fără întârziere, la schimbarea canalului și la sosirea mesajelor noi.
+- Aplicația nouă: pagina urmărește Discord fără întârziere, la schimbarea canalului și la sosirea mesajelor noi. NVDA spune cine scrie și, dacă dorești, citește mesajele noi imediat ce sosesc (NVDA+alt+a); NVDA+alt+i recitește ultimele mesaje fără să te muți.
 - Aplicația nouă: căsuța de primire, setările, Soundboard și partajarea ecranului sunt casete de dialog cu aceleași titluri și regiuni ca Discord într-un browser web.
 - Aplicația nouă: microfonul și sunetul sunt comutatoare (tasta X), ca în aplicația veche; Ctrl+Shift+M și Ctrl+Shift+D spun ce s-a schimbat. Tasta Aplicații: meniul elementului pe care vă aflați; săgețile nu mai rămân blocate pe casetele de selectare din meniuri.
 - Aplicația nouă: ortografie cu verificatorul ortografic Windows, în limba dvs. (această aplicație nu raportează greșelile către NVDA): un sunet când tastați un cuvânt greșit, NVDA+alt+f listează greșelile câmpului, iar tasta Aplicații pe un cuvânt greșit oferă corecturi. Într-un canal vocal, NVDA+alt+p anunță ping-ul conexiunii.
@@ -1974,7 +2334,7 @@ DESCRIPTIONS = {
 - Funcționează împreună cu suplimentul Discord Message Hotkeys.""",
 	"fi": """Helpottaa kummankin Discordin työpöytäsovelluksen käyttöä NVDA:lla, kaikilla Discordin kielillä: uuden, Rustilla kirjoitetun sovelluksen (Phoenix) ja vanhan.
 - Uusi sovellus (Phoenix): selaustila, kuten verkkosivulla ja vanhassa sovelluksessa: nuolet lukevat ikkunaa, pikanavigointinäppäimet toimivat (H jokaiselle viestille, D alueille, B, K, E, F...), NVDA+F7 luettelee elementit, Enter aktivoi, Vaihto nuolten kanssa valitsee tekstiä.
-- Uusi sovellus: sivu seuraa Discordia viiveettä, kanavaa vaihdettaessa ja uusien viestien saapuessa.
+- Uusi sovellus: sivu seuraa Discordia viiveettä, kanavaa vaihdettaessa ja uusien viestien saapuessa. NVDA kertoo, kuka kirjoittaa, ja lukee halutessasi uudet viestit heti niiden saapuessa (NVDA+alt+a); NVDA+alt+i lukee viimeiset viestit uudelleen siirtymättä.
 - Uusi sovellus: saapuneet, asetukset, Soundboard ja näytön jako ovat valintaikkunoita, joissa on samat otsikot ja alueet kuin Discordissa verkkoselaimessa.
 - Uusi sovellus: mikrofoni ja ääni ovat kytkimiä (X-näppäin), kuten vanhassa sovelluksessa; Ctrl+Vaihto+M ja Ctrl+Vaihto+D kertovat, mikä muuttui. Sovellusnäppäin: sen elementin valikko, jonka kohdalla olet; nuolet eivät enää jää jumiin valikoiden valintaruutuihin.
 - Uusi sovellus: oikoluku Windowsin oikolukuohjelmalla, omalla kielelläsi (tämä sovellus ei ilmoita virheitä NVDA:lle): ääni, kun kirjoitat väärin kirjoitetun sanan, NVDA+alt+f luettelee kentän virheet, ja Sovellusnäppäin väärin kirjoitetun sanan kohdalla ehdottaa korjauksia. Puhekanavalla NVDA+alt+p kertoo yhteyden pingin.
@@ -1989,7 +2349,7 @@ DESCRIPTIONS = {
 - Toimii yhdessä Discord Message Hotkeys -lisäosan kanssa.""",
 	"sv": """Gör båda Discords skrivbordsappar lättare att använda med NVDA, på alla Discords språk: den nya, skriven i Rust (Phoenix), och den äldre.
 - Nya appen (Phoenix): läsläge, som på en webbsida och i den äldre appen: pilarna läser fönstret, snabbnavigeringstangenterna fungerar (H för varje meddelande, D för regioner, B, K, E, F...), NVDA+F7 listar elementen, Retur aktiverar, Skift med pilarna markerar text.
-- Nya appen: sidan följer Discord utan fördröjning, när du byter kanal och när nya meddelanden kommer.
+- Nya appen: sidan följer Discord utan fördröjning, när du byter kanal och när nya meddelanden kommer. NVDA säger vem som skriver och läser, om du vill, upp nya meddelanden när de kommer (NVDA+alt+a); NVDA+alt+i läser upp de senaste meddelandena igen utan att du flyttar dig.
 - Nya appen: inkorgen, inställningarna, Soundboard och skärmdelning är dialogrutor med samma rubriker och regioner som Discord i en webbläsare.
 - Nya appen: mikrofon och ljud är omkopplare (tangent X), som i den äldre appen; Ctrl+Skift+M och Ctrl+Skift+D säger vad som ändrats. Programtangenten: menyn för elementet du står på; pilarna fastnar inte längre på kryssrutorna i menyerna.
 - Nya appen: stavning med Windows stavningskontroll, på ditt språk (den här appen rapporterar inte fel till NVDA): ett ljud när du skriver ett felstavat ord, NVDA+alt+f listar fältets fel, och Programtangenten på ett felstavat ord erbjuder rättelser. I en röstkanal läser NVDA+alt+p upp anslutningens ping.
@@ -2004,7 +2364,7 @@ DESCRIPTIONS = {
 - Fungerar tillsammans med tillägget Discord Message Hotkeys.""",
 	"da": """Gør begge Discords skrivebordsapps lettere at bruge med NVDA, på alle Discords sprog: den nye, skrevet i Rust (Phoenix), og den ældre.
 - Ny app (Phoenix): gennemsynstilstand, som på en webside og i den ældre app: pilene læser vinduet, de hurtige navigationstaster virker (H for hver besked, D for områder, B, K, E, F...), NVDA+F7 viser elementerne på en liste, Enter aktiverer, Skift med pilene markerer tekst.
-- Ny app: siden følger Discord uden forsinkelse, når du skifter kanal, og når nye beskeder kommer.
+- Ny app: siden følger Discord uden forsinkelse, når du skifter kanal, og når nye beskeder kommer. NVDA siger, hvem der skriver, og læser, hvis du ønsker det, nye beskeder op, når de kommer (NVDA+alt+a); NVDA+alt+i læser de seneste beskeder op igen, uden at du flytter dig.
 - Ny app: indbakken, indstillingerne, Soundboard og skærmdeling er dialogbokse med de samme overskrifter og områder som Discord i en webbrowser.
 - Ny app: mikrofon og lyd er kontakter (tasten X), som i den ældre app; Ctrl+Skift+M og Ctrl+Skift+D siger, hvad der er ændret. Programtasten: menuen for det element, du står på; pilene hænger ikke længere fast på afkrydsningsfelterne i menuerne.
 - Ny app: stavning med Windows' stavekontrol, på dit sprog (denne app melder ikke fejl til NVDA): en lyd, når du skriver et forkert stavet ord, NVDA+alt+f viser feltets fejl på en liste, og Programtasten på et forkert stavet ord tilbyder rettelser. I en talekanal oplyser NVDA+alt+p forbindelsens ping.
@@ -2019,7 +2379,7 @@ DESCRIPTIONS = {
 - Virker sammen med tilføjelsen Discord Message Hotkeys.""",
 	"nb_NO": """Gjør begge Discords skrivebordsapper enklere å bruke med NVDA, på alle Discords språk: den nye, skrevet i Rust (Phoenix), og den eldre.
 - Ny app (Phoenix): nettmodus, som på en nettside og i den eldre appen: pilene leser vinduet, hurtignavigasjonstastene fungerer (H for hver melding, D for områder, B, K, E, F...), NVDA+F7 viser elementene i en liste, Enter aktiverer, Skift med pilene merker tekst.
-- Ny app: siden følger Discord uten forsinkelse, når du bytter kanal og når nye meldinger kommer.
+- Ny app: siden følger Discord uten forsinkelse, når du bytter kanal og når nye meldinger kommer. NVDA sier hvem som skriver, og leser, hvis du vil, opp nye meldinger når de kommer (NVDA+alt+a); NVDA+alt+i leser opp de siste meldingene på nytt uten at du flytter deg.
 - Ny app: innboksen, innstillingene, Soundboard og skjermdeling er dialogbokser med de samme overskriftene og områdene som Discord i en nettleser.
 - Ny app: mikrofon og lyd er brytere (tasten X), som i den eldre appen; Ctrl+Skift+M og Ctrl+Skift+D sier hva som er endret. Programtasten: menyen til elementet du står på; pilene setter seg ikke lenger fast på avmerkingsboksene i menyene.
 - Ny app: staving med Windows' stavekontroll, på ditt språk (denne appen melder ikke feil til NVDA): en lyd når du skriver et feilstavet ord, NVDA+alt+f viser feltets feil i en liste, og Programtasten på et feilstavet ord tilbyr rettinger. I en talekanal leser NVDA+alt+p opp pingen for forbindelsen.
@@ -2034,7 +2394,7 @@ DESCRIPTIONS = {
 - Fungerer sammen med tillegget Discord Message Hotkeys.""",
 	"hr": """Olakšava korištenje obiju Discordovih aplikacija za računalo uz NVDA, na svim jezicima Discorda: nove, napisane u Rustu (Phoenix), i starije.
 - Nova aplikacija (Phoenix): modus pregleda, kao na web-stranici i u starijoj aplikaciji: strelice čitaju prozor, tipke za brzu navigaciju rade (H za svaku poruku, D za regije, B, K, E, F...), NVDA+F7 navodi elemente, Enter aktivira, Shift sa strelicama označava tekst.
-- Nova aplikacija: stranica prati Discord bez odgode, pri promjeni kanala i kad stignu nove poruke.
+- Nova aplikacija: stranica prati Discord bez odgode, pri promjeni kanala i kad stignu nove poruke. NVDA izgovara tko piše i, ako želite, čita nove poruke čim stignu (NVDA+alt+a); NVDA+alt+i ponovno čita zadnje poruke bez pomicanja.
 - Nova aplikacija: pristigla pošta, postavke, Soundboard i dijeljenje zaslona dijaloški su okviri s istim naslovima i regijama kao Discord u web-pregledniku.
 - Nova aplikacija: mikrofon i zvuk su prekidači (tipka X), kao u starijoj aplikaciji; Ctrl+Shift+M i Ctrl+Shift+D govore što se promijenilo. Tipka Aplikacije: izbornik elementa na kojem se nalazite; strelice se više ne zaglavljuju na potvrdnim okvirima u izbornicima.
 - Nova aplikacija: pravopis uz Windowsovu provjeru pravopisa, na vašem jeziku (ova aplikacija ne prijavljuje pogreške NVDA-u): zvuk kad upišete pogrešno napisanu riječ, NVDA+alt+f navodi pogreške polja, a tipka Aplikacije na pogrešno napisanoj riječi nudi ispravke. U glasovnom kanalu NVDA+alt+p izgovara ping veze.
@@ -2049,7 +2409,7 @@ DESCRIPTIONS = {
 - Radi zajedno s dodatkom Discord Message Hotkeys.""",
 	"lt": """Palengvina abiejų Discord kompiuterio programų naudojimą su NVDA, visomis Discord kalbomis: naujos, parašytos Rust (Phoenix), ir senesnės.
 - Nauja programa (Phoenix): naršymo veiksena, kaip tinklalapyje ir senesnėje programoje: rodyklės skaito langą, veikia greitosios naršymo klavišai (H kiekvienai žinutei, D sritims, B, K, E, F...), NVDA+F7 išvardija elementus, Enter suaktyvina, Shift su rodyklėmis pažymi tekstą.
-- Nauja programa: puslapis seka Discord be uždelsimo, keičiant kanalą ir gavus naujų žinučių.
+- Nauja programa: puslapis seka Discord be uždelsimo, keičiant kanalą ir gavus naujų žinučių. NVDA pasako, kas rašo, ir, jei norite, skaito naujas žinutes, vos joms atėjus (NVDA+alt+a); NVDA+alt+i iš naujo perskaito paskutines žinutes nepajudant iš vietos.
 - Nauja programa: gautieji, nustatymai, Soundboard ir ekrano bendrinimas yra dialogo langai su tomis pačiomis antraštėmis ir sritimis kaip Discord interneto naršyklėje.
 - Nauja programa: mikrofonas ir garsas yra jungikliai (klavišas X), kaip senesnėje programoje; Ctrl+Shift+M ir Ctrl+Shift+D pasako, kas pasikeitė. Programų klavišas: elemento, kuriame esate, meniu; rodyklės nebstrigsta ties meniu žymės langeliais.
 - Nauja programa: rašyba su Windows rašybos tikrintuvu, jūsų kalba (ši programa apie klaidas NVDA nepraneša): garsas, kai įvedate neteisingai parašytą žodį, NVDA+alt+f išvardija lauko klaidas, o Programų klavišas ant neteisingai parašyto žodžio siūlo taisymus. Balso kanale NVDA+alt+p praneša ryšio ping.
@@ -2064,7 +2424,7 @@ DESCRIPTIONS = {
 - Veikia kartu su priedu Discord Message Hotkeys.""",
 	"el": """Κάνει και τις δύο εφαρμογές υπολογιστή του Discord πιο εύχρηστες με το NVDA, σε όλες τις γλώσσες του Discord: τη νέα, γραμμένη σε Rust (Phoenix), και την παλιά.
 - Νέα εφαρμογή (Phoenix): λειτουργία περιήγησης, όπως σε μια ιστοσελίδα και στην παλιά εφαρμογή: τα βέλη διαβάζουν το παράθυρο, τα πλήκτρα γρήγορης πλοήγησης λειτουργούν (H για κάθε μήνυμα, D για τις περιοχές, B, K, E, F...), το NVDA+F7 απαριθμεί τα στοιχεία, το Enter ενεργοποιεί, το Shift με τα βέλη επιλέγει κείμενο.
-- Νέα εφαρμογή: η σελίδα ακολουθεί το Discord χωρίς καθυστέρηση, όταν αλλάζετε κανάλι και όταν φτάνουν νέα μηνύματα.
+- Νέα εφαρμογή: η σελίδα ακολουθεί το Discord χωρίς καθυστέρηση, όταν αλλάζετε κανάλι και όταν φτάνουν νέα μηνύματα. Το NVDA λέει ποιος γράφει και, αν θέλετε, διαβάζει τα νέα μηνύματα μόλις φτάνουν (NVDA+alt+a)· το NVDA+alt+i διαβάζει ξανά τα τελευταία μηνύματα χωρίς μετακίνηση.
 - Νέα εφαρμογή: τα εισερχόμενα, οι ρυθμίσεις, το Soundboard και η κοινή χρήση οθόνης είναι παράθυρα διαλόγου με τις ίδιες επικεφαλίδες και περιοχές με το Discord σε ένα πρόγραμμα περιήγησης.
 - Νέα εφαρμογή: το μικρόφωνο και ο ήχος είναι διακόπτες (πλήκτρο X), όπως στην παλιά εφαρμογή· το Ctrl+Shift+M και το Ctrl+Shift+D λένε τι άλλαξε. Πλήκτρο Εφαρμογών: το μενού του στοιχείου όπου βρίσκεστε· τα βέλη δεν κολλούν πια στα πλαίσια ελέγχου των μενού.
 - Νέα εφαρμογή: ορθογραφία με τον ορθογραφικό έλεγχο των Windows, στη γλώσσα σας (αυτή η εφαρμογή δεν αναφέρει τα λάθη στο NVDA): ένας ήχος όταν πληκτρολογείτε μια λέξη με λάθος, το NVDA+alt+f απαριθμεί τα λάθη του πεδίου, και το πλήκτρο Εφαρμογών σε μια λέξη με λάθος προτείνει διορθώσεις. Σε φωνητικό κανάλι, το NVDA+alt+p ανακοινώνει το ping της σύνδεσης.
@@ -2079,7 +2439,7 @@ DESCRIPTIONS = {
 - Λειτουργεί μαζί με το πρόσθετο Discord Message Hotkeys.""",
 	"bg": """Улеснява използването на двете настолни приложения на Discord с NVDA, на всички езици на Discord: новото, написано на Rust (Phoenix), и старото.
 - Ново приложение (Phoenix): режим на разглеждане, както в уеб страница и в старото приложение: стрелките четат прозореца, клавишите за бърза навигация работят (H за всяко съобщение, D за регионите, B, K, E, F...), NVDA+F7 изброява елементите, Enter активира, Shift със стрелките избира текст.
-- Ново приложение: страницата следва Discord без забавяне, при смяна на канала и при пристигане на нови съобщения.
+- Ново приложение: страницата следва Discord без забавяне, при смяна на канала и при пристигане на нови съобщения. NVDA казва кой пише и, ако желаете, чете новите съобщения веднага щом пристигнат (NVDA+alt+a); NVDA+alt+i прочита отново последните съобщения без преместване.
 - Ново приложение: входящите, настройките, Soundboard и споделянето на екрана са диалогови прозорци със същите заглавия и региони като Discord в уеб браузър.
 - Ново приложение: микрофонът и звукът са превключватели (клавиш X), както в старото приложение; Ctrl+Shift+M и Ctrl+Shift+D казват какво се е променило. Клавиш Приложения: менюто на елемента, на който се намирате; стрелките вече не заседават върху квадратчетата в менютата.
 - Ново приложение: правопис с проверката на правописа на Windows, на вашия език (това приложение не съобщава грешките на NVDA): звук, когато въведете дума с грешка, NVDA+alt+f изброява грешките в полето, а клавишът Приложения върху дума с грешка предлага поправки. В гласов канал NVDA+alt+p съобщава пинга на връзката.
@@ -2094,7 +2454,7 @@ DESCRIPTIONS = {
 - Работи заедно с добавката Discord Message Hotkeys.""",
 	"ja": """NVDA で Discord の 2 つのデスクトップアプリを使いやすくします。Discord のすべての言語で動作します。Rust で書かれた新しいアプリ (Phoenix) と、従来のアプリの両方に対応します。
 - 新しいアプリ (Phoenix): Web ページや従来のアプリと同じブラウズモード: 矢印キーでウィンドウを読み、クイックナビゲーションキーが使えます (H でメッセージごと、D でリージョン、B、K、E、F など)。NVDA+F7 で要素を一覧表示し、Enter で実行し、Shift と矢印キーでテキストを選択します。
-- 新しいアプリ: ページは、チャンネルを切り替えたときや新しいメッセージが届いたときに、遅れずに Discord に追従します。
+- 新しいアプリ: ページは、チャンネルを切り替えたときや新しいメッセージが届いたときに、遅れずに Discord に追従します。NVDA は入力中の人を知らせ、希望すれば新しいメッセージを届いたときに読み上げます (NVDA+alt+a)。NVDA+alt+i は位置を変えずに最後のメッセージをもう一度読み上げます。
 - 新しいアプリ: 受信トレイ、設定、Soundboard、画面共有は、Web ブラウザーの Discord と同じ見出しとリージョンを持つダイアログです。
 - 新しいアプリ: マイクと音声は従来のアプリと同じくスイッチ (X キー) で、Ctrl+Shift+M と Ctrl+Shift+D で変更内容を読み上げます。アプリケーションキー: いま選んでいる要素のメニュー。矢印キーがメニューのチェックボックスで止まることはなくなりました。
 - 新しいアプリ: Windows のスペルチェックによるスペル確認、お使いの言語で (このアプリは誤りを NVDA に通知しません): 綴りの誤った単語を入力すると音が鳴り、NVDA+alt+f で入力欄の誤りを一覧表示し、綴りの誤った単語の上でアプリケーションキーを押すと修正候補を表示します。 ボイスチャンネルでは、NVDA+alt+p で接続の Ping を読み上げます。
@@ -2109,7 +2469,7 @@ DESCRIPTIONS = {
 - Discord Message Hotkeys アドオンと一緒に動作します。""",
 	"ko": """NVDA로 Discord의 두 데스크톱 앱을 더 쉽게 사용할 수 있게 합니다. Discord의 모든 언어에서 작동하며, Rust로 작성된 새 앱 (Phoenix)과 이전 앱을 모두 지원합니다.
 - 새 앱 (Phoenix): 웹 페이지와 이전 앱처럼 브라우즈 모드: 화살표 키로 창을 읽고, 빠른 탐색 키가 작동합니다 (H는 메시지마다, D는 영역, B, K, E, F 등). NVDA+F7은 요소를 목록으로 보여 주고, Enter는 실행하며, Shift와 화살표 키는 텍스트를 선택합니다.
-- 새 앱: 채널을 바꿀 때와 새 메시지가 올 때, 페이지가 지연 없이 Discord를 따라갑니다.
+- 새 앱: 채널을 바꿀 때와 새 메시지가 올 때, 페이지가 지연 없이 Discord를 따라갑니다. NVDA가 입력 중인 사람을 말하고, 원하면 새 메시지를 도착하는 즉시 읽습니다(NVDA+alt+a). NVDA+alt+i는 위치를 옮기지 않고 마지막 메시지들을 다시 읽습니다.
 - 새 앱: 받은 편지함, 설정, Soundboard, 화면 공유는 웹 브라우저의 Discord와 같은 제목과 영역을 가진 대화 상자입니다.
 - 새 앱: 마이크와 소리는 이전 앱처럼 스위치 (X 키)이며, Ctrl+Shift+M과 Ctrl+Shift+D가 바뀐 내용을 알려 줍니다. 애플리케이션 키: 현재 위치한 요소의 메뉴. 화살표 키가 메뉴의 확인란에서 멈추는 일이 더 이상 없습니다.
 - 새 앱: Windows 맞춤법 검사기로 사용자의 언어에서 맞춤법 확인 (이 앱은 오류를 NVDA에 알리지 않습니다): 철자가 틀린 단어를 입력하면 소리가 나고, NVDA+alt+f는 입력란의 오류를 목록으로 보여 주며, 철자가 틀린 단어에서 애플리케이션 키를 누르면 수정 제안을 보여 줍니다. 음성 채널에서 NVDA+alt+p는 연결 핑을 알려 줍니다.
@@ -2124,7 +2484,7 @@ DESCRIPTIONS = {
 - Discord Message Hotkeys 추가 기능과 함께 작동합니다.""",
 	"zh_CN": """让 Discord 的两个桌面应用都更易于配合 NVDA 使用，支持 Discord 的所有语言：用 Rust 编写的新应用 (Phoenix) 和旧应用。
 - 新应用 (Phoenix)：浏览模式，与网页和旧应用相同：方向键朗读窗口，快速导航键可用（H 跳到每条消息，D 跳到区域，B、K、E、F 等），NVDA+F7 列出元素，Enter 激活，Shift 加方向键选择文本。
-- 新应用：切换频道和收到新消息时，页面会立即跟随 Discord。
+- 新应用：切换频道和收到新消息时，页面会立即跟随 Discord。NVDA 会说出谁正在输入，并可按您的意愿在新消息到达时朗读（NVDA+alt+a）；NVDA+alt+i 可再次朗读最后几条消息而不移动位置。
 - 新应用：收件箱、设置、Soundboard 和屏幕共享都是对话框，标题和区域与网页浏览器中的 Discord 相同。
 - 新应用：麦克风和声音与旧应用一样是开关（X 键）；Ctrl+Shift+M 和 Ctrl+Shift+D 会说明发生了什么变化。应用程序键：所在元素的菜单；方向键不再卡在菜单的复选框上。
 - 新应用：使用 Windows 拼写检查器检查您所用语言的拼写（此应用不会向 NVDA 报告错误）：输入拼错的单词时会有提示音，NVDA+alt+f 列出输入框中的错误，在拼错的单词上按应用程序键会提供更正建议。 在语音频道中，NVDA+alt+p 报告连接的延迟。
@@ -2139,7 +2499,7 @@ DESCRIPTIONS = {
 - 可与 Discord Message Hotkeys 插件同时使用。""",
 	"zh_TW": """讓 Discord 的兩個桌面應用程式都更容易搭配 NVDA 使用，支援 Discord 的所有語言：以 Rust 撰寫的新應用程式 (Phoenix) 和舊應用程式。
 - 新應用程式 (Phoenix)：瀏覽模式，與網頁和舊應用程式相同：方向鍵朗讀視窗，快速導覽鍵可用（H 跳到每則訊息，D 跳到區域，B、K、E、F 等），NVDA+F7 列出元素，Enter 啟動，Shift 加方向鍵選取文字。
-- 新應用程式：切換頻道和收到新訊息時，頁面會立即跟隨 Discord。
+- 新應用程式：切換頻道和收到新訊息時，頁面會立即跟隨 Discord。NVDA 會說出誰正在輸入，並可依您的意願在新訊息到達時朗讀（NVDA+alt+a）；NVDA+alt+i 可再次朗讀最後幾則訊息而不移動位置。
 - 新應用程式：收件匣、設定、Soundboard 和螢幕分享都是對話方塊，標題和區域與網頁瀏覽器中的 Discord 相同。
 - 新應用程式：麥克風和聲音與舊應用程式一樣是開關（X 鍵）；Ctrl+Shift+M 和 Ctrl+Shift+D 會說明發生了什麼變化。應用程式鍵：所在元素的功能表；方向鍵不再卡在功能表的核取方塊上。
 - 新應用程式：使用 Windows 拼字檢查程式檢查您所用語言的拼字（此應用程式不會向 NVDA 回報錯誤）：輸入拼錯的單字時會有提示音，NVDA+alt+f 列出輸入框中的錯誤，在拼錯的單字上按應用程式鍵會提供更正建議。 在語音頻道中，NVDA+alt+p 報告連線的延遲。
@@ -2154,7 +2514,7 @@ DESCRIPTIONS = {
 - 可與 Discord Message Hotkeys 附加元件一起使用。""",
 	"vi": """Giúp cả hai ứng dụng Discord trên máy tính dễ dùng hơn với NVDA, ở mọi ngôn ngữ của Discord: ứng dụng mới viết bằng Rust (Phoenix) và ứng dụng cũ.
 - Ứng dụng mới (Phoenix): chế độ duyệt, như trên trang web và trong ứng dụng cũ: các mũi tên đọc cửa sổ, các phím điều hướng nhanh hoạt động (H cho từng tin nhắn, D cho các vùng, B, K, E, F...), NVDA+F7 liệt kê các phần tử, Enter kích hoạt, Shift cùng các mũi tên chọn văn bản.
-- Ứng dụng mới: trang theo kịp Discord không chậm trễ, khi bạn đổi kênh và khi có tin nhắn mới.
+- Ứng dụng mới: trang theo kịp Discord không chậm trễ, khi bạn đổi kênh và khi có tin nhắn mới. NVDA cho biết ai đang gõ và, nếu bạn muốn, đọc tin nhắn mới ngay khi chúng đến (NVDA+alt+a); NVDA+alt+i đọc lại các tin nhắn cuối cùng mà không di chuyển.
 - Ứng dụng mới: hộp thư đến, cài đặt, Soundboard và chia sẻ màn hình là các hộp thoại có cùng tiêu đề và vùng như Discord trong trình duyệt web.
 - Ứng dụng mới: micro và âm thanh là các công tắc (phím X), như trong ứng dụng cũ; Ctrl+Shift+M và Ctrl+Shift+D cho biết điều gì đã thay đổi. Phím Ứng dụng: menu của phần tử bạn đang đứng; các mũi tên không còn bị kẹt ở các hộp kiểm trong menu.
 - Ứng dụng mới: chính tả bằng trình kiểm tra chính tả của Windows, theo ngôn ngữ của bạn (ứng dụng này không báo lỗi cho NVDA): có âm thanh khi bạn gõ một từ sai chính tả, NVDA+alt+f liệt kê các lỗi của ô, và phím Ứng dụng trên một từ sai chính tả sẽ đề xuất cách sửa. Trong kênh thoại, NVDA+alt+p đọc ping của kết nối.
@@ -2169,7 +2529,7 @@ DESCRIPTIONS = {
 - Hoạt động cùng với add-on Discord Message Hotkeys.""",
 	"th": """ทำให้แอป Discord บนเดสก์ท็อปทั้งสองแอปใช้งานกับ NVDA ได้ง่ายขึ้น ในทุกภาษาของ Discord: แอปใหม่ที่เขียนด้วย Rust (Phoenix) และแอปเก่า
 - แอปใหม่ (Phoenix): โหมดเรียกดู เหมือนในหน้าเว็บและในแอปเก่า: ลูกศรอ่านหน้าต่าง ปุ่มนำทางด่วนใช้งานได้ (H สำหรับแต่ละข้อความ, D สำหรับภูมิภาค, B, K, E, F...) NVDA+F7 แสดงรายการองค์ประกอบ Enter เปิดใช้งาน และ Shift กับลูกศรเลือกข้อความ
-- แอปใหม่: หน้าจะติดตาม Discord โดยไม่ล่าช้า เมื่อเปลี่ยนช่องและเมื่อมีข้อความใหม่เข้ามา
+- แอปใหม่: หน้าจะติดตาม Discord โดยไม่ล่าช้า เมื่อเปลี่ยนช่องและเมื่อมีข้อความใหม่เข้ามา NVDA บอกว่าใครกำลังพิมพ์ และหากต้องการ จะอ่านข้อความใหม่ทันทีที่เข้ามา (NVDA+alt+a) ส่วน NVDA+alt+i อ่านข้อความล่าสุดซ้ำโดยไม่ย้ายตำแหน่ง
 - แอปใหม่: กล่องจดหมายเข้า การตั้งค่า Soundboard และการแชร์หน้าจอเป็นกล่องโต้ตอบที่มีหัวเรื่องและภูมิภาคเหมือนกับ Discord ในเว็บเบราว์เซอร์
 - แอปใหม่: ไมโครโฟนและเสียงเป็นสวิตช์ (ปุ่ม X) เหมือนในแอปเก่า Ctrl+Shift+M และ Ctrl+Shift+D บอกว่าอะไรเปลี่ยนไป ปุ่มแอปพลิเคชัน: เมนูขององค์ประกอบที่คุณอยู่ ลูกศรจะไม่ติดอยู่ที่ช่องทำเครื่องหมายในเมนูอีกต่อไป
 - แอปใหม่: การสะกดด้วยตัวตรวจการสะกดของ Windows ในภาษาของคุณ (แอปนี้ไม่รายงานข้อผิดพลาดให้ NVDA): มีเสียงเมื่อคุณพิมพ์คำที่สะกดผิด NVDA+alt+f แสดงรายการข้อผิดพลาดของช่อง และปุ่มแอปพลิเคชันบนคำที่สะกดผิดจะเสนอการแก้ไข ในช่องเสียง NVDA+alt+p จะแจ้งค่าปิงของการเชื่อมต่อ
@@ -2184,7 +2544,7 @@ DESCRIPTIONS = {
 - ทำงานร่วมกับส่วนเสริม Discord Message Hotkeys ได้""",
 	"hi": """NVDA के साथ Discord के दोनों डेस्कटॉप ऐप को उपयोग में आसान बनाता है, Discord की हर भाषा में: Rust में लिखा नया ऐप (Phoenix) और पुराना ऐप।
 - नया ऐप (Phoenix): ब्राउज़ मोड, जैसे वेब पेज पर और पुराने ऐप में: तीर विंडो को पढ़ते हैं, त्वरित नेविगेशन कुंजियाँ काम करती हैं (हर संदेश के लिए H, क्षेत्रों के लिए D, B, K, E, F...), NVDA+F7 तत्वों की सूची दिखाता है, Enter सक्रिय करता है, तीरों के साथ Shift पाठ चुनता है।
-- नया ऐप: चैनल बदलने पर और नए संदेश आने पर, पेज बिना देरी के Discord के साथ चलता है।
+- नया ऐप: चैनल बदलने पर और नए संदेश आने पर, पेज बिना देरी के Discord के साथ चलता है। NVDA बताता है कि कौन टाइप कर रहा है और, यदि आप चाहें, नए संदेश आते ही पढ़ता है (NVDA+alt+a); NVDA+alt+i अपनी जगह से हटे बिना आखिरी संदेश फिर से पढ़ता है।
 - नया ऐप: इनबॉक्स, सेटिंग, Soundboard और स्क्रीन साझा करना ऐसे संवाद हैं जिनके शीर्षक और क्षेत्र वेब ब्राउज़र में Discord जैसे ही हैं।
 - नया ऐप: माइक्रोफ़ोन और ध्वनि पुराने ऐप की तरह स्विच हैं (X कुंजी); Ctrl+Shift+M और Ctrl+Shift+D बताते हैं कि क्या बदला। एप्लिकेशन कुंजी: जिस तत्व पर आप हैं उसका मेनू; तीर अब मेनू के चेकबॉक्स पर अटकते नहीं।
 - नया ऐप: Windows वर्तनी जाँचक से आपकी भाषा में वर्तनी की जाँच (यह ऐप त्रुटियाँ NVDA को नहीं बताता): गलत वर्तनी वाला शब्द टाइप करने पर एक ध्वनि, NVDA+alt+f फ़ील्ड की त्रुटियों की सूची बनाता है, और गलत वर्तनी वाले शब्द पर एप्लिकेशन कुंजी सुधार सुझाती है। वॉइस चैनल में NVDA+alt+p कनेक्शन का पिंग बताता है।
@@ -2199,7 +2559,7 @@ DESCRIPTIONS = {
 - Discord Message Hotkeys ऐड-ऑन के साथ काम करता है।""",
 	"id": """Membuat kedua aplikasi desktop Discord lebih mudah digunakan dengan NVDA, dalam semua bahasa Discord: aplikasi baru yang ditulis dengan Rust (Phoenix) dan aplikasi lama.
 - Aplikasi baru (Phoenix): mode penjelajahan, seperti di halaman web dan di aplikasi lama: panah membaca jendela, tombol navigasi cepat berfungsi (H untuk setiap pesan, D untuk wilayah, B, K, E, F...), NVDA+F7 mendaftar elemen, Enter mengaktifkan, Shift dengan panah memilih teks.
-- Aplikasi baru: halaman mengikuti Discord tanpa jeda, saat berpindah saluran dan saat pesan baru masuk.
+- Aplikasi baru: halaman mengikuti Discord tanpa jeda, saat berpindah saluran dan saat pesan baru masuk. NVDA mengucapkan siapa yang sedang mengetik dan, jika Anda mau, membacakan pesan baru begitu masuk (NVDA+alt+a); NVDA+alt+i membacakan lagi pesan-pesan terakhir tanpa berpindah.
 - Aplikasi baru: kotak masuk, pengaturan, Soundboard, dan berbagi layar adalah dialog dengan judul dan wilayah yang sama seperti Discord di peramban web.
 - Aplikasi baru: mikrofon dan suara adalah sakelar (tombol X), seperti di aplikasi lama; Ctrl+Shift+M dan Ctrl+Shift+D menyebutkan apa yang berubah. Tombol Aplikasi: menu elemen tempat Anda berada; panah tidak lagi tersangkut di kotak centang menu.
 - Aplikasi baru: ejaan dengan pemeriksa ejaan Windows, dalam bahasa Anda (aplikasi ini tidak melaporkan kesalahan ke NVDA): terdengar suara saat Anda mengetik kata yang salah eja, NVDA+alt+f mendaftar kesalahan di kolom, dan tombol Aplikasi pada kata yang salah eja menawarkan perbaikan. Di kanal suara, NVDA+alt+p mengumumkan ping koneksi.
@@ -2351,7 +2711,8 @@ def verifier():
 			erreurs.append("%s : deux choix du menu des corrections ont la même lettre" % langue)
 		# Les cases et les boutons du panneau des paramètres : une lettre de raccourci chacune.
 		cases = [textes[PHRASES.index(p)] for p in (
-			"Use &browse mode in the new Discord app", "Check for &updates on GitHub automatically",
+			"Use &browse mode in the new Discord app", "Read &new messages of the open channel automatically",
+			"Report who is &typing in the open conversation", "Check for &updates on GitHub automatically",
 			"Also offer &pre-release versions (test versions)", "Check for a &stable update", "Check for a pre-&release")]
 		lettresCases = [t[t.index("&") + 1].lower() for t in cases if "&" in t]
 		if len(set(lettresCases)) != len(lettresCases):

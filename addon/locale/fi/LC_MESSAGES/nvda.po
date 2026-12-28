@@ -175,6 +175,42 @@ msgstr "Discord App Access päivitetään Lisäosakaupasta"
 msgid "This command is for the new Discord app"
 msgstr "Tämä komento on uutta Discord-sovellusta varten"
 
+msgid "New messages: {count}"
+msgstr "Uusia viestejä: {count}"
+
+msgid "No messages here"
+msgstr "Täällä ei ole viestejä"
+
+msgid "No older message loaded"
+msgstr "Vanhempaa viestiä ei ole ladattu"
+
+msgid "Nobody is typing"
+msgstr "Kukaan ei kirjoita"
+
+msgid "Discord: turn the automatic reading of new messages on or off"
+msgstr "Discord: ota uusien viestien automaattinen lukeminen käyttöön tai poista se käytöstä"
+
+msgid "New messages are read automatically"
+msgstr "Uudet viestit luetaan automaattisesti"
+
+msgid "New messages are not read automatically"
+msgstr "Uusia viestejä ei lueta automaattisesti"
+
+msgid "Discord: read the last message, then the previous ones, without moving"
+msgstr "Discord: lue viimeinen viesti, sitten edelliset, siirtymättä"
+
+msgid "Discord: read the next message, up to the last one, without moving"
+msgstr "Discord: lue seuraava viesti viimeiseen asti, siirtymättä"
+
+msgid "Discord: report who is typing"
+msgstr "Discord: ilmoita, kuka kirjoittaa"
+
+msgid "Read &new messages of the open channel automatically"
+msgstr "&Lue avoimen kanavan uudet viestit automaattisesti"
+
+msgid "Report who is &typing in the open conversation"
+msgstr "&Ilmoita, kuka kirjoittaa avoimessa keskustelussa"
+
 msgid "&Install now"
 msgstr "&Asenna nyt"
 

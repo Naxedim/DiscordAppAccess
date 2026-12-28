@@ -175,6 +175,42 @@ msgstr "Discord App Access được Add-on Store cập nhật"
 msgid "This command is for the new Discord app"
 msgstr "Lệnh này dành cho ứng dụng Discord mới"
 
+msgid "New messages: {count}"
+msgstr "Tin nhắn mới: {count}"
+
+msgid "No messages here"
+msgstr "Không có tin nhắn ở đây"
+
+msgid "No older message loaded"
+msgstr "Chưa tải tin nhắn cũ hơn"
+
+msgid "Nobody is typing"
+msgstr "Không có ai đang gõ"
+
+msgid "Discord: turn the automatic reading of new messages on or off"
+msgstr "Discord: bật hoặc tắt tự động đọc tin nhắn mới"
+
+msgid "New messages are read automatically"
+msgstr "Tin nhắn mới được đọc tự động"
+
+msgid "New messages are not read automatically"
+msgstr "Tin nhắn mới không được đọc tự động"
+
+msgid "Discord: read the last message, then the previous ones, without moving"
+msgstr "Discord: đọc tin nhắn cuối cùng, rồi các tin nhắn trước đó, không di chuyển"
+
+msgid "Discord: read the next message, up to the last one, without moving"
+msgstr "Discord: đọc tin nhắn tiếp theo, cho đến tin cuối cùng, không di chuyển"
+
+msgid "Discord: report who is typing"
+msgstr "Discord: thông báo ai đang gõ"
+
+msgid "Read &new messages of the open channel automatically"
+msgstr "Tự động đọc tin &nhắn mới của kênh đang mở"
+
+msgid "Report who is &typing in the open conversation"
+msgstr "Thông báo ai đang &gõ trong cuộc trò chuyện đang mở"
+
 msgid "&Install now"
 msgstr "&Cài đặt ngay"
 

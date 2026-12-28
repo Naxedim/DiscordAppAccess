@@ -175,6 +175,42 @@ msgstr "Discord App Access 由 Add-on Store 更新"
 msgid "This command is for the new Discord app"
 msgstr "此指令用於 Discord 新應用程式"
 
+msgid "New messages: {count}"
+msgstr "新訊息：{count}"
+
+msgid "No messages here"
+msgstr "這裡沒有訊息"
+
+msgid "No older message loaded"
+msgstr "沒有載入更早的訊息"
+
+msgid "Nobody is typing"
+msgstr "沒有人正在輸入"
+
+msgid "Discord: turn the automatic reading of new messages on or off"
+msgstr "Discord：開啟或關閉新訊息的自動朗讀"
+
+msgid "New messages are read automatically"
+msgstr "自動朗讀新訊息"
+
+msgid "New messages are not read automatically"
+msgstr "不自動朗讀新訊息"
+
+msgid "Discord: read the last message, then the previous ones, without moving"
+msgstr "Discord：不移動位置，朗讀最後一則訊息，然後朗讀之前的訊息"
+
+msgid "Discord: read the next message, up to the last one, without moving"
+msgstr "Discord：不移動位置，朗讀下一則訊息，直到最後一則"
+
+msgid "Discord: report who is typing"
+msgstr "Discord：報告誰正在輸入"
+
+msgid "Read &new messages of the open channel automatically"
+msgstr "自動朗讀已開啟頻道的新訊息(&N)"
+
+msgid "Report who is &typing in the open conversation"
+msgstr "報告已開啟對話中誰正在輸入(&T)"
+
 msgid "&Install now"
 msgstr "立即安裝(&I)"
 

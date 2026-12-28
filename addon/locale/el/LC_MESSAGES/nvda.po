@@ -175,6 +175,42 @@ msgstr "Το Discord App Access ενημερώνεται από το Add-on Stor
 msgid "This command is for the new Discord app"
 msgstr "Αυτή η εντολή είναι για τη νέα εφαρμογή Discord"
 
+msgid "New messages: {count}"
+msgstr "Νέα μηνύματα: {count}"
+
+msgid "No messages here"
+msgstr "Δεν υπάρχουν μηνύματα εδώ"
+
+msgid "No older message loaded"
+msgstr "Δεν έχει φορτωθεί παλαιότερο μήνυμα"
+
+msgid "Nobody is typing"
+msgstr "Δεν γράφει κανείς"
+
+msgid "Discord: turn the automatic reading of new messages on or off"
+msgstr "Discord: ενεργοποίηση ή απενεργοποίηση της αυτόματης ανάγνωσης νέων μηνυμάτων"
+
+msgid "New messages are read automatically"
+msgstr "Τα νέα μηνύματα διαβάζονται αυτόματα"
+
+msgid "New messages are not read automatically"
+msgstr "Τα νέα μηνύματα δεν διαβάζονται αυτόματα"
+
+msgid "Discord: read the last message, then the previous ones, without moving"
+msgstr "Discord: ανάγνωση του τελευταίου μηνύματος και μετά των προηγούμενων, χωρίς μετακίνηση"
+
+msgid "Discord: read the next message, up to the last one, without moving"
+msgstr "Discord: ανάγνωση του επόμενου μηνύματος, μέχρι το τελευταίο, χωρίς μετακίνηση"
+
+msgid "Discord: report who is typing"
+msgstr "Discord: ανακοίνωση του ποιος γράφει"
+
+msgid "Read &new messages of the open channel automatically"
+msgstr "Αυτόματη ανάγνωση των &νέων μηνυμάτων του ανοιχτού καναλιού"
+
+msgid "Report who is &typing in the open conversation"
+msgstr "Ανακοίνωση του ποιος &γράφει στην ανοιχτή συνομιλία"
+
 msgid "&Install now"
 msgstr "&Εγκατάσταση τώρα"
 

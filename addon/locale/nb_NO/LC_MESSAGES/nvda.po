@@ -175,6 +175,42 @@ msgstr "Discord App Access oppdateres av Add-on Store"
 msgid "This command is for the new Discord app"
 msgstr "Denne kommandoen er for den nye Discord-appen"
 
+msgid "New messages: {count}"
+msgstr "Nye meldinger: {count}"
+
+msgid "No messages here"
+msgstr "Ingen meldinger her"
+
+msgid "No older message loaded"
+msgstr "Ingen eldre melding lastet inn"
+
+msgid "Nobody is typing"
+msgstr "Ingen skriver"
+
+msgid "Discord: turn the automatic reading of new messages on or off"
+msgstr "Discord: slå automatisk opplesing av nye meldinger på eller av"
+
+msgid "New messages are read automatically"
+msgstr "Nye meldinger leses opp automatisk"
+
+msgid "New messages are not read automatically"
+msgstr "Nye meldinger leses ikke opp automatisk"
+
+msgid "Discord: read the last message, then the previous ones, without moving"
+msgstr "Discord: les opp den siste meldingen, deretter de forrige, uten å flytte deg"
+
+msgid "Discord: read the next message, up to the last one, without moving"
+msgstr "Discord: les opp neste melding, frem til den siste, uten å flytte deg"
+
+msgid "Discord: report who is typing"
+msgstr "Discord: si hvem som skriver"
+
+msgid "Read &new messages of the open channel automatically"
+msgstr "&Les opp nye meldinger i den åpne kanalen automatisk"
+
+msgid "Report who is &typing in the open conversation"
+msgstr "Si hvem som s&kriver i den åpne samtalen"
+
 msgid "&Install now"
 msgstr "&Installer nå"
 

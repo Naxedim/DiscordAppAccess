@@ -175,6 +175,42 @@ msgstr "Discord App Access는 추가기능 스토어에서 업데이트됩니다
 msgid "This command is for the new Discord app"
 msgstr "이 명령은 새 Discord 앱용입니다"
 
+msgid "New messages: {count}"
+msgstr "새 메시지: {count}"
+
+msgid "No messages here"
+msgstr "여기에는 메시지가 없음"
+
+msgid "No older message loaded"
+msgstr "더 오래된 메시지가 로드되지 않음"
+
+msgid "Nobody is typing"
+msgstr "입력 중인 사람 없음"
+
+msgid "Discord: turn the automatic reading of new messages on or off"
+msgstr "Discord: 새 메시지 자동 읽기 켜기 또는 끄기"
+
+msgid "New messages are read automatically"
+msgstr "새 메시지를 자동으로 읽음"
+
+msgid "New messages are not read automatically"
+msgstr "새 메시지를 자동으로 읽지 않음"
+
+msgid "Discord: read the last message, then the previous ones, without moving"
+msgstr "Discord: 위치를 옮기지 않고 마지막 메시지, 그다음 이전 메시지 읽기"
+
+msgid "Discord: read the next message, up to the last one, without moving"
+msgstr "Discord: 위치를 옮기지 않고 마지막 메시지까지 다음 메시지 읽기"
+
+msgid "Discord: report who is typing"
+msgstr "Discord: 입력 중인 사람 알리기"
+
+msgid "Read &new messages of the open channel automatically"
+msgstr "열린 채널의 새 메시지 자동으로 읽기(&N)"
+
+msgid "Report who is &typing in the open conversation"
+msgstr "열린 대화에서 입력 중인 사람 알리기(&T)"
+
 msgid "&Install now"
 msgstr "지금 설치(&I)"
 

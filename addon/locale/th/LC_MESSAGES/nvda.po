@@ -175,6 +175,42 @@ msgstr "Discord App Access อัปเดตผ่าน Add-on Store"
 msgid "This command is for the new Discord app"
 msgstr "คำสั่งนี้ใช้กับแอป Discord ใหม่"
 
+msgid "New messages: {count}"
+msgstr "ข้อความใหม่: {count}"
+
+msgid "No messages here"
+msgstr "ไม่มีข้อความที่นี่"
+
+msgid "No older message loaded"
+msgstr "ไม่มีข้อความเก่ากว่านี้ที่โหลดไว้"
+
+msgid "Nobody is typing"
+msgstr "ไม่มีใครกำลังพิมพ์"
+
+msgid "Discord: turn the automatic reading of new messages on or off"
+msgstr "Discord: เปิดหรือปิดการอ่านข้อความใหม่อัตโนมัติ"
+
+msgid "New messages are read automatically"
+msgstr "อ่านข้อความใหม่โดยอัตโนมัติ"
+
+msgid "New messages are not read automatically"
+msgstr "ไม่อ่านข้อความใหม่โดยอัตโนมัติ"
+
+msgid "Discord: read the last message, then the previous ones, without moving"
+msgstr "Discord: อ่านข้อความล่าสุด แล้วอ่านข้อความก่อนหน้า โดยไม่ย้ายตำแหน่ง"
+
+msgid "Discord: read the next message, up to the last one, without moving"
+msgstr "Discord: อ่านข้อความถัดไปจนถึงข้อความล่าสุด โดยไม่ย้ายตำแหน่ง"
+
+msgid "Discord: report who is typing"
+msgstr "Discord: แจ้งว่าใครกำลังพิมพ์"
+
+msgid "Read &new messages of the open channel automatically"
+msgstr "อ่านข้อความใหม่ของช่องที่เปิดอยู่โดยอัตโนมัติ(&N)"
+
+msgid "Report who is &typing in the open conversation"
+msgstr "แจ้งว่าใครกำลังพิมพ์ในการสนทนาที่เปิดอยู่(&T)"
+
 msgid "&Install now"
 msgstr "ติดตั้งทันที(&I)"
 

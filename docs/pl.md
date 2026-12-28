@@ -22,6 +22,9 @@ Te klawisze działają tylko w Discordzie. Te, które zaczynają się od NVDA+al
 - Applications lub Shift+F10: menu elementu, na którym jesteś; na błędnie napisanym słowie poprawki.
 - NVDA+alt+f: wyświetl listę błędów pisowni w polu wiadomości.
 - NVDA+alt+p: na kanale głosowym wypowiedz ping; po dwukrotnym naciśnięciu także średnią i utratę pakietów (nowa aplikacja).
+- NVDA+alt+i: przeczytaj ostatnią wiadomość, potem poprzednie; NVDA+alt+o wraca w stronę ostatniej. Zostajesz tam, gdzie jesteś, nawet w połowie zdania (nowa aplikacja).
+- NVDA+alt+a: czytaj automatycznie nowe wiadomości lub przestań to robić (nowa aplikacja).
+- NVDA+alt+e: powiedz, kto pisze (nowa aplikacja).
 - Ctrl+Shift+M i Ctrl+Shift+D: klawisze Discorda dla mikrofonu i dźwięku; NVDA mówi, co się zmieniło.
 - Ctrl+6: otwórz 6. serwer na klawiaturach, na których ten klawisz daje „-” (francuski AZERTY).
 - NVDA+alt+m: powrót do ostatniej opcji menu (starsza aplikacja).
@@ -30,9 +33,11 @@ Te klawisze działają tylko w Discordzie. Te, które zaczynają się od NVDA+al
 
 ## Ustawienia
 
-W ustawieniach NVDA kategoria Discord App Access ma trzy opcje i dwa przyciski:
+W ustawieniach NVDA kategoria Discord App Access ma pięć opcji i dwa przyciski:
 
 - Używaj trybu przeglądania w nowej aplikacji Discord (domyślnie włączone). Gdy jest wyłączone, dodatek nie tworzy strony: korzystasz z własnego dostępu z klawiatury w Discordzie (Tab, strzałki, F6), a wszystkie klawisze Discorda trafiają do niego, na przykład Q, R lub E na wiadomości. NVDA+alt+n robi to samo. Starsza aplikacja się nie zmienia.
+- Czytaj automatycznie nowe wiadomości z otwartego kanału (domyślnie wyłączone): NVDA podaje autora i treść każdej przychodzącej wiadomości, gdy pozostajesz w polu wiadomości. Na bardzo aktywnym kanale mówi często. NVDA+alt+a robi to samo.
+- Mów, kto pisze w otwartej rozmowie (domyślnie włączone), jak w starszej aplikacji.
 - Automatycznie sprawdzaj aktualizacje na GitHub (nie jest pokazywane, gdy dodatek pochodzi z Add-on Store).
 - Oferuj także wersje wstępne (domyślnie wyłączone; nie jest pokazywane, gdy dodatek pochodzi z Add-on Store). Wersje wstępne to wersje testowe publikowane w serwisie GitHub przed oficjalną. Są mniej przetestowane i mogą zawierać więcej błędów niż wersje stabilne.
 - Szukaj stabilnej wersji i Szukaj wersji wstępnej: dwa przyciski, które od razu sprawdzają GitHub (nie są pokazywane, gdy dodatek pochodzi z Add-on Store).
@@ -74,6 +79,14 @@ GNU General Public License version 2. Autor: Naxedim.
 ## Informacje o wersjach
 
 Najnowsza wersja jest na początku.
+
+### 1.4.4
+
+#### Nowości
+
+- Nowa aplikacja: NVDA może czytać nowe wiadomości z otwartego kanału, gdy tylko nadejdą. Domyślnie wyłączone; NVDA+alt+a włącza to lub wyłącza.
+- Nowa aplikacja: NVDA+alt+i i NVDA+alt+o ponownie czytają ostatnie wiadomości bez opuszczania pola wiadomości.
+- Nowa aplikacja: NVDA mówi, kto pisze, jak w starszej aplikacji; NVDA+alt+e mówi to na żądanie.
 
 ### 1.4.3
 

@@ -22,6 +22,9 @@ Estas teclas funcionam somente no Discord. As que começam com NVDA+alt podem se
 - Applications ou Shift+F10: menu do elemento em que você está; em uma palavra com erro ortográfico, as correções.
 - NVDA+alt+f: listar os erros de ortografia do campo de mensagem.
 - NVDA+alt+p: em um canal de voz, dizer o ping; pressionado duas vezes, também a média e a perda de pacotes (novo aplicativo).
+- NVDA+alt+i: ler a última mensagem e depois as anteriores; NVDA+alt+o volta em direção à última. Você fica onde está, mesmo no meio de uma frase (novo aplicativo).
+- NVDA+alt+a: ler automaticamente as mensagens novas, ou parar (novo aplicativo).
+- NVDA+alt+e: dizer quem está digitando (novo aplicativo).
 - Ctrl+Shift+M e Ctrl+Shift+D: teclas do Discord para microfone e som; o NVDA diz o que mudou.
 - Ctrl+6: abrir o 6º servidor, em teclados em que essa tecla dá "-" (AZERTY francês).
 - NVDA+alt+m: voltar à última opção do menu (aplicativo antigo).
@@ -30,9 +33,11 @@ Estas teclas funcionam somente no Discord. As que começam com NVDA+alt podem se
 
 ## Configurações
 
-Nas configurações do NVDA, a categoria Discord App Access tem três opções e dois botões:
+Nas configurações do NVDA, a categoria Discord App Access tem cinco opções e dois botões:
 
 - Usar o modo de navegação no novo aplicativo do Discord (ativada por padrão). Quando está desativada, o complemento não cria nenhuma página: você usa o acesso por teclado do próprio Discord (Tab, setas, F6), e todas as teclas do Discord chegam a ele, como Q, R ou E em uma mensagem. NVDA+alt+n faz o mesmo. O aplicativo antigo não muda.
+- Ler automaticamente as mensagens novas do canal aberto (desativado por padrão): o NVDA diz o autor e o texto de cada mensagem que chega, enquanto você continua no campo de mensagem. Em um canal muito ativo, ele fala com frequência. NVDA+alt+a faz o mesmo.
+- Dizer quem está digitando na conversa aberta (ativado por padrão), como no aplicativo antigo.
 - Procurar atualizações no GitHub automaticamente (não é mostrada quando o complemento vem da Add-on Store).
 - Oferecer também pré-lançamentos (desativada por padrão; não é mostrada quando o complemento vem da Add-on Store). As versões de pré-lançamento são versões de teste publicadas no GitHub antes da oficial. Elas são menos testadas e podem ter mais erros do que as versões estáveis.
 - Procurar uma versão estável e Procurar um pré-lançamento: dois botões que consultam o GitHub na hora (não são mostrados quando o complemento vem da Add-on Store).
@@ -74,6 +79,14 @@ GNU General Public License version 2. Autor: Naxedim.
 ## Notas de versão
 
 A versão mais recente vem primeiro.
+
+### 1.4.4
+
+#### Novidades
+
+- Novo aplicativo: o NVDA pode ler as mensagens novas do canal aberto assim que chegam. Desativado por padrão; NVDA+alt+a ativa ou desativa.
+- Novo aplicativo: NVDA+alt+i e NVDA+alt+o releem as últimas mensagens sem sair do campo de mensagem.
+- Novo aplicativo: o NVDA diz quem está digitando, como no aplicativo antigo; NVDA+alt+e diz isso quando você pede.
 
 ### 1.4.3
 

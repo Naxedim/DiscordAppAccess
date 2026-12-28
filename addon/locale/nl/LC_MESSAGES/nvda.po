@@ -175,6 +175,42 @@ msgstr "Discord App Access wordt bijgewerkt door de Add-on Store"
 msgid "This command is for the new Discord app"
 msgstr "Deze opdracht is voor de nieuwe Discord-app"
 
+msgid "New messages: {count}"
+msgstr "Nieuwe berichten: {count}"
+
+msgid "No messages here"
+msgstr "Geen berichten hier"
+
+msgid "No older message loaded"
+msgstr "Geen ouder bericht geladen"
+
+msgid "Nobody is typing"
+msgstr "Niemand is aan het typen"
+
+msgid "Discord: turn the automatic reading of new messages on or off"
+msgstr "Discord: automatisch voorlezen van nieuwe berichten in- of uitschakelen"
+
+msgid "New messages are read automatically"
+msgstr "Nieuwe berichten worden automatisch voorgelezen"
+
+msgid "New messages are not read automatically"
+msgstr "Nieuwe berichten worden niet automatisch voorgelezen"
+
+msgid "Discord: read the last message, then the previous ones, without moving"
+msgstr "Discord: het laatste bericht voorlezen, daarna de vorige, zonder te verplaatsen"
+
+msgid "Discord: read the next message, up to the last one, without moving"
+msgstr "Discord: het volgende bericht voorlezen, tot het laatste, zonder te verplaatsen"
+
+msgid "Discord: report who is typing"
+msgstr "Discord: melden wie er aan het typen is"
+
+msgid "Read &new messages of the open channel automatically"
+msgstr "&Nieuwe berichten van het geopende kanaal automatisch voorlezen"
+
+msgid "Report who is &typing in the open conversation"
+msgstr "&Melden wie er aan het typen is in het geopende gesprek"
+
 msgid "&Install now"
 msgstr "Nu &installeren"
 

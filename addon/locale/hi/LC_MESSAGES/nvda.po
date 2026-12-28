@@ -175,6 +175,42 @@ msgstr "Discord App Access को Add-on Store अपडेट करता ह�
 msgid "This command is for the new Discord app"
 msgstr "यह आदेश Discord के नए ऐप के लिए है"
 
+msgid "New messages: {count}"
+msgstr "नए संदेश: {count}"
+
+msgid "No messages here"
+msgstr "यहाँ कोई संदेश नहीं है"
+
+msgid "No older message loaded"
+msgstr "इससे पुराना कोई संदेश लोड नहीं है"
+
+msgid "Nobody is typing"
+msgstr "कोई टाइप नहीं कर रहा है"
+
+msgid "Discord: turn the automatic reading of new messages on or off"
+msgstr "Discord: नए संदेशों को अपने आप पढ़ना चालू या बंद करें"
+
+msgid "New messages are read automatically"
+msgstr "नए संदेश अपने आप पढ़े जाते हैं"
+
+msgid "New messages are not read automatically"
+msgstr "नए संदेश अपने आप नहीं पढ़े जाते"
+
+msgid "Discord: read the last message, then the previous ones, without moving"
+msgstr "Discord: अपनी जगह से हटे बिना आखिरी संदेश, फिर उससे पहले के संदेश पढ़ें"
+
+msgid "Discord: read the next message, up to the last one, without moving"
+msgstr "Discord: अपनी जगह से हटे बिना अगला संदेश, आखिरी संदेश तक पढ़ें"
+
+msgid "Discord: report who is typing"
+msgstr "Discord: बताएँ कि कौन टाइप कर रहा है"
+
+msgid "Read &new messages of the open channel automatically"
+msgstr "खुले चैनल के नए संदेश अपने आप पढ़ें(&N)"
+
+msgid "Report who is &typing in the open conversation"
+msgstr "खुली बातचीत में कौन टाइप कर रहा है, यह बताएँ(&T)"
+
 msgid "&Install now"
 msgstr "अभी स्थापित करें(&I)"
 

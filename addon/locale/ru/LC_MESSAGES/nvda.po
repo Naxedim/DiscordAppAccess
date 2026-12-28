@@ -175,6 +175,42 @@ msgstr "Discord App Access обновляется через Магазин до
 msgid "This command is for the new Discord app"
 msgstr "Эта команда предназначена для нового приложения Discord"
 
+msgid "New messages: {count}"
+msgstr "Новых сообщений: {count}"
+
+msgid "No messages here"
+msgstr "Здесь нет сообщений"
+
+msgid "No older message loaded"
+msgstr "Более старые сообщения не загружены"
+
+msgid "Nobody is typing"
+msgstr "Никто не печатает"
+
+msgid "Discord: turn the automatic reading of new messages on or off"
+msgstr "Discord: включить или выключить автоматическое чтение новых сообщений"
+
+msgid "New messages are read automatically"
+msgstr "Новые сообщения читаются автоматически"
+
+msgid "New messages are not read automatically"
+msgstr "Новые сообщения не читаются автоматически"
+
+msgid "Discord: read the last message, then the previous ones, without moving"
+msgstr "Discord: прочитать последнее сообщение, затем предыдущие, не перемещаясь"
+
+msgid "Discord: read the next message, up to the last one, without moving"
+msgstr "Discord: прочитать следующее сообщение, вплоть до последнего, не перемещаясь"
+
+msgid "Discord: report who is typing"
+msgstr "Discord: сообщить, кто печатает"
+
+msgid "Read &new messages of the open channel automatically"
+msgstr "&Автоматически читать новые сообщения открытого канала"
+
+msgid "Report who is &typing in the open conversation"
+msgstr "Сообщать, &кто печатает в открытой беседе"
+
 msgid "&Install now"
 msgstr "&Установить сейчас"
 

@@ -22,6 +22,9 @@ Nämä näppäimet toimivat vain Discordissa. NVDA+alt-alkuisia voi muuttaa: ava
 - Sovellus tai Vaihto+F10: kohteen valikko, jonka kohdalla olet; väärin kirjoitetulla sanalla korjausehdotukset.
 - NVDA+alt+f: luettelee viestikentän oikeinkirjoitusvirheet.
 - NVDA+alt+p: äänikanavalla kertoo pingin; kahdesti painettuna myös keskiarvon ja pakettihävikin (uusi sovellus).
+- NVDA+alt+i: lukee viimeisen viestin, sitten edelliset; NVDA+alt+o palaa kohti viimeistä. Pysyt paikallasi, vaikka lause olisi kesken (uusi sovellus).
+- NVDA+alt+a: lukee uudet viestit automaattisesti tai lopettaa sen (uusi sovellus).
+- NVDA+alt+e: kertoo, kuka kirjoittaa (uusi sovellus).
 - Ctrl+Vaihto+M ja Ctrl+Vaihto+D: Discordin näppäimet mikrofonille ja äänelle; NVDA kertoo, mikä muuttui.
 - Ctrl+6: avaa 6. palvelimen näppäimistöillä, joilla tämä näppäin antaa "-" (ranskalainen AZERTY).
 - NVDA+alt+m: takaisin viimeiseen valikon vaihtoehtoon (vanhempi sovellus).
@@ -30,9 +33,11 @@ Nämä näppäimet toimivat vain Discordissa. NVDA+alt-alkuisia voi muuttaa: ava
 
 ## Asetukset
 
-NVDA:n asetuksissa Discord App Access -luokassa on kolme vaihtoehtoa ja kaksi painiketta:
+NVDA:n asetuksissa Discord App Access -luokassa on viisi vaihtoehtoa ja kaksi painiketta:
 
 - Käytä selaustilaa uudessa Discord-sovelluksessa (oletuksena päällä). Kun se on pois päältä, lisäosa ei luo sivua: käytät Discordin omaa näppäimistökäyttöä (Tab, nuolet, F6), ja kaikki Discordin näppäimet välittyvät sille, kuten Q, R tai E viestin kohdalla. NVDA+alt+n tekee saman. Vanhempi sovellus ei muutu.
+- Lue avoimen kanavan uudet viestit automaattisesti (oletuksena pois käytöstä): NVDA kertoo jokaisen saapuvan viestin kirjoittajan ja tekstin, kun pysyt viestikentässä. Hyvin vilkkaalla kanavalla se puhuu usein. NVDA+alt+a tekee saman.
+- Ilmoita, kuka kirjoittaa avoimessa keskustelussa (oletuksena käytössä), kuten vanhemmassa sovelluksessa.
 - Tarkista päivitykset GitHubista automaattisesti (ei näy, kun lisäosa on peräisin Lisäosakaupasta).
 - Tarjoa myös esiversiot (oletuksena pois päältä; ei näy, kun lisäosa on peräisin Lisäosakaupasta). Esiversiot ovat testiversioita, jotka julkaistaan GitHubissa ennen virallista versiota. Ne on testattu vähemmän ja niissä voi olla enemmän virheitä kuin vakaissa versioissa.
 - Etsi vakaa versio ja Etsi esiversio: kaksi painiketta, jotka etsivät GitHubista heti (eivät näy, kun lisäosa on peräisin Lisäosakaupasta).
@@ -74,6 +79,14 @@ GNU General Public License version 2. Tekijä: Naxedim.
 ## Julkaisutiedot
 
 Uusin versio on ensimmäisenä.
+
+### 1.4.4
+
+#### Uutta
+
+- Uusi sovellus: NVDA voi lukea avoimen kanavan uudet viestit heti niiden saapuessa. Oletuksena pois käytöstä; NVDA+alt+a ottaa sen käyttöön tai poistaa käytöstä.
+- Uusi sovellus: NVDA+alt+i ja NVDA+alt+o lukevat viimeiset viestit uudelleen poistumatta viestikentästä.
+- Uusi sovellus: NVDA kertoo, kuka kirjoittaa, kuten vanhemmassa sovelluksessa; NVDA+alt+e kertoo sen pyydettäessä.
 
 ### 1.4.3
 

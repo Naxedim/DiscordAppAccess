@@ -22,6 +22,9 @@ Disse tastene fungerer bare i Discord. De som begynner med NVDA+alt, kan endres:
 - Applications eller Shift+F10: menyen til elementet du står på; på et feilstavet ord, rettelsene.
 - NVDA+alt+f: list opp stavefeilene i meldingsfeltet.
 - NVDA+alt+p: i en talekanal, si pingen; ved to trykk også gjennomsnittet og pakketapet (nytt program).
+- NVDA+alt+i: les opp den siste meldingen, deretter de forrige; NVDA+alt+o går tilbake mot den siste. Du blir der du er, også midt i en setning (nytt program).
+- NVDA+alt+a: les opp nye meldinger automatisk, eller slutt med det (nytt program).
+- NVDA+alt+e: si hvem som skriver (nytt program).
 - Ctrl+Shift+M og Ctrl+Shift+D: Discords taster for mikrofon og lyd; NVDA sier hva som er endret.
 - Ctrl+6: åpne den sjette serveren, på tastaturer der denne tasten gir «-» (fransk AZERTY).
 - NVDA+alt+m: tilbake til det siste menyvalget (eldre program).
@@ -30,9 +33,11 @@ Disse tastene fungerer bare i Discord. De som begynner med NVDA+alt, kan endres:
 
 ## Innstillinger
 
-I NVDA-innstillingene har kategorien Discord App Access tre alternativer og to knapper:
+I NVDA-innstillingene har kategorien Discord App Access fem alternativer og to knapper:
 
 - Bruk nettmodus i den nye Discord-appen (på som standard). Når den er av, lager ikke tillegget noen side: du bruker Discords egen tastaturtilgang (Tab, piltaster, F6), og alle Discords taster når fram til Discord, for eksempel Q, R eller E på en melding. NVDA+alt+n gjør det samme. Det eldre programmet endres ikke.
+- Les opp nye meldinger i den åpne kanalen automatisk (av som standard): NVDA sier forfatteren og teksten i hver melding som kommer, mens du blir i meldingsfeltet. I en svært aktiv kanal snakker den ofte. NVDA+alt+a gjør det samme.
+- Si hvem som skriver i den åpne samtalen (på som standard), som i det eldre programmet.
 - Se etter oppdateringer på GitHub automatisk (vises ikke når tillegget kommer fra Add-on Store).
 - Tilby også forhåndsversjoner (av som standard; vises ikke når tillegget kommer fra Add-on Store). Forhåndsversjoner er testversjoner som utgis på GitHub før den offisielle versjonen. De er mindre testet og kan ha flere feil enn stabile versjoner.
 - Se etter en stabil versjon og Se etter en forhåndsversjon: to knapper som sjekker GitHub med en gang (vises ikke når tillegget kommer fra Add-on Store).
@@ -74,6 +79,14 @@ GNU General Public License version 2. Forfatter: Naxedim.
 ## Versjonsmerknader
 
 Den nyeste versjonen står først.
+
+### 1.4.4
+
+#### Nytt
+
+- Nytt program: NVDA kan lese opp nye meldinger i den åpne kanalen når de kommer. Av som standard; NVDA+alt+a slår det på eller av.
+- Nytt program: NVDA+alt+i og NVDA+alt+o leser opp de siste meldingene på nytt uten å forlate meldingsfeltet.
+- Nytt program: NVDA sier hvem som skriver, som i det eldre programmet; NVDA+alt+e sier det på forespørsel.
 
 ### 1.4.3
 

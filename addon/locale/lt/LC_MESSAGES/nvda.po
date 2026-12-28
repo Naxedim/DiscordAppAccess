@@ -175,6 +175,42 @@ msgstr "Discord App Access atnaujina priedų parduotuvė Add-on Store"
 msgid "This command is for the new Discord app"
 msgstr "Ši komanda skirta naujajai Discord programai"
 
+msgid "New messages: {count}"
+msgstr "Naujų žinučių: {count}"
+
+msgid "No messages here"
+msgstr "Čia nėra žinučių"
+
+msgid "No older message loaded"
+msgstr "Senesnių žinučių neįkelta"
+
+msgid "Nobody is typing"
+msgstr "Niekas nerašo"
+
+msgid "Discord: turn the automatic reading of new messages on or off"
+msgstr "Discord: įjungti arba išjungti automatinį naujų žinučių skaitymą"
+
+msgid "New messages are read automatically"
+msgstr "Naujos žinutės skaitomos automatiškai"
+
+msgid "New messages are not read automatically"
+msgstr "Naujos žinutės neskaitomos automatiškai"
+
+msgid "Discord: read the last message, then the previous ones, without moving"
+msgstr "Discord: perskaityti paskutinę žinutę, paskui ankstesnes, nepajudant iš vietos"
+
+msgid "Discord: read the next message, up to the last one, without moving"
+msgstr "Discord: perskaityti kitą žinutę, iki paskutinės, nepajudant iš vietos"
+
+msgid "Discord: report who is typing"
+msgstr "Discord: pranešti, kas rašo"
+
+msgid "Read &new messages of the open channel automatically"
+msgstr "&Automatiškai skaityti naujas atidaryto kanalo žinutes"
+
+msgid "Report who is &typing in the open conversation"
+msgstr "&Pranešti, kas rašo atidarytame pokalbyje"
+
 msgid "&Install now"
 msgstr "Į&diegti dabar"
 

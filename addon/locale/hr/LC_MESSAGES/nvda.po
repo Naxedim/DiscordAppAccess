@@ -175,6 +175,42 @@ msgstr "Discord App Access ažurira trgovina Add-on Store"
 msgid "This command is for the new Discord app"
 msgstr "Ova je naredba za novu aplikaciju Discord"
 
+msgid "New messages: {count}"
+msgstr "Nove poruke: {count}"
+
+msgid "No messages here"
+msgstr "Ovdje nema poruka"
+
+msgid "No older message loaded"
+msgstr "Nema učitane starije poruke"
+
+msgid "Nobody is typing"
+msgstr "Nitko ne piše"
+
+msgid "Discord: turn the automatic reading of new messages on or off"
+msgstr "Discord: uključi ili isključi automatsko čitanje novih poruka"
+
+msgid "New messages are read automatically"
+msgstr "Nove poruke čitaju se automatski"
+
+msgid "New messages are not read automatically"
+msgstr "Nove poruke ne čitaju se automatski"
+
+msgid "Discord: read the last message, then the previous ones, without moving"
+msgstr "Discord: pročitaj zadnju poruku, zatim prethodne, bez pomicanja"
+
+msgid "Discord: read the next message, up to the last one, without moving"
+msgstr "Discord: pročitaj sljedeću poruku, do zadnje, bez pomicanja"
+
+msgid "Discord: report who is typing"
+msgstr "Discord: izgovori tko piše"
+
+msgid "Read &new messages of the open channel automatically"
+msgstr "Automatski čitaj &nove poruke otvorenog kanala"
+
+msgid "Report who is &typing in the open conversation"
+msgstr "&Izgovori tko piše u otvorenom razgovoru"
+
 msgid "&Install now"
 msgstr "&Instaliraj sada"
 

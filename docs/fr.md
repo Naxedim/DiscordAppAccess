@@ -22,6 +22,9 @@ Ces touches ne marchent que dans Discord. Celles qui commencent par NVDA+alt se 
 - Applications ou Maj+F10 : menu de l'élément où l'on est ; sur un mot mal écrit, les corrections.
 - NVDA+alt+f : énumérer les fautes d'orthographe de la zone de message.
 - NVDA+alt+p : dans un salon vocal, dire le ping ; deux appuis : aussi la moyenne et la perte de paquets (nouvelle application).
+- NVDA+alt+i : lire le dernier message, puis les précédents ; NVDA+alt+o revient vers le dernier. On reste où l'on est, même au milieu d'une phrase (nouvelle application).
+- NVDA+alt+a : lire automatiquement les nouveaux messages, ou arrêter (nouvelle application).
+- NVDA+alt+e : dire qui est en train d'écrire (nouvelle application).
 - Ctrl+Maj+M et Ctrl+Maj+D : touches de Discord pour le micro et le son ; NVDA dit ce qui a changé.
 - Ctrl+6 : ouvrir le 6e serveur, sur les claviers où cette touche donne « - » (AZERTY).
 - NVDA+alt+m : revenir à la dernière option du menu (ancienne application).
@@ -30,9 +33,11 @@ Ces touches ne marchent que dans Discord. Celles qui commencent par NVDA+alt se 
 
 ## Paramètres
 
-Dans les paramètres de NVDA, la catégorie Discord App Access a trois options et deux boutons :
+Dans les paramètres de NVDA, la catégorie Discord App Access a cinq options et deux boutons :
 
 - Utiliser le mode navigation dans la nouvelle application Discord (activé par défaut). Désactivé, l'extension ne fait aucune page : on se sert de l'accessibilité propre à Discord (Tab, flèches, F6), et toutes les touches de Discord lui arrivent, comme Q, R ou E sur un message. NVDA+alt+n fait la même chose. L'ancienne application ne change pas.
+- Lire automatiquement les nouveaux messages du salon ouvert (désactivé par défaut) : NVDA dit l'auteur et le texte de chaque message qui arrive, pendant qu'on reste dans la zone de message. Dans un salon très actif, il parle souvent. NVDA+alt+a fait la même chose.
+- Dire qui est en train d'écrire dans la conversation ouverte (activé par défaut), comme dans l'ancienne application.
 - Chercher automatiquement une mise à jour sur GitHub (absente quand l'extension vient de l'Add-on Store).
 - Proposer aussi les préversions (désactivée par défaut ; absente quand l'extension vient de l'Add-on Store). Les préversions sont des versions d'essai publiées sur GitHub avant la version officielle. Elles sont moins testées et peuvent avoir plus de bugs que les versions stables.
 - Chercher une mise à jour stable, et Chercher une préversion : deux boutons qui cherchent tout de suite sur GitHub (absents quand l'extension vient de l'Add-on Store).
@@ -74,6 +79,14 @@ GNU General Public License version 2. Auteur : Naxedim.
 ## Notes de version
 
 La version la plus récente est en premier.
+
+### 1.4.4
+
+#### Nouveautés
+
+- Nouvelle application : NVDA peut lire les nouveaux messages du salon ouvert dès qu'ils arrivent. Désactivé par défaut ; NVDA+alt+a l'active ou le désactive.
+- Nouvelle application : NVDA+alt+i et NVDA+alt+o relisent les derniers messages sans quitter la zone de message.
+- Nouvelle application : NVDA dit qui est en train d'écrire, comme dans l'ancienne application ; NVDA+alt+e le dit à la demande.
 
 ### 1.4.3
 

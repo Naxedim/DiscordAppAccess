@@ -22,6 +22,9 @@ Tas pats pasirinkimas yra NVDA nustatymuose, kategorijoje Discord App Access: �
 - Applications arba Shift+F10: elemento, kuriame esate, meniu; ties klaidingai parašytu žodžiu – pataisymai.
 - NVDA+alt+f: išvardyti rašybos klaidas žinutės lauke.
 - NVDA+alt+p: balso kanale pasakyti ryšio vėlinimą (ping); paspaudus du kartus – ir vidurkį bei paketų praradimą (nauja programa).
+- NVDA+alt+i: perskaityti paskutinę žinutę, paskui ankstesnes; NVDA+alt+o grįžta link paskutinės. Liekate ten, kur esate, net sakinio viduryje (nauja programa).
+- NVDA+alt+a: automatiškai skaityti naujas žinutes arba nustoti tai daryti (nauja programa).
+- NVDA+alt+e: pasakyti, kas rašo (nauja programa).
 - Ctrl+Shift+M ir Ctrl+Shift+D: Discord klavišai mikrofonui ir garsui; NVDA pasako, kas pasikeitė.
 - Ctrl+6: atidaryti 6-ą serverį klaviatūrose, kuriose šis klavišas rašo „-“ (prancūziška AZERTY).
 - NVDA+alt+m: grįžti prie paskutinio meniu punkto (senesnė programa).
@@ -30,9 +33,11 @@ Tas pats pasirinkimas yra NVDA nustatymuose, kategorijoje Discord App Access: �
 
 ## Nustatymai
 
-NVDA nustatymuose kategorija Discord App Access turi tris parinktis ir du mygtukus:
+NVDA nustatymuose kategorija Discord App Access turi penkias parinktis ir du mygtukus:
 
 - Naudoti naršymo veikseną naujoje Discord programoje (pagal numatytuosius nustatymus įjungta). Kai išjungta, priedas nekuria puslapio: naudojatės paties Discord klaviatūros prieiga (Tab, rodyklės, F6), o visi Discord klavišai pasiekia Discord, pavyzdžiui, Q, R ar E ant žinutės. NVDA+alt+n daro tą patį. Senesnėje programoje niekas nesikeičia.
+- Automatiškai skaityti naujas atidaryto kanalo žinutes (pagal numatymą išjungta): NVDA pasako kiekvienos gautos žinutės autorių ir tekstą, kol liekate žinutės lauke. Labai aktyviame kanale jis kalba dažnai. NVDA+alt+a daro tą patį.
+- Pranešti, kas rašo atidarytame pokalbyje (pagal numatymą įjungta), kaip senesnėje programoje.
 - Automatiškai tikrinti naujinimus GitHub (nerodoma, kai priedas gautas iš priedų parduotuvės Add-on Store).
 - Siūlyti ir išankstines versijas (pagal numatytuosius nustatymus išjungta; nerodoma, kai priedas gautas iš priedų parduotuvės Add-on Store). Išankstinės versijos yra bandomosios versijos, skelbiamos GitHub prieš oficialiąją. Jos mažiau išbandytos ir gali turėti daugiau klaidų nei stabilios versijos.
 - Ieškoti stabilios versijos ir Ieškoti išankstinės versijos: du mygtukai, kurie iškart ieško GitHub (nerodomi, kai priedas gautas iš priedų parduotuvės Add-on Store).
@@ -74,6 +79,14 @@ GNU General Public License version 2. Autorius: Naxedim.
 ## Versijų pastabos
 
 Naujausia versija pateikiama pirma.
+
+### 1.4.4
+
+#### Naujovės
+
+- Nauja programa: NVDA gali skaityti naujas atidaryto kanalo žinutes, vos joms atėjus. Pagal numatymą išjungta; NVDA+alt+a tai įjungia arba išjungia.
+- Nauja programa: NVDA+alt+i ir NVDA+alt+o iš naujo perskaito paskutines žinutes neišeinant iš žinutės lauko.
+- Nauja programa: NVDA pasako, kas rašo, kaip senesnėje programoje; NVDA+alt+e tai pasako paprašius.
 
 ### 1.4.3
 

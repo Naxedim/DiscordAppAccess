@@ -12,7 +12,7 @@ Le reste est rangé par rôle :
 - _discordPhoenixCorrecteur : le correcteur d'orthographe de Windows ;
 - _discordPhoenixVoixEtServeurs : ping (NVDA+alt+p) et ouverture d'un serveur (Ctrl+6) ;
 - _discordPhoenixRapport : texte du rapport NVDA+alt+r ;
-- _discordPhoenixDocument et ses pièces : le mode navigation (voir ce module).
+- _discordPhoenixDocument et ses pièces : le mode navigation, et la conversation suivie sans bouger (voir ce module).
 Les touches (@script) restent ici : NVDA ne les prend que sur la classe du module d'application.
 """
 

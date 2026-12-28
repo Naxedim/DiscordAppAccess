@@ -22,6 +22,9 @@ Ove tipke rade samo u Discordu. One koje počinju s NVDA+alt mogu se promijeniti
 - Applications ili Shift+F10: izbornik elementa na kojem se nalaziš; na pogrešno napisanoj riječi, ispravci.
 - NVDA+alt+f: popis pravopisnih pogrešaka u polju za poruku.
 - NVDA+alt+p: u glasovnom kanalu, izgovori ping; dvaput pritisnuto, i prosjek i gubitak paketa (nova aplikacija).
+- NVDA+alt+i: pročitaj zadnju poruku, zatim prethodne; NVDA+alt+o vraća se prema zadnjoj. Ostajete gdje jeste, čak i usred rečenice (nova aplikacija).
+- NVDA+alt+a: automatski čitaj nove poruke ili prestani s tim (nova aplikacija).
+- NVDA+alt+e: izgovori tko piše (nova aplikacija).
 - Ctrl+Shift+M i Ctrl+Shift+D: Discordove tipke za mikrofon i zvuk; NVDA kaže što se promijenilo.
 - Ctrl+6: otvori 6. poslužitelj, na tipkovnicama na kojima ta tipka daje "-" (francuski AZERTY).
 - NVDA+alt+m: povratak na zadnju opciju izbornika (starija aplikacija).
@@ -30,9 +33,11 @@ Ove tipke rade samo u Discordu. One koje počinju s NVDA+alt mogu se promijeniti
 
 ## Postavke
 
-U NVDA postavkama kategorija Discord App Access ima tri opcije i dva gumba:
+U NVDA postavkama kategorija Discord App Access ima pet opcija i dva gumba:
 
 - Koristi modus pregleda u novoj aplikaciji Discord (prema zadanim postavkama uključeno). Kada je isključeno, dodatak ne stvara stranicu: koristite Discordov vlastiti pristup tipkovnicom (Tab, strelice, F6), a sve Discordove tipke stižu do njega, na primjer Q, R ili E na poruci. NVDA+alt+n radi isto. Starija aplikacija se ne mijenja.
+- Automatski čitaj nove poruke otvorenog kanala (zadano isključeno): NVDA izgovara autora i tekst svake pristigle poruke dok ostajete u polju za poruku. U vrlo aktivnom kanalu govori često. NVDA+alt+a radi isto.
+- Izgovori tko piše u otvorenom razgovoru (zadano uključeno), kao u starijoj aplikaciji.
 - Automatski provjeri ažuriranja na GitHubu (ne prikazuje se kada dodatak dolazi iz trgovine Add-on Store).
 - Nudi i probne verzije (prema zadanim postavkama isključeno; ne prikazuje se kada dodatak dolazi iz trgovine Add-on Store). Probne verzije su testne verzije objavljene na GitHubu prije službene. Manje su testirane i mogu imati više pogrešaka od stabilnih verzija.
 - Potraži stabilnu verziju i Potraži probnu verziju: dva gumba koja odmah traže na GitHubu (ne prikazuju se kada dodatak dolazi iz trgovine Add-on Store).
@@ -74,6 +79,14 @@ GNU General Public License version 2. Autor: Naxedim.
 ## Bilješke o izdanjima
 
 Najnovija verzija je prva.
+
+### 1.4.4
+
+#### Novo
+
+- Nova aplikacija: NVDA može čitati nove poruke otvorenog kanala čim stignu. Zadano isključeno; NVDA+alt+a to uključuje ili isključuje.
+- Nova aplikacija: NVDA+alt+i i NVDA+alt+o ponovno čitaju zadnje poruke bez napuštanja polja za poruku.
+- Nova aplikacija: NVDA izgovara tko piše, kao u starijoj aplikaciji; NVDA+alt+e to izgovara na zahtjev.
 
 ### 1.4.3
 

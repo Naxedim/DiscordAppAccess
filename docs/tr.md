@@ -22,6 +22,9 @@ Bu tuşlar yalnızca Discord'da çalışır. NVDA+alt ile başlayanlar değişti
 - Applications veya Shift+F10: üzerinde bulunduğunuz öğenin menüsü; yanlış yazılmış bir kelimede düzeltmeler.
 - NVDA+alt+f: mesaj alanındaki yazım hatalarını listele.
 - NVDA+alt+p: bir ses kanalında ping değerini söyle; iki kez basılırsa ortalamayı ve paket kaybını da söyler (yeni uygulama).
+- NVDA+alt+i: son mesajı, sonra öncekileri okur; NVDA+alt+o son mesaja doğru geri gider. Cümlenin ortasında bile olduğunuz yerde kalırsınız (yeni uygulama).
+- NVDA+alt+a: yeni mesajları otomatik okumayı açar veya kapatır (yeni uygulama).
+- NVDA+alt+e: kimin yazdığını söyler (yeni uygulama).
 - Ctrl+Shift+M ve Ctrl+Shift+D: Discord'un mikrofon ve ses tuşları; NVDA neyin değiştiğini söyler.
 - Ctrl+6: bu tuşun "-" verdiği klavyelerde (Fransız AZERTY) 6. sunucuyu aç.
 - NVDA+alt+m: son menü seçeneğine dön (eski uygulama).
@@ -30,9 +33,11 @@ Bu tuşlar yalnızca Discord'da çalışır. NVDA+alt ile başlayanlar değişti
 
 ## Ayarlar
 
-NVDA ayarlarında Discord App Access kategorisinin üç seçeneği ve iki düğmesi vardır:
+NVDA ayarlarında Discord App Access kategorisinin beş seçeneği ve iki düğmesi vardır:
 
 - Yeni Discord uygulamasında tarama kipini kullan (varsayılan olarak açık). Kapalıyken eklenti sayfa oluşturmaz: Discord'un kendi klavye erişimini (Tab, oklar, F6) kullanırsınız ve Discord'un tüm tuşları ona ulaşır, örneğin bir mesajda Q, R veya E. NVDA+alt+n aynı şeyi yapar. Eski uygulama değişmez.
+- Açık kanaldaki yeni mesajları otomatik oku (varsayılan olarak kapalı): siz mesaj alanında kalırken NVDA gelen her mesajın yazarını ve metnini söyler. Çok hareketli bir kanalda sık sık konuşur. NVDA+alt+a da aynı işi yapar.
+- Açık konuşmada kimin yazdığını bildir (varsayılan olarak açık), eski uygulamadaki gibi.
 - GitHub'da güncellemeleri otomatik denetle (eklenti Eklenti Mağazası'ndan geldiyse gösterilmez).
 - Ön sürümleri de sun (varsayılan olarak kapalı; eklenti Eklenti Mağazası'ndan geldiyse gösterilmez). Ön sürümler, resmî sürümden önce GitHub'da yayımlanan test sürümleridir. Daha az test edilmiştir ve kararlı sürümlerden daha fazla hata içerebilir.
 - Kararlı sürümü denetle ve Ön sürümü denetle: GitHub'da hemen arama yapan iki düğme (eklenti Eklenti Mağazası'ndan geldiyse gösterilmez).
@@ -74,6 +79,14 @@ GNU General Public License version 2. Yazar: Naxedim.
 ## Sürüm notları
 
 En yeni sürüm en üsttedir.
+
+### 1.4.4
+
+#### Yenilikler
+
+- Yeni uygulama: NVDA, açık kanaldaki yeni mesajları geldikleri anda okuyabilir. Varsayılan olarak kapalıdır; NVDA+alt+a bunu açar veya kapatır.
+- Yeni uygulama: NVDA+alt+i ve NVDA+alt+o, mesaj alanından çıkmadan son mesajları yeniden okur.
+- Yeni uygulama: NVDA, eski uygulamadaki gibi kimin yazdığını söyler; NVDA+alt+e bunu istendiğinde söyler.
 
 ### 1.4.3
 

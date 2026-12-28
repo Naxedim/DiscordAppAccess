@@ -22,6 +22,9 @@ Tombol-tombol ini hanya berfungsi di Discord. Tombol yang diawali NVDA+alt dapat
 - Applications atau Shift+F10: menu elemen yang sedang aktif; pada kata yang salah eja, koreksinya.
 - NVDA+alt+f: daftar kesalahan ejaan di kolom pesan.
 - NVDA+alt+p: di saluran suara, ucapkan ping; ditekan dua kali, juga rata-rata dan kehilangan paket (aplikasi baru).
+- NVDA+alt+i: bacakan pesan terakhir, lalu pesan sebelumnya; NVDA+alt+o kembali ke arah pesan terakhir. Anda tetap di tempat, bahkan di tengah kalimat (aplikasi baru).
+- NVDA+alt+a: bacakan pesan baru secara otomatis, atau hentikan (aplikasi baru).
+- NVDA+alt+e: ucapkan siapa yang sedang mengetik (aplikasi baru).
 - Ctrl+Shift+M dan Ctrl+Shift+D: tombol Discord untuk mikrofon dan suara; NVDA menyebutkan apa yang berubah.
 - Ctrl+6: buka server ke-6, pada keyboard yang tombol ini menghasilkan "-" (AZERTY Prancis).
 - NVDA+alt+m: kembali ke opsi menu terakhir (aplikasi lama).
@@ -30,9 +33,11 @@ Tombol-tombol ini hanya berfungsi di Discord. Tombol yang diawali NVDA+alt dapat
 
 ## Pengaturan
 
-Di pengaturan NVDA, kategori Discord App Access memiliki tiga opsi dan dua tombol:
+Di pengaturan NVDA, kategori Discord App Access memiliki lima opsi dan dua tombol:
 
 - Gunakan mode jelajah di aplikasi Discord baru (aktif secara default). Saat nonaktif, add-on tidak membuat halaman: Anda memakai akses keyboard bawaan Discord (Tab, tombol panah, F6), dan semua tombol Discord diteruskan ke Discord, seperti Q, R atau E pada sebuah pesan. NVDA+alt+n melakukan hal yang sama. Aplikasi lama tidak berubah.
+- Bacakan otomatis pesan baru di kanal yang terbuka (nonaktif secara bawaan): NVDA mengucapkan penulis dan teks setiap pesan yang masuk, sementara Anda tetap di kolom pesan. Di kanal yang sangat aktif, NVDA sering berbicara. NVDA+alt+a melakukan hal yang sama.
+- Umumkan siapa yang sedang mengetik di percakapan yang terbuka (aktif secara bawaan), seperti di aplikasi lama.
 - Periksa pembaruan di GitHub secara otomatis (tidak ditampilkan jika add-on berasal dari Add-on Store).
 - Tawarkan juga versi prarilis (nonaktif secara default; tidak ditampilkan jika add-on berasal dari Add-on Store). Versi pra-rilis adalah versi uji coba yang diterbitkan di GitHub sebelum versi resmi. Versi ini kurang teruji dan mungkin memiliki lebih banyak bug daripada versi stabil.
 - Periksa versi stabil, dan Periksa versi prarilis: dua tombol yang langsung mencari di GitHub (tidak ditampilkan jika add-on berasal dari Add-on Store).
@@ -74,6 +79,14 @@ GNU General Public License version 2. Pembuat: Naxedim.
 ## Catatan rilis
 
 Versi terbaru ada di urutan pertama.
+
+### 1.4.4
+
+#### Baru
+
+- Aplikasi baru: NVDA dapat membacakan pesan baru di kanal yang terbuka begitu pesan itu masuk. Nonaktif secara bawaan; NVDA+alt+a mengaktifkan atau menonaktifkannya.
+- Aplikasi baru: NVDA+alt+i dan NVDA+alt+o membacakan lagi pesan-pesan terakhir tanpa meninggalkan kolom pesan.
+- Aplikasi baru: NVDA mengucapkan siapa yang sedang mengetik, seperti di aplikasi lama; NVDA+alt+e mengucapkannya saat diminta.
 
 ### 1.4.3
 

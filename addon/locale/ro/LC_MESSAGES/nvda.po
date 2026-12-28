@@ -175,6 +175,42 @@ msgstr "Discord App Access este actualizat de Add-on Store"
 msgid "This command is for the new Discord app"
 msgstr "Această comandă este pentru noua aplicație Discord"
 
+msgid "New messages: {count}"
+msgstr "Mesaje noi: {count}"
+
+msgid "No messages here"
+msgstr "Nu sunt mesaje aici"
+
+msgid "No older message loaded"
+msgstr "Niciun mesaj mai vechi încărcat"
+
+msgid "Nobody is typing"
+msgstr "Nimeni nu scrie"
+
+msgid "Discord: turn the automatic reading of new messages on or off"
+msgstr "Discord: activează sau dezactivează citirea automată a mesajelor noi"
+
+msgid "New messages are read automatically"
+msgstr "Mesajele noi sunt citite automat"
+
+msgid "New messages are not read automatically"
+msgstr "Mesajele noi nu sunt citite automat"
+
+msgid "Discord: read the last message, then the previous ones, without moving"
+msgstr "Discord: citește ultimul mesaj, apoi pe cele anterioare, fără să te muți"
+
+msgid "Discord: read the next message, up to the last one, without moving"
+msgstr "Discord: citește mesajul următor, până la ultimul, fără să te muți"
+
+msgid "Discord: report who is typing"
+msgstr "Discord: anunță cine scrie"
+
+msgid "Read &new messages of the open channel automatically"
+msgstr "Citește automat &mesajele noi din canalul deschis"
+
+msgid "Report who is &typing in the open conversation"
+msgstr "Anunță cine sc&rie în conversația deschisă"
+
 msgid "&Install now"
 msgstr "&Instalează acum"
 

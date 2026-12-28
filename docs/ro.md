@@ -22,6 +22,9 @@ Aceste taste funcționează doar în Discord. Cele care încep cu NVDA+alt pot f
 - Applications sau Shift+F10: meniul elementului pe care vă aflați; pe un cuvânt scris greșit, corecturile.
 - NVDA+alt+f: listează greșelile de ortografie din câmpul de mesaj.
 - NVDA+alt+p: pe un canal vocal, spune ping-ul; la două apăsări, și media și pierderea de pachete (aplicația nouă).
+- NVDA+alt+i: citește ultimul mesaj, apoi pe cele anterioare; NVDA+alt+o revine spre ultimul. Rămâi unde ești, chiar și în mijlocul unei fraze (aplicația nouă).
+- NVDA+alt+a: citește automat mesajele noi sau oprește citirea (aplicația nouă).
+- NVDA+alt+e: spune cine scrie (aplicația nouă).
 - Ctrl+Shift+M și Ctrl+Shift+D: tastele Discord pentru microfon și sunet; NVDA spune ce s-a schimbat.
 - Ctrl+6: deschide al 6-lea server, pe tastaturile la care această tastă dă „-” (AZERTY franțuzesc).
 - NVDA+alt+m: înapoi la ultima opțiune din meniu (aplicația veche).
@@ -30,9 +33,11 @@ Aceste taste funcționează doar în Discord. Cele care încep cu NVDA+alt pot f
 
 ## Setări
 
-În setările NVDA, categoria Discord App Access are trei opțiuni și două butoane:
+În setările NVDA, categoria Discord App Access are cinci opțiuni și două butoane:
 
 - Folosește modul de navigare în noua aplicație Discord (activată implicit). Când este dezactivată, suplimentul nu creează nicio pagină: folosiți accesul propriu de la tastatură al Discord (Tab, săgeți, F6), iar toate tastele Discord ajung la Discord, de exemplu Q, R sau E pe un mesaj. NVDA+alt+n face același lucru. Aplicația veche nu se schimbă.
+- Citește automat mesajele noi din canalul deschis (dezactivat implicit): NVDA spune autorul și textul fiecărui mesaj care sosește, în timp ce rămâi în câmpul de mesaj. Pe un canal foarte activ, vorbește des. NVDA+alt+a face același lucru.
+- Anunță cine scrie în conversația deschisă (activat implicit), ca în aplicația veche.
 - Caută automat actualizări pe GitHub (nu este afișată când suplimentul provine din Add-on Store).
 - Oferă și versiuni preliminare (dezactivată implicit; nu este afișată când suplimentul provine din Add-on Store). Versiunile preliminare sunt versiuni de test publicate pe GitHub înaintea celei oficiale. Sunt mai puțin testate și pot avea mai multe erori decât versiunile stabile.
 - Caută o versiune stabilă și Caută o versiune preliminară: două butoane care verifică imediat pe GitHub (nu sunt afișate când suplimentul provine din Add-on Store).
@@ -74,6 +79,14 @@ GNU General Public License version 2. Autor: Naxedim.
 ## Note de versiune
 
 Cea mai recentă versiune este prima.
+
+### 1.4.4
+
+#### Noutăți
+
+- Aplicația nouă: NVDA poate citi mesajele noi din canalul deschis imediat ce sosesc. Dezactivat implicit; NVDA+alt+a activează sau dezactivează acest lucru.
+- Aplicația nouă: NVDA+alt+i și NVDA+alt+o recitesc ultimele mesaje fără să părăsești câmpul de mesaj.
+- Aplicația nouă: NVDA spune cine scrie, ca în aplicația veche; NVDA+alt+e o spune la cerere.
 
 ### 1.4.3
 

@@ -175,6 +175,42 @@ msgstr "Discord App Access はアドオンストアで更新されます"
 msgid "This command is for the new Discord app"
 msgstr "このコマンドは Discord の新しいアプリ用です"
 
+msgid "New messages: {count}"
+msgstr "新しいメッセージ: {count}"
+
+msgid "No messages here"
+msgstr "ここにはメッセージがありません"
+
+msgid "No older message loaded"
+msgstr "これより古いメッセージは読み込まれていません"
+
+msgid "Nobody is typing"
+msgstr "入力中の人はいません"
+
+msgid "Discord: turn the automatic reading of new messages on or off"
+msgstr "Discord: 新しいメッセージの自動読み上げのオン/オフを切り替える"
+
+msgid "New messages are read automatically"
+msgstr "新しいメッセージを自動的に読み上げます"
+
+msgid "New messages are not read automatically"
+msgstr "新しいメッセージを自動的に読み上げません"
+
+msgid "Discord: read the last message, then the previous ones, without moving"
+msgstr "Discord: 位置を変えずに、最後のメッセージ、続いてその前のメッセージを読み上げる"
+
+msgid "Discord: read the next message, up to the last one, without moving"
+msgstr "Discord: 位置を変えずに、最後のメッセージまで次のメッセージを読み上げる"
+
+msgid "Discord: report who is typing"
+msgstr "Discord: 入力中の人を知らせる"
+
+msgid "Read &new messages of the open channel automatically"
+msgstr "開いているチャンネルの新しいメッセージを自動的に読み上げる(&N)"
+
+msgid "Report who is &typing in the open conversation"
+msgstr "開いている会話で入力中の人を知らせる(&T)"
+
 msgid "&Install now"
 msgstr "今すぐインストール(&I)"
 

@@ -175,6 +175,42 @@ msgstr "Discord App Access оновлюється через Add-on Store"
 msgid "This command is for the new Discord app"
 msgstr "Ця команда призначена для нової програми Discord"
 
+msgid "New messages: {count}"
+msgstr "Нових повідомлень: {count}"
+
+msgid "No messages here"
+msgstr "Тут немає повідомлень"
+
+msgid "No older message loaded"
+msgstr "Старіших повідомлень не завантажено"
+
+msgid "Nobody is typing"
+msgstr "Ніхто не пише"
+
+msgid "Discord: turn the automatic reading of new messages on or off"
+msgstr "Discord: увімкнути або вимкнути автоматичне читання нових повідомлень"
+
+msgid "New messages are read automatically"
+msgstr "Нові повідомлення читаються автоматично"
+
+msgid "New messages are not read automatically"
+msgstr "Нові повідомлення не читаються автоматично"
+
+msgid "Discord: read the last message, then the previous ones, without moving"
+msgstr "Discord: прочитати останнє повідомлення, потім попередні, не переміщуючись"
+
+msgid "Discord: read the next message, up to the last one, without moving"
+msgstr "Discord: прочитати наступне повідомлення, аж до останнього, не переміщуючись"
+
+msgid "Discord: report who is typing"
+msgstr "Discord: повідомити, хто пише"
+
+msgid "Read &new messages of the open channel automatically"
+msgstr "&Автоматично читати нові повідомлення відкритого каналу"
+
+msgid "Report who is &typing in the open conversation"
+msgstr "Повідомляти, &хто пише у відкритій розмові"
+
 msgid "&Install now"
 msgstr "&Встановити зараз"
 

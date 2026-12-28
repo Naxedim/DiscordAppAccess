@@ -175,6 +175,42 @@ msgstr "Discord App Access aktualizuje Katalog doplňků"
 msgid "This command is for the new Discord app"
 msgstr "Tento příkaz je pro novou aplikaci Discord"
 
+msgid "New messages: {count}"
+msgstr "Nové zprávy: {count}"
+
+msgid "No messages here"
+msgstr "Nejsou tu žádné zprávy"
+
+msgid "No older message loaded"
+msgstr "Žádná starší zpráva není načtena"
+
+msgid "Nobody is typing"
+msgstr "Nikdo nepíše"
+
+msgid "Discord: turn the automatic reading of new messages on or off"
+msgstr "Discord: zapnout nebo vypnout automatické čtení nových zpráv"
+
+msgid "New messages are read automatically"
+msgstr "Nové zprávy se čtou automaticky"
+
+msgid "New messages are not read automatically"
+msgstr "Nové zprávy se nečtou automaticky"
+
+msgid "Discord: read the last message, then the previous ones, without moving"
+msgstr "Discord: přečíst poslední zprávu a pak předchozí, bez přesunu"
+
+msgid "Discord: read the next message, up to the last one, without moving"
+msgstr "Discord: přečíst další zprávu, až po poslední, bez přesunu"
+
+msgid "Discord: report who is typing"
+msgstr "Discord: oznámit, kdo píše"
+
+msgid "Read &new messages of the open channel automatically"
+msgstr "Automaticky číst &nové zprávy otevřeného kanálu"
+
+msgid "Report who is &typing in the open conversation"
+msgstr "&Oznamovat, kdo píše v otevřené konverzaci"
+
 msgid "&Install now"
 msgstr "&Instalovat nyní"
 

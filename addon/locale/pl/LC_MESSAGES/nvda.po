@@ -175,6 +175,42 @@ msgstr "Discord App Access jest aktualizowany przez Add-on Store"
 msgid "This command is for the new Discord app"
 msgstr "To polecenie jest dla nowej aplikacji Discord"
 
+msgid "New messages: {count}"
+msgstr "Nowe wiadomości: {count}"
+
+msgid "No messages here"
+msgstr "Brak wiadomości w tym miejscu"
+
+msgid "No older message loaded"
+msgstr "Nie wczytano starszej wiadomości"
+
+msgid "Nobody is typing"
+msgstr "Nikt nie pisze"
+
+msgid "Discord: turn the automatic reading of new messages on or off"
+msgstr "Discord: włącz lub wyłącz automatyczne czytanie nowych wiadomości"
+
+msgid "New messages are read automatically"
+msgstr "Nowe wiadomości są czytane automatycznie"
+
+msgid "New messages are not read automatically"
+msgstr "Nowe wiadomości nie są czytane automatycznie"
+
+msgid "Discord: read the last message, then the previous ones, without moving"
+msgstr "Discord: przeczytaj ostatnią wiadomość, potem poprzednie, bez zmiany miejsca"
+
+msgid "Discord: read the next message, up to the last one, without moving"
+msgstr "Discord: przeczytaj następną wiadomość, aż do ostatniej, bez zmiany miejsca"
+
+msgid "Discord: report who is typing"
+msgstr "Discord: powiedz, kto pisze"
+
+msgid "Read &new messages of the open channel automatically"
+msgstr "&Czytaj automatycznie nowe wiadomości z otwartego kanału"
+
+msgid "Report who is &typing in the open conversation"
+msgstr "&Mów, kto pisze w otwartej rozmowie"
+
 msgid "&Install now"
 msgstr "&Zainstaluj teraz"
 

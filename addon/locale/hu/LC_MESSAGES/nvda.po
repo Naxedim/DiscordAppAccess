@@ -175,6 +175,42 @@ msgstr "A Discord App Accesst az Add-on Store frissíti"
 msgid "This command is for the new Discord app"
 msgstr "Ez a parancs az új Discord alkalmazáshoz való"
 
+msgid "New messages: {count}"
+msgstr "Új üzenetek: {count}"
+
+msgid "No messages here"
+msgstr "Itt nincsenek üzenetek"
+
+msgid "No older message loaded"
+msgstr "Nincs betöltve régebbi üzenet"
+
+msgid "Nobody is typing"
+msgstr "Senki sem ír"
+
+msgid "Discord: turn the automatic reading of new messages on or off"
+msgstr "Discord: az új üzenetek automatikus felolvasásának be- vagy kikapcsolása"
+
+msgid "New messages are read automatically"
+msgstr "Az új üzenetek felolvasása automatikus"
+
+msgid "New messages are not read automatically"
+msgstr "Az új üzenetek felolvasása nem automatikus"
+
+msgid "Discord: read the last message, then the previous ones, without moving"
+msgstr "Discord: az utolsó, majd a korábbi üzenetek felolvasása helyváltoztatás nélkül"
+
+msgid "Discord: read the next message, up to the last one, without moving"
+msgstr "Discord: a következő üzenet felolvasása az utolsóig, helyváltoztatás nélkül"
+
+msgid "Discord: report who is typing"
+msgstr "Discord: annak bemondása, hogy ki ír"
+
+msgid "Read &new messages of the open channel automatically"
+msgstr "A megnyitott csatorna új ü&zeneteinek automatikus felolvasása"
+
+msgid "Report who is &typing in the open conversation"
+msgstr "Annak &jelzése, hogy ki ír a megnyitott beszélgetésben"
+
 msgid "&Install now"
 msgstr "&Telepítés most"
 

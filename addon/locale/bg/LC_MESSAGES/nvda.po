@@ -175,6 +175,42 @@ msgstr "Discord App Access се актуализира от Магазина з�
 msgid "This command is for the new Discord app"
 msgstr "Тази команда е за новото приложение Discord"
 
+msgid "New messages: {count}"
+msgstr "Нови съобщения: {count}"
+
+msgid "No messages here"
+msgstr "Тук няма съобщения"
+
+msgid "No older message loaded"
+msgstr "Няма заредено по-старо съобщение"
+
+msgid "Nobody is typing"
+msgstr "Никой не пише"
+
+msgid "Discord: turn the automatic reading of new messages on or off"
+msgstr "Discord: включва или изключва автоматичното четене на новите съобщения"
+
+msgid "New messages are read automatically"
+msgstr "Новите съобщения се четат автоматично"
+
+msgid "New messages are not read automatically"
+msgstr "Новите съобщения не се четат автоматично"
+
+msgid "Discord: read the last message, then the previous ones, without moving"
+msgstr "Discord: прочита последното съобщение, после предишните, без преместване"
+
+msgid "Discord: read the next message, up to the last one, without moving"
+msgstr "Discord: прочита следващото съобщение, до последното, без преместване"
+
+msgid "Discord: report who is typing"
+msgstr "Discord: съобщава кой пише"
+
+msgid "Read &new messages of the open channel automatically"
+msgstr "Автоматично &четене на новите съобщения в отворения канал"
+
+msgid "Report who is &typing in the open conversation"
+msgstr "Съобщаване &кой пише в отворения разговор"
+
 msgid "&Install now"
 msgstr "&Инсталиране сега"
 
