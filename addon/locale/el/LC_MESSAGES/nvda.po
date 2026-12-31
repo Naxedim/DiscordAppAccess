@@ -268,6 +268,69 @@ msgstr "Στο τελευταίο μήνυμα"
 msgid "Where Discord puts it"
 msgstr "Όπου τη βάζει το Discord"
 
+msgid "Anchors are turned off, turn them on in the Discord App Access settings"
+msgstr "Οι σελιδοδείκτες είναι απενεργοποιημένοι, ενεργοποιήστε τους στις ρυθμίσεις του Discord App Access"
+
+msgid "Anchor command failed"
+msgstr "Η εντολή σελιδοδείκτη απέτυχε"
+
+msgid "Discord: list the anchors (experimental)"
+msgstr "Discord: λίστα των σελιδοδεικτών (πειραματικό)"
+
+msgid "Discord: add or remove an anchor on the current channel or server (experimental)"
+msgstr "Discord: προσθήκη ή αφαίρεση σελιδοδείκτη στο τρέχον κανάλι ή διακομιστή (πειραματικό)"
+
+msgid "Discord: move to the previous anchor (experimental)"
+msgstr "Discord: μετάβαση στον προηγούμενο σελιδοδείκτη (πειραματικό)"
+
+msgid "Discord: move to the next anchor (experimental)"
+msgstr "Discord: μετάβαση στον επόμενο σελιδοδείκτη (πειραματικό)"
+
+msgid "Use anc&hors on channels and servers (experimental)"
+msgstr "&Χρήση σελιδοδεικτών σε κανάλια και διακομιστές (πειραματικό)"
+
+msgid "{name}, server"
+msgstr "{name}, διακομιστής"
+
+msgid "{name}, voice channel, {server}"
+msgstr "{name}, φωνητικό κανάλι, {server}"
+
+msgid "{name}, direct messages"
+msgstr "{name}, προσωπικά μηνύματα"
+
+msgid "Anchor not found: its category may be collapsed, or it no longer exists"
+msgstr "Ο σελιδοδείκτης δεν βρέθηκε: ίσως η κατηγορία του είναι αναδιπλωμένη ή δεν υπάρχει πια"
+
+msgid "Open this server first, then add the anchor"
+msgstr "Ανοίξτε πρώτα αυτόν τον διακομιστή και μετά προσθέστε τον σελιδοδείκτη"
+
+msgid "No channel or server here"
+msgstr "Δεν υπάρχει κανάλι ή διακομιστής εδώ"
+
+msgid "Anchor added: {name}"
+msgstr "Προστέθηκε σελιδοδείκτης: {name}"
+
+msgid "Anchor removed: {name}"
+msgstr "Αφαιρέθηκε σελιδοδείκτης: {name}"
+
+msgid "No anchors on this server"
+msgstr "Κανένας σελιδοδείκτης σε αυτόν τον διακομιστή"
+
+msgid "No anchors saved"
+msgstr "Δεν υπάρχουν αποθηκευμένοι σελιδοδείκτες"
+
+msgid "Discord anchors"
+msgstr "Σελιδοδείκτες Discord"
+
+msgid "&Anchors:"
+msgstr "&Σελιδοδείκτες:"
+
+msgid "&Open"
+msgstr "&Άνοιγμα"
+
+msgid "&Remove"
+msgstr "&Αφαίρεση"
+
 msgid "&Install now"
 msgstr "&Εγκατάσταση τώρα"
 

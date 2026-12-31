@@ -25,6 +25,7 @@ Disse tastene fungerer bare i Discord. De som begynner med NVDA+alt, kan endres:
 - NVDA+alt+i: les opp den siste meldingen, deretter de forrige; NVDA+alt+o går tilbake mot den siste. Du blir der du er, også midt i en setning (nytt program).
 - NVDA+alt+a: les opp nye meldinger automatisk, eller slutt med det (nytt program).
 - NVDA+alt+e: si hvem som skriver (nytt program).
+- NVDA+alt+v: sett et anker på kanalen eller serveren du er på, eller fjern det; NVDA+alt+d: liste over ankerne; NVDA+alt+q og NVDA+alt+w: forrige og neste anker (nytt program, eksperimentelt, av som standard).
 - Ctrl+Shift+M og Ctrl+Shift+D: Discords taster for mikrofon og lyd; NVDA sier hva som er endret.
 - Ctrl+6: åpne den sjette serveren, på tastaturer der denne tasten gir «-» (fransk AZERTY).
 - NVDA+alt+m: tilbake til det siste menyvalget (eldre program).
@@ -33,7 +34,7 @@ Disse tastene fungerer bare i Discord. De som begynner med NVDA+alt, kan endres:
 
 ## Innstillinger
 
-I NVDA-innstillingene har kategorien Discord App Access elleve alternativer og to knapper:
+I NVDA-innstillingene har kategorien Discord App Access tolv alternativer og to knapper:
 
 - Bruk nettmodus i den nye Discord-appen (på som standard). Når den er av, lager ikke tillegget noen side: du bruker Discords egen tastaturtilgang (Tab, piltaster, F6), og alle Discords taster når fram til Discord, for eksempel Q, R eller E på en melding. NVDA+alt+n gjør det samme. Det eldre programmet endres ikke.
 - Fokus når en kanal åpnes («I meldingsfeltet» som standard): i begge programmene. I en kanal der du ikke kan skrive, leser det første valget opp den siste meldingen.
@@ -44,6 +45,7 @@ I NVDA-innstillingene har kategorien Discord App Access elleve alternativer og t
 - Meldingens klokkeslett (Når meldinger leses opp på nytt som standard): sies aldri, sies med NVDA+alt+i og NVDA+alt+o, eller sies alltid, også når en melding kommer.
 - Si hvem som skriver i den åpne samtalen (på som standard), som i det eldre programmet.
 - Språk for stavekontrollen (Automatisk som standard, språket til NVDA): ett av språkene Windows har en ordbok for.
+- Bruk ankere på kanaler og servere (eksperimentelt, av som standard): bare i det nye programmet. Et anker merker en kanal eller en server, slik at du raskt finner den igjen. I listen (NVDA+alt+d) åpner Enter ankeret, også på en annen server, og Delete fjerner det. NVDA+alt+q og NVDA+alt+w flytter bare fokus, mellom ankerne på den åpne serveren og de merkede serverne. Du blir aldri koblet til en talekanal: fokus går dit, og du trykker selv Enter. Ankerne lagres bare på datamaskinen din.
 - Se etter oppdateringer på GitHub automatisk (vises ikke når tillegget kommer fra Add-on Store).
 - Tilby også forhåndsversjoner (av som standard; vises ikke når tillegget kommer fra Add-on Store). Forhåndsversjoner er testversjoner som utgis på GitHub før den offisielle versjonen. De er mindre testet og kan ha flere feil enn stabile versjoner.
 - Se etter en stabil versjon og Se etter en forhåndsversjon: to knapper som sjekker GitHub med en gang (vises ikke når tillegget kommer fra Add-on Store).
@@ -94,6 +96,7 @@ Den nyeste versjonen står først.
 - Nytt program: du velger når klokkeslettet til meldingene sies.
 - Nytt program: du velger språket for stavekontrollen.
 - Begge programmene: du velger hvor fokus går når en kanal åpnes (meldingsfeltet, den siste meldingen eller der Discord setter det).
+- Nytt program, eksperimentelt: ankere på kanaler og servere, for å finne dem raskt igjen. Slå dem på i innstillingene.
 
 #### Rettet
 

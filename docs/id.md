@@ -25,6 +25,7 @@ Tombol-tombol ini hanya berfungsi di Discord. Tombol yang diawali NVDA+alt dapat
 - NVDA+alt+i: bacakan pesan terakhir, lalu pesan sebelumnya; NVDA+alt+o kembali ke arah pesan terakhir. Anda tetap di tempat, bahkan di tengah kalimat (aplikasi baru).
 - NVDA+alt+a: bacakan pesan baru secara otomatis, atau hentikan (aplikasi baru).
 - NVDA+alt+e: ucapkan siapa yang sedang mengetik (aplikasi baru).
+- NVDA+alt+v: pasang penanda pada saluran atau server tempat Anda berada, atau hapus; NVDA+alt+d: daftar penanda; NVDA+alt+q dan NVDA+alt+w: penanda sebelumnya dan berikutnya (aplikasi baru, eksperimental, nonaktif secara default).
 - Ctrl+Shift+M dan Ctrl+Shift+D: tombol Discord untuk mikrofon dan suara; NVDA menyebutkan apa yang berubah.
 - Ctrl+6: buka server ke-6, pada keyboard yang tombol ini menghasilkan "-" (AZERTY Prancis).
 - NVDA+alt+m: kembali ke opsi menu terakhir (aplikasi lama).
@@ -33,7 +34,7 @@ Tombol-tombol ini hanya berfungsi di Discord. Tombol yang diawali NVDA+alt dapat
 
 ## Pengaturan
 
-Di pengaturan NVDA, kategori Discord App Access memiliki sebelas opsi dan dua tombol:
+Di pengaturan NVDA, kategori Discord App Access memiliki dua belas opsi dan dua tombol:
 
 - Gunakan mode jelajah di aplikasi Discord baru (aktif secara default). Saat nonaktif, add-on tidak membuat halaman: Anda memakai akses keyboard bawaan Discord (Tab, tombol panah, F6), dan semua tombol Discord diteruskan ke Discord, seperti Q, R atau E pada sebuah pesan. NVDA+alt+n melakukan hal yang sama. Aplikasi lama tidak berubah.
 - Fokus saat saluran dibuka (“Di kolom pesan” secara default): di kedua aplikasi. Di saluran tempat Anda tidak dapat menulis, pilihan pertama membacakan pesan terakhir.
@@ -44,6 +45,7 @@ Di pengaturan NVDA, kategori Discord App Access memiliki sebelas opsi dan dua to
 - Waktu pesan (Saat membaca ulang pesan secara bawaan): tidak pernah diucapkan, diucapkan dengan NVDA+alt+i dan NVDA+alt+o, atau selalu diucapkan, juga saat pesan masuk.
 - Umumkan siapa yang sedang mengetik di percakapan yang terbuka (aktif secara bawaan), seperti di aplikasi lama.
 - Bahasa pemeriksa ejaan (Otomatis secara bawaan, bahasa NVDA): salah satu bahasa yang kamusnya dimiliki Windows.
+- Gunakan penanda pada saluran dan server (eksperimental, nonaktif secara default): hanya aplikasi baru. Penanda menandai saluran atau server agar Anda dapat menemukannya lagi dengan cepat. Di daftar (NVDA+alt+d), Enter membuka penanda, bahkan di server lain, dan Delete menghapusnya. NVDA+alt+q dan NVDA+alt+w hanya memindahkan fokus, di antara penanda server yang terbuka dan server yang ditandai. Saluran suara tidak pernah dimasuki: fokus pindah ke sana, dan Anda yang menekan Enter. Penanda hanya disimpan di komputer Anda.
 - Periksa pembaruan di GitHub secara otomatis (tidak ditampilkan jika add-on berasal dari Add-on Store).
 - Tawarkan juga versi prarilis (nonaktif secara default; tidak ditampilkan jika add-on berasal dari Add-on Store). Versi pra-rilis adalah versi uji coba yang diterbitkan di GitHub sebelum versi resmi. Versi ini kurang teruji dan mungkin memiliki lebih banyak bug daripada versi stabil.
 - Periksa versi stabil, dan Periksa versi prarilis: dua tombol yang langsung mencari di GitHub (tidak ditampilkan jika add-on berasal dari Add-on Store).
@@ -94,6 +96,7 @@ Versi terbaru ada di urutan pertama.
 - Aplikasi baru: Anda memilih kapan waktu pesan diucapkan.
 - Aplikasi baru: Anda memilih bahasa pemeriksa ejaan.
 - Kedua aplikasi: Anda memilih ke mana fokus pindah saat saluran dibuka (kolom pesan, pesan terakhir, atau di tempat Discord meletakkannya).
+- Aplikasi baru, eksperimental: penanda pada saluran dan server, agar cepat ditemukan lagi. Aktifkan di pengaturan.
 
 #### Diperbaiki
 

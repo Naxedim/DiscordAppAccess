@@ -268,6 +268,69 @@ msgstr "На последното съобщение"
 msgid "Where Discord puts it"
 msgstr "Там, където го поставя Discord"
 
+msgid "Anchors are turned off, turn them on in the Discord App Access settings"
+msgstr "Отметките са изключени, включете ги в настройките на Discord App Access"
+
+msgid "Anchor command failed"
+msgstr "Командата за отметка не успя"
+
+msgid "Discord: list the anchors (experimental)"
+msgstr "Discord: списък на отметките (експериментално)"
+
+msgid "Discord: add or remove an anchor on the current channel or server (experimental)"
+msgstr "Discord: добавяне или премахване на отметка на текущия канал или сървър (експериментално)"
+
+msgid "Discord: move to the previous anchor (experimental)"
+msgstr "Discord: към предишната отметка (експериментално)"
+
+msgid "Discord: move to the next anchor (experimental)"
+msgstr "Discord: към следващата отметка (експериментално)"
+
+msgid "Use anc&hors on channels and servers (experimental)"
+msgstr "&Използване на отметки на каналите и сървърите (експериментално)"
+
+msgid "{name}, server"
+msgstr "{name}, сървър"
+
+msgid "{name}, voice channel, {server}"
+msgstr "{name}, гласов канал, {server}"
+
+msgid "{name}, direct messages"
+msgstr "{name}, лични съобщения"
+
+msgid "Anchor not found: its category may be collapsed, or it no longer exists"
+msgstr "Отметката не е намерена: категорията ѝ може да е свита или вече не съществува"
+
+msgid "Open this server first, then add the anchor"
+msgstr "Първо отворете този сървър, после добавете отметката"
+
+msgid "No channel or server here"
+msgstr "Тук няма канал или сървър"
+
+msgid "Anchor added: {name}"
+msgstr "Добавена отметка: {name}"
+
+msgid "Anchor removed: {name}"
+msgstr "Премахната отметка: {name}"
+
+msgid "No anchors on this server"
+msgstr "Няма отметки на този сървър"
+
+msgid "No anchors saved"
+msgstr "Няма запазени отметки"
+
+msgid "Discord anchors"
+msgstr "Отметки в Discord"
+
+msgid "&Anchors:"
+msgstr "&Отметки:"
+
+msgid "&Open"
+msgstr "О&твори"
+
+msgid "&Remove"
+msgstr "&Премахни"
+
 msgid "&Install now"
 msgstr "&Инсталиране сега"
 

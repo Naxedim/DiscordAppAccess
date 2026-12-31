@@ -268,6 +268,69 @@ msgstr "Na posljednjoj poruci"
 msgid "Where Discord puts it"
 msgstr "Gdje ga postavi Discord"
 
+msgid "Anchors are turned off, turn them on in the Discord App Access settings"
+msgstr "Oznake su isključene, uključite ih u postavkama za Discord App Access"
+
+msgid "Anchor command failed"
+msgstr "Naredba za oznaku nije uspjela"
+
+msgid "Discord: list the anchors (experimental)"
+msgstr "Discord: popis oznaka (eksperimentalno)"
+
+msgid "Discord: add or remove an anchor on the current channel or server (experimental)"
+msgstr "Discord: dodaj ili ukloni oznaku na trenutačnom kanalu ili poslužitelju (eksperimentalno)"
+
+msgid "Discord: move to the previous anchor (experimental)"
+msgstr "Discord: idi na prethodnu oznaku (eksperimentalno)"
+
+msgid "Discord: move to the next anchor (experimental)"
+msgstr "Discord: idi na sljedeću oznaku (eksperimentalno)"
+
+msgid "Use anc&hors on channels and servers (experimental)"
+msgstr "Koristi &oznake na kanalima i poslužiteljima (eksperimentalno)"
+
+msgid "{name}, server"
+msgstr "{name}, poslužitelj"
+
+msgid "{name}, voice channel, {server}"
+msgstr "{name}, glasovni kanal, {server}"
+
+msgid "{name}, direct messages"
+msgstr "{name}, izravne poruke"
+
+msgid "Anchor not found: its category may be collapsed, or it no longer exists"
+msgstr "Oznaka nije pronađena: možda je njezina kategorija sažeta ili više ne postoji"
+
+msgid "Open this server first, then add the anchor"
+msgstr "Najprije otvorite ovaj poslužitelj, a zatim dodajte oznaku"
+
+msgid "No channel or server here"
+msgstr "Ovdje nema kanala ni poslužitelja"
+
+msgid "Anchor added: {name}"
+msgstr "Oznaka dodana: {name}"
+
+msgid "Anchor removed: {name}"
+msgstr "Oznaka uklonjena: {name}"
+
+msgid "No anchors on this server"
+msgstr "Nema oznaka na ovom poslužitelju"
+
+msgid "No anchors saved"
+msgstr "Nema spremljenih oznaka"
+
+msgid "Discord anchors"
+msgstr "Discord oznake"
+
+msgid "&Anchors:"
+msgstr "&Oznake:"
+
+msgid "&Open"
+msgstr "O&tvori"
+
+msgid "&Remove"
+msgstr "&Ukloni"
+
 msgid "&Install now"
 msgstr "&Instaliraj sada"
 

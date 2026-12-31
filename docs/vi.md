@@ -25,6 +25,7 @@ Các phím này chỉ hoạt động trong Discord. Các phím bắt đầu bằ
 - NVDA+alt+i: đọc tin nhắn cuối cùng, rồi các tin nhắn trước đó; NVDA+alt+o quay lại phía tin cuối cùng. Bạn vẫn ở nguyên vị trí, kể cả khi đang viết dở câu (ứng dụng mới).
 - NVDA+alt+a: tự động đọc tin nhắn mới, hoặc ngừng việc đó (ứng dụng mới).
 - NVDA+alt+e: cho biết ai đang gõ (ứng dụng mới).
+- NVDA+alt+v: đặt dấu mốc trên kênh hoặc máy chủ bạn đang ở, hoặc xóa nó; NVDA+alt+d: danh sách dấu mốc; NVDA+alt+q và NVDA+alt+w: dấu mốc trước và tiếp theo (ứng dụng mới, thử nghiệm, mặc định tắt).
 - Ctrl+Shift+M và Ctrl+Shift+D: phím của Discord cho micrô và âm thanh; NVDA cho biết điều gì đã thay đổi.
 - Ctrl+6: mở máy chủ thứ 6, trên các bàn phím mà phím này cho ra "-" (AZERTY của Pháp).
 - NVDA+alt+m: quay lại tùy chọn menu cuối cùng (ứng dụng cũ).
@@ -33,7 +34,7 @@ Các phím này chỉ hoạt động trong Discord. Các phím bắt đầu bằ
 
 ## Cài đặt
 
-Trong cài đặt NVDA, danh mục Discord App Access có mười một tùy chọn và hai nút:
+Trong cài đặt NVDA, danh mục Discord App Access có mười hai tùy chọn và hai nút:
 
 - Dùng chế độ duyệt trong ứng dụng Discord mới (mặc định bật). Khi tắt, add-on không tạo trang: bạn dùng khả năng truy cập bằng bàn phím của chính Discord (Tab, phím mũi tên, F6), và mọi phím của Discord đều đến được Discord, chẳng hạn Q, R hoặc E trên một tin nhắn. NVDA+alt+n cũng làm điều tương tự. Ứng dụng cũ không thay đổi.
 - Tiêu điểm khi mở một kênh (mặc định là “Trong ô nhập tin nhắn”): trong cả hai ứng dụng. Ở kênh mà bạn không thể viết, lựa chọn đầu tiên đọc tin nhắn cuối cùng.
@@ -44,6 +45,7 @@ Trong cài đặt NVDA, danh mục Discord App Access có mười một tùy ch�
 - Thời gian của tin nhắn (mặc định là “Khi đọc lại tin nhắn”): không bao giờ đọc, đọc khi dùng NVDA+alt+i và NVDA+alt+o, hoặc luôn đọc, kể cả khi tin nhắn đến.
 - Thông báo ai đang gõ trong cuộc trò chuyện đang mở (mặc định bật), như trong ứng dụng cũ.
 - Ngôn ngữ kiểm tra chính tả (mặc định là “Tự động”, tức ngôn ngữ của NVDA): một trong các ngôn ngữ mà Windows có từ điển.
+- Dùng dấu mốc trên kênh và máy chủ (thử nghiệm, mặc định tắt): chỉ trong ứng dụng mới. Dấu mốc đánh dấu một kênh hoặc máy chủ để bạn nhanh chóng tìm lại. Trong danh sách (NVDA+alt+d), Enter mở dấu mốc, kể cả trên máy chủ khác, còn Delete xóa nó. NVDA+alt+q và NVDA+alt+w chỉ di chuyển tiêu điểm, giữa các dấu mốc của máy chủ đang mở và các máy chủ được đánh dấu. Không bao giờ tự vào kênh thoại: tiêu điểm chuyển đến kênh, và bạn nhấn Enter. Dấu mốc chỉ được lưu trên máy tính của bạn.
 - Tự động kiểm tra cập nhật trên GitHub (không hiển thị khi add-on đến từ Add-on Store).
 - Đề xuất cả bản phát hành trước (mặc định tắt; không hiển thị khi add-on đến từ Add-on Store). Bản phát hành trước là các bản thử nghiệm được đăng trên GitHub trước bản chính thức. Chúng ít được kiểm thử hơn và có thể có nhiều lỗi hơn các bản ổn định.
 - Kiểm tra bản ổn định và Kiểm tra bản phát hành trước: hai nút tìm ngay trên GitHub (không hiển thị khi add-on đến từ Add-on Store).
@@ -94,6 +96,7 @@ Phiên bản mới nhất nằm trên cùng.
 - Ứng dụng mới: bạn chọn khi nào thời gian của tin nhắn được đọc.
 - Ứng dụng mới: bạn chọn ngôn ngữ kiểm tra chính tả.
 - Cả hai ứng dụng: bạn chọn nơi tiêu điểm chuyển đến khi mở một kênh (ô nhập tin nhắn, tin nhắn cuối cùng, hoặc nơi Discord đặt).
+- Ứng dụng mới, thử nghiệm: dấu mốc trên kênh và máy chủ, để nhanh chóng tìm lại. Bật trong cài đặt.
 
 #### Đã sửa
 

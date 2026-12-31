@@ -25,6 +25,7 @@ Diese Tasten funktionieren nur in Discord. Die Tasten, die mit NVDA+alt beginnen
 - NVDA+alt+i: die letzte Nachricht vorlesen, dann die vorherigen; NVDA+alt+o geht wieder in Richtung der letzten. Man bleibt, wo man ist, auch mitten im Satz (neue App).
 - NVDA+alt+a: neue Nachrichten automatisch vorlesen oder damit aufhören (neue App).
 - NVDA+alt+e: ansagen, wer gerade schreibt (neue App).
+- NVDA+alt+v: ein Lesezeichen für den Kanal oder Server setzen, auf dem Sie sind, oder es entfernen; NVDA+alt+d: Liste der Lesezeichen; NVDA+alt+q und NVDA+alt+w: vorheriges und nächstes Lesezeichen (neue App, experimentell, standardmäßig ausgeschaltet).
 - Strg+Umschalt+M und Strg+Umschalt+D: Discords Tasten für Mikrofon und Ton; NVDA sagt, was sich geändert hat.
 - Strg+6: den 6. Server öffnen, auf Tastaturen, bei denen diese Taste "-" ergibt (französisches AZERTY).
 - NVDA+alt+m: zurück zur letzten Menüoption (ältere App).
@@ -33,7 +34,7 @@ Diese Tasten funktionieren nur in Discord. Die Tasten, die mit NVDA+alt beginnen
 
 ## Einstellungen
 
-In den NVDA-Einstellungen hat die Kategorie Discord App Access elf Optionen und zwei Schaltflächen:
+In den NVDA-Einstellungen hat die Kategorie Discord App Access zwölf Optionen und zwei Schaltflächen:
 
 - Lesemodus in der neuen Discord-App verwenden (standardmäßig eingeschaltet). Wenn er ausgeschaltet ist, erstellt das Add-on keine Seite: Sie verwenden Discords eigene Tastaturbedienung (Tab, Pfeiltasten, F6), und alle Tasten von Discord kommen bei Discord an, zum Beispiel Q, R oder E bei einer Nachricht. NVDA+alt+n bewirkt dasselbe. Die ältere App ändert sich nicht.
 - Fokus beim Öffnen eines Kanals (standardmäßig „Im Nachrichtenfeld“): in beiden Apps. In einem Kanal, in dem man nicht schreiben kann, liest die erste Auswahl die letzte Nachricht vor.
@@ -44,6 +45,7 @@ In den NVDA-Einstellungen hat die Kategorie Discord App Access elf Optionen und 
 - Uhrzeit der Nachrichten (standardmäßig „Beim erneuten Lesen von Nachrichten“): nie gesagt, mit NVDA+alt+i und NVDA+alt+o gesagt oder immer gesagt, auch wenn eine Nachricht eintrifft.
 - Ansagen, wer in der geöffneten Unterhaltung tippt (standardmäßig an), wie in der älteren App.
 - Sprache der Rechtschreibprüfung (standardmäßig „Automatisch“, die Sprache von NVDA): eine der Sprachen, für die Windows ein Wörterbuch hat.
+- Lesezeichen für Kanäle und Server verwenden (experimentell, standardmäßig ausgeschaltet): nur in der neuen App. Ein Lesezeichen markiert einen Kanal oder einen Server, damit Sie ihn schnell wiederfinden. In der Liste (NVDA+alt+d) öffnet die Eingabetaste das Lesezeichen, auch auf einem anderen Server, und Entf entfernt es. NVDA+alt+q und NVDA+alt+w verschieben nur den Fokus zwischen den Lesezeichen des geöffneten Servers und den markierten Servern. Einem Sprachkanal wird nie automatisch beigetreten: Der Fokus geht darauf, und Sie drücken die Eingabetaste. Lesezeichen werden nur auf Ihrem Computer gespeichert.
 - Automatisch auf GitHub nach Updates suchen (wird nicht angezeigt, wenn das Add-on aus dem Add-on-Store stammt).
 - Auch Vorabversionen anbieten (standardmäßig ausgeschaltet; wird nicht angezeigt, wenn das Add-on aus dem Add-on-Store stammt). Vorabversionen sind Testversionen, die vor der offiziellen Version auf GitHub veröffentlicht werden. Sie sind weniger getestet und können mehr Fehler enthalten als stabile Versionen.
 - Nach stabiler Version suchen und Nach Vorabversion suchen: zwei Schaltflächen, die sofort auf GitHub suchen (werden nicht angezeigt, wenn das Add-on aus dem Add-on-Store stammt).
@@ -94,6 +96,7 @@ Die neueste Version steht zuerst.
 - Neue App: Sie wählen, wann die Uhrzeit der Nachrichten gesagt wird.
 - Neue App: Sie wählen die Sprache der Rechtschreibprüfung.
 - Beide Apps: Sie wählen, wohin der Fokus beim Öffnen eines Kanals geht (Nachrichtenfeld, letzte Nachricht oder wo Discord ihn hinsetzt).
+- Neue App, experimentell: Lesezeichen für Kanäle und Server, um sie schnell wiederzufinden. In den Einstellungen einschalten.
 
 #### Behoben
 

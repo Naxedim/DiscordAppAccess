@@ -25,6 +25,7 @@ Estas teclas solo funcionan en Discord. Las que empiezan por NVDA+alt se pueden 
 - NVDA+alt+i: leer el último mensaje y luego los anteriores; NVDA+alt+o vuelve hacia el último. Uno se queda donde está, incluso en mitad de una frase (aplicación nueva).
 - NVDA+alt+a: leer automáticamente los mensajes nuevos, o dejar de hacerlo (aplicación nueva).
 - NVDA+alt+e: decir quién está escribiendo (aplicación nueva).
+- NVDA+alt+v: poner un marcador en el canal o servidor en el que está, o quitarlo; NVDA+alt+d: lista de marcadores; NVDA+alt+q y NVDA+alt+w: marcador anterior y siguiente (aplicación nueva, experimental, desactivado de forma predeterminada).
 - Ctrl+Mayús+M y Ctrl+Mayús+D: teclas de Discord para el micrófono y el sonido; NVDA dice qué ha cambiado.
 - Ctrl+6: abrir el 6.º servidor, en teclados donde esta tecla da "-" (AZERTY francés).
 - NVDA+alt+m: volver a la última opción del menú (aplicación anterior).
@@ -33,7 +34,7 @@ Estas teclas solo funcionan en Discord. Las que empiezan por NVDA+alt se pueden 
 
 ## Opciones
 
-En las opciones de NVDA, la categoría Discord App Access tiene once opciones y dos botones:
+En las opciones de NVDA, la categoría Discord App Access tiene doce opciones y dos botones:
 
 - Usar el modo exploración en la nueva aplicación de Discord (activada por defecto). Cuando está desactivada, el complemento no crea ninguna página: se usa el acceso por teclado propio de Discord (Tab, flechas, F6), y todas las teclas de Discord le llegan, como Q, R o E sobre un mensaje. NVDA+alt+n hace lo mismo. La aplicación anterior no cambia.
 - Foco al abrir un canal («En el campo de mensaje» de forma predeterminada): en las dos aplicaciones. En un canal donde no se puede escribir, la primera opción lee el último mensaje.
@@ -44,6 +45,7 @@ En las opciones de NVDA, la categoría Discord App Access tiene once opciones y 
 - Hora de los mensajes («Al volver a leer los mensajes» de forma predeterminada): no se dice nunca, se dice con NVDA+alt+i y NVDA+alt+o, o se dice siempre, también cuando llega un mensaje.
 - Decir quién está escribiendo en la conversación abierta (activado de forma predeterminada), como en la aplicación anterior.
 - Idioma del corrector ortográfico («Automático» de forma predeterminada, el idioma de NVDA): uno de los idiomas para los que Windows tiene un diccionario.
+- Usar marcadores en canales y servidores (experimental, desactivado de forma predeterminada): solo en la aplicación nueva. Un marcador señala un canal o un servidor para volver a encontrarlo rápidamente. En la lista (NVDA+alt+d), Intro abre el marcador, incluso en otro servidor, y Supr lo quita. NVDA+alt+q y NVDA+alt+w solo mueven el foco, entre los marcadores del servidor abierto y los servidores marcados. Nunca se entra automáticamente en un canal de voz: el foco va a él y usted pulsa Intro. Los marcadores se guardan solo en su ordenador.
 - Buscar actualizaciones en GitHub automáticamente (no se muestra cuando el complemento procede de la Tienda de complementos).
 - Ofrecer también preversiones (desactivada por defecto; no se muestra cuando el complemento procede de la Tienda de complementos). Las versiones preliminares son versiones de prueba publicadas en GitHub antes de la oficial. Están menos probadas y pueden tener más errores que las versiones estables.
 - Buscar una versión estable y Buscar una preversión: dos botones que buscan en GitHub al momento (no se muestran cuando el complemento procede de la Tienda de complementos).
@@ -94,6 +96,7 @@ La versión más reciente aparece primero.
 - Aplicación nueva: usted elige cuándo se dice la hora de los mensajes.
 - Aplicación nueva: usted elige el idioma del corrector ortográfico.
 - Ambas aplicaciones: usted elige adónde va el foco al abrir un canal (campo de mensaje, último mensaje o donde lo pone Discord).
+- Aplicación nueva, experimental: marcadores en canales y servidores para volver a encontrarlos rápidamente. Actívelos en las opciones.
 
 #### Correcciones
 

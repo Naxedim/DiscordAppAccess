@@ -1213,10 +1213,10 @@ class RechercheDepuisLesParametres(unittest.TestCase):
 
 	def test_boutons_du_panneau(self):
 		self.assertEqual(self._panneau(False),
-			(13, ["Chercher une mise à jour &stable", "&Chercher une préversion"], [False, True]))
+			(14, ["Chercher une mise à jour &stable", "&Chercher une préversion"], [False, True]))
 
 	def test_pas_de_boutons_si_le_store_met_a_jour(self):
-		self.assertEqual(self._panneau(True), (9, [], []))
+		self.assertEqual(self._panneau(True), (10, [], []))
 
 	def test_langue_du_correcteur_dans_le_panneau(self):
 		section = self.config.conf["discordAppAccess"]
@@ -1250,6 +1250,7 @@ class RechercheDepuisLesParametres(unittest.TestCase):
 		self.assertEqual([section[c] for c in ("newMessageStyle", "newMessagesMax", "newMessageLength", "messageTime")],
 			["sound", 3, 0, "never"])
 		self.assertEqual(section["channelFocus"], "discord")
+		self.assertIs(section["anchors"], True)
 
 
 class EssaisModeNavigation(unittest.TestCase):
@@ -1364,7 +1365,7 @@ class EssaisModeNavigation(unittest.TestCase):
 				reglages = getattr(commande, "reglages", None)
 				if nom.startswith("script_") and reglages and "NVDA+alt+" in reglages.get("gesture", ""):
 					touches[reglages["gesture"]] = bool(reglages.get("description")) and reglages.get("category") == "Discord"
-		self.assertEqual(touches, {"kb:NVDA+alt+%s" % lettre: True for lettre in "nrmfpaioe"})
+		self.assertEqual(touches, {"kb:NVDA+alt+%s" % lettre: True for lettre in "nrmfpaioedvqw"})
 
 	def test_reglage_declare_sans_effacer_la_mise_a_jour(self):
 		self.assertEqual(self.avant.spec["discordAppAccess"], {"autoCheck": "boolean(default=True)",
@@ -1373,7 +1374,7 @@ class EssaisModeNavigation(unittest.TestCase):
 			"newMessageStyle": "option(full, author, sound, default=full)", "newMessagesMax": "integer(default=5, min=1, max=20)",
 			"newMessageLength": "integer(default=0, min=0)",
 			"messageTime": "option(never, rereading, always, default=rereading)", "spellingLanguage": "string(default='')",
-			"channelFocus": "option(field, message, discord, default=field)"})
+			"channelFocus": "option(field, message, discord, default=field)", "anchors": "boolean(default=False)"})
 
 
 if __name__ == "__main__":

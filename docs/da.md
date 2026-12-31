@@ -25,6 +25,7 @@ Disse taster virker kun i Discord. Dem, der begynder med NVDA+alt, kan ændres: 
 - NVDA+alt+i: læs den seneste besked op, derefter de forrige; NVDA+alt+o går tilbage mod den seneste. Du bliver, hvor du er, også midt i en sætning (nyt program).
 - NVDA+alt+a: læs nye beskeder op automatisk, eller hold op med det (nyt program).
 - NVDA+alt+e: sig, hvem der skriver (nyt program).
+- NVDA+alt+v: sæt et bogmærke på den kanal eller server, du er på, eller fjern det; NVDA+alt+d: liste over bogmærkerne; NVDA+alt+q og NVDA+alt+w: forrige og næste bogmærke (nyt program, eksperimentel, slået fra som standard).
 - Ctrl+Skift+M og Ctrl+Skift+D: Discords taster til mikrofon og lyd; NVDA siger, hvad der er ændret.
 - Ctrl+6: åbn den 6. server, på tastaturer hvor denne tast giver "-" (fransk AZERTY).
 - NVDA+alt+m: tilbage til den sidste menuindstilling (ældre program).
@@ -33,7 +34,7 @@ Disse taster virker kun i Discord. Dem, der begynder med NVDA+alt, kan ændres: 
 
 ## Indstillinger
 
-I NVDA's indstillinger har kategorien Discord App Access elleve valgmuligheder og to knapper:
+I NVDA's indstillinger har kategorien Discord App Access tolv valgmuligheder og to knapper:
 
 - Brug gennemsynstilstand i den nye Discord-app (slået til som standard). Når den er slået fra, laver tilføjelsen ingen side: du bruger Discords egen tastaturadgang (Tab, piletaster, F6), og alle Discords taster når frem til Discord, for eksempel Q, R eller E på en besked. NVDA+alt+n gør det samme. Det ældre program ændres ikke.
 - Fokus når en kanal åbnes ("I beskedfeltet" som standard): i begge programmer. I en kanal, hvor du ikke kan skrive, læser det første valg den seneste besked op.
@@ -44,6 +45,7 @@ I NVDA's indstillinger har kategorien Discord App Access elleve valgmuligheder o
 - Beskedens tidspunkt (Når beskeder læses op igen som standard): siges aldrig, siges med NVDA+alt+i og NVDA+alt+o, eller siges altid, også når en besked kommer.
 - Sig, hvem der skriver i den åbne samtale (slået til som standard), som i det ældre program.
 - Sprog for stavekontrol (Automatisk som standard, NVDA's sprog): et af de sprog, som Windows har en ordbog til.
+- Brug bogmærker på kanaler og servere (eksperimentel, slået fra som standard): kun i det nye program. Et bogmærke markerer en kanal eller en server, så du hurtigt kan finde den igen. På listen (NVDA+alt+d) åbner Enter bogmærket, også på en anden server, og Delete fjerner det. NVDA+alt+q og NVDA+alt+w flytter kun fokus mellem den åbne servers bogmærker og de markerede servere. Du kommer aldrig automatisk ind i en talekanal: fokus går til den, og du trykker på Enter. Bogmærker gemmes kun på din computer.
 - Søg automatisk efter opdateringer på GitHub (vises ikke, når tilføjelsen kommer fra Add-on Store).
 - Tilbyd også prøveversioner (slået fra som standard; vises ikke, når tilføjelsen kommer fra Add-on Store). Forhåndsversioner er testversioner, der udgives på GitHub før den officielle version. De er mindre testet og kan have flere fejl end stabile versioner.
 - Søg efter en stabil version og Søg efter en prøveversion: to knapper, der straks søger på GitHub (vises ikke, når tilføjelsen kommer fra Add-on Store).
@@ -94,6 +96,7 @@ Den nyeste version står først.
 - Nyt program: du vælger, hvornår beskedernes tidspunkt siges.
 - Nyt program: du vælger sproget for stavekontrollen.
 - Begge programmer: du vælger, hvor fokus går hen, når en kanal åbnes (beskedfeltet, den seneste besked, eller hvor Discord sætter det).
+- Nyt program, eksperimentel: bogmærker på kanaler og servere, så du hurtigt finder dem igen. Slå dem til i indstillingerne.
 
 #### Rettet
 

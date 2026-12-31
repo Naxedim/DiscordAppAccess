@@ -25,6 +25,7 @@ Ezek a billentyűk csak a Discordban működnek. Az NVDA+alt kezdetűek módosí
 - NVDA+alt+i: az utolsó, majd a korábbi üzenetek felolvasása; az NVDA+alt+o visszafelé halad az utolsóhoz. A helyén marad, akár egy mondat közepén is (új alkalmazás).
 - NVDA+alt+a: az új üzenetek automatikus felolvasásának be- vagy kikapcsolása (új alkalmazás).
 - NVDA+alt+e: annak bemondása, hogy ki ír (új alkalmazás).
+- NVDA+alt+v: horgonyt tesz arra a csatornára vagy szerverre, ahol van, vagy eltávolítja; NVDA+alt+d: a horgonyok listája; NVDA+alt+q és NVDA+alt+w: előző és következő horgony (új alkalmazás, kísérleti, alapértelmezés szerint kikapcsolva).
 - Ctrl+Shift+M és Ctrl+Shift+D: a Discord billentyűi a mikrofonhoz és a hanghoz; az NVDA bemondja, mi változott.
 - Ctrl+6: megnyitja a 6. szervert azokon a billentyűzeteken, ahol ez a billentyű "-" jelet ad (francia AZERTY).
 - NVDA+alt+m: vissza az utolsó menüponthoz (régebbi alkalmazás).
@@ -33,7 +34,7 @@ Ezek a billentyűk csak a Discordban működnek. Az NVDA+alt kezdetűek módosí
 
 ## Beállítások
 
-Az NVDA beállításaiban a Discord App Access kategóriának tizenegy beállítása és két gombja van:
+Az NVDA beállításaiban a Discord App Access kategóriának tizenkét beállítása és két gombja van:
 
 - Böngészőmód használata az új Discord alkalmazásban (alapértelmezés szerint be van kapcsolva). Kikapcsolt állapotban a kiegészítő nem hoz létre oldalt: a Discord saját billentyűzetes elérését használja (Tab, nyílbillentyűk, F6), és a Discord összes billentyűje eljut hozzá, például a Q, R vagy E egy üzenetnél. Az NVDA+alt+n ugyanezt teszi. A régebbi alkalmazás nem változik.
 - Fókusz egy csatorna megnyitásakor (alapértelmezés szerint „Az üzenetmezőben”): mindkét alkalmazásban. Olyan csatornán, ahol nem lehet írni, az első lehetőség az utolsó üzenetet olvassa fel.
@@ -44,6 +45,7 @@ Az NVDA beállításaiban a Discord App Access kategóriának tizenegy beállít
 - Az üzenet ideje (alapértelmezés szerint „Az üzenetek újraolvasásakor”): soha nem hangzik el, az NVDA+alt+i és az NVDA+alt+o használatakor hangzik el, vagy mindig elhangzik, az üzenet érkezésekor is.
 - Annak jelzése, hogy ki ír a megnyitott beszélgetésben (alapértelmezés szerint bekapcsolva), ahogy a régebbi alkalmazásban.
 - A helyesírás-ellenőrző nyelve (alapértelmezés szerint „Automatikus”, vagyis az NVDA nyelve): azon nyelvek egyike, amelyekhez a Windows rendelkezik szótárral.
+- Horgonyok használata csatornákon és szervereken (kísérleti, alapértelmezés szerint kikapcsolva): csak az új alkalmazásban. A horgony megjelöl egy csatornát vagy szervert, hogy gyorsan újra megtalálja. A listában (NVDA+alt+d) az Enter megnyitja a horgonyt, akár egy másik szerveren is, a Delete pedig eltávolítja. Az NVDA+alt+q és az NVDA+alt+w csak a fókuszt mozgatja a megnyitott szerver horgonyai és a megjelölt szerverek között. Hangcsatornához soha nem csatlakozik: a fókusz rákerül, és Ön nyomja meg az Entert. A horgonyok csak az Ön számítógépén vannak mentve.
 - Frissítések automatikus keresése a GitHubon (nem jelenik meg, ha a kiegészítő a Kiegészítőboltból származik).
 - Előzetes verziók felkínálása is (alapértelmezés szerint ki van kapcsolva; nem jelenik meg, ha a kiegészítő a Kiegészítőboltból származik). Az előzetes verziók tesztverziók, amelyeket a GitHubon tesznek közzé a hivatalos verzió előtt. Kevésbé teszteltek, és több hibát tartalmazhatnak, mint a stabil verziók.
 - Stabil verzió keresése és Előzetes verzió keresése: két gomb, amely azonnal keres a GitHubon (nem jelenik meg, ha a kiegészítő a Kiegészítőboltból származik).
@@ -94,6 +96,7 @@ A legújabb verzió van elöl.
 - Új alkalmazás: kiválaszthatja, mikor hangozzon el az üzenetek ideje.
 - Új alkalmazás: kiválaszthatja a helyesírás-ellenőrző nyelvét.
 - Mindkét alkalmazás: kiválaszthatja, hová kerüljön a fókusz egy csatorna megnyitásakor (üzenetmező, utolsó üzenet, vagy ahová a Discord teszi).
+- Új alkalmazás, kísérleti: horgonyok a csatornákon és szervereken, hogy gyorsan újra megtalálja őket. A beállításokban kapcsolhatók be.
 
 #### Javítások
 

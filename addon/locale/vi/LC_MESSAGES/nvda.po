@@ -268,6 +268,69 @@ msgstr "Ở tin nhắn cuối cùng"
 msgid "Where Discord puts it"
 msgstr "Nơi Discord đặt"
 
+msgid "Anchors are turned off, turn them on in the Discord App Access settings"
+msgstr "Dấu mốc đang tắt, hãy bật trong cài đặt Discord App Access"
+
+msgid "Anchor command failed"
+msgstr "Lệnh dấu mốc không thực hiện được"
+
+msgid "Discord: list the anchors (experimental)"
+msgstr "Discord: liệt kê các dấu mốc (thử nghiệm)"
+
+msgid "Discord: add or remove an anchor on the current channel or server (experimental)"
+msgstr "Discord: thêm hoặc xóa dấu mốc trên kênh hoặc máy chủ hiện tại (thử nghiệm)"
+
+msgid "Discord: move to the previous anchor (experimental)"
+msgstr "Discord: chuyển đến dấu mốc trước (thử nghiệm)"
+
+msgid "Discord: move to the next anchor (experimental)"
+msgstr "Discord: chuyển đến dấu mốc tiếp theo (thử nghiệm)"
+
+msgid "Use anc&hors on channels and servers (experimental)"
+msgstr "Dùng dấu mốc trên kênh &và máy chủ (thử nghiệm)"
+
+msgid "{name}, server"
+msgstr "{name}, máy chủ"
+
+msgid "{name}, voice channel, {server}"
+msgstr "{name}, kênh thoại, {server}"
+
+msgid "{name}, direct messages"
+msgstr "{name}, tin nhắn trực tiếp"
+
+msgid "Anchor not found: its category may be collapsed, or it no longer exists"
+msgstr "Không tìm thấy dấu mốc: danh mục của nó có thể đang thu gọn, hoặc nó không còn tồn tại"
+
+msgid "Open this server first, then add the anchor"
+msgstr "Hãy mở máy chủ này trước, rồi thêm dấu mốc"
+
+msgid "No channel or server here"
+msgstr "Không có kênh hay máy chủ ở đây"
+
+msgid "Anchor added: {name}"
+msgstr "Đã thêm dấu mốc: {name}"
+
+msgid "Anchor removed: {name}"
+msgstr "Đã xóa dấu mốc: {name}"
+
+msgid "No anchors on this server"
+msgstr "Không có dấu mốc trên máy chủ này"
+
+msgid "No anchors saved"
+msgstr "Chưa lưu dấu mốc nào"
+
+msgid "Discord anchors"
+msgstr "Dấu mốc Discord"
+
+msgid "&Anchors:"
+msgstr "&Dấu mốc:"
+
+msgid "&Open"
+msgstr "&Mở"
+
+msgid "&Remove"
+msgstr "&Xóa"
+
 msgid "&Install now"
 msgstr "&Cài đặt ngay"
 

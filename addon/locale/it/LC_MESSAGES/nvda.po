@@ -268,6 +268,69 @@ msgstr "Sull'ultimo messaggio"
 msgid "Where Discord puts it"
 msgstr "Dove lo mette Discord"
 
+msgid "Anchors are turned off, turn them on in the Discord App Access settings"
+msgstr "Le ancore sono disattivate, attivale nelle impostazioni di Discord App Access"
+
+msgid "Anchor command failed"
+msgstr "Comando dell'ancora non riuscito"
+
+msgid "Discord: list the anchors (experimental)"
+msgstr "Discord: elenca le ancore (sperimentale)"
+
+msgid "Discord: add or remove an anchor on the current channel or server (experimental)"
+msgstr "Discord: aggiunge o rimuove un'ancora sul canale o server corrente (sperimentale)"
+
+msgid "Discord: move to the previous anchor (experimental)"
+msgstr "Discord: va all'ancora precedente (sperimentale)"
+
+msgid "Discord: move to the next anchor (experimental)"
+msgstr "Discord: va all'ancora successiva (sperimentale)"
+
+msgid "Use anc&hors on channels and servers (experimental)"
+msgstr "&Usa le ancore su canali e server (sperimentale)"
+
+msgid "{name}, server"
+msgstr "{name}, server"
+
+msgid "{name}, voice channel, {server}"
+msgstr "{name}, canale vocale, {server}"
+
+msgid "{name}, direct messages"
+msgstr "{name}, messaggi diretti"
+
+msgid "Anchor not found: its category may be collapsed, or it no longer exists"
+msgstr "Ancora non trovata: forse la sua categoria è compressa, oppure non esiste più"
+
+msgid "Open this server first, then add the anchor"
+msgstr "Apri prima questo server, poi aggiungi l'ancora"
+
+msgid "No channel or server here"
+msgstr "Nessun canale o server qui"
+
+msgid "Anchor added: {name}"
+msgstr "Ancora aggiunta: {name}"
+
+msgid "Anchor removed: {name}"
+msgstr "Ancora rimossa: {name}"
+
+msgid "No anchors on this server"
+msgstr "Nessuna ancora su questo server"
+
+msgid "No anchors saved"
+msgstr "Nessuna ancora salvata"
+
+msgid "Discord anchors"
+msgstr "Ancore di Discord"
+
+msgid "&Anchors:"
+msgstr "&Ancore:"
+
+msgid "&Open"
+msgstr "A&pri"
+
+msgid "&Remove"
+msgstr "&Rimuovi"
+
 msgid "&Install now"
 msgstr "&Installa ora"
 

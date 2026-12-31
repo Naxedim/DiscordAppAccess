@@ -25,6 +25,7 @@ Ove tipke rade samo u Discordu. One koje počinju s NVDA+alt mogu se promijeniti
 - NVDA+alt+i: pročitaj zadnju poruku, zatim prethodne; NVDA+alt+o vraća se prema zadnjoj. Ostajete gdje jeste, čak i usred rečenice (nova aplikacija).
 - NVDA+alt+a: automatski čitaj nove poruke ili prestani s tim (nova aplikacija).
 - NVDA+alt+e: izgovori tko piše (nova aplikacija).
+- NVDA+alt+v: postavi oznaku na kanal ili poslužitelj na kojem ste ili je ukloni; NVDA+alt+d: popis oznaka; NVDA+alt+q i NVDA+alt+w: prethodna i sljedeća oznaka (nova aplikacija, eksperimentalno, prema zadanim postavkama isključeno).
 - Ctrl+Shift+M i Ctrl+Shift+D: Discordove tipke za mikrofon i zvuk; NVDA kaže što se promijenilo.
 - Ctrl+6: otvori 6. poslužitelj, na tipkovnicama na kojima ta tipka daje "-" (francuski AZERTY).
 - NVDA+alt+m: povratak na zadnju opciju izbornika (starija aplikacija).
@@ -33,7 +34,7 @@ Ove tipke rade samo u Discordu. One koje počinju s NVDA+alt mogu se promijeniti
 
 ## Postavke
 
-U NVDA postavkama kategorija Discord App Access ima jedanaest opcija i dva gumba:
+U NVDA postavkama kategorija Discord App Access ima dvanaest opcija i dva gumba:
 
 - Koristi modus pregleda u novoj aplikaciji Discord (prema zadanim postavkama uključeno). Kada je isključeno, dodatak ne stvara stranicu: koristite Discordov vlastiti pristup tipkovnicom (Tab, strelice, F6), a sve Discordove tipke stižu do njega, na primjer Q, R ili E na poruci. NVDA+alt+n radi isto. Starija aplikacija se ne mijenja.
 - Fokus pri otvaranju kanala (zadano „U polju za poruku”): u obje aplikacije. U kanalu u kojem ne možete pisati prvi izbor čita posljednju poruku.
@@ -44,6 +45,7 @@ U NVDA postavkama kategorija Discord App Access ima jedanaest opcija i dva gumba
 - Vrijeme poruke (zadano Pri ponovnom čitanju poruka): nikad se ne izgovara, izgovara se uz NVDA+alt+i i NVDA+alt+o ili se uvijek izgovara, i kad poruka stigne.
 - Izgovori tko piše u otvorenom razgovoru (zadano uključeno), kao u starijoj aplikaciji.
 - Jezik provjere pravopisa (zadano Automatski, jezik NVDA): jedan od jezika za koje Windows ima rječnik.
+- Koristi oznake na kanalima i poslužiteljima (eksperimentalno, prema zadanim postavkama isključeno): samo u novoj aplikaciji. Oznaka obilježava kanal ili poslužitelj kako biste ga brzo ponovno pronašli. Na popisu (NVDA+alt+d) Enter otvara oznaku, čak i na drugom poslužitelju, a Delete je uklanja. NVDA+alt+q i NVDA+alt+w samo premještaju fokus između oznaka otvorenog poslužitelja i označenih poslužitelja. Glasovnom kanalu nikada se ne pridružujete automatski: fokus odlazi na njega, a vi pritisnete Enter. Oznake se spremaju samo na vašem računalu.
 - Automatski provjeri ažuriranja na GitHubu (ne prikazuje se kada dodatak dolazi iz trgovine Add-on Store).
 - Nudi i probne verzije (prema zadanim postavkama isključeno; ne prikazuje se kada dodatak dolazi iz trgovine Add-on Store). Probne verzije su testne verzije objavljene na GitHubu prije službene. Manje su testirane i mogu imati više pogrešaka od stabilnih verzija.
 - Potraži stabilnu verziju i Potraži probnu verziju: dva gumba koja odmah traže na GitHubu (ne prikazuju se kada dodatak dolazi iz trgovine Add-on Store).
@@ -94,6 +96,7 @@ Najnovija verzija je prva.
 - Nova aplikacija: birate kada se izgovara vrijeme poruka.
 - Nova aplikacija: birate jezik provjere pravopisa.
 - Obje aplikacije: birate kamo ide fokus pri otvaranju kanala (polje za poruku, posljednja poruka ili gdje ga postavi Discord).
+- Nova aplikacija, eksperimentalno: oznake na kanalima i poslužiteljima kako biste ih brzo ponovno pronašli. Uključite ih u postavkama.
 
 #### Ispravljeno
 

@@ -25,6 +25,7 @@ Dessa tangenter fungerar bara i Discord. De som börjar med NVDA+alt kan ändras
 - NVDA+alt+i: läs upp det senaste meddelandet, sedan de tidigare; NVDA+alt+o går tillbaka mot det senaste. Du stannar där du är, även mitt i en mening (nya appen).
 - NVDA+alt+a: läs upp nya meddelanden automatiskt, eller sluta med det (nya appen).
 - NVDA+alt+e: säg vem som skriver (nya appen).
+- NVDA+alt+v: sätt ett ankare på kanalen eller servern där du är, eller ta bort det; NVDA+alt+d: lista över ankarna; NVDA+alt+q och NVDA+alt+w: föregående och nästa ankare (nya appen, experimentellt, av som standard).
 - Ctrl+Skift+M och Ctrl+Skift+D: Discords tangenter för mikrofon och ljud; NVDA säger vad som ändrades.
 - Ctrl+6: öppna den sjätte servern, på tangentbord där den här tangenten ger "-" (franskt AZERTY).
 - NVDA+alt+m: tillbaka till det sista menyalternativet (äldre appen).
@@ -33,7 +34,7 @@ Dessa tangenter fungerar bara i Discord. De som börjar med NVDA+alt kan ändras
 
 ## Inställningar
 
-I NVDA:s inställningar har kategorin Discord App Access elva alternativ och två knappar:
+I NVDA:s inställningar har kategorin Discord App Access tolv alternativ och två knappar:
 
 - Använd läsläge i den nya Discord-appen (på som standard). När det är av skapar tillägget ingen sida: du använder Discords egen tangentbordsåtkomst (Tab, piltangenter, F6), och alla Discords tangenter når Discord, till exempel Q, R eller E på ett meddelande. NVDA+alt+n gör detsamma. Den äldre appen ändras inte.
 - Fokus när en kanal öppnas (”I meddelandefältet” som standard): i båda apparna. I en kanal där du inte kan skriva läser det första valet upp det senaste meddelandet.
@@ -44,6 +45,7 @@ I NVDA:s inställningar har kategorin Discord App Access elva alternativ och tv�
 - Meddelandets tid (”När meddelanden läses upp igen” som standard): sägs aldrig, sägs med NVDA+alt+i och NVDA+alt+o, eller sägs alltid, även när ett meddelande kommer.
 - Säg vem som skriver i den öppna konversationen (på som standard), som i den äldre appen.
 - Språk för stavningskontrollen (”Automatiskt” som standard, alltså NVDA:s språk): ett av de språk som Windows har en ordlista för.
+- Använd ankare på kanaler och servrar (experimentellt, av som standard): endast nya appen. Ett ankare markerar en kanal eller en server så att du snabbt hittar den igen. I listan (NVDA+alt+d) öppnar Enter ankaret, även på en annan server, och Delete tar bort det. NVDA+alt+q och NVDA+alt+w flyttar bara fokus, mellan ankarna på den öppna servern och de markerade servrarna. Du ansluts aldrig till en röstkanal automatiskt: fokus går till den, och du trycker på Enter. Ankarna sparas bara på din dator.
 - Sök efter uppdateringar på GitHub automatiskt (visas inte när tillägget kommer från tilläggsbutiken Add-on Store).
 - Erbjud även förhandsversioner (av som standard; visas inte när tillägget kommer från tilläggsbutiken Add-on Store). Förhandsversioner är testversioner som publiceras på GitHub före den officiella versionen. De är mindre testade och kan ha fler fel än stabila versioner.
 - Sök efter en stabil version och Sök efter en förhandsversion: två knappar som söker på GitHub direkt (visas inte när tillägget kommer från tilläggsbutiken Add-on Store).
@@ -94,6 +96,7 @@ Den senaste versionen kommer först.
 - Nya appen: du väljer när meddelandenas tid sägs.
 - Nya appen: du väljer språk för stavningskontrollen.
 - Båda apparna: du väljer vart fokus går när en kanal öppnas (meddelandefältet, det senaste meddelandet eller där Discord placerar det).
+- Nya appen, experimentellt: ankare på kanaler och servrar, så att du snabbt hittar dem igen. Slå på dem i inställningarna.
 
 #### Rättat
 

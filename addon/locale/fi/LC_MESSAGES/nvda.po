@@ -268,6 +268,69 @@ msgstr "Viimeisimmässä viestissä"
 msgid "Where Discord puts it"
 msgstr "Missä Discord sen pitää"
 
+msgid "Anchors are turned off, turn them on in the Discord App Access settings"
+msgstr "Kirjanmerkit ovat pois päältä, ota ne käyttöön Discord App Accessin asetuksissa"
+
+msgid "Anchor command failed"
+msgstr "Kirjanmerkkikomento epäonnistui"
+
+msgid "Discord: list the anchors (experimental)"
+msgstr "Discord: näytä kirjanmerkit (kokeellinen)"
+
+msgid "Discord: add or remove an anchor on the current channel or server (experimental)"
+msgstr "Discord: lisää tai poista kirjanmerkki nykyisellä kanavalla tai palvelimella (kokeellinen)"
+
+msgid "Discord: move to the previous anchor (experimental)"
+msgstr "Discord: siirry edelliseen kirjanmerkkiin (kokeellinen)"
+
+msgid "Discord: move to the next anchor (experimental)"
+msgstr "Discord: siirry seuraavaan kirjanmerkkiin (kokeellinen)"
+
+msgid "Use anc&hors on channels and servers (experimental)"
+msgstr "Käytä kirjanmerkkejä kanavilla &ja palvelimilla (kokeellinen)"
+
+msgid "{name}, server"
+msgstr "{name}, palvelin"
+
+msgid "{name}, voice channel, {server}"
+msgstr "{name}, puhekanava, {server}"
+
+msgid "{name}, direct messages"
+msgstr "{name}, yksityisviestit"
+
+msgid "Anchor not found: its category may be collapsed, or it no longer exists"
+msgstr "Kirjanmerkkiä ei löytynyt: sen luokka voi olla suljettuna, tai sitä ei enää ole"
+
+msgid "Open this server first, then add the anchor"
+msgstr "Avaa ensin tämä palvelin ja lisää sitten kirjanmerkki"
+
+msgid "No channel or server here"
+msgstr "Tässä ei ole kanavaa eikä palvelinta"
+
+msgid "Anchor added: {name}"
+msgstr "Kirjanmerkki lisätty: {name}"
+
+msgid "Anchor removed: {name}"
+msgstr "Kirjanmerkki poistettu: {name}"
+
+msgid "No anchors on this server"
+msgstr "Tällä palvelimella ei ole kirjanmerkkejä"
+
+msgid "No anchors saved"
+msgstr "Ei tallennettuja kirjanmerkkejä"
+
+msgid "Discord anchors"
+msgstr "Discord-kirjanmerkit"
+
+msgid "&Anchors:"
+msgstr "&Kirjanmerkit:"
+
+msgid "&Open"
+msgstr "&Avaa"
+
+msgid "&Remove"
+msgstr "&Poista"
+
 msgid "&Install now"
 msgstr "&Asenna nyt"
 

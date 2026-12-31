@@ -5118,5 +5118,312 @@ class RelectureLegere(unittest.TestCase):
 			self.assertTrue(hasattr(self.module.DocumentPhoenix, "script_" + script), script)
 
 
+class EssaisAncres(unittest.TestCase):
+	"""Ancres sur des salons et des serveurs (joueur, 31/12), contre un Discord simulé : rail des serveurs, liste des salons
+	dont seule une partie est dans l'arbre, serveur qui met du temps à s'ouvrir."""
+
+	class Element:
+		def __init__(self, nom="", auto="", type_=50000, enfants=(), parent=None, **proprietes):
+			self.CurrentName, self.CurrentAutomationId, self.CurrentControlType = nom, auto, type_
+			self.enfants, self.parent, self.proprietes, self.faire = list(enfants), parent, proprietes, None
+
+		def GetCurrentPropertyValue(self, numero):
+			return {30011: self.CurrentAutomationId, 30003: self.CurrentControlType, 30045: self.proprietes.get("valeur", ""),
+				30079: self.proprietes.get("choisi", False), 30102: self.proprietes.get("aria", "")}[numero]
+
+		def FindAll(self, portee, condition):
+			trouves = [e for e in self.descendants(portee) if e.GetCurrentPropertyValue(condition[0]) == condition[1]]
+			return types.SimpleNamespace(Length=len(trouves), GetElement=trouves.__getitem__)
+
+		def descendants(self, portee):
+			for enfant in self.enfants:
+				yield enfant
+				if portee == 4:
+					yield from enfant.descendants(portee)
+
+		def GetCurrentPattern(self, numero):
+			return types.SimpleNamespace(QueryInterface=lambda interface: types.SimpleNamespace(**{interface: self.faire}))
+
+		def SetFocus(self):
+			self.discord.focus = self
+
+		@property
+		def CurrentBoundingRectangle(self):
+			return types.SimpleNamespace(left=0, top=0, right=300, bottom=300)
+
+	class Discord:
+		"""serveurs : nom -> (numéro, [(genre, nom, numéro du salon)]). vue : salons visibles à la fois."""
+		vue = 4
+
+		def __init__(self, serveurs, ouvert, salon):
+			self.serveurs, self.ouvert, self.salon = serveurs, ouvert, salon
+			self.attente, self.haut, self.focus, self.actions = 0, 0, None, []
+			self.montre = ouvert
+
+		def choisir(self, nom):
+			self.actions.append(("serveur", nom))
+			self.ouvert, self.attente, self.haut = nom, 3, 0
+
+		def ouvrir(self, salon):
+			self.actions.append(("salon", salon[1]))
+			self.salon = salon[2]
+
+		def defiler(self, fenetre, messages):
+			for _message, w, _l in messages:
+				crans = ((w >> 16) ^ 0x8000) - 0x8000
+				reste = len(self.serveurs[self.montre][1]) - self.vue
+				self.haut = max(0, min(max(0, reste), self.haut - crans // 120))
+
+		def racine(self):
+			Element = EssaisAncres.Element
+			if self.attente:
+				self.attente -= 1
+			else:
+				self.montre = self.ouvert
+			rail = []
+			for nom in self.serveurs:
+				if nom:
+					rail.append(Element("Message non lu, " + nom, "rail-guild", 50024, choisi=nom == self.ouvert))
+				else:
+					rail.append(Element("Messages privés", "rail-home", 50024, choisi=nom == self.ouvert))
+				rail[-1].faire = lambda nom=nom: self.choisir(nom)
+			guilde, salons = self.serveurs[self.montre]
+			liste = Element("Salons", type_=50008)
+			for salon in salons[self.haut:self.haut + self.vue]:
+				genre, nom, numero = salon
+				vocal = genre == "vocal"
+				lien = Element("%s (salon %s)" % (nom, genre), "sidebar-channel", 50000 if vocal else 50005,
+					[Element("Salon " + genre, type_=50020), Element(nom, type_=50020)],
+					valeur="" if vocal else "/channels/%s/%s" % (guilde, numero),
+					aria="current=page" if numero == self.salon else "")
+				lien.faire = lambda salon=salon: self.ouvrir(salon)
+				liste.enfants.append(lien)
+			titre = next((nom for _g, nom, numero in salons if numero == self.salon), "Accueil")
+			messages = Element("Messages", type_=50008, enfants=[
+				Element(type_=50007, enfants=[Element("Message", "chat-messages-%s-77" % self.salon, 50026)]), Element("Zone", type_=50004)])
+			racine = Element("(3) #%s | %s - Discord" % (titre, self.ouvert), type_=50032, enfants=rail + [liste, messages])
+			pile = [racine]
+			while pile:
+				element = pile.pop()
+				element.discord = self
+				for enfant in element.enfants:
+					enfant.parent = element
+				pile.extend(element.enfants)
+			self.derniere = racine
+			return racine
+
+	def setUp(self):
+		self.ancres = importlib.import_module("appModules._discordPhoenixAncres")
+		self.dossier = tempfile.TemporaryDirectory()
+		self.addCleanup(self.dossier.cleanup)
+		grand = [("textuel", "salon-%d" % n, str(100 + n)) for n in range(30)]
+		self.discord = self.Discord({
+			"": ("@me", [("privé", "Personne", "900")]),
+			"Serveur Un": ("1", [("textuel", "général", "11"), ("vocal", "Vocal", "12"), ("textuel", "aide", "13")]),
+			"Serveur | Deux": ("2", grand),
+		}, "Serveur Un", "11")
+		self.dits, self.file, self.devant, self.horloge = [], [], True, 0.0
+		client = types.SimpleNamespace(
+			ElementFromHandle=lambda fenetre: self.discord.racine(),
+			CreatePropertyCondition=lambda propriete, valeur: (propriete, valeur),
+			CompareElements=lambda a, b: a.CurrentName == b.CurrentName,
+			RawViewWalker=types.SimpleNamespace(GetParentElement=lambda element: element.parent))
+		uia = types.SimpleNamespace(handler=types.SimpleNamespace(clientObject=client), UIA_SelectionItemPatternId=1,
+			IUIAutomationSelectionItemPattern="Select", UIA_InvokePatternId=2, IUIAutomationInvokePattern="Invoke")
+		self.objet = types.SimpleNamespace(UIAElement=None)
+		def annoncerLeFocus(element, fenetre):
+			pass
+		actions = types.SimpleNamespace(DUREE_SANS_FORMULAIRE=1.5, annoncerLeFocus=annoncerLeFocus)
+
+		def plusTard(delai, fonction, *arguments):
+			self.file.append((delai, fonction, arguments))
+		for correctif in (
+			unittest.mock.patch.dict(sys.modules, {"UIAHandler": uia, "winUser": types.SimpleNamespace(setForegroundWindow=self._rappeler),
+				"appModules._discordPhoenixActions": actions}),
+			unittest.mock.patch.object(sys.modules["appModules"], "_discordPhoenixActions", actions, create=True),
+			unittest.mock.patch.object(sys.modules["globalVars"].appArgs, "configPath", self.dossier.name),
+			unittest.mock.patch.object(self.ancres.ui, "message", self.dits.append),
+			unittest.mock.patch.object(self.ancres.core, "callLater", plusTard),
+			unittest.mock.patch.object(self.ancres.api, "getFocusObject", lambda: self.objet),
+			unittest.mock.patch.object(self.ancres, "auPremierPlan", lambda fenetre: self.devant),
+			unittest.mock.patch.object(self.ancres, "repond", lambda fenetre: True),
+			unittest.mock.patch.object(self.ancres, "posterMessages", self.discord.defiler),
+			unittest.mock.patch.object(self.ancres, "time", types.SimpleNamespace(monotonic=lambda: self.horloge)),
+			unittest.mock.patch.object(self.ancres, "_derniere", None),
+			unittest.mock.patch.object(self.ancres, "_trajet", None),
+		):
+			correctif.start()
+			self.addCleanup(correctif.stop)
+
+	def _rappeler(self, fenetre):
+		self.devant = True
+
+	def _derouler(self):
+		"""Fait passer le temps jusqu'à la fin du trajet. L'annonce du focus (module Actions) est laissée de côté."""
+		for _tour in range(1000):
+			if not self.file:
+				return
+			delai, fonction, arguments = self.file.pop(0)
+			self.horloge += delai / 1000
+			if not fonction.__name__ == "annoncerLeFocus":
+				fonction(*arguments)
+		self.fail("trajet sans fin")
+
+	def _aller(self, ancre, ouvrir=True):
+		self.ancres.Trajet(1, ancre, ouvrir).partir()
+		self._derouler()
+
+	def _ancre(self, auto=None, nom=""):
+		"""L'ancre de l'élément de ce nom, comme si le curseur y était."""
+		fenetre = self.ancres.Fenetre(1)
+		element = next((e for e in fenetre.racine.descendants(4) if e.CurrentAutomationId == auto and nom in e.CurrentName), None)
+		return self.ancres.ancreIci(fenetre, element)
+
+	def test_ancre_du_salon_ouvert(self):
+		ancre = self._ancre()
+		self.assertEqual(ancre, {
+			"genre": "channel", "nom": "général", "serveur": "Serveur Un", "guilde": "1", "adresse": "/channels/1/11"})
+		self.assertEqual(self.ancres.libelle(ancre), "général, Serveur Un")
+
+	def test_ancre_du_curseur(self):
+		self.assertEqual(self._ancre("sidebar-channel", "aide")["adresse"], "/channels/1/13")
+		vocal = self._ancre("sidebar-channel", "Vocal")
+		self.assertEqual((vocal["genre"], vocal["nom"], vocal["adresse"], vocal["guilde"]), ("voice", "Vocal", None, "1"))
+		self.assertEqual(self.ancres.libelle(self._ancre("rail-guild", "Un")), "Serveur Un, server")
+		# Un serveur fermé : son nom sans les non lus n'est pas connu.
+		self.assertRaises(self.ancres.ServeurFerme, self._ancre, "rail-guild", "Deux")
+
+	def test_salon_ouvert_hors_de_la_vue(self):
+		self.discord.ouvert = self.discord.montre = "Serveur | Deux"
+		self.discord.salon = "120"
+		self.assertEqual(self._ancre(), {
+			"genre": "channel", "nom": "salon-20", "serveur": "Serveur | Deux", "guilde": "2", "adresse": "/channels/2/120"})
+
+	def test_message_prive(self):
+		self.discord.ouvert = self.discord.montre = ""
+		self.discord.salon = "900"
+		ancre = self._ancre()
+		self.assertEqual((ancre["serveur"], ancre["guilde"], ancre["adresse"]), ("", "@me", "/channels/@me/900"))
+		self.assertEqual(self.ancres.libelle(ancre), "Personne, direct messages")
+		self.discord.ouvert = self.discord.montre = "Serveur Un"
+		self.discord.salon = "11"
+		self._aller(ancre)
+		self.assertEqual((self.discord.ouvert, self.discord.salon), ("", "900"))
+
+	def test_ajouter_puis_retirer(self):
+		self.ancres.commandeAncrer(1)
+		self.assertEqual(len(self.ancres.charger()), 1)
+		self.ancres.commandeAncrer(1)
+		self.assertEqual(self.ancres.charger(), [])
+		self.assertEqual(self.dits, ["Anchor added: général, Serveur Un", "Anchor removed: général, Serveur Un"])
+
+	def test_salon_renomme_meme_ancre(self):
+		ancre = self._ancre()
+		self.assertEqual(self.ancres.cle(ancre), self.ancres.cle(dict(ancre, nom="autre nom")))
+
+	def test_fichier_abime_garde_a_cote(self):
+		chemin = os.path.join(self.dossier.name, self.ancres.FICHIER)
+		with open(chemin, "w", encoding="utf-8") as f:
+			f.write("{abîmé")
+		self.assertEqual(self.ancres.charger(), [])
+		self.assertTrue(os.path.exists(chemin + ".bad"))
+		self.ancres.enregistrer([self._ancre(), {"genre": "inconnu"}])
+		self.assertEqual(len(self.ancres.charger()), 1)
+
+	def test_ouvrir_un_salon_du_meme_serveur(self):
+		self._aller(self._ancre("sidebar-channel", "aide"))
+		self.assertEqual((self.discord.actions, self.dits), ([("salon", "aide")], []))
+
+	def test_vocal_jamais_ouvert(self):
+		self._aller(self._ancre("sidebar-channel", "Vocal"))
+		self.assertEqual((self.discord.actions, self.discord.focus.CurrentName), ([], "Vocal (salon vocal)"))
+
+	def test_autre_serveur_et_salon_hors_de_la_vue(self):
+		ancre = {"genre": "channel", "nom": "salon-25", "serveur": "Serveur | Deux", "guilde": "2", "adresse": "/channels/2/125"}
+		self.devant = False
+		self._aller(ancre)
+		self.assertEqual(self.discord.actions, [("serveur", "Serveur | Deux"), ("salon", "salon-25")])
+		self.assertEqual(self.dits, [])
+
+	def test_salon_disparu(self):
+		self._aller({"genre": "channel", "nom": "parti", "serveur": "Serveur | Deux", "guilde": "2", "adresse": "/channels/2/9"})
+		self.assertEqual(self.discord.actions, [("serveur", "Serveur | Deux")])
+		self.assertEqual(self.dits, ["Anchor not found: its category may be collapsed, or it no longer exists"])
+
+	def test_serveur_disparu(self):
+		for genre in ("server", "channel"):
+			self._aller({"genre": genre, "nom": "x", "serveur": "Serveur Trois", "guilde": "3", "adresse": None})
+		self.assertEqual((self.discord.actions, len(self.dits)), ([], 2))
+
+	def test_joueur_parti_ailleurs(self):
+		self.ancres.Trajet(1, {"genre": "channel", "nom": "salon-2", "serveur": "Serveur | Deux", "guilde": "2",
+			"adresse": "/channels/2/102"}, True).partir()
+		self.devant = False
+		self._derouler()
+		self.assertEqual((self.discord.actions, self.dits), ([("serveur", "Serveur | Deux")], []))
+
+	def test_salon_que_discord_n_ouvre_pas(self):
+		self.discord.ouvrir = lambda salon: None
+		self._aller(self._ancre("sidebar-channel", "aide"))
+		self.assertEqual(self.discord.focus.CurrentName, "aide (salon textuel)")
+
+	def test_d_ancre_en_ancre_sans_rien_ouvrir(self):
+		autre = {"genre": "channel", "nom": "salon-2", "serveur": "Serveur | Deux", "guilde": "2", "adresse": "/channels/2/102"}
+		serveur = {"genre": "server", "nom": "Serveur | Deux", "serveur": "Serveur | Deux", "guilde": "2", "adresse": None}
+		self.ancres.enregistrer([autre, serveur, self._ancre(), self._ancre("sidebar-channel", "Vocal")])
+		vus = []
+		for sens in (1, 1, 1, 1, -1):
+			self.ancres.commandeVoisine(1, sens)
+			self._derouler()
+			vus.append(self.discord.focus.CurrentName)
+		self.assertEqual(vus, ["général (salon textuel)", "Vocal (salon vocal)", "Message non lu, Serveur | Deux",
+			"général (salon textuel)", "Message non lu, Serveur | Deux"])
+		self.assertEqual(self.discord.actions, [])
+
+	def test_ancre_qui_a_deja_le_focus_est_dite(self):
+		self.ancres.enregistrer([self._ancre()])
+		self.objet.UIAElement = types.SimpleNamespace(CurrentName="général (salon textuel)")
+		self.ancres.commandeVoisine(1, 1)
+		self.assertEqual((self.dits, self.discord.focus), (["général, Serveur Un"], None))
+
+	def test_aucune_ancre(self):
+		self.ancres.commandeVoisine(1, 1)
+		self.ancres.commandeListe(1)
+		self.assertEqual(self.dits, ["No anchors on this server", "No anchors saved"])
+
+	def test_ordre_de_la_boite(self):
+		def ancre(genre, nom, serveur, guilde):
+			return {"genre": genre, "nom": nom, "serveur": serveur, "guilde": guilde, "adresse": None}
+		ancres = [ancre("channel", "b", "Autre", "3"), ancre("channel", "z", "Ici", "1"), ancre("server", "Autre", "Autre", "3"),
+			ancre("channel", "a", "Ici", "1")]
+		self.assertEqual([a["nom"] for a in self.ancres.rangees(ancres, "Ici", "1")], ["a", "z", "Autre", "b"])
+
+	def test_noms(self):
+		a = self.ancres
+		self.assertEqual(a.nomDuSalon("non lu, général (salon textuel)", ["Salon textuel", "général"]), "général")
+		self.assertEqual(a.nomDuSalon("雑談（テキストチャンネル）", ["テキスト", "雑談"]), "雑談")
+		self.assertEqual(a.nomDuSalon("Personne", []), "Personne")
+		# « Un » n'est pas « Quelqu'Un » collé, et le nom exact passe avant celui qui finit pareil.
+		self.assertFalse(a.finitPar("ServeurUn", "Un"))
+		self.assertEqual(a.rangDuServeur(["Message non lu, Mon, Un", "2\xa0mentions, Un"], "Un"), 1)
+		self.assertIsNone(a.rangDuServeur(["Deux"], "Un"))
+
+	def test_touches_sans_le_reglage(self):
+		partie = object.__new__(phoenix.PartiePhoenix)
+		focus = types.SimpleNamespace(windowClassName="Zed::Window", windowHandle=1)
+		appels = []
+		with unittest.mock.patch.object(phoenix.api, "getFocusObject", lambda: focus), \
+			unittest.mock.patch.object(phoenix.ui, "message", self.dits.append), \
+			unittest.mock.patch.object(phoenix, "_discordRepondOuLeDit", lambda obj: True), \
+			unittest.mock.patch.object(self.ancres, "commandeVoisine", lambda *a: appels.append(a)):
+			with unittest.mock.patch.object(phoenix, "reglage", lambda cle: False):
+				partie.script_ancreSuivante(None)
+			self.assertEqual((appels, len(self.dits)), ([], 1))
+			with unittest.mock.patch.object(phoenix, "reglage", lambda cle: True):
+				partie.script_ancreSuivante(None)
+				partie.script_ancrePrecedente(None)
+			self.assertEqual(appels, [(1, 1), (1, -1)])
+
+
 if __name__ == "__main__":
 	unittest.main()

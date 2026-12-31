@@ -268,6 +268,69 @@ msgstr "最後のメッセージ"
 msgid "Where Discord puts it"
 msgstr "Discord が置く場所"
 
+msgid "Anchors are turned off, turn them on in the Discord App Access settings"
+msgstr "アンカーはオフです。Discord App Access の設定でオンにしてください"
+
+msgid "Anchor command failed"
+msgstr "アンカーのコマンドに失敗しました"
+
+msgid "Discord: list the anchors (experimental)"
+msgstr "Discord: アンカーの一覧を表示 (実験的)"
+
+msgid "Discord: add or remove an anchor on the current channel or server (experimental)"
+msgstr "Discord: 現在のチャンネルまたはサーバーのアンカーを追加または削除 (実験的)"
+
+msgid "Discord: move to the previous anchor (experimental)"
+msgstr "Discord: 前のアンカーへ移動 (実験的)"
+
+msgid "Discord: move to the next anchor (experimental)"
+msgstr "Discord: 次のアンカーへ移動 (実験的)"
+
+msgid "Use anc&hors on channels and servers (experimental)"
+msgstr "チャンネルとサーバーでアンカーを使う(&H) (実験的)"
+
+msgid "{name}, server"
+msgstr "{name}、サーバー"
+
+msgid "{name}, voice channel, {server}"
+msgstr "{name}、ボイスチャンネル、{server}"
+
+msgid "{name}, direct messages"
+msgstr "{name}、ダイレクトメッセージ"
+
+msgid "Anchor not found: its category may be collapsed, or it no longer exists"
+msgstr "アンカーが見つかりません。カテゴリが折りたたまれているか、もう存在しない可能性があります"
+
+msgid "Open this server first, then add the anchor"
+msgstr "先にこのサーバーを開いてから、アンカーを追加してください"
+
+msgid "No channel or server here"
+msgstr "ここにはチャンネルもサーバーもありません"
+
+msgid "Anchor added: {name}"
+msgstr "アンカーを追加しました: {name}"
+
+msgid "Anchor removed: {name}"
+msgstr "アンカーを削除しました: {name}"
+
+msgid "No anchors on this server"
+msgstr "このサーバーにアンカーはありません"
+
+msgid "No anchors saved"
+msgstr "保存されたアンカーはありません"
+
+msgid "Discord anchors"
+msgstr "Discord のアンカー"
+
+msgid "&Anchors:"
+msgstr "アンカー(&A):"
+
+msgid "&Open"
+msgstr "開く(&O)"
+
+msgid "&Remove"
+msgstr "削除(&R)"
+
 msgid "&Install now"
 msgstr "今すぐインストール(&I)"
 

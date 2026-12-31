@@ -25,6 +25,7 @@ Questi tasti funzionano solo in Discord. Quelli che iniziano con NVDA+alt si pos
 - NVDA+alt+i: legge l'ultimo messaggio, poi i precedenti; NVDA+alt+o torna verso l'ultimo. Si resta dove si è, anche a metà di una frase (nuova app).
 - NVDA+alt+a: legge automaticamente i nuovi messaggi, o smette di farlo (nuova app).
 - NVDA+alt+e: dice chi sta scrivendo (nuova app).
+- NVDA+alt+v: mette un'ancora sul canale o server in cui ti trovi, o la rimuove; NVDA+alt+d: elenco delle ancore; NVDA+alt+q e NVDA+alt+w: ancora precedente e successiva (nuova app, sperimentale, disattivato per impostazione predefinita).
 - Ctrl+Maiusc+M e Ctrl+Maiusc+D: tasti di Discord per microfono e audio; NVDA dice cosa è cambiato.
 - Ctrl+6: apre il 6° server, sulle tastiere in cui questo tasto dà "-" (AZERTY francese).
 - NVDA+alt+m: torna all'ultima voce del menu (vecchia app).
@@ -33,7 +34,7 @@ Questi tasti funzionano solo in Discord. Quelli che iniziano con NVDA+alt si pos
 
 ## Impostazioni
 
-Nelle impostazioni di NVDA, la categoria Discord App Access ha undici opzioni e due pulsanti:
+Nelle impostazioni di NVDA, la categoria Discord App Access ha dodici opzioni e due pulsanti:
 
 - Usa la modalità navigazione nella nuova app di Discord (attiva per impostazione predefinita). Quando è disattivata, il componente aggiuntivo non crea alcuna pagina: si usa l'accesso da tastiera proprio di Discord (Tab, frecce, F6), e tutti i tasti di Discord arrivano a Discord, come Q, R o E su un messaggio. NVDA+alt+n fa lo stesso. La vecchia app non cambia.
 - Focus all'apertura di un canale («Nel campo del messaggio» per impostazione predefinita): in entrambe le app. In un canale dove non si può scrivere, la prima scelta legge l'ultimo messaggio.
@@ -44,6 +45,7 @@ Nelle impostazioni di NVDA, la categoria Discord App Access ha undici opzioni e 
 - Orario dei messaggi («Quando si rileggono i messaggi» per impostazione predefinita): non viene mai detto, viene detto con NVDA+alt+i e NVDA+alt+o, oppure viene sempre detto, anche quando arriva un messaggio.
 - Annuncia chi sta scrivendo nella conversazione aperta (attivata per impostazione predefinita), come nella vecchia app.
 - Lingua del controllo ortografico («Automatica» per impostazione predefinita, la lingua di NVDA): una delle lingue per cui Windows ha un dizionario.
+- Usa le ancore su canali e server (sperimentale, disattivata per impostazione predefinita): solo nella nuova app. Un'ancora segna un canale o un server per ritrovarlo in fretta. Nell'elenco (NVDA+alt+d), Invio apre l'ancora, anche su un altro server, e Canc la rimuove. NVDA+alt+q e NVDA+alt+w spostano soltanto il focus, tra le ancore del server aperto e i server segnati. Non si entra mai in un canale vocale: il focus ci va sopra, e sei tu a premere Invio. Le ancore sono salvate solo sul tuo computer.
 - Cerca automaticamente aggiornamenti su GitHub (non viene mostrata quando il componente aggiuntivo proviene dall'Add-on Store).
 - Proponi anche le versioni in anteprima (disattivata per impostazione predefinita; non viene mostrata quando il componente aggiuntivo proviene dall'Add-on Store). Le versioni preliminari sono versioni di prova pubblicate su GitHub prima di quella ufficiale. Sono meno collaudate e possono avere più errori delle versioni stabili.
 - Cerca una versione stabile e Cerca una versione in anteprima: due pulsanti che cercano subito su GitHub (non vengono mostrati quando il componente aggiuntivo proviene dall'Add-on Store).
@@ -94,6 +96,7 @@ La versione più recente è la prima.
 - Nuova app: scegli quando viene detto l'orario dei messaggi.
 - Nuova app: scegli la lingua del controllo ortografico.
 - Entrambe le app: scegli dove va il focus all'apertura di un canale (campo del messaggio, ultimo messaggio o dove lo mette Discord).
+- Nuova app, sperimentale: ancore su canali e server, per ritrovarli in fretta. Si attivano nelle impostazioni.
 
 #### Correzioni
 

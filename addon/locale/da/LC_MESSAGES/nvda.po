@@ -268,6 +268,69 @@ msgstr "På den seneste besked"
 msgid "Where Discord puts it"
 msgstr "Hvor Discord sætter det"
 
+msgid "Anchors are turned off, turn them on in the Discord App Access settings"
+msgstr "Bogmærker er slået fra, slå dem til i indstillingerne for Discord App Access"
+
+msgid "Anchor command failed"
+msgstr "Bogmærkekommandoen mislykkedes"
+
+msgid "Discord: list the anchors (experimental)"
+msgstr "Discord: vis listen over bogmærker (eksperimentel)"
+
+msgid "Discord: add or remove an anchor on the current channel or server (experimental)"
+msgstr "Discord: tilføj eller fjern et bogmærke på den aktuelle kanal eller server (eksperimentel)"
+
+msgid "Discord: move to the previous anchor (experimental)"
+msgstr "Discord: gå til forrige bogmærke (eksperimentel)"
+
+msgid "Discord: move to the next anchor (experimental)"
+msgstr "Discord: gå til næste bogmærke (eksperimentel)"
+
+msgid "Use anc&hors on channels and servers (experimental)"
+msgstr "B&rug bogmærker på kanaler og servere (eksperimentel)"
+
+msgid "{name}, server"
+msgstr "{name}, server"
+
+msgid "{name}, voice channel, {server}"
+msgstr "{name}, talekanal, {server}"
+
+msgid "{name}, direct messages"
+msgstr "{name}, direkte beskeder"
+
+msgid "Anchor not found: its category may be collapsed, or it no longer exists"
+msgstr "Bogmærket blev ikke fundet: dets kategori er måske klappet sammen, eller det findes ikke længere"
+
+msgid "Open this server first, then add the anchor"
+msgstr "Åbn først denne server, og tilføj så bogmærket"
+
+msgid "No channel or server here"
+msgstr "Ingen kanal eller server her"
+
+msgid "Anchor added: {name}"
+msgstr "Bogmærke tilføjet: {name}"
+
+msgid "Anchor removed: {name}"
+msgstr "Bogmærke fjernet: {name}"
+
+msgid "No anchors on this server"
+msgstr "Ingen bogmærker på denne server"
+
+msgid "No anchors saved"
+msgstr "Ingen bogmærker gemt"
+
+msgid "Discord anchors"
+msgstr "Discord-bogmærker"
+
+msgid "&Anchors:"
+msgstr "&Bogmærker:"
+
+msgid "&Open"
+msgstr "&Åbn"
+
+msgid "&Remove"
+msgstr "&Fjern"
+
 msgid "&Install now"
 msgstr "&Installer nu"
 

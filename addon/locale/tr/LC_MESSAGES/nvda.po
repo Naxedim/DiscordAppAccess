@@ -268,6 +268,69 @@ msgstr "Son mesajda"
 msgid "Where Discord puts it"
 msgstr "Discord'un koyduğu yerde"
 
+msgid "Anchors are turned off, turn them on in the Discord App Access settings"
+msgstr "Çapalar kapalı, Discord App Access ayarlarından açın"
+
+msgid "Anchor command failed"
+msgstr "Çapa komutu başarısız oldu"
+
+msgid "Discord: list the anchors (experimental)"
+msgstr "Discord: çapaları listele (deneysel)"
+
+msgid "Discord: add or remove an anchor on the current channel or server (experimental)"
+msgstr "Discord: geçerli kanala veya sunucuya çapa ekle ya da çapayı kaldır (deneysel)"
+
+msgid "Discord: move to the previous anchor (experimental)"
+msgstr "Discord: önceki çapaya git (deneysel)"
+
+msgid "Discord: move to the next anchor (experimental)"
+msgstr "Discord: sonraki çapaya git (deneysel)"
+
+msgid "Use anc&hors on channels and servers (experimental)"
+msgstr "Kanallarda &ve sunucularda çapa kullan (deneysel)"
+
+msgid "{name}, server"
+msgstr "{name}, sunucu"
+
+msgid "{name}, voice channel, {server}"
+msgstr "{name}, ses kanalı, {server}"
+
+msgid "{name}, direct messages"
+msgstr "{name}, doğrudan mesajlar"
+
+msgid "Anchor not found: its category may be collapsed, or it no longer exists"
+msgstr "Çapa bulunamadı: kategorisi daraltılmış olabilir veya artık yok"
+
+msgid "Open this server first, then add the anchor"
+msgstr "Önce bu sunucuyu açın, sonra çapayı ekleyin"
+
+msgid "No channel or server here"
+msgstr "Burada kanal veya sunucu yok"
+
+msgid "Anchor added: {name}"
+msgstr "Çapa eklendi: {name}"
+
+msgid "Anchor removed: {name}"
+msgstr "Çapa kaldırıldı: {name}"
+
+msgid "No anchors on this server"
+msgstr "Bu sunucuda çapa yok"
+
+msgid "No anchors saved"
+msgstr "Kayıtlı çapa yok"
+
+msgid "Discord anchors"
+msgstr "Discord çapaları"
+
+msgid "&Anchors:"
+msgstr "&Çapalar:"
+
+msgid "&Open"
+msgstr "&Aç"
+
+msgid "&Remove"
+msgstr "&Kaldır"
+
 msgid "&Install now"
 msgstr "Şimdi y&ükle"
 

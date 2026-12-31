@@ -268,6 +268,69 @@ msgstr "Na última mensagem"
 msgid "Where Discord puts it"
 msgstr "Onde o Discord o coloca"
 
+msgid "Anchors are turned off, turn them on in the Discord App Access settings"
+msgstr "As âncoras estão desativadas, ative-as nas configurações do Discord App Access"
+
+msgid "Anchor command failed"
+msgstr "Falha no comando de âncora"
+
+msgid "Discord: list the anchors (experimental)"
+msgstr "Discord: listar as âncoras (experimental)"
+
+msgid "Discord: add or remove an anchor on the current channel or server (experimental)"
+msgstr "Discord: adicionar ou remover uma âncora no canal ou servidor atual (experimental)"
+
+msgid "Discord: move to the previous anchor (experimental)"
+msgstr "Discord: ir para a âncora anterior (experimental)"
+
+msgid "Discord: move to the next anchor (experimental)"
+msgstr "Discord: ir para a próxima âncora (experimental)"
+
+msgid "Use anc&hors on channels and servers (experimental)"
+msgstr "Usar &âncoras em canais e servidores (experimental)"
+
+msgid "{name}, server"
+msgstr "{name}, servidor"
+
+msgid "{name}, voice channel, {server}"
+msgstr "{name}, canal de voz, {server}"
+
+msgid "{name}, direct messages"
+msgstr "{name}, mensagens diretas"
+
+msgid "Anchor not found: its category may be collapsed, or it no longer exists"
+msgstr "Âncora não encontrada: a categoria dela pode estar recolhida, ou ela não existe mais"
+
+msgid "Open this server first, then add the anchor"
+msgstr "Abra este servidor primeiro e depois adicione a âncora"
+
+msgid "No channel or server here"
+msgstr "Nenhum canal ou servidor aqui"
+
+msgid "Anchor added: {name}"
+msgstr "Âncora adicionada: {name}"
+
+msgid "Anchor removed: {name}"
+msgstr "Âncora removida: {name}"
+
+msgid "No anchors on this server"
+msgstr "Nenhuma âncora neste servidor"
+
+msgid "No anchors saved"
+msgstr "Nenhuma âncora salva"
+
+msgid "Discord anchors"
+msgstr "Âncoras do Discord"
+
+msgid "&Anchors:"
+msgstr "&Âncoras:"
+
+msgid "&Open"
+msgstr "&Abrir"
+
+msgid "&Remove"
+msgstr "&Remover"
+
 msgid "&Install now"
 msgstr "&Instalar agora"
 

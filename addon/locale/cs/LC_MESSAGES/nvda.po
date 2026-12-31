@@ -268,6 +268,69 @@ msgstr "Na poslední zprávě"
 msgid "Where Discord puts it"
 msgstr "Tam, kam ho umístí Discord"
 
+msgid "Anchors are turned off, turn them on in the Discord App Access settings"
+msgstr "Záložky jsou vypnuté, zapněte je v nastavení Discord App Access"
+
+msgid "Anchor command failed"
+msgstr "Příkaz pro záložku se nezdařil"
+
+msgid "Discord: list the anchors (experimental)"
+msgstr "Discord: seznam záložek (experimentální)"
+
+msgid "Discord: add or remove an anchor on the current channel or server (experimental)"
+msgstr "Discord: přidat nebo odebrat záložku na aktuálním kanálu nebo serveru (experimentální)"
+
+msgid "Discord: move to the previous anchor (experimental)"
+msgstr "Discord: přejít na předchozí záložku (experimentální)"
+
+msgid "Discord: move to the next anchor (experimental)"
+msgstr "Discord: přejít na další záložku (experimentální)"
+
+msgid "Use anc&hors on channels and servers (experimental)"
+msgstr "Používat záložky &u kanálů a serverů (experimentální)"
+
+msgid "{name}, server"
+msgstr "{name}, server"
+
+msgid "{name}, voice channel, {server}"
+msgstr "{name}, hlasový kanál, {server}"
+
+msgid "{name}, direct messages"
+msgstr "{name}, přímé zprávy"
+
+msgid "Anchor not found: its category may be collapsed, or it no longer exists"
+msgstr "Záložka nenalezena: její kategorie je možná sbalená, nebo už neexistuje"
+
+msgid "Open this server first, then add the anchor"
+msgstr "Nejdřív otevřete tento server a pak přidejte záložku"
+
+msgid "No channel or server here"
+msgstr "Není tu žádný kanál ani server"
+
+msgid "Anchor added: {name}"
+msgstr "Záložka přidána: {name}"
+
+msgid "Anchor removed: {name}"
+msgstr "Záložka odebrána: {name}"
+
+msgid "No anchors on this server"
+msgstr "Na tomto serveru nejsou žádné záložky"
+
+msgid "No anchors saved"
+msgstr "Žádné uložené záložky"
+
+msgid "Discord anchors"
+msgstr "Záložky Discordu"
+
+msgid "&Anchors:"
+msgstr "&Záložky:"
+
+msgid "&Open"
+msgstr "&Otevřít"
+
+msgid "&Remove"
+msgstr "O&debrat"
+
 msgid "&Install now"
 msgstr "&Instalovat nyní"
 

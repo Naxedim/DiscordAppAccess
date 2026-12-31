@@ -25,6 +25,7 @@ Ces touches ne marchent que dans Discord. Celles qui commencent par NVDA+alt se 
 - NVDA+alt+i : lire le dernier message, puis les précédents ; NVDA+alt+o revient vers le dernier. On reste où l'on est, même au milieu d'une phrase (nouvelle application).
 - NVDA+alt+a : lire automatiquement les nouveaux messages, ou arrêter (nouvelle application).
 - NVDA+alt+e : dire qui est en train d'écrire (nouvelle application).
+- NVDA+alt+v : poser une ancre sur le salon ou le serveur où l'on est, ou la retirer ; NVDA+alt+d : liste des ancres ; NVDA+alt+q et NVDA+alt+w : ancre précédente et suivante (nouvelle application, expérimental, désactivé par défaut).
 - Ctrl+Maj+M et Ctrl+Maj+D : touches de Discord pour le micro et le son ; NVDA dit ce qui a changé.
 - Ctrl+6 : ouvrir le 6e serveur, sur les claviers où cette touche donne « - » (AZERTY).
 - NVDA+alt+m : revenir à la dernière option du menu (ancienne application).
@@ -33,7 +34,7 @@ Ces touches ne marchent que dans Discord. Celles qui commencent par NVDA+alt se 
 
 ## Paramètres
 
-Dans les paramètres de NVDA, la catégorie Discord App Access a onze options et deux boutons :
+Dans les paramètres de NVDA, la catégorie Discord App Access a douze options et deux boutons :
 
 - Utiliser le mode navigation dans la nouvelle application Discord (activé par défaut). Désactivé, l'extension ne fait aucune page : on se sert de l'accessibilité propre à Discord (Tab, flèches, F6), et toutes les touches de Discord lui arrivent, comme Q, R ou E sur un message. NVDA+alt+n fait la même chose. L'ancienne application ne change pas.
 - Focus à l'ouverture d'un salon (« Dans la zone de message » par défaut) : dans les deux applications. Dans un salon où l'on ne peut pas écrire, le premier choix lit le dernier message.
@@ -44,6 +45,7 @@ Dans les paramètres de NVDA, la catégorie Discord App Access a onze options et
 - Heure des messages (« À la relecture » par défaut) : jamais dite, dite avec NVDA+alt+i et NVDA+alt+o, ou toujours dite, aussi quand un message arrive.
 - Dire qui est en train d'écrire dans la conversation ouverte (activé par défaut), comme dans l'ancienne application.
 - Langue du correcteur (« Automatique » par défaut, la langue de NVDA) : une des langues dont Windows a le dictionnaire.
+- Utiliser les ancres sur les salons et les serveurs (expérimental, désactivé par défaut) : nouvelle application seulement. Une ancre marque un salon ou un serveur pour le retrouver vite. Dans la liste (NVDA+alt+d), Entrée ouvre l'ancre, même sur un autre serveur, et Suppr la retire. NVDA+alt+q et NVDA+alt+w déplacent seulement le focus, entre les ancres du serveur ouvert et les serveurs marqués. Un salon vocal n'est jamais rejoint : le focus va dessus, et c'est à toi d'appuyer sur Entrée. Les ancres sont enregistrées seulement sur ton ordinateur.
 - Chercher automatiquement une mise à jour sur GitHub (absente quand l'extension vient de l'Add-on Store).
 - Proposer aussi les préversions (désactivée par défaut ; absente quand l'extension vient de l'Add-on Store). Les préversions sont des versions d'essai publiées sur GitHub avant la version officielle. Elles sont moins testées et peuvent avoir plus de bugs que les versions stables.
 - Chercher une mise à jour stable, et Chercher une préversion : deux boutons qui cherchent tout de suite sur GitHub (absents quand l'extension vient de l'Add-on Store).
@@ -94,6 +96,7 @@ La version la plus récente est en premier.
 - Nouvelle application : vous choisissez quand l'heure des messages est dite.
 - Nouvelle application : vous choisissez la langue du correcteur d'orthographe.
 - Les deux applications : vous choisissez où va le focus à l'ouverture d'un salon (zone de message, dernier message, ou là où Discord le met).
+- Nouvelle application, expérimental : des ancres sur les salons et les serveurs, pour les retrouver vite. À activer dans les paramètres.
 
 #### Correctifs
 

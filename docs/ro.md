@@ -25,6 +25,7 @@ Aceste taste funcționează doar în Discord. Cele care încep cu NVDA+alt pot f
 - NVDA+alt+i: citește ultimul mesaj, apoi pe cele anterioare; NVDA+alt+o revine spre ultimul. Rămâi unde ești, chiar și în mijlocul unei fraze (aplicația nouă).
 - NVDA+alt+a: citește automat mesajele noi sau oprește citirea (aplicația nouă).
 - NVDA+alt+e: spune cine scrie (aplicația nouă).
+- NVDA+alt+v: pune o ancoră pe canalul sau serverul pe care vă aflați ori o elimină; NVDA+alt+d: lista ancorelor; NVDA+alt+q și NVDA+alt+w: ancora anterioară și următoare (aplicația nouă, experimental, dezactivat implicit).
 - Ctrl+Shift+M și Ctrl+Shift+D: tastele Discord pentru microfon și sunet; NVDA spune ce s-a schimbat.
 - Ctrl+6: deschide al 6-lea server, pe tastaturile la care această tastă dă „-” (AZERTY franțuzesc).
 - NVDA+alt+m: înapoi la ultima opțiune din meniu (aplicația veche).
@@ -33,7 +34,7 @@ Aceste taste funcționează doar în Discord. Cele care încep cu NVDA+alt pot f
 
 ## Setări
 
-În setările NVDA, categoria Discord App Access are unsprezece opțiuni și două butoane:
+În setările NVDA, categoria Discord App Access are douăsprezece opțiuni și două butoane:
 
 - Folosește modul de navigare în noua aplicație Discord (activată implicit). Când este dezactivată, suplimentul nu creează nicio pagină: folosiți accesul propriu de la tastatură al Discord (Tab, săgeți, F6), iar toate tastele Discord ajung la Discord, de exemplu Q, R sau E pe un mesaj. NVDA+alt+n face același lucru. Aplicația veche nu se schimbă.
 - Focalizarea la deschiderea unui canal (implicit „În câmpul de mesaj”): în ambele aplicații. Într-un canal în care nu puteți scrie, prima opțiune citește ultimul mesaj.
@@ -44,6 +45,7 @@ Aceste taste funcționează doar în Discord. Cele care încep cu NVDA+alt pot f
 - Ora mesajului (implicit „La recitirea mesajelor”): nu este spusă niciodată, este spusă cu NVDA+alt+i și NVDA+alt+o sau este spusă întotdeauna, și când sosește un mesaj.
 - Anunță cine scrie în conversația deschisă (activat implicit), ca în aplicația veche.
 - Limba verificatorului ortografic (implicit „Automat”, adică limba NVDA): una dintre limbile pentru care Windows are un dicționar.
+- Folosește ancore pe canale și servere (experimental, dezactivat implicit): numai în aplicația nouă. O ancoră marchează un canal sau un server, ca să îl regăsiți repede. În listă (NVDA+alt+d), Enter deschide ancora, chiar și pe alt server, iar Delete o elimină. NVDA+alt+q și NVDA+alt+w doar mută focalizarea între ancorele serverului deschis și serverele marcate. Într-un canal vocal nu se intră niciodată automat: focalizarea merge pe el, iar dumneavoastră apăsați Enter. Ancorele sunt salvate numai pe calculatorul dumneavoastră.
 - Caută automat actualizări pe GitHub (nu este afișată când suplimentul provine din Add-on Store).
 - Oferă și versiuni preliminare (dezactivată implicit; nu este afișată când suplimentul provine din Add-on Store). Versiunile preliminare sunt versiuni de test publicate pe GitHub înaintea celei oficiale. Sunt mai puțin testate și pot avea mai multe erori decât versiunile stabile.
 - Caută o versiune stabilă și Caută o versiune preliminară: două butoane care verifică imediat pe GitHub (nu sunt afișate când suplimentul provine din Add-on Store).
@@ -94,6 +96,7 @@ Cea mai recentă versiune este prima.
 - Aplicația nouă: alegeți când este spusă ora mesajelor.
 - Aplicația nouă: alegeți limba verificatorului ortografic.
 - Ambele aplicații: alegeți unde merge focalizarea la deschiderea unui canal (câmpul de mesaj, ultimul mesaj sau unde o pune Discord).
+- Aplicația nouă, experimental: ancore pe canale și servere, ca să le regăsiți repede. Activați-le în setări.
 
 #### Corecturi
 

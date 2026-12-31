@@ -25,6 +25,7 @@ Estas teclas funcionam somente no Discord. As que começam com NVDA+alt podem se
 - NVDA+alt+i: ler a última mensagem e depois as anteriores; NVDA+alt+o volta em direção à última. Você fica onde está, mesmo no meio de uma frase (novo aplicativo).
 - NVDA+alt+a: ler automaticamente as mensagens novas, ou parar (novo aplicativo).
 - NVDA+alt+e: dizer quem está digitando (novo aplicativo).
+- NVDA+alt+v: colocar uma âncora no canal ou servidor em que você está, ou removê-la; NVDA+alt+d: lista das âncoras; NVDA+alt+q e NVDA+alt+w: âncora anterior e próxima (novo aplicativo, experimental, desativado por padrão).
 - Ctrl+Shift+M e Ctrl+Shift+D: teclas do Discord para microfone e som; o NVDA diz o que mudou.
 - Ctrl+6: abrir o 6º servidor, em teclados em que essa tecla dá "-" (AZERTY francês).
 - NVDA+alt+m: voltar à última opção do menu (aplicativo antigo).
@@ -33,7 +34,7 @@ Estas teclas funcionam somente no Discord. As que começam com NVDA+alt podem se
 
 ## Configurações
 
-Nas configurações do NVDA, a categoria Discord App Access tem onze opções e dois botões:
+Nas configurações do NVDA, a categoria Discord App Access tem doze opções e dois botões:
 
 - Usar o modo de navegação no novo aplicativo do Discord (ativada por padrão). Quando está desativada, o complemento não cria nenhuma página: você usa o acesso por teclado do próprio Discord (Tab, setas, F6), e todas as teclas do Discord chegam a ele, como Q, R ou E em uma mensagem. NVDA+alt+n faz o mesmo. O aplicativo antigo não muda.
 - Foco ao abrir um canal (“No campo de mensagem” por padrão): nos dois aplicativos. Em um canal onde não se pode escrever, a primeira opção lê a última mensagem.
@@ -44,6 +45,7 @@ Nas configurações do NVDA, a categoria Discord App Access tem onze opções e 
 - Horário das mensagens (“Ao ler as mensagens novamente” por padrão): nunca é dito, é dito com NVDA+alt+i e NVDA+alt+o, ou é sempre dito, também quando uma mensagem chega.
 - Dizer quem está digitando na conversa aberta (ativado por padrão), como no aplicativo antigo.
 - Idioma do corretor ortográfico (“Automático” por padrão, o idioma do NVDA): um dos idiomas para os quais o Windows tem um dicionário.
+- Usar âncoras em canais e servidores (experimental, desativado por padrão): somente no novo aplicativo. Uma âncora marca um canal ou um servidor para que você o encontre de novo rapidamente. Na lista (NVDA+alt+d), Enter abre a âncora, mesmo em outro servidor, e Delete a remove. NVDA+alt+q e NVDA+alt+w apenas movem o foco, entre as âncoras do servidor aberto e os servidores marcados. Você nunca entra em um canal de voz automaticamente: o foco vai até ele, e é você quem pressiona Enter. As âncoras são salvas somente no seu computador.
 - Procurar atualizações no GitHub automaticamente (não é mostrada quando o complemento vem da Add-on Store).
 - Oferecer também pré-lançamentos (desativada por padrão; não é mostrada quando o complemento vem da Add-on Store). As versões de pré-lançamento são versões de teste publicadas no GitHub antes da oficial. Elas são menos testadas e podem ter mais erros do que as versões estáveis.
 - Procurar uma versão estável e Procurar um pré-lançamento: dois botões que consultam o GitHub na hora (não são mostrados quando o complemento vem da Add-on Store).
@@ -94,6 +96,7 @@ A versão mais recente vem primeiro.
 - Novo aplicativo: você escolhe quando o horário das mensagens é dito.
 - Novo aplicativo: você escolhe o idioma do corretor ortográfico.
 - Os dois aplicativos: você escolhe para onde vai o foco ao abrir um canal (campo de mensagem, última mensagem ou onde o Discord o coloca).
+- Novo aplicativo, experimental: âncoras em canais e servidores, para encontrá-los de novo rapidamente. Ative-as nas configurações.
 
 #### Correções
 

@@ -25,6 +25,7 @@ Deze toetsen werken alleen in Discord. De toetsen die met NVDA+alt beginnen, kun
 - NVDA+alt+i: het laatste bericht voorlezen, daarna de vorige; NVDA+alt+o gaat terug naar het laatste. Je blijft waar je bent, ook midden in een zin (nieuwe app).
 - NVDA+alt+a: nieuwe berichten automatisch voorlezen, of daarmee stoppen (nieuwe app).
 - NVDA+alt+e: zeggen wie er aan het typen is (nieuwe app).
+- NVDA+alt+v: een anker plaatsen op het kanaal of de server waar u bent, of het verwijderen; NVDA+alt+d: lijst met ankers; NVDA+alt+q en NVDA+alt+w: vorig en volgend anker (nieuwe app, experimenteel, standaard uitgeschakeld).
 - Ctrl+Shift+M en Ctrl+Shift+D: de toetsen van Discord voor microfoon en geluid; NVDA zegt wat er is veranderd.
 - Ctrl+6: open de 6e server, op toetsenborden waarop deze toets "-" geeft (Frans AZERTY).
 - NVDA+alt+m: terug naar de laatste menuoptie (oudere app).
@@ -33,7 +34,7 @@ Deze toetsen werken alleen in Discord. De toetsen die met NVDA+alt beginnen, kun
 
 ## Instellingen
 
-In de NVDA-instellingen heeft de categorie Discord App Access elf opties en twee knoppen:
+In de NVDA-instellingen heeft de categorie Discord App Access twaalf opties en twee knoppen:
 
 - Bladermodus gebruiken in de nieuwe Discord-app (standaard ingeschakeld). Als deze is uitgeschakeld, maakt de add-on geen pagina: u gebruikt de eigen toetsenbordtoegang van Discord (Tab, pijltoetsen, F6) en alle toetsen van Discord komen bij Discord aan, zoals Q, R of E op een bericht. NVDA+alt+n doet hetzelfde. De oudere app verandert niet.
 - Focus bij het openen van een kanaal (standaard ‘In het berichtveld’): in beide apps. In een kanaal waar u niet kunt schrijven, leest de eerste keuze het laatste bericht voor.
@@ -44,6 +45,7 @@ In de NVDA-instellingen heeft de categorie Discord App Access elf opties en twee
 - Tijd van berichten (standaard “Bij het opnieuw lezen van berichten”): nooit gezegd, gezegd met NVDA+alt+i en NVDA+alt+o, of altijd gezegd, ook wanneer een bericht binnenkomt.
 - Melden wie er aan het typen is in het geopende gesprek (standaard aan), zoals in de oudere app.
 - Taal van de spellingcontrole (standaard “Automatisch”, de taal van NVDA): een van de talen waarvoor Windows een woordenboek heeft.
+- Ankers gebruiken op kanalen en servers (experimenteel, standaard uitgeschakeld): alleen in de nieuwe app. Een anker markeert een kanaal of server, zodat u het snel terugvindt. In de lijst (NVDA+alt+d) opent Enter het anker, ook op een andere server, en Delete verwijdert het. NVDA+alt+q en NVDA+alt+w verplaatsen alleen de focus, tussen de ankers van de geopende server en de gemarkeerde servers. U neemt nooit automatisch deel aan een spraakkanaal: de focus gaat erheen en u drukt zelf op Enter. Ankers worden alleen op uw computer opgeslagen.
 - Automatisch op updates controleren op GitHub (niet zichtbaar als de add-on uit de Add-on Store komt).
 - Ook pre-releases aanbieden (standaard uitgeschakeld; niet zichtbaar als de add-on uit de Add-on Store komt). Pre-releaseversies zijn testversies die vóór de officiële versie op GitHub worden gepubliceerd. Ze zijn minder getest en kunnen meer bugs bevatten dan stabiele versies.
 - Stabiele versie zoeken en Pre-release zoeken: twee knoppen die meteen op GitHub zoeken (niet zichtbaar als de add-on uit de Add-on Store komt).
@@ -94,6 +96,7 @@ De nieuwste versie staat bovenaan.
 - Nieuwe app: u kiest wanneer de tijd van berichten wordt gezegd.
 - Nieuwe app: u kiest de taal van de spellingcontrole.
 - Beide apps: u kiest waar de focus naartoe gaat bij het openen van een kanaal (berichtveld, laatste bericht of waar Discord hem zet).
+- Nieuwe app, experimenteel: ankers op kanalen en servers, om ze snel terug te vinden. Schakel ze in bij de instellingen.
 
 #### Opgelost
 

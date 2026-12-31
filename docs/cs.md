@@ -25,6 +25,7 @@ Tyto klávesy fungují pouze v Discordu. Ty, které začínají NVDA+alt, lze zm
 - NVDA+alt+i: přečte poslední zprávu a pak předchozí; NVDA+alt+o se vrací směrem k poslední. Zůstanete tam, kde jste, i uprostřed věty (nová aplikace).
 - NVDA+alt+a: zapne nebo vypne automatické čtení nových zpráv (nová aplikace).
 - NVDA+alt+e: řekne, kdo píše (nová aplikace).
+- NVDA+alt+v: přidá záložku na kanál nebo server, na kterém jste, nebo ji odebere; NVDA+alt+d: seznam záložek; NVDA+alt+q a NVDA+alt+w: předchozí a další záložka (nová aplikace, experimentální, ve výchozím stavu vypnuto).
 - Ctrl+Shift+M a Ctrl+Shift+D: klávesy Discordu pro mikrofon a zvuk; NVDA řekne, co se změnilo.
 - Ctrl+6: otevře 6. server na klávesnicích, kde tato klávesa dává „-“ (francouzská AZERTY).
 - NVDA+alt+m: zpět na poslední položku nabídky (starší aplikace).
@@ -33,7 +34,7 @@ Tyto klávesy fungují pouze v Discordu. Ty, které začínají NVDA+alt, lze zm
 
 ## Nastavení
 
-V nastavení NVDA má kategorie Discord App Access jedenáct voleb a dvě tlačítka:
+V nastavení NVDA má kategorie Discord App Access dvanáct voleb a dvě tlačítka:
 
 - Používat režim prohlížení v nové aplikaci Discord (ve výchozím stavu zapnuto). Když je vypnuto, doplněk nevytváří žádnou stránku: používáte vlastní přístup Discordu z klávesnice (Tab, šipky, F6) a všechny klávesy Discordu k němu dorazí, například Q, R nebo E na zprávě. NVDA+alt+n dělá totéž. Starší aplikace se nemění.
 - Fokus při otevření kanálu (ve výchozím nastavení „V poli pro zprávu“): v obou aplikacích. V kanálu, kde nemůžete psát, první volba přečte poslední zprávu.
@@ -44,6 +45,7 @@ V nastavení NVDA má kategorie Discord App Access jedenáct voleb a dvě tlač�
 - Čas zprávy (ve výchozím stavu „Při opětovném čtení zpráv“): neříká se nikdy, říká se s NVDA+alt+i a NVDA+alt+o, nebo se říká vždy, i když zpráva přijde.
 - Oznamovat, kdo píše v otevřené konverzaci (ve výchozím stavu zapnuto), jako ve starší aplikaci.
 - Jazyk kontroly pravopisu (ve výchozím stavu „Automaticky“, tedy jazyk NVDA): jeden z jazyků, pro které má Windows slovník.
+- Používat záložky u kanálů a serverů (experimentální, ve výchozím stavu vypnuto): pouze v nové aplikaci. Záložka označí kanál nebo server, abyste ho rychle znovu našli. V seznamu (NVDA+alt+d) Enter záložku otevře, i na jiném serveru, a Delete ji odebere. NVDA+alt+q a NVDA+alt+w jen přesouvají fokus mezi záložkami otevřeného serveru a označenými servery. K hlasovému kanálu se nikdy nepřipojíte automaticky: fokus na něj přejde a vy stisknete Enter. Záložky se ukládají jen ve vašem počítači.
 - Automaticky hledat aktualizace na GitHubu (nezobrazuje se, když doplněk pochází z Katalogu doplňků).
 - Nabízet také předběžné verze (ve výchozím stavu vypnuto; nezobrazuje se, když doplněk pochází z Katalogu doplňků). Předběžné verze jsou testovací verze zveřejněné na GitHubu před oficiální verzí. Jsou méně otestované a mohou mít více chyb než stabilní verze.
 - Vyhledat stabilní verzi a Vyhledat předběžnou verzi: dvě tlačítka, která hned prohledají GitHub (nezobrazují se, když doplněk pochází z Katalogu doplňků).
@@ -94,6 +96,7 @@ Nejnovější verze je uvedena jako první.
 - Nová aplikace: vyberete si, kdy se říká čas zpráv.
 - Nová aplikace: vyberete si jazyk kontroly pravopisu.
 - Obě aplikace: vyberete si, kam přejde fokus při otevření kanálu (pole pro zprávu, poslední zpráva, nebo tam, kam ho umístí Discord).
+- Nová aplikace, experimentální: záložky u kanálů a serverů, abyste je rychle znovu našli. Zapněte je v nastavení.
 
 #### Opravy
 

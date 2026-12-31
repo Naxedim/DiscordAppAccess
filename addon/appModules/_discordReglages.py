@@ -19,6 +19,8 @@ par un son ; combien d'un coup ; leur longueur ; quand leur heure est dite.
 Arrivée dans un salon (demande du joueur, 31/12), les deux applications, même panneau : le champ pour écrire, le dernier
 message, ou là où Discord met le focus.
 
+Ancres sur des salons et des serveurs (demande du joueur, 31/12), même panneau : expérimental, donc désactivé par défaut.
+
 Langue du correcteur (demande du joueur, 31/12), même panneau : celle de NVDA, ou une langue que Windows sait corriger.
 """
 
@@ -36,6 +38,7 @@ CLE_MAXIMUM = "newMessagesMax"
 CLE_LONGUEUR = "newMessageLength"
 CLE_HEURE = "messageTime"
 CLE_ARRIVEE = "channelFocus"
+CLE_ANCRES = "anchors"
 # Étiquette de Windows (« fr-FR ») ; vide : automatique.
 CLE_LANGUE = "spellingLanguage"
 # Valeurs de newMessageStyle et de messageTime, dans l'ordre du panneau.
@@ -48,7 +51,7 @@ LONGUEURS = (0, 100, 200, 500, 1000)
 DEFAUTS = {
 	CLE_NAVIGATION: True, CLE_NOUVEAUX: False, CLE_ECRITURE: True, CLE_ANNONCE: ANNONCE_ENTIERE, CLE_MAXIMUM: 5,
 	CLE_LONGUEUR: 0, CLE_HEURE: HEURE_RELECTURE, CLE_LANGUE: "",
-	CLE_ARRIVEE: ARRIVEE_CHAMP,
+	CLE_ARRIVEE: ARRIVEE_CHAMP, CLE_ANCRES: False,
 }
 SPECS = {
 	CLE_ANNONCE: "option(%s, default=%s)" % (", ".join(ANNONCES), ANNONCE_ENTIERE),

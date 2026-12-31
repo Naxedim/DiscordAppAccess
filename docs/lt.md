@@ -25,6 +25,7 @@ Tas pats pasirinkimas yra NVDA nustatymuose, kategorijoje Discord App Access: �
 - NVDA+alt+i: perskaityti paskutinę žinutę, paskui ankstesnes; NVDA+alt+o grįžta link paskutinės. Liekate ten, kur esate, net sakinio viduryje (nauja programa).
 - NVDA+alt+a: automatiškai skaityti naujas žinutes arba nustoti tai daryti (nauja programa).
 - NVDA+alt+e: pasakyti, kas rašo (nauja programa).
+- NVDA+alt+v: pridėti žymą kanale ar serveryje, kuriame esate, arba ją pašalinti; NVDA+alt+d: žymų sąrašas; NVDA+alt+q ir NVDA+alt+w: ankstesnė ir kita žyma (nauja programa, eksperimentinė funkcija, pagal numatytuosius nustatymus išjungta).
 - Ctrl+Shift+M ir Ctrl+Shift+D: Discord klavišai mikrofonui ir garsui; NVDA pasako, kas pasikeitė.
 - Ctrl+6: atidaryti 6-ą serverį klaviatūrose, kuriose šis klavišas rašo „-“ (prancūziška AZERTY).
 - NVDA+alt+m: grįžti prie paskutinio meniu punkto (senesnė programa).
@@ -33,7 +34,7 @@ Tas pats pasirinkimas yra NVDA nustatymuose, kategorijoje Discord App Access: �
 
 ## Nustatymai
 
-NVDA nustatymuose kategorija Discord App Access turi vienuolika parinkčių ir du mygtukus:
+NVDA nustatymuose kategorija Discord App Access turi dvylika parinkčių ir du mygtukus:
 
 - Naudoti naršymo veikseną naujoje Discord programoje (pagal numatytuosius nustatymus įjungta). Kai išjungta, priedas nekuria puslapio: naudojatės paties Discord klaviatūros prieiga (Tab, rodyklės, F6), o visi Discord klavišai pasiekia Discord, pavyzdžiui, Q, R ar E ant žinutės. NVDA+alt+n daro tą patį. Senesnėje programoje niekas nesikeičia.
 - Fokusas atidarius kanalą (pagal numatymą „Žinutės lauke“): abiejose programose. Kanale, kuriame rašyti negalima, pirmasis pasirinkimas perskaito paskutinę žinutę.
@@ -44,6 +45,7 @@ NVDA nustatymuose kategorija Discord App Access turi vienuolika parinkčių ir d
 - Žinutės laikas (pagal numatymą Skaitant žinutes iš naujo): niekada nepasakomas, pasakomas su NVDA+alt+i ir NVDA+alt+o arba pasakomas visada, taip pat ir atėjus žinutei.
 - Pranešti, kas rašo atidarytame pokalbyje (pagal numatymą įjungta), kaip senesnėje programoje.
 - Rašybos tikrinimo kalba (pagal numatymą Automatiškai, NVDA kalba): viena iš kalbų, kurių žodyną turi Windows.
+- Naudoti žymas kanaluose ir serveriuose (eksperimentinė funkcija, pagal numatytuosius nustatymus išjungta): tik naujoje programoje. Žyma pažymi kanalą ar serverį, kad galėtumėte greitai jį vėl rasti. Sąraše (NVDA+alt+d) Enter atveria žymą, net kitame serveryje, o Delete ją pašalina. NVDA+alt+q ir NVDA+alt+w tik perkelia fokusą tarp atverto serverio žymų ir pažymėtų serverių. Prie balso kanalo niekada neprisijungiama: fokusas pereina į jį, o Enter paspaudžiate jūs. Žymos išsaugomos tik jūsų kompiuteryje.
 - Automatiškai tikrinti naujinimus GitHub (nerodoma, kai priedas gautas iš priedų parduotuvės Add-on Store).
 - Siūlyti ir išankstines versijas (pagal numatytuosius nustatymus išjungta; nerodoma, kai priedas gautas iš priedų parduotuvės Add-on Store). Išankstinės versijos yra bandomosios versijos, skelbiamos GitHub prieš oficialiąją. Jos mažiau išbandytos ir gali turėti daugiau klaidų nei stabilios versijos.
 - Ieškoti stabilios versijos ir Ieškoti išankstinės versijos: du mygtukai, kurie iškart ieško GitHub (nerodomi, kai priedas gautas iš priedų parduotuvės Add-on Store).
@@ -94,6 +96,7 @@ Naujausia versija pateikiama pirma.
 - Nauja programa: pasirenkate, kada pasakomas žinučių laikas.
 - Nauja programa: pasirenkate rašybos tikrinimo kalbą.
 - Abi programos: pasirenkate, kur pereina fokusas atidarius kanalą (žinutės laukas, paskutinė žinutė arba ten, kur jį nustato Discord).
+- Nauja programa, eksperimentinė funkcija: žymos kanaluose ir serveriuose, kad juos greitai vėl rastumėte. Įjunkite jas nustatymuose.
 
 #### Pataisymai
 

@@ -268,6 +268,69 @@ msgstr "마지막 메시지"
 msgid "Where Discord puts it"
 msgstr "Discord가 두는 위치"
 
+msgid "Anchors are turned off, turn them on in the Discord App Access settings"
+msgstr "앵커가 꺼져 있습니다. Discord App Access 설정에서 켜십시오"
+
+msgid "Anchor command failed"
+msgstr "앵커 명령에 실패했습니다"
+
+msgid "Discord: list the anchors (experimental)"
+msgstr "Discord: 앵커 목록 표시(실험적)"
+
+msgid "Discord: add or remove an anchor on the current channel or server (experimental)"
+msgstr "Discord: 현재 채널이나 서버에 앵커 추가 또는 제거(실험적)"
+
+msgid "Discord: move to the previous anchor (experimental)"
+msgstr "Discord: 이전 앵커로 이동(실험적)"
+
+msgid "Discord: move to the next anchor (experimental)"
+msgstr "Discord: 다음 앵커로 이동(실험적)"
+
+msgid "Use anc&hors on channels and servers (experimental)"
+msgstr "채널과 서버에서 앵커 사용(&H)(실험적)"
+
+msgid "{name}, server"
+msgstr "{name}, 서버"
+
+msgid "{name}, voice channel, {server}"
+msgstr "{name}, 음성 채널, {server}"
+
+msgid "{name}, direct messages"
+msgstr "{name}, 다이렉트 메시지"
+
+msgid "Anchor not found: its category may be collapsed, or it no longer exists"
+msgstr "앵커를 찾을 수 없습니다. 범주가 접혀 있거나 더 이상 존재하지 않을 수 있습니다"
+
+msgid "Open this server first, then add the anchor"
+msgstr "먼저 이 서버를 연 다음 앵커를 추가하십시오"
+
+msgid "No channel or server here"
+msgstr "여기에는 채널이나 서버가 없습니다"
+
+msgid "Anchor added: {name}"
+msgstr "앵커 추가됨: {name}"
+
+msgid "Anchor removed: {name}"
+msgstr "앵커 제거됨: {name}"
+
+msgid "No anchors on this server"
+msgstr "이 서버에는 앵커가 없습니다"
+
+msgid "No anchors saved"
+msgstr "저장된 앵커가 없습니다"
+
+msgid "Discord anchors"
+msgstr "Discord 앵커"
+
+msgid "&Anchors:"
+msgstr "앵커(&A):"
+
+msgid "&Open"
+msgstr "열기(&O)"
+
+msgid "&Remove"
+msgstr "제거(&R)"
+
 msgid "&Install now"
 msgstr "지금 설치(&I)"
 

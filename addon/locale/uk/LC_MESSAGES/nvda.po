@@ -268,6 +268,69 @@ msgstr "На останньому повідомленні"
 msgid "Where Discord puts it"
 msgstr "Там, куди його ставить Discord"
 
+msgid "Anchors are turned off, turn them on in the Discord App Access settings"
+msgstr "Мітки вимкнено, увімкніть їх у налаштуваннях Discord App Access"
+
+msgid "Anchor command failed"
+msgstr "Не вдалося виконати команду мітки"
+
+msgid "Discord: list the anchors (experimental)"
+msgstr "Discord: список міток (експериментально)"
+
+msgid "Discord: add or remove an anchor on the current channel or server (experimental)"
+msgstr "Discord: додати або прибрати мітку на поточному каналі чи сервері (експериментально)"
+
+msgid "Discord: move to the previous anchor (experimental)"
+msgstr "Discord: перейти до попередньої мітки (експериментально)"
+
+msgid "Discord: move to the next anchor (experimental)"
+msgstr "Discord: перейти до наступної мітки (експериментально)"
+
+msgid "Use anc&hors on channels and servers (experimental)"
+msgstr "Використовувати мітки на &каналах і серверах (експериментально)"
+
+msgid "{name}, server"
+msgstr "{name}, сервер"
+
+msgid "{name}, voice channel, {server}"
+msgstr "{name}, голосовий канал, {server}"
+
+msgid "{name}, direct messages"
+msgstr "{name}, приватні повідомлення"
+
+msgid "Anchor not found: its category may be collapsed, or it no longer exists"
+msgstr "Мітку не знайдено: можливо, її категорію згорнуто або її більше немає"
+
+msgid "Open this server first, then add the anchor"
+msgstr "Спочатку відкрийте цей сервер, а потім додайте мітку"
+
+msgid "No channel or server here"
+msgstr "Тут немає ні каналу, ні сервера"
+
+msgid "Anchor added: {name}"
+msgstr "Мітку додано: {name}"
+
+msgid "Anchor removed: {name}"
+msgstr "Мітку прибрано: {name}"
+
+msgid "No anchors on this server"
+msgstr "На цьому сервері немає міток"
+
+msgid "No anchors saved"
+msgstr "Немає збережених міток"
+
+msgid "Discord anchors"
+msgstr "Мітки Discord"
+
+msgid "&Anchors:"
+msgstr "&Мітки:"
+
+msgid "&Open"
+msgstr "&Відкрити"
+
+msgid "&Remove"
+msgstr "&Прибрати"
+
 msgid "&Install now"
 msgstr "&Встановити зараз"
 

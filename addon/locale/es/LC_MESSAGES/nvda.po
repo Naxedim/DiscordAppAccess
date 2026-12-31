@@ -268,6 +268,69 @@ msgstr "En el último mensaje"
 msgid "Where Discord puts it"
 msgstr "Donde lo pone Discord"
 
+msgid "Anchors are turned off, turn them on in the Discord App Access settings"
+msgstr "Los marcadores están desactivados, actívelos en las opciones de Discord App Access"
+
+msgid "Anchor command failed"
+msgstr "No se pudo ejecutar la orden del marcador"
+
+msgid "Discord: list the anchors (experimental)"
+msgstr "Discord: lista de marcadores (experimental)"
+
+msgid "Discord: add or remove an anchor on the current channel or server (experimental)"
+msgstr "Discord: añadir o quitar un marcador en el canal o servidor actual (experimental)"
+
+msgid "Discord: move to the previous anchor (experimental)"
+msgstr "Discord: ir al marcador anterior (experimental)"
+
+msgid "Discord: move to the next anchor (experimental)"
+msgstr "Discord: ir al marcador siguiente (experimental)"
+
+msgid "Use anc&hors on channels and servers (experimental)"
+msgstr "&Usar marcadores en canales y servidores (experimental)"
+
+msgid "{name}, server"
+msgstr "{name}, servidor"
+
+msgid "{name}, voice channel, {server}"
+msgstr "{name}, canal de voz, {server}"
+
+msgid "{name}, direct messages"
+msgstr "{name}, mensajes directos"
+
+msgid "Anchor not found: its category may be collapsed, or it no longer exists"
+msgstr "Marcador no encontrado: puede que su categoría esté contraída o que ya no exista"
+
+msgid "Open this server first, then add the anchor"
+msgstr "Abra primero este servidor y después añada el marcador"
+
+msgid "No channel or server here"
+msgstr "Aquí no hay ningún canal ni servidor"
+
+msgid "Anchor added: {name}"
+msgstr "Marcador añadido: {name}"
+
+msgid "Anchor removed: {name}"
+msgstr "Marcador quitado: {name}"
+
+msgid "No anchors on this server"
+msgstr "No hay marcadores en este servidor"
+
+msgid "No anchors saved"
+msgstr "No hay marcadores guardados"
+
+msgid "Discord anchors"
+msgstr "Marcadores de Discord"
+
+msgid "&Anchors:"
+msgstr "&Marcadores:"
+
+msgid "&Open"
+msgstr "&Abrir"
+
+msgid "&Remove"
+msgstr "&Quitar"
+
 msgid "&Install now"
 msgstr "&Instalar ahora"
 

@@ -268,6 +268,69 @@ msgstr "Auf der letzten Nachricht"
 msgid "Where Discord puts it"
 msgstr "Wo Discord ihn hinsetzt"
 
+msgid "Anchors are turned off, turn them on in the Discord App Access settings"
+msgstr "Lesezeichen sind ausgeschaltet, schalten Sie sie in den Einstellungen von Discord App Access ein"
+
+msgid "Anchor command failed"
+msgstr "Lesezeichen-Befehl fehlgeschlagen"
+
+msgid "Discord: list the anchors (experimental)"
+msgstr "Discord: Lesezeichen auflisten (experimentell)"
+
+msgid "Discord: add or remove an anchor on the current channel or server (experimental)"
+msgstr "Discord: Lesezeichen für den aktuellen Kanal oder Server hinzufügen oder entfernen (experimentell)"
+
+msgid "Discord: move to the previous anchor (experimental)"
+msgstr "Discord: zum vorherigen Lesezeichen (experimentell)"
+
+msgid "Discord: move to the next anchor (experimental)"
+msgstr "Discord: zum nächsten Lesezeichen (experimentell)"
+
+msgid "Use anc&hors on channels and servers (experimental)"
+msgstr "Lesezeichen für &Kanäle und Server verwenden (experimentell)"
+
+msgid "{name}, server"
+msgstr "{name}, Server"
+
+msgid "{name}, voice channel, {server}"
+msgstr "{name}, Sprachkanal, {server}"
+
+msgid "{name}, direct messages"
+msgstr "{name}, Direktnachrichten"
+
+msgid "Anchor not found: its category may be collapsed, or it no longer exists"
+msgstr "Lesezeichen nicht gefunden: Vielleicht ist seine Kategorie eingeklappt, oder es gibt es nicht mehr"
+
+msgid "Open this server first, then add the anchor"
+msgstr "Öffnen Sie zuerst diesen Server und fügen Sie dann das Lesezeichen hinzu"
+
+msgid "No channel or server here"
+msgstr "Hier ist kein Kanal oder Server"
+
+msgid "Anchor added: {name}"
+msgstr "Lesezeichen hinzugefügt: {name}"
+
+msgid "Anchor removed: {name}"
+msgstr "Lesezeichen entfernt: {name}"
+
+msgid "No anchors on this server"
+msgstr "Keine Lesezeichen auf diesem Server"
+
+msgid "No anchors saved"
+msgstr "Keine Lesezeichen gespeichert"
+
+msgid "Discord anchors"
+msgstr "Discord-Lesezeichen"
+
+msgid "&Anchors:"
+msgstr "&Lesezeichen:"
+
+msgid "&Open"
+msgstr "&Öffnen"
+
+msgid "&Remove"
+msgstr "&Entfernen"
+
 msgid "&Install now"
 msgstr "Jetzt &installieren"
 

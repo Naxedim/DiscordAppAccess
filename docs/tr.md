@@ -25,6 +25,7 @@ Bu tuşlar yalnızca Discord'da çalışır. NVDA+alt ile başlayanlar değişti
 - NVDA+alt+i: son mesajı, sonra öncekileri okur; NVDA+alt+o son mesaja doğru geri gider. Cümlenin ortasında bile olduğunuz yerde kalırsınız (yeni uygulama).
 - NVDA+alt+a: yeni mesajları otomatik okumayı açar veya kapatır (yeni uygulama).
 - NVDA+alt+e: kimin yazdığını söyler (yeni uygulama).
+- NVDA+alt+v: bulunduğunuz kanala veya sunucuya çapa koyar ya da kaldırır; NVDA+alt+d: çapa listesi; NVDA+alt+q ve NVDA+alt+w: önceki ve sonraki çapa (yeni uygulama, deneysel, varsayılan olarak kapalı).
 - Ctrl+Shift+M ve Ctrl+Shift+D: Discord'un mikrofon ve ses tuşları; NVDA neyin değiştiğini söyler.
 - Ctrl+6: bu tuşun "-" verdiği klavyelerde (Fransız AZERTY) 6. sunucuyu aç.
 - NVDA+alt+m: son menü seçeneğine dön (eski uygulama).
@@ -33,7 +34,7 @@ Bu tuşlar yalnızca Discord'da çalışır. NVDA+alt ile başlayanlar değişti
 
 ## Ayarlar
 
-NVDA ayarlarında Discord App Access kategorisinin on bir seçeneği ve iki düğmesi vardır:
+NVDA ayarlarında Discord App Access kategorisinin on iki seçeneği ve iki düğmesi vardır:
 
 - Yeni Discord uygulamasında tarama kipini kullan (varsayılan olarak açık). Kapalıyken eklenti sayfa oluşturmaz: Discord'un kendi klavye erişimini (Tab, oklar, F6) kullanırsınız ve Discord'un tüm tuşları ona ulaşır, örneğin bir mesajda Q, R veya E. NVDA+alt+n aynı şeyi yapar. Eski uygulama değişmez.
 - Bir kanal açıldığında odak (varsayılan olarak “Mesaj alanında”): her iki uygulamada. Yazamadığınız bir kanalda ilk seçenek son mesajı okur.
@@ -44,6 +45,7 @@ NVDA ayarlarında Discord App Access kategorisinin on bir seçeneği ve iki dü�
 - Mesaj saati (varsayılan olarak “Mesajlar yeniden okunurken”): hiçbir zaman söylenmez, NVDA+alt+i ve NVDA+alt+o ile söylenir veya mesaj geldiğinde de olmak üzere her zaman söylenir.
 - Açık konuşmada kimin yazdığını bildir (varsayılan olarak açık), eski uygulamadaki gibi.
 - Yazım denetleyicisi dili (varsayılan olarak “Otomatik”, yani NVDA'nın dili): Windows'un sözlüğü bulunan dillerden biri.
+- Kanallarda ve sunucularda çapa kullan (deneysel, varsayılan olarak kapalı): yalnızca yeni uygulama. Çapa, bir kanalı veya sunucuyu hızlıca yeniden bulmanız için işaretler. Listede (NVDA+alt+d) Enter, başka bir sunucuda olsa bile çapayı açar, Delete ise kaldırır. NVDA+alt+q ve NVDA+alt+w yalnızca odağı, açık sunucunun çapaları ile işaretli sunucular arasında taşır. Ses kanalına hiçbir zaman kendiliğinden katılınmaz: odak kanala gider, Enter tuşuna siz basarsınız. Çapalar yalnızca bilgisayarınızda kaydedilir.
 - GitHub'da güncellemeleri otomatik denetle (eklenti Eklenti Mağazası'ndan geldiyse gösterilmez).
 - Ön sürümleri de sun (varsayılan olarak kapalı; eklenti Eklenti Mağazası'ndan geldiyse gösterilmez). Ön sürümler, resmî sürümden önce GitHub'da yayımlanan test sürümleridir. Daha az test edilmiştir ve kararlı sürümlerden daha fazla hata içerebilir.
 - Kararlı sürümü denetle ve Ön sürümü denetle: GitHub'da hemen arama yapan iki düğme (eklenti Eklenti Mağazası'ndan geldiyse gösterilmez).
@@ -94,6 +96,7 @@ En yeni sürüm en üsttedir.
 - Yeni uygulama: mesaj saatinin ne zaman söyleneceğini siz seçersiniz.
 - Yeni uygulama: yazım denetleyicisinin dilini siz seçersiniz.
 - Her iki uygulama: bir kanal açıldığında odağın nereye gideceğini seçersiniz (mesaj alanı, son mesaj veya Discord'un koyduğu yer).
+- Yeni uygulama, deneysel: kanalları ve sunucuları hızlıca yeniden bulmak için çapalar. Ayarlardan açın.
 
 #### Düzeltmeler
 

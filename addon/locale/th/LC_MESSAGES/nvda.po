@@ -268,6 +268,69 @@ msgstr "ที่ข้อความสุดท้าย"
 msgid "Where Discord puts it"
 msgstr "ตำแหน่งที่ Discord วางไว้"
 
+msgid "Anchors are turned off, turn them on in the Discord App Access settings"
+msgstr "จุดยึดปิดอยู่ เปิดได้ในการตั้งค่าของ Discord App Access"
+
+msgid "Anchor command failed"
+msgstr "คำสั่งจุดยึดล้มเหลว"
+
+msgid "Discord: list the anchors (experimental)"
+msgstr "Discord: แสดงรายการจุดยึด (ทดลอง)"
+
+msgid "Discord: add or remove an anchor on the current channel or server (experimental)"
+msgstr "Discord: เพิ่มหรือลบจุดยึดบนช่องหรือเซิร์ฟเวอร์ปัจจุบัน (ทดลอง)"
+
+msgid "Discord: move to the previous anchor (experimental)"
+msgstr "Discord: ไปยังจุดยึดก่อนหน้า (ทดลอง)"
+
+msgid "Discord: move to the next anchor (experimental)"
+msgstr "Discord: ไปยังจุดยึดถัดไป (ทดลอง)"
+
+msgid "Use anc&hors on channels and servers (experimental)"
+msgstr "ใช้จุดยึดบนช่องและเซิร์ฟเวอร์(&H) (ทดลอง)"
+
+msgid "{name}, server"
+msgstr "{name}, เซิร์ฟเวอร์"
+
+msgid "{name}, voice channel, {server}"
+msgstr "{name}, ช่องเสียง, {server}"
+
+msgid "{name}, direct messages"
+msgstr "{name}, ข้อความส่วนตัว"
+
+msgid "Anchor not found: its category may be collapsed, or it no longer exists"
+msgstr "ไม่พบจุดยึด: หมวดหมู่อาจถูกยุบอยู่ หรือไม่มีอยู่แล้ว"
+
+msgid "Open this server first, then add the anchor"
+msgstr "เปิดเซิร์ฟเวอร์นี้ก่อน แล้วจึงเพิ่มจุดยึด"
+
+msgid "No channel or server here"
+msgstr "ไม่มีช่องหรือเซิร์ฟเวอร์ที่ตำแหน่งนี้"
+
+msgid "Anchor added: {name}"
+msgstr "เพิ่มจุดยึดแล้ว: {name}"
+
+msgid "Anchor removed: {name}"
+msgstr "ลบจุดยึดแล้ว: {name}"
+
+msgid "No anchors on this server"
+msgstr "ไม่มีจุดยึดบนเซิร์ฟเวอร์นี้"
+
+msgid "No anchors saved"
+msgstr "ไม่มีจุดยึดที่บันทึกไว้"
+
+msgid "Discord anchors"
+msgstr "จุดยึด Discord"
+
+msgid "&Anchors:"
+msgstr "จุดยึด(&A):"
+
+msgid "&Open"
+msgstr "เปิด(&O)"
+
+msgid "&Remove"
+msgstr "ลบ(&R)"
+
 msgid "&Install now"
 msgstr "ติดตั้งทันที(&I)"
 

@@ -268,6 +268,69 @@ msgstr "Sur le dernier message"
 msgid "Where Discord puts it"
 msgstr "Là où Discord le met"
 
+msgid "Anchors are turned off, turn them on in the Discord App Access settings"
+msgstr "Les ancres sont désactivées, active-les dans les paramètres de Discord App Access"
+
+msgid "Anchor command failed"
+msgstr "Commande d'ancre impossible"
+
+msgid "Discord: list the anchors (experimental)"
+msgstr "Discord : liste des ancres (expérimental)"
+
+msgid "Discord: add or remove an anchor on the current channel or server (experimental)"
+msgstr "Discord : ajouter ou retirer une ancre sur le salon ou le serveur en cours (expérimental)"
+
+msgid "Discord: move to the previous anchor (experimental)"
+msgstr "Discord : aller à l'ancre précédente (expérimental)"
+
+msgid "Discord: move to the next anchor (experimental)"
+msgstr "Discord : aller à l'ancre suivante (expérimental)"
+
+msgid "Use anc&hors on channels and servers (experimental)"
+msgstr "Utiliser les ancres sur les salons &et les serveurs (expérimental)"
+
+msgid "{name}, server"
+msgstr "{name}, serveur"
+
+msgid "{name}, voice channel, {server}"
+msgstr "{name}, salon vocal, {server}"
+
+msgid "{name}, direct messages"
+msgstr "{name}, messages privés"
+
+msgid "Anchor not found: its category may be collapsed, or it no longer exists"
+msgstr "Ancre introuvable : sa catégorie est peut-être repliée, ou elle n'existe plus"
+
+msgid "Open this server first, then add the anchor"
+msgstr "Ouvre d'abord ce serveur, puis ajoute l'ancre"
+
+msgid "No channel or server here"
+msgstr "Pas de salon ni de serveur ici"
+
+msgid "Anchor added: {name}"
+msgstr "Ancre ajoutée : {name}"
+
+msgid "Anchor removed: {name}"
+msgstr "Ancre retirée : {name}"
+
+msgid "No anchors on this server"
+msgstr "Aucune ancre sur ce serveur"
+
+msgid "No anchors saved"
+msgstr "Aucune ancre enregistrée"
+
+msgid "Discord anchors"
+msgstr "Ancres Discord"
+
+msgid "&Anchors:"
+msgstr "&Ancres :"
+
+msgid "&Open"
+msgstr "&Ouvrir"
+
+msgid "&Remove"
+msgstr "&Retirer"
+
 msgid "&Install now"
 msgstr "&Installer maintenant"
 

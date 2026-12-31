@@ -164,6 +164,7 @@ Sources: `addon/appModules/`. Each file has one role; its first lines say what i
 - New app (window class `Zed::Window`):
   - `_discordPhoenix.py`: the app module part (events, keys, choice of object classes);
   - `_discordPhoenixObjets.py`: NVDA objects fixed for the new app (unnamed buttons, dialogs, switches, menus);
+  - `_discordPhoenixAncres.py`: anchors on channels and servers (experimental, off by default),
   - `_discordPhoenixEcriture.py` and `_discordPhoenixCorrecteur.py`: message field, Windows spell checker,
     where to right click;
   - `_discordPhoenixVoixEtServeurs.py`: ping (NVDA+alt+p) and opening a server (Ctrl+6);

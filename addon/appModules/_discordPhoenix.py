@@ -11,6 +11,7 @@ Le reste est rangé par rôle :
 - _discordPhoenixEcriture : zone d'écriture, fautes d'orthographe, sélection, où faire le clic droit ;
 - _discordPhoenixCorrecteur : le correcteur d'orthographe de Windows ;
 - _discordPhoenixVoixEtServeurs : ping (NVDA+alt+p) et ouverture d'un serveur (Ctrl+6) ;
+- _discordPhoenixAncres : ancres sur des salons et des serveurs (NVDA+alt+d, v, q, w), expérimental, désactivé par défaut ;
 - _discordPhoenixRapport : texte du rapport NVDA+alt+r ;
 - _discordPhoenixDocument et ses pièces : le mode navigation, et la conversation suivie sans bouger (voir ce module).
 Les touches (@script) restent ici : NVDA ne les prend que sur la classe du module d'application.
@@ -42,7 +43,7 @@ from appModules._discordPhoenixObjets import (
 )
 from appModules._discordPhoenixRapport import texteDuRapport  # noqa: F401 (appelé par discord.py : phoenix.texteDuRapport)
 from appModules._discordPhoenixVoixEtServeurs import caractereDeLaTouche, lirePing, ouvrirServeur
-from appModules._discordReglages import CLE_NOUVEAUX, changerReglage, reglage
+from appModules._discordReglages import CLE_ANCRES, CLE_NOUVEAUX, changerReglage, reglage
 
 addonHandler.initTranslation()
 
@@ -371,6 +372,63 @@ class PartiePhoenix(appModuleHandler.AppModule):
 		document = _conversationOuLeDit()
 		if document is not None:
 			document.direQuiEcrit()
+
+	def _ancres(self, commande, *arguments):
+		"""Lance une commande des ancres (_discordPhoenixAncres) : expérimentales, chargées seulement si elles servent."""
+		focus = api.getFocusObject()
+		if not estPhoenix(focus):
+			# Translators: a command of the new Discord app was used in the older one.
+			ui.message(_("This command is for the new Discord app"))
+			return
+		if not reglage(CLE_ANCRES):
+			# Translators: the experimental anchors on Discord channels and servers are not turned on.
+			ui.message(_("Anchors are turned off, turn them on in the Discord App Access settings"))
+			return
+		if not _discordRepondOuLeDit(focus):
+			return
+		try:
+			ancres = importlib.import_module("appModules._discordPhoenixAncres")
+			getattr(ancres, commande)(_lire(focus, "windowHandle"), *arguments)
+		except Exception:
+			log.error("discordAppAccess : ancres, commande impossible", exc_info=True)
+			# Translators: a command on the anchors put on Discord channels and servers failed.
+			ui.message(_("Anchor command failed"))
+
+	@script(
+		# Translators: input help for the command that opens the list of anchors.
+		description=_("Discord: list the anchors (experimental)"),
+		category="Discord",
+		gesture="kb:NVDA+alt+d",
+	)
+	def script_listeDesAncres(self, gesture):
+		self._ancres("commandeListe")
+
+	@script(
+		# Translators: input help for the command that adds an anchor, or removes it if there is already one.
+		description=_("Discord: add or remove an anchor on the current channel or server (experimental)"),
+		category="Discord",
+		gesture="kb:NVDA+alt+v",
+	)
+	def script_ancrer(self, gesture):
+		self._ancres("commandeAncrer")
+
+	@script(
+		# Translators: input help for the command that moves the focus to the previous anchor.
+		description=_("Discord: move to the previous anchor (experimental)"),
+		category="Discord",
+		gesture="kb:NVDA+alt+q",
+	)
+	def script_ancrePrecedente(self, gesture):
+		self._ancres("commandeVoisine", -1)
+
+	@script(
+		# Translators: input help for the command that moves the focus to the next anchor.
+		description=_("Discord: move to the next anchor (experimental)"),
+		category="Discord",
+		gesture="kb:NVDA+alt+w",
+	)
+	def script_ancreSuivante(self, gesture):
+		self._ancres("commandeVoisine", 1)
 
 	@script(
 		# Translators: input help for Ctrl+6, which opens the sixth server in the new Discord app.

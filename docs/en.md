@@ -25,6 +25,7 @@ These keys work only in Discord. Those that start with NVDA+alt can be changed: 
 - NVDA+alt+i: read the last message, then the previous ones; NVDA+alt+o goes back towards the last one. You stay where you are, even in the middle of a sentence (new app).
 - NVDA+alt+a: read new messages automatically, or stop doing so (new app).
 - NVDA+alt+e: say who is typing (new app).
+- NVDA+alt+v: put an anchor on the channel or server you are on, or remove it; NVDA+alt+d: list of the anchors; NVDA+alt+q and NVDA+alt+w: previous and next anchor (new app, experimental, turned off by default).
 - Ctrl+Shift+M and Ctrl+Shift+D: Discord's keys for microphone and sound; NVDA says what changed.
 - Ctrl+6: open the 6th server, on keyboards where this key gives "-" (French AZERTY).
 - NVDA+alt+m: back to the last menu option (older app).
@@ -33,7 +34,7 @@ These keys work only in Discord. Those that start with NVDA+alt can be changed: 
 
 ## Settings
 
-In NVDA's settings, the Discord App Access category has eleven options and two buttons:
+In NVDA's settings, the Discord App Access category has twelve options and two buttons:
 
 - Use browse mode in the new Discord app (on by default). When it is off, the add-on makes no page: you use Discord's own keyboard access (Tab, arrows, F6), and all of Discord's keys reach it, such as Q, R or E on a message. NVDA+alt+n does the same. The older app does not change.
 - Focus when a channel opens (In the message field by default): in both apps. In a channel where you cannot write, the first choice reads the last message.
@@ -44,6 +45,7 @@ In NVDA's settings, the Discord App Access category has eleven options and two b
 - Message time (When reading messages again by default): never said, said with NVDA+alt+i and NVDA+alt+o, or always said, also when a message arrives.
 - Report who is typing in the open conversation (on by default), as in the older app.
 - Spell checker language (Automatic by default, the language of NVDA): one of the languages Windows has a dictionary for.
+- Use anchors on channels and servers (experimental, off by default): new app only. An anchor marks a channel or a server so that you find it again quickly. In the list (NVDA+alt+d), Enter opens the anchor, even on another server, and Delete removes it. NVDA+alt+q and NVDA+alt+w only move the focus, between the anchors of the open server and the marked servers. A voice channel is never joined: the focus goes to it, and you press Enter. Anchors are saved on your computer only.
 - Check for updates on GitHub automatically (not shown when the add-on comes from the Add-on Store).
 - Also offer pre-release versions (off by default; not shown when the add-on comes from the Add-on Store). Pre-releases are test versions published on GitHub before the official one. They are less tested and may have more bugs than stable versions.
 - Check for a stable update, and Check for a pre-release: two buttons that look on GitHub at once (not shown when the add-on comes from the Add-on Store).
@@ -94,6 +96,7 @@ The most recent version comes first.
 - New app: you choose when the time of messages is said.
 - New app: you choose the language of the spell checker.
 - Both apps: you choose where the focus goes when a channel opens (message field, last message, or where Discord puts it).
+- New app, experimental: anchors on channels and servers, to find them again quickly. Turn them on in the settings.
 
 #### Fixed
 

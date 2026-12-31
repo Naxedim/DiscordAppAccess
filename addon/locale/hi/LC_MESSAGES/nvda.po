@@ -268,6 +268,69 @@ msgstr "अंतिम संदेश पर"
 msgid "Where Discord puts it"
 msgstr "जहाँ Discord उसे रखे"
 
+msgid "Anchors are turned off, turn them on in the Discord App Access settings"
+msgstr "बुकमार्क बंद हैं, उन्हें Discord App Access की सेटिंग्स में चालू करें"
+
+msgid "Anchor command failed"
+msgstr "बुकमार्क कमांड विफल रहा"
+
+msgid "Discord: list the anchors (experimental)"
+msgstr "Discord: बुकमार्क की सूची (प्रायोगिक)"
+
+msgid "Discord: add or remove an anchor on the current channel or server (experimental)"
+msgstr "Discord: मौजूदा चैनल या सर्वर पर बुकमार्क जोड़ें या हटाएँ (प्रायोगिक)"
+
+msgid "Discord: move to the previous anchor (experimental)"
+msgstr "Discord: पिछले बुकमार्क पर जाएँ (प्रायोगिक)"
+
+msgid "Discord: move to the next anchor (experimental)"
+msgstr "Discord: अगले बुकमार्क पर जाएँ (प्रायोगिक)"
+
+msgid "Use anc&hors on channels and servers (experimental)"
+msgstr "चैनलों और सर्वरों पर बुकमार्क का उपयोग करें(&H) (प्रायोगिक)"
+
+msgid "{name}, server"
+msgstr "{name}, सर्वर"
+
+msgid "{name}, voice channel, {server}"
+msgstr "{name}, वॉइस चैनल, {server}"
+
+msgid "{name}, direct messages"
+msgstr "{name}, डायरेक्ट मैसेज"
+
+msgid "Anchor not found: its category may be collapsed, or it no longer exists"
+msgstr "बुकमार्क नहीं मिला: शायद उसकी श्रेणी समेटी हुई है, या वह अब मौजूद नहीं है"
+
+msgid "Open this server first, then add the anchor"
+msgstr "पहले यह सर्वर खोलें, फिर बुकमार्क जोड़ें"
+
+msgid "No channel or server here"
+msgstr "यहाँ कोई चैनल या सर्वर नहीं है"
+
+msgid "Anchor added: {name}"
+msgstr "बुकमार्क जोड़ा गया: {name}"
+
+msgid "Anchor removed: {name}"
+msgstr "बुकमार्क हटाया गया: {name}"
+
+msgid "No anchors on this server"
+msgstr "इस सर्वर पर कोई बुकमार्क नहीं है"
+
+msgid "No anchors saved"
+msgstr "कोई बुकमार्क सहेजा नहीं गया है"
+
+msgid "Discord anchors"
+msgstr "Discord बुकमार्क"
+
+msgid "&Anchors:"
+msgstr "बुकमार्क(&A):"
+
+msgid "&Open"
+msgstr "खोलें(&O)"
+
+msgid "&Remove"
+msgstr "हटाएँ(&R)"
+
 msgid "&Install now"
 msgstr "अभी स्थापित करें(&I)"
 

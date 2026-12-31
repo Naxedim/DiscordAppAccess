@@ -268,6 +268,69 @@ msgstr "在最後一則訊息"
 msgid "Where Discord puts it"
 msgstr "由 Discord 決定"
 
+msgid "Anchors are turned off, turn them on in the Discord App Access settings"
+msgstr "錨點已關閉，請在 Discord App Access 設定中開啟"
+
+msgid "Anchor command failed"
+msgstr "錨點指令執行失敗"
+
+msgid "Discord: list the anchors (experimental)"
+msgstr "Discord：列出錨點（實驗性）"
+
+msgid "Discord: add or remove an anchor on the current channel or server (experimental)"
+msgstr "Discord：在目前的頻道或伺服器上新增或移除錨點（實驗性）"
+
+msgid "Discord: move to the previous anchor (experimental)"
+msgstr "Discord：移到上一個錨點（實驗性）"
+
+msgid "Discord: move to the next anchor (experimental)"
+msgstr "Discord：移到下一個錨點（實驗性）"
+
+msgid "Use anc&hors on channels and servers (experimental)"
+msgstr "在頻道和伺服器上使用錨點(&H)（實驗性）"
+
+msgid "{name}, server"
+msgstr "{name}，伺服器"
+
+msgid "{name}, voice channel, {server}"
+msgstr "{name}，語音頻道，{server}"
+
+msgid "{name}, direct messages"
+msgstr "{name}，私人訊息"
+
+msgid "Anchor not found: its category may be collapsed, or it no longer exists"
+msgstr "找不到錨點：其類別可能已摺疊，或它已不存在"
+
+msgid "Open this server first, then add the anchor"
+msgstr "請先開啟此伺服器，再新增錨點"
+
+msgid "No channel or server here"
+msgstr "此處沒有頻道或伺服器"
+
+msgid "Anchor added: {name}"
+msgstr "已新增錨點：{name}"
+
+msgid "Anchor removed: {name}"
+msgstr "已移除錨點：{name}"
+
+msgid "No anchors on this server"
+msgstr "此伺服器上沒有錨點"
+
+msgid "No anchors saved"
+msgstr "沒有儲存的錨點"
+
+msgid "Discord anchors"
+msgstr "Discord 錨點"
+
+msgid "&Anchors:"
+msgstr "錨點(&A)："
+
+msgid "&Open"
+msgstr "開啟(&O)"
+
+msgid "&Remove"
+msgstr "移除(&R)"
+
 msgid "&Install now"
 msgstr "立即安裝(&I)"
 

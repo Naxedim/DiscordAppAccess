@@ -482,6 +482,10 @@ def panneauDesReglages(parStore, chercher):
 				aide, _("Spell &checker language:"), reglages.CLE_LANGUE, [""] + [etiquette for etiquette, _nom in langues],
 				# Translators: first choice of the spell checker language.
 				[_("Automatic (NVDA's language)")] + [nom for _etiquette, nom in langues])
+			self.caseAncres = aide.addItem(wx.CheckBox(
+				# Translators: checkbox in the Discord App Access settings panel (new Discord app).
+				self, label=_("Use anc&hors on channels and servers (experimental)")))
+			self.caseAncres.SetValue(reglages.reglage(reglages.CLE_ANCRES))
 			self.caseMiseAJour = None
 			if not parStore:
 				self.caseMiseAJour = aide.addItem(wx.CheckBox(
@@ -511,6 +515,7 @@ def panneauDesReglages(parStore, chercher):
 			for cle, valeurs, liste in self.listes:
 				reglages.changerReglage(cle, valeurs[liste.GetSelection()])
 			reglages.changerReglage(reglages.CLE_MAXIMUM, self.nombreMaximal.GetValue())
+			reglages.changerReglage(reglages.CLE_ANCRES, self.caseAncres.IsChecked())
 			avant = config.conf[SECTION]["browseMode"]
 			config.conf[SECTION]["browseMode"] = self.caseNavigation.IsChecked()
 			config.conf[SECTION]["readNewMessages"] = self.caseNouveaux.IsChecked()

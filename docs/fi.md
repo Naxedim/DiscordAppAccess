@@ -25,6 +25,7 @@ Nämä näppäimet toimivat vain Discordissa. NVDA+alt-alkuisia voi muuttaa: ava
 - NVDA+alt+i: lukee viimeisen viestin, sitten edelliset; NVDA+alt+o palaa kohti viimeistä. Pysyt paikallasi, vaikka lause olisi kesken (uusi sovellus).
 - NVDA+alt+a: lukee uudet viestit automaattisesti tai lopettaa sen (uusi sovellus).
 - NVDA+alt+e: kertoo, kuka kirjoittaa (uusi sovellus).
+- NVDA+alt+v: lisää kirjanmerkki kanavalle tai palvelimelle, jolla olet, tai poista se; NVDA+alt+d: kirjanmerkkiluettelo; NVDA+alt+q ja NVDA+alt+w: edellinen ja seuraava kirjanmerkki (uusi sovellus, kokeellinen, oletuksena pois päältä).
 - Ctrl+Vaihto+M ja Ctrl+Vaihto+D: Discordin näppäimet mikrofonille ja äänelle; NVDA kertoo, mikä muuttui.
 - Ctrl+6: avaa 6. palvelimen näppäimistöillä, joilla tämä näppäin antaa "-" (ranskalainen AZERTY).
 - NVDA+alt+m: takaisin viimeiseen valikon vaihtoehtoon (vanhempi sovellus).
@@ -33,7 +34,7 @@ Nämä näppäimet toimivat vain Discordissa. NVDA+alt-alkuisia voi muuttaa: ava
 
 ## Asetukset
 
-NVDA:n asetuksissa Discord App Access -luokassa on yksitoista vaihtoehtoa ja kaksi painiketta:
+NVDA:n asetuksissa Discord App Access -luokassa on kaksitoista vaihtoehtoa ja kaksi painiketta:
 
 - Käytä selaustilaa uudessa Discord-sovelluksessa (oletuksena päällä). Kun se on pois päältä, lisäosa ei luo sivua: käytät Discordin omaa näppäimistökäyttöä (Tab, nuolet, F6), ja kaikki Discordin näppäimet välittyvät sille, kuten Q, R tai E viestin kohdalla. NVDA+alt+n tekee saman. Vanhempi sovellus ei muutu.
 - Kohdistus kanavan avautuessa (oletuksena ”Viestikentässä”): molemmissa sovelluksissa. Kanavalla, jolle ei voi kirjoittaa, ensimmäinen vaihtoehto lukee viimeisimmän viestin.
@@ -44,6 +45,7 @@ NVDA:n asetuksissa Discord App Access -luokassa on yksitoista vaihtoehtoa ja kak
 - Viestin aika (oletuksena ”Kun viestejä luetaan uudelleen”): ei sanota koskaan, sanotaan komennoilla NVDA+alt+i ja NVDA+alt+o tai sanotaan aina, myös viestin saapuessa.
 - Ilmoita, kuka kirjoittaa avoimessa keskustelussa (oletuksena käytössä), kuten vanhemmassa sovelluksessa.
 - Oikoluvun kieli (oletuksena ”Automaattinen”, eli NVDA:n kieli): jokin niistä kielistä, joille Windowsissa on sanasto.
+- Käytä kirjanmerkkejä kanavilla ja palvelimilla (kokeellinen, oletuksena pois päältä): vain uudessa sovelluksessa. Kirjanmerkki merkitsee kanavan tai palvelimen, jotta löydät sen nopeasti uudelleen. Luettelossa (NVDA+alt+d) Enter avaa kirjanmerkin, myös toisella palvelimella, ja Delete poistaa sen. NVDA+alt+q ja NVDA+alt+w vain siirtävät kohdistusta avoimen palvelimen kirjanmerkkien ja merkittyjen palvelinten välillä. Puhekanavalle ei koskaan liitytä automaattisesti: kohdistus siirtyy sille, ja sinä painat Enter. Kirjanmerkit tallennetaan vain omalle tietokoneellesi.
 - Tarkista päivitykset GitHubista automaattisesti (ei näy, kun lisäosa on peräisin Lisäosakaupasta).
 - Tarjoa myös esiversiot (oletuksena pois päältä; ei näy, kun lisäosa on peräisin Lisäosakaupasta). Esiversiot ovat testiversioita, jotka julkaistaan GitHubissa ennen virallista versiota. Ne on testattu vähemmän ja niissä voi olla enemmän virheitä kuin vakaissa versioissa.
 - Etsi vakaa versio ja Etsi esiversio: kaksi painiketta, jotka etsivät GitHubista heti (eivät näy, kun lisäosa on peräisin Lisäosakaupasta).
@@ -94,6 +96,7 @@ Uusin versio on ensimmäisenä.
 - Uusi sovellus: valitset, milloin viestien aika sanotaan.
 - Uusi sovellus: valitset oikoluvun kielen.
 - Molemmat sovellukset: valitset, mihin kohdistus siirtyy kanavan avautuessa (viestikenttä, viimeisin viesti tai se, mihin Discord sen asettaa).
+- Uusi sovellus, kokeellinen: kirjanmerkit kanaville ja palvelimille, jotta löydät ne nopeasti uudelleen. Ota ne käyttöön asetuksissa.
 
 #### Korjattu
 
