@@ -23,7 +23,10 @@ from logHandler import log
 from . import _discordPhoenixPage as pagePhoenix
 from ._discordCommun import _lire, avertir
 from ._discordPhoenixLecture import ridDe
-from ._discordReglages import CLE_NOUVEAUX, ditQuiEcrit, reglage
+from ._discordReglages import (
+	ANNONCE_AUTEUR, ANNONCE_SON, CLE_ANNONCE, CLE_HEURE, CLE_LONGUEUR, CLE_MAXIMUM, CLE_NOUVEAUX, HEURE_JAMAIS, HEURE_TOUJOURS,
+	ditQuiEcrit, reglage,
+)
 
 addonHandler.initTranslation()
 
@@ -34,8 +37,10 @@ Role = controlTypes.Role
 CALME_A_L_OUVERTURE = 3.0
 # Un message qui arrive porte l'heure qu'il est, à tant de minutes près.
 MINUTES_D_ECART = 3
-# Au-delà de tant de messages d'un coup, leur nombre est dit, puis seulement les derniers.
-NOUVEAUX_MAX = 5
+# Annonces de Discord gardées en attente, au plus.
+ANNONCES_MAX = 5
+# Nouveau message annoncé par un son : hauteur (Hz) et durée (ms).
+SON_D_UN_MESSAGE = (1050, 60)
 # Message envoyé depuis ce champ : reconnu et tu s'il arrive avant tant de secondes. Part des mots en commun.
 DUREE_D_UN_ENVOI = 30.0
 MOTS_EN_COMMUN = 0.6
@@ -63,11 +68,28 @@ def _corps(nom):
 	return pagePhoenix.HEURE_EN_FIN.sub("", nom).partition(" , ")[2]
 
 
-def texteADire(nom, heure=False):
-	"""Le nom que Phoenix donne à un message, tel que NVDA le dit : « Auteur, bonjour » ; heure : avec la date et l'heure."""
+def couper(texte, longueur):
+	"""Au plus tant de caractères, coupé entre deux mots si possible ; 0 : tout le texte."""
+	if not longueur or len(texte) <= longueur:
+		return texte
+	debut = texte[:longueur + 1]
+	mots = debut.rsplit(None, 1)
+	# Un seul très long mot à la fin (une adresse) : coupé dedans, sinon presque rien ne serait dit.
+	return (mots[0] if len(mots) == 2 and len(mots[0]) >= longueur // 2 else texte[:longueur]).rstrip(" ,")
+
+
+def texteADire(nom, heure=False, longueur=0, auteurSeul=False):
+	"""Le nom que Phoenix donne à un message, tel que NVDA le dit : « Auteur, bonjour » ; heure : avec la date et l'heure ;
+	longueur : au plus tant de caractères. auteurSeul : sans le texte, sauf s'il n'y a pas d'auteur (« Personne a rejoint »)."""
 	fin = pagePhoenix.HEURE_EN_FIN.search(nom)
 	debut = nom[:fin.start()] if fin is not None else nom
+	if auteurSeul and debut.partition(" , ")[0].strip():
+		debut = debut.partition(" , ")[0]
 	texte = debut.replace(" , ", ", ", 1).strip().rstrip(",").rstrip()
+	court = couper(texte, longueur)
+	if court != texte:
+		# Translators: a long new message was not read in full; {message} is the beginning of the message.
+		texte = _("{message}, message cut").format(message=court)
 	if heure and fin is not None:
 		texte += ", " + fin.group(0).strip().lstrip(",").strip()
 	return texte
@@ -269,7 +291,7 @@ class Conversation:
 			self._etatDit, self._etatDitA = texte, time.monotonic()
 			return False
 		self._noterUneAnnonce("autre texte")
-		self._annonces = tuple(self._annonces)[1 - NOUVEAUX_MAX:] + ((texte, time.monotonic()),)
+		self._annonces = tuple(self._annonces)[1 - ANNONCES_MAX:] + ((texte, time.monotonic()),)
 		return True
 
 	def _noterUneAnnonce(self, sorte):
@@ -348,7 +370,7 @@ class Conversation:
 
 	def relireMessage(self, plusAncien):
 		"""Dit le dernier message, puis celui d'avant, ou le suivant. Repart du dernier si l'on a écrit ou navigué depuis.
-		Remonté dans les messages, « le dernier » est le dernier chargé par Phoenix : son heure, toujours dite, le montre."""
+		Remonté dans les messages, « le dernier » est le dernier chargé par Phoenix : son heure, dite si le joueur le veut, le montre."""
 		import ui
 		maintenant = time.monotonic()
 		zones = getattr(self, "_zones", None)
@@ -372,13 +394,22 @@ class Conversation:
 		else:
 			rang = rang - 1 if plusAncien else min(rang + 1, len(messages) - 1)
 		self._messageRelu, nom = messages[rang]
-		ui.message(texteADire(nom, heure=True))
+		ui.message(texteADire(nom, heure=reglage(CLE_HEURE) != HEURE_JAMAIS))
 
 	@staticmethod
 	def _direLesNouveaux(noms):
 		import ui
-		if len(noms) > NOUVEAUX_MAX:
+		annonce, maximum = reglage(CLE_ANNONCE), max(1, reglage(CLE_MAXIMUM))
+		if annonce == ANNONCE_SON:
+			# Un seul son, même pour plusieurs messages.
+			import tones
+			tones.beep(*SON_D_UN_MESSAGE)
+			return
+		if len(noms) > maximum:
 			# Translators: many messages arrived at once in the open channel; {count} is their number, the last ones follow.
 			ui.message(_("New messages: {count}").format(count=len(noms)))
-		for nom in noms[-NOUVEAUX_MAX:]:
-			ui.message(texteADire(nom))
+		heure, longueur, auteurSeul = reglage(CLE_HEURE) == HEURE_TOUJOURS, reglage(CLE_LONGUEUR), annonce == ANNONCE_AUTEUR
+		textes = [texteADire(nom, heure, longueur, auteurSeul) for nom in noms[-maximum:]]
+		# Auteurs seuls : chacun une fois, même s'il a écrit plusieurs messages d'affilée.
+		for texte in dict.fromkeys(textes) if auteurSeul else textes:
+			ui.message(texte)

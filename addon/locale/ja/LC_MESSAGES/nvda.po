@@ -211,6 +211,45 @@ msgstr "開いているチャンネルの新しいメッセージを自動的に
 msgid "Report who is &typing in the open conversation"
 msgstr "開いている会話で入力中の人を知らせる(&T)"
 
+msgid "&Announce new messages as:"
+msgstr "新しいメッセージの読み上げ方(&A):"
+
+msgid "Author and text"
+msgstr "投稿者と本文"
+
+msgid "Author only"
+msgstr "投稿者のみ"
+
+msgid "Sound only"
+msgstr "音のみ"
+
+msgid "&Maximum number of new messages read at once:"
+msgstr "一度に読み上げる新しいメッセージの最大数(&M):"
+
+msgid "&Length of new messages:"
+msgstr "新しいメッセージの長さ(&L):"
+
+msgid "Whole message"
+msgstr "メッセージ全体"
+
+msgid "At most {count} characters"
+msgstr "最大 {count} 文字"
+
+msgid "{message}, message cut"
+msgstr "{message}、メッセージは省略されました"
+
+msgid "Message t&ime:"
+msgstr "メッセージの時刻(&I):"
+
+msgid "Never"
+msgstr "読み上げない"
+
+msgid "When reading messages again"
+msgstr "メッセージを読み直すとき"
+
+msgid "Always"
+msgstr "常に読み上げる"
+
 msgid "&Install now"
 msgstr "今すぐインストール(&I)"
 

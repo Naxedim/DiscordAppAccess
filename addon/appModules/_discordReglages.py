@@ -12,6 +12,9 @@ Même panneau, ou NVDA+alt+a dans Discord.
 
 Qui est en train d'écrire (demande du joueur, 28/12) : dit par défaut, comme dans l'ancienne application, où NVDA le lit
 de lui-même. Même panneau.
+
+Manière de lire les messages (demande du joueur, 31/12), même panneau : nouveaux messages dits en entier, par leur auteur ou
+par un son ; combien d'un coup ; leur longueur ; quand leur heure est dite.
 """
 
 import config
@@ -23,7 +26,26 @@ SECTION = "discordAppAccess"
 CLE_NAVIGATION = "browseMode"
 CLE_NOUVEAUX = "readNewMessages"
 CLE_ECRITURE = "reportTyping"
-DEFAUTS = {CLE_NAVIGATION: True, CLE_NOUVEAUX: False, CLE_ECRITURE: True}
+CLE_ANNONCE = "newMessageStyle"
+CLE_MAXIMUM = "newMessagesMax"
+CLE_LONGUEUR = "newMessageLength"
+CLE_HEURE = "messageTime"
+# Valeurs de newMessageStyle et de messageTime, dans l'ordre du panneau.
+ANNONCES = ANNONCE_ENTIERE, ANNONCE_AUTEUR, ANNONCE_SON = ("full", "author", "sound")
+HEURES = HEURE_JAMAIS, HEURE_RELECTURE, HEURE_TOUJOURS = ("never", "rereading", "always")
+MAXIMUM_LE_PLUS_GRAND = 20
+# Longueurs proposées, en caractères ; 0 : le message entier.
+LONGUEURS = (0, 100, 200, 500, 1000)
+DEFAUTS = {
+	CLE_NAVIGATION: True, CLE_NOUVEAUX: False, CLE_ECRITURE: True, CLE_ANNONCE: ANNONCE_ENTIERE, CLE_MAXIMUM: 5,
+	CLE_LONGUEUR: 0, CLE_HEURE: HEURE_RELECTURE,
+}
+SPECS = {
+	CLE_ANNONCE: "option(%s, default=%s)" % (", ".join(ANNONCES), ANNONCE_ENTIERE),
+	CLE_MAXIMUM: "integer(default=5, min=1, max=%d)" % MAXIMUM_LE_PLUS_GRAND,
+	CLE_LONGUEUR: "integer(default=0, min=0)",
+	CLE_HEURE: "option(%s, default=%s)" % (", ".join(HEURES), HEURE_RELECTURE),
+}
 
 
 def declarer():
@@ -31,7 +53,7 @@ def declarer():
 	try:
 		spec = config.conf.spec.setdefault(SECTION, {})
 		for cle, defaut in DEFAUTS.items():
-			spec.setdefault(cle, "boolean(default=%s)" % defaut)
+			spec.setdefault(cle, SPECS.get(cle, "boolean(default=%s)" % defaut))
 	except Exception:
 		log.debugWarning("discordAppAccess : réglages non déclarés", exc_info=True)
 
@@ -39,13 +61,13 @@ def declarer():
 def reglage(cle):
 	"""La valeur d'un réglage de DEFAUTS, sa valeur par défaut s'il est illisible."""
 	try:
-		return bool(config.conf[SECTION][cle])
+		return type(DEFAUTS[cle])(config.conf[SECTION][cle])
 	except Exception:
 		return DEFAUTS[cle]
 
 
-def changerReglage(cle, actif):
-	config.conf[SECTION][cle] = bool(actif)
+def changerReglage(cle, valeur):
+	config.conf[SECTION][cle] = type(DEFAUTS[cle])(valeur)
 
 
 def ditQuiEcrit():

@@ -211,6 +211,45 @@ msgstr "A megnyitott csatorna új ü&zeneteinek automatikus felolvasása"
 msgid "Report who is &typing in the open conversation"
 msgstr "Annak &jelzése, hogy ki ír a megnyitott beszélgetésben"
 
+msgid "&Announce new messages as:"
+msgstr "&Új üzenetek bejelentése így:"
+
+msgid "Author and text"
+msgstr "Szerző és szöveg"
+
+msgid "Author only"
+msgstr "Csak a szerző"
+
+msgid "Sound only"
+msgstr "Csak hang"
+
+msgid "&Maximum number of new messages read at once:"
+msgstr "&Az egyszerre felolvasott új üzenetek legnagyobb száma:"
+
+msgid "&Length of new messages:"
+msgstr "Az új &üzenetek hossza:"
+
+msgid "Whole message"
+msgstr "Teljes üzenet"
+
+msgid "At most {count} characters"
+msgstr "Legfeljebb {count} karakter"
+
+msgid "{message}, message cut"
+msgstr "{message}, az üzenet levágva"
+
+msgid "Message t&ime:"
+msgstr "Az üzenet &ideje:"
+
+msgid "Never"
+msgstr "Soha"
+
+msgid "When reading messages again"
+msgstr "Az üzenetek újraolvasásakor"
+
+msgid "Always"
+msgstr "Mindig"
+
 msgid "&Install now"
 msgstr "&Telepítés most"
 

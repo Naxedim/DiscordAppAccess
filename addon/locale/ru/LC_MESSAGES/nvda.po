@@ -211,6 +211,45 @@ msgstr "&Автоматически читать новые сообщения �
 msgid "Report who is &typing in the open conversation"
 msgstr "Сообщать, &кто печатает в открытой беседе"
 
+msgid "&Announce new messages as:"
+msgstr "Объявлять &новые сообщения как:"
+
+msgid "Author and text"
+msgstr "Автор и текст"
+
+msgid "Author only"
+msgstr "Только автор"
+
+msgid "Sound only"
+msgstr "Только звук"
+
+msgid "&Maximum number of new messages read at once:"
+msgstr "&Максимальное число новых сообщений, читаемых за один раз:"
+
+msgid "&Length of new messages:"
+msgstr "&Длина новых сообщений:"
+
+msgid "Whole message"
+msgstr "Сообщение целиком"
+
+msgid "At most {count} characters"
+msgstr "Не более {count} символов"
+
+msgid "{message}, message cut"
+msgstr "{message}, сообщение обрезано"
+
+msgid "Message t&ime:"
+msgstr "Вр&емя сообщения:"
+
+msgid "Never"
+msgstr "Никогда"
+
+msgid "When reading messages again"
+msgstr "При повторном чтении сообщений"
+
+msgid "Always"
+msgstr "Всегда"
+
 msgid "&Install now"
 msgstr "&Установить сейчас"
 

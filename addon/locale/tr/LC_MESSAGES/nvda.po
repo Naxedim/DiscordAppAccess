@@ -211,6 +211,45 @@ msgstr "&Açık kanaldaki yeni mesajları otomatik oku"
 msgid "Report who is &typing in the open conversation"
 msgstr "Açık konuşmada kimin &yazdığını bildir"
 
+msgid "&Announce new messages as:"
+msgstr "Yeni &mesajları şöyle bildir:"
+
+msgid "Author and text"
+msgstr "Yazar ve metin"
+
+msgid "Author only"
+msgstr "Yalnızca yazar"
+
+msgid "Sound only"
+msgstr "Yalnızca ses"
+
+msgid "&Maximum number of new messages read at once:"
+msgstr "&Bir kerede okunan en fazla yeni mesaj sayısı:"
+
+msgid "&Length of new messages:"
+msgstr "Yeni mesajların &uzunluğu:"
+
+msgid "Whole message"
+msgstr "Mesajın tamamı"
+
+msgid "At most {count} characters"
+msgstr "En fazla {count} karakter"
+
+msgid "{message}, message cut"
+msgstr "{message}, mesaj kesildi"
+
+msgid "Message t&ime:"
+msgstr "M&esaj saati:"
+
+msgid "Never"
+msgstr "Hiçbir zaman"
+
+msgid "When reading messages again"
+msgstr "Mesajlar yeniden okunurken"
+
+msgid "Always"
+msgstr "Her zaman"
+
 msgid "&Install now"
 msgstr "Şimdi y&ükle"
 

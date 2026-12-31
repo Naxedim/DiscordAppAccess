@@ -388,8 +388,11 @@ def panneauDesReglages(parStore, chercher):
 	"""Le panneau « Discord App Access » des paramètres de NVDA (demande du joueur, 16/12). Fait à la demande :
 	gui et wx ne sont pas là dans les essais. parStore : les cases et les boutons des mises à jour sont cachés, le
 	Store s'en charge. chercher(preversions) : lancée par les deux boutons (joueur, 27/12)."""
+	import importlib
 	import wx
-	from gui import guiHelper, settingsDialogs
+	from gui import guiHelper, nvdaControls, settingsDialogs
+	# Déclare aussi les réglages de la nouvelle application, même si Discord n'a pas encore été ouvert.
+	reglages = importlib.import_module("appModules._discordReglages")
 
 	class PanneauDiscordAppAccess(settingsDialogs.SettingsPanel):
 		# Nom de l'extension, pas traduit.
@@ -404,6 +407,37 @@ def panneauDesReglages(parStore, chercher):
 				# Translators: checkbox in the Discord App Access settings panel (new Discord app).
 				self, label=_("Read &new messages of the open channel automatically")))
 			self.caseNouveaux.SetValue(config.conf[SECTION]["readNewMessages"])
+			# (réglage, valeurs dans l'ordre de la liste, liste) : enregistrés ensemble dans onSave.
+			self.listes = []
+			self._liste(
+				# Translators: list in the Discord App Access settings panel: what NVDA does when a message arrives.
+				aide, _("&Announce new messages as:"), reglages.CLE_ANNONCE, reglages.ANNONCES,
+				# Translators: a choice for how new Discord messages are announced.
+				[_("Author and text"),
+				# Translators: a choice for how new Discord messages are announced.
+				_("Author only"),
+				# Translators: a choice for how new Discord messages are announced: a short beep, no speech.
+				_("Sound only")])
+			self.nombreMaximal = aide.addLabeledControl(
+				# Translators: number field in the Discord App Access settings panel.
+				_("&Maximum number of new messages read at once:"), nvdaControls.SelectOnFocusSpinCtrl,
+				min=1, max=reglages.MAXIMUM_LE_PLUS_GRAND, initial=reglages.reglage(reglages.CLE_MAXIMUM))
+			self._liste(
+				# Translators: list in the Discord App Access settings panel: where long new messages are cut.
+				aide, _("&Length of new messages:"), reglages.CLE_LONGUEUR, reglages.LONGUEURS,
+				# Translators: a choice for the length of new messages: they are read in full.
+				[_("Whole message")] + [
+					# Translators: a choice for the length of new messages; {count} is a number such as 200.
+					_("At most {count} characters").format(count=longueur) for longueur in reglages.LONGUEURS[1:]])
+			self._liste(
+				# Translators: list in the Discord App Access settings panel: when the time of a message is spoken.
+				aide, _("Message t&ime:"), reglages.CLE_HEURE, reglages.HEURES,
+				# Translators: a choice for when the time of a message is spoken.
+				[_("Never"),
+				# Translators: a choice for when the time of a message is spoken: with NVDA+alt+i and NVDA+alt+o.
+				_("When reading messages again"),
+				# Translators: a choice for when the time of a message is spoken: also when a new message is read.
+				_("Always")])
 			self.caseEcriture = aide.addItem(wx.CheckBox(
 				# Translators: checkbox in the Discord App Access settings panel (new Discord app).
 				self, label=_("Report who is &typing in the open conversation")))
@@ -427,7 +461,16 @@ def panneauDesReglages(parStore, chercher):
 
 		casePreversions = None
 
+		def _liste(self, aide, nom, cle, valeurs, textes):
+			liste = aide.addLabeledControl(nom, wx.Choice, choices=textes)
+			actuelle = reglages.reglage(cle)
+			liste.SetSelection(valeurs.index(actuelle) if actuelle in valeurs else 0)
+			self.listes.append((cle, valeurs, liste))
+
 		def onSave(self):
+			for cle, valeurs, liste in self.listes:
+				reglages.changerReglage(cle, valeurs[liste.GetSelection()])
+			reglages.changerReglage(reglages.CLE_MAXIMUM, self.nombreMaximal.GetValue())
 			avant = config.conf[SECTION]["browseMode"]
 			config.conf[SECTION]["browseMode"] = self.caseNavigation.IsChecked()
 			config.conf[SECTION]["readNewMessages"] = self.caseNouveaux.IsChecked()
@@ -438,8 +481,7 @@ def panneauDesReglages(parStore, chercher):
 				config.conf[SECTION]["preReleases"] = self.casePreversions.IsChecked()
 			if avant != config.conf[SECTION]["browseMode"]:
 				try:
-					import importlib
-					importlib.import_module("appModules._discordReglages").appliquer()
+					reglages.appliquer()
 				except Exception:
 					log.error("discordAppAccess : mode navigation non appliqué", exc_info=True)
 

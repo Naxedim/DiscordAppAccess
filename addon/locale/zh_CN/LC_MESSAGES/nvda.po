@@ -211,6 +211,45 @@ msgstr "自动朗读已打开频道的新消息(&N)"
 msgid "Report who is &typing in the open conversation"
 msgstr "报告已打开对话中谁正在输入(&T)"
 
+msgid "&Announce new messages as:"
+msgstr "新消息的朗读方式(&A):"
+
+msgid "Author and text"
+msgstr "作者和内容"
+
+msgid "Author only"
+msgstr "仅作者"
+
+msgid "Sound only"
+msgstr "仅声音"
+
+msgid "&Maximum number of new messages read at once:"
+msgstr "一次最多朗读的新消息数(&M):"
+
+msgid "&Length of new messages:"
+msgstr "新消息的长度(&L):"
+
+msgid "Whole message"
+msgstr "整条消息"
+
+msgid "At most {count} characters"
+msgstr "最多 {count} 个字符"
+
+msgid "{message}, message cut"
+msgstr "{message}，消息已截断"
+
+msgid "Message t&ime:"
+msgstr "消息时间(&I):"
+
+msgid "Never"
+msgstr "从不"
+
+msgid "When reading messages again"
+msgstr "重新朗读消息时"
+
+msgid "Always"
+msgstr "始终"
+
 msgid "&Install now"
 msgstr "立即安装(&I)"
 

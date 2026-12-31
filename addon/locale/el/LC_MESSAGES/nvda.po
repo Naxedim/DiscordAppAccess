@@ -211,6 +211,45 @@ msgstr "Αυτόματη ανάγνωση των &νέων μηνυμάτων τ
 msgid "Report who is &typing in the open conversation"
 msgstr "Ανακοίνωση του ποιος &γράφει στην ανοιχτή συνομιλία"
 
+msgid "&Announce new messages as:"
+msgstr "Ανακοίνωση νέων &μηνυμάτων ως:"
+
+msgid "Author and text"
+msgstr "Συντάκτης και κείμενο"
+
+msgid "Author only"
+msgstr "Μόνο συντάκτης"
+
+msgid "Sound only"
+msgstr "Μόνο ήχος"
+
+msgid "&Maximum number of new messages read at once:"
+msgstr "Μέγιστος αριθμός νέων μηνυμάτων που &διαβάζονται μαζί:"
+
+msgid "&Length of new messages:"
+msgstr "Μ&ήκος νέων μηνυμάτων:"
+
+msgid "Whole message"
+msgstr "Ολόκληρο το μήνυμα"
+
+msgid "At most {count} characters"
+msgstr "Το πολύ {count} χαρακτήρες"
+
+msgid "{message}, message cut"
+msgstr "{message}, το μήνυμα κόπηκε"
+
+msgid "Message t&ime:"
+msgstr "&Ώρα μηνύματος:"
+
+msgid "Never"
+msgstr "Ποτέ"
+
+msgid "When reading messages again"
+msgstr "Κατά την εκ νέου ανάγνωση μηνυμάτων"
+
+msgid "Always"
+msgstr "Πάντα"
+
 msgid "&Install now"
 msgstr "&Εγκατάσταση τώρα"
 

@@ -211,6 +211,45 @@ msgstr "खुले चैनल के नए संदेश अपने आ
 msgid "Report who is &typing in the open conversation"
 msgstr "खुली बातचीत में कौन टाइप कर रहा है, यह बताएँ(&T)"
 
+msgid "&Announce new messages as:"
+msgstr "नए संदेश इस तरह बताएँ(&A):"
+
+msgid "Author and text"
+msgstr "लेखक और पाठ"
+
+msgid "Author only"
+msgstr "केवल लेखक"
+
+msgid "Sound only"
+msgstr "केवल ध्वनि"
+
+msgid "&Maximum number of new messages read at once:"
+msgstr "एक बार में पढ़े जाने वाले नए संदेशों की अधिकतम संख्या(&M):"
+
+msgid "&Length of new messages:"
+msgstr "नए संदेशों की लंबाई(&L):"
+
+msgid "Whole message"
+msgstr "पूरा संदेश"
+
+msgid "At most {count} characters"
+msgstr "अधिकतम {count} वर्ण"
+
+msgid "{message}, message cut"
+msgstr "{message}, संदेश काटा गया"
+
+msgid "Message t&ime:"
+msgstr "संदेश का समय(&I):"
+
+msgid "Never"
+msgstr "कभी नहीं"
+
+msgid "When reading messages again"
+msgstr "संदेश दोबारा पढ़ते समय"
+
+msgid "Always"
+msgstr "हमेशा"
+
 msgid "&Install now"
 msgstr "अभी स्थापित करें(&I)"
 

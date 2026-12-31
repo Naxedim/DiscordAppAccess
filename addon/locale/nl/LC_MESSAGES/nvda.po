@@ -211,6 +211,45 @@ msgstr "&Nieuwe berichten van het geopende kanaal automatisch voorlezen"
 msgid "Report who is &typing in the open conversation"
 msgstr "&Melden wie er aan het typen is in het geopende gesprek"
 
+msgid "&Announce new messages as:"
+msgstr "Nieuwe berichten melden &als:"
+
+msgid "Author and text"
+msgstr "Auteur en tekst"
+
+msgid "Author only"
+msgstr "Alleen de auteur"
+
+msgid "Sound only"
+msgstr "Alleen een geluid"
+
+msgid "&Maximum number of new messages read at once:"
+msgstr "Maximaal aantal nieuwe berichten &dat in één keer wordt voorgelezen:"
+
+msgid "&Length of new messages:"
+msgstr "&Lengte van nieuwe berichten:"
+
+msgid "Whole message"
+msgstr "Heel bericht"
+
+msgid "At most {count} characters"
+msgstr "Maximaal {count} tekens"
+
+msgid "{message}, message cut"
+msgstr "{message}, bericht afgekapt"
+
+msgid "Message t&ime:"
+msgstr "&Tijd van berichten:"
+
+msgid "Never"
+msgstr "Nooit"
+
+msgid "When reading messages again"
+msgstr "Bij het opnieuw lezen van berichten"
+
+msgid "Always"
+msgstr "Altijd"
+
 msgid "&Install now"
 msgstr "Nu &installeren"
 

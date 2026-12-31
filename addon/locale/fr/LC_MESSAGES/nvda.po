@@ -211,6 +211,45 @@ msgstr "Lire automatiquement les nouveaux &messages du salon ouvert"
 msgid "Report who is &typing in the open conversation"
 msgstr "&Dire qui est en train d'écrire dans la conversation ouverte"
 
+msgid "&Announce new messages as:"
+msgstr "&Annoncer les nouveaux messages par :"
+
+msgid "Author and text"
+msgstr "Auteur et texte"
+
+msgid "Author only"
+msgstr "Auteur seul"
+
+msgid "Sound only"
+msgstr "Son seul"
+
+msgid "&Maximum number of new messages read at once:"
+msgstr "Nombre maximal de nouveaux messages &lus d'un coup :"
+
+msgid "&Length of new messages:"
+msgstr "L&ongueur des nouveaux messages :"
+
+msgid "Whole message"
+msgstr "Message entier"
+
+msgid "At most {count} characters"
+msgstr "Au plus {count} caractères"
+
+msgid "{message}, message cut"
+msgstr "{message}, message coupé"
+
+msgid "Message t&ime:"
+msgstr "&Heure des messages :"
+
+msgid "Never"
+msgstr "Jamais"
+
+msgid "When reading messages again"
+msgstr "À la relecture"
+
+msgid "Always"
+msgstr "Toujours"
+
 msgid "&Install now"
 msgstr "&Installer maintenant"
 

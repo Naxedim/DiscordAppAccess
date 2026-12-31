@@ -211,6 +211,45 @@ msgstr "Citește automat &mesajele noi din canalul deschis"
 msgid "Report who is &typing in the open conversation"
 msgstr "Anunță cine sc&rie în conversația deschisă"
 
+msgid "&Announce new messages as:"
+msgstr "An&unță mesajele noi ca:"
+
+msgid "Author and text"
+msgstr "Autor și text"
+
+msgid "Author only"
+msgstr "Doar autorul"
+
+msgid "Sound only"
+msgstr "Doar un sunet"
+
+msgid "&Maximum number of new messages read at once:"
+msgstr "Numărul maxim &de mesaje noi citite odată:"
+
+msgid "&Length of new messages:"
+msgstr "&Lungimea mesajelor noi:"
+
+msgid "Whole message"
+msgstr "Mesajul întreg"
+
+msgid "At most {count} characters"
+msgstr "Cel mult {count} caractere"
+
+msgid "{message}, message cut"
+msgstr "{message}, mesaj trunchiat"
+
+msgid "Message t&ime:"
+msgstr "&Ora mesajului:"
+
+msgid "Never"
+msgstr "Niciodată"
+
+msgid "When reading messages again"
+msgstr "La recitirea mesajelor"
+
+msgid "Always"
+msgstr "Întotdeauna"
+
 msgid "&Install now"
 msgstr "&Instalează acum"
 

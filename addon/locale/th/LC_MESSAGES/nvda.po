@@ -211,6 +211,45 @@ msgstr "อ่านข้อความใหม่ของช่องที
 msgid "Report who is &typing in the open conversation"
 msgstr "แจ้งว่าใครกำลังพิมพ์ในการสนทนาที่เปิดอยู่(&T)"
 
+msgid "&Announce new messages as:"
+msgstr "แจ้งข้อความใหม่แบบ(&A):"
+
+msgid "Author and text"
+msgstr "ผู้เขียนและเนื้อหา"
+
+msgid "Author only"
+msgstr "ผู้เขียนเท่านั้น"
+
+msgid "Sound only"
+msgstr "เสียงเท่านั้น"
+
+msgid "&Maximum number of new messages read at once:"
+msgstr "จำนวนข้อความใหม่สูงสุดที่อ่านในครั้งเดียว(&M):"
+
+msgid "&Length of new messages:"
+msgstr "ความยาวของข้อความใหม่(&L):"
+
+msgid "Whole message"
+msgstr "ข้อความทั้งหมด"
+
+msgid "At most {count} characters"
+msgstr "ไม่เกิน {count} อักขระ"
+
+msgid "{message}, message cut"
+msgstr "{message}, ข้อความถูกตัด"
+
+msgid "Message t&ime:"
+msgstr "เวลาของข้อความ(&I):"
+
+msgid "Never"
+msgstr "ไม่เลย"
+
+msgid "When reading messages again"
+msgstr "เมื่ออ่านข้อความซ้ำ"
+
+msgid "Always"
+msgstr "เสมอ"
+
 msgid "&Install now"
 msgstr "ติดตั้งทันที(&I)"
 

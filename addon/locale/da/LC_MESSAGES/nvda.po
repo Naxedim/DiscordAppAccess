@@ -211,6 +211,45 @@ msgstr "&Læs nye beskeder i den åbne kanal op automatisk"
 msgid "Report who is &typing in the open conversation"
 msgstr "Sig, hvem der s&kriver i den åbne samtale"
 
+msgid "&Announce new messages as:"
+msgstr "Oplys &nye beskeder som:"
+
+msgid "Author and text"
+msgstr "Forfatter og tekst"
+
+msgid "Author only"
+msgstr "Kun forfatter"
+
+msgid "Sound only"
+msgstr "Kun lyd"
+
+msgid "&Maximum number of new messages read at once:"
+msgstr "&Højeste antal nye beskeder, der læses op på én gang:"
+
+msgid "&Length of new messages:"
+msgstr "Længde på nye &beskeder:"
+
+msgid "Whole message"
+msgstr "Hele beskeden"
+
+msgid "At most {count} characters"
+msgstr "Højst {count} tegn"
+
+msgid "{message}, message cut"
+msgstr "{message}, beskeden er afkortet"
+
+msgid "Message t&ime:"
+msgstr "Beskedens &tidspunkt:"
+
+msgid "Never"
+msgstr "Aldrig"
+
+msgid "When reading messages again"
+msgstr "Når beskeder læses op igen"
+
+msgid "Always"
+msgstr "Altid"
+
 msgid "&Install now"
 msgstr "&Installer nu"
 

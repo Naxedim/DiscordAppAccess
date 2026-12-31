@@ -211,6 +211,45 @@ msgstr "Tự động đọc tin &nhắn mới của kênh đang mở"
 msgid "Report who is &typing in the open conversation"
 msgstr "Thông báo ai đang &gõ trong cuộc trò chuyện đang mở"
 
+msgid "&Announce new messages as:"
+msgstr "Thông báo tin nhắn &mới theo kiểu:"
+
+msgid "Author and text"
+msgstr "Người gửi và nội dung"
+
+msgid "Author only"
+msgstr "Chỉ người gửi"
+
+msgid "Sound only"
+msgstr "Chỉ âm thanh"
+
+msgid "&Maximum number of new messages read at once:"
+msgstr "&Số tin nhắn mới tối đa được đọc cùng lúc:"
+
+msgid "&Length of new messages:"
+msgstr "&Độ dài của tin nhắn mới:"
+
+msgid "Whole message"
+msgstr "Toàn bộ tin nhắn"
+
+msgid "At most {count} characters"
+msgstr "Tối đa {count} ký tự"
+
+msgid "{message}, message cut"
+msgstr "{message}, tin nhắn bị cắt"
+
+msgid "Message t&ime:"
+msgstr "T&hời gian của tin nhắn:"
+
+msgid "Never"
+msgstr "Không bao giờ"
+
+msgid "When reading messages again"
+msgstr "Khi đọc lại tin nhắn"
+
+msgid "Always"
+msgstr "Luôn luôn"
+
 msgid "&Install now"
 msgstr "&Cài đặt ngay"
 

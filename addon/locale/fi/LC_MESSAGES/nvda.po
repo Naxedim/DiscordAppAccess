@@ -211,6 +211,45 @@ msgstr "&Lue avoimen kanavan uudet viestit automaattisesti"
 msgid "Report who is &typing in the open conversation"
 msgstr "&Ilmoita, kuka kirjoittaa avoimessa keskustelussa"
 
+msgid "&Announce new messages as:"
+msgstr "Ilmoita &uudet viestit muodossa:"
+
+msgid "Author and text"
+msgstr "Kirjoittaja ja teksti"
+
+msgid "Author only"
+msgstr "Vain kirjoittaja"
+
+msgid "Sound only"
+msgstr "Vain ääni"
+
+msgid "&Maximum number of new messages read at once:"
+msgstr "&Kerralla luettavien uusien viestien enimmäismäärä:"
+
+msgid "&Length of new messages:"
+msgstr "Uusie&n viestien pituus:"
+
+msgid "Whole message"
+msgstr "Koko viesti"
+
+msgid "At most {count} characters"
+msgstr "Enintään {count} merkkiä"
+
+msgid "{message}, message cut"
+msgstr "{message}, viesti katkaistu"
+
+msgid "Message t&ime:"
+msgstr "Viestin &aika:"
+
+msgid "Never"
+msgstr "Ei koskaan"
+
+msgid "When reading messages again"
+msgstr "Kun viestejä luetaan uudelleen"
+
+msgid "Always"
+msgstr "Aina"
+
 msgid "&Install now"
 msgstr "&Asenna nyt"
 

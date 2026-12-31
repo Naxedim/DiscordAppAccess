@@ -1136,18 +1136,36 @@ class RechercheDepuisLesParametres(unittest.TestCase):
 			def SetValue(self, valeur):
 				pass
 
+			def IsChecked(self):
+				return True
+
 			def Bind(self, evenement, fonction):
 				self.cliquer = lambda: fonction(None)
 
+		class Liste(Element):
+			def __init__(self, label, choices=(), min=0, max=0, initial=None):
+				self.label, self.textes, self.valeur = label, choices, initial
+
+			def SetSelection(self, rang):
+				self.valeur = rang
+
+			def GetSelection(self):
+				return self.valeur
+			GetValue = GetSelection
+
 		self.config.conf["discordAppAccess"].update(browseMode=True, autoCheck=True, readNewMessages=False, reportTyping=True)
 		elements = []
-		aide = types.SimpleNamespace(addItem=lambda element: elements.append(element) or element)
-		_module("wx", CheckBox=Element, Button=type("Button", (Element,), {}), EVT_BUTTON=1)
+		aide = types.SimpleNamespace(
+			addItem=lambda element: elements.append(element) or element,
+			addLabeledControl=lambda label, classe, **options: aide.addItem(classe(label, **options)))
+		_module("wx", CheckBox=Element, Choice=Liste, Button=type("Button", (Element,), {}), EVT_BUTTON=1)
 		_module("gui", guiHelper=types.SimpleNamespace(BoxSizerHelper=lambda *a, **k: aide),
+			nvdaControls=types.SimpleNamespace(SelectOnFocusSpinCtrl=Liste),
 			settingsDialogs=types.SimpleNamespace(SettingsPanel=object))
 		try:
 			demandes = []
-			maj.panneauDesReglages(parStore, demandes.append)().makeSettings(None)
+			self.panneau = maj.panneauDesReglages(parStore, demandes.append)()
+			self.panneau.makeSettings(None)
 		finally:
 			del sys.modules["wx"], sys.modules["gui"]
 		boutons = [e for e in elements if hasattr(e, "cliquer")]
@@ -1157,10 +1175,27 @@ class RechercheDepuisLesParametres(unittest.TestCase):
 
 	def test_boutons_du_panneau(self):
 		self.assertEqual(self._panneau(False),
-			(7, ["Chercher une mise à jour &stable", "&Chercher une préversion"], [False, True]))
+			(11, ["Chercher une mise à jour &stable", "&Chercher une préversion"], [False, True]))
 
 	def test_pas_de_boutons_si_le_store_met_a_jour(self):
-		self.assertEqual(self._panneau(True), (3, [], []))
+		self.assertEqual(self._panneau(True), (7, [], []))
+
+	def test_lecture_des_messages_dans_le_panneau(self):
+		section = self.config.conf["discordAppAccess"]
+		section.update(newMessageStyle="author", newMessagesMax=8, newMessageLength=200, messageTime="always")
+		self._panneau(True)
+		self.assertEqual([liste.textes[liste.valeur] for _cle, _valeurs, liste in self.panneau.listes],
+			["Auteur seul", "Au plus 200 caractères", "Toujours"])
+		# Rien touché : rien ne change. Puis d'autres choix.
+		self.panneau.onSave()
+		self.assertEqual([section[c] for c in ("newMessageStyle", "newMessagesMax", "newMessageLength", "messageTime")],
+			["author", 8, 200, "always"])
+		for (_cle, _valeurs, liste), rang in zip(self.panneau.listes, (2, 0, 0)):
+			liste.SetSelection(rang)
+		self.panneau.nombreMaximal.valeur = 3
+		self.panneau.onSave()
+		self.assertEqual([section[c] for c in ("newMessageStyle", "newMessagesMax", "newMessageLength", "messageTime")],
+			["sound", 3, 0, "never"])
 
 
 class EssaisModeNavigation(unittest.TestCase):
@@ -1280,7 +1315,10 @@ class EssaisModeNavigation(unittest.TestCase):
 	def test_reglage_declare_sans_effacer_la_mise_a_jour(self):
 		self.assertEqual(self.avant.spec["discordAppAccess"], {"autoCheck": "boolean(default=True)",
 			"browseMode": "boolean(default=True)", "preReleases": "boolean(default=False)",
-			"readNewMessages": "boolean(default=False)", "reportTyping": "boolean(default=True)"})
+			"readNewMessages": "boolean(default=False)", "reportTyping": "boolean(default=True)",
+			"newMessageStyle": "option(full, author, sound, default=full)", "newMessagesMax": "integer(default=5, min=1, max=20)",
+			"newMessageLength": "integer(default=0, min=0)",
+			"messageTime": "option(never, rereading, always, default=rereading)"})
 
 
 if __name__ == "__main__":

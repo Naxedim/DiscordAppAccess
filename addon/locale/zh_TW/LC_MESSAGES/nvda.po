@@ -211,6 +211,45 @@ msgstr "自動朗讀已開啟頻道的新訊息(&N)"
 msgid "Report who is &typing in the open conversation"
 msgstr "報告已開啟對話中誰正在輸入(&T)"
 
+msgid "&Announce new messages as:"
+msgstr "新訊息的朗讀方式(&A):"
+
+msgid "Author and text"
+msgstr "作者和內容"
+
+msgid "Author only"
+msgstr "僅作者"
+
+msgid "Sound only"
+msgstr "僅音效"
+
+msgid "&Maximum number of new messages read at once:"
+msgstr "一次最多朗讀的新訊息數(&M):"
+
+msgid "&Length of new messages:"
+msgstr "新訊息的長度(&L):"
+
+msgid "Whole message"
+msgstr "整則訊息"
+
+msgid "At most {count} characters"
+msgstr "最多 {count} 個字元"
+
+msgid "{message}, message cut"
+msgstr "{message}，訊息已截斷"
+
+msgid "Message t&ime:"
+msgstr "訊息時間(&I):"
+
+msgid "Never"
+msgstr "永不"
+
+msgid "When reading messages again"
+msgstr "重新朗讀訊息時"
+
+msgid "Always"
+msgstr "一律"
+
 msgid "&Install now"
 msgstr "立即安裝(&I)"
 

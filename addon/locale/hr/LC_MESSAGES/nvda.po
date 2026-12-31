@@ -211,6 +211,45 @@ msgstr "Automatski čitaj &nove poruke otvorenog kanala"
 msgid "Report who is &typing in the open conversation"
 msgstr "&Izgovori tko piše u otvorenom razgovoru"
 
+msgid "&Announce new messages as:"
+msgstr "Nove poruke najavljuj &kao:"
+
+msgid "Author and text"
+msgstr "Autor i tekst"
+
+msgid "Author only"
+msgstr "Samo autor"
+
+msgid "Sound only"
+msgstr "Samo zvuk"
+
+msgid "&Maximum number of new messages read at once:"
+msgstr "Najveći &broj novih poruka pročitanih odjednom:"
+
+msgid "&Length of new messages:"
+msgstr "&Duljina novih poruka:"
+
+msgid "Whole message"
+msgstr "Cijela poruka"
+
+msgid "At most {count} characters"
+msgstr "Najviše {count} znakova"
+
+msgid "{message}, message cut"
+msgstr "{message}, poruka skraćena"
+
+msgid "Message t&ime:"
+msgstr "V&rijeme poruke:"
+
+msgid "Never"
+msgstr "Nikad"
+
+msgid "When reading messages again"
+msgstr "Pri ponovnom čitanju poruka"
+
+msgid "Always"
+msgstr "Uvijek"
+
 msgid "&Install now"
 msgstr "&Instaliraj sada"
 

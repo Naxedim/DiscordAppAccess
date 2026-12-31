@@ -211,6 +211,45 @@ msgstr "Neue Nachrichten des geöffneten Kanals &automatisch vorlesen"
 msgid "Report who is &typing in the open conversation"
 msgstr "Ansagen, wer in der geöffneten Unterhaltung &tippt"
 
+msgid "&Announce new messages as:"
+msgstr "N&eue Nachrichten ansagen als:"
+
+msgid "Author and text"
+msgstr "Autor und Text"
+
+msgid "Author only"
+msgstr "Nur Autor"
+
+msgid "Sound only"
+msgstr "Nur Ton"
+
+msgid "&Maximum number of new messages read at once:"
+msgstr "&Höchstzahl der auf einmal vorgelesenen neuen Nachrichten:"
+
+msgid "&Length of new messages:"
+msgstr "L&änge neuer Nachrichten:"
+
+msgid "Whole message"
+msgstr "Ganze Nachricht"
+
+msgid "At most {count} characters"
+msgstr "Höchstens {count} Zeichen"
+
+msgid "{message}, message cut"
+msgstr "{message}, Nachricht gekürzt"
+
+msgid "Message t&ime:"
+msgstr "Uhrzeit &der Nachrichten:"
+
+msgid "Never"
+msgstr "Nie"
+
+msgid "When reading messages again"
+msgstr "Beim erneuten Lesen von Nachrichten"
+
+msgid "Always"
+msgstr "Immer"
+
 msgid "&Install now"
 msgstr "Jetzt &installieren"
 

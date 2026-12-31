@@ -4301,6 +4301,57 @@ class NouveauxMessages(unittest.TestCase):
 			self._arrive(n, "numéro %d" % n)
 		self.assertEqual(self._reveil(), ["New messages: 8"] + ["Auteur, numéro %d" % n for n in range(23, 28)])
 
+	def test_nombre_de_messages_choisi(self):
+		self.reglages["newMessagesMax"] = 2
+		self._reveil()
+		for n in range(20, 23):
+			self._arrive(n, "numéro %d" % n)
+		self.assertEqual(self._reveil(), ["New messages: 3", "Auteur, numéro 21", "Auteur, numéro 22"])
+
+	def test_auteur_seul_dit_une_fois(self):
+		self.reglages["newMessageStyle"] = "author"
+		dire = self.conversation.Conversation._direLesNouveaux
+		dire(["Auteur , un , 12:00", "Auteur , deux , 12:00", "Personne , trois , 12:01", "Personne a rejoint le salon."])
+		self.assertEqual(self.dits, ["Auteur", "Personne", "Personne a rejoint le salon."])
+
+	def test_son_seul(self):
+		self.reglages["newMessageStyle"] = "sound"
+		sons = []
+		_module("tones", beep=lambda hauteur, duree: sons.append(hauteur))
+		self.addCleanup(sys.modules.pop, "tones")
+		self._reveil()
+		for n in range(20, 28):
+			self._arrive(n)
+		self.assertEqual((self._reveil(), len(sons)), ([], 1))
+
+	def test_long_message_coupe(self):
+		couper = self.conversation.couper
+		self.assertEqual(couper("un deux trois", 0), "un deux trois")
+		self.assertEqual(couper("un deux trois", 13), "un deux trois")
+		self.assertEqual(couper("un deux trois", 9), "un deux")
+		self.assertEqual(couper("un deux trois", 7), "un deux")
+		# Une longue adresse après un mot court : coupée dedans.
+		self.assertEqual(couper("un " + "x" * 50, 20), "un " + "x" * 17)
+		self.reglages["newMessageLength"] = 100
+		self.conversation.Conversation._direLesNouveaux(["Auteur , " + "mot " * 60 + ", 12:00", "Auteur , court , 12:00"])
+		self.assertTrue(self.dits[0].endswith("mot, message cut"))
+		self.assertLessEqual(len(self.dits[0]), 100 + len(", message cut"))
+		self.assertEqual(self.dits[1], "Auteur, court")
+
+	def test_heure_choisie(self):
+		dire, nom = self.conversation.Conversation._direLesNouveaux, "Auteur , un , 12:00"
+		zones = types.SimpleNamespace(liste=None)
+		for choix, arrive, relu in (
+			("never", "Auteur, un", "Auteur, un"), ("rereading", "Auteur, un", "Auteur, un, 12:00"),
+			("always", "Auteur, un, 12:00", "Auteur, un, 12:00")):
+			self.reglages["messageTime"] = choix
+			del self.dits[:]
+			dire([nom])
+			self.document._zones, self.document._messageRelu = zones, None
+			with unittest.mock.patch.object(self.conversation, "messagesDe", lambda liste: [(1, nom)]):
+				self.document.relireMessage(True)
+			self.assertEqual(self.dits, [arrive, relu], choix)
+
 	def test_son_propre_message_n_est_pas_relu(self):
 		self._reveil()
 		self.document.messageEnvoye("Salut **tout** le monde !\n")

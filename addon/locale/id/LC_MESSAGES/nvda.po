@@ -211,6 +211,45 @@ msgstr "&Bacakan otomatis pesan baru di kanal yang terbuka"
 msgid "Report who is &typing in the open conversation"
 msgstr "&Umumkan siapa yang sedang mengetik di percakapan yang terbuka"
 
+msgid "&Announce new messages as:"
+msgstr "U&mumkan pesan baru sebagai:"
+
+msgid "Author and text"
+msgstr "Penulis dan teks"
+
+msgid "Author only"
+msgstr "Penulis saja"
+
+msgid "Sound only"
+msgstr "Suara saja"
+
+msgid "&Maximum number of new messages read at once:"
+msgstr "Jumlah maksimum pesan baru &yang dibacakan sekaligus:"
+
+msgid "&Length of new messages:"
+msgstr "P&anjang pesan baru:"
+
+msgid "Whole message"
+msgstr "Seluruh pesan"
+
+msgid "At most {count} characters"
+msgstr "Paling banyak {count} karakter"
+
+msgid "{message}, message cut"
+msgstr "{message}, pesan dipotong"
+
+msgid "Message t&ime:"
+msgstr "&Waktu pesan:"
+
+msgid "Never"
+msgstr "Tidak pernah"
+
+msgid "When reading messages again"
+msgstr "Saat membaca ulang pesan"
+
+msgid "Always"
+msgstr "Selalu"
+
 msgid "&Install now"
 msgstr "&Pasang sekarang"
 

@@ -211,6 +211,45 @@ msgstr "Automaticky číst &nové zprávy otevřeného kanálu"
 msgid "Report who is &typing in the open conversation"
 msgstr "&Oznamovat, kdo píše v otevřené konverzaci"
 
+msgid "&Announce new messages as:"
+msgstr "Oznamovat nové &zprávy jako:"
+
+msgid "Author and text"
+msgstr "Autor a text"
+
+msgid "Author only"
+msgstr "Pouze autor"
+
+msgid "Sound only"
+msgstr "Pouze zvuk"
+
+msgid "&Maximum number of new messages read at once:"
+msgstr "&Maximální počet nových zpráv čtených najednou:"
+
+msgid "&Length of new messages:"
+msgstr "&Délka nových zpráv:"
+
+msgid "Whole message"
+msgstr "Celá zpráva"
+
+msgid "At most {count} characters"
+msgstr "Nejvýše {count} znaků"
+
+msgid "{message}, message cut"
+msgstr "{message}, zpráva zkrácena"
+
+msgid "Message t&ime:"
+msgstr "&Čas zprávy:"
+
+msgid "Never"
+msgstr "Nikdy"
+
+msgid "When reading messages again"
+msgstr "Při opětovném čtení zpráv"
+
+msgid "Always"
+msgstr "Vždy"
+
 msgid "&Install now"
 msgstr "&Instalovat nyní"
 

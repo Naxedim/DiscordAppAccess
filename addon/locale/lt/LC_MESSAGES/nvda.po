@@ -211,6 +211,45 @@ msgstr "&Automatiškai skaityti naujas atidaryto kanalo žinutes"
 msgid "Report who is &typing in the open conversation"
 msgstr "&Pranešti, kas rašo atidarytame pokalbyje"
 
+msgid "&Announce new messages as:"
+msgstr "Apie naujas &žinutes pranešti taip:"
+
+msgid "Author and text"
+msgstr "Autorius ir tekstas"
+
+msgid "Author only"
+msgstr "Tik autorius"
+
+msgid "Sound only"
+msgstr "Tik garsas"
+
+msgid "&Maximum number of new messages read at once:"
+msgstr "&Didžiausias iš karto perskaitomų naujų žinučių skaičius:"
+
+msgid "&Length of new messages:"
+msgstr "Na&ujų žinučių ilgis:"
+
+msgid "Whole message"
+msgstr "Visa žinutė"
+
+msgid "At most {count} characters"
+msgstr "Ne daugiau kaip {count} simbolių"
+
+msgid "{message}, message cut"
+msgstr "{message}, žinutė sutrumpinta"
+
+msgid "Message t&ime:"
+msgstr "Žinutės &laikas:"
+
+msgid "Never"
+msgstr "Niekada"
+
+msgid "When reading messages again"
+msgstr "Skaitant žinutes iš naujo"
+
+msgid "Always"
+msgstr "Visada"
+
 msgid "&Install now"
 msgstr "Į&diegti dabar"
 

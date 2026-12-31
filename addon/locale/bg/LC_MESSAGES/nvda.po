@@ -211,6 +211,45 @@ msgstr "Автоматично &четене на новите съобщени�
 msgid "Report who is &typing in the open conversation"
 msgstr "Съобщаване &кой пише в отворения разговор"
 
+msgid "&Announce new messages as:"
+msgstr "Съобщаване &на новите съобщения като:"
+
+msgid "Author and text"
+msgstr "Автор и текст"
+
+msgid "Author only"
+msgstr "Само автор"
+
+msgid "Sound only"
+msgstr "Само звук"
+
+msgid "&Maximum number of new messages read at once:"
+msgstr "&Максимален брой нови съобщения, четени наведнъж:"
+
+msgid "&Length of new messages:"
+msgstr "&Дължина на новите съобщения:"
+
+msgid "Whole message"
+msgstr "Цялото съобщение"
+
+msgid "At most {count} characters"
+msgstr "Най-много {count} знака"
+
+msgid "{message}, message cut"
+msgstr "{message}, съобщението е отрязано"
+
+msgid "Message t&ime:"
+msgstr "Час на с&ъобщението:"
+
+msgid "Never"
+msgstr "Никога"
+
+msgid "When reading messages again"
+msgstr "При повторно четене на съобщения"
+
+msgid "Always"
+msgstr "Винаги"
+
 msgid "&Install now"
 msgstr "&Инсталиране сега"
 

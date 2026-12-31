@@ -211,6 +211,45 @@ msgstr "열린 채널의 새 메시지 자동으로 읽기(&N)"
 msgid "Report who is &typing in the open conversation"
 msgstr "열린 대화에서 입력 중인 사람 알리기(&T)"
 
+msgid "&Announce new messages as:"
+msgstr "새 메시지 알림 방식(&A):"
+
+msgid "Author and text"
+msgstr "작성자와 내용"
+
+msgid "Author only"
+msgstr "작성자만"
+
+msgid "Sound only"
+msgstr "소리만"
+
+msgid "&Maximum number of new messages read at once:"
+msgstr "한 번에 읽는 새 메시지의 최대 개수(&M):"
+
+msgid "&Length of new messages:"
+msgstr "새 메시지의 길이(&L):"
+
+msgid "Whole message"
+msgstr "메시지 전체"
+
+msgid "At most {count} characters"
+msgstr "최대 {count}자"
+
+msgid "{message}, message cut"
+msgstr "{message}, 메시지 잘림"
+
+msgid "Message t&ime:"
+msgstr "메시지 시간(&I):"
+
+msgid "Never"
+msgstr "말하지 않음"
+
+msgid "When reading messages again"
+msgstr "메시지를 다시 읽을 때"
+
+msgid "Always"
+msgstr "항상"
+
 msgid "&Install now"
 msgstr "지금 설치(&I)"
 

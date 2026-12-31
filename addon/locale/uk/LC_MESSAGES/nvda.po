@@ -211,6 +211,45 @@ msgstr "&Автоматично читати нові повідомлення �
 msgid "Report who is &typing in the open conversation"
 msgstr "Повідомляти, &хто пише у відкритій розмові"
 
+msgid "&Announce new messages as:"
+msgstr "Оголошувати &нові повідомлення як:"
+
+msgid "Author and text"
+msgstr "Автор і текст"
+
+msgid "Author only"
+msgstr "Лише автор"
+
+msgid "Sound only"
+msgstr "Лише звук"
+
+msgid "&Maximum number of new messages read at once:"
+msgstr "&Максимальна кількість нових повідомлень, що читаються за раз:"
+
+msgid "&Length of new messages:"
+msgstr "&Довжина нових повідомлень:"
+
+msgid "Whole message"
+msgstr "Усе повідомлення"
+
+msgid "At most {count} characters"
+msgstr "Не більше {count} символів"
+
+msgid "{message}, message cut"
+msgstr "{message}, повідомлення обрізано"
+
+msgid "Message t&ime:"
+msgstr "&Час повідомлення:"
+
+msgid "Never"
+msgstr "Ніколи"
+
+msgid "When reading messages again"
+msgstr "Під час повторного читання повідомлень"
+
+msgid "Always"
+msgstr "Завжди"
+
 msgid "&Install now"
 msgstr "&Встановити зараз"
 
