@@ -71,6 +71,10 @@ ATTENTE_OUVERTURE = 3.0
 CRANS_TOUT_EN_HAUT = 200
 DEFILEMENTS_MAX = 80
 DELAI_ANNONCE = 150
+# Secondes sans que l'arrivée dans un salon prenne le focus (Trajet._sansArrivee) : pendant l'ouverture du serveur, puis une fois
+# le focus sur l'ancre. L'extension voit le changement de salon jusqu'à une demi-seconde après Discord.
+SANS_ARRIVEE_TRAJET = 10.0
+SANS_ARRIVEE_ANCRE = 2.0
 
 
 # --- Les noms et les ancres, sans rien demander à Discord ---
@@ -435,7 +439,17 @@ class Trajet:
 		if message:
 			ui.message(message)
 
+	def _sansArrivee(self, duree):
+		"""Le serveur ouvert pour un salon vocal montre aussi un salon écrit : son champ pour écrire prenait le focus 50 ms après
+		l'ancre (joueur, 31/12). duree 0 : l'arrivée dans un salon reprend normalement."""
+		from appModules._discordPhoenixObjets import documentPhoenixDuFocus
+		document = documentPhoenixDuFocus()
+		if document is not None:
+			document.arriveeSansFocus(duree)
+
 	def _echec(self, raison):
+		if self.serveurDemandeA is not None:
+			self._sansArrivee(0)
 		log.info("discordAppAccess : ancre non atteinte, %s" % raison)
 		# Translators: the channel or server of the chosen anchor could not be found in Discord.
 		self._finir(_("Anchor not found: its category may be collapsed, or it no longer exists"))
@@ -523,6 +537,8 @@ class Trajet:
 				if element is None:
 					self._echec("serveur absent de la liste")
 					return
+				if self.ancre["genre"] == VOCAL:
+					self._sansArrivee(SANS_ARRIVEE_TRAJET)
 				fenetre.choisir(element)
 				self.serveurDemandeA = maintenant
 				self._plusTard(PAS_APRES_OUVERTURE)
@@ -596,6 +612,8 @@ class Trajet:
 		objet = api.getFocusObject()
 		ancien = _lire(objet, "UIAElement")
 		document = documentPhoenixDuFocus()
+		if self.serveurDemandeA is not None:
+			self._sansArrivee(SANS_ARRIVEE_ANCRE)
 		self._arrive()
 		if ancien is not None and fenetre.client.CompareElements(ancien, element):
 			# Déjà le focus : aucun événement ne viendrait. Le curseur du mode navigation y revient, et l'ancre est dite.

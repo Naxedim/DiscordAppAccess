@@ -4812,6 +4812,15 @@ class RelectureLegere(unittest.TestCase):
 		document._relireApresChangement()
 		self.assertTrue(document._salonChange())
 
+	def test_salon_ouvert_avec_le_serveur_d_une_ancre(self):
+		"""Joueur, 31/12 : arrivé sur un salon vocal d'un autre serveur, le focus partait dans le champ du salon écrit."""
+		for duree, attendu in ((2, []), (0, ["champ"])):
+			document, focus = self._salonOuvert(None), []
+			document._focusDansLaZone = lambda: focus.append("champ") or True
+			document.arriveeSansFocus(duree)
+			document._relireApresChangement()
+			self.assertEqual((focus, document._focusAEcrire), (attendu, False))
+
 	def test_encore_un_autre_salon_a_la_relecture_differee(self):
 		document = self._salonOuvert(None)
 		changes = []
@@ -5337,6 +5346,28 @@ class EssaisAncres(unittest.TestCase):
 	def test_vocal_jamais_ouvert(self):
 		self._aller(self._ancre("sidebar-channel", "Vocal"))
 		self.assertEqual((self.discord.actions, self.discord.focus.CurrentName), ([], "Vocal (salon vocal)"))
+
+	def test_vocal_d_un_autre_serveur_garde_le_focus(self):
+		durees = []
+		document = types.SimpleNamespace(arriveeSansFocus=durees.append, passThrough=False)
+		vocal, aide = self._ancre("sidebar-channel", "Vocal"), self._ancre("sidebar-channel", "aide")
+		objets = importlib.import_module("appModules._discordPhoenixObjets")
+		with unittest.mock.patch.object(objets, "documentPhoenixDuFocus", lambda: document):
+			# Déjà sur ce serveur : aucun salon ne s'ouvre, rien à empêcher.
+			self._aller(vocal)
+			self.assertEqual(durees, [])
+			self.discord.ouvert = self.discord.montre = "Serveur | Deux"
+			self._aller(vocal)
+			self.assertEqual((self.discord.focus.CurrentName, durees), (
+				"Vocal (salon vocal)", [self.ancres.SANS_ARRIVEE_TRAJET, self.ancres.SANS_ARRIVEE_ANCRE]))
+			# Salon écrit : il s'ouvre, le focus y arrive selon le réglage.
+			del durees[:]
+			self.discord.ouvert = self.discord.montre = "Serveur | Deux"
+			self._aller(aide)
+			self.assertEqual((self.discord.actions[-1], durees), (("salon", "aide"), []))
+			# Introuvable : l'arrivée redevient normale.
+			self._aller(dict(vocal, nom="parti", serveur="Serveur | Deux", guilde="2"))
+			self.assertEqual(durees[-1], 0)
 
 	def test_autre_serveur_et_salon_hors_de_la_vue(self):
 		ancre = {"genre": "channel", "nom": "salon-25", "serveur": "Serveur | Deux", "guilde": "2", "adresse": "/channels/2/125"}

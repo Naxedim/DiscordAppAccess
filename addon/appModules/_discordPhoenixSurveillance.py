@@ -23,7 +23,7 @@ except ImportError:  # pragma: no cover
 		return False
 
 from ._discordCommun import avertir, repond, titreSansCompteur
-from ._discordReglages import ARRIVEE_CHAMP, ARRIVEE_MESSAGE, CLE_ARRIVEE, reglage
+from ._discordReglages import ARRIVEE_CHAMP, ARRIVEE_DISCORD, ARRIVEE_MESSAGE, CLE_ARRIVEE, reglage
 from . import _discordPhoenixPage as pagePhoenix
 from . import _discordPhoenixReperes as reperes
 from ._discordPhoenixLecture import (
@@ -176,10 +176,17 @@ class Surveillance:
 		# comme Discord dans un navigateur. Sinon (zone pas encore là), à la relecture différée.
 		# Autre choix possible (joueur, 31/12). Le dernier message : à la relecture différée seulement, Phoenix montre d'abord
 		# les messages qu'il a gardés, puis ajoute les autres.
-		arrivee = reglage(CLE_ARRIVEE)
+		arrivee = ARRIVEE_DISCORD if debut < self._arriveeSansFocusJusqua else reglage(CLE_ARRIVEE)
 		self._focusAEcrire = arrivee == ARRIVEE_MESSAGE or (arrivee == ARRIVEE_CHAMP and not self._focusDansLaZone())
 		self._essaisZone = ESSAIS_ZONE
 		self._programmerApresChangement()
+
+	_arriveeSansFocusJusqua = 0
+
+	def arriveeSansFocus(self, duree):
+		"""Pendant cette durée (secondes), un salon qui s'ouvre ne prend pas le focus : il s'ouvre avec le serveur d'une ancre, et
+		le focus va sur l'ancre (_discordPhoenixAncres)."""
+		self._arriveeSansFocusJusqua = time.monotonic() + duree
 
 	def _programmerApresChangement(self):
 		precedent = getattr(self, "_minuteurChangement", None)
