@@ -33,11 +33,16 @@ Ezek a billentyűk csak a Discordban működnek. Az NVDA+alt kezdetűek módosí
 
 ## Beállítások
 
-Az NVDA beállításaiban a Discord App Access kategóriának öt beállítása és két gombja van:
+Az NVDA beállításaiban a Discord App Access kategóriának tíz beállítása és két gombja van:
 
 - Böngészőmód használata az új Discord alkalmazásban (alapértelmezés szerint be van kapcsolva). Kikapcsolt állapotban a kiegészítő nem hoz létre oldalt: a Discord saját billentyűzetes elérését használja (Tab, nyílbillentyűk, F6), és a Discord összes billentyűje eljut hozzá, például a Q, R vagy E egy üzenetnél. Az NVDA+alt+n ugyanezt teszi. A régebbi alkalmazás nem változik.
 - A megnyitott csatorna új üzeneteinek automatikus felolvasása (alapértelmezés szerint kikapcsolva): az NVDA bemondja minden érkező üzenet szerzőjét és szövegét, miközben az üzenetmezőben marad. Egy nagyon aktív csatornán gyakran beszél. Az NVDA+alt+a ugyanezt teszi.
+- Új üzenetek bejelentése így (alapértelmezés szerint „Szerző és szöveg”): a szerző és a szöveg, csak a szerző, vagy csak egy rövid hang.
+- Az egyszerre felolvasott új üzenetek legnagyobb száma (alapértelmezés szerint 5, 1 és 20 között): ha ennél több érkezik egyszerre, az NVDA bemondja, hány, majd csak az utolsókat olvassa fel.
+- Az új üzenetek hossza (alapértelmezés szerint „Teljes üzenet”): az NVDA a hosszú üzeneteket 100, 200, 500 vagy 1000 karakter után abbahagyja, és bemondja, hogy az üzenet le lett vágva. Az NVDA+alt+i mindig a teljes üzenetet olvassa fel.
+- Az üzenet ideje (alapértelmezés szerint „Az üzenetek újraolvasásakor”): soha nem hangzik el, az NVDA+alt+i és az NVDA+alt+o használatakor hangzik el, vagy mindig elhangzik, az üzenet érkezésekor is.
 - Annak jelzése, hogy ki ír a megnyitott beszélgetésben (alapértelmezés szerint bekapcsolva), ahogy a régebbi alkalmazásban.
+- A helyesírás-ellenőrző nyelve (alapértelmezés szerint „Automatikus”, vagyis az NVDA nyelve): azon nyelvek egyike, amelyekhez a Windows rendelkezik szótárral.
 - Frissítések automatikus keresése a GitHubon (nem jelenik meg, ha a kiegészítő a Kiegészítőboltból származik).
 - Előzetes verziók felkínálása is (alapértelmezés szerint ki van kapcsolva; nem jelenik meg, ha a kiegészítő a Kiegészítőboltból származik). Az előzetes verziók tesztverziók, amelyeket a GitHubon tesznek közzé a hivatalos verzió előtt. Kevésbé teszteltek, és több hibát tartalmazhatnak, mint a stabil verziók.
 - Stabil verzió keresése és Előzetes verzió keresése: két gomb, amely azonnal keres a GitHubon (nem jelenik meg, ha a kiegészítő a Kiegészítőboltból származik).
@@ -79,6 +84,18 @@ GNU General Public License version 2. Szerző: Naxedim.
 ## Kiadási megjegyzések
 
 A legújabb verzió van elöl.
+
+### 1.5.1
+
+#### Újdonságok
+
+- Új alkalmazás: kiválaszthatja, hogyan legyenek bejelentve az új üzenetek (szerző és szöveg, csak a szerző, vagy egy hang), hányat olvasson fel egyszerre, és milyen hosszúak lehetnek.
+- Új alkalmazás: kiválaszthatja, mikor hangozzon el az üzenetek ideje.
+- Új alkalmazás: kiválaszthatja a helyesírás-ellenőrző nyelvét.
+
+#### Javítások
+
+- Új alkalmazás: a hibásan írt szó gyorsabban cserélődik le, miután kiválasztotta a javítást.
 
 ### 1.5.0
 

@@ -41,7 +41,7 @@ The add-on builds one, modelled on Discord in a web browser (same headings, regi
   back to the option that opened it.
 - Spelling: the new app does not tell NVDA which words are misspelled, so the add-on uses the Windows spell
   checker (the one Edge and Word use), in your NVDA language, or your Windows language if NVDA's has no
-  dictionary. In the message field: NVDA's spelling error sound when you type a misspelled word, NVDA+alt+f
+  dictionary, or in the language you choose in the settings. In the message field: NVDA's spelling error sound when you type a misspelled word, NVDA+alt+f
   lists the errors, and the Applications key on a misspelled word opens a menu with the corrections, Ignore,
   Add to dictionary and Discord's own menu.
 - The camera, screen share and activity buttons say what they do.
@@ -54,6 +54,8 @@ The add-on builds one, modelled on Discord in a web browser (same headings, regi
   details window, reads it and closes it).
 - Following a conversation from the message field: NVDA says who is typing, as in the older app (NVDA+alt+e on demand);
   it can read new messages as they arrive (off by default, NVDA+alt+a; your own messages are not read back to you);
+  the settings choose how they are announced (author and text, author only, a sound), how many at once, where long ones
+  are cut, and when the time of a message is said;
   NVDA+alt+i reads the last message, then the previous ones, and NVDA+alt+o goes back towards the last one.
 
 ## Older app
@@ -222,7 +224,7 @@ Nouvelle application (Phoenix) :
   bloquées sur les cases des menus.
 - Orthographe : la nouvelle application ne dit pas à NVDA quels mots sont faux ; l'extension se sert du
   correcteur de Windows (celui d'Edge et de Word), dans la langue de NVDA, ou celle de Windows si NVDA est dans
-  une langue sans dictionnaire. Dans la zone d'écriture : le son des fautes de NVDA quand vous tapez un mot faux,
+  une langue sans dictionnaire, ou dans la langue choisie dans les paramètres. Dans la zone d'écriture : le son des fautes de NVDA quand vous tapez un mot faux,
   NVDA+alt+f énumère les fautes, et la touche Applications sur un mot faux ouvre un menu avec les corrections,
   Ignorer, Ajouter au dictionnaire et le menu de Discord.
 - Boutons caméra, partage d'écran et activité nommés.
@@ -235,7 +237,8 @@ Nouvelle application (Phoenix) :
   (l'extension ouvre la fenêtre des détails de la voix, la lit et la referme).
 - Suivre une conversation depuis la zone de message : NVDA dit qui est en train d'écrire, comme dans l'ancienne
   application (NVDA+alt+e à la demande) ; il peut lire les nouveaux messages dès qu'ils arrivent (désactivé par défaut,
-  NVDA+alt+a ; vos propres messages ne vous sont pas relus) ; NVDA+alt+i lit le dernier message, puis les précédents, et
+  NVDA+alt+a ; vos propres messages ne vous sont pas relus ; les paramètres règlent l'annonce, le nombre, la longueur et
+  l'heure des messages) ; NVDA+alt+i lit le dernier message, puis les précédents, et
   NVDA+alt+o revient vers le dernier.
 
 Ancienne application :

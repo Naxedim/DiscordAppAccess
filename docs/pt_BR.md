@@ -33,11 +33,16 @@ Estas teclas funcionam somente no Discord. As que começam com NVDA+alt podem se
 
 ## Configurações
 
-Nas configurações do NVDA, a categoria Discord App Access tem cinco opções e dois botões:
+Nas configurações do NVDA, a categoria Discord App Access tem dez opções e dois botões:
 
 - Usar o modo de navegação no novo aplicativo do Discord (ativada por padrão). Quando está desativada, o complemento não cria nenhuma página: você usa o acesso por teclado do próprio Discord (Tab, setas, F6), e todas as teclas do Discord chegam a ele, como Q, R ou E em uma mensagem. NVDA+alt+n faz o mesmo. O aplicativo antigo não muda.
 - Ler automaticamente as mensagens novas do canal aberto (desativado por padrão): o NVDA diz o autor e o texto de cada mensagem que chega, enquanto você continua no campo de mensagem. Em um canal muito ativo, ele fala com frequência. NVDA+alt+a faz o mesmo.
+- Anunciar as mensagens novas como (“Autor e texto” por padrão): o autor e o texto, somente o autor ou somente um som curto.
+- Número máximo de mensagens novas lidas de uma vez (5 por padrão, de 1 a 20): quando chegam mais de uma vez, o NVDA diz quantas são e depois lê somente as últimas.
+- Tamanho das mensagens novas (“Mensagem inteira” por padrão): o NVDA interrompe mensagens longas após 100, 200, 500 ou 1000 caracteres e diz que a mensagem foi cortada. NVDA+alt+i sempre lê a mensagem inteira.
+- Horário das mensagens (“Ao ler as mensagens novamente” por padrão): nunca é dito, é dito com NVDA+alt+i e NVDA+alt+o, ou é sempre dito, também quando uma mensagem chega.
 - Dizer quem está digitando na conversa aberta (ativado por padrão), como no aplicativo antigo.
+- Idioma do corretor ortográfico (“Automático” por padrão, o idioma do NVDA): um dos idiomas para os quais o Windows tem um dicionário.
 - Procurar atualizações no GitHub automaticamente (não é mostrada quando o complemento vem da Add-on Store).
 - Oferecer também pré-lançamentos (desativada por padrão; não é mostrada quando o complemento vem da Add-on Store). As versões de pré-lançamento são versões de teste publicadas no GitHub antes da oficial. Elas são menos testadas e podem ter mais erros do que as versões estáveis.
 - Procurar uma versão estável e Procurar um pré-lançamento: dois botões que consultam o GitHub na hora (não são mostrados quando o complemento vem da Add-on Store).
@@ -79,6 +84,18 @@ GNU General Public License version 2. Autor: Naxedim.
 ## Notas de versão
 
 A versão mais recente vem primeiro.
+
+### 1.5.1
+
+#### Novidades
+
+- Novo aplicativo: você escolhe como as mensagens novas são anunciadas (autor e texto, somente o autor ou um som), quantas são lidas de uma vez e qual tamanho podem ter.
+- Novo aplicativo: você escolhe quando o horário das mensagens é dito.
+- Novo aplicativo: você escolhe o idioma do corretor ortográfico.
+
+#### Correções
+
+- Novo aplicativo: uma palavra com erro ortográfico é substituída mais cedo depois que você escolhe a correção.
 
 ### 1.5.0
 

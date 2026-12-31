@@ -33,11 +33,16 @@ Các phím này chỉ hoạt động trong Discord. Các phím bắt đầu bằ
 
 ## Cài đặt
 
-Trong cài đặt NVDA, danh mục Discord App Access có năm tùy chọn và hai nút:
+Trong cài đặt NVDA, danh mục Discord App Access có mười tùy chọn và hai nút:
 
 - Dùng chế độ duyệt trong ứng dụng Discord mới (mặc định bật). Khi tắt, add-on không tạo trang: bạn dùng khả năng truy cập bằng bàn phím của chính Discord (Tab, phím mũi tên, F6), và mọi phím của Discord đều đến được Discord, chẳng hạn Q, R hoặc E trên một tin nhắn. NVDA+alt+n cũng làm điều tương tự. Ứng dụng cũ không thay đổi.
 - Tự động đọc tin nhắn mới của kênh đang mở (mặc định tắt): NVDA đọc tên người gửi và nội dung của từng tin nhắn đến trong khi bạn vẫn ở ô nhập tin nhắn. Trong một kênh rất sôi nổi, nó nói thường xuyên. NVDA+alt+a cũng làm việc này.
+- Thông báo tin nhắn mới theo kiểu (mặc định là “Người gửi và nội dung”): người gửi và nội dung, chỉ người gửi, hoặc chỉ một âm thanh ngắn.
+- Số tin nhắn mới tối đa được đọc cùng lúc (mặc định 5, từ 1 đến 20): khi có nhiều tin hơn đến cùng lúc, NVDA cho biết có bao nhiêu tin, rồi chỉ đọc những tin cuối cùng.
+- Độ dài của tin nhắn mới (mặc định là “Toàn bộ tin nhắn”): với tin nhắn dài, NVDA dừng sau 100, 200, 500 hoặc 1000 ký tự và cho biết tin nhắn đã bị cắt. NVDA+alt+i luôn đọc toàn bộ tin nhắn.
+- Thời gian của tin nhắn (mặc định là “Khi đọc lại tin nhắn”): không bao giờ đọc, đọc khi dùng NVDA+alt+i và NVDA+alt+o, hoặc luôn đọc, kể cả khi tin nhắn đến.
 - Thông báo ai đang gõ trong cuộc trò chuyện đang mở (mặc định bật), như trong ứng dụng cũ.
+- Ngôn ngữ kiểm tra chính tả (mặc định là “Tự động”, tức ngôn ngữ của NVDA): một trong các ngôn ngữ mà Windows có từ điển.
 - Tự động kiểm tra cập nhật trên GitHub (không hiển thị khi add-on đến từ Add-on Store).
 - Đề xuất cả bản phát hành trước (mặc định tắt; không hiển thị khi add-on đến từ Add-on Store). Bản phát hành trước là các bản thử nghiệm được đăng trên GitHub trước bản chính thức. Chúng ít được kiểm thử hơn và có thể có nhiều lỗi hơn các bản ổn định.
 - Kiểm tra bản ổn định và Kiểm tra bản phát hành trước: hai nút tìm ngay trên GitHub (không hiển thị khi add-on đến từ Add-on Store).
@@ -79,6 +84,18 @@ GNU General Public License version 2. Tác giả: Naxedim.
 ## Ghi chú phát hành
 
 Phiên bản mới nhất nằm trên cùng.
+
+### 1.5.1
+
+#### Tính năng mới
+
+- Ứng dụng mới: bạn chọn cách thông báo tin nhắn mới (người gửi và nội dung, chỉ người gửi, hoặc âm thanh), số tin được đọc cùng lúc và độ dài được đọc.
+- Ứng dụng mới: bạn chọn khi nào thời gian của tin nhắn được đọc.
+- Ứng dụng mới: bạn chọn ngôn ngữ kiểm tra chính tả.
+
+#### Đã sửa
+
+- Ứng dụng mới: từ sai chính tả được thay thế sớm hơn sau khi bạn chọn gợi ý sửa.
 
 ### 1.5.0
 

@@ -33,11 +33,16 @@ Tombol-tombol ini hanya berfungsi di Discord. Tombol yang diawali NVDA+alt dapat
 
 ## Pengaturan
 
-Di pengaturan NVDA, kategori Discord App Access memiliki lima opsi dan dua tombol:
+Di pengaturan NVDA, kategori Discord App Access memiliki sepuluh opsi dan dua tombol:
 
 - Gunakan mode jelajah di aplikasi Discord baru (aktif secara default). Saat nonaktif, add-on tidak membuat halaman: Anda memakai akses keyboard bawaan Discord (Tab, tombol panah, F6), dan semua tombol Discord diteruskan ke Discord, seperti Q, R atau E pada sebuah pesan. NVDA+alt+n melakukan hal yang sama. Aplikasi lama tidak berubah.
 - Bacakan otomatis pesan baru di kanal yang terbuka (nonaktif secara bawaan): NVDA mengucapkan penulis dan teks setiap pesan yang masuk, sementara Anda tetap di kolom pesan. Di kanal yang sangat aktif, NVDA sering berbicara. NVDA+alt+a melakukan hal yang sama.
+- Umumkan pesan baru sebagai (Penulis dan teks secara bawaan): penulis dan teksnya, penulis saja, atau hanya suara pendek.
+- Jumlah maksimum pesan baru yang dibacakan sekaligus (5 secara bawaan, dari 1 sampai 20): jika lebih banyak masuk bersamaan, NVDA menyebutkan jumlahnya, lalu hanya membacakan yang terakhir.
+- Panjang pesan baru (Seluruh pesan secara bawaan): NVDA menghentikan pesan panjang setelah 100, 200, 500, atau 1000 karakter dan memberi tahu bahwa pesan dipotong. NVDA+alt+i selalu membacakan seluruh pesan.
+- Waktu pesan (Saat membaca ulang pesan secara bawaan): tidak pernah diucapkan, diucapkan dengan NVDA+alt+i dan NVDA+alt+o, atau selalu diucapkan, juga saat pesan masuk.
 - Umumkan siapa yang sedang mengetik di percakapan yang terbuka (aktif secara bawaan), seperti di aplikasi lama.
+- Bahasa pemeriksa ejaan (Otomatis secara bawaan, bahasa NVDA): salah satu bahasa yang kamusnya dimiliki Windows.
 - Periksa pembaruan di GitHub secara otomatis (tidak ditampilkan jika add-on berasal dari Add-on Store).
 - Tawarkan juga versi prarilis (nonaktif secara default; tidak ditampilkan jika add-on berasal dari Add-on Store). Versi pra-rilis adalah versi uji coba yang diterbitkan di GitHub sebelum versi resmi. Versi ini kurang teruji dan mungkin memiliki lebih banyak bug daripada versi stabil.
 - Periksa versi stabil, dan Periksa versi prarilis: dua tombol yang langsung mencari di GitHub (tidak ditampilkan jika add-on berasal dari Add-on Store).
@@ -79,6 +84,18 @@ GNU General Public License version 2. Pembuat: Naxedim.
 ## Catatan rilis
 
 Versi terbaru ada di urutan pertama.
+
+### 1.5.1
+
+#### Baru
+
+- Aplikasi baru: Anda memilih cara pesan baru diumumkan (penulis dan teks, penulis saja, atau suara), berapa banyak yang dibacakan sekaligus, dan seberapa panjang pesannya.
+- Aplikasi baru: Anda memilih kapan waktu pesan diucapkan.
+- Aplikasi baru: Anda memilih bahasa pemeriksa ejaan.
+
+#### Diperbaiki
+
+- Aplikasi baru: kata yang salah eja lebih cepat diganti setelah Anda memilih koreksinya.
 
 ### 1.5.0
 

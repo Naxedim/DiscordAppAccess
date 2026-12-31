@@ -33,11 +33,16 @@ Te klawisze działają tylko w Discordzie. Te, które zaczynają się od NVDA+al
 
 ## Ustawienia
 
-W ustawieniach NVDA kategoria Discord App Access ma pięć opcji i dwa przyciski:
+W ustawieniach NVDA kategoria Discord App Access ma dziesięć opcji i dwa przyciski:
 
 - Używaj trybu przeglądania w nowej aplikacji Discord (domyślnie włączone). Gdy jest wyłączone, dodatek nie tworzy strony: korzystasz z własnego dostępu z klawiatury w Discordzie (Tab, strzałki, F6), a wszystkie klawisze Discorda trafiają do niego, na przykład Q, R lub E na wiadomości. NVDA+alt+n robi to samo. Starsza aplikacja się nie zmienia.
 - Czytaj automatycznie nowe wiadomości z otwartego kanału (domyślnie wyłączone): NVDA podaje autora i treść każdej przychodzącej wiadomości, gdy pozostajesz w polu wiadomości. Na bardzo aktywnym kanale mówi często. NVDA+alt+a robi to samo.
+- Zgłaszaj nowe wiadomości jako (domyślnie „Autor i treść”): autor i treść, tylko autor albo tylko krótki dźwięk.
+- Maksymalna liczba nowych wiadomości czytanych naraz (domyślnie 5, od 1 do 20): gdy więcej nadejdzie jednocześnie, NVDA mówi, ile ich jest, a potem czyta tylko ostatnie.
+- Długość nowych wiadomości (domyślnie „Cała wiadomość”): NVDA przerywa długie wiadomości po 100, 200, 500 lub 1000 znaków i mówi, że wiadomość została ucięta. NVDA+alt+i zawsze czyta całą wiadomość.
+- Godzina wiadomości (domyślnie „Przy ponownym czytaniu wiadomości”): nigdy nie jest podawana, jest podawana z NVDA+alt+i i NVDA+alt+o albo jest podawana zawsze, także gdy nadchodzi wiadomość.
 - Mów, kto pisze w otwartej rozmowie (domyślnie włączone), jak w starszej aplikacji.
+- Język sprawdzania pisowni (domyślnie „Automatycznie”, język NVDA): jeden z języków, dla których system Windows ma słownik.
 - Automatycznie sprawdzaj aktualizacje na GitHub (nie jest pokazywane, gdy dodatek pochodzi z Add-on Store).
 - Oferuj także wersje wstępne (domyślnie wyłączone; nie jest pokazywane, gdy dodatek pochodzi z Add-on Store). Wersje wstępne to wersje testowe publikowane w serwisie GitHub przed oficjalną. Są mniej przetestowane i mogą zawierać więcej błędów niż wersje stabilne.
 - Szukaj stabilnej wersji i Szukaj wersji wstępnej: dwa przyciski, które od razu sprawdzają GitHub (nie są pokazywane, gdy dodatek pochodzi z Add-on Store).
@@ -79,6 +84,18 @@ GNU General Public License version 2. Autor: Naxedim.
 ## Informacje o wersjach
 
 Najnowsza wersja jest na początku.
+
+### 1.5.1
+
+#### Nowości
+
+- Nowa aplikacja: wybierasz, jak są zgłaszane nowe wiadomości (autor i treść, tylko autor albo dźwięk), ile jest czytanych naraz i jak długie mogą być.
+- Nowa aplikacja: wybierasz, kiedy podawana jest godzina wiadomości.
+- Nowa aplikacja: wybierasz język sprawdzania pisowni.
+
+#### Poprawki
+
+- Nowa aplikacja: błędnie napisane słowo jest zastępowane szybciej po wybraniu poprawki.
 
 ### 1.5.0
 

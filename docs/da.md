@@ -33,11 +33,16 @@ Disse taster virker kun i Discord. Dem, der begynder med NVDA+alt, kan ændres: 
 
 ## Indstillinger
 
-I NVDA's indstillinger har kategorien Discord App Access fem valgmuligheder og to knapper:
+I NVDA's indstillinger har kategorien Discord App Access ti valgmuligheder og to knapper:
 
 - Brug gennemsynstilstand i den nye Discord-app (slået til som standard). Når den er slået fra, laver tilføjelsen ingen side: du bruger Discords egen tastaturadgang (Tab, piletaster, F6), og alle Discords taster når frem til Discord, for eksempel Q, R eller E på en besked. NVDA+alt+n gør det samme. Det ældre program ændres ikke.
 - Læs nye beskeder i den åbne kanal op automatisk (slået fra som standard): NVDA siger forfatteren og teksten på hver besked, der kommer, mens du bliver i beskedfeltet. I en meget aktiv kanal taler den ofte. NVDA+alt+a gør det samme.
+- Oplys nye beskeder som (Forfatter og tekst som standard): forfatteren og teksten, kun forfatteren, eller kun en kort lyd.
+- Højeste antal nye beskeder, der læses op på én gang (5 som standard, fra 1 til 20): når der kommer flere samtidig, siger NVDA hvor mange og læser derefter kun de sidste op.
+- Længde på nye beskeder (Hele beskeden som standard): NVDA stopper lange beskeder efter 100, 200, 500 eller 1000 tegn og siger, at beskeden er afkortet. NVDA+alt+i læser altid hele beskeden op.
+- Beskedens tidspunkt (Når beskeder læses op igen som standard): siges aldrig, siges med NVDA+alt+i og NVDA+alt+o, eller siges altid, også når en besked kommer.
 - Sig, hvem der skriver i den åbne samtale (slået til som standard), som i det ældre program.
+- Sprog for stavekontrol (Automatisk som standard, NVDA's sprog): et af de sprog, som Windows har en ordbog til.
 - Søg automatisk efter opdateringer på GitHub (vises ikke, når tilføjelsen kommer fra Add-on Store).
 - Tilbyd også prøveversioner (slået fra som standard; vises ikke, når tilføjelsen kommer fra Add-on Store). Forhåndsversioner er testversioner, der udgives på GitHub før den officielle version. De er mindre testet og kan have flere fejl end stabile versioner.
 - Søg efter en stabil version og Søg efter en prøveversion: to knapper, der straks søger på GitHub (vises ikke, når tilføjelsen kommer fra Add-on Store).
@@ -79,6 +84,18 @@ GNU General Public License version 2. Forfatter: Naxedim.
 ## Udgivelsesnoter
 
 Den nyeste version står først.
+
+### 1.5.1
+
+#### Nyt
+
+- Nyt program: du vælger, hvordan nye beskeder oplyses (forfatter og tekst, kun forfatter eller en lyd), hvor mange der læses op på én gang, og hvor lange de må være.
+- Nyt program: du vælger, hvornår beskedernes tidspunkt siges.
+- Nyt program: du vælger sproget for stavekontrollen.
+
+#### Rettet
+
+- Nyt program: et forkert stavet ord erstattes hurtigere, efter at du har valgt rettelsen.
 
 ### 1.5.0
 

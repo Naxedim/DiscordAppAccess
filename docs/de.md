@@ -33,11 +33,16 @@ Diese Tasten funktionieren nur in Discord. Die Tasten, die mit NVDA+alt beginnen
 
 ## Einstellungen
 
-In den NVDA-Einstellungen hat die Kategorie Discord App Access fünf Optionen und zwei Schaltflächen:
+In den NVDA-Einstellungen hat die Kategorie Discord App Access zehn Optionen und zwei Schaltflächen:
 
 - Lesemodus in der neuen Discord-App verwenden (standardmäßig eingeschaltet). Wenn er ausgeschaltet ist, erstellt das Add-on keine Seite: Sie verwenden Discords eigene Tastaturbedienung (Tab, Pfeiltasten, F6), und alle Tasten von Discord kommen bei Discord an, zum Beispiel Q, R oder E bei einer Nachricht. NVDA+alt+n bewirkt dasselbe. Die ältere App ändert sich nicht.
 - Neue Nachrichten des geöffneten Kanals automatisch vorlesen (standardmäßig aus): NVDA sagt Autor und Text jeder eintreffenden Nachricht an, während man im Nachrichtenfeld bleibt. In einem sehr aktiven Kanal spricht es oft. NVDA+alt+a macht dasselbe.
+- Neue Nachrichten ansagen als (standardmäßig „Autor und Text“): Autor und Text, nur den Autor oder nur einen kurzen Ton.
+- Höchstzahl der auf einmal vorgelesenen neuen Nachrichten (standardmäßig 5, von 1 bis 20): Treffen mehr gleichzeitig ein, sagt NVDA, wie viele es sind, und liest dann nur die letzten vor.
+- Länge neuer Nachrichten (standardmäßig „Ganze Nachricht“): NVDA bricht lange Nachrichten nach 100, 200, 500 oder 1000 Zeichen ab und sagt, dass die Nachricht gekürzt wurde. NVDA+alt+i liest immer die ganze Nachricht vor.
+- Uhrzeit der Nachrichten (standardmäßig „Beim erneuten Lesen von Nachrichten“): nie gesagt, mit NVDA+alt+i und NVDA+alt+o gesagt oder immer gesagt, auch wenn eine Nachricht eintrifft.
 - Ansagen, wer in der geöffneten Unterhaltung tippt (standardmäßig an), wie in der älteren App.
+- Sprache der Rechtschreibprüfung (standardmäßig „Automatisch“, die Sprache von NVDA): eine der Sprachen, für die Windows ein Wörterbuch hat.
 - Automatisch auf GitHub nach Updates suchen (wird nicht angezeigt, wenn das Add-on aus dem Add-on-Store stammt).
 - Auch Vorabversionen anbieten (standardmäßig ausgeschaltet; wird nicht angezeigt, wenn das Add-on aus dem Add-on-Store stammt). Vorabversionen sind Testversionen, die vor der offiziellen Version auf GitHub veröffentlicht werden. Sie sind weniger getestet und können mehr Fehler enthalten als stabile Versionen.
 - Nach stabiler Version suchen und Nach Vorabversion suchen: zwei Schaltflächen, die sofort auf GitHub suchen (werden nicht angezeigt, wenn das Add-on aus dem Add-on-Store stammt).
@@ -79,6 +84,18 @@ GNU General Public License version 2. Autor: Naxedim.
 ## Versionshinweise
 
 Die neueste Version steht zuerst.
+
+### 1.5.1
+
+#### Neu
+
+- Neue App: Sie wählen, wie neue Nachrichten angesagt werden (Autor und Text, nur Autor oder ein Ton), wie viele auf einmal vorgelesen werden und wie lang sie sein dürfen.
+- Neue App: Sie wählen, wann die Uhrzeit der Nachrichten gesagt wird.
+- Neue App: Sie wählen die Sprache der Rechtschreibprüfung.
+
+#### Behoben
+
+- Neue App: Ein falsch geschriebenes Wort wird schneller ersetzt, nachdem Sie die Korrektur gewählt haben.
 
 ### 1.5.0
 

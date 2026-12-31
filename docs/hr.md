@@ -33,11 +33,16 @@ Ove tipke rade samo u Discordu. One koje počinju s NVDA+alt mogu se promijeniti
 
 ## Postavke
 
-U NVDA postavkama kategorija Discord App Access ima pet opcija i dva gumba:
+U NVDA postavkama kategorija Discord App Access ima deset opcija i dva gumba:
 
 - Koristi modus pregleda u novoj aplikaciji Discord (prema zadanim postavkama uključeno). Kada je isključeno, dodatak ne stvara stranicu: koristite Discordov vlastiti pristup tipkovnicom (Tab, strelice, F6), a sve Discordove tipke stižu do njega, na primjer Q, R ili E na poruci. NVDA+alt+n radi isto. Starija aplikacija se ne mijenja.
 - Automatski čitaj nove poruke otvorenog kanala (zadano isključeno): NVDA izgovara autora i tekst svake pristigle poruke dok ostajete u polju za poruku. U vrlo aktivnom kanalu govori često. NVDA+alt+a radi isto.
+- Nove poruke najavljuj kao (zadano Autor i tekst): autor i tekst, samo autor ili samo kratki zvuk.
+- Najveći broj novih poruka pročitanih odjednom (zadano 5, od 1 do 20): kad ih istodobno stigne više, NVDA kaže koliko ih je, a zatim čita samo posljednje.
+- Duljina novih poruka (zadano Cijela poruka): NVDA prekida duge poruke nakon 100, 200, 500 ili 1000 znakova i kaže da je poruka skraćena. NVDA+alt+i uvijek čita cijelu poruku.
+- Vrijeme poruke (zadano Pri ponovnom čitanju poruka): nikad se ne izgovara, izgovara se uz NVDA+alt+i i NVDA+alt+o ili se uvijek izgovara, i kad poruka stigne.
 - Izgovori tko piše u otvorenom razgovoru (zadano uključeno), kao u starijoj aplikaciji.
+- Jezik provjere pravopisa (zadano Automatski, jezik NVDA): jedan od jezika za koje Windows ima rječnik.
 - Automatski provjeri ažuriranja na GitHubu (ne prikazuje se kada dodatak dolazi iz trgovine Add-on Store).
 - Nudi i probne verzije (prema zadanim postavkama isključeno; ne prikazuje se kada dodatak dolazi iz trgovine Add-on Store). Probne verzije su testne verzije objavljene na GitHubu prije službene. Manje su testirane i mogu imati više pogrešaka od stabilnih verzija.
 - Potraži stabilnu verziju i Potraži probnu verziju: dva gumba koja odmah traže na GitHubu (ne prikazuju se kada dodatak dolazi iz trgovine Add-on Store).
@@ -79,6 +84,18 @@ GNU General Public License version 2. Autor: Naxedim.
 ## Bilješke o izdanjima
 
 Najnovija verzija je prva.
+
+### 1.5.1
+
+#### Novo
+
+- Nova aplikacija: birate kako se najavljuju nove poruke (autor i tekst, samo autor ili zvuk), koliko ih se čita odjednom i koliko mogu biti duge.
+- Nova aplikacija: birate kada se izgovara vrijeme poruka.
+- Nova aplikacija: birate jezik provjere pravopisa.
+
+#### Ispravljeno
+
+- Nova aplikacija: pogrešno napisana riječ brže se zamjenjuje nakon što odaberete ispravak.
 
 ### 1.5.0
 

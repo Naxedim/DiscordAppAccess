@@ -33,11 +33,16 @@ Estas teclas solo funcionan en Discord. Las que empiezan por NVDA+alt se pueden 
 
 ## Opciones
 
-En las opciones de NVDA, la categoría Discord App Access tiene cinco opciones y dos botones:
+En las opciones de NVDA, la categoría Discord App Access tiene diez opciones y dos botones:
 
 - Usar el modo exploración en la nueva aplicación de Discord (activada por defecto). Cuando está desactivada, el complemento no crea ninguna página: se usa el acceso por teclado propio de Discord (Tab, flechas, F6), y todas las teclas de Discord le llegan, como Q, R o E sobre un mensaje. NVDA+alt+n hace lo mismo. La aplicación anterior no cambia.
 - Leer automáticamente los mensajes nuevos del canal abierto (desactivado de forma predeterminada): NVDA dice el autor y el texto de cada mensaje que llega, sin salir del campo de mensaje. En un canal muy activo, habla a menudo. NVDA+alt+a hace lo mismo.
+- Anunciar los mensajes nuevos como («Autor y texto» de forma predeterminada): el autor y el texto, solo el autor o solo un sonido corto.
+- Número máximo de mensajes nuevos leídos a la vez (5 de forma predeterminada, de 1 a 20): cuando llegan más a la vez, NVDA dice cuántos son y luego lee solo los últimos.
+- Longitud de los mensajes nuevos («Mensaje entero» de forma predeterminada): NVDA detiene los mensajes largos tras 100, 200, 500 o 1000 caracteres y dice que el mensaje se ha cortado. NVDA+alt+i siempre lee el mensaje entero.
+- Hora de los mensajes («Al volver a leer los mensajes» de forma predeterminada): no se dice nunca, se dice con NVDA+alt+i y NVDA+alt+o, o se dice siempre, también cuando llega un mensaje.
 - Decir quién está escribiendo en la conversación abierta (activado de forma predeterminada), como en la aplicación anterior.
+- Idioma del corrector ortográfico («Automático» de forma predeterminada, el idioma de NVDA): uno de los idiomas para los que Windows tiene un diccionario.
 - Buscar actualizaciones en GitHub automáticamente (no se muestra cuando el complemento procede de la Tienda de complementos).
 - Ofrecer también preversiones (desactivada por defecto; no se muestra cuando el complemento procede de la Tienda de complementos). Las versiones preliminares son versiones de prueba publicadas en GitHub antes de la oficial. Están menos probadas y pueden tener más errores que las versiones estables.
 - Buscar una versión estable y Buscar una preversión: dos botones que buscan en GitHub al momento (no se muestran cuando el complemento procede de la Tienda de complementos).
@@ -79,6 +84,18 @@ GNU General Public License version 2. Autor: Naxedim.
 ## Notas de la versión
 
 La versión más reciente aparece primero.
+
+### 1.5.1
+
+#### Novedades
+
+- Aplicación nueva: usted elige cómo se anuncian los mensajes nuevos (autor y texto, solo el autor o un sonido), cuántos se leen a la vez y lo largos que pueden ser.
+- Aplicación nueva: usted elige cuándo se dice la hora de los mensajes.
+- Aplicación nueva: usted elige el idioma del corrector ortográfico.
+
+#### Correcciones
+
+- Aplicación nueva: una palabra mal escrita se sustituye antes después de elegir la corrección.
 
 ### 1.5.0
 

@@ -33,11 +33,16 @@ Questi tasti funzionano solo in Discord. Quelli che iniziano con NVDA+alt si pos
 
 ## Impostazioni
 
-Nelle impostazioni di NVDA, la categoria Discord App Access ha cinque opzioni e due pulsanti:
+Nelle impostazioni di NVDA, la categoria Discord App Access ha dieci opzioni e due pulsanti:
 
 - Usa la modalità navigazione nella nuova app di Discord (attiva per impostazione predefinita). Quando è disattivata, il componente aggiuntivo non crea alcuna pagina: si usa l'accesso da tastiera proprio di Discord (Tab, frecce, F6), e tutti i tasti di Discord arrivano a Discord, come Q, R o E su un messaggio. NVDA+alt+n fa lo stesso. La vecchia app non cambia.
 - Leggi automaticamente i nuovi messaggi del canale aperto (disattivata per impostazione predefinita): NVDA dice l'autore e il testo di ogni messaggio che arriva, mentre si resta nel campo del messaggio. In un canale molto attivo parla spesso. NVDA+alt+a fa la stessa cosa.
+- Annuncia i nuovi messaggi come («Autore e testo» per impostazione predefinita): l'autore e il testo, solo l'autore o solo un breve suono.
+- Numero massimo di nuovi messaggi letti in una volta (5 per impostazione predefinita, da 1 a 20): quando ne arrivano di più insieme, NVDA dice quanti sono, poi legge solo gli ultimi.
+- Lunghezza dei nuovi messaggi («Messaggio intero» per impostazione predefinita): NVDA interrompe i messaggi lunghi dopo 100, 200, 500 o 1000 caratteri e dice che il messaggio è stato troncato. NVDA+alt+i legge sempre il messaggio intero.
+- Orario dei messaggi («Quando si rileggono i messaggi» per impostazione predefinita): non viene mai detto, viene detto con NVDA+alt+i e NVDA+alt+o, oppure viene sempre detto, anche quando arriva un messaggio.
 - Annuncia chi sta scrivendo nella conversazione aperta (attivata per impostazione predefinita), come nella vecchia app.
+- Lingua del controllo ortografico («Automatica» per impostazione predefinita, la lingua di NVDA): una delle lingue per cui Windows ha un dizionario.
 - Cerca automaticamente aggiornamenti su GitHub (non viene mostrata quando il componente aggiuntivo proviene dall'Add-on Store).
 - Proponi anche le versioni in anteprima (disattivata per impostazione predefinita; non viene mostrata quando il componente aggiuntivo proviene dall'Add-on Store). Le versioni preliminari sono versioni di prova pubblicate su GitHub prima di quella ufficiale. Sono meno collaudate e possono avere più errori delle versioni stabili.
 - Cerca una versione stabile e Cerca una versione in anteprima: due pulsanti che cercano subito su GitHub (non vengono mostrati quando il componente aggiuntivo proviene dall'Add-on Store).
@@ -79,6 +84,18 @@ GNU General Public License version 2. Autore: Naxedim.
 ## Note di versione
 
 La versione più recente è la prima.
+
+### 1.5.1
+
+#### Novità
+
+- Nuova app: scegli come vengono annunciati i nuovi messaggi (autore e testo, solo l'autore o un suono), quanti ne vengono letti in una volta e quanto possono essere lunghi.
+- Nuova app: scegli quando viene detto l'orario dei messaggi.
+- Nuova app: scegli la lingua del controllo ortografico.
+
+#### Correzioni
+
+- Nuova app: una parola scritta male viene sostituita prima dopo che hai scelto la correzione.
 
 ### 1.5.0
 

@@ -33,11 +33,16 @@ Tas pats pasirinkimas yra NVDA nustatymuose, kategorijoje Discord App Access: �
 
 ## Nustatymai
 
-NVDA nustatymuose kategorija Discord App Access turi penkias parinktis ir du mygtukus:
+NVDA nustatymuose kategorija Discord App Access turi dešimt parinkčių ir du mygtukus:
 
 - Naudoti naršymo veikseną naujoje Discord programoje (pagal numatytuosius nustatymus įjungta). Kai išjungta, priedas nekuria puslapio: naudojatės paties Discord klaviatūros prieiga (Tab, rodyklės, F6), o visi Discord klavišai pasiekia Discord, pavyzdžiui, Q, R ar E ant žinutės. NVDA+alt+n daro tą patį. Senesnėje programoje niekas nesikeičia.
 - Automatiškai skaityti naujas atidaryto kanalo žinutes (pagal numatymą išjungta): NVDA pasako kiekvienos gautos žinutės autorių ir tekstą, kol liekate žinutės lauke. Labai aktyviame kanale jis kalba dažnai. NVDA+alt+a daro tą patį.
+- Apie naujas žinutes pranešti taip (pagal numatymą Autorius ir tekstas): autorius ir tekstas, tik autorius arba tik trumpas garsas.
+- Didžiausias iš karto perskaitomų naujų žinučių skaičius (pagal numatymą 5, nuo 1 iki 20): kai vienu metu ateina daugiau, NVDA pasako, kiek jų yra, o tada perskaito tik paskutines.
+- Naujų žinučių ilgis (pagal numatymą Visa žinutė): NVDA nutraukia ilgas žinutes po 100, 200, 500 arba 1000 simbolių ir pasako, kad žinutė sutrumpinta. NVDA+alt+i visada perskaito visą žinutę.
+- Žinutės laikas (pagal numatymą Skaitant žinutes iš naujo): niekada nepasakomas, pasakomas su NVDA+alt+i ir NVDA+alt+o arba pasakomas visada, taip pat ir atėjus žinutei.
 - Pranešti, kas rašo atidarytame pokalbyje (pagal numatymą įjungta), kaip senesnėje programoje.
+- Rašybos tikrinimo kalba (pagal numatymą Automatiškai, NVDA kalba): viena iš kalbų, kurių žodyną turi Windows.
 - Automatiškai tikrinti naujinimus GitHub (nerodoma, kai priedas gautas iš priedų parduotuvės Add-on Store).
 - Siūlyti ir išankstines versijas (pagal numatytuosius nustatymus išjungta; nerodoma, kai priedas gautas iš priedų parduotuvės Add-on Store). Išankstinės versijos yra bandomosios versijos, skelbiamos GitHub prieš oficialiąją. Jos mažiau išbandytos ir gali turėti daugiau klaidų nei stabilios versijos.
 - Ieškoti stabilios versijos ir Ieškoti išankstinės versijos: du mygtukai, kurie iškart ieško GitHub (nerodomi, kai priedas gautas iš priedų parduotuvės Add-on Store).
@@ -79,6 +84,18 @@ GNU General Public License version 2. Autorius: Naxedim.
 ## Versijų pastabos
 
 Naujausia versija pateikiama pirma.
+
+### 1.5.1
+
+#### Naujovės
+
+- Nauja programa: pasirenkate, kaip pranešama apie naujas žinutes (autorius ir tekstas, tik autorius arba garsas), kiek jų perskaitoma iš karto ir kokio ilgio jos gali būti.
+- Nauja programa: pasirenkate, kada pasakomas žinučių laikas.
+- Nauja programa: pasirenkate rašybos tikrinimo kalbą.
+
+#### Pataisymai
+
+- Nauja programa: pasirinkus pataisymą, klaidingai parašytas žodis pakeičiamas greičiau.
 
 ### 1.5.0
 

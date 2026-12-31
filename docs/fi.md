@@ -33,11 +33,16 @@ Nämä näppäimet toimivat vain Discordissa. NVDA+alt-alkuisia voi muuttaa: ava
 
 ## Asetukset
 
-NVDA:n asetuksissa Discord App Access -luokassa on viisi vaihtoehtoa ja kaksi painiketta:
+NVDA:n asetuksissa Discord App Access -luokassa on kymmenen vaihtoehtoa ja kaksi painiketta:
 
 - Käytä selaustilaa uudessa Discord-sovelluksessa (oletuksena päällä). Kun se on pois päältä, lisäosa ei luo sivua: käytät Discordin omaa näppäimistökäyttöä (Tab, nuolet, F6), ja kaikki Discordin näppäimet välittyvät sille, kuten Q, R tai E viestin kohdalla. NVDA+alt+n tekee saman. Vanhempi sovellus ei muutu.
 - Lue avoimen kanavan uudet viestit automaattisesti (oletuksena pois käytöstä): NVDA kertoo jokaisen saapuvan viestin kirjoittajan ja tekstin, kun pysyt viestikentässä. Hyvin vilkkaalla kanavalla se puhuu usein. NVDA+alt+a tekee saman.
+- Ilmoita uudet viestit muodossa (oletuksena ”Kirjoittaja ja teksti”): kirjoittaja ja teksti, vain kirjoittaja tai vain lyhyt ääni.
+- Kerralla luettavien uusien viestien enimmäismäärä (oletuksena 5, väliltä 1–20): kun niitä saapuu kerralla enemmän, NVDA kertoo määrän ja lukee sitten vain viimeiset.
+- Uusien viestien pituus (oletuksena ”Koko viesti”): NVDA lopettaa pitkät viestit 100, 200, 500 tai 1000 merkin jälkeen ja kertoo, että viesti katkaistiin. NVDA+alt+i lukee aina koko viestin.
+- Viestin aika (oletuksena ”Kun viestejä luetaan uudelleen”): ei sanota koskaan, sanotaan komennoilla NVDA+alt+i ja NVDA+alt+o tai sanotaan aina, myös viestin saapuessa.
 - Ilmoita, kuka kirjoittaa avoimessa keskustelussa (oletuksena käytössä), kuten vanhemmassa sovelluksessa.
+- Oikoluvun kieli (oletuksena ”Automaattinen”, eli NVDA:n kieli): jokin niistä kielistä, joille Windowsissa on sanasto.
 - Tarkista päivitykset GitHubista automaattisesti (ei näy, kun lisäosa on peräisin Lisäosakaupasta).
 - Tarjoa myös esiversiot (oletuksena pois päältä; ei näy, kun lisäosa on peräisin Lisäosakaupasta). Esiversiot ovat testiversioita, jotka julkaistaan GitHubissa ennen virallista versiota. Ne on testattu vähemmän ja niissä voi olla enemmän virheitä kuin vakaissa versioissa.
 - Etsi vakaa versio ja Etsi esiversio: kaksi painiketta, jotka etsivät GitHubista heti (eivät näy, kun lisäosa on peräisin Lisäosakaupasta).
@@ -79,6 +84,18 @@ GNU General Public License version 2. Tekijä: Naxedim.
 ## Julkaisutiedot
 
 Uusin versio on ensimmäisenä.
+
+### 1.5.1
+
+#### Uutta
+
+- Uusi sovellus: valitset, miten uudet viestit ilmoitetaan (kirjoittaja ja teksti, vain kirjoittaja tai ääni), montako luetaan kerralla ja kuinka pitkiä ne voivat olla.
+- Uusi sovellus: valitset, milloin viestien aika sanotaan.
+- Uusi sovellus: valitset oikoluvun kielen.
+
+#### Korjattu
+
+- Uusi sovellus: väärin kirjoitettu sana korvataan nopeammin, kun olet valinnut korjauksen.
 
 ### 1.5.0
 

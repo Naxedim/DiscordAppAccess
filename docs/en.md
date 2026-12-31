@@ -33,11 +33,16 @@ These keys work only in Discord. Those that start with NVDA+alt can be changed: 
 
 ## Settings
 
-In NVDA's settings, the Discord App Access category has five options and two buttons:
+In NVDA's settings, the Discord App Access category has ten options and two buttons:
 
 - Use browse mode in the new Discord app (on by default). When it is off, the add-on makes no page: you use Discord's own keyboard access (Tab, arrows, F6), and all of Discord's keys reach it, such as Q, R or E on a message. NVDA+alt+n does the same. The older app does not change.
 - Read new messages of the open channel automatically (off by default): NVDA says the author and the text of each message that arrives, while you stay in the message field. In a very active channel, it speaks often. NVDA+alt+a does the same.
+- Announce new messages as (Author and text by default): the author and the text, the author only, or a short sound only.
+- Maximum number of new messages read at once (5 by default, from 1 to 20): when more arrive together, NVDA says how many, then reads only the last ones.
+- Length of new messages (Whole message by default): NVDA stops long messages after 100, 200, 500 or 1000 characters and says that the message was cut. NVDA+alt+i always reads the whole message.
+- Message time (When reading messages again by default): never said, said with NVDA+alt+i and NVDA+alt+o, or always said, also when a message arrives.
 - Report who is typing in the open conversation (on by default), as in the older app.
+- Spell checker language (Automatic by default, the language of NVDA): one of the languages Windows has a dictionary for.
 - Check for updates on GitHub automatically (not shown when the add-on comes from the Add-on Store).
 - Also offer pre-release versions (off by default; not shown when the add-on comes from the Add-on Store). Pre-releases are test versions published on GitHub before the official one. They are less tested and may have more bugs than stable versions.
 - Check for a stable update, and Check for a pre-release: two buttons that look on GitHub at once (not shown when the add-on comes from the Add-on Store).
@@ -79,6 +84,18 @@ GNU General Public License version 2. Author: Naxedim.
 ## Release notes
 
 The most recent version comes first.
+
+### 1.5.1
+
+#### New
+
+- New app: you choose how new messages are announced (author and text, author only, or a sound), how many are read at once, and how long they can be.
+- New app: you choose when the time of messages is said.
+- New app: you choose the language of the spell checker.
+
+#### Fixed
+
+- New app: a misspelled word is replaced sooner after you choose the correction.
 
 ### 1.5.0
 

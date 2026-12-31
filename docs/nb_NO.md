@@ -33,11 +33,16 @@ Disse tastene fungerer bare i Discord. De som begynner med NVDA+alt, kan endres:
 
 ## Innstillinger
 
-I NVDA-innstillingene har kategorien Discord App Access fem alternativer og to knapper:
+I NVDA-innstillingene har kategorien Discord App Access ti alternativer og to knapper:
 
 - Bruk nettmodus i den nye Discord-appen (på som standard). Når den er av, lager ikke tillegget noen side: du bruker Discords egen tastaturtilgang (Tab, piltaster, F6), og alle Discords taster når fram til Discord, for eksempel Q, R eller E på en melding. NVDA+alt+n gjør det samme. Det eldre programmet endres ikke.
 - Les opp nye meldinger i den åpne kanalen automatisk (av som standard): NVDA sier forfatteren og teksten i hver melding som kommer, mens du blir i meldingsfeltet. I en svært aktiv kanal snakker den ofte. NVDA+alt+a gjør det samme.
+- Annonser nye meldinger som (Forfatter og tekst som standard): forfatteren og teksten, bare forfatteren, eller bare en kort lyd.
+- Største antall nye meldinger som leses opp på en gang (5 som standard, fra 1 til 20): når det kommer flere samtidig, sier NVDA hvor mange og leser deretter bare de siste.
+- Lengde på nye meldinger (Hele meldingen som standard): NVDA stopper lange meldinger etter 100, 200, 500 eller 1000 tegn og sier at meldingen er kuttet. NVDA+alt+i leser alltid hele meldingen.
+- Meldingens klokkeslett (Når meldinger leses opp på nytt som standard): sies aldri, sies med NVDA+alt+i og NVDA+alt+o, eller sies alltid, også når en melding kommer.
 - Si hvem som skriver i den åpne samtalen (på som standard), som i det eldre programmet.
+- Språk for stavekontrollen (Automatisk som standard, språket til NVDA): ett av språkene Windows har en ordbok for.
 - Se etter oppdateringer på GitHub automatisk (vises ikke når tillegget kommer fra Add-on Store).
 - Tilby også forhåndsversjoner (av som standard; vises ikke når tillegget kommer fra Add-on Store). Forhåndsversjoner er testversjoner som utgis på GitHub før den offisielle versjonen. De er mindre testet og kan ha flere feil enn stabile versjoner.
 - Se etter en stabil versjon og Se etter en forhåndsversjon: to knapper som sjekker GitHub med en gang (vises ikke når tillegget kommer fra Add-on Store).
@@ -79,6 +84,18 @@ GNU General Public License version 2. Forfatter: Naxedim.
 ## Versjonsmerknader
 
 Den nyeste versjonen står først.
+
+### 1.5.1
+
+#### Nytt
+
+- Nytt program: du velger hvordan nye meldinger annonseres (forfatter og tekst, bare forfatter eller en lyd), hvor mange som leses opp på en gang, og hvor lange de kan være.
+- Nytt program: du velger når klokkeslettet til meldingene sies.
+- Nytt program: du velger språket for stavekontrollen.
+
+#### Rettet
+
+- Nytt program: et feilstavet ord erstattes raskere etter at du har valgt rettelsen.
 
 ### 1.5.0
 

@@ -33,11 +33,16 @@ Tyto klávesy fungují pouze v Discordu. Ty, které začínají NVDA+alt, lze zm
 
 ## Nastavení
 
-V nastavení NVDA má kategorie Discord App Access pět voleb a dvě tlačítka:
+V nastavení NVDA má kategorie Discord App Access deset voleb a dvě tlačítka:
 
 - Používat režim prohlížení v nové aplikaci Discord (ve výchozím stavu zapnuto). Když je vypnuto, doplněk nevytváří žádnou stránku: používáte vlastní přístup Discordu z klávesnice (Tab, šipky, F6) a všechny klávesy Discordu k němu dorazí, například Q, R nebo E na zprávě. NVDA+alt+n dělá totéž. Starší aplikace se nemění.
 - Automaticky číst nové zprávy otevřeného kanálu (ve výchozím stavu vypnuto): NVDA řekne autora a text každé příchozí zprávy, zatímco zůstáváte v poli zprávy. Ve velmi aktivním kanálu mluví často. NVDA+alt+a dělá totéž.
+- Oznamovat nové zprávy jako (ve výchozím stavu „Autor a text“): autor a text, pouze autor, nebo jen krátký zvuk.
+- Maximální počet nových zpráv čtených najednou (ve výchozím stavu 5, od 1 do 20): když jich přijde více najednou, NVDA řekne kolik a pak přečte jen ty poslední.
+- Délka nových zpráv (ve výchozím stavu „Celá zpráva“): NVDA ukončí čtení dlouhých zpráv po 100, 200, 500 nebo 1000 znacích a řekne, že zpráva byla zkrácena. NVDA+alt+i vždy přečte celou zprávu.
+- Čas zprávy (ve výchozím stavu „Při opětovném čtení zpráv“): neříká se nikdy, říká se s NVDA+alt+i a NVDA+alt+o, nebo se říká vždy, i když zpráva přijde.
 - Oznamovat, kdo píše v otevřené konverzaci (ve výchozím stavu zapnuto), jako ve starší aplikaci.
+- Jazyk kontroly pravopisu (ve výchozím stavu „Automaticky“, tedy jazyk NVDA): jeden z jazyků, pro které má Windows slovník.
 - Automaticky hledat aktualizace na GitHubu (nezobrazuje se, když doplněk pochází z Katalogu doplňků).
 - Nabízet také předběžné verze (ve výchozím stavu vypnuto; nezobrazuje se, když doplněk pochází z Katalogu doplňků). Předběžné verze jsou testovací verze zveřejněné na GitHubu před oficiální verzí. Jsou méně otestované a mohou mít více chyb než stabilní verze.
 - Vyhledat stabilní verzi a Vyhledat předběžnou verzi: dvě tlačítka, která hned prohledají GitHub (nezobrazují se, když doplněk pochází z Katalogu doplňků).
@@ -79,6 +84,18 @@ GNU General Public License version 2. Autor: Naxedim.
 ## Poznámky k verzím
 
 Nejnovější verze je uvedena jako první.
+
+### 1.5.1
+
+#### Novinky
+
+- Nová aplikace: vyberete si, jak se oznamují nové zprávy (autor a text, pouze autor, nebo zvuk), kolik se jich přečte najednou a jak dlouhé mohou být.
+- Nová aplikace: vyberete si, kdy se říká čas zpráv.
+- Nová aplikace: vyberete si jazyk kontroly pravopisu.
+
+#### Opravy
+
+- Nová aplikace: slovo s chybou se po výběru opravy nahradí rychleji.
 
 ### 1.5.0
 

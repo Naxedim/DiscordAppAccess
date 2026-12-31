@@ -33,11 +33,16 @@ Bu tuşlar yalnızca Discord'da çalışır. NVDA+alt ile başlayanlar değişti
 
 ## Ayarlar
 
-NVDA ayarlarında Discord App Access kategorisinin beş seçeneği ve iki düğmesi vardır:
+NVDA ayarlarında Discord App Access kategorisinin on seçeneği ve iki düğmesi vardır:
 
 - Yeni Discord uygulamasında tarama kipini kullan (varsayılan olarak açık). Kapalıyken eklenti sayfa oluşturmaz: Discord'un kendi klavye erişimini (Tab, oklar, F6) kullanırsınız ve Discord'un tüm tuşları ona ulaşır, örneğin bir mesajda Q, R veya E. NVDA+alt+n aynı şeyi yapar. Eski uygulama değişmez.
 - Açık kanaldaki yeni mesajları otomatik oku (varsayılan olarak kapalı): siz mesaj alanında kalırken NVDA gelen her mesajın yazarını ve metnini söyler. Çok hareketli bir kanalda sık sık konuşur. NVDA+alt+a da aynı işi yapar.
+- Yeni mesajları şöyle bildir (varsayılan olarak “Yazar ve metin”): yazar ve metin, yalnızca yazar veya yalnızca kısa bir ses.
+- Bir kerede okunan en fazla yeni mesaj sayısı (varsayılan olarak 5, 1 ile 20 arasında): aynı anda daha fazlası geldiğinde NVDA kaç tane olduğunu söyler, sonra yalnızca sonuncuları okur.
+- Yeni mesajların uzunluğu (varsayılan olarak “Mesajın tamamı”): NVDA uzun mesajları 100, 200, 500 veya 1000 karakterden sonra durdurur ve mesajın kesildiğini söyler. NVDA+alt+i her zaman mesajın tamamını okur.
+- Mesaj saati (varsayılan olarak “Mesajlar yeniden okunurken”): hiçbir zaman söylenmez, NVDA+alt+i ve NVDA+alt+o ile söylenir veya mesaj geldiğinde de olmak üzere her zaman söylenir.
 - Açık konuşmada kimin yazdığını bildir (varsayılan olarak açık), eski uygulamadaki gibi.
+- Yazım denetleyicisi dili (varsayılan olarak “Otomatik”, yani NVDA'nın dili): Windows'un sözlüğü bulunan dillerden biri.
 - GitHub'da güncellemeleri otomatik denetle (eklenti Eklenti Mağazası'ndan geldiyse gösterilmez).
 - Ön sürümleri de sun (varsayılan olarak kapalı; eklenti Eklenti Mağazası'ndan geldiyse gösterilmez). Ön sürümler, resmî sürümden önce GitHub'da yayımlanan test sürümleridir. Daha az test edilmiştir ve kararlı sürümlerden daha fazla hata içerebilir.
 - Kararlı sürümü denetle ve Ön sürümü denetle: GitHub'da hemen arama yapan iki düğme (eklenti Eklenti Mağazası'ndan geldiyse gösterilmez).
@@ -79,6 +84,18 @@ GNU General Public License version 2. Yazar: Naxedim.
 ## Sürüm notları
 
 En yeni sürüm en üsttedir.
+
+### 1.5.1
+
+#### Yenilikler
+
+- Yeni uygulama: yeni mesajların nasıl bildirileceğini (yazar ve metin, yalnızca yazar veya bir ses), bir kerede kaç tanesinin okunacağını ve ne kadar uzun olabileceklerini siz seçersiniz.
+- Yeni uygulama: mesaj saatinin ne zaman söyleneceğini siz seçersiniz.
+- Yeni uygulama: yazım denetleyicisinin dilini siz seçersiniz.
+
+#### Düzeltmeler
+
+- Yeni uygulama: düzeltmeyi seçtikten sonra yanlış yazılmış kelime daha hızlı değiştirilir.
 
 ### 1.5.0
 

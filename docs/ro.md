@@ -33,11 +33,16 @@ Aceste taste funcționează doar în Discord. Cele care încep cu NVDA+alt pot f
 
 ## Setări
 
-În setările NVDA, categoria Discord App Access are cinci opțiuni și două butoane:
+În setările NVDA, categoria Discord App Access are zece opțiuni și două butoane:
 
 - Folosește modul de navigare în noua aplicație Discord (activată implicit). Când este dezactivată, suplimentul nu creează nicio pagină: folosiți accesul propriu de la tastatură al Discord (Tab, săgeți, F6), iar toate tastele Discord ajung la Discord, de exemplu Q, R sau E pe un mesaj. NVDA+alt+n face același lucru. Aplicația veche nu se schimbă.
 - Citește automat mesajele noi din canalul deschis (dezactivat implicit): NVDA spune autorul și textul fiecărui mesaj care sosește, în timp ce rămâi în câmpul de mesaj. Pe un canal foarte activ, vorbește des. NVDA+alt+a face același lucru.
+- Anunță mesajele noi ca (implicit „Autor și text”): autorul și textul, doar autorul sau doar un sunet scurt.
+- Numărul maxim de mesaje noi citite odată (implicit 5, de la 1 la 20): când sosesc mai multe deodată, NVDA spune câte sunt, apoi le citește doar pe ultimele.
+- Lungimea mesajelor noi (implicit „Mesajul întreg”): NVDA oprește mesajele lungi după 100, 200, 500 sau 1000 de caractere și spune că mesajul a fost trunchiat. NVDA+alt+i citește întotdeauna mesajul întreg.
+- Ora mesajului (implicit „La recitirea mesajelor”): nu este spusă niciodată, este spusă cu NVDA+alt+i și NVDA+alt+o sau este spusă întotdeauna, și când sosește un mesaj.
 - Anunță cine scrie în conversația deschisă (activat implicit), ca în aplicația veche.
+- Limba verificatorului ortografic (implicit „Automat”, adică limba NVDA): una dintre limbile pentru care Windows are un dicționar.
 - Caută automat actualizări pe GitHub (nu este afișată când suplimentul provine din Add-on Store).
 - Oferă și versiuni preliminare (dezactivată implicit; nu este afișată când suplimentul provine din Add-on Store). Versiunile preliminare sunt versiuni de test publicate pe GitHub înaintea celei oficiale. Sunt mai puțin testate și pot avea mai multe erori decât versiunile stabile.
 - Caută o versiune stabilă și Caută o versiune preliminară: două butoane care verifică imediat pe GitHub (nu sunt afișate când suplimentul provine din Add-on Store).
@@ -79,6 +84,18 @@ GNU General Public License version 2. Autor: Naxedim.
 ## Note de versiune
 
 Cea mai recentă versiune este prima.
+
+### 1.5.1
+
+#### Noutăți
+
+- Aplicația nouă: alegeți cum sunt anunțate mesajele noi (autor și text, doar autorul sau un sunet), câte sunt citite odată și cât de lungi pot fi.
+- Aplicația nouă: alegeți când este spusă ora mesajelor.
+- Aplicația nouă: alegeți limba verificatorului ortografic.
+
+#### Corecturi
+
+- Aplicația nouă: un cuvânt scris greșit este înlocuit mai repede după ce alegeți corectura.
 
 ### 1.5.0
 

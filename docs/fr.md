@@ -33,11 +33,16 @@ Ces touches ne marchent que dans Discord. Celles qui commencent par NVDA+alt se 
 
 ## Paramètres
 
-Dans les paramètres de NVDA, la catégorie Discord App Access a cinq options et deux boutons :
+Dans les paramètres de NVDA, la catégorie Discord App Access a dix options et deux boutons :
 
 - Utiliser le mode navigation dans la nouvelle application Discord (activé par défaut). Désactivé, l'extension ne fait aucune page : on se sert de l'accessibilité propre à Discord (Tab, flèches, F6), et toutes les touches de Discord lui arrivent, comme Q, R ou E sur un message. NVDA+alt+n fait la même chose. L'ancienne application ne change pas.
 - Lire automatiquement les nouveaux messages du salon ouvert (désactivé par défaut) : NVDA dit l'auteur et le texte de chaque message qui arrive, pendant qu'on reste dans la zone de message. Dans un salon très actif, il parle souvent. NVDA+alt+a fait la même chose.
+- Annoncer les nouveaux messages par (« Auteur et texte » par défaut) : l'auteur et le texte, l'auteur seul, ou seulement un son court.
+- Nombre maximal de nouveaux messages lus d'un coup (5 par défaut, de 1 à 20) : s'il en arrive plus ensemble, NVDA dit combien, puis lit seulement les derniers.
+- Longueur des nouveaux messages (« Message entier » par défaut) : NVDA arrête les longs messages après 100, 200, 500 ou 1000 caractères et dit que le message est coupé. NVDA+alt+i lit toujours le message entier.
+- Heure des messages (« À la relecture » par défaut) : jamais dite, dite avec NVDA+alt+i et NVDA+alt+o, ou toujours dite, aussi quand un message arrive.
 - Dire qui est en train d'écrire dans la conversation ouverte (activé par défaut), comme dans l'ancienne application.
+- Langue du correcteur (« Automatique » par défaut, la langue de NVDA) : une des langues dont Windows a le dictionnaire.
 - Chercher automatiquement une mise à jour sur GitHub (absente quand l'extension vient de l'Add-on Store).
 - Proposer aussi les préversions (désactivée par défaut ; absente quand l'extension vient de l'Add-on Store). Les préversions sont des versions d'essai publiées sur GitHub avant la version officielle. Elles sont moins testées et peuvent avoir plus de bugs que les versions stables.
 - Chercher une mise à jour stable, et Chercher une préversion : deux boutons qui cherchent tout de suite sur GitHub (absents quand l'extension vient de l'Add-on Store).
@@ -79,6 +84,18 @@ GNU General Public License version 2. Auteur : Naxedim.
 ## Notes de version
 
 La version la plus récente est en premier.
+
+### 1.5.1
+
+#### Nouveautés
+
+- Nouvelle application : vous choisissez comment les nouveaux messages sont annoncés (auteur et texte, auteur seul, ou un son), combien sont lus d'un coup, et leur longueur maximale.
+- Nouvelle application : vous choisissez quand l'heure des messages est dite.
+- Nouvelle application : vous choisissez la langue du correcteur d'orthographe.
+
+#### Correctifs
+
+- Nouvelle application : un mot mal écrit est remplacé plus vite après le choix de la correction.
 
 ### 1.5.0
 

@@ -33,11 +33,16 @@ Deze toetsen werken alleen in Discord. De toetsen die met NVDA+alt beginnen, kun
 
 ## Instellingen
 
-In de NVDA-instellingen heeft de categorie Discord App Access vijf opties en twee knoppen:
+In de NVDA-instellingen heeft de categorie Discord App Access tien opties en twee knoppen:
 
 - Bladermodus gebruiken in de nieuwe Discord-app (standaard ingeschakeld). Als deze is uitgeschakeld, maakt de add-on geen pagina: u gebruikt de eigen toetsenbordtoegang van Discord (Tab, pijltoetsen, F6) en alle toetsen van Discord komen bij Discord aan, zoals Q, R of E op een bericht. NVDA+alt+n doet hetzelfde. De oudere app verandert niet.
 - Nieuwe berichten van het geopende kanaal automatisch voorlezen (standaard uit): NVDA zegt de auteur en de tekst van elk bericht dat binnenkomt, terwijl je in het berichtveld blijft. In een heel actief kanaal praat het vaak. NVDA+alt+a doet hetzelfde.
+- Nieuwe berichten melden als (standaard “Auteur en tekst”): de auteur en de tekst, alleen de auteur, of alleen een kort geluid.
+- Maximaal aantal nieuwe berichten dat in één keer wordt voorgelezen (standaard 5, van 1 tot 20): als er meer tegelijk binnenkomen, zegt NVDA hoeveel het er zijn en leest dan alleen de laatste voor.
+- Lengte van nieuwe berichten (standaard “Heel bericht”): NVDA stopt lange berichten na 100, 200, 500 of 1000 tekens en zegt dat het bericht is afgekapt. NVDA+alt+i leest altijd het hele bericht.
+- Tijd van berichten (standaard “Bij het opnieuw lezen van berichten”): nooit gezegd, gezegd met NVDA+alt+i en NVDA+alt+o, of altijd gezegd, ook wanneer een bericht binnenkomt.
 - Melden wie er aan het typen is in het geopende gesprek (standaard aan), zoals in de oudere app.
+- Taal van de spellingcontrole (standaard “Automatisch”, de taal van NVDA): een van de talen waarvoor Windows een woordenboek heeft.
 - Automatisch op updates controleren op GitHub (niet zichtbaar als de add-on uit de Add-on Store komt).
 - Ook pre-releases aanbieden (standaard uitgeschakeld; niet zichtbaar als de add-on uit de Add-on Store komt). Pre-releaseversies zijn testversies die vóór de officiële versie op GitHub worden gepubliceerd. Ze zijn minder getest en kunnen meer bugs bevatten dan stabiele versies.
 - Stabiele versie zoeken en Pre-release zoeken: twee knoppen die meteen op GitHub zoeken (niet zichtbaar als de add-on uit de Add-on Store komt).
@@ -79,6 +84,18 @@ GNU General Public License version 2. Auteur: Naxedim.
 ## Release-opmerkingen
 
 De nieuwste versie staat bovenaan.
+
+### 1.5.1
+
+#### Nieuw
+
+- Nieuwe app: u kiest hoe nieuwe berichten worden gemeld (auteur en tekst, alleen de auteur, of een geluid), hoeveel er in één keer worden voorgelezen en hoe lang ze mogen zijn.
+- Nieuwe app: u kiest wanneer de tijd van berichten wordt gezegd.
+- Nieuwe app: u kiest de taal van de spellingcontrole.
+
+#### Opgelost
+
+- Nieuwe app: een verkeerd gespeld woord wordt sneller vervangen nadat u de correctie hebt gekozen.
 
 ### 1.5.0
 

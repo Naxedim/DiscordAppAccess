@@ -33,11 +33,16 @@ Dessa tangenter fungerar bara i Discord. De som börjar med NVDA+alt kan ändras
 
 ## Inställningar
 
-I NVDA:s inställningar har kategorin Discord App Access fem alternativ och två knappar:
+I NVDA:s inställningar har kategorin Discord App Access tio alternativ och två knappar:
 
 - Använd läsläge i den nya Discord-appen (på som standard). När det är av skapar tillägget ingen sida: du använder Discords egen tangentbordsåtkomst (Tab, piltangenter, F6), och alla Discords tangenter når Discord, till exempel Q, R eller E på ett meddelande. NVDA+alt+n gör detsamma. Den äldre appen ändras inte.
 - Läs upp nya meddelanden i den öppna kanalen automatiskt (av som standard): NVDA säger författaren och texten för varje meddelande som kommer, medan du stannar i meddelandefältet. I en mycket aktiv kanal talar det ofta. NVDA+alt+a gör samma sak.
+- Meddela nya meddelanden som (”Författare och text” som standard): författaren och texten, endast författaren eller bara ett kort ljud.
+- Högsta antal nya meddelanden som läses upp på en gång (5 som standard, från 1 till 20): när fler kommer samtidigt säger NVDA hur många och läser sedan bara upp de sista.
+- Längd på nya meddelanden (”Hela meddelandet” som standard): NVDA avbryter långa meddelanden efter 100, 200, 500 eller 1000 tecken och säger att meddelandet har kapats. NVDA+alt+i läser alltid upp hela meddelandet.
+- Meddelandets tid (”När meddelanden läses upp igen” som standard): sägs aldrig, sägs med NVDA+alt+i och NVDA+alt+o, eller sägs alltid, även när ett meddelande kommer.
 - Säg vem som skriver i den öppna konversationen (på som standard), som i den äldre appen.
+- Språk för stavningskontrollen (”Automatiskt” som standard, alltså NVDA:s språk): ett av de språk som Windows har en ordlista för.
 - Sök efter uppdateringar på GitHub automatiskt (visas inte när tillägget kommer från tilläggsbutiken Add-on Store).
 - Erbjud även förhandsversioner (av som standard; visas inte när tillägget kommer från tilläggsbutiken Add-on Store). Förhandsversioner är testversioner som publiceras på GitHub före den officiella versionen. De är mindre testade och kan ha fler fel än stabila versioner.
 - Sök efter en stabil version och Sök efter en förhandsversion: två knappar som söker på GitHub direkt (visas inte när tillägget kommer från tilläggsbutiken Add-on Store).
@@ -79,6 +84,18 @@ GNU General Public License version 2. Upphovsman: Naxedim.
 ## Versionsinformation
 
 Den senaste versionen kommer först.
+
+### 1.5.1
+
+#### Nytt
+
+- Nya appen: du väljer hur nya meddelanden meddelas (författare och text, endast författare eller ett ljud), hur många som läses upp på en gång och hur långa de får vara.
+- Nya appen: du väljer när meddelandenas tid sägs.
+- Nya appen: du väljer språk för stavningskontrollen.
+
+#### Rättat
+
+- Nya appen: ett felstavat ord byts ut snabbare när du har valt rättelsen.
 
 ### 1.5.0
 
