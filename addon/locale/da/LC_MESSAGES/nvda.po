@@ -313,6 +313,9 @@ msgstr "Bogmærke tilføjet: {name}"
 msgid "Anchor removed: {name}"
 msgstr "Bogmærke fjernet: {name}"
 
+msgid "No anchors on this server"
+msgstr "Ingen bogmærker på denne server"
+
 msgid "No anchors saved"
 msgstr "Ingen bogmærker gemt"
 

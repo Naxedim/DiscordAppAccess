@@ -313,6 +313,9 @@ msgstr "Προστέθηκε σελιδοδείκτης: {name}"
 msgid "Anchor removed: {name}"
 msgstr "Αφαιρέθηκε σελιδοδείκτης: {name}"
 
+msgid "No anchors on this server"
+msgstr "Κανένας σελιδοδείκτης σε αυτόν τον διακομιστή"
+
 msgid "No anchors saved"
 msgstr "Δεν υπάρχουν αποθηκευμένοι σελιδοδείκτες"
 

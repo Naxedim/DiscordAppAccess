@@ -313,6 +313,9 @@ msgstr "Dodano kotwicę: {name}"
 msgid "Anchor removed: {name}"
 msgstr "Usunięto kotwicę: {name}"
 
+msgid "No anchors on this server"
+msgstr "Brak kotwic na tym serwerze"
+
 msgid "No anchors saved"
 msgstr "Brak zapisanych kotwic"
 

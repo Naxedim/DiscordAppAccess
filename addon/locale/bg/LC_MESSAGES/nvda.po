@@ -313,6 +313,9 @@ msgstr "Добавена отметка: {name}"
 msgid "Anchor removed: {name}"
 msgstr "Премахната отметка: {name}"
 
+msgid "No anchors on this server"
+msgstr "Няма отметки на този сървър"
+
 msgid "No anchors saved"
 msgstr "Няма запазени отметки"
 

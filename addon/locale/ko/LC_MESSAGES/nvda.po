@@ -313,6 +313,9 @@ msgstr "앵커 추가됨: {name}"
 msgid "Anchor removed: {name}"
 msgstr "앵커 제거됨: {name}"
 
+msgid "No anchors on this server"
+msgstr "이 서버에는 앵커가 없습니다"
+
 msgid "No anchors saved"
 msgstr "저장된 앵커가 없습니다"
 

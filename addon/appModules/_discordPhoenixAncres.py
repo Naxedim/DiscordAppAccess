@@ -59,8 +59,6 @@ PAS_DEFILEMENT = 180
 # (15/12). Une première attente, puis des regards plus espacés.
 PAS_APRES_OUVERTURE = 600
 PAS_OUVERTURE = 300
-# Serveur ouvert pour une ancre : le focus y est-il encore, ce temps après ? Seulement pour le journal.
-DELAI_CONTROLE_FOCUS = 1500
 # Secondes : retour de Discord au premier plan, ouverture d'un serveur, liste des salons au complet, trajet entier.
 ATTENTE_PREMIER_PLAN = 2.0
 ATTENTE_SERVEUR = 8.0
@@ -135,15 +133,19 @@ def estIci(ancre, serveur, guilde):
 	return ancre["serveur"] == serveur
 
 
-def voisine(ancres, derniere, sens, serveur=None, guilde=None):
-	"""L'ancre suivante (sens 1) ou précédente (-1) de la dernière demandée, en boucle sur toutes les ancres, serveur par
-	serveur. L'ordre ne dépend pas du serveur ouvert : il change en chemin. Aucune encore demandée : celles d'ici d'abord."""
-	ancres = rangees(ancres, None, None)
+def tour(ancres, serveur, guilde):
+	"""Les ancres du serveur ouvert, lui compris s'il est marqué : NVDA+alt+q et w n'en sortent pas (joueur, 31/12), seule la
+	liste des ancres change de serveur."""
+	return [a for a in rangees(ancres, serveur, guilde) if estIci(a, serveur, guilde) or (
+		a["genre"] == SERVEUR and a["serveur"] == serveur)]
+
+
+def voisine(ancres, derniere, sens):
+	"""L'ancre suivante (sens 1) ou précédente (-1) de la dernière demandée, en boucle."""
 	cles = [cle(a) for a in ancres]
-	if derniere in cles:
-		return ancres[(cles.index(derniere) + sens) % len(ancres)]
-	ici = [a for a in ancres if estIci(a, serveur, guilde)] or ancres
-	return ici[0 if sens > 0 else -1]
+	if derniere not in cles:
+		return ancres[0 if sens > 0 else -1]
+	return ancres[(cles.index(derniere) + sens) % len(ancres)]
 
 
 def rangees(ancres, serveur, guilde):
@@ -365,8 +367,7 @@ _derniere = None
 class Trajet:
 	"""Va jusqu'à l'ancre, par petits pas : jamais d'attente sur le fil de NVDA.
 
-	ouvrir faux (NVDA+alt+q et w) : le focus sur l'ancre, sans ouvrir le salon. Son serveur est ouvert s'il ne l'est pas : ses
-	salons ne sont dans la fenêtre qu'alors (joueur, 31/12 : on restait sur les ancres du serveur ouvert)."""
+	ouvrir faux (NVDA+alt+q et w) : seulement le focus, jamais un autre serveur ni un autre salon."""
 
 	def __init__(self, fenetre, ancre, ouvrir):
 		self.hwnd, self.ancre, self.ouvrir = fenetre, ancre, ouvrir
@@ -375,15 +376,10 @@ class Trajet:
 		self.serveurDemandeA = self.listeVueA = self.ouvertureA = None
 		self.defilements, self.enBas, self.vus = 0, 0, None
 
-	def partir(self, delai=0):
+	def partir(self):
 		global _trajet
 		_trajet = self
-		if not self.ouvrir:
-			self._garderLeFocus()
-		if delai:
-			self._plusTard(delai)
-		else:
-			self._pas()
+		self._pas()
 
 	def _plusTard(self, delai=PAS):
 		core.callLater(delai, self._pas)
@@ -475,13 +471,13 @@ class Trajet:
 		salons = fenetre.salons()
 		maintenant = time.monotonic()
 		if not self._bonneListe(fenetre, salons):
-			if self.serveurDemandeA is None:
+			if not self.ouvrir:
+				self._echec("autre serveur ouvert")
+			elif self.serveurDemandeA is None:
 				element = self._element(fenetre)
 				if element is None:
 					self._echec("serveur absent de la liste")
 					return
-				if not self.ouvrir and self.ancre["serveur"]:
-					ui.message(self.ancre["serveur"])
 				fenetre.choisir(element)
 				self.serveurDemandeA = maintenant
 				self._plusTard(PAS_APRES_OUVERTURE)
@@ -508,13 +504,6 @@ class Trajet:
 			self._echec("salon absent de la liste")
 		else:
 			self._plusTard(PAS_DEFILEMENT)
-
-	def _garderLeFocus(self):
-		"""Le champ pour écrire du salon qui s'ouvre avec un serveur ne prendra pas le focus à l'ancre."""
-		from appModules._discordPhoenixObjets import documentPhoenixDuFocus
-		document = documentPhoenixDuFocus()
-		if document is not None:
-			document.arriveeSansFocus()
 
 	def _defiler(self, salons):
 		"""Parcourt la liste des salons : tout en haut, puis vers le bas. Faux au bout, ou s'il n'y a rien à parcourir."""
@@ -575,19 +564,6 @@ class Trajet:
 			document._sansFormulaireJusqua = time.monotonic() + actions.DUREE_SANS_FORMULAIRE
 		element.SetFocus()
 		core.callLater(DELAI_ANNONCE, actions.annoncerLeFocus, element, self.hwnd)
-		if self.serveurDemandeA is not None:
-			core.callLater(DELAI_CONTROLE_FOCUS, self._controlerLeFocus, element)
-
-	def _controlerLeFocus(self, element):
-		"""Pour le journal : Discord ou l'arrivée dans le salon ont-ils repris le focus après l'ouverture du serveur ?"""
-		if _trajet is not None or not auPremierPlan(self.hwnd) or not repond(self.hwnd):
-			return
-		try:
-			client = Fenetre(self.hwnd).client
-			garde = client.CompareElements(client.GetFocusedElement(), element)
-			log.info("discordAppAccess : serveur ouvert pour une ancre, focus %s" % ("gardé" if garde else "ailleurs ensuite"))
-		except Exception:
-			log.debugWarning("discordAppAccess : focus de l'ancre non contrôlé", exc_info=True)
 
 
 # --- Les commandes ---
@@ -621,23 +597,19 @@ def commandeAncrer(hwnd):
 
 
 def commandeVoisine(hwnd, sens):
-	"""Le focus sur l'ancre suivante ou précédente, sur tous les serveurs, sans ouvrir de salon."""
+	"""Le focus sur l'ancre suivante ou précédente du serveur ouvert, sans rien ouvrir."""
 	global _derniere
-	ancres = charger()
+	ancres, lieu = _ancresEtLieu(hwnd, charger())
+	ancres = tour(ancres, *lieu)
 	if not ancres:
-		ui.message(_("No anchors saved"))
+		# Translators: there is no anchor in the open Discord server.
+		ui.message(_("No anchors on this server"))
 		return
-	# Trajet en cours : Discord ouvre peut-être un serveur, sa fenêtre n'est pas lue maintenant (PAS_APRES_OUVERTURE). Plusieurs
-	# appuis rapides n'ouvrent donc que le serveur de la dernière ancre demandée.
-	enCours = _trajet is not None
-	lieu = (None, None)
-	if not enCours:
-		ancres, lieu = _ancresEtLieu(hwnd, ancres)
-	ancre = voisine(ancres, _derniere, sens, *lieu)
+	ancre = voisine(ancres, _derniere, sens)
 	_derniere = cle(ancre)
-	log.info("discordAppAccess : ancre %s demandée, %d en tout, genre %s" % (
+	log.info("discordAppAccess : ancre %s demandée, %d sur ce serveur, genre %s" % (
 		"suivante" if sens > 0 else "précédente", len(ancres), ancre["genre"]))
-	Trajet(hwnd, ancre, ouvrir=False).partir(PAS_APRES_OUVERTURE if enCours else 0)
+	Trajet(hwnd, ancre, ouvrir=False).partir()
 
 
 def _ancresEtLieu(hwnd, ancres):

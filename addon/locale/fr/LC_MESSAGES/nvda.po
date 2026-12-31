@@ -313,6 +313,9 @@ msgstr "Ancre ajoutée : {name}"
 msgid "Anchor removed: {name}"
 msgstr "Ancre retirée : {name}"
 
+msgid "No anchors on this server"
+msgstr "Aucune ancre sur ce serveur"
+
 msgid "No anchors saved"
 msgstr "Aucune ancre enregistrée"
 

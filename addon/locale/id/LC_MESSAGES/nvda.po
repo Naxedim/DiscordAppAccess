@@ -313,6 +313,9 @@ msgstr "Penanda ditambahkan: {name}"
 msgid "Anchor removed: {name}"
 msgstr "Penanda dihapus: {name}"
 
+msgid "No anchors on this server"
+msgstr "Tidak ada penanda di server ini"
+
 msgid "No anchors saved"
 msgstr "Tidak ada penanda tersimpan"
 

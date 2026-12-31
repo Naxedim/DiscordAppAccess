@@ -313,6 +313,9 @@ msgstr "Мітку додано: {name}"
 msgid "Anchor removed: {name}"
 msgstr "Мітку прибрано: {name}"
 
+msgid "No anchors on this server"
+msgstr "На цьому сервері немає міток"
+
 msgid "No anchors saved"
 msgstr "Немає збережених міток"
 

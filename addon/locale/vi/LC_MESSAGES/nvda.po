@@ -313,6 +313,9 @@ msgstr "Đã thêm dấu mốc: {name}"
 msgid "Anchor removed: {name}"
 msgstr "Đã xóa dấu mốc: {name}"
 
+msgid "No anchors on this server"
+msgstr "Không có dấu mốc trên máy chủ này"
+
 msgid "No anchors saved"
 msgstr "Chưa lưu dấu mốc nào"
 

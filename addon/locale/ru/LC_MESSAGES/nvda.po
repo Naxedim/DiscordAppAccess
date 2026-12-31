@@ -313,6 +313,9 @@ msgstr "Метка добавлена: {name}"
 msgid "Anchor removed: {name}"
 msgstr "Метка удалена: {name}"
 
+msgid "No anchors on this server"
+msgstr "На этом сервере нет меток"
+
 msgid "No anchors saved"
 msgstr "Нет сохранённых меток"
 

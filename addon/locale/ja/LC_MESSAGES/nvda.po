@@ -313,6 +313,9 @@ msgstr "アンカーを追加しました: {name}"
 msgid "Anchor removed: {name}"
 msgstr "アンカーを削除しました: {name}"
 
+msgid "No anchors on this server"
+msgstr "このサーバーにアンカーはありません"
+
 msgid "No anchors saved"
 msgstr "保存されたアンカーはありません"
 

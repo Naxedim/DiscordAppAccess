@@ -313,6 +313,9 @@ msgstr "Anker toegevoegd: {name}"
 msgid "Anchor removed: {name}"
 msgstr "Anker verwijderd: {name}"
 
+msgid "No anchors on this server"
+msgstr "Geen ankers op deze server"
+
 msgid "No anchors saved"
 msgstr "Geen ankers opgeslagen"
 

@@ -313,6 +313,9 @@ msgstr "Çapa eklendi: {name}"
 msgid "Anchor removed: {name}"
 msgstr "Çapa kaldırıldı: {name}"
 
+msgid "No anchors on this server"
+msgstr "Bu sunucuda çapa yok"
+
 msgid "No anchors saved"
 msgstr "Kayıtlı çapa yok"
 

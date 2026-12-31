@@ -313,6 +313,9 @@ msgstr "Oznaka dodana: {name}"
 msgid "Anchor removed: {name}"
 msgstr "Oznaka uklonjena: {name}"
 
+msgid "No anchors on this server"
+msgstr "Nema oznaka na ovom poslužitelju"
+
 msgid "No anchors saved"
 msgstr "Nema spremljenih oznaka"
 
