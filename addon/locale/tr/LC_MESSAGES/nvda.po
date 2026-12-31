@@ -331,6 +331,21 @@ msgstr "&Aç"
 msgid "&Remove"
 msgstr "&Kaldır"
 
+msgid "Direct messages"
+msgstr "Doğrudan mesajlar"
+
+msgid "{name}, anchored server"
+msgstr "{name}, çapalı sunucu"
+
+msgid "Unknown server"
+msgstr "Bilinmeyen sunucu"
+
+msgid "{name}, voice channel"
+msgstr "{name}, ses kanalı"
+
+msgid "This server has no anchor itself, only its channels do"
+msgstr "Bu sunucunun kendisinde çapa yok, yalnızca kanallarında var"
+
 msgid "&Install now"
 msgstr "Şimdi y&ükle"
 

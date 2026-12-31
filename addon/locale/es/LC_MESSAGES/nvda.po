@@ -331,6 +331,21 @@ msgstr "&Abrir"
 msgid "&Remove"
 msgstr "&Quitar"
 
+msgid "Direct messages"
+msgstr "Mensajes directos"
+
+msgid "{name}, anchored server"
+msgstr "{name}, servidor marcado"
+
+msgid "Unknown server"
+msgstr "Servidor desconocido"
+
+msgid "{name}, voice channel"
+msgstr "{name}, canal de voz"
+
+msgid "This server has no anchor itself, only its channels do"
+msgstr "Este servidor no tiene marcador propio, solo sus canales"
+
 msgid "&Install now"
 msgstr "&Instalar ahora"
 

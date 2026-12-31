@@ -331,6 +331,21 @@ msgstr "खोलें(&O)"
 msgid "&Remove"
 msgstr "हटाएँ(&R)"
 
+msgid "Direct messages"
+msgstr "डायरेक्ट मैसेज"
+
+msgid "{name}, anchored server"
+msgstr "{name}, बुकमार्क वाला सर्वर"
+
+msgid "Unknown server"
+msgstr "अज्ञात सर्वर"
+
+msgid "{name}, voice channel"
+msgstr "{name}, वॉइस चैनल"
+
+msgid "This server has no anchor itself, only its channels do"
+msgstr "इस सर्वर पर खुद कोई बुकमार्क नहीं है, केवल इसके चैनलों पर है"
+
 msgid "&Install now"
 msgstr "अभी स्थापित करें(&I)"
 

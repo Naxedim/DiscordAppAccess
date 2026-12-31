@@ -331,6 +331,21 @@ msgstr "&Mở"
 msgid "&Remove"
 msgstr "&Xóa"
 
+msgid "Direct messages"
+msgstr "Tin nhắn trực tiếp"
+
+msgid "{name}, anchored server"
+msgstr "{name}, máy chủ có dấu mốc"
+
+msgid "Unknown server"
+msgstr "Máy chủ không xác định"
+
+msgid "{name}, voice channel"
+msgstr "{name}, kênh thoại"
+
+msgid "This server has no anchor itself, only its channels do"
+msgstr "Bản thân máy chủ này không có dấu mốc, chỉ các kênh của nó có"
+
 msgid "&Install now"
 msgstr "&Cài đặt ngay"
 

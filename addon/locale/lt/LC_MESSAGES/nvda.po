@@ -331,6 +331,21 @@ msgstr "&Atverti"
 msgid "&Remove"
 msgstr "&Pašalinti"
 
+msgid "Direct messages"
+msgstr "Tiesioginės žinutės"
+
+msgid "{name}, anchored server"
+msgstr "{name}, serveris su žyma"
+
+msgid "Unknown server"
+msgstr "Nežinomas serveris"
+
+msgid "{name}, voice channel"
+msgstr "{name}, balso kanalas"
+
+msgid "This server has no anchor itself, only its channels do"
+msgstr "Pats serveris žymos neturi, ją turi tik jo kanalai"
+
 msgid "&Install now"
 msgstr "Į&diegti dabar"
 

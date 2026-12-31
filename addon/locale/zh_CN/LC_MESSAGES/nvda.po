@@ -331,6 +331,21 @@ msgstr "打开(&O)"
 msgid "&Remove"
 msgstr "删除(&R)"
 
+msgid "Direct messages"
+msgstr "私信"
+
+msgid "{name}, anchored server"
+msgstr "{name}，已设锚点的服务器"
+
+msgid "Unknown server"
+msgstr "未知服务器"
+
+msgid "{name}, voice channel"
+msgstr "{name}，语音频道"
+
+msgid "This server has no anchor itself, only its channels do"
+msgstr "此服务器本身没有锚点，只有其频道有"
+
 msgid "&Install now"
 msgstr "立即安装(&I)"
 

@@ -17,6 +17,7 @@ catégorie n'est jamais dépliée.
 Les ancres sont dans la configuration de NVDA (FICHIER), sur l'ordinateur seulement : elles contiennent des noms.
 """
 
+import itertools
 import json
 import os
 import re
@@ -145,17 +146,59 @@ def voisine(ancres, derniere, sens):
 	return ancres[(cles.index(derniere) + sens) % len(ancres)]
 
 
-def rangees(ancres, serveur, guilde):
-	"""Pour la boîte de dialogue : le serveur ouvert d'abord, puis serveur par serveur, le serveur avant ses salons. Toujours
-	regroupées (joueur, 31/12) : par le numéro du serveur, son nom pouvant manquer, avoir changé ou servir à deux serveurs."""
+def _groupement(ancres):
+	"""La fonction qui donne le groupe (nom du serveur, numéro) d'une de ces ancres. Par le numéro du serveur : son nom peut
+	manquer, avoir changé ou servir à deux serveurs."""
 	numeros = {a["serveur"]: a["guilde"] for a in ancres if a["serveur"] and a.get("guilde")}
 	noms = {a["guilde"]: a["serveur"] for a in ancres if a["serveur"] and a.get("guilde")}
 
-	def ordre(ancre):
+	def groupe(ancre):
 		numero = ancre.get("guilde") or numeros.get(ancre["serveur"], "")
-		groupe = noms.get(numero, ancre["serveur"]).casefold()
-		return (not estIci(ancre, serveur, guilde), groupe, numero, ancre["genre"] != SERVEUR, ancre["nom"].casefold())
+		return noms.get(numero, ancre["serveur"]), numero
+	return groupe
+
+
+def rangees(ancres, serveur, guilde):
+	"""Le serveur ouvert d'abord, puis serveur par serveur, le serveur avant ses salons."""
+	groupe = _groupement(ancres)
+
+	def ordre(ancre):
+		nom, numero = groupe(ancre)
+		return (not estIci(ancre, serveur, guilde), nom.casefold(), nom, numero, ancre["genre"] != SERVEUR, ancre["nom"].casefold())
 	return sorted(ancres, key=ordre)
+
+
+def branches(ancres, serveur, guilde):
+	"""Pour la boîte de dialogue, en arborescence (joueur, 31/12) : une liste de (serveur, marqué, ses salons). serveur est une
+	ancre, faite ici s'il n'est pas marqué lui-même : Entrée dessus l'ouvre aussi."""
+	resultat = []
+	for (nom, numero), groupe in itertools.groupby(rangees(ancres, serveur, guilde), key=_groupement(ancres)):
+		groupe = list(groupe)
+		marques = [ancre for ancre in groupe if ancre["genre"] == SERVEUR]
+		tete = marques[0] if marques else {
+			"genre": SERVEUR, "nom": nom, "serveur": nom, "guilde": numero or None, "adresse": None}
+		# Le nom du serveur, quand une autre ancre le connaît : sans lui, le salon ne peut pas être atteint d'ailleurs.
+		resultat.append((tete, bool(marques), [dict(a, serveur=nom) for a in groupe if a["genre"] != SERVEUR]))
+	return resultat
+
+
+def libelleDeBranche(serveur, marque):
+	if serveur.get("guilde") == PRIVES:
+		# Translators: in the tree of Discord anchors, the branch that holds the anchors on direct messages.
+		return _("Direct messages")
+	if marque:
+		# Translators: in the tree of Discord anchors, a server that has an anchor itself.
+		return _("{name}, anchored server").format(name=serveur["nom"])
+	# Translators: in the tree of Discord anchors, a server whose name is not known.
+	return serveur["nom"] or _("Unknown server")
+
+
+def libelleDeFeuille(ancre):
+	"""Le salon sous son serveur : le nom du serveur est déjà dans la branche."""
+	if ancre["genre"] == VOCAL:
+		# Translators: in the tree of Discord anchors, a voice channel under its server.
+		return _("{name}, voice channel").format(name=ancre["nom"])
+	return ancre["nom"]
 
 
 def libelle(ancre):
@@ -631,27 +674,27 @@ def commandeListe(hwnd):
 	ancres, lieu = _ancresEtLieu(hwnd, ancres)
 	import wx
 	# Après la commande, jamais pendant : une boîte ouverte dans un script bloque le cœur de NVDA (voir _menuCorrecteur).
-	wx.CallAfter(_montrerLaListe, hwnd, rangees(ancres, *lieu))
+	wx.CallAfter(_montrerLaListe, hwnd, branches(ancres, *lieu))
 
 
 _boite = None
 
 
-def _montrerLaListe(hwnd, ancres):
+def _montrerLaListe(hwnd, arbre):
 	global _boite
 	if _boite:
 		_boite.Raise()
 		return
 	import gui
-	_boite = _fabriquerLaBoite(hwnd, ancres)
+	_boite = _fabriquerLaBoite(hwnd, arbre)
 	gui.mainFrame.prePopup()
 	_boite.Show()
 	_boite.Raise()
-	_boite.liste.SetFocus()
+	_boite.arbre.SetFocus()
 	gui.mainFrame.postPopup()
 
 
-def _fabriquerLaBoite(hwnd, ancres):
+def _fabriquerLaBoite(hwnd, arbre):
 	import gui
 	import wx
 	from gui import guiHelper
@@ -660,14 +703,20 @@ def _fabriquerLaBoite(hwnd, ancres):
 		def __init__(self):
 			# Translators: title of the dialog that lists the anchors put on Discord channels and servers.
 			super().__init__(gui.mainFrame, title=_("Discord anchors"))
-			self.ancres = list(ancres)
 			colonne = wx.BoxSizer(wx.VERTICAL)
 			aide = guiHelper.BoxSizerHelper(self, orientation=wx.VERTICAL)
-			self.liste = aide.addLabeledControl(
-				# Translators: label of the list in the Discord anchors dialog.
-				_("&Anchors:"), wx.ListBox, choices=[libelle(ancre) for ancre in self.ancres], style=wx.LB_SINGLE)
-			self.liste.SetSelection(0)
-			self.liste.Bind(wx.EVT_LISTBOX_DCLICK, self.ouvrir)
+			self.arbre = aide.addLabeledControl(
+				# Translators: label of the tree in the Discord anchors dialog: the servers, and under each one its channels.
+				_("&Anchors:"), wx.TreeCtrl, size=self.FromDIP(wx.Size(400, 300)),
+				style=wx.TR_HAS_BUTTONS | wx.TR_LINES_AT_ROOT | wx.TR_HIDE_ROOT | wx.TR_SINGLE)
+			racine = self.arbre.AddRoot("")
+			for serveur, marque, salons in arbre:
+				branche = self.arbre.AppendItem(racine, libelleDeBranche(serveur, marque), data=(serveur, marque))
+				for salon in salons:
+					self.arbre.AppendItem(branche, libelleDeFeuille(salon), data=(salon, True))
+				self.arbre.Expand(branche)
+			self.arbre.SelectItem(self.arbre.GetFirstChild(racine)[0])
+			self.arbre.Bind(wx.EVT_TREE_ITEM_ACTIVATED, self.ouvrir)
 			boutons = guiHelper.ButtonHelper(wx.HORIZONTAL)
 			# Translators: button of the Discord anchors dialog: opens the selected channel or server.
 			ouvrir = boutons.addButton(self, wx.ID_OK, label=_("&Open"))
@@ -685,30 +734,57 @@ def _fabriquerLaBoite(hwnd, ancres):
 			self.Bind(wx.EVT_CHAR_HOOK, self.touche)
 
 		def touche(self, evt):
-			if evt.GetKeyCode() == wx.WXK_DELETE and self.liste.HasFocus():
+			dansLArbre = self.arbre.HasFocus()
+			if dansLArbre and evt.GetKeyCode() == wx.WXK_DELETE:
 				self.retirer()
+			elif dansLArbre and evt.GetKeyCode() in (wx.WXK_RETURN, wx.WXK_NUMPAD_ENTER):
+				# L'arbre garde Entrée pour lui, le bouton par défaut ne la reçoit pas.
+				self.ouvrir()
 			else:
 				evt.Skip()
 
 		def retirer(self, evt=None):
-			rang = self.liste.GetSelection()
-			if rang == wx.NOT_FOUND:
+			choix = self.arbre.GetSelection()
+			if not choix.IsOk():
 				return
-			retiree = self.ancres.pop(rang)
-			enregistrer([ancre for ancre in charger() if cle(ancre) != cle(retiree)])
-			self.liste.Delete(rang)
-			ui.message(_("Anchor removed: {name}").format(name=libelle(retiree)))
-			if not self.ancres:
+			ancre, marque = self.arbre.GetItemData(choix)
+			if not marque:
+				# Translators: Delete was pressed on a server of the anchor tree: only its channels have anchors.
+				ui.message(_("This server has no anchor itself, only its channels do"))
+				return
+			enregistrer([a for a in charger() if cle(a) != cle(ancre)])
+			if self.arbre.ItemHasChildren(choix):
+				# Le serveur n'est plus marqué ; il reste, avec ses salons.
+				self.arbre.SetItemData(choix, (ancre, False))
+				self.arbre.SetItemText(choix, libelleDeBranche(ancre, False))
+			else:
+				self._oter(choix)
+			ui.message(_("Anchor removed: {name}").format(name=libelle(ancre)))
+			if self.arbre.GetChildrenCount(self.arbre.GetRootItem()) == 0:
 				self.fermer()
 				return
-			self.liste.SetSelection(min(rang, len(self.ancres) - 1))
-			self.liste.SetFocus()
+			self.arbre.SetFocus()
+
+		def _oter(self, choix):
+			"""Retire cet élément, et son serveur s'il n'a plus rien et n'est pas marqué. La sélection va au voisin."""
+			branche = self.arbre.GetItemParent(choix)
+			if branche != self.arbre.GetRootItem() and not self.arbre.GetItemData(branche)[1] and (
+					self.arbre.GetChildrenCount(branche) == 1):
+				choix = branche
+			voisin = self.arbre.GetNextSibling(choix)
+			if not voisin.IsOk():
+				voisin = self.arbre.GetPrevSibling(choix)
+			if not voisin.IsOk():
+				voisin = self.arbre.GetItemParent(choix)
+			if voisin.IsOk() and voisin != self.arbre.GetRootItem():
+				self.arbre.SelectItem(voisin)
+			self.arbre.Delete(choix)
 
 		def ouvrir(self, evt=None):
-			rang = self.liste.GetSelection()
-			if rang == wx.NOT_FOUND:
+			choix = self.arbre.GetSelection()
+			if not choix.IsOk():
 				return
-			ancre = self.ancres[rang]
+			ancre = self.arbre.GetItemData(choix)[0]
 			self.fermer()
 			core.callLater(PAS, Trajet(hwnd, ancre, ouvrir=True).partir)
 

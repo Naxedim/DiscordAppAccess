@@ -331,6 +331,21 @@ msgstr "O&tvori"
 msgid "&Remove"
 msgstr "&Ukloni"
 
+msgid "Direct messages"
+msgstr "Izravne poruke"
+
+msgid "{name}, anchored server"
+msgstr "{name}, poslužitelj s oznakom"
+
+msgid "Unknown server"
+msgstr "Nepoznat poslužitelj"
+
+msgid "{name}, voice channel"
+msgstr "{name}, glasovni kanal"
+
+msgid "This server has no anchor itself, only its channels do"
+msgstr "Sam poslužitelj nema oznaku, imaju je samo njegovi kanali"
+
 msgid "&Install now"
 msgstr "&Instaliraj sada"
 

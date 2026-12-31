@@ -331,6 +331,21 @@ msgstr "&Åpne"
 msgid "&Remove"
 msgstr "&Fjern"
 
+msgid "Direct messages"
+msgstr "Direktemeldinger"
+
+msgid "{name}, anchored server"
+msgstr "{name}, server med anker"
+
+msgid "Unknown server"
+msgstr "Ukjent server"
+
+msgid "{name}, voice channel"
+msgstr "{name}, talekanal"
+
+msgid "This server has no anchor itself, only its channels do"
+msgstr "Selve serveren har ikke noe anker, bare kanalene"
+
 msgid "&Install now"
 msgstr "&Installer nå"
 

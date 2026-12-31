@@ -331,6 +331,21 @@ msgstr "A&pri"
 msgid "&Remove"
 msgstr "&Rimuovi"
 
+msgid "Direct messages"
+msgstr "Messaggi diretti"
+
+msgid "{name}, anchored server"
+msgstr "{name}, server con ancora"
+
+msgid "Unknown server"
+msgstr "Server sconosciuto"
+
+msgid "{name}, voice channel"
+msgstr "{name}, canale vocale"
+
+msgid "This server has no anchor itself, only its channels do"
+msgstr "Questo server non ha un'ancora propria, solo i suoi canali"
+
 msgid "&Install now"
 msgstr "&Installa ora"
 

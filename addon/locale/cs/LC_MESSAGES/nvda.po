@@ -331,6 +331,21 @@ msgstr "&Otevřít"
 msgid "&Remove"
 msgstr "O&debrat"
 
+msgid "Direct messages"
+msgstr "Přímé zprávy"
+
+msgid "{name}, anchored server"
+msgstr "{name}, server se záložkou"
+
+msgid "Unknown server"
+msgstr "Neznámý server"
+
+msgid "{name}, voice channel"
+msgstr "{name}, hlasový kanál"
+
+msgid "This server has no anchor itself, only its channels do"
+msgstr "Samotný server záložku nemá, mají ji jen jeho kanály"
+
 msgid "&Install now"
 msgstr "&Instalovat nyní"
 

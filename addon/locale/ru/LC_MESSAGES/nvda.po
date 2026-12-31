@@ -331,6 +331,21 @@ msgstr "&Открыть"
 msgid "&Remove"
 msgstr "&Удалить"
 
+msgid "Direct messages"
+msgstr "Личные сообщения"
+
+msgid "{name}, anchored server"
+msgstr "{name}, сервер с меткой"
+
+msgid "Unknown server"
+msgstr "Неизвестный сервер"
+
+msgid "{name}, voice channel"
+msgstr "{name}, голосовой канал"
+
+msgid "This server has no anchor itself, only its channels do"
+msgstr "У самого сервера нет метки, она есть только у его каналов"
+
 msgid "&Install now"
 msgstr "&Установить сейчас"
 

@@ -331,6 +331,21 @@ msgstr "О&твори"
 msgid "&Remove"
 msgstr "&Премахни"
 
+msgid "Direct messages"
+msgstr "Лични съобщения"
+
+msgid "{name}, anchored server"
+msgstr "{name}, сървър с отметка"
+
+msgid "Unknown server"
+msgstr "Неизвестен сървър"
+
+msgid "{name}, voice channel"
+msgstr "{name}, гласов канал"
+
+msgid "This server has no anchor itself, only its channels do"
+msgstr "Самият сървър няма отметка, имат само каналите му"
+
 msgid "&Install now"
 msgstr "&Инсталиране сега"
 

@@ -331,6 +331,21 @@ msgstr "&Megnyitás"
 msgid "&Remove"
 msgstr "&Eltávolítás"
 
+msgid "Direct messages"
+msgstr "Közvetlen üzenetek"
+
+msgid "{name}, anchored server"
+msgstr "{name}, horgonnyal jelölt szerver"
+
+msgid "Unknown server"
+msgstr "Ismeretlen szerver"
+
+msgid "{name}, voice channel"
+msgstr "{name}, hangcsatorna"
+
+msgid "This server has no anchor itself, only its channels do"
+msgstr "Magán a szerveren nincs horgony, csak a csatornáin"
+
 msgid "&Install now"
 msgstr "&Telepítés most"
 

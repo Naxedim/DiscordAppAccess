@@ -331,6 +331,21 @@ msgstr "&Otwórz"
 msgid "&Remove"
 msgstr "&Usuń"
 
+msgid "Direct messages"
+msgstr "Wiadomości prywatne"
+
+msgid "{name}, anchored server"
+msgstr "{name}, serwer z kotwicą"
+
+msgid "Unknown server"
+msgstr "Nieznany serwer"
+
+msgid "{name}, voice channel"
+msgstr "{name}, kanał głosowy"
+
+msgid "This server has no anchor itself, only its channels do"
+msgstr "Ten serwer sam nie ma kotwicy, mają ją tylko jego kanały"
+
 msgid "&Install now"
 msgstr "&Zainstaluj teraz"
 

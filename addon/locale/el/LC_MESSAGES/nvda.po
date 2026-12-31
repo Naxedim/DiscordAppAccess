@@ -331,6 +331,21 @@ msgstr "&Άνοιγμα"
 msgid "&Remove"
 msgstr "&Αφαίρεση"
 
+msgid "Direct messages"
+msgstr "Προσωπικά μηνύματα"
+
+msgid "{name}, anchored server"
+msgstr "{name}, διακομιστής με σελιδοδείκτη"
+
+msgid "Unknown server"
+msgstr "Άγνωστος διακομιστής"
+
+msgid "{name}, voice channel"
+msgstr "{name}, φωνητικό κανάλι"
+
+msgid "This server has no anchor itself, only its channels do"
+msgstr "Ο ίδιος ο διακομιστής δεν έχει σελιδοδείκτη, μόνο τα κανάλια του"
+
 msgid "&Install now"
 msgstr "&Εγκατάσταση τώρα"
 

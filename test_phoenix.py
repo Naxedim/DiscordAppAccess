@@ -5441,6 +5441,30 @@ class EssaisAncres(unittest.TestCase):
 			ancre("channel", "a", "Ici", "1")]
 		self.assertEqual([a["nom"] for a in self.ancres.rangees(ancres, "Ici", "1")], ["a", "z", "Autre", "b"])
 
+	def test_arborescence_de_la_boite(self):
+		"""Joueur, 31/12 : le serveur, et ses salons dessous."""
+		a = self.ancres
+		def ancre(genre, nom, serveur, guilde):
+			return {"genre": genre, "nom": nom, "serveur": serveur, "guilde": guilde, "adresse": None}
+		ancres = [ancre("voice", "z", "Ici", "1"), ancre("server", "Autre", "Autre", None), ancre("channel", "b", "Autre", "3"),
+			ancre("channel", "a", "Ici", "1"), ancre("channel", "Personne", "", "@me"), ancre("channel", "c", "", "7"),
+			ancre("channel", "d", "", "3")]
+		vu = [(a.libelleDeBranche(tete, marque), [a.libelleDeFeuille(s) for s in salons]) for tete, marque, salons in
+			a.branches(ancres, "Ici", "1")]
+		self.assertEqual(vu[0], ("Ici", ["a", "z, voice channel"]))
+		self.assertEqual(sorted(vu[1:]), [("Autre, anchored server", ["b", "d"]), ("Direct messages", ["Personne"]), ("Unknown server", ["c"])])
+		# Le nom du serveur passe aux salons qui ne l'avaient pas, sans toucher aux ancres données.
+		autre = next(b for b in a.branches(ancres, "Ici", "1") if b[1])
+		self.assertEqual(([s["serveur"] for s in autre[2]], ancres[-1]["serveur"]), (["Autre", "Autre"], ""))
+
+	def test_entree_sur_un_serveur_pas_marque(self):
+		autre = {"genre": "channel", "nom": "salon-2", "serveur": "Serveur | Deux", "guilde": "2", "adresse": "/channels/2/102"}
+		prive = {"genre": "channel", "nom": "Personne", "serveur": "", "guilde": "@me", "adresse": "/channels/@me/900"}
+		for tete, marque, _salons in self.ancres.branches([autre, prive], "Serveur Un", "1"):
+			self.assertFalse(marque)
+			self._aller(tete)
+		self.assertEqual((sorted(self.discord.actions), self.dits), ([("serveur", ""), ("serveur", "Serveur | Deux")], []))
+
 	def test_boite_toujours_regroupee_par_serveur(self):
 		"""Joueur, 31/12. Nom du serveur manquant, changé, absent du numéro, ou le même pour deux serveurs ; messages privés."""
 		def ancre(nom, serveur, guilde, genre="channel"):

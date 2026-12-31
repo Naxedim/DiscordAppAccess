@@ -331,6 +331,21 @@ msgstr "開く(&O)"
 msgid "&Remove"
 msgstr "削除(&R)"
 
+msgid "Direct messages"
+msgstr "ダイレクトメッセージ"
+
+msgid "{name}, anchored server"
+msgstr "{name}、アンカー付きサーバー"
+
+msgid "Unknown server"
+msgstr "不明なサーバー"
+
+msgid "{name}, voice channel"
+msgstr "{name}、ボイスチャンネル"
+
+msgid "This server has no anchor itself, only its channels do"
+msgstr "このサーバー自体にアンカーはなく、チャンネルにだけあります"
+
 msgid "&Install now"
 msgstr "今すぐインストール(&I)"
 
