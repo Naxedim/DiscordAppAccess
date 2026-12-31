@@ -250,6 +250,12 @@ msgstr "重新朗讀訊息時"
 msgid "Always"
 msgstr "一律"
 
+msgid "Spell &checker language:"
+msgstr "拼字檢查語言(&C):"
+
+msgid "Automatic (NVDA's language)"
+msgstr "自動（NVDA 的語言）"
+
 msgid "&Install now"
 msgstr "立即安裝(&I)"
 

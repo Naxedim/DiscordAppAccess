@@ -250,6 +250,12 @@ msgstr "메시지를 다시 읽을 때"
 msgid "Always"
 msgstr "항상"
 
+msgid "Spell &checker language:"
+msgstr "맞춤법 검사 언어(&C):"
+
+msgid "Automatic (NVDA's language)"
+msgstr "자동(NVDA의 언어)"
+
 msgid "&Install now"
 msgstr "지금 설치(&I)"
 

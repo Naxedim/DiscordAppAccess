@@ -15,6 +15,8 @@ de lui-même. Même panneau.
 
 Manière de lire les messages (demande du joueur, 31/12), même panneau : nouveaux messages dits en entier, par leur auteur ou
 par un son ; combien d'un coup ; leur longueur ; quand leur heure est dite.
+
+Langue du correcteur (demande du joueur, 31/12), même panneau : celle de NVDA, ou une langue que Windows sait corriger.
 """
 
 import config
@@ -30,6 +32,8 @@ CLE_ANNONCE = "newMessageStyle"
 CLE_MAXIMUM = "newMessagesMax"
 CLE_LONGUEUR = "newMessageLength"
 CLE_HEURE = "messageTime"
+# Étiquette de Windows (« fr-FR ») ; vide : automatique.
+CLE_LANGUE = "spellingLanguage"
 # Valeurs de newMessageStyle et de messageTime, dans l'ordre du panneau.
 ANNONCES = ANNONCE_ENTIERE, ANNONCE_AUTEUR, ANNONCE_SON = ("full", "author", "sound")
 HEURES = HEURE_JAMAIS, HEURE_RELECTURE, HEURE_TOUJOURS = ("never", "rereading", "always")
@@ -38,13 +42,14 @@ MAXIMUM_LE_PLUS_GRAND = 20
 LONGUEURS = (0, 100, 200, 500, 1000)
 DEFAUTS = {
 	CLE_NAVIGATION: True, CLE_NOUVEAUX: False, CLE_ECRITURE: True, CLE_ANNONCE: ANNONCE_ENTIERE, CLE_MAXIMUM: 5,
-	CLE_LONGUEUR: 0, CLE_HEURE: HEURE_RELECTURE,
+	CLE_LONGUEUR: 0, CLE_HEURE: HEURE_RELECTURE, CLE_LANGUE: "",
 }
 SPECS = {
 	CLE_ANNONCE: "option(%s, default=%s)" % (", ".join(ANNONCES), ANNONCE_ENTIERE),
 	CLE_MAXIMUM: "integer(default=5, min=1, max=%d)" % MAXIMUM_LE_PLUS_GRAND,
 	CLE_LONGUEUR: "integer(default=0, min=0)",
 	CLE_HEURE: "option(%s, default=%s)" % (", ".join(HEURES), HEURE_RELECTURE),
+	CLE_LANGUE: "string(default='')",
 }
 
 

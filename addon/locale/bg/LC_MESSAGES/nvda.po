@@ -250,6 +250,12 @@ msgstr "При повторно четене на съобщения"
 msgid "Always"
 msgstr "Винаги"
 
+msgid "Spell &checker language:"
+msgstr "&Език на проверката на правописа:"
+
+msgid "Automatic (NVDA's language)"
+msgstr "Автоматично (езикът на NVDA)"
+
 msgid "&Install now"
 msgstr "&Инсталиране сега"
 

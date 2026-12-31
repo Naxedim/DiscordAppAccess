@@ -250,6 +250,12 @@ msgstr "Skaitant žinutes iš naujo"
 msgid "Always"
 msgstr "Visada"
 
+msgid "Spell &checker language:"
+msgstr "&Rašybos tikrinimo kalba:"
+
+msgid "Automatic (NVDA's language)"
+msgstr "Automatiškai (NVDA kalba)"
+
 msgid "&Install now"
 msgstr "Į&diegti dabar"
 

@@ -250,6 +250,12 @@ msgstr "Ao ler as mensagens novamente"
 msgid "Always"
 msgstr "Sempre"
 
+msgid "Spell &checker language:"
+msgstr "&Idioma do corretor ortográfico:"
+
+msgid "Automatic (NVDA's language)"
+msgstr "Automático (idioma do NVDA)"
+
 msgid "&Install now"
 msgstr "&Instalar agora"
 

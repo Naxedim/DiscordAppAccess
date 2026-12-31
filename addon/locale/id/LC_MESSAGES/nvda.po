@@ -250,6 +250,12 @@ msgstr "Saat membaca ulang pesan"
 msgid "Always"
 msgstr "Selalu"
 
+msgid "Spell &checker language:"
+msgstr "Bahasa pemeriksa &ejaan:"
+
+msgid "Automatic (NVDA's language)"
+msgstr "Otomatis (bahasa NVDA)"
+
 msgid "&Install now"
 msgstr "&Pasang sekarang"
 

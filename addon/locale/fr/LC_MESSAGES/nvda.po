@@ -250,6 +250,12 @@ msgstr "À la relecture"
 msgid "Always"
 msgstr "Toujours"
 
+msgid "Spell &checker language:"
+msgstr "Lang&ue du correcteur :"
+
+msgid "Automatic (NVDA's language)"
+msgstr "Automatique (langue de NVDA)"
+
 msgid "&Install now"
 msgstr "&Installer maintenant"
 

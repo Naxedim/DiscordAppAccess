@@ -64,13 +64,35 @@ def _chaines(enumeration):
 	return resultat
 
 
+def _fabrique():
+	"""La fabrique de correcteurs de Windows, à libérer par l'appelant."""
+	fabrique = c_void_p()
+	ctypes.oledll.ole32.CoCreateInstance(
+		byref(_guid(CLSID_FABRIQUE)), None, CLSCTX_INPROC_SERVER, byref(_guid(IID_FABRIQUE)), byref(fabrique))
+	return fabrique
+
+
+def _languesDe(fabrique):
+	enumeration = c_void_p()
+	if _methode(fabrique, FABRIQUE_LANGUES, POINTER(c_void_p))(byref(enumeration)) != S_OK:
+		return []
+	return _chaines(enumeration)
+
+
+def languesInstallees():
+	"""Les langues que Windows sait corriger (« fr-FR »), pour le panneau des paramètres. Lève OSError sans correcteur."""
+	fabrique = _fabrique()
+	try:
+		return _languesDe(fabrique)
+	finally:
+		_liberer(fabrique)
+
+
 class Correcteur:
 	"""Le correcteur de Windows pour une langue (« fr-FR »). Lève OSError si Windows n'en a pas."""
 
 	def __init__(self, langues):
-		fabrique = c_void_p()
-		ctypes.oledll.ole32.CoCreateInstance(
-			byref(_guid(CLSID_FABRIQUE)), None, CLSCTX_INPROC_SERVER, byref(_guid(IID_FABRIQUE)), byref(fabrique))
+		fabrique = _fabrique()
 		self._correcteur = c_void_p()
 		try:
 			self.langue = self._choisirLangue(fabrique, langues)
@@ -89,10 +111,7 @@ class Correcteur:
 			if langue and prise(langue, byref(oui)) == S_OK and oui.value:
 				return langue
 		# Sinon une langue installée qui commence pareil (« fr » : « fr-FR »).
-		enumeration = c_void_p()
-		if _methode(fabrique, FABRIQUE_LANGUES, POINTER(c_void_p))(byref(enumeration)) != S_OK:
-			return None
-		installees = _chaines(enumeration)
+		installees = _languesDe(fabrique)
 		for langue in langues:
 			prefixe = (langue or "").split("-")[0].lower()
 			for installee in installees:
@@ -162,10 +181,11 @@ def _enCaracteresPython(texte, fautes):
 	return resultat
 
 
-def langues(langueNVDA, langueWindows):
-	"""Les langues à essayer, de la plus précise à la plus large : « fr_FR » donne « fr-FR » puis « fr »."""
+def langues(langueNVDA, langueWindows, choisie=""):
+	"""Les langues à essayer, de la plus précise à la plus large : « fr_FR » donne « fr-FR » puis « fr ». choisie : celle des
+	paramètres, d'abord ; retirée de Windows depuis, les autres servent."""
 	resultat = []
-	for langue in (langueNVDA, langueWindows):
+	for langue in (choisie, langueNVDA, langueWindows):
 		langue = (langue or "").replace("_", "-")
 		for essai in (langue, langue.split("-")[0]):
 			if essai and essai not in resultat:

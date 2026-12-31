@@ -250,6 +250,12 @@ msgstr "När meddelanden läses upp igen"
 msgid "Always"
 msgstr "Alltid"
 
+msgid "Spell &checker language:"
+msgstr "Sp&råk för stavningskontrollen:"
+
+msgid "Automatic (NVDA's language)"
+msgstr "Automatiskt (NVDA:s språk)"
+
 msgid "&Install now"
 msgstr "&Installera nu"
 

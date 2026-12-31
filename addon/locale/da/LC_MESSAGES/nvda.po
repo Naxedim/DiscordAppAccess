@@ -250,6 +250,12 @@ msgstr "Når beskeder læses op igen"
 msgid "Always"
 msgstr "Altid"
 
+msgid "Spell &checker language:"
+msgstr "Sprog &for stavekontrol:"
+
+msgid "Automatic (NVDA's language)"
+msgstr "Automatisk (NVDA's sprog)"
+
 msgid "&Install now"
 msgstr "&Installer nu"
 

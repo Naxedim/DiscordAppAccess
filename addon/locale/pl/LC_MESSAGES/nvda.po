@@ -250,6 +250,12 @@ msgstr "Przy ponownym czytaniu wiadomości"
 msgid "Always"
 msgstr "Zawsze"
 
+msgid "Spell &checker language:"
+msgstr "&Język sprawdzania pisowni:"
+
+msgid "Automatic (NVDA's language)"
+msgstr "Automatycznie (język NVDA)"
+
 msgid "&Install now"
 msgstr "&Zainstaluj teraz"
 

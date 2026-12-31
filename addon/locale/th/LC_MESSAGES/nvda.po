@@ -250,6 +250,12 @@ msgstr "เมื่ออ่านข้อความซ้ำ"
 msgid "Always"
 msgstr "เสมอ"
 
+msgid "Spell &checker language:"
+msgstr "ภาษาของตัวตรวจการสะกด(&C):"
+
+msgid "Automatic (NVDA's language)"
+msgstr "อัตโนมัติ (ภาษาของ NVDA)"
+
 msgid "&Install now"
 msgstr "ติดตั้งทันที(&I)"
 

@@ -96,6 +96,8 @@ PHRASES = [
 	"Never",
 	"When reading messages again",
 	"Always",
+	"Spell &checker language:",
+	"Automatic (NVDA's language)",
 ]
 
 # Dans l'ordre de PHRASES.
@@ -182,6 +184,8 @@ TRADUCTIONS = {
 		"Jamais",
 		"À la relecture",
 		"Toujours",
+		"Lang&ue du correcteur :",
+		"Automatique (langue de NVDA)",
 	],
 	"de": [
 		"Menü, Pfeiltaste erneut drücken",
@@ -265,6 +269,8 @@ TRADUCTIONS = {
 		"Nie",
 		"Beim erneuten Lesen von Nachrichten",
 		"Immer",
+		"Sprache der &Rechtschreibprüfung:",
+		"Automatisch (Sprache von NVDA)",
 	],
 	"es": [
 		"Menú, pulsa la flecha otra vez",
@@ -348,6 +354,8 @@ TRADUCTIONS = {
 		"Nunca",
 		"Al volver a leer los mensajes",
 		"Siempre",
+		"&Idioma del corrector ortográfico:",
+		"Automático (idioma de NVDA)",
 	],
 	"pt_BR": [
 		"Menu, pressione a seta novamente",
@@ -431,6 +439,8 @@ TRADUCTIONS = {
 		"Nunca",
 		"Ao ler as mensagens novamente",
 		"Sempre",
+		"&Idioma do corretor ortográfico:",
+		"Automático (idioma do NVDA)",
 	],
 	"it": [
 		"Menu, premi di nuovo la freccia",
@@ -514,6 +524,8 @@ TRADUCTIONS = {
 		"Mai",
 		"Quando si rileggono i messaggi",
 		"Sempre",
+		"Lin&gua del controllo ortografico:",
+		"Automatica (lingua di NVDA)",
 	],
 	"nl": [
 		"Menu, druk opnieuw op de pijl",
@@ -597,6 +609,8 @@ TRADUCTIONS = {
 		"Nooit",
 		"Bij het opnieuw lezen van berichten",
 		"Altijd",
+		"Taal &van de spellingcontrole:",
+		"Automatisch (taal van NVDA)",
 	],
 	"pl": [
 		"Menu, naciśnij strzałkę ponownie",
@@ -680,6 +694,8 @@ TRADUCTIONS = {
 		"Nigdy",
 		"Przy ponownym czytaniu wiadomości",
 		"Zawsze",
+		"&Język sprawdzania pisowni:",
+		"Automatycznie (język NVDA)",
 	],
 	"ru": [
 		"Меню, нажмите стрелку ещё раз",
@@ -763,6 +779,8 @@ TRADUCTIONS = {
 		"Никогда",
 		"При повторном чтении сообщений",
 		"Всегда",
+		"&Язык проверки орфографии:",
+		"Автоматически (язык NVDA)",
 	],
 	"uk": [
 		"Меню, натисніть стрілку ще раз",
@@ -846,6 +864,8 @@ TRADUCTIONS = {
 		"Ніколи",
 		"Під час повторного читання повідомлень",
 		"Завжди",
+		"Мова п&еревірки правопису:",
+		"Автоматично (мова NVDA)",
 	],
 	"tr": [
 		"Menü, ok tuşuna yeniden basın",
@@ -929,6 +949,8 @@ TRADUCTIONS = {
 		"Hiçbir zaman",
 		"Mesajlar yeniden okunurken",
 		"Her zaman",
+		"Yazım &denetleyicisi dili:",
+		"Otomatik (NVDA'nın dili)",
 	],
 	"cs": [
 		"Nabídka, stiskněte šipku znovu",
@@ -1012,6 +1034,8 @@ TRADUCTIONS = {
 		"Nikdy",
 		"Při opětovném čtení zpráv",
 		"Vždy",
+		"&Jazyk kontroly pravopisu:",
+		"Automaticky (jazyk NVDA)",
 	],
 	"hu": [
 		"Menü, nyomja meg újra a nyilat",
@@ -1095,6 +1119,8 @@ TRADUCTIONS = {
 		"Soha",
 		"Az üzenetek újraolvasásakor",
 		"Mindig",
+		"A &helyesírás-ellenőrző nyelve:",
+		"Automatikus (az NVDA nyelve)",
 	],
 	"ro": [
 		"Meniu, apăsați din nou săgeata",
@@ -1178,6 +1204,8 @@ TRADUCTIONS = {
 		"Niciodată",
 		"La recitirea mesajelor",
 		"Întotdeauna",
+		"L&imba verificatorului ortografic:",
+		"Automat (limba NVDA)",
 	],
 	"fi": [
 		"Valikko, paina nuolta uudelleen",
@@ -1261,6 +1289,8 @@ TRADUCTIONS = {
 		"Ei koskaan",
 		"Kun viestejä luetaan uudelleen",
 		"Aina",
+		"&Oikoluvun kieli:",
+		"Automaattinen (NVDA:n kieli)",
 	],
 	"sv": [
 		"Meny, tryck på pilen igen",
@@ -1344,6 +1374,8 @@ TRADUCTIONS = {
 		"Aldrig",
 		"När meddelanden läses upp igen",
 		"Alltid",
+		"Sp&råk för stavningskontrollen:",
+		"Automatiskt (NVDA:s språk)",
 	],
 	"da": [
 		"Menu, tryk på pilen igen",
@@ -1427,6 +1459,8 @@ TRADUCTIONS = {
 		"Aldrig",
 		"Når beskeder læses op igen",
 		"Altid",
+		"Sprog &for stavekontrol:",
+		"Automatisk (NVDA's sprog)",
 	],
 	"nb_NO": [
 		"Meny, trykk på pilen igjen",
@@ -1510,6 +1544,8 @@ TRADUCTIONS = {
 		"Aldri",
 		"Når meldinger leses opp på nytt",
 		"Alltid",
+		"Sp&råk for stavekontrollen:",
+		"Automatisk (NVDAs språk)",
 	],
 	"hr": [
 		"Izbornik, ponovno pritisnite strelicu",
@@ -1593,6 +1629,8 @@ TRADUCTIONS = {
 		"Nikad",
 		"Pri ponovnom čitanju poruka",
 		"Uvijek",
+		"&Jezik provjere pravopisa:",
+		"Automatski (jezik NVDA)",
 	],
 	"lt": [
 		"Meniu, dar kartą paspauskite rodyklę",
@@ -1676,6 +1714,8 @@ TRADUCTIONS = {
 		"Niekada",
 		"Skaitant žinutes iš naujo",
 		"Visada",
+		"&Rašybos tikrinimo kalba:",
+		"Automatiškai (NVDA kalba)",
 	],
 	"el": [
 		"Μενού, πατήστε ξανά το βέλος",
@@ -1759,6 +1799,8 @@ TRADUCTIONS = {
 		"Ποτέ",
 		"Κατά την εκ νέου ανάγνωση μηνυμάτων",
 		"Πάντα",
+		"Γλώσσα &ορθογραφικού ελέγχου:",
+		"Αυτόματα (γλώσσα του NVDA)",
 	],
 	"bg": [
 		"Меню, натиснете стрелката отново",
@@ -1842,6 +1884,8 @@ TRADUCTIONS = {
 		"Никога",
 		"При повторно четене на съобщения",
 		"Винаги",
+		"&Език на проверката на правописа:",
+		"Автоматично (езикът на NVDA)",
 	],
 	"ja": [
 		"メニュー、矢印キーをもう一度押してください",
@@ -1925,6 +1969,8 @@ TRADUCTIONS = {
 		"読み上げない",
 		"メッセージを読み直すとき",
 		"常に読み上げる",
+		"スペルチェックの言語(&C):",
+		"自動 (NVDA の言語)",
 	],
 	"ko": [
 		"메뉴, 화살표를 다시 누르세요",
@@ -2008,6 +2054,8 @@ TRADUCTIONS = {
 		"말하지 않음",
 		"메시지를 다시 읽을 때",
 		"항상",
+		"맞춤법 검사 언어(&C):",
+		"자동(NVDA의 언어)",
 	],
 	"zh_CN": [
 		"菜单，请再按一次方向键",
@@ -2091,6 +2139,8 @@ TRADUCTIONS = {
 		"从不",
 		"重新朗读消息时",
 		"始终",
+		"拼写检查语言(&C):",
+		"自动（NVDA 的语言）",
 	],
 	"zh_TW": [
 		"選單，請再按一次方向鍵",
@@ -2174,6 +2224,8 @@ TRADUCTIONS = {
 		"永不",
 		"重新朗讀訊息時",
 		"一律",
+		"拼字檢查語言(&C):",
+		"自動（NVDA 的語言）",
 	],
 	"vi": [
 		"Menu, hãy nhấn lại phím mũi tên",
@@ -2257,6 +2309,8 @@ TRADUCTIONS = {
 		"Không bao giờ",
 		"Khi đọc lại tin nhắn",
 		"Luôn luôn",
+		"Ng&ôn ngữ kiểm tra chính tả:",
+		"Tự động (ngôn ngữ của NVDA)",
 	],
 	"th": [
 		"เมนู กดลูกศรอีกครั้ง",
@@ -2340,6 +2394,8 @@ TRADUCTIONS = {
 		"ไม่เลย",
 		"เมื่ออ่านข้อความซ้ำ",
 		"เสมอ",
+		"ภาษาของตัวตรวจการสะกด(&C):",
+		"อัตโนมัติ (ภาษาของ NVDA)",
 	],
 	"hi": [
 		"मेनू, तीर कुंजी फिर से दबाएँ",
@@ -2423,6 +2479,8 @@ TRADUCTIONS = {
 		"कभी नहीं",
 		"संदेश दोबारा पढ़ते समय",
 		"हमेशा",
+		"वर्तनी जाँचक की भाषा(&C):",
+		"स्वचालित (NVDA की भाषा)",
 	],
 	"id": [
 		"Menu, tekan panah lagi",
@@ -2506,6 +2564,8 @@ TRADUCTIONS = {
 		"Tidak pernah",
 		"Saat membaca ulang pesan",
 		"Selalu",
+		"Bahasa pemeriksa &ejaan:",
+		"Otomatis (bahasa NVDA)",
 	],
 }
 
@@ -3105,7 +3165,7 @@ def verifier():
 			"Report who is &typing in the open conversation", "Check for &updates on GitHub automatically",
 			"Also offer &pre-release versions (test versions)", "Check for a &stable update", "Check for a pre-&release",
 			"&Announce new messages as:", "&Maximum number of new messages read at once:", "&Length of new messages:",
-			"Message t&ime:")]
+			"Message t&ime:", "Spell &checker language:")]
 		lettresCases = [t[t.index("&") + 1].lower() for t in cases if "&" in t]
 		if len(set(lettresCases)) != len(lettresCases):
 			erreurs.append("%s : deux cases ou boutons des paramètres ont la même lettre" % langue)

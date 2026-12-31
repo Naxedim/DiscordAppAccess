@@ -18,6 +18,7 @@ from NVDAObjects import NVDAObject
 
 from appModules._discordCommun import CRANS_PAR_MESSAGE, PIXELS_PAR_CRAN, _lire, repond
 from appModules._discordPhoenixObjets import estRacinePhoenix
+from appModules._discordReglages import CLE_LANGUE, reglage
 
 addonHandler.initTranslation()
 
@@ -107,11 +108,11 @@ _correcteurs = {}
 
 
 def correcteur():
-	"""Le correcteur de Windows dans la langue de l'utilisateur : celle de NVDA, sinon celle de Windows.
-	None si Windows n'a de dictionnaire pour aucune des deux."""
+	"""Le correcteur de Windows dans la langue choisie dans les paramètres, sinon celle de NVDA, sinon celle de Windows.
+	None si Windows n'a de dictionnaire pour aucune."""
 	import languageHandler
 	module = moduleCorrecteur()
-	langues = tuple(module.langues(languageHandler.getLanguage(), module.langueDeWindows()))
+	langues = tuple(module.langues(languageHandler.getLanguage(), module.langueDeWindows(), reglage(CLE_LANGUE)))
 	if langues not in _correcteurs:
 		try:
 			_correcteurs[langues] = module.Correcteur(langues)

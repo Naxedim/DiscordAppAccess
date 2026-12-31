@@ -250,6 +250,12 @@ msgstr "メッセージを読み直すとき"
 msgid "Always"
 msgstr "常に読み上げる"
 
+msgid "Spell &checker language:"
+msgstr "スペルチェックの言語(&C):"
+
+msgid "Automatic (NVDA's language)"
+msgstr "自動 (NVDA の言語)"
+
 msgid "&Install now"
 msgstr "今すぐインストール(&I)"
 

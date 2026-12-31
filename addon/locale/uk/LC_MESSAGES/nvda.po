@@ -250,6 +250,12 @@ msgstr "Під час повторного читання повідомлень
 msgid "Always"
 msgstr "Завжди"
 
+msgid "Spell &checker language:"
+msgstr "Мова п&еревірки правопису:"
+
+msgid "Automatic (NVDA's language)"
+msgstr "Автоматично (мова NVDA)"
+
 msgid "&Install now"
 msgstr "&Встановити зараз"
 

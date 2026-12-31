@@ -250,6 +250,12 @@ msgstr "Při opětovném čtení zpráv"
 msgid "Always"
 msgstr "Vždy"
 
+msgid "Spell &checker language:"
+msgstr "&Jazyk kontroly pravopisu:"
+
+msgid "Automatic (NVDA's language)"
+msgstr "Automaticky (jazyk NVDA)"
+
 msgid "&Install now"
 msgstr "&Instalovat nyní"
 

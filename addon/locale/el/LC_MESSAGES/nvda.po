@@ -250,6 +250,12 @@ msgstr "Κατά την εκ νέου ανάγνωση μηνυμάτων"
 msgid "Always"
 msgstr "Πάντα"
 
+msgid "Spell &checker language:"
+msgstr "Γλώσσα &ορθογραφικού ελέγχου:"
+
+msgid "Automatic (NVDA's language)"
+msgstr "Αυτόματα (γλώσσα του NVDA)"
+
 msgid "&Install now"
 msgstr "&Εγκατάσταση τώρα"
 

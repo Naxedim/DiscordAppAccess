@@ -384,6 +384,31 @@ class BoiteFaiteMain:
 		self._auChoix(reponse)
 
 
+def languesDuCorrecteur(choisie):
+	"""Les langues que Windows sait corriger, pour le panneau : [(étiquette, nom)], dans l'ordre des noms. La langue déjà
+	choisie y reste, même si Windows ne l'a plus : enregistrer le panneau ne doit pas l'effacer."""
+	import importlib
+	import languageHandler
+	try:
+		etiquettes = set(importlib.import_module("appModules._discordPhoenixCorrecteur").languesInstallees())
+	except Exception:
+		log.warning("discordAppAccess : langues du correcteur de Windows illisibles", exc_info=True)
+		etiquettes = set()
+	if choisie:
+		etiquettes.add(choisie)
+	noms = {}
+	for etiquette in etiquettes:
+		try:
+			noms[etiquette] = languageHandler.getLanguageDescription(etiquette.replace("-", "_")) or etiquette
+		except Exception:
+			noms[etiquette] = etiquette
+	tous = list(noms.values())
+	# Deux variantes de même nom : l'étiquette les distingue.
+	return sorted(
+		((e, "%s (%s)" % (nom, e) if tous.count(nom) > 1 else nom) for e, nom in noms.items()),
+		key=lambda langue: langue[1].lower())
+
+
 def panneauDesReglages(parStore, chercher):
 	"""Le panneau « Discord App Access » des paramètres de NVDA (demande du joueur, 16/12). Fait à la demande :
 	gui et wx ne sont pas là dans les essais. parStore : les cases et les boutons des mises à jour sont cachés, le
@@ -442,6 +467,12 @@ def panneauDesReglages(parStore, chercher):
 				# Translators: checkbox in the Discord App Access settings panel (new Discord app).
 				self, label=_("Report who is &typing in the open conversation")))
 			self.caseEcriture.SetValue(config.conf[SECTION]["reportTyping"])
+			langues = languesDuCorrecteur(reglages.reglage(reglages.CLE_LANGUE))
+			self._liste(
+				# Translators: list in the Discord App Access settings panel; the choices after the first are language names.
+				aide, _("Spell &checker language:"), reglages.CLE_LANGUE, [""] + [etiquette for etiquette, _nom in langues],
+				# Translators: first choice of the spell checker language.
+				[_("Automatic (NVDA's language)")] + [nom for _etiquette, nom in langues])
 			self.caseMiseAJour = None
 			if not parStore:
 				self.caseMiseAJour = aide.addItem(wx.CheckBox(

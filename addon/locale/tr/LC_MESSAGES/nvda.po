@@ -250,6 +250,12 @@ msgstr "Mesajlar yeniden okunurken"
 msgid "Always"
 msgstr "Her zaman"
 
+msgid "Spell &checker language:"
+msgstr "Yazım &denetleyicisi dili:"
+
+msgid "Automatic (NVDA's language)"
+msgstr "Otomatik (NVDA'nın dili)"
+
 msgid "&Install now"
 msgstr "Şimdi y&ükle"
 

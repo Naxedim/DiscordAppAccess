@@ -250,6 +250,12 @@ msgstr "Khi đọc lại tin nhắn"
 msgid "Always"
 msgstr "Luôn luôn"
 
+msgid "Spell &checker language:"
+msgstr "Ng&ôn ngữ kiểm tra chính tả:"
+
+msgid "Automatic (NVDA's language)"
+msgstr "Tự động (ngôn ngữ của NVDA)"
+
 msgid "&Install now"
 msgstr "&Cài đặt ngay"
 

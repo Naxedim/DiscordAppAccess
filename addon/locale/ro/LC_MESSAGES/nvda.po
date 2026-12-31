@@ -250,6 +250,12 @@ msgstr "La recitirea mesajelor"
 msgid "Always"
 msgstr "Întotdeauna"
 
+msgid "Spell &checker language:"
+msgstr "L&imba verificatorului ortografic:"
+
+msgid "Automatic (NVDA's language)"
+msgstr "Automat (limba NVDA)"
+
 msgid "&Install now"
 msgstr "&Instalează acum"
 

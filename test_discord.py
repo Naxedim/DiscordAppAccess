@@ -1158,6 +1158,11 @@ class RechercheDepuisLesParametres(unittest.TestCase):
 		aide = types.SimpleNamespace(
 			addItem=lambda element: elements.append(element) or element,
 			addLabeledControl=lambda label, classe, **options: aide.addItem(classe(label, **options)))
+		ancien = sys.modules.get("languageHandler")
+		_module("languageHandler", getLanguageDescription=lambda code: {"fr_FR": "Français", "fr_CA": "Français", "en_US": "Anglais"}.get(code))
+		windows = unittest.mock.patch.object(importlib.import_module("appModules._discordPhoenixCorrecteur"), "languesInstallees",
+			lambda: ["fr-FR", "en-US", "fr-CA"])
+		windows.start()
 		_module("wx", CheckBox=Element, Choice=Liste, Button=type("Button", (Element,), {}), EVT_BUTTON=1)
 		_module("gui", guiHelper=types.SimpleNamespace(BoxSizerHelper=lambda *a, **k: aide),
 			nvdaControls=types.SimpleNamespace(SelectOnFocusSpinCtrl=Liste),
@@ -1167,7 +1172,10 @@ class RechercheDepuisLesParametres(unittest.TestCase):
 			self.panneau = maj.panneauDesReglages(parStore, demandes.append)()
 			self.panneau.makeSettings(None)
 		finally:
-			del sys.modules["wx"], sys.modules["gui"]
+			windows.stop()
+			del sys.modules["wx"], sys.modules["gui"], sys.modules["languageHandler"]
+			if ancien is not None:
+				sys.modules["languageHandler"] = ancien
 		boutons = [e for e in elements if hasattr(e, "cliquer")]
 		for bouton in boutons:
 			bouton.cliquer()
@@ -1175,17 +1183,32 @@ class RechercheDepuisLesParametres(unittest.TestCase):
 
 	def test_boutons_du_panneau(self):
 		self.assertEqual(self._panneau(False),
-			(11, ["Chercher une mise à jour &stable", "&Chercher une préversion"], [False, True]))
+			(12, ["Chercher une mise à jour &stable", "&Chercher une préversion"], [False, True]))
 
 	def test_pas_de_boutons_si_le_store_met_a_jour(self):
-		self.assertEqual(self._panneau(True), (7, [], []))
+		self.assertEqual(self._panneau(True), (8, [], []))
+
+	def test_langue_du_correcteur_dans_le_panneau(self):
+		section = self.config.conf["discordAppAccess"]
+		self._panneau(True)
+		liste = self.panneau.listes[-1][2]
+		self.assertEqual(liste.textes, ["Automatique (langue de NVDA)", "Anglais", "Français (fr-CA)", "Français (fr-FR)"])
+		self.assertEqual(liste.valeur, 0)
+		liste.SetSelection(1)
+		self.panneau.onSave()
+		self.assertEqual(section["spellingLanguage"], "en-US")
+		# Langue retirée de Windows depuis : gardée dans la liste, sous son étiquette.
+		section["spellingLanguage"] = "de-DE"
+		self._panneau(True)
+		liste = self.panneau.listes[-1][2]
+		self.assertEqual(liste.textes[liste.valeur], "de-DE")
 
 	def test_lecture_des_messages_dans_le_panneau(self):
 		section = self.config.conf["discordAppAccess"]
 		section.update(newMessageStyle="author", newMessagesMax=8, newMessageLength=200, messageTime="always")
 		self._panneau(True)
 		self.assertEqual([liste.textes[liste.valeur] for _cle, _valeurs, liste in self.panneau.listes],
-			["Auteur seul", "Au plus 200 caractères", "Toujours"])
+			["Auteur seul", "Au plus 200 caractères", "Toujours", "Automatique (langue de NVDA)"])
 		# Rien touché : rien ne change. Puis d'autres choix.
 		self.panneau.onSave()
 		self.assertEqual([section[c] for c in ("newMessageStyle", "newMessagesMax", "newMessageLength", "messageTime")],
@@ -1318,7 +1341,7 @@ class EssaisModeNavigation(unittest.TestCase):
 			"readNewMessages": "boolean(default=False)", "reportTyping": "boolean(default=True)",
 			"newMessageStyle": "option(full, author, sound, default=full)", "newMessagesMax": "integer(default=5, min=1, max=20)",
 			"newMessageLength": "integer(default=0, min=0)",
-			"messageTime": "option(never, rereading, always, default=rereading)"})
+			"messageTime": "option(never, rereading, always, default=rereading)", "spellingLanguage": "string(default='')"})
 
 
 if __name__ == "__main__":

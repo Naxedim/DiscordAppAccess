@@ -304,6 +304,8 @@ class Correcteur(unittest.TestCase):
 	def test_langue_de_l_utilisateur_d_abord(self):
 		self.assertEqual(correcteurModule.langues("de_DE", "fr-FR"), ["de-DE", "de", "fr-FR", "fr"])
 		self.assertEqual(correcteurModule.langues("en", None), ["en"])
+		# Langue choisie dans les paramètres : avant les autres, qui servent si Windows ne l'a plus.
+		self.assertEqual(correcteurModule.langues("fr", "fr-FR", "en-US"), ["en-US", "en", "fr", "fr-FR"])
 
 	def test_positions_avec_un_emoji(self):
 		texte = "\U0001F600 avc"

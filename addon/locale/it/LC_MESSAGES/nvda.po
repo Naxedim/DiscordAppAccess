@@ -250,6 +250,12 @@ msgstr "Quando si rileggono i messaggi"
 msgid "Always"
 msgstr "Sempre"
 
+msgid "Spell &checker language:"
+msgstr "Lin&gua del controllo ortografico:"
+
+msgid "Automatic (NVDA's language)"
+msgstr "Automatica (lingua di NVDA)"
+
 msgid "&Install now"
 msgstr "&Installa ora"
 

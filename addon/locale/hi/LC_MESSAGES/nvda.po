@@ -250,6 +250,12 @@ msgstr "संदेश दोबारा पढ़ते समय"
 msgid "Always"
 msgstr "हमेशा"
 
+msgid "Spell &checker language:"
+msgstr "वर्तनी जाँचक की भाषा(&C):"
+
+msgid "Automatic (NVDA's language)"
+msgstr "स्वचालित (NVDA की भाषा)"
+
 msgid "&Install now"
 msgstr "अभी स्थापित करें(&I)"
 

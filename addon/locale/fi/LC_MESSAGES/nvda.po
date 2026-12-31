@@ -250,6 +250,12 @@ msgstr "Kun viestejä luetaan uudelleen"
 msgid "Always"
 msgstr "Aina"
 
+msgid "Spell &checker language:"
+msgstr "&Oikoluvun kieli:"
+
+msgid "Automatic (NVDA's language)"
+msgstr "Automaattinen (NVDA:n kieli)"
+
 msgid "&Install now"
 msgstr "&Asenna nyt"
 

@@ -250,6 +250,12 @@ msgstr "Az üzenetek újraolvasásakor"
 msgid "Always"
 msgstr "Mindig"
 
+msgid "Spell &checker language:"
+msgstr "A &helyesírás-ellenőrző nyelve:"
+
+msgid "Automatic (NVDA's language)"
+msgstr "Automatikus (az NVDA nyelve)"
+
 msgid "&Install now"
 msgstr "&Telepítés most"
 

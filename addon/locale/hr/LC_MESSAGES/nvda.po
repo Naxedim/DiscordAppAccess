@@ -250,6 +250,12 @@ msgstr "Pri ponovnom čitanju poruka"
 msgid "Always"
 msgstr "Uvijek"
 
+msgid "Spell &checker language:"
+msgstr "&Jezik provjere pravopisa:"
+
+msgid "Automatic (NVDA's language)"
+msgstr "Automatski (jezik NVDA)"
+
 msgid "&Install now"
 msgstr "&Instaliraj sada"
 
