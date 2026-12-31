@@ -7,6 +7,7 @@ rien à télécharger, les dictionnaires des langues installées. Pur ctypes (in
 """
 
 import ctypes
+import unicodedata
 from ctypes import POINTER, byref, c_int, c_long, c_ulong, c_void_p, c_wchar_p, cast
 
 CLSID_FABRIQUE = "{7AB36653-1796-484B-BDFA-E74F1DB7C1DC}"
@@ -210,6 +211,17 @@ VK_DROITE, VK_RETOUR_ARRIERE = 0x27, 0x08
 WM_KEYDOWN, WM_KEYUP, WM_CHAR = 0x0100, 0x0101, 0x0102
 # lParam : une répétition ; au relâchement, touche déjà enfoncée et relâchée (bits 30 et 31).
 APPUI, RELACHE = 0x00000001, 0xC0000001
+
+
+def partieAChanger(mot, nouveau):
+	"""(nombre de caractères à effacer à la fin du mot, texte à taper) : le début commun aux deux mots reste en place.
+	Un accent combinant n'est jamais séparé de sa lettre : Discord efface les deux ensemble."""
+	commun = 0
+	while commun < min(len(mot), len(nouveau)) and mot[commun] == nouveau[commun]:
+		commun += 1
+	while commun and any(unicodedata.combining(c) for c in mot[commun:commun + 1] + nouveau[commun:commun + 1]):
+		commun -= 1
+	return len(mot) - commun, nouveau[commun:]
 
 
 def messagesDeRemplacement(versLaFin, aEffacer, texte):

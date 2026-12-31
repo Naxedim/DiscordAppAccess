@@ -17,6 +17,7 @@ Les touches (@script) restent ici : NVDA ne les prend que sur la classe du modul
 """
 
 import importlib
+import time
 
 import addonHandler
 import api
@@ -55,6 +56,12 @@ DELAIS_BASCULE = (300, 700)
 # (ms, le temps que Phoenix ait le caractère), et remplacement après la fermeture du menu.
 DELAI_VERIFICATION = 60
 DELAI_APRES_MENU = 250
+# Correction choisie : dès que Discord est revenu au premier plan et rend le mot, regardé toutes les DELAI_CORRECTION ms, au
+# plus ATTENTE_CORRECTION secondes. Avant, 250 ms étaient toujours attendues, souvent deux fois (joueur, 31/12 : lent).
+DELAI_CORRECTION = 15
+ATTENTE_CORRECTION = 1.5
+# Le mot est ensuite relu, toutes les DELAI_CONTROLE ms : le journal dit en combien de temps Discord l'a changé.
+DELAI_CONTROLE = 40
 # Menu ouvert : attente avant de mettre le focus sur sa première option (que NVDA ait dit « menu »).
 DELAI_PREMIERE_OPTION = 50
 # Caractères qui font partie d'un mot : taper autre chose vérifie le mot qui précède.
@@ -577,9 +584,11 @@ class PartiePhoenix(appModuleHandler.AppModule):
 			menu.Destroy()
 		action = choix.get(retenu)
 		if action is not None:
-			core.callLater(DELAI_APRES_MENU, self._appliquerCorrection, obj, verificateur, mot, action, position)
+			# Ignorer et ajouter ne font que parler : après ce que NVDA dit au retour dans Discord, qui le couperait.
+			delai = DELAI_CORRECTION if action[0] in ("remplacer", "discord") else DELAI_APRES_MENU
+			core.callLater(delai, self._appliquerCorrection, obj, verificateur, mot, action, position, time.monotonic())
 
-	def _appliquerCorrection(self, obj, verificateur, mot, action, position, essai=0):
+	def _appliquerCorrection(self, obj, verificateur, mot, action, position, choisiA, essai=0):
 		import winUser
 		genre, valeur = action
 		if genre == "ignorer":
@@ -593,13 +602,23 @@ class PartiePhoenix(appModuleHandler.AppModule):
 			ui.message(_("Added to dictionary: {word}").format(word=mot))
 			return
 		fenetre = _lire(obj, "windowHandle")
-		if fenetre and winUser.getForegroundWindow() != fenetre and essai == 0:
+		peutAttendre = time.monotonic() - choisiA < ATTENTE_CORRECTION
+
+		def reessayer():
+			core.callLater(
+				DELAI_CORRECTION, self._appliquerCorrection, obj, verificateur, mot, action, position, choisiA, essai + 1)
+		if fenetre and winUser.getForegroundWindow() != fenetre and peutAttendre:
 			# Le menu de NVDA est fermé : Discord doit être au premier plan avant les touches.
-			winUser.setForegroundWindow(fenetre)
-			core.callLater(DELAI_APRES_MENU, self._appliquerCorrection, obj, verificateur, mot, action, position, 1)
+			if essai == 0:
+				winUser.setForegroundWindow(fenetre)
+			reessayer()
 			return
 		if genre == "discord":
 			_clicDroitDansDiscord(obj, *position)
+			return
+		if peutAttendre and not repond(fenetre):
+			# Occupé à revenir au premier plan : figé seulement si cela dure.
+			reessayer()
 			return
 		if not _discordRepondOuLeDit(obj):
 			return
@@ -607,11 +626,32 @@ class PartiePhoenix(appModuleHandler.AppModule):
 		lu = texteEtCurseur(obj)
 		bornes = module.motAutour(lu[0], lu[1]) if lu else None
 		if bornes is None or lu[0][bornes[0]:bornes[1]] != mot:
+			if peutAttendre:
+				# Discord revient à peine : le curseur d'écriture n'y est peut-être pas encore.
+				reessayer()
+				return
 			# Le texte a changé pendant le menu : rien n'est remplacé.
 			jouerSonDeFaute()
 			return
 		debut, fin = bornes
 		# Messages postés à la fenêtre : tout part d'un seul coup, dans l'ordre (voir messagesDeRemplacement).
-		messages = module.messagesDeRemplacement(fin - lu[1], fin - debut, valeur)
+		# Seulement à partir de la première lettre qui change : moins de touches à traiter pour Discord.
+		aEffacer, aTaper = module.partieAChanger(mot, valeur)
+		messages = module.messagesDeRemplacement(fin - lu[1], aEffacer, aTaper)
 		postes = posterMessages(fenetre, messages) if fenetre else 0
-		log.info("discordAppAccess : correction, %d messages sur %d postés" % (postes, len(messages)))
+		posteA = time.monotonic()
+		log.info("discordAppAccess : correction, %d messages sur %d postés, %d ms après le choix" % (
+			postes, len(messages), (posteA - choisiA) * 1000))
+		core.callLater(DELAI_CONTROLE, self._controlerCorrection, obj, lu[0], lu[0][:debut] + valeur, posteA)
+
+	def _controlerCorrection(self, obj, avant, attendu, posteA):
+		"""Au journal, le temps que Discord met à changer le mot. Pas changé au bout d'ATTENTE_CORRECTION : le son de faute."""
+		lu = texteEtCurseur(obj) if repond(_lire(obj, "windowHandle")) else None
+		ecoule = time.monotonic() - posteA
+		if lu is not None and lu[0] != avant and lu[0].startswith(attendu):
+			log.info("discordAppAccess : correction faite par Discord en %d ms" % (ecoule * 1000))
+		elif ecoule < ATTENTE_CORRECTION:
+			core.callLater(DELAI_CONTROLE, self._controlerCorrection, obj, avant, attendu, posteA)
+		elif lu is not None and lu[0] == avant:
+			log.warning("discordAppAccess : correction pas faite par Discord")
+			jouerSonDeFaute()

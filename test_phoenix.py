@@ -318,6 +318,15 @@ class Correcteur(unittest.TestCase):
 		# Un émoji : ses deux unités UTF-16, une par WM_CHAR.
 		self.assertEqual([m[1] for m in c.messagesDeRemplacement(0, 0, "\U0001F600")], [0xD83D, 0xDE00])
 
+	def test_seule_la_fin_qui_change_est_refaite(self):
+		c = correcteurModule
+		self.assertEqual(c.partieAChanger("fautte", "faute"), (2, "e"))
+		self.assertEqual(c.partieAChanger("bonjou", "bonjour"), (0, "r"))
+		self.assertEqual(c.partieAChanger("faut", "fau"), (1, ""))
+		self.assertEqual(c.partieAChanger("avc", "Avec"), (3, "Avec"))
+		# « é » en deux caractères : la lettre et son accent sont refaits ensemble.
+		self.assertEqual(c.partieAChanger("ete", "e\u0301te"), (3, "e\u0301te"))
+
 	def test_message_de_molette(self):
 		message, wParam, lParam = communModule.messageDeMolette(300, 500, 20)
 		self.assertEqual((message, wParam >> 16, lParam & 0xFFFF, lParam >> 16), (0x020A, 2400, 300, 500))
@@ -402,12 +411,66 @@ class Correcteur(unittest.TestCase):
 			zone = ZoneDEcriture("un fautte dé", 4)
 			zone.windowHandle = 7
 			with unittest.mock.patch.object(phoenix, "repond", lambda fenetre: True):
-				phoenix.PartiePhoenix()._appliquerCorrection(zone, FauxVerificateur(), "fautte", ("remplacer", "faute"), None)
+				phoenix.PartiePhoenix()._appliquerCorrection(
+					zone, FauxVerificateur(), "fautte", ("remplacer", "faute"), None, time.monotonic())
 		finally:
 			phoenix.posterMessages = ancien
 			sys.modules["core"].callLater = lambda delai, fonction, *args: None
-		self.assertEqual(envois, [(7, module.messagesDeRemplacement(5, 6, "faute"))])
-		self.assertEqual(plus_tard, [])
+		self.assertEqual(envois, [(7, module.messagesDeRemplacement(5, 2, "e"))])
+		# Rien d'attendu avant l'envoi ; ensuite, seulement le contrôle.
+		self.assertEqual([(delai, f.__name__) for delai, f, _a in plus_tard], [(phoenix.DELAI_CONTROLE, "_controlerCorrection")])
+
+	def _corriger(self, zone, devant, repond=lambda fenetre: True, avantChaque=None):
+		"""Choisit « faute » pour « fautte », horloge et réveils simulés. Rend (touches parties à, sons de faute, fenêtre mise devant)."""
+		horloge, file, envois, sons, misesDevant = [100.0], [], [], [], []
+		sys.modules["winUser"] = types.SimpleNamespace(
+			getForegroundWindow=lambda: 7 if horloge[0] - 100 >= devant else 1, setForegroundWindow=misesDevant.append)
+
+		def poster(fenetre, messages):
+			envois.append(round((horloge[0] - 100) * 1000))
+			return len(messages)
+		zone.windowHandle = 7
+		with unittest.mock.patch.object(phoenix, "repond", repond), \
+			unittest.mock.patch.object(phoenix, "posterMessages", poster), \
+			unittest.mock.patch.object(phoenix, "jouerSonDeFaute", lambda: sons.append(1)), \
+			unittest.mock.patch.object(phoenix.time, "monotonic", lambda: horloge[0]), \
+			unittest.mock.patch.object(sys.modules["core"], "callLater", lambda delai, f, *a: file.append((delai, f, a))):
+			phoenix.PartiePhoenix()._appliquerCorrection(zone, FauxVerificateur(), "fautte", ("remplacer", "faute"), None, 100.0)
+			while file:
+				delai, fonction, args = file.pop(0)
+				horloge[0] += delai / 1000
+				if avantChaque is not None:
+					avantChaque(horloge[0] - 100, envois)
+				fonction(*args)
+		return envois, len(sons), misesDevant
+
+	def test_correction_des_que_discord_est_devant(self):
+		# Joueur, 31/12 : remplacement parfois lent. Il attendait 250 ms, puis encore 250.
+		zone = ZoneDEcriture("un fautte dé", 4)
+
+		def discordCorrige(_temps, envois):
+			if envois:
+				zone.texte = "un faute dé"
+		envois, sons, misesDevant = self._corriger(zone, 0.03, avantChaque=discordCorrige)
+		self.assertEqual((len(envois), sons, misesDevant), (1, 0, [7]))
+		self.assertLess(envois[0], 60)
+
+	def test_correction_attend_le_curseur_d_ecriture(self):
+		zone = ZoneDEcriture("un fautte dé", 0)
+
+		def curseurRevient(temps, envois):
+			if temps > 0.1:
+				zone.curseur = 4
+			if envois:
+				zone.texte = "un faute dé"
+		envois, sons, _misesDevant = self._corriger(zone, 0, avantChaque=curseurRevient)
+		self.assertEqual((len(envois), sons), (1, 0))
+
+	def test_correction_impossible_signalee(self):
+		# Texte changé pendant le menu : rien n'est remplacé. Discord qui ne fait rien des touches : jamais renvoyées.
+		self.assertEqual(self._corriger(ZoneDEcriture("autre chose", 4), 0)[:2], ([], 1))
+		envois, sons, _misesDevant = self._corriger(ZoneDEcriture("un fautte dé", 4), 0)
+		self.assertEqual((len(envois), sons), (1, 1))
 
 	def test_zone_d_ecriture_seulement_dans_phoenix(self):
 		class Uia:
@@ -2047,7 +2110,7 @@ class ToucheApplications(unittest.TestCase):
 		phoenix.repond = lambda fenetre: False
 		sys.modules["winUser"] = types.SimpleNamespace(getForegroundWindow=lambda: 7)
 		zone = types.SimpleNamespace(windowHandle=7, makeTextInfo=lambda place: self.fail("lecture de Discord figé"))
-		phoenix.PartiePhoenix()._appliquerCorrection(zone, FauxVerificateur(), "fautte", ("remplacer", "faute"), None)
+		phoenix.PartiePhoenix()._appliquerCorrection(zone, FauxVerificateur(), "fautte", ("remplacer", "faute"), None, float("-inf"))
 		self.assertEqual((self.molette, self.dits), ([], ["Discord is not responding"]))
 
 	def test_touche_sur_un_texte_hors_de_tout_element(self):
