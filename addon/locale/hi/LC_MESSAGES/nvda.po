@@ -256,6 +256,18 @@ msgstr "वर्तनी जाँचक की भाषा(&C):"
 msgid "Automatic (NVDA's language)"
 msgstr "स्वचालित (NVDA की भाषा)"
 
+msgid "Focus when a channel &opens:"
+msgstr "चैनल खुलने पर फ़ोकस(&O):"
+
+msgid "In the message field"
+msgstr "संदेश फ़ील्ड में"
+
+msgid "On the last message"
+msgstr "अंतिम संदेश पर"
+
+msgid "Where Discord puts it"
+msgstr "जहाँ Discord उसे रखे"
+
 msgid "&Install now"
 msgstr "अभी स्थापित करें(&I)"
 

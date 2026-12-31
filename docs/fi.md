@@ -33,9 +33,10 @@ Nämä näppäimet toimivat vain Discordissa. NVDA+alt-alkuisia voi muuttaa: ava
 
 ## Asetukset
 
-NVDA:n asetuksissa Discord App Access -luokassa on kymmenen vaihtoehtoa ja kaksi painiketta:
+NVDA:n asetuksissa Discord App Access -luokassa on yksitoista vaihtoehtoa ja kaksi painiketta:
 
 - Käytä selaustilaa uudessa Discord-sovelluksessa (oletuksena päällä). Kun se on pois päältä, lisäosa ei luo sivua: käytät Discordin omaa näppäimistökäyttöä (Tab, nuolet, F6), ja kaikki Discordin näppäimet välittyvät sille, kuten Q, R tai E viestin kohdalla. NVDA+alt+n tekee saman. Vanhempi sovellus ei muutu.
+- Kohdistus kanavan avautuessa (oletuksena ”Viestikentässä”): molemmissa sovelluksissa. Kanavalla, jolle ei voi kirjoittaa, ensimmäinen vaihtoehto lukee viimeisimmän viestin.
 - Lue avoimen kanavan uudet viestit automaattisesti (oletuksena pois käytöstä): NVDA kertoo jokaisen saapuvan viestin kirjoittajan ja tekstin, kun pysyt viestikentässä. Hyvin vilkkaalla kanavalla se puhuu usein. NVDA+alt+a tekee saman.
 - Ilmoita uudet viestit muodossa (oletuksena ”Kirjoittaja ja teksti”): kirjoittaja ja teksti, vain kirjoittaja tai vain lyhyt ääni.
 - Kerralla luettavien uusien viestien enimmäismäärä (oletuksena 5, väliltä 1–20): kun niitä saapuu kerralla enemmän, NVDA kertoo määrän ja lukee sitten vain viimeiset.
@@ -92,6 +93,7 @@ Uusin versio on ensimmäisenä.
 - Uusi sovellus: valitset, miten uudet viestit ilmoitetaan (kirjoittaja ja teksti, vain kirjoittaja tai ääni), montako luetaan kerralla ja kuinka pitkiä ne voivat olla.
 - Uusi sovellus: valitset, milloin viestien aika sanotaan.
 - Uusi sovellus: valitset oikoluvun kielen.
+- Molemmat sovellukset: valitset, mihin kohdistus siirtyy kanavan avautuessa (viestikenttä, viimeisin viesti tai se, mihin Discord sen asettaa).
 
 #### Korjattu
 

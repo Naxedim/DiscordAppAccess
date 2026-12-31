@@ -256,6 +256,18 @@ msgstr "Sprog &for stavekontrol:"
 msgid "Automatic (NVDA's language)"
 msgstr "Automatisk (NVDA's sprog)"
 
+msgid "Focus when a channel &opens:"
+msgstr "Fokus når en kanal &åbnes:"
+
+msgid "In the message field"
+msgstr "I beskedfeltet"
+
+msgid "On the last message"
+msgstr "På den seneste besked"
+
+msgid "Where Discord puts it"
+msgstr "Hvor Discord sætter det"
+
 msgid "&Install now"
 msgstr "&Installer nu"
 

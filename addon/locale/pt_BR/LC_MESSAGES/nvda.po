@@ -256,6 +256,18 @@ msgstr "&Idioma do corretor ortográfico:"
 msgid "Automatic (NVDA's language)"
 msgstr "Automático (idioma do NVDA)"
 
+msgid "Focus when a channel &opens:"
+msgstr "&Foco ao abrir um canal:"
+
+msgid "In the message field"
+msgstr "No campo de mensagem"
+
+msgid "On the last message"
+msgstr "Na última mensagem"
+
+msgid "Where Discord puts it"
+msgstr "Onde o Discord o coloca"
+
 msgid "&Install now"
 msgstr "&Instalar agora"
 

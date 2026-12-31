@@ -256,6 +256,18 @@ msgstr "Bahasa pemeriksa &ejaan:"
 msgid "Automatic (NVDA's language)"
 msgstr "Otomatis (bahasa NVDA)"
 
+msgid "Focus when a channel &opens:"
+msgstr "&Fokus saat saluran dibuka:"
+
+msgid "In the message field"
+msgstr "Di kolom pesan"
+
+msgid "On the last message"
+msgstr "Di pesan terakhir"
+
+msgid "Where Discord puts it"
+msgstr "Di tempat Discord meletakkannya"
+
 msgid "&Install now"
 msgstr "&Pasang sekarang"
 

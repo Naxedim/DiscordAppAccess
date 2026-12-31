@@ -33,9 +33,10 @@ Tombol-tombol ini hanya berfungsi di Discord. Tombol yang diawali NVDA+alt dapat
 
 ## Pengaturan
 
-Di pengaturan NVDA, kategori Discord App Access memiliki sepuluh opsi dan dua tombol:
+Di pengaturan NVDA, kategori Discord App Access memiliki sebelas opsi dan dua tombol:
 
 - Gunakan mode jelajah di aplikasi Discord baru (aktif secara default). Saat nonaktif, add-on tidak membuat halaman: Anda memakai akses keyboard bawaan Discord (Tab, tombol panah, F6), dan semua tombol Discord diteruskan ke Discord, seperti Q, R atau E pada sebuah pesan. NVDA+alt+n melakukan hal yang sama. Aplikasi lama tidak berubah.
+- Fokus saat saluran dibuka (“Di kolom pesan” secara default): di kedua aplikasi. Di saluran tempat Anda tidak dapat menulis, pilihan pertama membacakan pesan terakhir.
 - Bacakan otomatis pesan baru di kanal yang terbuka (nonaktif secara bawaan): NVDA mengucapkan penulis dan teks setiap pesan yang masuk, sementara Anda tetap di kolom pesan. Di kanal yang sangat aktif, NVDA sering berbicara. NVDA+alt+a melakukan hal yang sama.
 - Umumkan pesan baru sebagai (Penulis dan teks secara bawaan): penulis dan teksnya, penulis saja, atau hanya suara pendek.
 - Jumlah maksimum pesan baru yang dibacakan sekaligus (5 secara bawaan, dari 1 sampai 20): jika lebih banyak masuk bersamaan, NVDA menyebutkan jumlahnya, lalu hanya membacakan yang terakhir.
@@ -92,6 +93,7 @@ Versi terbaru ada di urutan pertama.
 - Aplikasi baru: Anda memilih cara pesan baru diumumkan (penulis dan teks, penulis saja, atau suara), berapa banyak yang dibacakan sekaligus, dan seberapa panjang pesannya.
 - Aplikasi baru: Anda memilih kapan waktu pesan diucapkan.
 - Aplikasi baru: Anda memilih bahasa pemeriksa ejaan.
+- Kedua aplikasi: Anda memilih ke mana fokus pindah saat saluran dibuka (kolom pesan, pesan terakhir, atau di tempat Discord meletakkannya).
 
 #### Diperbaiki
 

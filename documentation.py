@@ -159,7 +159,7 @@ def libelles(langue):
 			"Report who is &typing in the open conversation", "Check for &updates on GitHub automatically",
 			"Also offer &pre-release versions (test versions)", "Check for a &stable update", "Check for a pre-&release",
 			"&Announce new messages as:", "&Maximum number of new messages read at once:", "&Length of new messages:",
-			"Message t&ime:", "Spell &checker language:"))]
+			"Message t&ime:", "Spell &checker language:", "Focus when a channel &opens:"))]
 
 
 def fois(libelle, texte):

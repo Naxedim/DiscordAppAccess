@@ -428,12 +428,21 @@ def panneauDesReglages(parStore, chercher):
 			# Translators: checkbox in the Discord App Access settings panel.
 			self.caseNavigation = aide.addItem(wx.CheckBox(self, label=_("Use &browse mode in the new Discord app")))
 			self.caseNavigation.SetValue(config.conf[SECTION]["browseMode"])
+			# (réglage, valeurs dans l'ordre de la liste, liste) : enregistrés ensemble dans onSave.
+			self.listes = []
+			self._liste(
+				# Translators: list in the Discord App Access settings panel: where NVDA goes when another channel is opened.
+				aide, _("Focus when a channel &opens:"), reglages.CLE_ARRIVEE, reglages.ARRIVEES,
+				# Translators: a choice for where the focus goes when a Discord channel opens.
+				[_("In the message field"),
+				# Translators: a choice for where the focus goes when a Discord channel opens.
+				_("On the last message"),
+				# Translators: a choice for where the focus goes when a Discord channel opens: the add-on does not move it.
+				_("Where Discord puts it")])
 			self.caseNouveaux = aide.addItem(wx.CheckBox(
 				# Translators: checkbox in the Discord App Access settings panel (new Discord app).
 				self, label=_("Read &new messages of the open channel automatically")))
 			self.caseNouveaux.SetValue(config.conf[SECTION]["readNewMessages"])
-			# (réglage, valeurs dans l'ordre de la liste, liste) : enregistrés ensemble dans onSave.
-			self.listes = []
 			self._liste(
 				# Translators: list in the Discord App Access settings panel: what NVDA does when a message arrives.
 				aide, _("&Announce new messages as:"), reglages.CLE_ANNONCE, reglages.ANNONCES,

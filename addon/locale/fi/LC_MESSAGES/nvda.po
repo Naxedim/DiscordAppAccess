@@ -256,6 +256,18 @@ msgstr "&Oikoluvun kieli:"
 msgid "Automatic (NVDA's language)"
 msgstr "Automaattinen (NVDA:n kieli)"
 
+msgid "Focus when a channel &opens:"
+msgstr "Ko&hdistus kanavan avautuessa:"
+
+msgid "In the message field"
+msgstr "Viestikentässä"
+
+msgid "On the last message"
+msgstr "Viimeisimmässä viestissä"
+
+msgid "Where Discord puts it"
+msgstr "Missä Discord sen pitää"
+
 msgid "&Install now"
 msgstr "&Asenna nyt"
 

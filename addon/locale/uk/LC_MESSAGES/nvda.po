@@ -256,6 +256,18 @@ msgstr "Мова п&еревірки правопису:"
 msgid "Automatic (NVDA's language)"
 msgstr "Автоматично (мова NVDA)"
 
+msgid "Focus when a channel &opens:"
+msgstr "&Фокус під час відкриття каналу:"
+
+msgid "In the message field"
+msgstr "У полі повідомлення"
+
+msgid "On the last message"
+msgstr "На останньому повідомленні"
+
+msgid "Where Discord puts it"
+msgstr "Там, куди його ставить Discord"
+
 msgid "&Install now"
 msgstr "&Встановити зараз"
 

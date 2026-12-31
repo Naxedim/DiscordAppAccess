@@ -33,9 +33,10 @@ Aceste taste funcționează doar în Discord. Cele care încep cu NVDA+alt pot f
 
 ## Setări
 
-În setările NVDA, categoria Discord App Access are zece opțiuni și două butoane:
+În setările NVDA, categoria Discord App Access are unsprezece opțiuni și două butoane:
 
 - Folosește modul de navigare în noua aplicație Discord (activată implicit). Când este dezactivată, suplimentul nu creează nicio pagină: folosiți accesul propriu de la tastatură al Discord (Tab, săgeți, F6), iar toate tastele Discord ajung la Discord, de exemplu Q, R sau E pe un mesaj. NVDA+alt+n face același lucru. Aplicația veche nu se schimbă.
+- Focalizarea la deschiderea unui canal (implicit „În câmpul de mesaj”): în ambele aplicații. Într-un canal în care nu puteți scrie, prima opțiune citește ultimul mesaj.
 - Citește automat mesajele noi din canalul deschis (dezactivat implicit): NVDA spune autorul și textul fiecărui mesaj care sosește, în timp ce rămâi în câmpul de mesaj. Pe un canal foarte activ, vorbește des. NVDA+alt+a face același lucru.
 - Anunță mesajele noi ca (implicit „Autor și text”): autorul și textul, doar autorul sau doar un sunet scurt.
 - Numărul maxim de mesaje noi citite odată (implicit 5, de la 1 la 20): când sosesc mai multe deodată, NVDA spune câte sunt, apoi le citește doar pe ultimele.
@@ -92,6 +93,7 @@ Cea mai recentă versiune este prima.
 - Aplicația nouă: alegeți cum sunt anunțate mesajele noi (autor și text, doar autorul sau un sunet), câte sunt citite odată și cât de lungi pot fi.
 - Aplicația nouă: alegeți când este spusă ora mesajelor.
 - Aplicația nouă: alegeți limba verificatorului ortografic.
+- Ambele aplicații: alegeți unde merge focalizarea la deschiderea unui canal (câmpul de mesaj, ultimul mesaj sau unde o pune Discord).
 
 #### Corecturi
 

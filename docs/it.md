@@ -33,9 +33,10 @@ Questi tasti funzionano solo in Discord. Quelli che iniziano con NVDA+alt si pos
 
 ## Impostazioni
 
-Nelle impostazioni di NVDA, la categoria Discord App Access ha dieci opzioni e due pulsanti:
+Nelle impostazioni di NVDA, la categoria Discord App Access ha undici opzioni e due pulsanti:
 
 - Usa la modalità navigazione nella nuova app di Discord (attiva per impostazione predefinita). Quando è disattivata, il componente aggiuntivo non crea alcuna pagina: si usa l'accesso da tastiera proprio di Discord (Tab, frecce, F6), e tutti i tasti di Discord arrivano a Discord, come Q, R o E su un messaggio. NVDA+alt+n fa lo stesso. La vecchia app non cambia.
+- Focus all'apertura di un canale («Nel campo del messaggio» per impostazione predefinita): in entrambe le app. In un canale dove non si può scrivere, la prima scelta legge l'ultimo messaggio.
 - Leggi automaticamente i nuovi messaggi del canale aperto (disattivata per impostazione predefinita): NVDA dice l'autore e il testo di ogni messaggio che arriva, mentre si resta nel campo del messaggio. In un canale molto attivo parla spesso. NVDA+alt+a fa la stessa cosa.
 - Annuncia i nuovi messaggi come («Autore e testo» per impostazione predefinita): l'autore e il testo, solo l'autore o solo un breve suono.
 - Numero massimo di nuovi messaggi letti in una volta (5 per impostazione predefinita, da 1 a 20): quando ne arrivano di più insieme, NVDA dice quanti sono, poi legge solo gli ultimi.
@@ -92,6 +93,7 @@ La versione più recente è la prima.
 - Nuova app: scegli come vengono annunciati i nuovi messaggi (autore e testo, solo l'autore o un suono), quanti ne vengono letti in una volta e quanto possono essere lunghi.
 - Nuova app: scegli quando viene detto l'orario dei messaggi.
 - Nuova app: scegli la lingua del controllo ortografico.
+- Entrambe le app: scegli dove va il focus all'apertura di un canale (campo del messaggio, ultimo messaggio o dove lo mette Discord).
 
 #### Correzioni
 

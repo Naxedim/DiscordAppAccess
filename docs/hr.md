@@ -33,9 +33,10 @@ Ove tipke rade samo u Discordu. One koje počinju s NVDA+alt mogu se promijeniti
 
 ## Postavke
 
-U NVDA postavkama kategorija Discord App Access ima deset opcija i dva gumba:
+U NVDA postavkama kategorija Discord App Access ima jedanaest opcija i dva gumba:
 
 - Koristi modus pregleda u novoj aplikaciji Discord (prema zadanim postavkama uključeno). Kada je isključeno, dodatak ne stvara stranicu: koristite Discordov vlastiti pristup tipkovnicom (Tab, strelice, F6), a sve Discordove tipke stižu do njega, na primjer Q, R ili E na poruci. NVDA+alt+n radi isto. Starija aplikacija se ne mijenja.
+- Fokus pri otvaranju kanala (zadano „U polju za poruku”): u obje aplikacije. U kanalu u kojem ne možete pisati prvi izbor čita posljednju poruku.
 - Automatski čitaj nove poruke otvorenog kanala (zadano isključeno): NVDA izgovara autora i tekst svake pristigle poruke dok ostajete u polju za poruku. U vrlo aktivnom kanalu govori često. NVDA+alt+a radi isto.
 - Nove poruke najavljuj kao (zadano Autor i tekst): autor i tekst, samo autor ili samo kratki zvuk.
 - Najveći broj novih poruka pročitanih odjednom (zadano 5, od 1 do 20): kad ih istodobno stigne više, NVDA kaže koliko ih je, a zatim čita samo posljednje.
@@ -92,6 +93,7 @@ Najnovija verzija je prva.
 - Nova aplikacija: birate kako se najavljuju nove poruke (autor i tekst, samo autor ili zvuk), koliko ih se čita odjednom i koliko mogu biti duge.
 - Nova aplikacija: birate kada se izgovara vrijeme poruka.
 - Nova aplikacija: birate jezik provjere pravopisa.
+- Obje aplikacije: birate kamo ide fokus pri otvaranju kanala (polje za poruku, posljednja poruka ili gdje ga postavi Discord).
 
 #### Ispravljeno
 

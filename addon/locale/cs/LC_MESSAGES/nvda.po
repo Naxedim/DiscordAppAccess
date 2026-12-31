@@ -256,6 +256,18 @@ msgstr "&Jazyk kontroly pravopisu:"
 msgid "Automatic (NVDA's language)"
 msgstr "Automaticky (jazyk NVDA)"
 
+msgid "Focus when a channel &opens:"
+msgstr "&Fokus při otevření kanálu:"
+
+msgid "In the message field"
+msgstr "V poli pro zprávu"
+
+msgid "On the last message"
+msgstr "Na poslední zprávě"
+
+msgid "Where Discord puts it"
+msgstr "Tam, kam ho umístí Discord"
+
 msgid "&Install now"
 msgstr "&Instalovat nyní"
 

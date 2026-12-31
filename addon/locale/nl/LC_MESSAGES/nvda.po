@@ -256,6 +256,18 @@ msgstr "Taal &van de spellingcontrole:"
 msgid "Automatic (NVDA's language)"
 msgstr "Automatisch (taal van NVDA)"
 
+msgid "Focus when a channel &opens:"
+msgstr "&Focus bij het openen van een kanaal:"
+
+msgid "In the message field"
+msgstr "In het berichtveld"
+
+msgid "On the last message"
+msgstr "Op het laatste bericht"
+
+msgid "Where Discord puts it"
+msgstr "Waar Discord hem zet"
+
 msgid "&Install now"
 msgstr "Nu &installeren"
 

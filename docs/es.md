@@ -33,9 +33,10 @@ Estas teclas solo funcionan en Discord. Las que empiezan por NVDA+alt se pueden 
 
 ## Opciones
 
-En las opciones de NVDA, la categoría Discord App Access tiene diez opciones y dos botones:
+En las opciones de NVDA, la categoría Discord App Access tiene once opciones y dos botones:
 
 - Usar el modo exploración en la nueva aplicación de Discord (activada por defecto). Cuando está desactivada, el complemento no crea ninguna página: se usa el acceso por teclado propio de Discord (Tab, flechas, F6), y todas las teclas de Discord le llegan, como Q, R o E sobre un mensaje. NVDA+alt+n hace lo mismo. La aplicación anterior no cambia.
+- Foco al abrir un canal («En el campo de mensaje» de forma predeterminada): en las dos aplicaciones. En un canal donde no se puede escribir, la primera opción lee el último mensaje.
 - Leer automáticamente los mensajes nuevos del canal abierto (desactivado de forma predeterminada): NVDA dice el autor y el texto de cada mensaje que llega, sin salir del campo de mensaje. En un canal muy activo, habla a menudo. NVDA+alt+a hace lo mismo.
 - Anunciar los mensajes nuevos como («Autor y texto» de forma predeterminada): el autor y el texto, solo el autor o solo un sonido corto.
 - Número máximo de mensajes nuevos leídos a la vez (5 de forma predeterminada, de 1 a 20): cuando llegan más a la vez, NVDA dice cuántos son y luego lee solo los últimos.
@@ -92,6 +93,7 @@ La versión más reciente aparece primero.
 - Aplicación nueva: usted elige cómo se anuncian los mensajes nuevos (autor y texto, solo el autor o un sonido), cuántos se leen a la vez y lo largos que pueden ser.
 - Aplicación nueva: usted elige cuándo se dice la hora de los mensajes.
 - Aplicación nueva: usted elige el idioma del corrector ortográfico.
+- Ambas aplicaciones: usted elige adónde va el foco al abrir un canal (campo de mensaje, último mensaje o donde lo pone Discord).
 
 #### Correcciones
 

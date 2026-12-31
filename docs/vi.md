@@ -33,9 +33,10 @@ Các phím này chỉ hoạt động trong Discord. Các phím bắt đầu bằ
 
 ## Cài đặt
 
-Trong cài đặt NVDA, danh mục Discord App Access có mười tùy chọn và hai nút:
+Trong cài đặt NVDA, danh mục Discord App Access có mười một tùy chọn và hai nút:
 
 - Dùng chế độ duyệt trong ứng dụng Discord mới (mặc định bật). Khi tắt, add-on không tạo trang: bạn dùng khả năng truy cập bằng bàn phím của chính Discord (Tab, phím mũi tên, F6), và mọi phím của Discord đều đến được Discord, chẳng hạn Q, R hoặc E trên một tin nhắn. NVDA+alt+n cũng làm điều tương tự. Ứng dụng cũ không thay đổi.
+- Tiêu điểm khi mở một kênh (mặc định là “Trong ô nhập tin nhắn”): trong cả hai ứng dụng. Ở kênh mà bạn không thể viết, lựa chọn đầu tiên đọc tin nhắn cuối cùng.
 - Tự động đọc tin nhắn mới của kênh đang mở (mặc định tắt): NVDA đọc tên người gửi và nội dung của từng tin nhắn đến trong khi bạn vẫn ở ô nhập tin nhắn. Trong một kênh rất sôi nổi, nó nói thường xuyên. NVDA+alt+a cũng làm việc này.
 - Thông báo tin nhắn mới theo kiểu (mặc định là “Người gửi và nội dung”): người gửi và nội dung, chỉ người gửi, hoặc chỉ một âm thanh ngắn.
 - Số tin nhắn mới tối đa được đọc cùng lúc (mặc định 5, từ 1 đến 20): khi có nhiều tin hơn đến cùng lúc, NVDA cho biết có bao nhiêu tin, rồi chỉ đọc những tin cuối cùng.
@@ -92,6 +93,7 @@ Phiên bản mới nhất nằm trên cùng.
 - Ứng dụng mới: bạn chọn cách thông báo tin nhắn mới (người gửi và nội dung, chỉ người gửi, hoặc âm thanh), số tin được đọc cùng lúc và độ dài được đọc.
 - Ứng dụng mới: bạn chọn khi nào thời gian của tin nhắn được đọc.
 - Ứng dụng mới: bạn chọn ngôn ngữ kiểm tra chính tả.
+- Cả hai ứng dụng: bạn chọn nơi tiêu điểm chuyển đến khi mở một kênh (ô nhập tin nhắn, tin nhắn cuối cùng, hoặc nơi Discord đặt).
 
 #### Đã sửa
 

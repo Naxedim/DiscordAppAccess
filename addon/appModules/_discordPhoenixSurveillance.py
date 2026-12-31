@@ -23,6 +23,7 @@ except ImportError:  # pragma: no cover
 		return False
 
 from ._discordCommun import avertir, repond, titreSansCompteur
+from ._discordReglages import ARRIVEE_CHAMP, ARRIVEE_MESSAGE, CLE_ARRIVEE, reglage
 from . import _discordPhoenixPage as pagePhoenix
 from . import _discordPhoenixReperes as reperes
 from ._discordPhoenixLecture import (
@@ -173,7 +174,10 @@ class Surveillance:
 		self._debutChangement = self._salonOuvertA = debut
 		# Demande du joueur (16/12) : au changement de serveur ou de salon, le focus va dans la zone pour écrire,
 		# comme Discord dans un navigateur. Sinon (zone pas encore là), à la relecture différée.
-		self._focusAEcrire = not self._focusDansLaZone()
+		# Autre choix possible (joueur, 31/12). Le dernier message : à la relecture différée seulement, Phoenix montre d'abord
+		# les messages qu'il a gardés, puis ajoute les autres.
+		arrivee = reglage(CLE_ARRIVEE)
+		self._focusAEcrire = arrivee == ARRIVEE_MESSAGE or (arrivee == ARRIVEE_CHAMP and not self._focusDansLaZone())
 		self._essaisZone = ESSAIS_ZONE
 		self._programmerApresChangement()
 
@@ -253,7 +257,7 @@ class Surveillance:
 			if self.isAlive and (aEcrire or not self._lectureContinue()) and self._discordRepond():
 				if self._relire("salon"):
 					braille.handler.handleUpdate(self)
-				if aEcrire and self._peutPrendreLeFocus() and not self._focusDansLaZone():
+				if aEcrire and self._peutPrendreLeFocus() and not self._arriver():
 					if self._zoneAAttendre():
 						self._essaisZone -= 1
 						self._focusAEcrire = True
@@ -267,6 +271,15 @@ class Surveillance:
 					reperes.nombreDeMessages(self._page), time.monotonic() - debut))
 		except Exception:
 			avertir("discordAppAccess : relecture impossible")
+
+	def _arriver(self):
+		"""Va à l'endroit choisi pour l'arrivée dans un salon ; faux s'il n'est pas encore là."""
+		if reglage(CLE_ARRIVEE) != ARRIVEE_MESSAGE:
+			return self._focusDansLaZone()
+		if reperes.dernierMessage(self._page) is None:
+			return False
+		self._lireLeDernierMessage()
+		return True
 
 	def _peutPrendreLeFocus(self):
 		"""Une seconde ou plus après l'ouverture du salon : le focus (ou le curseur) ne bouge plus si le joueur est parti dans
@@ -286,7 +299,7 @@ class Surveillance:
 		return getattr(self, "_derniereToucheVoulue", 0) > getattr(self, "_salonOuvertA", 0)
 
 	def _lireLeDernierMessage(self):
-		"""Salon où l'on n'écrit pas (demande du joueur, 26/12) : à défaut de champ, le curseur va sur le dernier message,
+		"""Dernier message choisi pour l'arrivée, ou salon où l'on n'écrit pas (demande du joueur, 26/12) : à défaut de champ, le curseur va sur le dernier message,
 		lu comme après Ctrl+Fin ; les flèches lisent autour. Rien si le joueur est ailleurs que dans Discord, si une
 		lecture continue est en cours ou s'il a choisi lui-même le mode formulaire."""
 		dernier = reperes.dernierMessage(self._page)

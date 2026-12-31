@@ -256,6 +256,18 @@ msgstr "&Rašybos tikrinimo kalba:"
 msgid "Automatic (NVDA's language)"
 msgstr "Automatiškai (NVDA kalba)"
 
+msgid "Focus when a channel &opens:"
+msgstr "&Fokusas atidarius kanalą:"
+
+msgid "In the message field"
+msgstr "Žinutės lauke"
+
+msgid "On the last message"
+msgstr "Ties paskutine žinute"
+
+msgid "Where Discord puts it"
+msgstr "Ten, kur jį nustato Discord"
+
 msgid "&Install now"
 msgstr "Į&diegti dabar"
 

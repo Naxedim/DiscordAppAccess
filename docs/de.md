@@ -33,9 +33,10 @@ Diese Tasten funktionieren nur in Discord. Die Tasten, die mit NVDA+alt beginnen
 
 ## Einstellungen
 
-In den NVDA-Einstellungen hat die Kategorie Discord App Access zehn Optionen und zwei Schaltflächen:
+In den NVDA-Einstellungen hat die Kategorie Discord App Access elf Optionen und zwei Schaltflächen:
 
 - Lesemodus in der neuen Discord-App verwenden (standardmäßig eingeschaltet). Wenn er ausgeschaltet ist, erstellt das Add-on keine Seite: Sie verwenden Discords eigene Tastaturbedienung (Tab, Pfeiltasten, F6), und alle Tasten von Discord kommen bei Discord an, zum Beispiel Q, R oder E bei einer Nachricht. NVDA+alt+n bewirkt dasselbe. Die ältere App ändert sich nicht.
+- Fokus beim Öffnen eines Kanals (standardmäßig „Im Nachrichtenfeld“): in beiden Apps. In einem Kanal, in dem man nicht schreiben kann, liest die erste Auswahl die letzte Nachricht vor.
 - Neue Nachrichten des geöffneten Kanals automatisch vorlesen (standardmäßig aus): NVDA sagt Autor und Text jeder eintreffenden Nachricht an, während man im Nachrichtenfeld bleibt. In einem sehr aktiven Kanal spricht es oft. NVDA+alt+a macht dasselbe.
 - Neue Nachrichten ansagen als (standardmäßig „Autor und Text“): Autor und Text, nur den Autor oder nur einen kurzen Ton.
 - Höchstzahl der auf einmal vorgelesenen neuen Nachrichten (standardmäßig 5, von 1 bis 20): Treffen mehr gleichzeitig ein, sagt NVDA, wie viele es sind, und liest dann nur die letzten vor.
@@ -92,6 +93,7 @@ Die neueste Version steht zuerst.
 - Neue App: Sie wählen, wie neue Nachrichten angesagt werden (Autor und Text, nur Autor oder ein Ton), wie viele auf einmal vorgelesen werden und wie lang sie sein dürfen.
 - Neue App: Sie wählen, wann die Uhrzeit der Nachrichten gesagt wird.
 - Neue App: Sie wählen die Sprache der Rechtschreibprüfung.
+- Beide Apps: Sie wählen, wohin der Fokus beim Öffnen eines Kanals geht (Nachrichtenfeld, letzte Nachricht oder wo Discord ihn hinsetzt).
 
 #### Behoben
 

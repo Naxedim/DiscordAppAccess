@@ -98,6 +98,10 @@ PHRASES = [
 	"Always",
 	"Spell &checker language:",
 	"Automatic (NVDA's language)",
+	"Focus when a channel &opens:",
+	"In the message field",
+	"On the last message",
+	"Where Discord puts it",
 ]
 
 # Dans l'ordre de PHRASES.
@@ -186,6 +190,10 @@ TRADUCTIONS = {
 		"Toujours",
 		"Lang&ue du correcteur :",
 		"Automatique (langue de NVDA)",
+		"&Focus à l'ouverture d'un salon :",
+		"Dans la zone de message",
+		"Sur le dernier message",
+		"Là où Discord le met",
 	],
 	"de": [
 		"Menü, Pfeiltaste erneut drücken",
@@ -271,6 +279,10 @@ TRADUCTIONS = {
 		"Immer",
 		"Sprache der &Rechtschreibprüfung:",
 		"Automatisch (Sprache von NVDA)",
+		"&Fokus beim Öffnen eines Kanals:",
+		"Im Nachrichtenfeld",
+		"Auf der letzten Nachricht",
+		"Wo Discord ihn hinsetzt",
 	],
 	"es": [
 		"Menú, pulsa la flecha otra vez",
@@ -356,6 +368,10 @@ TRADUCTIONS = {
 		"Siempre",
 		"&Idioma del corrector ortográfico:",
 		"Automático (idioma de NVDA)",
+		"&Foco al abrir un canal:",
+		"En el campo de mensaje",
+		"En el último mensaje",
+		"Donde lo pone Discord",
 	],
 	"pt_BR": [
 		"Menu, pressione a seta novamente",
@@ -441,6 +457,10 @@ TRADUCTIONS = {
 		"Sempre",
 		"&Idioma do corretor ortográfico:",
 		"Automático (idioma do NVDA)",
+		"&Foco ao abrir um canal:",
+		"No campo de mensagem",
+		"Na última mensagem",
+		"Onde o Discord o coloca",
 	],
 	"it": [
 		"Menu, premi di nuovo la freccia",
@@ -526,6 +546,10 @@ TRADUCTIONS = {
 		"Sempre",
 		"Lin&gua del controllo ortografico:",
 		"Automatica (lingua di NVDA)",
+		"&Focus all'apertura di un canale:",
+		"Nel campo del messaggio",
+		"Sull'ultimo messaggio",
+		"Dove lo mette Discord",
 	],
 	"nl": [
 		"Menu, druk opnieuw op de pijl",
@@ -611,6 +635,10 @@ TRADUCTIONS = {
 		"Altijd",
 		"Taal &van de spellingcontrole:",
 		"Automatisch (taal van NVDA)",
+		"&Focus bij het openen van een kanaal:",
+		"In het berichtveld",
+		"Op het laatste bericht",
+		"Waar Discord hem zet",
 	],
 	"pl": [
 		"Menu, naciśnij strzałkę ponownie",
@@ -696,6 +724,10 @@ TRADUCTIONS = {
 		"Zawsze",
 		"&Język sprawdzania pisowni:",
 		"Automatycznie (język NVDA)",
+		"&Fokus po otwarciu kanału:",
+		"W polu wiadomości",
+		"Na ostatniej wiadomości",
+		"Tam, gdzie umieszcza go Discord",
 	],
 	"ru": [
 		"Меню, нажмите стрелку ещё раз",
@@ -781,6 +813,10 @@ TRADUCTIONS = {
 		"Всегда",
 		"&Язык проверки орфографии:",
 		"Автоматически (язык NVDA)",
+		"&Фокус при открытии канала:",
+		"В поле сообщения",
+		"На последнем сообщении",
+		"Там, куда его ставит Discord",
 	],
 	"uk": [
 		"Меню, натисніть стрілку ще раз",
@@ -866,6 +902,10 @@ TRADUCTIONS = {
 		"Завжди",
 		"Мова п&еревірки правопису:",
 		"Автоматично (мова NVDA)",
+		"&Фокус під час відкриття каналу:",
+		"У полі повідомлення",
+		"На останньому повідомленні",
+		"Там, куди його ставить Discord",
 	],
 	"tr": [
 		"Menü, ok tuşuna yeniden basın",
@@ -951,6 +991,10 @@ TRADUCTIONS = {
 		"Her zaman",
 		"Yazım &denetleyicisi dili:",
 		"Otomatik (NVDA'nın dili)",
+		"Bir kanal açıldığında &odak:",
+		"Mesaj alanında",
+		"Son mesajda",
+		"Discord'un koyduğu yerde",
 	],
 	"cs": [
 		"Nabídka, stiskněte šipku znovu",
@@ -1036,6 +1080,10 @@ TRADUCTIONS = {
 		"Vždy",
 		"&Jazyk kontroly pravopisu:",
 		"Automaticky (jazyk NVDA)",
+		"&Fokus při otevření kanálu:",
+		"V poli pro zprávu",
+		"Na poslední zprávě",
+		"Tam, kam ho umístí Discord",
 	],
 	"hu": [
 		"Menü, nyomja meg újra a nyilat",
@@ -1121,6 +1169,10 @@ TRADUCTIONS = {
 		"Mindig",
 		"A &helyesírás-ellenőrző nyelve:",
 		"Automatikus (az NVDA nyelve)",
+		"Fókusz egy &csatorna megnyitásakor:",
+		"Az üzenetmezőben",
+		"Az utolsó üzeneten",
+		"Ahová a Discord teszi",
 	],
 	"ro": [
 		"Meniu, apăsați din nou săgeata",
@@ -1206,6 +1258,10 @@ TRADUCTIONS = {
 		"Întotdeauna",
 		"L&imba verificatorului ortografic:",
 		"Automat (limba NVDA)",
+		"&Focalizarea la deschiderea unui canal:",
+		"În câmpul de mesaj",
+		"Pe ultimul mesaj",
+		"Unde o pune Discord",
 	],
 	"fi": [
 		"Valikko, paina nuolta uudelleen",
@@ -1291,6 +1347,10 @@ TRADUCTIONS = {
 		"Aina",
 		"&Oikoluvun kieli:",
 		"Automaattinen (NVDA:n kieli)",
+		"Ko&hdistus kanavan avautuessa:",
+		"Viestikentässä",
+		"Viimeisimmässä viestissä",
+		"Missä Discord sen pitää",
 	],
 	"sv": [
 		"Meny, tryck på pilen igen",
@@ -1376,6 +1436,10 @@ TRADUCTIONS = {
 		"Alltid",
 		"Sp&råk för stavningskontrollen:",
 		"Automatiskt (NVDA:s språk)",
+		"Fokus när en kanal &öppnas:",
+		"I meddelandefältet",
+		"På det senaste meddelandet",
+		"Där Discord placerar det",
 	],
 	"da": [
 		"Menu, tryk på pilen igen",
@@ -1461,6 +1525,10 @@ TRADUCTIONS = {
 		"Altid",
 		"Sprog &for stavekontrol:",
 		"Automatisk (NVDA's sprog)",
+		"Fokus når en kanal &åbnes:",
+		"I beskedfeltet",
+		"På den seneste besked",
+		"Hvor Discord sætter det",
 	],
 	"nb_NO": [
 		"Meny, trykk på pilen igjen",
@@ -1546,6 +1614,10 @@ TRADUCTIONS = {
 		"Alltid",
 		"Sp&råk for stavekontrollen:",
 		"Automatisk (NVDAs språk)",
+		"Fokus når en kanal &åpnes:",
+		"I meldingsfeltet",
+		"På den siste meldingen",
+		"Der Discord setter det",
 	],
 	"hr": [
 		"Izbornik, ponovno pritisnite strelicu",
@@ -1631,6 +1703,10 @@ TRADUCTIONS = {
 		"Uvijek",
 		"&Jezik provjere pravopisa:",
 		"Automatski (jezik NVDA)",
+		"&Fokus pri otvaranju kanala:",
+		"U polju za poruku",
+		"Na posljednjoj poruci",
+		"Gdje ga postavi Discord",
 	],
 	"lt": [
 		"Meniu, dar kartą paspauskite rodyklę",
@@ -1716,6 +1792,10 @@ TRADUCTIONS = {
 		"Visada",
 		"&Rašybos tikrinimo kalba:",
 		"Automatiškai (NVDA kalba)",
+		"&Fokusas atidarius kanalą:",
+		"Žinutės lauke",
+		"Ties paskutine žinute",
+		"Ten, kur jį nustato Discord",
 	],
 	"el": [
 		"Μενού, πατήστε ξανά το βέλος",
@@ -1801,6 +1881,10 @@ TRADUCTIONS = {
 		"Πάντα",
 		"Γλώσσα &ορθογραφικού ελέγχου:",
 		"Αυτόματα (γλώσσα του NVDA)",
+		"Εστίαση &όταν ανοίγει ένα κανάλι:",
+		"Στο πεδίο μηνύματος",
+		"Στο τελευταίο μήνυμα",
+		"Όπου τη βάζει το Discord",
 	],
 	"bg": [
 		"Меню, натиснете стрелката отново",
@@ -1886,6 +1970,10 @@ TRADUCTIONS = {
 		"Винаги",
 		"&Език на проверката на правописа:",
 		"Автоматично (езикът на NVDA)",
+		"&Фокус при отваряне на канал:",
+		"В полето за съобщение",
+		"На последното съобщение",
+		"Там, където го поставя Discord",
 	],
 	"ja": [
 		"メニュー、矢印キーをもう一度押してください",
@@ -1971,6 +2059,10 @@ TRADUCTIONS = {
 		"常に読み上げる",
 		"スペルチェックの言語(&C):",
 		"自動 (NVDA の言語)",
+		"チャンネルを開いたときのフォーカス(&O):",
+		"メッセージ入力欄",
+		"最後のメッセージ",
+		"Discord が置く場所",
 	],
 	"ko": [
 		"메뉴, 화살표를 다시 누르세요",
@@ -2056,6 +2148,10 @@ TRADUCTIONS = {
 		"항상",
 		"맞춤법 검사 언어(&C):",
 		"자동(NVDA의 언어)",
+		"채널을 열 때의 포커스(&O):",
+		"메시지 입력란",
+		"마지막 메시지",
+		"Discord가 두는 위치",
 	],
 	"zh_CN": [
 		"菜单，请再按一次方向键",
@@ -2141,6 +2237,10 @@ TRADUCTIONS = {
 		"始终",
 		"拼写检查语言(&C):",
 		"自动（NVDA 的语言）",
+		"打开频道时的焦点(&O):",
+		"在消息输入框",
+		"在最后一条消息",
+		"由 Discord 决定",
 	],
 	"zh_TW": [
 		"選單，請再按一次方向鍵",
@@ -2226,6 +2326,10 @@ TRADUCTIONS = {
 		"一律",
 		"拼字檢查語言(&C):",
 		"自動（NVDA 的語言）",
+		"開啟頻道時的焦點(&O):",
+		"在訊息輸入欄",
+		"在最後一則訊息",
+		"由 Discord 決定",
 	],
 	"vi": [
 		"Menu, hãy nhấn lại phím mũi tên",
@@ -2311,6 +2415,10 @@ TRADUCTIONS = {
 		"Luôn luôn",
 		"Ng&ôn ngữ kiểm tra chính tả:",
 		"Tự động (ngôn ngữ của NVDA)",
+		"T&iêu điểm khi mở một kênh:",
+		"Trong ô nhập tin nhắn",
+		"Ở tin nhắn cuối cùng",
+		"Nơi Discord đặt",
 	],
 	"th": [
 		"เมนู กดลูกศรอีกครั้ง",
@@ -2396,6 +2504,10 @@ TRADUCTIONS = {
 		"เสมอ",
 		"ภาษาของตัวตรวจการสะกด(&C):",
 		"อัตโนมัติ (ภาษาของ NVDA)",
+		"โฟกัสเมื่อเปิดช่อง(&O):",
+		"ในช่องพิมพ์ข้อความ",
+		"ที่ข้อความสุดท้าย",
+		"ตำแหน่งที่ Discord วางไว้",
 	],
 	"hi": [
 		"मेनू, तीर कुंजी फिर से दबाएँ",
@@ -2481,6 +2593,10 @@ TRADUCTIONS = {
 		"हमेशा",
 		"वर्तनी जाँचक की भाषा(&C):",
 		"स्वचालित (NVDA की भाषा)",
+		"चैनल खुलने पर फ़ोकस(&O):",
+		"संदेश फ़ील्ड में",
+		"अंतिम संदेश पर",
+		"जहाँ Discord उसे रखे",
 	],
 	"id": [
 		"Menu, tekan panah lagi",
@@ -2566,6 +2682,10 @@ TRADUCTIONS = {
 		"Selalu",
 		"Bahasa pemeriksa &ejaan:",
 		"Otomatis (bahasa NVDA)",
+		"&Fokus saat saluran dibuka:",
+		"Di kolom pesan",
+		"Di pesan terakhir",
+		"Di tempat Discord meletakkannya",
 	],
 }
 
@@ -3165,7 +3285,7 @@ def verifier():
 			"Report who is &typing in the open conversation", "Check for &updates on GitHub automatically",
 			"Also offer &pre-release versions (test versions)", "Check for a &stable update", "Check for a pre-&release",
 			"&Announce new messages as:", "&Maximum number of new messages read at once:", "&Length of new messages:",
-			"Message t&ime:", "Spell &checker language:")]
+			"Message t&ime:", "Spell &checker language:", "Focus when a channel &opens:")]
 		lettresCases = [t[t.index("&") + 1].lower() for t in cases if "&" in t]
 		if len(set(lettresCases)) != len(lettresCases):
 			erreurs.append("%s : deux cases ou boutons des paramètres ont la même lettre" % langue)

@@ -256,6 +256,18 @@ msgstr "A &helyesírás-ellenőrző nyelve:"
 msgid "Automatic (NVDA's language)"
 msgstr "Automatikus (az NVDA nyelve)"
 
+msgid "Focus when a channel &opens:"
+msgstr "Fókusz egy &csatorna megnyitásakor:"
+
+msgid "In the message field"
+msgstr "Az üzenetmezőben"
+
+msgid "On the last message"
+msgstr "Az utolsó üzeneten"
+
+msgid "Where Discord puts it"
+msgstr "Ahová a Discord teszi"
+
 msgid "&Install now"
 msgstr "&Telepítés most"
 

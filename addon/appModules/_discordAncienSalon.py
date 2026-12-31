@@ -4,7 +4,8 @@
 Au changement de serveur, l'ancien Discord met lui-même le focus sur la liste des membres, ou sur la page entière dans un
 salon où l'on n'écrit pas (joueur, 26/12). Comme dans la nouvelle application : le focus va dans le champ, ou à défaut le
 curseur va sur le dernier message, lu. Seulement juste après un changement de salon (le titre de la fenêtre a changé) et
-jamais après une touche : F6 ou Tab vers les membres restent libres.
+jamais après une touche : F6 ou Tab vers les membres restent libres. Le joueur peut choisir le dernier message partout, ou que
+le focus reste où Discord le met (31/12).
 
 Le mode navigation reste (joueur, 27/12) : NVDA mettait le mode formulaire en arrivant dans le champ. Entrée pour écrire.
 
@@ -22,6 +23,7 @@ import textInfos
 from logHandler import log
 
 from appModules._discordCommun import _lire, estPhoenix, titreSansCompteur
+from appModules._discordReglages import ARRIVEE_CHAMP, ARRIVEE_DISCORD, ARRIVEE_MESSAGE, CLE_ARRIVEE, reglage
 
 # Rôles (noms) sur lesquels Discord pose le focus au lieu du champ : une partie de la page, ou toute la page.
 ROLES_CONTENEUR = {"SECTION", "LANDMARK", "REGION", "GROUPING", "DOCUMENT"}
@@ -30,6 +32,8 @@ DELAI_ESSAI = 300
 ESSAIS = 6
 # Essais pendant lesquels on attend que le titre change (il peut suivre le focus de peu).
 ESSAIS_DU_TITRE = 2
+# Dernier message choisi pour l'arrivée : lu après ce nombre d'essais, le temps que Discord ajoute les plus récents.
+ESSAIS_DU_MESSAGE = 3
 # Le titre du salon où l'on s'installe est retenu après ce temps sans autre focus.
 DELAI_NOTER = 1000
 # Le focus demandé arrive dans le champ avant ce délai (secondes) : pas de mode formulaire.
@@ -114,9 +118,10 @@ class ChangementDeSalon:
 			return
 		self._numeroDuFocus += 1
 		self._reprendreLeTitre(tampon)
+		arrivee = reglage(CLE_ARRIVEE)
 		if self._titreNote is None:
 			self._titreNote = titreDuSalon(obj)
-		elif getattr(_lire(obj, "role"), "name", "") in ROLES_CONTENEUR:
+		elif arrivee != ARRIVEE_DISCORD and getattr(_lire(obj, "role"), "name", "") in ROLES_CONTENEUR:
 			core.callLater(DELAI_ESSAI, self._versLeChamp, obj, self._numeroDuFocus, time.monotonic(), ESSAIS)
 			return
 		elif estLeChamp(obj):
@@ -124,6 +129,9 @@ class ChangementDeSalon:
 			debut = time.monotonic()
 			if titreDuSalon(obj) not in (None, self._titreNote):
 				tampon.salonOuvertA = debut
+			if arrivee == ARRIVEE_MESSAGE:
+				core.callLater(DELAI_ESSAI, self._versLeChamp, obj, self._numeroDuFocus, debut, ESSAIS)
+				return
 			core.callLater(DELAI_ESSAI, self._resterEnNavigation, obj, self._numeroDuFocus, debut)
 		core.callLater(DELAI_NOTER, self._noterLeTitre, obj, self._numeroDuFocus)
 
@@ -190,8 +198,11 @@ class ChangementDeSalon:
 				# Le joueur lit ou se déplace déjà : on ne lui prend pas sa place.
 				self._titreNote = titre
 				return
-			champ = champPourEcrire(tampon)
-			if champ is None and essais > 1:
+			champ = champPourEcrire(tampon) if reglage(CLE_ARRIVEE) == ARRIVEE_CHAMP else None
+			messagePret = (
+				reglage(CLE_ARRIVEE) == ARRIVEE_MESSAGE and ESSAIS - essais + 1 >= ESSAIS_DU_MESSAGE
+				and dernierMessage(tampon) is not None)
+			if champ is None and not messagePret and essais > 1:
 				core.callLater(DELAI_ESSAI, self._versLeChamp, obj, numero, debut, essais - 1)
 				return
 			self._titreNote = titre

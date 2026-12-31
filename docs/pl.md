@@ -33,9 +33,10 @@ Te klawisze działają tylko w Discordzie. Te, które zaczynają się od NVDA+al
 
 ## Ustawienia
 
-W ustawieniach NVDA kategoria Discord App Access ma dziesięć opcji i dwa przyciski:
+W ustawieniach NVDA kategoria Discord App Access ma jedenaście opcji i dwa przyciski:
 
 - Używaj trybu przeglądania w nowej aplikacji Discord (domyślnie włączone). Gdy jest wyłączone, dodatek nie tworzy strony: korzystasz z własnego dostępu z klawiatury w Discordzie (Tab, strzałki, F6), a wszystkie klawisze Discorda trafiają do niego, na przykład Q, R lub E na wiadomości. NVDA+alt+n robi to samo. Starsza aplikacja się nie zmienia.
+- Fokus po otwarciu kanału (domyślnie „W polu wiadomości”): w obu aplikacjach. Na kanale, na którym nie można pisać, pierwsza opcja odczytuje ostatnią wiadomość.
 - Czytaj automatycznie nowe wiadomości z otwartego kanału (domyślnie wyłączone): NVDA podaje autora i treść każdej przychodzącej wiadomości, gdy pozostajesz w polu wiadomości. Na bardzo aktywnym kanale mówi często. NVDA+alt+a robi to samo.
 - Zgłaszaj nowe wiadomości jako (domyślnie „Autor i treść”): autor i treść, tylko autor albo tylko krótki dźwięk.
 - Maksymalna liczba nowych wiadomości czytanych naraz (domyślnie 5, od 1 do 20): gdy więcej nadejdzie jednocześnie, NVDA mówi, ile ich jest, a potem czyta tylko ostatnie.
@@ -92,6 +93,7 @@ Najnowsza wersja jest na początku.
 - Nowa aplikacja: wybierasz, jak są zgłaszane nowe wiadomości (autor i treść, tylko autor albo dźwięk), ile jest czytanych naraz i jak długie mogą być.
 - Nowa aplikacja: wybierasz, kiedy podawana jest godzina wiadomości.
 - Nowa aplikacja: wybierasz język sprawdzania pisowni.
+- Obie aplikacje: wybierasz, gdzie trafia fokus po otwarciu kanału (pole wiadomości, ostatnia wiadomość lub tam, gdzie umieszcza go Discord).
 
 #### Poprawki
 

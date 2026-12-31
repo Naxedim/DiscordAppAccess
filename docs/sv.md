@@ -33,9 +33,10 @@ Dessa tangenter fungerar bara i Discord. De som börjar med NVDA+alt kan ändras
 
 ## Inställningar
 
-I NVDA:s inställningar har kategorin Discord App Access tio alternativ och två knappar:
+I NVDA:s inställningar har kategorin Discord App Access elva alternativ och två knappar:
 
 - Använd läsläge i den nya Discord-appen (på som standard). När det är av skapar tillägget ingen sida: du använder Discords egen tangentbordsåtkomst (Tab, piltangenter, F6), och alla Discords tangenter når Discord, till exempel Q, R eller E på ett meddelande. NVDA+alt+n gör detsamma. Den äldre appen ändras inte.
+- Fokus när en kanal öppnas (”I meddelandefältet” som standard): i båda apparna. I en kanal där du inte kan skriva läser det första valet upp det senaste meddelandet.
 - Läs upp nya meddelanden i den öppna kanalen automatiskt (av som standard): NVDA säger författaren och texten för varje meddelande som kommer, medan du stannar i meddelandefältet. I en mycket aktiv kanal talar det ofta. NVDA+alt+a gör samma sak.
 - Meddela nya meddelanden som (”Författare och text” som standard): författaren och texten, endast författaren eller bara ett kort ljud.
 - Högsta antal nya meddelanden som läses upp på en gång (5 som standard, från 1 till 20): när fler kommer samtidigt säger NVDA hur många och läser sedan bara upp de sista.
@@ -92,6 +93,7 @@ Den senaste versionen kommer först.
 - Nya appen: du väljer hur nya meddelanden meddelas (författare och text, endast författare eller ett ljud), hur många som läses upp på en gång och hur långa de får vara.
 - Nya appen: du väljer när meddelandenas tid sägs.
 - Nya appen: du väljer språk för stavningskontrollen.
+- Båda apparna: du väljer vart fokus går när en kanal öppnas (meddelandefältet, det senaste meddelandet eller där Discord placerar det).
 
 #### Rättat
 

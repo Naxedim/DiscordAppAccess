@@ -33,9 +33,10 @@ Bu tuşlar yalnızca Discord'da çalışır. NVDA+alt ile başlayanlar değişti
 
 ## Ayarlar
 
-NVDA ayarlarında Discord App Access kategorisinin on seçeneği ve iki düğmesi vardır:
+NVDA ayarlarında Discord App Access kategorisinin on bir seçeneği ve iki düğmesi vardır:
 
 - Yeni Discord uygulamasında tarama kipini kullan (varsayılan olarak açık). Kapalıyken eklenti sayfa oluşturmaz: Discord'un kendi klavye erişimini (Tab, oklar, F6) kullanırsınız ve Discord'un tüm tuşları ona ulaşır, örneğin bir mesajda Q, R veya E. NVDA+alt+n aynı şeyi yapar. Eski uygulama değişmez.
+- Bir kanal açıldığında odak (varsayılan olarak “Mesaj alanında”): her iki uygulamada. Yazamadığınız bir kanalda ilk seçenek son mesajı okur.
 - Açık kanaldaki yeni mesajları otomatik oku (varsayılan olarak kapalı): siz mesaj alanında kalırken NVDA gelen her mesajın yazarını ve metnini söyler. Çok hareketli bir kanalda sık sık konuşur. NVDA+alt+a da aynı işi yapar.
 - Yeni mesajları şöyle bildir (varsayılan olarak “Yazar ve metin”): yazar ve metin, yalnızca yazar veya yalnızca kısa bir ses.
 - Bir kerede okunan en fazla yeni mesaj sayısı (varsayılan olarak 5, 1 ile 20 arasında): aynı anda daha fazlası geldiğinde NVDA kaç tane olduğunu söyler, sonra yalnızca sonuncuları okur.
@@ -92,6 +93,7 @@ En yeni sürüm en üsttedir.
 - Yeni uygulama: yeni mesajların nasıl bildirileceğini (yazar ve metin, yalnızca yazar veya bir ses), bir kerede kaç tanesinin okunacağını ve ne kadar uzun olabileceklerini siz seçersiniz.
 - Yeni uygulama: mesaj saatinin ne zaman söyleneceğini siz seçersiniz.
 - Yeni uygulama: yazım denetleyicisinin dilini siz seçersiniz.
+- Her iki uygulama: bir kanal açıldığında odağın nereye gideceğini seçersiniz (mesaj alanı, son mesaj veya Discord'un koyduğu yer).
 
 #### Düzeltmeler
 

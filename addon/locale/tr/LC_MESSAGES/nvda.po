@@ -256,6 +256,18 @@ msgstr "Yazım &denetleyicisi dili:"
 msgid "Automatic (NVDA's language)"
 msgstr "Otomatik (NVDA'nın dili)"
 
+msgid "Focus when a channel &opens:"
+msgstr "Bir kanal açıldığında &odak:"
+
+msgid "In the message field"
+msgstr "Mesaj alanında"
+
+msgid "On the last message"
+msgstr "Son mesajda"
+
+msgid "Where Discord puts it"
+msgstr "Discord'un koyduğu yerde"
+
 msgid "&Install now"
 msgstr "Şimdi y&ükle"
 

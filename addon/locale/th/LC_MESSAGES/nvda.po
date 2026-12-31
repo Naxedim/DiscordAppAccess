@@ -256,6 +256,18 @@ msgstr "ภาษาของตัวตรวจการสะกด(&C):"
 msgid "Automatic (NVDA's language)"
 msgstr "อัตโนมัติ (ภาษาของ NVDA)"
 
+msgid "Focus when a channel &opens:"
+msgstr "โฟกัสเมื่อเปิดช่อง(&O):"
+
+msgid "In the message field"
+msgstr "ในช่องพิมพ์ข้อความ"
+
+msgid "On the last message"
+msgstr "ที่ข้อความสุดท้าย"
+
+msgid "Where Discord puts it"
+msgstr "ตำแหน่งที่ Discord วางไว้"
+
 msgid "&Install now"
 msgstr "ติดตั้งทันที(&I)"
 

@@ -4712,6 +4712,34 @@ class RelectureLegere(unittest.TestCase):
 		# Demande du joueur : le curseur sur le dernier message, lu, pour lire facilement les derniers.
 		self.assertEqual(self.lus, ["bonjour"])
 
+	def _choisir(self, arrivee):
+		config = sys.modules["config"]
+		self.addCleanup(setattr, config, "conf", config.conf)
+		config.conf = {"discordAppAccess": {"channelFocus": arrivee}}
+
+	def test_arrivee_sur_le_dernier_message(self):
+		# Joueur, 31/12 : au choix. Le champ est là dès le début, le focus n'y va pas ; lu une fois, à la relecture différée.
+		self._choisir("message")
+		document = self._salonOuvert(1)
+		self.assertEqual((self.mis, self.lus, len(self.programmes)), ([], [], 1))
+		while self.programmes:
+			self.programmes.pop()
+			document._relireSiVivant()
+		self.assertEqual((self.mis, self.lus, len(self.relectures)), ([], ["bonjour"], 2))
+
+	def test_arrivee_sur_le_dernier_message_pas_apres_une_touche(self):
+		self._choisir("message")
+		document = self._salonOuvert(1)
+		document._derniereToucheVoulue = document._salonOuvertA + 1
+		document._relireSiVivant()
+		self.assertEqual((self.mis, self.lus), ([], []))
+
+	def test_arrivee_laissee_a_discord(self):
+		self._choisir("discord")
+		document = self._salonOuvert(1)
+		document._relireSiVivant()
+		self.assertEqual((self.mis, self.lus, document._focusAEcrire), ([], [], False))
+
 	def test_dernier_message_pas_lu_hors_de_discord(self):
 		document = self._salonOuvert(None, avis=True)
 		self.focus = "autre fenêtre"

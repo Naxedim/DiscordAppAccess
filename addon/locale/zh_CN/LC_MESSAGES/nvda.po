@@ -256,6 +256,18 @@ msgstr "拼写检查语言(&C):"
 msgid "Automatic (NVDA's language)"
 msgstr "自动（NVDA 的语言）"
 
+msgid "Focus when a channel &opens:"
+msgstr "打开频道时的焦点(&O):"
+
+msgid "In the message field"
+msgstr "在消息输入框"
+
+msgid "On the last message"
+msgstr "在最后一条消息"
+
+msgid "Where Discord puts it"
+msgstr "由 Discord 决定"
+
 msgid "&Install now"
 msgstr "立即安装(&I)"
 

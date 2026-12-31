@@ -33,9 +33,10 @@ Disse taster virker kun i Discord. Dem, der begynder med NVDA+alt, kan ændres: 
 
 ## Indstillinger
 
-I NVDA's indstillinger har kategorien Discord App Access ti valgmuligheder og to knapper:
+I NVDA's indstillinger har kategorien Discord App Access elleve valgmuligheder og to knapper:
 
 - Brug gennemsynstilstand i den nye Discord-app (slået til som standard). Når den er slået fra, laver tilføjelsen ingen side: du bruger Discords egen tastaturadgang (Tab, piletaster, F6), og alle Discords taster når frem til Discord, for eksempel Q, R eller E på en besked. NVDA+alt+n gør det samme. Det ældre program ændres ikke.
+- Fokus når en kanal åbnes ("I beskedfeltet" som standard): i begge programmer. I en kanal, hvor du ikke kan skrive, læser det første valg den seneste besked op.
 - Læs nye beskeder i den åbne kanal op automatisk (slået fra som standard): NVDA siger forfatteren og teksten på hver besked, der kommer, mens du bliver i beskedfeltet. I en meget aktiv kanal taler den ofte. NVDA+alt+a gør det samme.
 - Oplys nye beskeder som (Forfatter og tekst som standard): forfatteren og teksten, kun forfatteren, eller kun en kort lyd.
 - Højeste antal nye beskeder, der læses op på én gang (5 som standard, fra 1 til 20): når der kommer flere samtidig, siger NVDA hvor mange og læser derefter kun de sidste op.
@@ -92,6 +93,7 @@ Den nyeste version står først.
 - Nyt program: du vælger, hvordan nye beskeder oplyses (forfatter og tekst, kun forfatter eller en lyd), hvor mange der læses op på én gang, og hvor lange de må være.
 - Nyt program: du vælger, hvornår beskedernes tidspunkt siges.
 - Nyt program: du vælger sproget for stavekontrollen.
+- Begge programmer: du vælger, hvor fokus går hen, når en kanal åbnes (beskedfeltet, den seneste besked, eller hvor Discord sætter det).
 
 #### Rettet
 

@@ -256,6 +256,18 @@ msgstr "Sprache der &Rechtschreibprüfung:"
 msgid "Automatic (NVDA's language)"
 msgstr "Automatisch (Sprache von NVDA)"
 
+msgid "Focus when a channel &opens:"
+msgstr "&Fokus beim Öffnen eines Kanals:"
+
+msgid "In the message field"
+msgstr "Im Nachrichtenfeld"
+
+msgid "On the last message"
+msgstr "Auf der letzten Nachricht"
+
+msgid "Where Discord puts it"
+msgstr "Wo Discord ihn hinsetzt"
+
 msgid "&Install now"
 msgstr "Jetzt &installieren"
 

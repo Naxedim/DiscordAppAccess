@@ -33,9 +33,10 @@ These keys work only in Discord. Those that start with NVDA+alt can be changed: 
 
 ## Settings
 
-In NVDA's settings, the Discord App Access category has ten options and two buttons:
+In NVDA's settings, the Discord App Access category has eleven options and two buttons:
 
 - Use browse mode in the new Discord app (on by default). When it is off, the add-on makes no page: you use Discord's own keyboard access (Tab, arrows, F6), and all of Discord's keys reach it, such as Q, R or E on a message. NVDA+alt+n does the same. The older app does not change.
+- Focus when a channel opens (In the message field by default): in both apps. In a channel where you cannot write, the first choice reads the last message.
 - Read new messages of the open channel automatically (off by default): NVDA says the author and the text of each message that arrives, while you stay in the message field. In a very active channel, it speaks often. NVDA+alt+a does the same.
 - Announce new messages as (Author and text by default): the author and the text, the author only, or a short sound only.
 - Maximum number of new messages read at once (5 by default, from 1 to 20): when more arrive together, NVDA says how many, then reads only the last ones.
@@ -92,6 +93,7 @@ The most recent version comes first.
 - New app: you choose how new messages are announced (author and text, author only, or a sound), how many are read at once, and how long they can be.
 - New app: you choose when the time of messages is said.
 - New app: you choose the language of the spell checker.
+- Both apps: you choose where the focus goes when a channel opens (message field, last message, or where Discord puts it).
 
 #### Fixed
 

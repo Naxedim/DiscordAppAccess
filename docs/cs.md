@@ -33,9 +33,10 @@ Tyto klávesy fungují pouze v Discordu. Ty, které začínají NVDA+alt, lze zm
 
 ## Nastavení
 
-V nastavení NVDA má kategorie Discord App Access deset voleb a dvě tlačítka:
+V nastavení NVDA má kategorie Discord App Access jedenáct voleb a dvě tlačítka:
 
 - Používat režim prohlížení v nové aplikaci Discord (ve výchozím stavu zapnuto). Když je vypnuto, doplněk nevytváří žádnou stránku: používáte vlastní přístup Discordu z klávesnice (Tab, šipky, F6) a všechny klávesy Discordu k němu dorazí, například Q, R nebo E na zprávě. NVDA+alt+n dělá totéž. Starší aplikace se nemění.
+- Fokus při otevření kanálu (ve výchozím nastavení „V poli pro zprávu“): v obou aplikacích. V kanálu, kde nemůžete psát, první volba přečte poslední zprávu.
 - Automaticky číst nové zprávy otevřeného kanálu (ve výchozím stavu vypnuto): NVDA řekne autora a text každé příchozí zprávy, zatímco zůstáváte v poli zprávy. Ve velmi aktivním kanálu mluví často. NVDA+alt+a dělá totéž.
 - Oznamovat nové zprávy jako (ve výchozím stavu „Autor a text“): autor a text, pouze autor, nebo jen krátký zvuk.
 - Maximální počet nových zpráv čtených najednou (ve výchozím stavu 5, od 1 do 20): když jich přijde více najednou, NVDA řekne kolik a pak přečte jen ty poslední.
@@ -92,6 +93,7 @@ Nejnovější verze je uvedena jako první.
 - Nová aplikace: vyberete si, jak se oznamují nové zprávy (autor a text, pouze autor, nebo zvuk), kolik se jich přečte najednou a jak dlouhé mohou být.
 - Nová aplikace: vyberete si, kdy se říká čas zpráv.
 - Nová aplikace: vyberete si jazyk kontroly pravopisu.
+- Obě aplikace: vyberete si, kam přejde fokus při otevření kanálu (pole pro zprávu, poslední zpráva, nebo tam, kam ho umístí Discord).
 
 #### Opravy
 

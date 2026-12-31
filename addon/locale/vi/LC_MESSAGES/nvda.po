@@ -256,6 +256,18 @@ msgstr "Ng&ôn ngữ kiểm tra chính tả:"
 msgid "Automatic (NVDA's language)"
 msgstr "Tự động (ngôn ngữ của NVDA)"
 
+msgid "Focus when a channel &opens:"
+msgstr "T&iêu điểm khi mở một kênh:"
+
+msgid "In the message field"
+msgstr "Trong ô nhập tin nhắn"
+
+msgid "On the last message"
+msgstr "Ở tin nhắn cuối cùng"
+
+msgid "Where Discord puts it"
+msgstr "Nơi Discord đặt"
+
 msgid "&Install now"
 msgstr "&Cài đặt ngay"
 

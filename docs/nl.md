@@ -33,9 +33,10 @@ Deze toetsen werken alleen in Discord. De toetsen die met NVDA+alt beginnen, kun
 
 ## Instellingen
 
-In de NVDA-instellingen heeft de categorie Discord App Access tien opties en twee knoppen:
+In de NVDA-instellingen heeft de categorie Discord App Access elf opties en twee knoppen:
 
 - Bladermodus gebruiken in de nieuwe Discord-app (standaard ingeschakeld). Als deze is uitgeschakeld, maakt de add-on geen pagina: u gebruikt de eigen toetsenbordtoegang van Discord (Tab, pijltoetsen, F6) en alle toetsen van Discord komen bij Discord aan, zoals Q, R of E op een bericht. NVDA+alt+n doet hetzelfde. De oudere app verandert niet.
+- Focus bij het openen van een kanaal (standaard ‘In het berichtveld’): in beide apps. In een kanaal waar u niet kunt schrijven, leest de eerste keuze het laatste bericht voor.
 - Nieuwe berichten van het geopende kanaal automatisch voorlezen (standaard uit): NVDA zegt de auteur en de tekst van elk bericht dat binnenkomt, terwijl je in het berichtveld blijft. In een heel actief kanaal praat het vaak. NVDA+alt+a doet hetzelfde.
 - Nieuwe berichten melden als (standaard “Auteur en tekst”): de auteur en de tekst, alleen de auteur, of alleen een kort geluid.
 - Maximaal aantal nieuwe berichten dat in één keer wordt voorgelezen (standaard 5, van 1 tot 20): als er meer tegelijk binnenkomen, zegt NVDA hoeveel het er zijn en leest dan alleen de laatste voor.
@@ -92,6 +93,7 @@ De nieuwste versie staat bovenaan.
 - Nieuwe app: u kiest hoe nieuwe berichten worden gemeld (auteur en tekst, alleen de auteur, of een geluid), hoeveel er in één keer worden voorgelezen en hoe lang ze mogen zijn.
 - Nieuwe app: u kiest wanneer de tijd van berichten wordt gezegd.
 - Nieuwe app: u kiest de taal van de spellingcontrole.
+- Beide apps: u kiest waar de focus naartoe gaat bij het openen van een kanaal (berichtveld, laatste bericht of waar Discord hem zet).
 
 #### Opgelost
 

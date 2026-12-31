@@ -256,6 +256,18 @@ msgstr "Γλώσσα &ορθογραφικού ελέγχου:"
 msgid "Automatic (NVDA's language)"
 msgstr "Αυτόματα (γλώσσα του NVDA)"
 
+msgid "Focus when a channel &opens:"
+msgstr "Εστίαση &όταν ανοίγει ένα κανάλι:"
+
+msgid "In the message field"
+msgstr "Στο πεδίο μηνύματος"
+
+msgid "On the last message"
+msgstr "Στο τελευταίο μήνυμα"
+
+msgid "Where Discord puts it"
+msgstr "Όπου τη βάζει το Discord"
+
 msgid "&Install now"
 msgstr "&Εγκατάσταση τώρα"
 

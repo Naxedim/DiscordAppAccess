@@ -256,6 +256,18 @@ msgstr "맞춤법 검사 언어(&C):"
 msgid "Automatic (NVDA's language)"
 msgstr "자동(NVDA의 언어)"
 
+msgid "Focus when a channel &opens:"
+msgstr "채널을 열 때의 포커스(&O):"
+
+msgid "In the message field"
+msgstr "메시지 입력란"
+
+msgid "On the last message"
+msgstr "마지막 메시지"
+
+msgid "Where Discord puts it"
+msgstr "Discord가 두는 위치"
+
 msgid "&Install now"
 msgstr "지금 설치(&I)"
 

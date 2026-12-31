@@ -147,6 +147,36 @@ class SalonDeLAncien(unittest.TestCase):
 		self._attendre()
 		self.assertEqual(self.fait, [])
 
+	def _choisir(self, arrivee, messages=True):
+		config = sys.modules["config"]
+		self.addCleanup(setattr, config, "conf", config.conf)
+		config.conf = {"discordAppAccess": {"channelFocus": arrivee}}
+		remplace = unittest.mock.patch.object(self.module, "dernierMessage", lambda tampon: messages or None)
+		remplace.start()
+		self.addCleanup(remplace.stop)
+
+	def test_arrivee_sur_le_dernier_message(self):
+		self._choisir("message")
+		self.titre = "#salon-2 | Serveur"
+		self._focus("SECTION")
+		self.assertEqual(self._attendre(), self.module.ESSAIS_DU_MESSAGE)
+		# Discord met lui-même le focus dans le champ (message privé) : le dernier message aussi.
+		self.titre = "@ami"
+		self._champFocalise()
+		self._attendre()
+		self.assertEqual(self.fait, ["dernier message"] * 2)
+		# Même salon : Tab vers le champ, on n'y touche pas.
+		self._champFocalise()
+		self._attendre()
+		self.assertEqual(len(self.fait), 2)
+
+	def test_arrivee_laissee_a_discord(self):
+		self._choisir("discord")
+		self.titre = "#salon-2 | Serveur"
+		self._focus("SECTION")
+		self._attendre()
+		self.assertEqual((self.fait, self.salon._titreNote), ([], self.titre))
+
 	def test_titre_qui_suit_le_focus(self):
 		self._focus("SECTION")
 		_delai, fonction, arguments = self.attente.pop(0)
@@ -1183,10 +1213,10 @@ class RechercheDepuisLesParametres(unittest.TestCase):
 
 	def test_boutons_du_panneau(self):
 		self.assertEqual(self._panneau(False),
-			(12, ["Chercher une mise à jour &stable", "&Chercher une préversion"], [False, True]))
+			(13, ["Chercher une mise à jour &stable", "&Chercher une préversion"], [False, True]))
 
 	def test_pas_de_boutons_si_le_store_met_a_jour(self):
-		self.assertEqual(self._panneau(True), (8, [], []))
+		self.assertEqual(self._panneau(True), (9, [], []))
 
 	def test_langue_du_correcteur_dans_le_panneau(self):
 		section = self.config.conf["discordAppAccess"]
@@ -1205,20 +1235,21 @@ class RechercheDepuisLesParametres(unittest.TestCase):
 
 	def test_lecture_des_messages_dans_le_panneau(self):
 		section = self.config.conf["discordAppAccess"]
-		section.update(newMessageStyle="author", newMessagesMax=8, newMessageLength=200, messageTime="always")
+		section.update(newMessageStyle="author", newMessagesMax=8, newMessageLength=200, messageTime="always", channelFocus="message")
 		self._panneau(True)
 		self.assertEqual([liste.textes[liste.valeur] for _cle, _valeurs, liste in self.panneau.listes],
-			["Auteur seul", "Au plus 200 caractères", "Toujours", "Automatique (langue de NVDA)"])
+			["Sur le dernier message", "Auteur seul", "Au plus 200 caractères", "Toujours", "Automatique (langue de NVDA)"])
 		# Rien touché : rien ne change. Puis d'autres choix.
 		self.panneau.onSave()
 		self.assertEqual([section[c] for c in ("newMessageStyle", "newMessagesMax", "newMessageLength", "messageTime")],
 			["author", 8, 200, "always"])
-		for (_cle, _valeurs, liste), rang in zip(self.panneau.listes, (2, 0, 0)):
+		for (_cle, _valeurs, liste), rang in zip(self.panneau.listes, (2, 2, 0, 0)):
 			liste.SetSelection(rang)
 		self.panneau.nombreMaximal.valeur = 3
 		self.panneau.onSave()
 		self.assertEqual([section[c] for c in ("newMessageStyle", "newMessagesMax", "newMessageLength", "messageTime")],
 			["sound", 3, 0, "never"])
+		self.assertEqual(section["channelFocus"], "discord")
 
 
 class EssaisModeNavigation(unittest.TestCase):
@@ -1341,7 +1372,8 @@ class EssaisModeNavigation(unittest.TestCase):
 			"readNewMessages": "boolean(default=False)", "reportTyping": "boolean(default=True)",
 			"newMessageStyle": "option(full, author, sound, default=full)", "newMessagesMax": "integer(default=5, min=1, max=20)",
 			"newMessageLength": "integer(default=0, min=0)",
-			"messageTime": "option(never, rereading, always, default=rereading)", "spellingLanguage": "string(default='')"})
+			"messageTime": "option(never, rereading, always, default=rereading)", "spellingLanguage": "string(default='')",
+			"channelFocus": "option(field, message, discord, default=field)"})
 
 
 if __name__ == "__main__":
