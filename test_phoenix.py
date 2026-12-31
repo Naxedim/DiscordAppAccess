@@ -5441,6 +5441,23 @@ class EssaisAncres(unittest.TestCase):
 			ancre("channel", "a", "Ici", "1")]
 		self.assertEqual([a["nom"] for a in self.ancres.rangees(ancres, "Ici", "1")], ["a", "z", "Autre", "b"])
 
+	def test_boite_toujours_regroupee_par_serveur(self):
+		"""Joueur, 31/12. Nom du serveur manquant, changé, absent du numéro, ou le même pour deux serveurs ; messages privés."""
+		def ancre(nom, serveur, guilde, genre="channel"):
+			return {"genre": genre, "nom": nom, "serveur": serveur, "guilde": guilde, "adresse": None}
+		ancres = [
+			ancre("a", "Même", "1"), ancre("b", "Même", "2"), ancre("c", "Même", "1"), ancre("d", "Même", "2"),
+			ancre("e", "", "3"), ancre("f", "Zoo", "3"), ancre("g", "Avant", "4"), ancre("h", "Après", "4"), ancre("i", "Bar", "5"),
+			ancre("j", "", "@me"), ancre("k", "", "6"), ancre("l", "", "@me"), ancre("m", "", "6"),
+			ancre("Zoo", "Zoo", None, "server")]
+		for ouvert in ((None, None), ("Même", "2"), ("Zoo", "3"), ("", "@me")):
+			for liste in (ancres, ancres[::-1], ancres[7:] + ancres[:7]):
+				groupes = [a["guilde"] or "3" for a in self.ancres.rangees(liste, *ouvert)]
+				suite = [g for rang, g in enumerate(groupes) if rang == 0 or groupes[rang - 1] != g]
+				self.assertEqual(sorted(suite), ["1", "2", "3", "4", "5", "6", "@me"])
+				if ouvert[1]:
+					self.assertEqual(suite[0], ouvert[1])
+
 	def test_noms(self):
 		a = self.ancres
 		self.assertEqual(a.nomDuSalon("non lu, général (salon textuel)", ["Salon textuel", "général"]), "général")

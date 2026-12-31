@@ -125,9 +125,7 @@ def cle(ancre):
 
 
 def estIci(ancre, serveur, guilde):
-	"""Vrai si l'ancre est un salon du serveur ouvert (ou un message privé quand ils sont ouverts)."""
-	if ancre["genre"] == SERVEUR:
-		return False
+	"""Vrai si l'ancre est celle du serveur ouvert ou d'un de ses salons (ou un message privé quand ils sont ouverts)."""
 	if ancre.get("guilde") and guilde:
 		return ancre["guilde"] == guilde
 	return ancre["serveur"] == serveur
@@ -136,8 +134,7 @@ def estIci(ancre, serveur, guilde):
 def tour(ancres, serveur, guilde):
 	"""Les ancres du serveur ouvert, lui compris s'il est marqué : NVDA+alt+q et w n'en sortent pas (joueur, 31/12), seule la
 	liste des ancres change de serveur."""
-	return [a for a in rangees(ancres, serveur, guilde) if estIci(a, serveur, guilde) or (
-		a["genre"] == SERVEUR and a["serveur"] == serveur)]
+	return [a for a in rangees(ancres, serveur, guilde) if estIci(a, serveur, guilde)]
 
 
 def voisine(ancres, derniere, sens):
@@ -149,10 +146,15 @@ def voisine(ancres, derniere, sens):
 
 
 def rangees(ancres, serveur, guilde):
-	"""Pour la boîte de dialogue : le serveur ouvert d'abord, puis serveur par serveur, le serveur avant ses salons."""
+	"""Pour la boîte de dialogue : le serveur ouvert d'abord, puis serveur par serveur, le serveur avant ses salons. Toujours
+	regroupées (joueur, 31/12) : par le numéro du serveur, son nom pouvant manquer, avoir changé ou servir à deux serveurs."""
+	numeros = {a["serveur"]: a["guilde"] for a in ancres if a["serveur"] and a.get("guilde")}
+	noms = {a["guilde"]: a["serveur"] for a in ancres if a["serveur"] and a.get("guilde")}
+
 	def ordre(ancre):
-		ici = estIci(ancre, serveur, guilde) or (ancre["genre"] == SERVEUR and ancre["serveur"] == serveur)
-		return (not ici, ancre["serveur"].casefold(), ancre["genre"] != SERVEUR, ancre["nom"].casefold())
+		numero = ancre.get("guilde") or numeros.get(ancre["serveur"], "")
+		groupe = noms.get(numero, ancre["serveur"]).casefold()
+		return (not estIci(ancre, serveur, guilde), groupe, numero, ancre["genre"] != SERVEUR, ancre["nom"].casefold())
 	return sorted(ancres, key=ordre)
 
 
