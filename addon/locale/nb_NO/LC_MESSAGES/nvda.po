@@ -313,9 +313,6 @@ msgstr "Anker lagt til: {name}"
 msgid "Anchor removed: {name}"
 msgstr "Anker fjernet: {name}"
 
-msgid "No anchors on this server"
-msgstr "Ingen ankere på denne serveren"
-
 msgid "No anchors saved"
 msgstr "Ingen ankere lagret"
 

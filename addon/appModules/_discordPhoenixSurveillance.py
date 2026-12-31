@@ -23,7 +23,7 @@ except ImportError:  # pragma: no cover
 		return False
 
 from ._discordCommun import avertir, repond, titreSansCompteur
-from ._discordReglages import ARRIVEE_CHAMP, ARRIVEE_MESSAGE, CLE_ARRIVEE, reglage
+from ._discordReglages import ARRIVEE_CHAMP, ARRIVEE_DISCORD, ARRIVEE_MESSAGE, CLE_ARRIVEE, reglage
 from . import _discordPhoenixPage as pagePhoenix
 from . import _discordPhoenixReperes as reperes
 from ._discordPhoenixLecture import (
@@ -73,6 +73,8 @@ AGE_MAX_AVANT_TOUCHE = 0.3
 # à l'autre, les relectures complètes ne s'empilent plus (Phoenix a déjà planté sous des lectures UIA rapprochées
 # juste après un changement d'onglet, 15/12). La sonde voit ensuite ce qui arrive plus tard.
 DELAI_APRES_CHANGEMENT = 1000
+# Secondes : le temps laissé à un serveur pour s'ouvrir quand il l'est pour une ancre (arriveeSansFocus).
+DUREE_ANCRE_DEMANDEE = 10
 # Page du nouveau salon lue il y a moins de ce temps (secondes), pour une autre raison : pas relue tout de suite.
 AGE_DEJA_LU = 0.5
 # Discord figé (il ne traite plus ses messages) : rien n'est lu, nouvel essai après ce délai (millisecondes).
@@ -176,10 +178,21 @@ class Surveillance:
 		# comme Discord dans un navigateur. Sinon (zone pas encore là), à la relecture différée.
 		# Autre choix possible (joueur, 31/12). Le dernier message : à la relecture différée seulement, Phoenix montre d'abord
 		# les messages qu'il a gardés, puis ajoute les autres.
-		arrivee = reglage(CLE_ARRIVEE)
+		arrivee = ARRIVEE_DISCORD if self._arriveePourUneAncre() else reglage(CLE_ARRIVEE)
 		self._focusAEcrire = arrivee == ARRIVEE_MESSAGE or (arrivee == ARRIVEE_CHAMP and not self._focusDansLaZone())
 		self._essaisZone = ESSAIS_ZONE
 		self._programmerApresChangement()
+
+	def arriveeSansFocus(self):
+		"""Le prochain salon s'ouvre avec son serveur, pour mettre le focus sur une ancre (_discordPhoenixAncres) : ni le champ
+		pour écrire ni le dernier message ne doivent le prendre."""
+		self._ancreDemandeeA = time.monotonic()
+
+	def _arriveePourUneAncre(self):
+		"""Une touche depuis (Entrée sur l'ancre atteinte) : c'est le joueur qui ouvre, son réglage compte de nouveau."""
+		demande = getattr(self, "_ancreDemandeeA", None)
+		return demande is not None and time.monotonic() - demande < DUREE_ANCRE_DEMANDEE and (
+			demande > getattr(self, "_derniereToucheVoulue", 0))
 
 	def _programmerApresChangement(self):
 		precedent = getattr(self, "_minuteurChangement", None)

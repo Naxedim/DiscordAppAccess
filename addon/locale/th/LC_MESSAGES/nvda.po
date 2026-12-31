@@ -313,9 +313,6 @@ msgstr "เพิ่มจุดยึดแล้ว: {name}"
 msgid "Anchor removed: {name}"
 msgstr "ลบจุดยึดแล้ว: {name}"
 
-msgid "No anchors on this server"
-msgstr "ไม่มีจุดยึดบนเซิร์ฟเวอร์นี้"
-
 msgid "No anchors saved"
 msgstr "ไม่มีจุดยึดที่บันทึกไว้"
 

@@ -313,9 +313,6 @@ msgstr "Kirjanmerkki lisätty: {name}"
 msgid "Anchor removed: {name}"
 msgstr "Kirjanmerkki poistettu: {name}"
 
-msgid "No anchors on this server"
-msgstr "Tällä palvelimella ei ole kirjanmerkkejä"
-
 msgid "No anchors saved"
 msgstr "Ei tallennettuja kirjanmerkkejä"
 

@@ -313,9 +313,6 @@ msgstr "Âncora adicionada: {name}"
 msgid "Anchor removed: {name}"
 msgstr "Âncora removida: {name}"
 
-msgid "No anchors on this server"
-msgstr "Nenhuma âncora neste servidor"
-
 msgid "No anchors saved"
 msgstr "Nenhuma âncora salva"
 

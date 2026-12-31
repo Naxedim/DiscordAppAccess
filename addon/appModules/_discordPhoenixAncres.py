@@ -9,8 +9,8 @@ Ce que Phoenix donne (relevé du 31/12) :
 - salon écrit ou message privé : lien « sidebar-channel » (AutomationId), dont la valeur est l'adresse
   /channels/SERVEUR/SALON : elle ne change pas quand le salon est renommé ;
 - salon vocal : bouton « sidebar-channel », sans adresse. Reconnu à son nom ; jamais ouvert d'ici, ce serait s'y connecter ;
-- serveur : élément « rail-guild », avec seulement un nom, précédé des non lus dans la langue de Discord (« Message non lu,
-  NOM »). Le nom seul vient du titre de la fenêtre, donc du serveur ouvert.
+- serveur : élément « rail-guild », avec seulement un nom, précédé des non lus et suivi de l'appel vocal en cours, dans la
+  langue de Discord (« Message non lu, NOM, Appel vocal actif »). Le nom seul vient du titre de la fenêtre, donc du serveur ouvert.
 Un salon hors de la vue ou dans une catégorie repliée n'est pas dans l'arbre : la liste est parcourue à la molette ; une
 catégorie n'est jamais dépliée.
 
@@ -59,6 +59,8 @@ PAS_DEFILEMENT = 180
 # (15/12). Une première attente, puis des regards plus espacés.
 PAS_APRES_OUVERTURE = 600
 PAS_OUVERTURE = 300
+# Serveur ouvert pour une ancre : le focus y est-il encore, ce temps après ? Seulement pour le journal.
+DELAI_CONTROLE_FOCUS = 1500
 # Secondes : retour de Discord au premier plan, ouverture d'un serveur, liste des salons au complet, trajet entier.
 ATTENTE_PREMIER_PLAN = 2.0
 ATTENTE_SERVEUR = 8.0
@@ -78,19 +80,19 @@ def _propre(texte):
 	return (texte or "").replace("\xa0", " ").strip()
 
 
-def finitPar(nomDansLaListe, nom):
-	"""Vrai si l'élément de la liste des serveurs est ce serveur, avec ou sans ses non lus devant."""
-	entier, nom = _propre(nomDansLaListe), _propre(nom)
-	if not nom or not entier.endswith(nom):
-		return False
-	avant = entier[:-len(nom)]
-	return not avant or not avant[-1].isalnum()
+def porteLeNom(nomDansLaListe, nom):
+	"""Vrai si l'élément de la liste des serveurs est ce serveur, avec ou sans ses non lus devant et « , Appel vocal actif »
+	derrière (relevé du 31/12 au soir : le nom ne finissait plus celui de l'élément, le serveur n'était pas reconnu)."""
+	nom = _propre(nom)
+	return bool(nom) and re.search(r"(?:^|[\W_])" + re.escape(nom) + r"(?:$|\s*[,،、，])", _propre(nomDansLaListe)) is not None
 
 
 def rangDuServeur(noms, nom):
-	"""Le rang du serveur dans la liste : le même nom d'abord, sinon le plus court qui finit ainsi. None s'il n'y est pas."""
-	rangs = [rang for rang, vu in enumerate(noms) if finitPar(vu, nom)]
-	return min(rangs, key=lambda rang: len(_propre(noms[rang]))) if rangs else None
+	"""Le rang du serveur dans la liste : le nom entre deux virgules d'abord, puis le plus court. None s'il n'y est pas."""
+	def ordre(rang):
+		vu = _propre(noms[rang])
+		return (re.search(r"(?:^|[,،、，]\s*)" + re.escape(_propre(nom)), vu) is None, len(vu))
+	return min((rang for rang, vu in enumerate(noms) if porteLeNom(vu, nom)), key=ordre, default=None)
 
 
 def _corpsDuTitre(titre):
@@ -98,12 +100,12 @@ def _corpsDuTitre(titre):
 
 
 def nomDuServeurOuvert(nomDansLaListe, titre):
-	"""Le nom du serveur ouvert, sans ses non lus : la fin du titre (« #salon | SERVEUR - Discord ») qui est aussi celle de son
-	élément dans la liste. Un nom peut contenir « | » : la plus longue fin d'abord. None si rien ne va."""
+	"""Le nom du serveur ouvert, sans ses non lus : la fin du titre (« #salon | SERVEUR - Discord ») qui est aussi dans le nom de
+	son élément dans la liste. Un nom peut contenir « | » : la plus longue fin d'abord. None si rien ne va."""
 	morceaux = _corpsDuTitre(titre).split(" | ")
 	for debut in range(len(morceaux)):
 		nom = " | ".join(morceaux[debut:])
-		if finitPar(nomDansLaListe, nom):
+		if porteLeNom(nomDansLaListe, nom):
 			return nom
 	return None
 
@@ -133,17 +135,15 @@ def estIci(ancre, serveur, guilde):
 	return ancre["serveur"] == serveur
 
 
-def tour(ancres, serveur, guilde):
-	"""Les ancres où l'on passe sans changer de serveur : les salons d'ici, puis les serveurs marqués (focus seulement)."""
-	return [a for a in ancres if estIci(a, serveur, guilde)] + [a for a in ancres if a["genre"] == SERVEUR]
-
-
-def voisine(ancres, derniere, sens):
-	"""L'ancre suivante (sens 1) ou précédente (-1) de la dernière visitée, en boucle."""
+def voisine(ancres, derniere, sens, serveur=None, guilde=None):
+	"""L'ancre suivante (sens 1) ou précédente (-1) de la dernière demandée, en boucle sur toutes les ancres, serveur par
+	serveur. L'ordre ne dépend pas du serveur ouvert : il change en chemin. Aucune encore demandée : celles d'ici d'abord."""
+	ancres = rangees(ancres, None, None)
 	cles = [cle(a) for a in ancres]
-	if derniere not in cles:
-		return ancres[0 if sens > 0 else -1]
-	return ancres[(cles.index(derniere) + sens) % len(ancres)]
+	if derniere in cles:
+		return ancres[(cles.index(derniere) + sens) % len(ancres)]
+	ici = [a for a in ancres if estIci(a, serveur, guilde)] or ancres
+	return ici[0 if sens > 0 else -1]
 
 
 def rangees(ancres, serveur, guilde):
@@ -213,6 +213,20 @@ def basculer(ancre):
 	return ajoutee
 
 
+def remettreLesNoms(ancres, serveur, guilde):
+	"""Le nom du serveur ouvert dans ses ancres : enregistrées sans lui, ou serveur renommé depuis. Rend toutes les ancres."""
+	perimees = [a for a in ancres if guilde != PRIVES and a.get("guilde") == guilde and a["serveur"] != serveur]
+	if not serveur or not guilde or not perimees:
+		return ancres
+	for ancre in perimees:
+		ancre["serveur"] = serveur
+		if ancre["genre"] == SERVEUR:
+			ancre["nom"] = serveur
+	enregistrer(ancres)
+	log.info("discordAppAccess : nom du serveur remis dans %d ancre(s)" % len(perimees))
+	return ancres
+
+
 # --- La fenêtre de Discord ---
 
 class Salon:
@@ -266,6 +280,12 @@ class Fenetre:
 			if choisi(element):
 				return nomDuServeurOuvert(element.CurrentName, self.racine.CurrentName) or "", guilde
 		return "", guilde or PRIVES
+
+	def stable(self, salons):
+		"""Le salon ouvert de la liste est-il celui du titre ? Non pendant un changement de serveur : le titre et le serveur
+		choisi changent avant les salons, le nom de l'un irait avec le numéro de l'autre."""
+		titre = self.racine.CurrentName or ""
+		return any(salon.courant and salon.nom(self) in titre for salon in salons)
 
 	def motif(self, element, numero, interface):
 		return element.GetCurrentPattern(numero).QueryInterface(interface)
@@ -336,7 +356,8 @@ def _ancreDapresLesMessages(fenetre, serveur, guilde):
 
 # --- Le trajet jusqu'à une ancre ---
 
-# Un seul trajet à la fois : une nouvelle commande arrête le précédent. _derniere : clé de la dernière ancre atteinte.
+# Un seul trajet à la fois : une nouvelle commande arrête le précédent. _derniere : clé de la dernière ancre atteinte ou
+# demandée par NVDA+alt+q et w, même introuvable : sinon l'appui suivant la redemandait sans fin.
 _trajet = None
 _derniere = None
 
@@ -344,7 +365,8 @@ _derniere = None
 class Trajet:
 	"""Va jusqu'à l'ancre, par petits pas : jamais d'attente sur le fil de NVDA.
 
-	ouvrir faux : seulement le focus, jamais un autre serveur ni un autre salon."""
+	ouvrir faux (NVDA+alt+q et w) : le focus sur l'ancre, sans ouvrir le salon. Son serveur est ouvert s'il ne l'est pas : ses
+	salons ne sont dans la fenêtre qu'alors (joueur, 31/12 : on restait sur les ancres du serveur ouvert)."""
 
 	def __init__(self, fenetre, ancre, ouvrir):
 		self.hwnd, self.ancre, self.ouvrir = fenetre, ancre, ouvrir
@@ -353,10 +375,15 @@ class Trajet:
 		self.serveurDemandeA = self.listeVueA = self.ouvertureA = None
 		self.defilements, self.enBas, self.vus = 0, 0, None
 
-	def partir(self):
+	def partir(self, delai=0):
 		global _trajet
 		_trajet = self
-		self._pas()
+		if not self.ouvrir:
+			self._garderLeFocus()
+		if delai:
+			self._plusTard(delai)
+		else:
+			self._pas()
 
 	def _plusTard(self, delai=PAS):
 		core.callLater(delai, self._pas)
@@ -448,13 +475,13 @@ class Trajet:
 		salons = fenetre.salons()
 		maintenant = time.monotonic()
 		if not self._bonneListe(fenetre, salons):
-			if not self.ouvrir:
-				self._echec("autre serveur ouvert")
-			elif self.serveurDemandeA is None:
+			if self.serveurDemandeA is None:
 				element = self._element(fenetre)
 				if element is None:
 					self._echec("serveur absent de la liste")
 					return
+				if not self.ouvrir and self.ancre["serveur"]:
+					ui.message(self.ancre["serveur"])
 				fenetre.choisir(element)
 				self.serveurDemandeA = maintenant
 				self._plusTard(PAS_APRES_OUVERTURE)
@@ -481,6 +508,13 @@ class Trajet:
 			self._echec("salon absent de la liste")
 		else:
 			self._plusTard(PAS_DEFILEMENT)
+
+	def _garderLeFocus(self):
+		"""Le champ pour écrire du salon qui s'ouvre avec un serveur ne prendra pas le focus à l'ancre."""
+		from appModules._discordPhoenixObjets import documentPhoenixDuFocus
+		document = documentPhoenixDuFocus()
+		if document is not None:
+			document.arriveeSansFocus()
 
 	def _defiler(self, salons):
 		"""Parcourt la liste des salons : tout en haut, puis vers le bas. Faux au bout, ou s'il n'y a rien à parcourir."""
@@ -541,6 +575,19 @@ class Trajet:
 			document._sansFormulaireJusqua = time.monotonic() + actions.DUREE_SANS_FORMULAIRE
 		element.SetFocus()
 		core.callLater(DELAI_ANNONCE, actions.annoncerLeFocus, element, self.hwnd)
+		if self.serveurDemandeA is not None:
+			core.callLater(DELAI_CONTROLE_FOCUS, self._controlerLeFocus, element)
+
+	def _controlerLeFocus(self, element):
+		"""Pour le journal : Discord ou l'arrivée dans le salon ont-ils repris le focus après l'ouverture du serveur ?"""
+		if _trajet is not None or not auPremierPlan(self.hwnd) or not repond(self.hwnd):
+			return
+		try:
+			client = Fenetre(self.hwnd).client
+			garde = client.CompareElements(client.GetFocusedElement(), element)
+			log.info("discordAppAccess : serveur ouvert pour une ancre, focus %s" % ("gardé" if garde else "ailleurs ensuite"))
+		except Exception:
+			log.debugWarning("discordAppAccess : focus de l'ancre non contrôlé", exc_info=True)
 
 
 # --- Les commandes ---
@@ -574,14 +621,30 @@ def commandeAncrer(hwnd):
 
 
 def commandeVoisine(hwnd, sens):
-	"""Le focus sur l'ancre suivante ou précédente, sans rien ouvrir."""
-	fenetre = Fenetre(hwnd)
-	ancres = tour(charger(), *fenetre.lieu(fenetre.salons()))
+	"""Le focus sur l'ancre suivante ou précédente, sur tous les serveurs, sans ouvrir de salon."""
+	global _derniere
+	ancres = charger()
 	if not ancres:
-		# Translators: no anchor can be reached from the open Discord server.
-		ui.message(_("No anchors on this server"))
+		ui.message(_("No anchors saved"))
 		return
-	Trajet(hwnd, voisine(ancres, _derniere, sens), ouvrir=False).partir()
+	# Trajet en cours : Discord ouvre peut-être un serveur, sa fenêtre n'est pas lue maintenant (PAS_APRES_OUVERTURE). Plusieurs
+	# appuis rapides n'ouvrent donc que le serveur de la dernière ancre demandée.
+	enCours = _trajet is not None
+	lieu = (None, None)
+	if not enCours:
+		ancres, lieu = _ancresEtLieu(hwnd, ancres)
+	ancre = voisine(ancres, _derniere, sens, *lieu)
+	_derniere = cle(ancre)
+	log.info("discordAppAccess : ancre %s demandée, %d en tout, genre %s" % (
+		"suivante" if sens > 0 else "précédente", len(ancres), ancre["genre"]))
+	Trajet(hwnd, ancre, ouvrir=False).partir(PAS_APRES_OUVERTURE if enCours else 0)
+
+
+def _ancresEtLieu(hwnd, ancres):
+	fenetre = Fenetre(hwnd)
+	salons = fenetre.salons()
+	lieu = fenetre.lieu(salons)
+	return remettreLesNoms(ancres, *lieu) if fenetre.stable(salons) else ancres, lieu
 
 
 def commandeListe(hwnd):
@@ -591,10 +654,10 @@ def commandeListe(hwnd):
 		# Translators: the list of Discord anchors is empty.
 		ui.message(_("No anchors saved"))
 		return
-	fenetre = Fenetre(hwnd)
+	ancres, lieu = _ancresEtLieu(hwnd, ancres)
 	import wx
 	# Après la commande, jamais pendant : une boîte ouverte dans un script bloque le cœur de NVDA (voir _menuCorrecteur).
-	wx.CallAfter(_montrerLaListe, hwnd, rangees(ancres, *fenetre.lieu(fenetre.salons())))
+	wx.CallAfter(_montrerLaListe, hwnd, rangees(ancres, *lieu))
 
 
 _boite = None

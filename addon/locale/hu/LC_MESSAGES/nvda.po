@@ -313,9 +313,6 @@ msgstr "Horgony hozzáadva: {name}"
 msgid "Anchor removed: {name}"
 msgstr "Horgony eltávolítva: {name}"
 
-msgid "No anchors on this server"
-msgstr "Nincs horgony ezen a szerveren"
-
 msgid "No anchors saved"
 msgstr "Nincs mentett horgony"
 

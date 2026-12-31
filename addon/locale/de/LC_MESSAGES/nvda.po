@@ -313,9 +313,6 @@ msgstr "Lesezeichen hinzugefügt: {name}"
 msgid "Anchor removed: {name}"
 msgstr "Lesezeichen entfernt: {name}"
 
-msgid "No anchors on this server"
-msgstr "Keine Lesezeichen auf diesem Server"
-
 msgid "No anchors saved"
 msgstr "Keine Lesezeichen gespeichert"
 

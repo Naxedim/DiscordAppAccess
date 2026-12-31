@@ -4812,6 +4812,19 @@ class RelectureLegere(unittest.TestCase):
 		document._relireApresChangement()
 		self.assertTrue(document._salonChange())
 
+	def test_salon_ouvert_pour_une_ancre_ne_prend_pas_le_focus(self):
+		"""NVDA+alt+q et w ouvrent le serveur de l'ancre (31/12) : le focus reste à l'ancre, sauf si le joueur ouvre ensuite."""
+		for touche, attendu in ((False, []), (True, ["champ"])):
+			document, focus = self._salonOuvert(None), []
+			document._focusDansLaZone = lambda: focus.append("champ") or True
+			document._derniereToucheVoulue = self.surveillance.time.monotonic()
+			document.arriveeSansFocus()
+			document._ancreDemandeeA += 0.001
+			if touche:
+				document._derniereToucheVoulue = document._ancreDemandeeA + 0.001
+			document._relireApresChangement()
+			self.assertEqual((focus, document._focusAEcrire), (attendu, False))
+
 	def test_encore_un_autre_salon_a_la_relecture_differee(self):
 		document = self._salonOuvert(None)
 		changes = []
@@ -5367,18 +5380,73 @@ class EssaisAncres(unittest.TestCase):
 		self._aller(self._ancre("sidebar-channel", "aide"))
 		self.assertEqual(self.discord.focus.CurrentName, "aide (salon textuel)")
 
-	def test_d_ancre_en_ancre_sans_rien_ouvrir(self):
+	def _tour(self, *sens):
+		"""Les éléments où le focus arrive, appui après appui."""
+		vus = []
+		for un in sens:
+			self.ancres.commandeVoisine(1, un)
+			self._derouler()
+			vus.append(self.discord.focus and self.discord.focus.CurrentName)
+		return vus
+
+	def test_d_ancre_en_ancre_sur_tous_les_serveurs(self):
+		"""Joueur, 31/12 : q et w ne passaient pas d'une ancre à l'autre (une seule ancre dans le serveur ouvert)."""
 		autre = {"genre": "channel", "nom": "salon-2", "serveur": "Serveur | Deux", "guilde": "2", "adresse": "/channels/2/102"}
 		serveur = {"genre": "server", "nom": "Serveur | Deux", "serveur": "Serveur | Deux", "guilde": "2", "adresse": None}
 		self.ancres.enregistrer([autre, serveur, self._ancre(), self._ancre("sidebar-channel", "Vocal")])
-		vus = []
-		for sens in (1, 1, 1, 1, -1):
-			self.ancres.commandeVoisine(1, sens)
-			self._derouler()
-			vus.append(self.discord.focus.CurrentName)
-		self.assertEqual(vus, ["général (salon textuel)", "Vocal (salon vocal)", "Message non lu, Serveur | Deux",
-			"général (salon textuel)", "Message non lu, Serveur | Deux"])
-		self.assertEqual(self.discord.actions, [])
+		un, vocal = "général (salon textuel)", "Vocal (salon vocal)"
+		deux, salon = "Message non lu, Serveur | Deux", "salon-2 (salon textuel)"
+		self.assertEqual(self._tour(1, 1, 1, 1, 1, -1), [un, vocal, deux, salon, un, salon])
+		# Les serveurs sont ouverts pour montrer leurs salons, aucun salon ne l'est.
+		self.assertEqual(self.discord.actions, [("serveur", "Serveur | Deux"), ("serveur", "Serveur Un"), ("serveur", "Serveur | Deux")])
+		self.assertEqual(self.dits, ["Serveur | Deux", "Serveur Un", "Serveur | Deux"])
+
+	def test_une_ancre_par_serveur(self):
+		autre = {"genre": "channel", "nom": "salon-2", "serveur": "Serveur | Deux", "guilde": "2", "adresse": "/channels/2/102"}
+		self.ancres.enregistrer([self._ancre(), autre])
+		self.assertEqual(self._tour(1, 1, 1), ["général (salon textuel)", "salon-2 (salon textuel)", "général (salon textuel)"])
+
+	def test_une_ancre_introuvable_n_arrete_pas_le_tour(self):
+		perdue = {"genre": "channel", "nom": "b", "serveur": "Serveur Un", "guilde": "1", "adresse": "/channels/1/99"}
+		self.ancres.enregistrer([self._ancre("sidebar-channel", "aide"), perdue, self._ancre()])
+		self.assertEqual(self._tour(1, 1, 1), ["aide (salon textuel)", "aide (salon textuel)", "général (salon textuel)"])
+		self.assertEqual(len(self.dits), 1)
+
+	def test_appuis_rapides_un_seul_serveur_ouvert(self):
+		trois = {"genre": "channel", "nom": "salon-3", "serveur": "Serveur | Deux", "guilde": "2", "adresse": "/channels/2/103"}
+		prive = {"genre": "channel", "nom": "Personne", "serveur": "", "guilde": "@me", "adresse": "/channels/@me/900"}
+		self.ancres.enregistrer([self._ancre(), trois, prive])
+		self.assertEqual(self._tour(1), ["général (salon textuel)"])
+		lectures = []
+		racine = self.discord.racine
+		self.ancres.commandeVoisine(1, 1)  # Serveur | Deux, en train de s'ouvrir
+		self.discord.racine = lambda: lectures.append(1) or racine()
+		self.ancres.commandeVoisine(1, 1)  # puis tout de suite les messages privés
+		self.assertEqual(lectures, [])
+		self._derouler()
+		self.assertEqual(self.discord.focus.CurrentName, "Personne (salon privé)")
+
+	def test_serveur_avec_un_appel_vocal(self):
+		"""Relevé du 31/12 au soir : « NOM, Appel vocal actif » dans la liste, l'ancre était enregistrée sans son serveur."""
+		a = self.ancres
+		self.assertEqual(a.nomDuServeurOuvert("Messages non lus, Mon | Serveur, Appel vocal actif", "#aide | Mon | Serveur - Discord"), "Mon | Serveur")
+		self.assertEqual(a.rangDuServeur(["Mon Un", "Un, Appel vocal actif"], "Un"), 1)
+		self.assertFalse(a.porteLeNom("Un autre", "Un"))
+		# Les ancres déjà enregistrées ainsi retrouvent leur serveur ; celles d'un autre ne changent pas.
+		ailleurs = {"genre": "voice", "nom": "x", "serveur": "Serveur | Deux", "guilde": "2", "adresse": None}
+		a.enregistrer([dict(self._ancre(), serveur=""), ailleurs])
+		self._tour(1)
+		self.assertEqual([ancre["serveur"] for ancre in a.charger()], ["Serveur Un", "Serveur | Deux"])
+
+	def test_nom_de_serveur_pas_corrige_pendant_un_changement(self):
+		self.ancres.enregistrer([self._ancre()])
+		# Le titre et le serveur choisi sont les nouveaux, la liste montre encore les salons d'avant.
+		self.discord.ouvert, self.discord.attente = "Serveur | Deux", 50
+		racine = self.discord.racine()
+		racine.CurrentName = "#salon-0 | Serveur | Deux - Discord"
+		self.discord.racine = lambda: racine
+		_ancres, lieu = self.ancres._ancresEtLieu(1, self.ancres.charger())
+		self.assertEqual((lieu, self.ancres.charger()[0]["serveur"]), (("Serveur | Deux", "1"), "Serveur Un"))
 
 	def test_ancre_qui_a_deja_le_focus_est_dite(self):
 		self.ancres.enregistrer([self._ancre()])
@@ -5389,7 +5457,7 @@ class EssaisAncres(unittest.TestCase):
 	def test_aucune_ancre(self):
 		self.ancres.commandeVoisine(1, 1)
 		self.ancres.commandeListe(1)
-		self.assertEqual(self.dits, ["No anchors on this server", "No anchors saved"])
+		self.assertEqual(self.dits, ["No anchors saved", "No anchors saved"])
 
 	def test_ordre_de_la_boite(self):
 		def ancre(genre, nom, serveur, guilde):
@@ -5404,7 +5472,7 @@ class EssaisAncres(unittest.TestCase):
 		self.assertEqual(a.nomDuSalon("雑談（テキストチャンネル）", ["テキスト", "雑談"]), "雑談")
 		self.assertEqual(a.nomDuSalon("Personne", []), "Personne")
 		# « Un » n'est pas « Quelqu'Un » collé, et le nom exact passe avant celui qui finit pareil.
-		self.assertFalse(a.finitPar("ServeurUn", "Un"))
+		self.assertFalse(a.porteLeNom("ServeurUn", "Un"))
 		self.assertEqual(a.rangDuServeur(["Message non lu, Mon, Un", "2\xa0mentions, Un"], "Un"), 1)
 		self.assertIsNone(a.rangDuServeur(["Deux"], "Un"))
 

@@ -313,9 +313,6 @@ msgstr "Záložka přidána: {name}"
 msgid "Anchor removed: {name}"
 msgstr "Záložka odebrána: {name}"
 
-msgid "No anchors on this server"
-msgstr "Na tomto serveru nejsou žádné záložky"
-
 msgid "No anchors saved"
 msgstr "Žádné uložené záložky"
 

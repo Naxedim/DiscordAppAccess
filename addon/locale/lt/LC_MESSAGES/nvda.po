@@ -313,9 +313,6 @@ msgstr "Žyma pridėta: {name}"
 msgid "Anchor removed: {name}"
 msgstr "Žyma pašalinta: {name}"
 
-msgid "No anchors on this server"
-msgstr "Šiame serveryje žymų nėra"
-
 msgid "No anchors saved"
 msgstr "Išsaugotų žymų nėra"
 

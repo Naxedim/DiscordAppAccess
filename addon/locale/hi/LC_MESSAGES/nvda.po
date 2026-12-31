@@ -313,9 +313,6 @@ msgstr "बुकमार्क जोड़ा गया: {name}"
 msgid "Anchor removed: {name}"
 msgstr "बुकमार्क हटाया गया: {name}"
 
-msgid "No anchors on this server"
-msgstr "इस सर्वर पर कोई बुकमार्क नहीं है"
-
 msgid "No anchors saved"
 msgstr "कोई बुकमार्क सहेजा नहीं गया है"
 

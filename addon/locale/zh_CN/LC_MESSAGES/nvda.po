@@ -313,9 +313,6 @@ msgstr "已添加锚点：{name}"
 msgid "Anchor removed: {name}"
 msgstr "已删除锚点：{name}"
 
-msgid "No anchors on this server"
-msgstr "此服务器上没有锚点"
-
 msgid "No anchors saved"
 msgstr "没有保存的锚点"
 

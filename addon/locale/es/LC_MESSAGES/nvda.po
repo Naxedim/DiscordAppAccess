@@ -313,9 +313,6 @@ msgstr "Marcador añadido: {name}"
 msgid "Anchor removed: {name}"
 msgstr "Marcador quitado: {name}"
 
-msgid "No anchors on this server"
-msgstr "No hay marcadores en este servidor"
-
 msgid "No anchors saved"
 msgstr "No hay marcadores guardados"
 
